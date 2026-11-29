@@ -19,6 +19,7 @@
     <string name="staff_accounts_notes_label">កំណត់ចំណាំ</string>
     <string name="staff_accounts_reason_label">មូលហេតុ</string>
     <string name="staff_accounts_search_clear">សម្អាតការស្វែងរក</string>
+    <string name="staff_accounts_search_cut">មានមនុស្សច្រើនទៀតត្រូវគ្នា៖ សូមបង្រួមការស្វែងរក</string>
     <string name="staff_accounts_search_placeholder">ស្វែងរក</string>
     <string name="staff_accounts_seller_buyers">តែអ្នកទិញប៉ុណ្ណោះ</string>
     <string name="staff_accounts_seller_chip">អ្នកលក់</string>

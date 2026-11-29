@@ -21,6 +21,7 @@
     <string name="staff_accounts_reason_label">Себеп</string>
     <string name="staff_accounts_reason_optional_label">Себеп (милдеттүү эмес)</string>
     <string name="staff_accounts_search_clear">Издөөнү тазалоо</string>
+    <string name="staff_accounts_search_cut">Дагы адамдар дал келет: издөөнү тактаңыз</string>
     <string name="staff_accounts_search_placeholder">Издөө</string>
     <string name="staff_accounts_seller_buyers">Сатып алуучулар гана</string>
     <string name="staff_accounts_seller_chip">Сатуучу</string>

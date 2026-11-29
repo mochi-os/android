@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="staff_accounts_search_placeholder">Buscá</string>
+    <string name="staff_accounts_search_cut">Coinciden más personas: acotá la búsqueda</string>
     <string name="staff_appeals_decision_upheld">Aprobá el aviso</string>
     <string name="staff_appeals_submit">Enviá</string>
     <string name="staff_categories_action_delete">Eliminá</string>

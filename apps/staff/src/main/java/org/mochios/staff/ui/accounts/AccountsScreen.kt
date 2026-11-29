@@ -211,6 +211,15 @@ private fun AccountsBody(
             },
         )
 
+        if (state.cut) {
+            Text(
+                text = stringResource(R.string.staff_accounts_search_cut),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
+            )
+        }
+
         when {
             state.isLoading && state.accounts.isEmpty() -> Box(
                 Modifier.fillMaxSize(),

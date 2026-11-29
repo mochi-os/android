@@ -21,6 +21,7 @@
     <string name="staff_accounts_reason_label">Motiu</string>
     <string name="staff_accounts_reason_optional_label">Motiu (opcional)</string>
     <string name="staff_accounts_search_clear">Esborra la cerca</string>
+    <string name="staff_accounts_search_cut">Hi coincideixen més persones: acoteu la cerca</string>
     <string name="staff_accounts_search_placeholder">Cerca</string>
     <string name="staff_accounts_seller_buyers">Només compradors</string>
     <string name="staff_accounts_seller_chip">Venedor</string>

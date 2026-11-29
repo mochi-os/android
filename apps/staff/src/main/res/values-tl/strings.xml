@@ -21,6 +21,7 @@
     <string name="staff_accounts_reason_label">Dahilan</string>
     <string name="staff_accounts_reason_optional_label">Dahilan (opsyonal)</string>
     <string name="staff_accounts_search_clear">Burahin ang paghahanap</string>
+    <string name="staff_accounts_search_cut">May iba pang taong tumutugma: paliitin ang paghahanap</string>
     <string name="staff_accounts_search_placeholder">Maghanap</string>
     <string name="staff_accounts_seller_buyers">Mga mamimili lamang</string>
     <string name="staff_accounts_seller_chip">Nagbebenta</string>

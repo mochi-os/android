@@ -287,11 +287,11 @@
     <string name="market_report_dialog_submit">Fi sí ilẹ̀</string>
     <string name="market_report_dialog_success">A ti fi ìròyìn ránṣẹ́</string>
     <string name="market_report_dialog_title">Ròyìn ìtòlẹ́</string>
-    <string name="market_report_reason_counterfeit">Ìríra tàbí jíjí</string>
+    <string name="market_report_reason_counterfeit">Ayédèrú tàbí tí a jí</string>
     <string name="market_report_reason_inappropriate">Àkóónú aláìyẹ</string>
     <string name="market_report_reason_misleading">Àpèjúwe tí ń ṣì lọ́nà</string>
     <string name="market_report_reason_other">Mìíràn</string>
-    <string name="market_report_reason_prohibited">Item tí a tako tàbí tí kò bófin mu</string>
+    <string name="market_report_reason_prohibited">Ọjà èèwọ̀ tàbí tí kò bófin mu</string>
     <string name="market_report_reason_spam">Spam tàbí ẹ̀tàn</string>
     <string name="market_reviews_empty_received_title">Kò sí àyẹ̀wò síbẹ̀</string>
     <string name="market_reviews_response_label">Èsì</string>

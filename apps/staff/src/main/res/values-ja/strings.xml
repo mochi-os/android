@@ -21,6 +21,7 @@
     <string name="staff_accounts_reason_label">理由</string>
     <string name="staff_accounts_reason_optional_label">理由(任意)</string>
     <string name="staff_accounts_search_clear">検索をクリア</string>
+    <string name="staff_accounts_search_cut">該当する人がほかにもいます。検索を絞り込んでください</string>
     <string name="staff_accounts_search_placeholder">検索</string>
     <string name="staff_accounts_seller_buyers">購入者のみ</string>
     <string name="staff_accounts_seller_chip">販売者</string>

@@ -21,6 +21,7 @@
     <string name="staff_accounts_reason_label">Sabab</string>
     <string name="staff_accounts_reason_optional_label">Sabab (ixtiyoriy)</string>
     <string name="staff_accounts_search_clear">Qidiruvni tozalash</string>
+    <string name="staff_accounts_search_cut">Yana odamlar mos keladi: qidiruvni toraytiring</string>
     <string name="staff_accounts_search_placeholder">Qidirish</string>
     <string name="staff_accounts_seller_buyers">Faqat xaridorlar</string>
     <string name="staff_accounts_seller_chip">Sotuvchi</string>

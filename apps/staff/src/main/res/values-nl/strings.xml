@@ -21,6 +21,7 @@
     <string name="staff_accounts_reason_label">Reden</string>
     <string name="staff_accounts_reason_optional_label">Reden (optioneel)</string>
     <string name="staff_accounts_search_clear">Zoekopdracht wissen</string>
+    <string name="staff_accounts_search_cut">Meer mensen komen overeen: verfijn de zoekopdracht</string>
     <string name="staff_accounts_search_placeholder">Zoeken</string>
     <string name="staff_accounts_seller_buyers">Alleen kopers</string>
     <string name="staff_accounts_seller_chip">Verkoper</string>

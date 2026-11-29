@@ -141,8 +141,8 @@ interface MarketApi {
 
     /**
      * Current Stripe Connect charges/payouts capability flags. A POST: the
-     * check asks Stripe, records the seller's onboarding state and spends the
-     * allowance the Stripe connection itself draws on.
+     * check asks Stripe, records the seller's onboarding state and spends a
+     * status-check allowance of its own.
      */
     @POST("-/accounts/stripe/status")
     suspend fun checkStripeStatus(): Response<ApiResponse<StripeStatus>>

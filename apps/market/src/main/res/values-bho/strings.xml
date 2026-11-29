@@ -642,10 +642,10 @@
     <string name="market_listing_detail_buy_now_price">अबही खरीदीं — %1$s</string>
     <string name="market_listing_detail_manage_subscription">सदस्यता प्रबंधित करीं</string>
     <string name="market_listing_detail_view_order">अपना ऑर्डर देखीं</string>
-    <string name="market_listing_held_title">ई लिस्टिंग समीक्षा खातिर रोकल बा</string>
+    <string name="market_listing_held_title">ई लिस्टिंग समीक्षा खातिर होल्ड पर बा</string>
     <string name="market_listing_rejected_title">ई लिस्टिंग खारिज कर दिहल गइल</string>
     <string name="market_listing_untitled">बेशीर्षक लिस्टिंग</string>
-    <string name="market_listings_status_held">समीक्षा खातिर रोकल गइल</string>
+    <string name="market_listings_status_held">समीक्षा खातिर होल्ड पर</string>
     <string name="market_refund_dialog_amount_remaining">बचल पूरा %1$s रिफंड करे खातिर खाली छोड़ीं।</string>
     <string name="market_fee_preview_auction">Mochi अंतिम जीते वाला बोली के %1$s%% लेला। Stripe प्रसंस्करण शुल्क बाकी से निकलेला।</string>
     <string name="market_fee_preview_sale">Mochi हर बिक्री के %1$s%% लेला। Stripe प्रसंस्करण शुल्क बाकी से निकलेला।</string>
@@ -709,7 +709,7 @@
     <string name="market_audit_appeal_denied">अपील अस्वीकृत</string>
     <string name="market_audit_appeal_upheld">अपील बरकरार</string>
     <string name="market_audit_moderation_approved">स्वीकृत</string>
-    <string name="market_audit_moderation_hold">समीक्षा खातिर रोकल गइल</string>
+    <string name="market_audit_moderation_hold">समीक्षा खातिर होल्ड पर</string>
     <string name="market_audit_moderation_rejected">अस्वीकार भइल</string>
     <string name="market_audit_reason_checkout_expired">चेकआउट समाप्त</string>
     <string name="market_audit_reason_deauthorized">Stripe पहुँच वापस ले लिहल गइल</string>

@@ -19,6 +19,7 @@
     <string name="staff_accounts_notes_label">નોંધો</string>
     <string name="staff_accounts_reason_label">કારણ</string>
     <string name="staff_accounts_search_clear">શોધ સાફ કરો</string>
+    <string name="staff_accounts_search_cut">વધુ લોકો મેળ ખાય છે: શોધને સંકુચિત કરો</string>
     <string name="staff_accounts_search_placeholder">શોધો</string>
     <string name="staff_accounts_seller_buyers">ફક્ત ખરીદનારાઓ</string>
     <string name="staff_accounts_seller_chip">વિક્રેતા</string>

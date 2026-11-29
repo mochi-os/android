@@ -19,6 +19,7 @@
     <string name="staff_accounts_notes_label">నోట్‌లు</string>
     <string name="staff_accounts_reason_label">కారణం</string>
     <string name="staff_accounts_search_clear">శోధనను క్లియర్ చేయండి</string>
+    <string name="staff_accounts_search_cut">మరింత మంది సరిపోలుతున్నారు: శోధనను కుదించండి</string>
     <string name="staff_accounts_search_placeholder">శోధన</string>
     <string name="staff_accounts_seller_buyers">కొనుగోలుదారులు మాత్రమే</string>
     <string name="staff_accounts_seller_chip">విక్రేత</string>

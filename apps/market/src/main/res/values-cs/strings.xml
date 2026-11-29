@@ -642,7 +642,7 @@
     <string name="market_listing_detail_buy_now_price">Koupit hned — %1$s</string>
     <string name="market_listing_detail_manage_subscription">Spravovat předplatné</string>
     <string name="market_listing_detail_view_order">Zobrazit objednávku</string>
-    <string name="market_listing_held_title">Tento inzerát je pozastaven do kontroly</string>
+    <string name="market_listing_held_title">Tento inzerát je zadržen do kontroly</string>
     <string name="market_listing_rejected_title">Tento inzerát byl zamítnut</string>
     <string name="market_listing_untitled">Inzerát bez názvu</string>
     <string name="market_listings_status_held">Zadrženo k posouzení</string>

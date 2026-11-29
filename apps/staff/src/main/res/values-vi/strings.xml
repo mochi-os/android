@@ -21,6 +21,7 @@
     <string name="staff_accounts_reason_label">Lý do</string>
     <string name="staff_accounts_reason_optional_label">Lý do (tùy chọn)</string>
     <string name="staff_accounts_search_clear">Xóa tìm kiếm</string>
+    <string name="staff_accounts_search_cut">Còn nhiều người khớp hơn: hãy thu hẹp tìm kiếm</string>
     <string name="staff_accounts_search_placeholder">Tìm kiếm</string>
     <string name="staff_accounts_seller_buyers">Chỉ người mua</string>
     <string name="staff_accounts_seller_chip">Người bán</string>

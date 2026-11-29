@@ -21,6 +21,7 @@
     <string name="staff_accounts_reason_label">Разлог</string>
     <string name="staff_accounts_reason_optional_label">Разлог (опционо)</string>
     <string name="staff_accounts_search_clear">Очисти претрагу</string>
+    <string name="staff_accounts_search_cut">Поклапа се још особа: сузите претрагу</string>
     <string name="staff_accounts_search_placeholder">Претражи</string>
     <string name="staff_accounts_seller_buyers">Само купци</string>
     <string name="staff_accounts_seller_chip">Продавац</string>

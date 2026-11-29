@@ -21,6 +21,7 @@
     <string name="staff_accounts_reason_label">Arrazoia</string>
     <string name="staff_accounts_reason_optional_label">Arrazoia (aukerakoa)</string>
     <string name="staff_accounts_search_clear">Garbitu bilaketa</string>
+    <string name="staff_accounts_search_cut">Pertsona gehiago bat datoz: zehaztu bilaketa</string>
     <string name="staff_accounts_search_placeholder">Bilatu</string>
     <string name="staff_accounts_seller_buyers">Erostaileak soilik</string>
     <string name="staff_accounts_seller_chip">Saltzailea</string>

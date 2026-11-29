@@ -431,7 +431,7 @@
     <string name="market_profile_load_failed">تعذر تحميل الملف الشخصي</string>
     <string name="market_profile_joined">انضم في %1$s</string>
     <string name="market_profile_no_reviews">لا توجد تقييمات بعد.</string>
-    <string name="market_purchase_dispute_chargeback">استرداد: %1$s</string>
+    <string name="market_purchase_dispute_chargeback">رد المبلغ: %1$s</string>
     <string name="market_purchase_dispute_chargeback_body">قدّم مصرفك طلب ردّ مبلغ على هذا الطلب. تتولى Stripe معالجة النزاع مع البائع؛ وستظهر النتيجة هنا عند البتّ فيها.</string>
     <string name="market_purchase_dispute_response">ردّ البائع</string>
     <string name="market_purchase_review_from">تقييم من %1$s</string>
@@ -648,7 +648,7 @@
     <string name="market_listing_detail_buy_now_price">اشترِ الآن — %1$s</string>
     <string name="market_listing_detail_manage_subscription">إدارة الاشتراك</string>
     <string name="market_listing_detail_view_order">عرض طلبك</string>
-    <string name="market_listing_held_title">هذا الإعلان معلّق في انتظار المراجعة</string>
+    <string name="market_listing_held_title">هذا الإعلان محتجز في انتظار المراجعة</string>
     <string name="market_listing_rejected_title">تم رفض هذا الإعلان</string>
     <string name="market_listing_untitled">قائمة بدون عنوان</string>
     <string name="market_listings_status_held">محتجز للمراجعة</string>

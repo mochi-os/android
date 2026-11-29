@@ -21,6 +21,7 @@
     <string name="staff_accounts_reason_label">Raġuni</string>
     <string name="staff_accounts_reason_optional_label">Raġuni (mhux obbligatorju)</string>
     <string name="staff_accounts_search_clear">Naddaf it-tiftix</string>
+    <string name="staff_accounts_search_cut">Aktar persuni jaqblu: dejjaq it-tiftix</string>
     <string name="staff_accounts_search_placeholder">Fittex</string>
     <string name="staff_accounts_seller_buyers">Xerrejja biss</string>
     <string name="staff_accounts_seller_chip">Bejjiegħ</string>

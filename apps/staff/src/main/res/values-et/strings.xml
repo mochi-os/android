@@ -21,6 +21,7 @@
     <string name="staff_accounts_reason_label">Põhjus</string>
     <string name="staff_accounts_reason_optional_label">Põhjus (valikuline)</string>
     <string name="staff_accounts_search_clear">Tühjenda otsing</string>
+    <string name="staff_accounts_search_cut">Sobib rohkem inimesi: kitsenda otsingut</string>
     <string name="staff_accounts_search_placeholder">Otsi</string>
     <string name="staff_accounts_seller_buyers">Ainult ostjad</string>
     <string name="staff_accounts_seller_chip">Müüja</string>

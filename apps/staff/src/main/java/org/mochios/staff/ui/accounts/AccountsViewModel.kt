@@ -44,6 +44,8 @@ data class AccountsUiState(
     val load: LoadState = LoadState.Idle,
     val accounts: List<Account> = emptyList(),
     val total: Long = 0,
+    /** The search named more people than the server sends, so accounts may be missing. */
+    val cut: Boolean = false,
     /** How far the list has been read. */
     val paging: Paging = Paging(),
     val error: MochiError? = null,
@@ -150,6 +152,7 @@ class AccountsViewModel @Inject constructor(
                     isLoading = false,
                     accounts = r.accounts,
                     total = r.total,
+                    cut = r.cut,
                     paging = Paging().advance(r.accounts.size, r.total, r.next),
                 )
             } catch (e: CancellationException) {

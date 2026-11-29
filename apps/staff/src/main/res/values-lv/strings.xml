@@ -21,6 +21,7 @@
     <string name="staff_accounts_reason_label">Iemesls</string>
     <string name="staff_accounts_reason_optional_label">Iemesls (nav obligāts)</string>
     <string name="staff_accounts_search_clear">Notīrīt meklēšanu</string>
+    <string name="staff_accounts_search_cut">Atbilst vairāk cilvēku: sašauriniet meklēšanu</string>
     <string name="staff_accounts_search_placeholder">Meklēt</string>
     <string name="staff_accounts_seller_buyers">Tikai pircēji</string>
     <string name="staff_accounts_seller_chip">Pārdevējs</string>

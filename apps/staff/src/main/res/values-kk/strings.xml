@@ -21,6 +21,7 @@
     <string name="staff_accounts_reason_label">Себеп</string>
     <string name="staff_accounts_reason_optional_label">Себеп (міндетті емес)</string>
     <string name="staff_accounts_search_clear">Іздеуді тазалау</string>
+    <string name="staff_accounts_search_cut">Тағы адамдар сәйкес келеді: іздеуді тарылтыңыз</string>
     <string name="staff_accounts_search_placeholder">Іздеу</string>
     <string name="staff_accounts_seller_buyers">Тек сатып алушылар</string>
     <string name="staff_accounts_seller_chip">Сатушы</string>

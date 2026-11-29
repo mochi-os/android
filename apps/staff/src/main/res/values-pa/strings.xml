@@ -19,6 +19,7 @@
     <string name="staff_accounts_notes_label">ਨੋਟਸ</string>
     <string name="staff_accounts_reason_label">ਕਾਰਨ</string>
     <string name="staff_accounts_search_clear">ਖੋਜ ਸਾਫ਼ ਕਰੋ</string>
+    <string name="staff_accounts_search_cut">ਹੋਰ ਲੋਕ ਮੇਲ ਖਾਂਦੇ ਹਨ: ਖੋਜ ਨੂੰ ਸੀਮਤ ਕਰੋ</string>
     <string name="staff_accounts_search_placeholder">ਖੋਜ</string>
     <string name="staff_accounts_seller_buyers">ਸਿਰਫ ਖਰੀਦਦਾਰ</string>
     <string name="staff_accounts_seller_chip">ਵੇਚਣ ਵਾਲਾ</string>

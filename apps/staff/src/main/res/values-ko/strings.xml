@@ -21,6 +21,7 @@
     <string name="staff_accounts_reason_label">사유</string>
     <string name="staff_accounts_reason_optional_label">사유(선택)</string>
     <string name="staff_accounts_search_clear">검색 지우기</string>
+    <string name="staff_accounts_search_cut">일치하는 사람이 더 있어요: 검색 범위를 좁히세요</string>
     <string name="staff_accounts_search_placeholder">검색</string>
     <string name="staff_accounts_seller_buyers">구매자 전용</string>
     <string name="staff_accounts_seller_chip">판매자</string>

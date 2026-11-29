@@ -19,6 +19,7 @@
     <string name="staff_accounts_notes_label">සටහන්</string>
     <string name="staff_accounts_reason_label">හේතුව</string>
     <string name="staff_accounts_search_clear">සෙවුම හිස් කරන්න</string>
+    <string name="staff_accounts_search_cut">තවත් පුද්ගලයින් ගැළපේ: සෙවීම පටු කරන්න</string>
     <string name="staff_accounts_search_placeholder">සොයන්න</string>
     <string name="staff_accounts_seller_buyers">ගැනුම්කරුවන් පමණි</string>
     <string name="staff_accounts_seller_chip">විකුණුම්කරු</string>

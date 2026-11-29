@@ -21,6 +21,7 @@
     <string name="staff_accounts_reason_label">Səbəb</string>
     <string name="staff_accounts_reason_optional_label">Səbəb (seçimli)</string>
     <string name="staff_accounts_search_clear">Axtarışı təmizlə</string>
+    <string name="staff_accounts_search_cut">Daha çox adam uyğun gəlir: axtarışı daraldın</string>
     <string name="staff_accounts_search_placeholder">Axtar</string>
     <string name="staff_accounts_seller_buyers">Yalnız alıcılar</string>
     <string name="staff_accounts_seller_chip">Satıcı</string>

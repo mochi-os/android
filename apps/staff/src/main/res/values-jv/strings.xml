@@ -20,6 +20,7 @@
     <string name="staff_accounts_reason_label">Alesan</string>
     <string name="staff_accounts_reason_optional_label">Alesan (opsional)</string>
     <string name="staff_accounts_search_clear">Resiki panggolékan</string>
+    <string name="staff_accounts_search_cut">Luwih akèh wong sing cocog: ciyutaké panggolékan</string>
     <string name="staff_accounts_search_placeholder">Goleki</string>
     <string name="staff_accounts_seller_buyers">Pembeli waé</string>
     <string name="staff_accounts_seller_chip">Sing dodol</string>

@@ -17,6 +17,7 @@
     <string name="staff_accounts_notes_label">Àkọsílẹ̀</string>
     <string name="staff_accounts_reason_label">Ìdí</string>
     <string name="staff_accounts_search_clear">Pa àwárí rẹ́</string>
+    <string name="staff_accounts_search_cut">Àwọn ènìyàn míràn tún bá a mu: dín àwárí kù</string>
     <string name="staff_accounts_search_placeholder">Wá</string>
     <string name="staff_accounts_seller_buyers">Àwọn olùrà nìkan</string>
     <string name="staff_accounts_seller_chip">Olùtà</string>
@@ -277,11 +278,11 @@
     <string name="staff_reports_meta_target">Ohun tí a ròyìn</string>
     <string name="staff_reports_meta_type">Irú</string>
     <string name="staff_reports_notes_label">Àkọsílẹ̀</string>
-    <string name="staff_reports_reason_counterfeit">Ìríra tàbí jíjí</string>
+    <string name="staff_reports_reason_counterfeit">Ayédèrú tàbí tí a jí</string>
     <string name="staff_reports_reason_inappropriate">Àkóónú aláìyẹ</string>
     <string name="staff_reports_reason_misleading">Àpèjúwe tí ń ṣì lọ́nà</string>
     <string name="staff_reports_reason_other">Mìíràn</string>
-    <string name="staff_reports_reason_prohibited">Item tí a tako tàbí tí kò bófin mu</string>
+    <string name="staff_reports_reason_prohibited">Ọjà èèwọ̀ tàbí tí kò bófin mu</string>
     <string name="staff_reports_reason_spam">Spam tàbí ẹ̀tàn</string>
     <string name="staff_reports_status_actioned">Tí a ti ṣe</string>
     <string name="staff_reports_status_dismissed">Tí a ti mú kúrò</string>

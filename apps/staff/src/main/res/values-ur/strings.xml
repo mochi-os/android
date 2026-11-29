@@ -21,6 +21,7 @@
     <string name="staff_accounts_reason_label">وجہ</string>
     <string name="staff_accounts_reason_optional_label">وجہ (اختیاری)</string>
     <string name="staff_accounts_search_clear">تلاش صاف کریں</string>
+    <string name="staff_accounts_search_cut">مزید لوگ مماثل ہیں: تلاش محدود کریں</string>
     <string name="staff_accounts_search_placeholder">تلاش کریں</string>
     <string name="staff_accounts_seller_buyers">صرف خریدار</string>
     <string name="staff_accounts_seller_chip">بیچنے والا</string>

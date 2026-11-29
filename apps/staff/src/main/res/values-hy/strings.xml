@@ -21,6 +21,7 @@
     <string name="staff_accounts_reason_label">Պատճառ</string>
     <string name="staff_accounts_reason_optional_label">Պատճառ (ոչ պարտադիր)</string>
     <string name="staff_accounts_search_clear">Մաքրել որոնումը</string>
+    <string name="staff_accounts_search_cut">Համընկնում են ավելի շատ մարդիկ: նեղացրեք որոնումը</string>
     <string name="staff_accounts_search_placeholder">Որոնել</string>
     <string name="staff_accounts_seller_buyers">Միայն գնորդներ</string>
     <string name="staff_accounts_seller_chip">Վաճառող</string>

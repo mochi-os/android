@@ -21,6 +21,7 @@
     <string name="staff_accounts_reason_label">Motiv</string>
     <string name="staff_accounts_reason_optional_label">Motiv (opțional)</string>
     <string name="staff_accounts_search_clear">Golește căutarea</string>
+    <string name="staff_accounts_search_cut">Se potrivesc mai multe persoane: restrânge căutarea</string>
     <string name="staff_accounts_search_placeholder">Caută</string>
     <string name="staff_accounts_seller_buyers">Doar cumpărătorii</string>
     <string name="staff_accounts_seller_chip">Vânzător</string>

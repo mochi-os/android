@@ -21,6 +21,7 @@
     <string name="staff_accounts_reason_label">Raison</string>
     <string name="staff_accounts_reason_optional_label">Raison (facultatif)</string>
     <string name="staff_accounts_search_clear">Effacer la recherche</string>
+    <string name="staff_accounts_search_cut">D\'autres personnes correspondent : affinez la recherche</string>
     <string name="staff_accounts_search_placeholder">Rechercher</string>
     <string name="staff_accounts_seller_buyers">Acheteurs uniquement</string>
     <string name="staff_accounts_seller_chip">Vendeur</string>

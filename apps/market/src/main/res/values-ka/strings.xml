@@ -640,10 +640,10 @@
     <string name="market_listing_detail_buy_now_price">ახლავე ყიდვა — %1$s</string>
     <string name="market_listing_detail_manage_subscription">გამოწერის მართვა</string>
     <string name="market_listing_detail_view_order">თქვენი შეკვეთის ნახვა</string>
-    <string name="market_listing_held_title">ეს განცხადება შეჩერებულია გადამოწმებამდე</string>
+    <string name="market_listing_held_title">ეს განცხადება შეკავებულია გადამოწმებამდე</string>
     <string name="market_listing_rejected_title">ეს განცხადება უარყოფილია</string>
     <string name="market_listing_untitled">უსათაურო განცხადება</string>
-    <string name="market_listings_status_held">შემოწმებისთვის შეჩერებული</string>
+    <string name="market_listings_status_held">შემოწმებისთვის შეკავებული</string>
     <string name="market_refund_dialog_amount_remaining">დატოვეთ ცარიელი დარჩენილი %1$s-ის სრული დაბრუნებისთვის.</string>
     <string name="market_fee_preview_auction">Mochi იღებს %1$s%%-ს საბოლოო გამარჯვებული შეთავაზებიდან. Stripe-ის დამუშავების საკომისიო ნარჩენიდან გამოიქვითება.</string>
     <string name="market_fee_preview_sale">Mochi იღებს %1$s%%-ს თითოეული გაყიდვიდან. Stripe-ის დამუშავების საკომისიო ნარჩენიდან გამოიქვითება.</string>
@@ -707,7 +707,7 @@
     <string name="market_audit_appeal_denied">გასაჩივრება უარყოფილია</string>
     <string name="market_audit_appeal_upheld">გასაჩივრება დაკმაყოფილდა</string>
     <string name="market_audit_moderation_approved">დამტკიცებული</string>
-    <string name="market_audit_moderation_hold">შემოწმებისთვის შეჩერებული</string>
+    <string name="market_audit_moderation_hold">შემოწმებისთვის შეკავებული</string>
     <string name="market_audit_moderation_rejected">უარყოფილი</string>
     <string name="market_audit_reason_checkout_expired">გადახდის ვადა გავიდა</string>
     <string name="market_audit_reason_deauthorized">Stripe-ზე წვდომა გაწვეულია</string>

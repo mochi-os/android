@@ -18,6 +18,7 @@
     <string name="staff_accounts_notes_label">Catetan</string>
     <string name="staff_accounts_reason_label">Alesan</string>
     <string name="staff_accounts_search_clear">Bersihkeun panéangan</string>
+    <string name="staff_accounts_search_cut">Langkung seueur jalma anu cocog: heureutkeun panéangan</string>
     <string name="staff_accounts_search_placeholder">Paluruh</string>
     <string name="staff_accounts_seller_buyers">Pameuli wungkul</string>
     <string name="staff_accounts_seller_chip">Penjual</string>
@@ -282,8 +283,8 @@
     <string name="staff_reports_reason_inappropriate">Eusi henteu pantes</string>
     <string name="staff_reports_reason_misleading">Pedaran nu nyasabkeun</string>
     <string name="staff_reports_reason_other">Séjén</string>
-    <string name="staff_reports_reason_prohibited">Item dilarang atawa illegal</string>
-    <string name="staff_reports_reason_spam">Spam atawa scam</string>
+    <string name="staff_reports_reason_prohibited">Barang anu dilarang atawa ngalanggar hukum</string>
+    <string name="staff_reports_reason_spam">Spam atawa panipuan</string>
     <string name="staff_reports_status_actioned">Geus dilakukeun</string>
     <string name="staff_reports_status_dismissed">Dipasini</string>
     <string name="staff_reports_status_pending">Antri</string>

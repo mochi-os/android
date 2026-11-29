@@ -21,6 +21,7 @@
     <string name="staff_accounts_reason_label">هۆکار</string>
     <string name="staff_accounts_reason_optional_label">هۆکار (ئاڵۆز)</string>
     <string name="staff_accounts_search_clear">پاککردنەوەی گەڕان</string>
+    <string name="staff_accounts_search_cut">خەڵکی زیاتر دەگونجێن: گەڕانەکە تەسک بکەرەوە</string>
     <string name="staff_accounts_search_placeholder">گەڕان</string>
     <string name="staff_accounts_seller_buyers">تەنها کڕیاران</string>
     <string name="staff_accounts_seller_chip">فرۆشیار</string>

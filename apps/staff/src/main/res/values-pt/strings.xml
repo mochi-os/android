@@ -21,6 +21,7 @@
     <string name="staff_accounts_reason_label">Motivo</string>
     <string name="staff_accounts_reason_optional_label">Motivo (opcional)</string>
     <string name="staff_accounts_search_clear">Limpar pesquisa</string>
+    <string name="staff_accounts_search_cut">Há mais pessoas correspondentes: restrinja a pesquisa</string>
     <string name="staff_accounts_search_placeholder">Pesquisar</string>
     <string name="staff_accounts_seller_buyers">Apenas compradores</string>
     <string name="staff_accounts_seller_chip">Vendedor</string>

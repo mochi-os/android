@@ -19,6 +19,7 @@
     <string name="staff_accounts_notes_label">കുറിപ്പുകൾ</string>
     <string name="staff_accounts_reason_label">കാരണം</string>
     <string name="staff_accounts_search_clear">തിരയൽ മായ്ക്കുക</string>
+    <string name="staff_accounts_search_cut">കൂടുതൽ ആളുകൾ പൊരുത്തപ്പെടുന്നു: തിരയൽ ചുരുക്കുക</string>
     <string name="staff_accounts_search_placeholder">തിരയുക</string>
     <string name="staff_accounts_seller_buyers">വാങ്ങുന്നവർക്ക് മാത്രം</string>
     <string name="staff_accounts_seller_chip">വിൽപ്പനക്കാരൻ</string>

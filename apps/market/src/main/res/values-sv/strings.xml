@@ -640,7 +640,7 @@
     <string name="market_listing_detail_buy_now_price">Köp nu — %1$s</string>
     <string name="market_listing_detail_manage_subscription">Hantera prenumeration</string>
     <string name="market_listing_detail_view_order">Visa din beställning</string>
-    <string name="market_listing_held_title">Denna annons är pausad i väntan på granskning</string>
+    <string name="market_listing_held_title">Denna annons är kvarhållen i väntan på granskning</string>
     <string name="market_listing_rejected_title">Denna annons avvisades</string>
     <string name="market_listing_untitled">Annons utan titel</string>
     <string name="market_listings_status_held">Hållen för granskning</string>

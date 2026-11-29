@@ -19,6 +19,7 @@
     <string name="staff_accounts_notes_label">ບັນທຶກ</string>
     <string name="staff_accounts_reason_label">ເຫດຜົນ</string>
     <string name="staff_accounts_search_clear">ລ້າງການຄົ້ນຫາ</string>
+    <string name="staff_accounts_search_cut">ມີຄົນທີ່ກົງກັນອີກ: ຈຳກັດການຄົ້ນຫາໃຫ້ແຄບລົງ</string>
     <string name="staff_accounts_search_placeholder">ຄົ້ນຫາ</string>
     <string name="staff_accounts_seller_buyers">ຜູ້ຊື້ເທົ່ານັ້ນ</string>
     <string name="staff_accounts_seller_chip">ຜູ້ຂາຍ</string>

@@ -284,8 +284,8 @@
     <string name="market_report_reason_inappropriate">Eusi henteu pantes</string>
     <string name="market_report_reason_misleading">Pedaran nu nyasabkeun</string>
     <string name="market_report_reason_other">Séjén</string>
-    <string name="market_report_reason_prohibited">Item dilarang atawa illegal</string>
-    <string name="market_report_reason_spam">Spam atawa scam</string>
+    <string name="market_report_reason_prohibited">Barang anu dilarang atawa ngalanggar hukum</string>
+    <string name="market_report_reason_spam">Spam atawa panipuan</string>
     <string name="market_reviews_empty_received_title">Tacan aya ulasan</string>
     <string name="market_reviews_response_label">Walon</string>
     <string name="market_reviews_response_submit">Kirim réspon</string>

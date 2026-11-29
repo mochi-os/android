@@ -21,6 +21,7 @@
     <string name="staff_accounts_reason_label">Αιτία</string>
     <string name="staff_accounts_reason_optional_label">Αιτία (προαιρετικό)</string>
     <string name="staff_accounts_search_clear">Εκκαθάριση αναζήτησης</string>
+    <string name="staff_accounts_search_cut">Ταιριάζουν περισσότερα άτομα: περιορίστε την αναζήτηση</string>
     <string name="staff_accounts_search_placeholder">Αναζήτηση</string>
     <string name="staff_accounts_seller_buyers">Μόνο αγοραστές</string>
     <string name="staff_accounts_seller_chip">Πωλητής</string>

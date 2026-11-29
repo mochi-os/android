@@ -21,6 +21,7 @@
     <string name="staff_accounts_reason_label">Arsyeja</string>
     <string name="staff_accounts_reason_optional_label">Arsyeja (opsionale)</string>
     <string name="staff_accounts_search_clear">Pastro kërkimin</string>
+    <string name="staff_accounts_search_cut">Përputhen më shumë persona: ngushtoni kërkimin</string>
     <string name="staff_accounts_search_placeholder">Kërko</string>
     <string name="staff_accounts_seller_buyers">Vetëm blerësit</string>
     <string name="staff_accounts_seller_chip">Shitësi</string>

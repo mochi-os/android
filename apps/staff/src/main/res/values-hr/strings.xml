@@ -21,6 +21,7 @@
     <string name="staff_accounts_reason_label">Razlog</string>
     <string name="staff_accounts_reason_optional_label">Razlog (neobavezno)</string>
     <string name="staff_accounts_search_clear">Očisti pretragu</string>
+    <string name="staff_accounts_search_cut">Odgovara još osoba: suzite pretraživanje</string>
     <string name="staff_accounts_search_placeholder">Pretraži</string>
     <string name="staff_accounts_seller_buyers">Samo kupci</string>
     <string name="staff_accounts_seller_chip">Prodavač</string>

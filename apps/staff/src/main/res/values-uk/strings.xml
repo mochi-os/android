@@ -21,6 +21,7 @@
     <string name="staff_accounts_reason_label">Причина</string>
     <string name="staff_accounts_reason_optional_label">Причина (необов\'язково)</string>
     <string name="staff_accounts_search_clear">Очистити пошук</string>
+    <string name="staff_accounts_search_cut">Збігається більше людей: уточніть пошук</string>
     <string name="staff_accounts_search_placeholder">Пошук</string>
     <string name="staff_accounts_seller_buyers">Лише покупці</string>
     <string name="staff_accounts_seller_chip">Продавець</string>

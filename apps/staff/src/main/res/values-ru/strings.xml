@@ -21,6 +21,7 @@
     <string name="staff_accounts_reason_label">Причина</string>
     <string name="staff_accounts_reason_optional_label">Причина (необязательно)</string>
     <string name="staff_accounts_search_clear">Очистить поиск</string>
+    <string name="staff_accounts_search_cut">Совпадает больше людей: уточните поиск</string>
     <string name="staff_accounts_search_placeholder">Поиск</string>
     <string name="staff_accounts_seller_buyers">Только покупатели</string>
     <string name="staff_accounts_seller_chip">Продавец</string>

@@ -21,6 +21,7 @@
     <string name="staff_accounts_reason_label">Alasan</string>
     <string name="staff_accounts_reason_optional_label">Alasan (opsional)</string>
     <string name="staff_accounts_search_clear">Bersihkan pencarian</string>
+    <string name="staff_accounts_search_cut">Lebih banyak orang yang cocok: persempit pencarian</string>
     <string name="staff_accounts_search_placeholder">Cari</string>
     <string name="staff_accounts_seller_buyers">Khusus pembeli</string>
     <string name="staff_accounts_seller_chip">Penjual</string>

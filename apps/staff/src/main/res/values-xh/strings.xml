@@ -18,6 +18,7 @@
     <string name="staff_accounts_notes_label">Amanqaku</string>
     <string name="staff_accounts_reason_label">Isizathu</string>
     <string name="staff_accounts_search_clear">Cima ukukhangela</string>
+    <string name="staff_accounts_search_cut">Bakhona abantu abaninzi abahambelanayo: nciphisa ukhangelo</string>
     <string name="staff_accounts_search_placeholder">Khangela</string>
     <string name="staff_accounts_seller_buyers">Abathengi kuphela</string>
     <string name="staff_accounts_seller_chip">Umthengisi</string>

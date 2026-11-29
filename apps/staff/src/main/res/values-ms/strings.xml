@@ -21,6 +21,7 @@
     <string name="staff_accounts_reason_label">Sebab</string>
     <string name="staff_accounts_reason_optional_label">Sebab (pilihan)</string>
     <string name="staff_accounts_search_clear">Kosongkan carian</string>
+    <string name="staff_accounts_search_cut">Lebih ramai orang sepadan: kecilkan carian</string>
     <string name="staff_accounts_search_placeholder">Cari</string>
     <string name="staff_accounts_seller_buyers">Pembeli sahaja</string>
     <string name="staff_accounts_seller_chip">Penjual</string>

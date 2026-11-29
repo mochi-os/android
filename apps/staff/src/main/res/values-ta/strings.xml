@@ -19,6 +19,7 @@
     <string name="staff_accounts_notes_label">குறிப்புகள்</string>
     <string name="staff_accounts_reason_label">காரணம்</string>
     <string name="staff_accounts_search_clear">தேடலை அழி</string>
+    <string name="staff_accounts_search_cut">மேலும் பலர் பொருந்துகின்றனர்: தேடலைக் குறுக்குங்கள்</string>
     <string name="staff_accounts_search_placeholder">தேடு</string>
     <string name="staff_accounts_seller_buyers">வாங்குபவர்கள் மட்டும்</string>
     <string name="staff_accounts_seller_chip">விற்பனையாளர்</string>

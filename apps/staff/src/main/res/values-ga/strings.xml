@@ -21,6 +21,7 @@
     <string name="staff_accounts_reason_label">Cúis</string>
     <string name="staff_accounts_reason_optional_label">Cúis (roghnach)</string>
     <string name="staff_accounts_search_clear">Glan cuardach</string>
+    <string name="staff_accounts_search_cut">Tá níos mó daoine ag teacht leis: cúngaigh an cuardach</string>
     <string name="staff_accounts_search_placeholder">Cuardach</string>
     <string name="staff_accounts_seller_buyers">Ceannaitheoirí amháin</string>
     <string name="staff_accounts_seller_chip">Díoltóir</string>

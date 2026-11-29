@@ -21,6 +21,7 @@
     <string name="staff_accounts_reason_label">Причина</string>
     <string name="staff_accounts_reason_optional_label">Причина (опционално)</string>
     <string name="staff_accounts_search_clear">Исчисти пребарување</string>
+    <string name="staff_accounts_search_cut">Се совпаѓаат уште луѓе: стеснете го пребарувањето</string>
     <string name="staff_accounts_search_placeholder">Барај</string>
     <string name="staff_accounts_seller_buyers">Само купувачи</string>
     <string name="staff_accounts_seller_chip">Продавач</string>

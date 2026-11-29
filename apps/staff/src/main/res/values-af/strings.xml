@@ -21,6 +21,7 @@
     <string name="staff_accounts_reason_label">Rede</string>
     <string name="staff_accounts_reason_optional_label">Rede (opsioneel)</string>
     <string name="staff_accounts_search_clear">Maak soektog skoon</string>
+    <string name="staff_accounts_search_cut">Meer mense pas: verfyn die soektog</string>
     <string name="staff_accounts_search_placeholder">Soek</string>
     <string name="staff_accounts_seller_buyers">Slegs kopers</string>
     <string name="staff_accounts_seller_chip">Verkoper</string>

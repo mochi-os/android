@@ -246,7 +246,7 @@
     <string name="market_report_reason_inappropriate">不当内容</string>
     <string name="market_report_reason_misleading">描述误导</string>
     <string name="market_report_reason_other">其他</string>
-    <string name="market_report_reason_spam">垃圾或诈骗</string>
+    <string name="market_report_reason_spam">垃圾信息或诈骗</string>
     <string name="market_reviews_empty_received_title">暂无评价</string>
     <string name="market_reviews_response_submit">提交回应</string>
     <string name="market_reviews_tab_received">已收到</string>
@@ -640,7 +640,7 @@
     <string name="market_listing_detail_buy_now_price">立即购买 — %1$s</string>
     <string name="market_listing_detail_manage_subscription">管理订阅</string>
     <string name="market_listing_detail_view_order">查看您的订单</string>
-    <string name="market_listing_held_title">此商品已暂停，等待审核</string>
+    <string name="market_listing_held_title">此商品已扣留，等待审核</string>
     <string name="market_listing_rejected_title">此商品已被拒绝</string>
     <string name="market_listing_untitled">无标题商品</string>
     <string name="market_listings_status_held">等待审核</string>

@@ -21,6 +21,7 @@
     <string name="staff_accounts_reason_label">เหตุผล</string>
     <string name="staff_accounts_reason_optional_label">เหตุผล (ไม่บังคับ)</string>
     <string name="staff_accounts_search_clear">ล้างการค้นหา</string>
+    <string name="staff_accounts_search_cut">มีคนที่ตรงกันอีก: จำกัดการค้นหาให้แคบลง</string>
     <string name="staff_accounts_search_placeholder">ค้นหา</string>
     <string name="staff_accounts_seller_buyers">ผู้ซื้อเท่านั้น</string>
     <string name="staff_accounts_seller_chip">ผู้ขาย</string>
@@ -196,7 +197,7 @@
     <string name="staff_disputes_any_status">สถานะทั้งหมด</string>
     <string name="staff_disputes_cancel">ยกเลิก</string>
     <string name="staff_disputes_close">ปิด</string>
-    <string name="staff_disputes_dialog_title_chargeback">การปฏิเสธการชำระเงิน: %1$s</string>
+    <string name="staff_disputes_dialog_title_chargeback">การเรียกเงินคืน: %1$s</string>
     <string name="staff_disputes_dialog_title_review">ตรวจสอบข้อพิพาท</string>
     <string name="staff_disputes_dialog_title_view">ดูข้อโต้แย้ง</string>
     <string name="staff_disputes_empty">ไม่มีข้อพิพาท</string>

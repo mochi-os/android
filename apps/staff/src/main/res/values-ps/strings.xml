@@ -18,6 +18,7 @@
     <string name="staff_accounts_notes_label">یادښتونه</string>
     <string name="staff_accounts_reason_label">دلیل</string>
     <string name="staff_accounts_search_clear">لټون پاک کړئ</string>
+    <string name="staff_accounts_search_cut">نور خلک سمون لري: لټون محدود کړئ</string>
     <string name="staff_accounts_search_placeholder">لټون</string>
     <string name="staff_accounts_seller_buyers">یوازې پیرودونکي</string>
     <string name="staff_accounts_seller_chip">خرڅوونکی</string>

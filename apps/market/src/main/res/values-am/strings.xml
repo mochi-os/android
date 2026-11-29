@@ -639,7 +639,7 @@
     <string name="market_listing_detail_buy_now_price">አሁን ግዛ — %1$s</string>
     <string name="market_listing_detail_manage_subscription">ምዝገባን ያስተዳድሩ</string>
     <string name="market_listing_detail_view_order">ትዕዛዝዎን ይመልከቱ</string>
-    <string name="market_listing_held_title">ይህ ዝርዝር ግምገማ በመጠበቅ ላይ ታግዷል</string>
+    <string name="market_listing_held_title">ይህ ዝርዝር ግምገማ እስኪደረግ ድረስ በማቆያ ላይ ነው</string>
     <string name="market_listing_rejected_title">ይህ ዝርዝር ውድቅ ተደርጓል</string>
     <string name="market_listing_untitled">ርዕስ የለሽ ዝርዝር</string>
     <string name="market_listings_status_held">ለግምገማ ተይዟል</string>

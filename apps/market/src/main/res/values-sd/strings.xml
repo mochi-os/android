@@ -640,10 +640,10 @@
     <string name="market_listing_detail_buy_now_price">هاڻي خريد ڪريو — %1$s</string>
     <string name="market_listing_detail_manage_subscription">سبسڪرپشن منظم ڪريو</string>
     <string name="market_listing_detail_view_order">پنھنجو آرڊر ڏسو</string>
-    <string name="market_listing_held_title">هي لسٽنگ جائزي تائين روڪيل آهي</string>
+    <string name="market_listing_held_title">هي لسٽنگ جائزي تائين هولڊ تي آهي</string>
     <string name="market_listing_rejected_title">هي لسٽنگ رد ڪئي وئي</string>
     <string name="market_listing_untitled">بي عنوان لسٽ</string>
-    <string name="market_listings_status_held">جائزي لاءِ روڪيل</string>
+    <string name="market_listings_status_held">جائزي لاءِ هولڊ تي</string>
     <string name="market_refund_dialog_amount_remaining">%1$s جي پوري باقي رقم واپس ڪرڻ لاءِ خالي ڇڏيو.</string>
     <string name="market_fee_preview_auction">Mochi آخري کٽيندڙ بِڊ جو %1$s%% وٺي ٿو. Stripe پراسيسنگ فيس باقي رقم مان نڪرنديون آهن.</string>
     <string name="market_fee_preview_sale">Mochi هر وڪري جو %1$s%% وٺي ٿو. Stripe پراسيسنگ فيس باقي رقم مان نڪرنديون آهن.</string>
@@ -707,7 +707,7 @@
     <string name="market_audit_appeal_denied">اپيل رد</string>
     <string name="market_audit_appeal_upheld">اپيل برقرار</string>
     <string name="market_audit_moderation_approved">منظور ٿيل</string>
-    <string name="market_audit_moderation_hold">جائزي لاءِ روڪيل</string>
+    <string name="market_audit_moderation_hold">جائزي لاءِ هولڊ تي</string>
     <string name="market_audit_moderation_rejected">رد ٿيل</string>
     <string name="market_audit_reason_checkout_expired">چيڪ آئوٽ جي ميعاد ختم</string>
     <string name="market_audit_reason_deauthorized">Stripe جي رسائي منسوخ ٿي وئي</string>

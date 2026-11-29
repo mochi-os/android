@@ -21,6 +21,7 @@
     <string name="staff_accounts_reason_label">Grund</string>
     <string name="staff_accounts_reason_optional_label">Grund (optional)</string>
     <string name="staff_accounts_search_clear">Suche leeren</string>
+    <string name="staff_accounts_search_cut">Weitere Personen passen: Grenze die Suche ein</string>
     <string name="staff_accounts_search_placeholder">Suchen</string>
     <string name="staff_accounts_seller_buyers">Nur Käufer</string>
     <string name="staff_accounts_seller_chip">Verkäufer</string>

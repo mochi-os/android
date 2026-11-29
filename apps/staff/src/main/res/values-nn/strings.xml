@@ -21,6 +21,7 @@
     <string name="staff_accounts_reason_label">Grunn</string>
     <string name="staff_accounts_reason_optional_label">Grunn (valfritt)</string>
     <string name="staff_accounts_search_clear">Tøm søk</string>
+    <string name="staff_accounts_search_cut">Fleire personar passar: snevra inn søket</string>
     <string name="staff_accounts_search_placeholder">Søk</string>
     <string name="staff_accounts_seller_buyers">Berre kjøparar</string>
     <string name="staff_accounts_seller_chip">Seljar</string>

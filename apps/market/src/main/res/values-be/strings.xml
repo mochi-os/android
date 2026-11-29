@@ -643,7 +643,7 @@
     <string name="market_listing_detail_buy_now_price">Купіць зараз — %1$s</string>
     <string name="market_listing_detail_manage_subscription">Кіраваць падпіскай</string>
     <string name="market_listing_detail_view_order">Паглядзець свой заказ</string>
-    <string name="market_listing_held_title">Гэтая аб\'ява прыпынена да праверкі</string>
+    <string name="market_listing_held_title">Гэтая аб\'ява затрымана да праверкі</string>
     <string name="market_listing_rejected_title">Гэтая аб\'ява адхілена</string>
     <string name="market_listing_untitled">Аб\'ява без назвы</string>
     <string name="market_listings_status_held">На разглядзе</string>

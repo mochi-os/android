@@ -640,7 +640,7 @@
     <string name="market_listing_detail_buy_now_price">ယခု ဝယ်ပါ — %1$s</string>
     <string name="market_listing_detail_manage_subscription">စာရင်းသွင်းမှု စီမံရန်</string>
     <string name="market_listing_detail_view_order">သင်၏ အမှာစာ ကြည့်ရှုမည်</string>
-    <string name="market_listing_held_title">ဤစာရင်းကို ပြန်လည်သုံးသပ်ရန် ဆိုင်းငံ့ထားသည်</string>
+    <string name="market_listing_held_title">ဤစာရင်းကို ပြန်လည်သုံးသပ်ရန် ထိန်းထားသည်</string>
     <string name="market_listing_rejected_title">ဤစာရင်းကို ငြင်းပယ်ခဲ့သည်</string>
     <string name="market_listing_untitled">ခေါင်းစဉ်မရှိသော စာရင်းသွင်းပစ္စည်း</string>
     <string name="market_listings_status_held">သုံးသပ်ရန် ကိုင်ထား</string>

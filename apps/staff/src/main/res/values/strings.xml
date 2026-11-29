@@ -20,6 +20,7 @@
     <string name="staff_accounts_reason_label">Reason</string>
     <string name="staff_accounts_reason_optional_label">Reason (optional)</string>
     <string name="staff_accounts_search_clear">Clear search</string>
+    <string name="staff_accounts_search_cut">More people match: narrow the search</string>
     <string name="staff_accounts_search_placeholder">Search</string>
     <string name="staff_accounts_seller_buyers">Buyers only</string>
     <string name="staff_accounts_seller_chip">Seller</string>

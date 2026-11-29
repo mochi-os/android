@@ -18,6 +18,7 @@
     <string name="staff_accounts_notes_label">Amanothi</string>
     <string name="staff_accounts_reason_label">Isizathu</string>
     <string name="staff_accounts_search_clear">Sula usesho</string>
+    <string name="staff_accounts_search_cut">Baningi abantu abafanayo: nciphisa usesho</string>
     <string name="staff_accounts_search_placeholder">Sesha</string>
     <string name="staff_accounts_seller_buyers">Abathengi kuphela</string>
     <string name="staff_accounts_seller_chip">Umthengisi</string>

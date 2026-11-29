@@ -644,10 +644,10 @@
     <string name="market_listing_detail_buy_now_price">Kup teraz — %1$s</string>
     <string name="market_listing_detail_manage_subscription">Zarządzaj subskrypcją</string>
     <string name="market_listing_detail_view_order">Zobacz swoje zamówienie</string>
-    <string name="market_listing_held_title">Ta oferta jest wstrzymana do czasu weryfikacji</string>
+    <string name="market_listing_held_title">Ta oferta jest zatrzymana do czasu weryfikacji</string>
     <string name="market_listing_rejected_title">Ta oferta została odrzucona</string>
     <string name="market_listing_untitled">Ogłoszenie bez tytułu</string>
-    <string name="market_listings_status_held">Wstrzymane do weryfikacji</string>
+    <string name="market_listings_status_held">Zatrzymane do weryfikacji</string>
     <string name="market_refund_dialog_amount_remaining">Pozostaw puste, aby zwrócić pełną pozostałą kwotę %1$s.</string>
     <string name="market_fee_preview_auction">Mochi pobiera %1$s%% z ostatecznej oferty wygrywającej. Opłaty za przetwarzanie Stripe są odejmowane od reszty.</string>
     <string name="market_fee_preview_sale">Mochi pobiera %1$s%% z każdej sprzedaży. Opłaty za przetwarzanie Stripe są odejmowane od reszty.</string>
@@ -721,7 +721,7 @@
     <string name="market_audit_appeal_denied">Odwołanie odrzucone</string>
     <string name="market_audit_appeal_upheld">Odwołanie utrzymane</string>
     <string name="market_audit_moderation_approved">Zatwierdzone</string>
-    <string name="market_audit_moderation_hold">Wstrzymane do weryfikacji</string>
+    <string name="market_audit_moderation_hold">Zatrzymane do weryfikacji</string>
     <string name="market_audit_moderation_rejected">Odrzucono</string>
     <string name="market_audit_reason_checkout_expired">Zamówienie wygasło</string>
     <string name="market_audit_reason_deauthorized">Dostęp do Stripe odwołany</string>

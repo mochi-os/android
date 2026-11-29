@@ -86,6 +86,7 @@
     <string name="staff_dashboard_tab_listings">刊登</string>
     <string name="staff_sidebar_listings">刊登</string>
     <string name="staff_accounts_search_clear">清除搜尋</string>
+    <string name="staff_accounts_search_cut">仲有更多人符合：請收窄搜尋範圍</string>
     <string name="staff_accounts_status_suspended">已暫停</string>
     <string name="staff_audit_title">歷史</string>
     <string name="staff_categories_dialog_creating">建立緊…</string>

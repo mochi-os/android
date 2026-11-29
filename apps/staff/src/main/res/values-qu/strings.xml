@@ -17,6 +17,7 @@
     <string name="staff_accounts_notes_label">Notakuna</string>
     <string name="staff_accounts_reason_label">Imarayku</string>
     <string name="staff_accounts_search_clear">Maskayta pichay</string>
+    <string name="staff_accounts_search_cut">Astawan runakuna tupanku: maskayta pisiyachiy</string>
     <string name="staff_accounts_search_placeholder">Maskay</string>
     <string name="staff_accounts_seller_buyers">Rantiqkunallam</string>
     <string name="staff_accounts_seller_chip">Qhatuq</string>
@@ -281,7 +282,7 @@
     <string name="staff_reports_reason_inappropriate">Mana hina contenido</string>
     <string name="staff_reports_reason_misleading">Pantachiq willariy</string>
     <string name="staff_reports_reason_other">Huk</string>
-    <string name="staff_reports_reason_prohibited">Hark\'asqa utaq ilegal item</string>
+    <string name="staff_reports_reason_prohibited">Hark\'asqa utaq mana kamachiman hina imakuna</string>
     <string name="staff_reports_reason_spam">Spam utaq llullakuy</string>
     <string name="staff_reports_status_actioned">Ruwasqa</string>
     <string name="staff_reports_status_dismissed">Mana kasusqa</string>

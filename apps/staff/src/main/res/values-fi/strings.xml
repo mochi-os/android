@@ -21,6 +21,7 @@
     <string name="staff_accounts_reason_label">Syy</string>
     <string name="staff_accounts_reason_optional_label">Syy (valinnainen)</string>
     <string name="staff_accounts_search_clear">Tyhjennä haku</string>
+    <string name="staff_accounts_search_cut">Useampi henkilö täsmää: tarkenna hakua</string>
     <string name="staff_accounts_search_placeholder">Haku</string>
     <string name="staff_accounts_seller_buyers">Vain ostajat</string>
     <string name="staff_accounts_seller_chip">Myyjä</string>
