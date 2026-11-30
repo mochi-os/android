@@ -410,4 +410,5 @@
     <string name="view_list_sorted_ascending">դասավորված աճման կարգով</string>
     <string name="view_list_sorted_descending">դասավորված նվազման կարգով</string>
     <string name="notification_channel_settings">Կարգավորումների ծանուցումներ</string>
+    <string name="error_passkey_site">Այս սերվերը խնդրեց մեկ այլ կայքի անցաբանալի</string>
 </resources>

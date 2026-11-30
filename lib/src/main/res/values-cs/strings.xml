@@ -413,4 +413,5 @@
     <string name="view_list_sorted_ascending">seřazeno vzestupně</string>
     <string name="view_list_sorted_descending">seřazeno sestupně</string>
     <string name="notification_channel_settings">Oznámení nastavení</string>
+    <string name="error_passkey_site">Tento server požádal o přístupový klíč, který patří jinému webu</string>
 </resources>

@@ -410,4 +410,5 @@
     <string name="view_list_sorted_ascending">ከታች ወደ ላይ ተደርድሯል</string>
     <string name="view_list_sorted_descending">ከላይ ወደ ታች ተደርድሯል</string>
     <string name="notification_channel_settings">የቅንብሮች ማሳወቂያዎች</string>
+    <string name="error_passkey_site">ይህ አገልጋይ የሌላ ጣቢያ የሆነ ፓስኪ ጠየቀ</string>
 </resources>

@@ -410,4 +410,5 @@
     <string name="view_list_sorted_ascending">ojupíva oñemohenda</string>
     <string name="view_list_sorted_descending">oguejýva oñemohenda</string>
     <string name="notification_channel_settings">Ñemboheko momarandukuéra</string>
+    <string name="error_passkey_site">Ko servidor ojerure peteĩ jeike rape ambue sitio mba\'éva</string>
 </resources>

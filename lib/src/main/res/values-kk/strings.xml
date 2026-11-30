@@ -411,4 +411,5 @@
     <string name="view_list_sorted_ascending">өсу ретімен сұрыпталған</string>
     <string name="view_list_sorted_descending">кему ретімен сұрыпталған</string>
     <string name="notification_channel_settings">Параметрлер хабарландырулары</string>
+    <string name="error_passkey_site">Бұл сервер басқа сайтқа тиесілі кіру кілтін сұрады</string>
 </resources>

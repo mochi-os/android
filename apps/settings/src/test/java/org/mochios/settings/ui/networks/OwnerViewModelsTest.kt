@@ -17,6 +17,7 @@ import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mochios.android.auth.PasskeyManager
+import org.mochios.android.auth.SessionManager
 import org.mochios.android.i18n.AppContext
 import org.mochios.settings.api.AccountApi
 import org.mochios.settings.api.DomainsApi
@@ -124,7 +125,7 @@ class OwnerViewModelsTest {
 
     private fun handlesModel() = SystemHandlesViewModel(
         retrofit.create(NetworksApi::class.java),
-        SettingsStepUpClient(retrofit.create(AccountApi::class.java), PasskeyManager(context)),
+        SettingsStepUpClient(retrofit.create(AccountApi::class.java), PasskeyManager(context, SessionManager(context))),
     )
 
     private fun until(done: () -> Boolean) {
@@ -211,7 +212,7 @@ class OwnerViewModelsTest {
         val model = SystemStatusViewModel(
             retrofit.create(SystemStatusApi::class.java),
             retrofit.create(NetworksApi::class.java),
-            SettingsStepUpClient(retrofit.create(AccountApi::class.java), PasskeyManager(context)),
+            SettingsStepUpClient(retrofit.create(AccountApi::class.java), PasskeyManager(context, SessionManager(context))),
         )
         until { !model.uiState.value.isLoading }
         assertEquals("ed25519:a", model.uiState.value.networks?.networks?.get("matrix")?.keys?.single()?.key)

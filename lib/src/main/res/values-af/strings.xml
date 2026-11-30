@@ -412,4 +412,5 @@
     <string name="view_list_sorted_ascending">oplopend gesorteer</string>
     <string name="view_list_sorted_descending">aflopend gesorteer</string>
     <string name="notification_channel_settings">Instellingskennisgewings</string>
+    <string name="error_passkey_site">Hierdie bediener het gevra vir \'n toegangsleutel wat aan \'n ander werf behoort</string>
 </resources>

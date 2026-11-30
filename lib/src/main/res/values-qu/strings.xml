@@ -410,4 +410,5 @@
     <string name="view_list_sorted_ascending">wicharispa ordenasqa</string>
     <string name="view_list_sorted_descending">uraykuspa ordenasqa</string>
     <string name="notification_channel_settings">Wakichiykuna willaykuna</string>
+    <string name="error_passkey_site">Kay servidorqa huk sitiopa yaykuna llaventa mañakurqa</string>
 </resources>

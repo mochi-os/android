@@ -412,4 +412,5 @@
     <string name="view_list_sorted_ascending">sortat crescător</string>
     <string name="view_list_sorted_descending">sortat descrescător</string>
     <string name="notification_channel_settings">Notificări din Setări</string>
+    <string name="error_passkey_site">Acest server a cerut o cheie de acces care aparține altui site</string>
 </resources>

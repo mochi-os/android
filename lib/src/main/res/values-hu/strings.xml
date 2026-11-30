@@ -410,4 +410,5 @@
     <string name="view_list_sorted_ascending">növekvő sorrendben</string>
     <string name="view_list_sorted_descending">csökkenő sorrendben</string>
     <string name="notification_channel_settings">Beállítások értesítései</string>
+    <string name="error_passkey_site">Ez a szerver egy másik webhelyhez tartozó hozzáférési kulcsot kért</string>
 </resources>

@@ -414,4 +414,5 @@
     <string name="view_list_sorted_ascending">адсартавана па ўзрастанні</string>
     <string name="view_list_sorted_descending">адсартавана па ўбыванні</string>
     <string name="notification_channel_settings">Апавяшчэнні налад</string>
+    <string name="error_passkey_site">Гэты сервер запытаў ключ доступу, які належыць іншаму сайту</string>
 </resources>

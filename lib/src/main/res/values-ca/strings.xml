@@ -412,4 +412,5 @@
     <string name="view_list_sorted_ascending">ordenat ascendentment</string>
     <string name="view_list_sorted_descending">ordenat descendentment</string>
     <string name="notification_channel_settings">Notificacions de Configuració</string>
+    <string name="error_passkey_site">Aquest servidor ha demanat una clau d\'accés que pertany a un altre lloc</string>
 </resources>

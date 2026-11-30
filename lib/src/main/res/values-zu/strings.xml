@@ -410,4 +410,5 @@
     <string name="view_list_sorted_ascending">kuhlungwe ngokukhuphuka</string>
     <string name="view_list_sorted_descending">kuhlungwe ngokwehla</string>
     <string name="notification_channel_settings">Izaziso zezilungiselelo</string>
+    <string name="error_passkey_site">Le seva icele ukhiye wokungena wesinye isayithi</string>
 </resources>

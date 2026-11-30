@@ -412,4 +412,5 @@
     <string name="view_list_sorted_ascending">sorteret stigende</string>
     <string name="view_list_sorted_descending">sorteret faldende</string>
     <string name="notification_channel_settings">Indstillingsnotifikationer</string>
+    <string name="error_passkey_site">Denne server bad om en adgangsnøgle, der tilhører et andet websted</string>
 </resources>

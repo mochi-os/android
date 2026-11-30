@@ -410,4 +410,5 @@
     <string name="view_list_sorted_ascending">бо тартиби афзоиш мураттаб шуд</string>
     <string name="view_list_sorted_descending">бо тартиби камшавӣ мураттаб шуд</string>
     <string name="notification_channel_settings">Огоҳиҳои танзимот</string>
+    <string name="error_passkey_site">Ин сервер калиди дастрасиеро дархост кард, ки ба сайти дигар тааллуқ дорад</string>
 </resources>

@@ -22,6 +22,7 @@ import org.junit.runner.RunWith
 import org.mochios.android.api.MochiError
 import org.mochios.android.auth.OAuthVerifyReturn
 import org.mochios.android.auth.PasskeyManager
+import org.mochios.android.auth.SessionManager
 import org.mochios.settings.api.AccountApi
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
@@ -81,7 +82,7 @@ class OAuthStepUpTest {
     private fun client(): SettingsStepUpClient {
         val api = Retrofit.Builder().baseUrl(server.url("/")).addConverterFactory(GsonConverterFactory.create()).build()
             .create(AccountApi::class.java)
-        return SettingsStepUpClient(api, PasskeyManager(context), returns)
+        return SettingsStepUpClient(api, PasskeyManager(context, SessionManager(context)), returns)
     }
 
     @Test

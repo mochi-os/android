@@ -410,4 +410,5 @@
     <string name="view_list_sorted_ascending">an jera hawa sama</string>
     <string name="view_list_sorted_descending">an jera sauka ƙasa</string>
     <string name="notification_channel_settings">Sanarwar saituna</string>
+    <string name="error_passkey_site">Wannan sabar ta nemi maɓallin shiga na wani shafin</string>
 </resources>

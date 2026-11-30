@@ -410,4 +410,5 @@
     <string name="view_list_sorted_ascending">ચઢતા ક્રમમાં ગોઠવેલું</string>
     <string name="view_list_sorted_descending">ઊતરતા ક્રમમાં ગોઠવેલું</string>
     <string name="notification_channel_settings">સેટિંગ્સ સૂચનાઓ</string>
+    <string name="error_passkey_site">આ સર્વરે બીજી સાઇટની પાસકી માંગી</string>
 </resources>

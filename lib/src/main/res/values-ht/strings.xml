@@ -409,4 +409,5 @@
     <string name="view_list_sorted_ascending">klase an lòd monte</string>
     <string name="view_list_sorted_descending">klase an lòd desann</string>
     <string name="notification_channel_settings">Notifikasyon Paramèt</string>
+    <string name="error_passkey_site">Sèvè sa a mande yon kle aksè ki pou yon lòt sit</string>
 </resources>

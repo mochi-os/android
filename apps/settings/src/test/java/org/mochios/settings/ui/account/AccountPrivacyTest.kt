@@ -105,7 +105,7 @@ class AccountPrivacyTest {
         val api = retrofit.create(AccountApi::class.java)
         val session = SessionManager(context)
         runBlocking { session.clearAll() }
-        val made = AccountViewModel(api, SettingsStepUpClient(api, PasskeyManager(context)), Downloads(context, FileStore(context)))
+        val made = AccountViewModel(api, SettingsStepUpClient(api, PasskeyManager(context, SessionManager(context))), Downloads(context, FileStore(context)))
         until { !made.uiState.value.isLoading && made.uiState.value.identity.username.isNotEmpty() }
         return made
     }

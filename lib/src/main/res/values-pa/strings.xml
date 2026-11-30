@@ -410,4 +410,5 @@
     <string name="view_list_sorted_ascending">ਵਧਦੇ ਕ੍ਰਮ ਵਿੱਚ ਛਾਂਟਿਆ</string>
     <string name="view_list_sorted_descending">ਘਟਦੇ ਕ੍ਰਮ ਵਿੱਚ ਛਾਂਟਿਆ</string>
     <string name="notification_channel_settings">ਸੈਟਿੰਗਾਂ ਦੀਆਂ ਸੂਚਨਾਵਾਂ</string>
+    <string name="error_passkey_site">ਇਸ ਸਰਵਰ ਨੇ ਕਿਸੇ ਹੋਰ ਸਾਈਟ ਦੀ ਪਾਸਕੀ ਮੰਗੀ</string>
 </resources>

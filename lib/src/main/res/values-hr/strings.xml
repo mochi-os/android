@@ -412,4 +412,5 @@
     <string name="view_list_sorted_ascending">sortirano uzlazno</string>
     <string name="view_list_sorted_descending">sortirano silazno</string>
     <string name="notification_channel_settings">Obavijesti postavki</string>
+    <string name="error_passkey_site">Ovaj poslužitelj zatražio je pristupni ključ koji pripada drugoj stranici</string>
 </resources>

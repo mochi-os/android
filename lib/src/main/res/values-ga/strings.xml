@@ -416,4 +416,5 @@
     <string name="view_list_sorted_ascending">sórtáilte go hardaitheach</string>
     <string name="view_list_sorted_descending">sórtáilte go híslitheach</string>
     <string name="notification_channel_settings">Fógraí Socruithe</string>
+    <string name="error_passkey_site">D\'iarr an freastalaí seo pasluiche a bhaineann le suíomh eile</string>
 </resources>

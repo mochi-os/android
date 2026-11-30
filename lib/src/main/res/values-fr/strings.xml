@@ -411,4 +411,5 @@
     <string name="view_list_sorted_ascending">tri croissant</string>
     <string name="view_list_sorted_descending">tri décroissant</string>
     <string name="notification_channel_settings">Notifications des Paramètres</string>
+    <string name="error_passkey_site">Ce serveur a demandé une clé d\'accès qui appartient à un autre site</string>
 </resources>

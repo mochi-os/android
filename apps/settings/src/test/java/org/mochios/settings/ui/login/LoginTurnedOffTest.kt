@@ -126,7 +126,7 @@ class LoginTurnedOffTest {
             .build()
         val api = retrofit.create(AccountApi::class.java)
         val auth = AuthRepository(retrofit.create(AuthApi::class.java), retrofit.create(TokenApi::class.java), session)
-        val made = LoginViewModel(api, PasskeyManager(context), auth, session, SettingsStepUpClient(api, PasskeyManager(context)))
+        val made = LoginViewModel(api, PasskeyManager(context, SessionManager(context)), auth, session, SettingsStepUpClient(api, PasskeyManager(context, SessionManager(context))))
         val model = ViewModelProvider(models, object : ViewModelProvider.Factory {
             @Suppress("UNCHECKED_CAST")
             override fun <T : ViewModel> create(modelClass: Class<T>): T = made as T

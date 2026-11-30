@@ -92,7 +92,7 @@ class ServerAddressTest {
             .build()
         val session = SessionManager(context)
         val repository = AuthRepository(retrofit.create(AuthApi::class.java), retrofit.create(TokenApi::class.java), session)
-        return AuthViewModel(repository, session, PasskeyManager(context))
+        return AuthViewModel(repository, session, PasskeyManager(context, SessionManager(context)))
     }
 
     /** Check the server at [url], and wait for the answer. */

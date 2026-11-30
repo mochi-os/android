@@ -410,4 +410,5 @@
     <string name="view_list_sorted_ascending">เรียงจากน้อยไปมาก</string>
     <string name="view_list_sorted_descending">เรียงจากมากไปน้อย</string>
     <string name="notification_channel_settings">การแจ้งเตือนการตั้งค่า</string>
+    <string name="error_passkey_site">เซิร์ฟเวอร์นี้ขอพาสคีย์ที่เป็นของเว็บไซต์อื่น</string>
 </resources>

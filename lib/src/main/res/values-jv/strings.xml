@@ -409,4 +409,5 @@
     <string name="view_list_sorted_ascending">diurutake munggah</string>
     <string name="view_list_sorted_descending">diurutake mudhun</string>
     <string name="notification_channel_settings">Notifikasi Setelan</string>
+    <string name="error_passkey_site">Server iki njaluk passkey sing kagungane situs liya</string>
 </resources>

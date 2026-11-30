@@ -412,4 +412,5 @@
     <string name="view_list_sorted_ascending">kārtots augošā secībā</string>
     <string name="view_list_sorted_descending">kārtots dilstošā secībā</string>
     <string name="notification_channel_settings">Iestatījumu paziņojumi</string>
+    <string name="error_passkey_site">Šis serveris pieprasīja piekļuves atslēgu, kas pieder citai vietnei</string>
 </resources>

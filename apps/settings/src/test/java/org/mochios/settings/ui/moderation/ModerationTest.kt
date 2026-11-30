@@ -21,6 +21,7 @@ import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mochios.android.auth.PasskeyManager
+import org.mochios.android.auth.SessionManager
 import org.mochios.android.i18n.AppContext
 import org.mochios.settings.api.AccountApi
 import org.mochios.settings.api.BlockedDomain
@@ -186,7 +187,7 @@ class ModerationTest {
 
     @Test
     fun `reports are read by state, dismissed, blocked by their server and suspended with the step-up's proof`() {
-        val model = SystemReportsViewModel(api, SettingsStepUpClient(retrofit.create(AccountApi::class.java), PasskeyManager(context)))
+        val model = SystemReportsViewModel(api, SettingsStepUpClient(retrofit.create(AccountApi::class.java), PasskeyManager(context, SessionManager(context))))
         until { !model.uiState.value.isLoading }
         assertEquals("Lobby", model.uiState.value.reports.single().room?.name)
         assertTrue(requests.any { it.first == "settings/-/system/reports/list?state=open" })
@@ -295,7 +296,7 @@ class ModerationTest {
         second = true
         val gate = java.util.concurrent.CountDownLatch(1)
         resolving = gate
-        val model = SystemReportsViewModel(api, SettingsStepUpClient(retrofit.create(AccountApi::class.java), PasskeyManager(context)))
+        val model = SystemReportsViewModel(api, SettingsStepUpClient(retrofit.create(AccountApi::class.java), PasskeyManager(context, SessionManager(context))))
         until { !model.uiState.value.isLoading }
         val (first, other) = model.uiState.value.reports
         model.dismiss(first)

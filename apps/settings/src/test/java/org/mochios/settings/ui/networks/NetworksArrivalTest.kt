@@ -100,7 +100,7 @@ class NetworksArrivalTest {
             .addConverterFactory(GsonConverterFactory.create())
             .build()
         val auth = AuthRepository(retrofit.create(AuthApi::class.java), retrofit.create(TokenApi::class.java), session)
-        val stepUp = SettingsStepUpClient(retrofit.create(AccountApi::class.java), PasskeyManager(context))
+        val stepUp = SettingsStepUpClient(retrofit.create(AccountApi::class.java), PasskeyManager(context, SessionManager(context)))
         val made = NetworksViewModel(retrofit.create(NetworksApi::class.java), session, auth, stepUp)
         val model = ViewModelProvider(models, object : ViewModelProvider.Factory {
             @Suppress("UNCHECKED_CAST")

@@ -419,4 +419,5 @@
     <string name="view_list_sorted_ascending">trefnwyd yn esgynnol</string>
     <string name="view_list_sorted_descending">trefnwyd yn ddisgynnol</string>
     <string name="notification_channel_settings">Hysbysiadau Gosodiadau</string>
+    <string name="error_passkey_site">Gofynnodd y gweinydd hwn am basallwedd sy\'n perthyn i wefan arall</string>
 </resources>

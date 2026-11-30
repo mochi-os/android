@@ -410,4 +410,5 @@
     <string name="view_list_sorted_ascending">artýan tertipde tertiplenen</string>
     <string name="view_list_sorted_descending">kemelýän tertipde tertiplenen</string>
     <string name="notification_channel_settings">Sazlamalar bildirişleri</string>
+    <string name="error_passkey_site">Bu serwer başga saýta degişli geçiş açaryny sorady</string>
 </resources>

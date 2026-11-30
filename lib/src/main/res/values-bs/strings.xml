@@ -412,4 +412,5 @@
     <string name="view_list_sorted_ascending">sortirano rastuće</string>
     <string name="view_list_sorted_descending">sortirano opadajuće</string>
     <string name="notification_channel_settings">Obavještenja postavki</string>
+    <string name="error_passkey_site">Ovaj server je zatražio pristupni ključ koji pripada drugoj stranici</string>
 </resources>

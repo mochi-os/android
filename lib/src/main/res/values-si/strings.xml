@@ -410,4 +410,5 @@
     <string name="view_list_sorted_ascending">ආරෝහණ ලෙස වර්ග කර ඇත</string>
     <string name="view_list_sorted_descending">අවරෝහණ ලෙස වර්ග කර ඇත</string>
     <string name="notification_channel_settings">සැකසුම් දැනුම්දීම්</string>
+    <string name="error_passkey_site">මෙම සේවාදායකය වෙනත් අඩවියකට අයත් මුරයතුරක් ඉල්ලුවේය</string>
 </resources>

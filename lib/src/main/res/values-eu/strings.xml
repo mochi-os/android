@@ -410,4 +410,5 @@
     <string name="view_list_sorted_ascending">goranzko ordenan</string>
     <string name="view_list_sorted_descending">beheranzko ordenan</string>
     <string name="notification_channel_settings">Ezarpenen jakinarazpenak</string>
+    <string name="error_passkey_site">Zerbitzari honek beste gune bati dagokion sarbide-gako bat eskatu du</string>
 </resources>

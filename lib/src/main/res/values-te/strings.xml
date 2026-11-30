@@ -410,4 +410,5 @@
     <string name="view_list_sorted_ascending">ఆరోహణ క్రమంలో అమర్చబడింది</string>
     <string name="view_list_sorted_descending">అవరోహణ క్రమంలో అమర్చబడింది</string>
     <string name="notification_channel_settings">సెట్టింగ్‌ల నోటిఫికేషన్‌లు</string>
+    <string name="error_passkey_site">ఈ సర్వర్ వేరే సైట్‌కు చెందిన పాస్‌కీని అడిగింది</string>
 </resources>

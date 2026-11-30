@@ -409,4 +409,5 @@
     <string name="view_list_sorted_ascending">升序排列</string>
     <string name="view_list_sorted_descending">降序排列</string>
     <string name="notification_channel_settings">設定通知</string>
+    <string name="error_passkey_site">呢個伺服器要求咗屬於另一個網站嘅通行密鑰</string>
 </resources>

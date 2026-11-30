@@ -15,10 +15,34 @@ import androidx.credentials.GetCredentialRequest
 import androidx.credentials.GetCredentialResponse
 import androidx.credentials.GetPublicKeyCredentialOption
 import androidx.credentials.PublicKeyCredential
+import com.google.gson.JsonElement
 import com.google.gson.JsonObject
 import dagger.hilt.android.qualifiers.ApplicationContext
+import java.net.URI
 import javax.inject.Inject
 import javax.inject.Singleton
+import org.mochios.android.R
+import org.mochios.android.api.MochiError
+
+/**
+ * The site a server's passkeys belong to, as the server names it: the host of
+ * its address, without the port. Null for an address with no host.
+ */
+internal fun passkeySite(server: String): String? =
+    runCatching { URI(server.trim()).host?.lowercase() }.getOrNull()?.takeIf { it.isNotEmpty() }
+
+/**
+ * Whether [named], the site a ceremony's options name (rp.id to make a
+ * passkey, rpId to use one), is [server]'s own. A browser binds a passkey to
+ * the page's site itself; this app may use the passkeys of every Mochi
+ * server, so it must, or a server could hand on another server's ceremony
+ * and sign in there as the user.
+ */
+internal fun passkeySiteMatches(named: JsonElement?, server: String): Boolean {
+    val site = passkeySite(server) ?: return false
+    val asked = named?.takeIf { it.isJsonPrimitive && it.asJsonPrimitive.isString }?.asString ?: return false
+    return asked.lowercase() == site
+}
 
 data class PasskeyCredentialResult(
     val id: String,
@@ -31,9 +55,17 @@ data class PasskeyCredentialResult(
 
 @Singleton
 class PasskeyManager @Inject constructor(
-    @param:ApplicationContext private val context: Context
+    @param:ApplicationContext private val context: Context,
+    private val sessionManager: SessionManager,
 ) {
     private val credentialManager = CredentialManager.create(context)
+
+    /** Refuse a ceremony that names any site but the server's own. */
+    private fun requireSite(named: JsonElement?) {
+        if (!passkeySiteMatches(named, sessionManager.getServerUrlBlocking())) {
+            throw MochiError.Local(R.string.error_passkey_site)
+        }
+    }
 
     /**
      * WebAuthn registration ceremony. Takes the `passkey/register/begin`
@@ -41,6 +73,7 @@ class PasskeyManager @Inject constructor(
      * `credential` to `passkey/register/finish`.
      */
     suspend fun register(options: JsonObject): String {
+        requireSite(options.getAsJsonObject("rp")?.get("id"))
         val request = CreatePublicKeyCredentialRequest(requestJson = options.toString())
         val response: CreateCredentialResponse = credentialManager.createCredential(
             context = context,
@@ -70,6 +103,7 @@ class PasskeyManager @Inject constructor(
     }
 
     private suspend fun getCredential(options: JsonObject): GetCredentialResponse {
+        requireSite(options.get("rpId"))
         val publicKeyOption = GetPublicKeyCredentialOption(requestJson = options.toString())
         val request = GetCredentialRequest(credentialOptions = listOf(publicKeyOption))
         return credentialManager.getCredential(context = context, request = request)

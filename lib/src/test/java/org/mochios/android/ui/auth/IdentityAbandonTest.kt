@@ -57,7 +57,7 @@ class IdentityAbandonTest {
             .addConverterFactory(GsonConverterFactory.create())
             .build()
         val repository = AuthRepository(retrofit.create(AuthApi::class.java), retrofit.create(TokenApi::class.java), session)
-        model = AuthViewModel(repository, session, PasskeyManager(context))
+        model = AuthViewModel(repository, session, PasskeyManager(context, SessionManager(context)))
     }
 
     @After

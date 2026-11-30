@@ -410,4 +410,5 @@
     <string name="view_list_sorted_ascending">مرتب‌شده صعودی</string>
     <string name="view_list_sorted_descending">مرتب‌شده نزولی</string>
     <string name="notification_channel_settings">اعلان‌های تنظیمات</string>
+    <string name="error_passkey_site">این سرور پسکی‌ای را درخواست کرد که متعلق به سایت دیگری است</string>
 </resources>

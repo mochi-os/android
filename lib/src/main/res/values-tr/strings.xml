@@ -410,4 +410,5 @@
     <string name="view_list_sorted_ascending">artan sırada</string>
     <string name="view_list_sorted_descending">azalan sırada</string>
     <string name="notification_channel_settings">Ayarlar bildirimleri</string>
+    <string name="error_passkey_site">Bu sunucu başka bir siteye ait bir geçiş anahtarı istedi</string>
 </resources>

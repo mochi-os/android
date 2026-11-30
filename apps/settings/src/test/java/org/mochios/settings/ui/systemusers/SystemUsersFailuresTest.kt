@@ -128,7 +128,7 @@ class SystemUsersFailuresTest {
         runBlocking { session.clearAll() }
         val made = SystemUsersViewModel(
             retrofit.create(SystemUsersApi::class.java),
-            SettingsStepUpClient(retrofit.create(AccountApi::class.java), PasskeyManager(context)),
+            SettingsStepUpClient(retrofit.create(AccountApi::class.java), PasskeyManager(context, SessionManager(context))),
             AuthRepository(retrofit.create(AuthApi::class.java), retrofit.create(TokenApi::class.java), session),
         )
         collector = CoroutineScope(Dispatchers.Unconfined).launch { made.messages.collect { messages += it } }

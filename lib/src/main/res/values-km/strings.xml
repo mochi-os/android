@@ -409,4 +409,5 @@
     <string name="view_list_sorted_ascending">តម្រៀបតាមលំដាប់កើន</string>
     <string name="view_list_sorted_descending">តម្រៀបតាមលំដាប់ថយ</string>
     <string name="notification_channel_settings">ការជូនដំណឹងពីការកំណត់</string>
+    <string name="error_passkey_site">ម៉ាស៊ីនមេនេះបានស្នើសុំកូនសោចូលដែលជារបស់គេហទំព័រផ្សេង</string>
 </resources>

@@ -26,6 +26,7 @@ import org.junit.runner.RunWith
 import org.mochios.android.api.MochiError
 import org.mochios.android.api.userMessage
 import org.mochios.android.auth.PasskeyManager
+import org.mochios.android.auth.SessionManager
 import org.mochios.android.files.FileStore
 import org.mochios.android.i18n.AppContext
 import org.mochios.settings.R
@@ -122,7 +123,7 @@ class SystemSettingsSaveTest {
             .build()
         val made = SystemSettingsViewModel(
             retrofit.create(SystemSettingsApi::class.java),
-            SettingsStepUpClient(retrofit.create(AccountApi::class.java), PasskeyManager(context)),
+            SettingsStepUpClient(retrofit.create(AccountApi::class.java), PasskeyManager(context, SessionManager(context))),
             FileStore(context),
         )
         until { made.uiState.value.settings.isNotEmpty() }

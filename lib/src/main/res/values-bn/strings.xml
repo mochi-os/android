@@ -410,4 +410,5 @@
     <string name="view_list_sorted_ascending">ঊর্ধ্বক্রমে সাজানো</string>
     <string name="view_list_sorted_descending">অধঃক্রমে সাজানো</string>
     <string name="notification_channel_settings">সেটিংস বিজ্ঞপ্তি</string>
+    <string name="error_passkey_site">এই সার্ভার অন্য একটি সাইটের পাসকি চেয়েছে</string>
 </resources>

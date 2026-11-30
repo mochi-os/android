@@ -26,6 +26,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.mochios.android.api.userMessage
 import org.mochios.android.auth.PasskeyManager
+import org.mochios.android.auth.SessionManager
 import org.mochios.android.files.Downloads
 import org.mochios.android.files.FileStore
 import org.mochios.android.i18n.AppContext
@@ -125,7 +126,7 @@ class AccountExportTest {
             .addConverterFactory(GsonConverterFactory.create())
             .build()
             .create(AccountApi::class.java)
-        return AccountViewModel(api, SettingsStepUpClient(api, PasskeyManager(context)), downloads)
+        return AccountViewModel(api, SettingsStepUpClient(api, PasskeyManager(context, SessionManager(context))), downloads)
     }
 
     @Test
