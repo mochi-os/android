@@ -28,6 +28,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
@@ -66,6 +67,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
@@ -221,8 +223,7 @@ internal fun DataSection(
             title = stringResource(R.string.account_data_dialog_title),
             content = {
                 // Kept out of screenshots, recordings and Recents while the
-                // phrase is in the clear. The field stays selectable: it has no
-                // copy button, so selecting is how a generated phrase is copied.
+                // phrase is in the clear.
                 if (revealed) SecureWindow()
                 Column {
                     Text(
@@ -231,20 +232,34 @@ internal fun DataSection(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     Spacer(Modifier.height(12.dp))
-                    Row(verticalAlignment = Alignment.CenterVertically) {
+                    Row(verticalAlignment = Alignment.Top) {
+                        // A ten-word phrase does not fit one line on a phone,
+                        // and it is the one string the user must copy down, so
+                        // it wraps rather than scrolling its tail out of view.
+                        // Wrapping is all the lines are for: a line break would
+                        // be one more character to type back at restore, so
+                        // Enter is Done and a pasted break becomes a space.
                         MochiTextField(
                             value = passphrase,
-                            onValueChange = { passphrase = it; revealed = false },
-                            singleLine = true,
+                            onValueChange = { passphrase = it.replace(Regex("\r\n|[\r\n]"), " "); revealed = false },
+                            minLines = 2,
+                            textStyle = LocalTextStyle.current.copy(fontFamily = FontFamily.Monospace),
                             label = { Text(stringResource(R.string.account_data_passphrase)) },
                             // Masked while typed, and on a password keyboard so
                             // the IME does not learn it or offer it back.
                             visualTransformation = if (revealed) VisualTransformation.None else PasswordVisualTransformation(),
-                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = ImeAction.Done),
                             modifier = Modifier.weight(1f),
                         )
-                        MochiIconButton(onClick = { passphrase = Passphrase.generate(); revealed = true }) {
-                            Icon(Icons.Default.Refresh, contentDescription = stringResource(R.string.account_data_generate))
+                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            MochiIconButton(onClick = { passphrase = Passphrase.generate(); revealed = true }) {
+                                Icon(Icons.Default.Refresh, contentDescription = stringResource(R.string.account_data_generate))
+                            }
+                            // Copied as a secret, kept out of the clipboard's
+                            // preview, as recovery codes are.
+                            if (passphrase.isNotEmpty()) {
+                                CopyButton(value = passphrase, sensitive = true)
+                            }
                         }
                     }
                     Spacer(Modifier.height(8.dp))
