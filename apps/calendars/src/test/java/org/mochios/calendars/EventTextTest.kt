@@ -181,7 +181,8 @@ class EventTextTest {
     fun `the empty description's name sits on its first line, where the cursor is, and goes once anything is typed`() {
         show()
         val name = context.getString(R.string.calendars_event_description)
-        val field = rule.onAllNodes(hasSetTextAction())[1]
+        // The title, the location, the link, then the description.
+        val field = rule.onAllNodes(hasSetTextAction())[3]
         // The field's bounds hold its padding, then two lines; the name is
         // its own node only in the unmerged tree.
         val box = field.fetchSemanticsNode().boundsInRoot
@@ -196,10 +197,10 @@ class EventTextTest {
     @Test
     fun `the description grows with what is typed`() {
         show()
-        val empty = fields()[1].height
+        val empty = fields()[3].height
         description = (1..6).joinToString("\n") { number -> "line $number" }
         rule.waitForIdle()
-        val grown = fields()[1].height
+        val grown = fields()[3].height
         assertTrue("grown: $grown against $empty", grown > empty)
     }
 }
