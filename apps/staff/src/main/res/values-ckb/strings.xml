@@ -148,7 +148,7 @@
     <string name="staff_categories_type_physical">فیزیکی</string>
     <string name="staff_channel_name">ستاف</string>
     <string name="staff_config_field_auto_approve">سنووری پەسەندکردنی خۆکار</string>
-    <string name="staff_config_field_hold">سنووری ڕاگرتن</string>
+    <string name="staff_config_field_hold">سنووری گلدانەوە</string>
     <string name="staff_config_field_platform_fee">کرێی پلاتفۆرم</string>
     <string name="staff_config_field_review_window">پەنجەرەی هەڵسەنگاندن</string>
     <string name="staff_config_field_stripe_oauth_client">ناسنامەی کڵاینتی OAuth</string>

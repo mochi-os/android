@@ -6,7 +6,7 @@
     <string name="market_account_location_label">Tenda</string>
     <string name="market_account_save">Eñongatu</string>
     <string name="market_account_status_banned_title">Mba\'ete oñemboykéma</string>
-    <string name="market_account_status_suspended_title">Mba\'ete oñembopytu\'u</string>
+    <string name="market_account_status_suspended_title">Mba\'ete oñesuspendéma</string>
     <string name="market_account_stripe_connect_failed">Ndaikatúi ojejoaju Stripe ndive</string>
     <string name="market_account_stripe_dashboard">Eipe\'a Stripe panel</string>
     <string name="market_account_stripe_title">Stripe</string>
@@ -221,7 +221,7 @@
     <string name="market_profile_no_reviews">Ndaipóri reseña gueteri.</string>
     <string name="market_profile_reviews_section">Reseñakuéra</string>
     <string name="market_profile_status_banned">Oñemboyke</string>
-    <string name="market_profile_status_suspended">Oñembopytu\'u</string>
+    <string name="market_profile_status_suspended">Oñesuspende</string>
     <string name="market_profile_verified">Jehechajeypyre</string>
     <string name="market_purchase_confirm_delivery">Emoneĩ ñemog̃uahẽ</string>
     <string name="market_purchase_delivery">Ñemog̃uahẽ</string>
@@ -517,7 +517,7 @@
     <string name="market_seller_status_banned">Oñemboyke</string>
     <string name="market_seller_status_not_activated">Noñemyendýiva</string>
     <string name="market_seller_status_setup_incomplete">Ñembosako\'i ndoĩmbái</string>
-    <string name="market_seller_status_suspended">Oñembopytu\'u</string>
+    <string name="market_seller_status_suspended">Oñesuspende</string>
     <string name="market_seller_step_activate_desc">Emoheñói nde ñemuhára perfil reñepyrũ hag̃ua remoherakuã mba\'ekuéra</string>
     <string name="market_seller_step_activate_title">Emyandy ñemuhára mba\'ete</string>
     <string name="market_seller_step_stripe_desc">Embojoaju peteĩ Stripe mba\'ete rehupyty hag̃ua jehepyme\'ẽ ojoguávakuéragui</string>
@@ -552,8 +552,8 @@
     <string name="market_audit_account_stripe_disconnected">Stripe ndojoajuvéima</string>
     <string name="market_audit_account_stripe_onboarded">Stripe oñembosako\'ipáma</string>
     <string name="market_audit_account_stripe_restricted">Stripe ojejoko</string>
-    <string name="market_audit_account_suspended">Oñembopytu\'u ñemuhára ramo</string>
-    <string name="market_audit_account_unbanned">Jejoko oñembogue</string>
+    <string name="market_audit_account_suspended">Oñesuspende ñemuhára ramo</string>
+    <string name="market_audit_account_unbanned">Ñemboyke oñembogue</string>
     <string name="market_audit_account_unsuspended">Suspensión oñembogue</string>
     <string name="market_audit_auction_bid_placed">Oferta oñemoĩma</string>
     <string name="market_audit_auction_created">Subasta oñemoheñóima</string>
@@ -640,7 +640,7 @@
     <string name="market_listing_detail_buy_now_price">Ejogua ko\'ág̃aite — %1$s</string>
     <string name="market_listing_detail_manage_subscription">Eñangareko suscripción rehe</string>
     <string name="market_listing_detail_view_order">Ehecha ne pedido</string>
-    <string name="market_listing_held_title">Ko listado oñembopytu\'u oñehesa\'ỹijo peve</string>
+    <string name="market_listing_held_title">Ko listado ojejoko oñehesa\'ỹijo peve</string>
     <string name="market_listing_rejected_title">Ko listado oñembotove</string>
     <string name="market_listing_untitled">Listado téra\'ỹva</string>
     <string name="market_listings_status_held">Ojejoko jehechajey peg̃uarã</string>

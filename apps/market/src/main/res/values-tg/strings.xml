@@ -640,7 +640,7 @@
     <string name="market_listing_detail_buy_now_price">Ҳозир харидан — %1$s</string>
     <string name="market_listing_detail_manage_subscription">Идоракунии обуна</string>
     <string name="market_listing_detail_view_order">Фармоиши худро дидан</string>
-    <string name="market_listing_held_title">Ин эълон то баррасӣ боздошта шудааст</string>
+    <string name="market_listing_held_title">Ин эълон то баррасӣ нигоҳ дошта шудааст</string>
     <string name="market_listing_rejected_title">Ин эълон рад карда шуд</string>
     <string name="market_listing_untitled">Рӯйхати беном</string>
     <string name="market_listings_status_held">Барои баррасӣ нигоҳ дошта шуд</string>

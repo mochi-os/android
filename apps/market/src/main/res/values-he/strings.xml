@@ -642,7 +642,7 @@
     <string name="market_listing_detail_buy_now_price">קנו עכשיו — %1$s</string>
     <string name="market_listing_detail_manage_subscription">ניהול המנוי</string>
     <string name="market_listing_detail_view_order">הצג את ההזמנה שלך</string>
-    <string name="market_listing_held_title">מודעה זו מושהית עד לבדיקה</string>
+    <string name="market_listing_held_title">מודעה זו מוחזקת עד לבדיקה</string>
     <string name="market_listing_rejected_title">מודעה זו נדחתה</string>
     <string name="market_listing_untitled">מודעה ללא כותרת</string>
     <string name="market_listings_status_held">מוחזק לסקירה</string>

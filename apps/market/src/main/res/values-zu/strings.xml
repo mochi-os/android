@@ -8,7 +8,7 @@
     <string name="market_account_save">Londoloza</string>
     <string name="market_account_saved">Izinguquko zilondoloziwe</string>
     <string name="market_account_status_banned_title">I-akhawunti ivinjelwe</string>
-    <string name="market_account_status_suspended_title">I-akhawunti imisiwe okwesikhashana</string>
+    <string name="market_account_status_suspended_title">I-akhawunti inqunyanyisiwe</string>
     <string name="market_account_stripe_connect_failed">Ayikwazanga ukuxhuma i-Stripe</string>
     <string name="market_account_stripe_dashboard">Vula i-dashboard ye-Stripe</string>
     <string name="market_account_stripe_title">Stripe</string>
@@ -227,7 +227,7 @@
     <string name="market_profile_no_reviews">Akukho ukubuyekezwa.</string>
     <string name="market_profile_reviews_section">Ukubuyekezwa</string>
     <string name="market_profile_status_banned">Kuvinjelwe</string>
-    <string name="market_profile_status_suspended">Kumisiwe</string>
+    <string name="market_profile_status_suspended">Kunqunyanyisiwe</string>
     <string name="market_profile_verified">Kuqinisekisiwe</string>
     <string name="market_purchase_confirm_delivery">Qinisekisa ukuthola</string>
     <string name="market_purchase_delivery">Ukulethwa</string>
@@ -517,7 +517,7 @@
     <string name="market_seller_status_banned">Kuvinjelwe</string>
     <string name="market_seller_status_not_activated">Akuvuliwe</string>
     <string name="market_seller_status_setup_incomplete">Ukusetha akuqedile</string>
-    <string name="market_seller_status_suspended">Kumisiwe</string>
+    <string name="market_seller_status_suspended">Kunqunyanyisiwe</string>
     <string name="market_seller_step_activate_desc">Dala iphrofayela yakho yomthengisi ukuze uqale ukufaka izimpahla</string>
     <string name="market_seller_step_activate_title">Vula i-akhawunti yomthengisi</string>
     <string name="market_seller_step_stripe_desc">Xhuma i-akhawunti ye-Stripe ukuze wamukele izinkokhelo kubathengi</string>
@@ -552,9 +552,9 @@
     <string name="market_audit_account_stripe_disconnected">I-Stripe inqamukile</string>
     <string name="market_audit_account_stripe_onboarded">I-Stripe ifakiwe</string>
     <string name="market_audit_account_stripe_restricted">I-Stripe ivinjelwe</string>
-    <string name="market_audit_account_suspended">Kumiswe njengomthengisi</string>
+    <string name="market_audit_account_suspended">Kunqunyanyiswe njengomthengisi</string>
     <string name="market_audit_account_unbanned">Ukuvinjelwa kususiwe</string>
-    <string name="market_audit_account_unsuspended">Ukumiswa kususiwe</string>
+    <string name="market_audit_account_unsuspended">Ukunqunyanyiswa kususiwe</string>
     <string name="market_audit_auction_bid_placed">Ukuncintisana kufakiwe</string>
     <string name="market_audit_auction_created">Indali idaliwe</string>
     <string name="market_audit_auction_ended_sold">Indali ithengisiwe</string>
@@ -640,7 +640,7 @@
     <string name="market_listing_detail_buy_now_price">Thenga manje — %1$s</string>
     <string name="market_listing_detail_manage_subscription">Phatha ukubhalisa</string>
     <string name="market_listing_detail_view_order">Buka i-oda lakho</string>
-    <string name="market_listing_held_title">Lolu hlu lumisiwe lulindele ukubuyekezwa</string>
+    <string name="market_listing_held_title">Lolu hlu lubanjiwe lulindele ukubuyekezwa</string>
     <string name="market_listing_rejected_title">Lolu hlu lwenqatshiwe</string>
     <string name="market_listing_untitled">Uhlu olungenasihloko</string>
     <string name="market_listings_status_held">Kubanjelwe ukubuyekezwa</string>

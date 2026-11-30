@@ -8,7 +8,7 @@
     <string name="market_account_save">រក្សាទុក</string>
     <string name="market_account_saved">ការផ្លាស់ប្តូរត្រូវបានរក្សាទុក</string>
     <string name="market_account_status_banned_title">គណនីត្រូវបានហាមឃាត់</string>
-    <string name="market_account_status_suspended_title">គណនីត្រូវបានផ្អាក</string>
+    <string name="market_account_status_suspended_title">គណនីត្រូវបានព្យួរ</string>
     <string name="market_account_stripe_connect_failed">មិនអាចភ្ជាប់ Stripe បានទេ</string>
     <string name="market_account_stripe_dashboard">បើកផ្ទាំងគ្រប់គ្រង Stripe</string>
     <string name="market_account_stripe_title">Stripe</string>
@@ -227,7 +227,7 @@
     <string name="market_profile_no_reviews">មិនទាន់មានការវាយតម្លៃ.</string>
     <string name="market_profile_reviews_section">ការវាយតម្លៃ</string>
     <string name="market_profile_status_banned">ត្រូវបានហាមឃាត់</string>
-    <string name="market_profile_status_suspended">បានផ្អាក</string>
+    <string name="market_profile_status_suspended">បានព្យួរ</string>
     <string name="market_profile_verified">បានផ្ទៀងផ្ទាត់</string>
     <string name="market_purchase_confirm_delivery">បញ្ជាក់ការទទួល</string>
     <string name="market_purchase_delivery">ការដឹកជញ្ជូន</string>
@@ -517,7 +517,7 @@
     <string name="market_seller_status_banned">ត្រូវបានហាមឃាត់</string>
     <string name="market_seller_status_not_activated">មិនទាន់ដំណើរការ</string>
     <string name="market_seller_status_setup_incomplete">ការរៀបចំមិនទាន់បានបញ្ចប់</string>
-    <string name="market_seller_status_suspended">បានផ្អាក</string>
+    <string name="market_seller_status_suspended">បានព្យួរ</string>
     <string name="market_seller_step_activate_desc">បង្កើតប្រវត្តិរូបអ្នកលក់របស់អ្នក ដើម្បីចាប់ផ្តើមដាក់លក់ទំនិញ</string>
     <string name="market_seller_step_activate_title">ធ្វើឱ្យគណនីអ្នកលក់សកម្ម</string>
     <string name="market_seller_step_stripe_desc">ភ្ជាប់គណនី Stripe ដើម្បីទទួលការទូទាត់ពីអ្នកទិញ</string>
@@ -552,9 +552,9 @@
     <string name="market_audit_account_stripe_disconnected">បានផ្តាច់ Stripe</string>
     <string name="market_audit_account_stripe_onboarded">បានរៀបចំ Stripe</string>
     <string name="market_audit_account_stripe_restricted">បានដាក់កម្រិត Stripe</string>
-    <string name="market_audit_account_suspended">បានផ្អាកជាអ្នកលក់</string>
+    <string name="market_audit_account_suspended">បានព្យួរជាអ្នកលក់</string>
     <string name="market_audit_account_unbanned">បានដកការហាមឃាត់</string>
-    <string name="market_audit_account_unsuspended">បានដកការផ្អាក</string>
+    <string name="market_audit_account_unsuspended">បានដកការព្យួរ</string>
     <string name="market_audit_auction_bid_placed">បានដាក់ការដេញថ្លៃ</string>
     <string name="market_audit_auction_created">បានបង្កើតការដេញថ្លៃ</string>
     <string name="market_audit_auction_ended_sold">បានលក់ការដេញថ្លៃ</string>
@@ -640,7 +640,7 @@
     <string name="market_listing_detail_buy_now_price">ទិញឥឡូវនេះ — %1$s</string>
     <string name="market_listing_detail_manage_subscription">គ្រប់គ្រងការជាវ</string>
     <string name="market_listing_detail_view_order">មើលការបញ្ជាទិញរបស់អ្នក</string>
-    <string name="market_listing_held_title">ការផ្សាយនេះត្រូវបានផ្អាកដើម្បីរង់ចាំការពិនិត្យ</string>
+    <string name="market_listing_held_title">ការផ្សាយនេះត្រូវបានឃាត់ទុកដើម្បីរង់ចាំការពិនិត្យ</string>
     <string name="market_listing_rejected_title">ការផ្សាយនេះត្រូវបានបដិសេធ</string>
     <string name="market_listing_untitled">បញ្ជីគ្មានចំណងជើង</string>
     <string name="market_listings_status_held">កំពុងរង់ចាំការត្រួតពិនិត្យ</string>

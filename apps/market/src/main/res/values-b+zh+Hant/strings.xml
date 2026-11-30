@@ -640,7 +640,7 @@
     <string name="market_listing_detail_buy_now_price">立即購買 — %1$s</string>
     <string name="market_listing_detail_manage_subscription">管理訂閱</string>
     <string name="market_listing_detail_view_order">檢視您的訂單</string>
-    <string name="market_listing_held_title">此商品已暫停，等待審核</string>
+    <string name="market_listing_held_title">此商品已擱置，等待審核</string>
     <string name="market_listing_rejected_title">此商品已被拒絕</string>
     <string name="market_listing_untitled">無標題商品</string>
     <string name="market_listings_status_held">等待審核</string>

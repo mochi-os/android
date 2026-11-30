@@ -152,7 +152,7 @@
     <string name="staff_categories_type_physical">สินค้าจับต้องได้</string>
     <string name="staff_channel_name">ทีมงาน Mochi</string>
     <string name="staff_config_field_auto_approve">เกณฑ์อนุมัติอัตโนมัติ</string>
-    <string name="staff_config_field_hold">เกณฑ์การระงับ</string>
+    <string name="staff_config_field_hold">เกณฑ์การพักไว้</string>
     <string name="staff_config_field_platform_fee">ค่าธรรมเนียมแพลตฟอร์ม</string>
     <string name="staff_config_field_review_window">หน้าต่างรีวิว</string>
     <string name="staff_config_field_stripe_oauth_client">ID ไคลเอ็นต์ OAuth</string>

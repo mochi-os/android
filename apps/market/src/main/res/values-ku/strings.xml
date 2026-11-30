@@ -640,7 +640,7 @@
     <string name="market_listing_detail_buy_now_price">Niha bikire — %1$s</string>
     <string name="market_listing_detail_manage_subscription">Bibûrîna abonetiyê</string>
     <string name="market_listing_detail_view_order">Sîparîşa xwe bibîne</string>
-    <string name="market_listing_held_title">Ev reklam heta nirxandinê hatiye rawestandin</string>
+    <string name="market_listing_held_title">Ev reklam heta nirxandinê hatiye girtin</string>
     <string name="market_listing_rejected_title">Ev reklam hate redkirin</string>
     <string name="market_listing_untitled">Lîsteya bê sernav</string>
     <string name="market_listings_status_held">Ji bo lêkolîn hat girtin</string>

@@ -640,10 +640,10 @@
     <string name="market_listing_detail_buy_now_price">ئێستا بیکڕە — %1$s</string>
     <string name="market_listing_detail_manage_subscription">بەڕێوەبردنی بەشداری</string>
     <string name="market_listing_detail_view_order">داواکارییەکەت ببینە</string>
-    <string name="market_listing_held_title">ئەم ڕیکلامە تا پێداچوونەوە ڕاگیراوە</string>
+    <string name="market_listing_held_title">ئەم ڕیکلامە تا پێداچوونەوە گلدراوەتەوە</string>
     <string name="market_listing_rejected_title">ئەم ڕیکلامە ڕەتکراوەتەوە</string>
     <string name="market_listing_untitled">لیستی بێ ناونیشان</string>
-    <string name="market_listings_status_held">بۆ پێداچوونەوە ڕاگیراوە</string>
+    <string name="market_listings_status_held">بۆ پێداچوونەوە گلدراوەتەوە</string>
     <string name="market_refund_dialog_amount_remaining">بەتاڵی بهێڵە بۆ گەڕاندنەوەی تەواوی ماوەی %1$s.</string>
     <string name="market_fee_preview_auction">Mochi %1$s%%ی کۆتای نرخ پێشنیاری براوە دەبات. تێچوونی پرۆسێسکردنی Stripe لە ماوەکە دێت.</string>
     <string name="market_fee_preview_sale">Mochi %1$s%%ی هەر فرۆشتنێک دەبات. تێچوونی پرۆسێسکردنی Stripe لە ماوەکە دێت.</string>
@@ -707,7 +707,7 @@
     <string name="market_audit_appeal_denied">تانە ڕەتکرایەوە</string>
     <string name="market_audit_appeal_upheld">تانە پشتگیری کرا</string>
     <string name="market_audit_moderation_approved">پەسەندکرا</string>
-    <string name="market_audit_moderation_hold">بۆ پێداچوونەوە ڕاگیراوە</string>
+    <string name="market_audit_moderation_hold">بۆ پێداچوونەوە گلدراوەتەوە</string>
     <string name="market_audit_moderation_rejected">ڕەتکراوەتەوە</string>
     <string name="market_audit_reason_checkout_expired">پارەدان بەسەر چوو</string>
     <string name="market_audit_reason_deauthorized">دەستڕاگەیشتنی Stripe هەڵوەشایەوە</string>

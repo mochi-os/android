@@ -639,7 +639,7 @@
     <string name="market_listing_detail_buy_now_price">Одоо худалдан авах — %1$s</string>
     <string name="market_listing_detail_manage_subscription">Захиалгыг удирдах</string>
     <string name="market_listing_detail_view_order">Захиалгаа үзэх</string>
-    <string name="market_listing_held_title">Энэ зарыг хянах хүртэл түр зогсоосон</string>
+    <string name="market_listing_held_title">Энэ зарыг хянах хүртэл хүлээлэгт оруулсан</string>
     <string name="market_listing_rejected_title">Энэ зарыг татгалзсан</string>
     <string name="market_listing_untitled">Гарчиггүй зар</string>
     <string name="market_listings_status_held">Хяналт хийгдэж байна</string>

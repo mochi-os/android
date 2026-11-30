@@ -14,15 +14,10 @@
     <string name="staff_disputes_reason_other">Andere</string>
     <string name="staff_reports_reason_other">Andere</string>
 
-    <string name="staff_accounts_action_suspend_title">Konto suspendieren</string>
     <string name="staff_accounts_search_clear">Suche löschen</string>
-    <string name="staff_accounts_status_suspended">Suspendiert</string>
     <string name="staff_accounts_submitting">Wird übermittelt…</string>
-    <string name="staff_accounts_suspend">Suspendieren</string>
-    <string name="staff_accounts_suspended_toast">Konto suspendiert</string>
     <string name="staff_accounts_unban">Entsperren</string>
     <string name="staff_accounts_unbanned_toast">Konto entsperrt</string>
-    <string name="staff_accounts_unsuspend">Suspendierung aufheben</string>
     <string name="staff_accounts_unsuspended_toast">Suspendierung aufgehoben</string>
     <string name="staff_appeals_decision_denied">Ablehnung des Inserats beibehalten</string>
     <string name="staff_appeals_decision_upheld">Inserat genehmigen</string>
@@ -31,9 +26,7 @@
     <string name="staff_appeals_submit">Übermitteln</string>
     <string name="staff_appeals_submitting">Wird übermittelt…</string>
     <string name="staff_appeals_upheld_toast">Einspruch angenommen</string>
-    <string name="staff_audit_action_account_suspended">Als Verkäufer suspendiert</string>
     <string name="staff_audit_action_account_unbanned">Entsperrt</string>
-    <string name="staff_audit_action_account_unsuspended">Suspendierung aufgehoben</string>
     <string name="staff_audit_action_auction_ended_unsold">Auktion ohne Verkauf beendet</string>
     <string name="staff_audit_action_dispute_opened">Rückerstattung angefordert</string>
     <string name="staff_audit_action_dispute_resolved_buyer">Rückerstattung genehmigt</string>
@@ -93,7 +86,7 @@
     <string name="staff_listings_submitting">Wird übermittelt…</string>
     <string name="staff_moderation_filter_clear">Filter löschen</string>
     <string name="staff_reports_action_ban">Person sperren</string>
-    <string name="staff_reports_action_suspend">Als Verkäuferin/Verkäufer sperren</string>
+    <string name="staff_reports_action_suspend">Als Verkäuferin/Verkäufer suspendieren</string>
     <string name="staff_reports_meta_details">Angaben zur meldenden Person</string>
     <string name="staff_reports_meta_reporter">Meldende Person</string>
     <string name="staff_reports_meta_target">Ziel</string>

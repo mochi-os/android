@@ -14,7 +14,6 @@
     <string name="market_listing_detail_title">Anzeige</string>
     <string name="market_section_listings">Neueste Anzeigen</string>
     <string name="market_sidebar_listings">Anzeigen</string>
-    <string name="market_account_status_suspended_title">Konto suspendiert</string>
     <string name="market_purchase_refunded_partial">Zurückerstattet (teilweise)</string>
     <string name="market_purchase_review_body">Prüfen</string>
     <string name="market_purchases_order_label">Bestellung #%1$s</string>
@@ -153,9 +152,7 @@
     <string name="market_editor_start_time_clear">Löschen</string>
     <string name="market_section_recently_viewed">Kürzlich angesehen</string>
     <string name="market_recently_viewed_clear">Alle löschen</string>
-    <string name="market_audit_account_suspended">Als Verkäufer suspendiert</string>
     <string name="market_audit_account_unbanned">Entsperrt</string>
-    <string name="market_audit_account_unsuspended">Suspendierung aufgehoben</string>
     <string name="market_audit_auction_ended_unsold">Auktion ohne Verkauf beendet</string>
     <string name="market_audit_dispute_opened">Rückerstattung angefordert</string>
     <string name="market_audit_dispute_resolved_buyer">Rückerstattung genehmigt</string>

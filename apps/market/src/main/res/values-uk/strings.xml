@@ -5,7 +5,7 @@
     <string name="market_account_location_label">Розташування</string>
     <string name="market_account_save">Зберегти</string>
     <string name="market_account_status_banned_title">Обліковий запис заблоковано</string>
-    <string name="market_account_status_suspended_title">Обліковий запис призупинено</string>
+    <string name="market_account_status_suspended_title">Обліковий запис відсторонено</string>
     <string name="market_account_stripe_connect_failed">Не вдалося підключити Stripe</string>
     <string name="market_account_stripe_dashboard">Відкрити панель Stripe</string>
     <string name="market_account_stripe_title">Stripe</string>
@@ -191,7 +191,7 @@
     <string name="market_open_sidebar">Відкрити меню</string>
     <string name="market_profile_reviews_section">Відгуки</string>
     <string name="market_profile_status_banned">Заблоковано</string>
-    <string name="market_profile_status_suspended">Призупинено</string>
+    <string name="market_profile_status_suspended">Відсторонено</string>
     <string name="market_profile_verified">Перевірено</string>
     <string name="market_purchase_confirm_delivery">Підтвердити отримання</string>
     <string name="market_purchase_delivery">Доставка</string>
@@ -517,7 +517,7 @@
     <string name="market_seller_status_banned">Заблоковано</string>
     <string name="market_seller_status_not_activated">Не активовано</string>
     <string name="market_seller_status_setup_incomplete">Налаштування не завершено</string>
-    <string name="market_seller_status_suspended">Призупинено</string>
+    <string name="market_seller_status_suspended">Відсторонено</string>
     <string name="market_seller_step_activate_desc">Створіть профіль продавця, щоб почати додавати товари</string>
     <string name="market_seller_step_activate_title">Активувати обліковий запис продавця</string>
     <string name="market_seller_step_stripe_desc">Підключіть обліковий запис Stripe, щоб приймати платежі від покупців</string>
@@ -552,9 +552,9 @@
     <string name="market_audit_account_stripe_disconnected">Stripe відключено</string>
     <string name="market_audit_account_stripe_onboarded">Stripe підключено</string>
     <string name="market_audit_account_stripe_restricted">Stripe обмежено</string>
-    <string name="market_audit_account_suspended">Призупинено як продавця</string>
+    <string name="market_audit_account_suspended">Відсторонено як продавця</string>
     <string name="market_audit_account_unbanned">Розблоковано</string>
-    <string name="market_audit_account_unsuspended">Призупинення знято</string>
+    <string name="market_audit_account_unsuspended">Відсторонення знято</string>
     <string name="market_audit_auction_bid_placed">Ставку зроблено</string>
     <string name="market_audit_auction_created">Аукціон створено</string>
     <string name="market_audit_auction_ended_sold">Аукціон продано</string>
@@ -644,7 +644,7 @@
     <string name="market_listing_detail_buy_now_price">Купити зараз — %1$s</string>
     <string name="market_listing_detail_manage_subscription">Керувати підпискою</string>
     <string name="market_listing_detail_view_order">Переглянути ваше замовлення</string>
-    <string name="market_listing_held_title">Це оголошення призупинено до перевірки</string>
+    <string name="market_listing_held_title">Це оголошення затримано до перевірки</string>
     <string name="market_listing_rejected_title">Це оголошення відхилено</string>
     <string name="market_listing_untitled">Оголошення без назви</string>
     <string name="market_listings_status_held">Затримано для перевірки</string>

@@ -5,7 +5,7 @@
     <string name="market_account_location_label">Ort</string>
     <string name="market_account_save">Speichern</string>
     <string name="market_account_status_banned_title">Konto gesperrt</string>
-    <string name="market_account_status_suspended_title">Konto ausgesetzt</string>
+    <string name="market_account_status_suspended_title">Konto suspendiert</string>
     <string name="market_account_stripe_connect_failed">Verbindung mit Stripe fehlgeschlagen</string>
     <string name="market_account_stripe_dashboard">Stripe-Dashboard öffnen</string>
     <string name="market_account_stripe_title">Stripe</string>
@@ -191,7 +191,7 @@
     <string name="market_open_sidebar">Menü öffnen</string>
     <string name="market_profile_reviews_section">Bewertungen</string>
     <string name="market_profile_status_banned">Gesperrt</string>
-    <string name="market_profile_status_suspended">Gesperrt</string>
+    <string name="market_profile_status_suspended">Suspendiert</string>
     <string name="market_profile_verified">Verifiziert</string>
     <string name="market_purchase_confirm_delivery">Empfang bestätigen</string>
     <string name="market_purchase_delivery">Lieferung</string>
@@ -519,7 +519,7 @@
     <string name="market_seller_status_banned">Gesperrt</string>
     <string name="market_seller_status_not_activated">Nicht aktiviert</string>
     <string name="market_seller_status_setup_incomplete">Einrichtung unvollständig</string>
-    <string name="market_seller_status_suspended">Gesperrt</string>
+    <string name="market_seller_status_suspended">Suspendiert</string>
     <string name="market_seller_step_activate_desc">Erstelle dein Verkäuferprofil, um Artikel einzustellen</string>
     <string name="market_seller_step_activate_title">Verkäuferkonto aktivieren</string>
     <string name="market_seller_step_stripe_desc">Verknüpfe ein Stripe-Konto, um Zahlungen von Käufern zu empfangen</string>
@@ -554,9 +554,9 @@
     <string name="market_audit_account_stripe_disconnected">Stripe getrennt</string>
     <string name="market_audit_account_stripe_onboarded">Stripe eingerichtet</string>
     <string name="market_audit_account_stripe_restricted">Stripe eingeschränkt</string>
-    <string name="market_audit_account_suspended">Als Verkäufer gesperrt</string>
+    <string name="market_audit_account_suspended">Als Verkäufer suspendiert</string>
     <string name="market_audit_account_unbanned">Sperre aufgehoben</string>
-    <string name="market_audit_account_unsuspended">Sperre aufgehoben</string>
+    <string name="market_audit_account_unsuspended">Suspendierung aufgehoben</string>
     <string name="market_audit_auction_bid_placed">Gebot abgegeben</string>
     <string name="market_audit_auction_created">Auktion erstellt</string>
     <string name="market_audit_auction_ended_sold">Auktion verkauft</string>

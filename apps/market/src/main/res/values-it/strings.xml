@@ -640,7 +640,7 @@
     <string name="market_listing_detail_buy_now_price">Acquista subito — %1$s</string>
     <string name="market_listing_detail_manage_subscription">Gestisci abbonamento</string>
     <string name="market_listing_detail_view_order">Visualizza il tuo ordine</string>
-    <string name="market_listing_held_title">Questo annuncio è sospeso in attesa di revisione</string>
+    <string name="market_listing_held_title">Questo annuncio è trattenuto in attesa di revisione</string>
     <string name="market_listing_rejected_title">Questo annuncio è stato rifiutato</string>
     <string name="market_listing_untitled">Annuncio senza titolo</string>
     <string name="market_listings_status_held">Trattenuto per revisione</string>

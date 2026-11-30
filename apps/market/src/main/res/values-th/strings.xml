@@ -640,7 +640,7 @@
     <string name="market_listing_detail_buy_now_price">ซื้อตอนนี้ — %1$s</string>
     <string name="market_listing_detail_manage_subscription">จัดการการสมัครสมาชิก</string>
     <string name="market_listing_detail_view_order">ดูคำสั่งซื้อของคุณ</string>
-    <string name="market_listing_held_title">ประกาศนี้ถูกระงับไว้รอการตรวจสอบ</string>
+    <string name="market_listing_held_title">ประกาศนี้ถูกพักไว้ระหว่างรอการตรวจสอบ</string>
     <string name="market_listing_rejected_title">ประกาศนี้ถูกปฏิเสธ</string>
     <string name="market_listing_untitled">รายการไม่มีชื่อ</string>
     <string name="market_listings_status_held">รอการตรวจสอบ</string>

@@ -191,7 +191,7 @@
     <string name="market_open_sidebar">Открыть меню</string>
     <string name="market_profile_reviews_section">Отзывы</string>
     <string name="market_profile_status_banned">Заблокирован</string>
-    <string name="market_profile_status_suspended">Заблокирован</string>
+    <string name="market_profile_status_suspended">Приостановлен</string>
     <string name="market_profile_verified">Подтверждено</string>
     <string name="market_purchase_confirm_delivery">Подтвердить получение</string>
     <string name="market_purchase_delivery">Доставка</string>
@@ -517,7 +517,7 @@
     <string name="market_seller_status_banned">Заблокирован</string>
     <string name="market_seller_status_not_activated">Не активирован</string>
     <string name="market_seller_status_setup_incomplete">Настройка не завершена</string>
-    <string name="market_seller_status_suspended">Заблокирован</string>
+    <string name="market_seller_status_suspended">Приостановлен</string>
     <string name="market_seller_step_activate_desc">Создайте профиль продавца, чтобы начать выставлять товары</string>
     <string name="market_seller_step_activate_title">Активировать аккаунт продавца</string>
     <string name="market_seller_step_stripe_desc">Привяжите аккаунт Stripe, чтобы принимать платежи от покупателей</string>
@@ -552,9 +552,9 @@
     <string name="market_audit_account_stripe_disconnected">Stripe отключён</string>
     <string name="market_audit_account_stripe_onboarded">Stripe подключён</string>
     <string name="market_audit_account_stripe_restricted">Stripe ограничен</string>
-    <string name="market_audit_account_suspended">Заблокирован как продавец</string>
+    <string name="market_audit_account_suspended">Приостановлен как продавец</string>
     <string name="market_audit_account_unbanned">Разбанено</string>
-    <string name="market_audit_account_unsuspended">Разблокирован</string>
+    <string name="market_audit_account_unsuspended">Приостановка снята</string>
     <string name="market_audit_auction_bid_placed">Ставка сделана</string>
     <string name="market_audit_auction_created">Аукцион создан</string>
     <string name="market_audit_auction_ended_sold">Аукцион состоялся</string>
@@ -644,7 +644,7 @@
     <string name="market_listing_detail_buy_now_price">Купить сейчас — %1$s</string>
     <string name="market_listing_detail_manage_subscription">Управление подпиской</string>
     <string name="market_listing_detail_view_order">Просмотреть ваш заказ</string>
-    <string name="market_listing_held_title">Это объявление приостановлено до проверки</string>
+    <string name="market_listing_held_title">Это объявление удерживается до проверки</string>
     <string name="market_listing_rejected_title">Это объявление отклонено</string>
     <string name="market_listing_untitled">Объявление без названия</string>
     <string name="market_listings_status_held">Удерживается для проверки</string>

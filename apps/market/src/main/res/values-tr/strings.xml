@@ -640,7 +640,7 @@
     <string name="market_listing_detail_buy_now_price">Hemen satın al — %1$s</string>
     <string name="market_listing_detail_manage_subscription">Aboneliği yönet</string>
     <string name="market_listing_detail_view_order">Siparişini görüntüle</string>
-    <string name="market_listing_held_title">Bu ilan inceleme bekleyene kadar askıya alındı</string>
+    <string name="market_listing_held_title">Bu ilan incelenene kadar bekletiliyor</string>
     <string name="market_listing_rejected_title">Bu ilan reddedildi</string>
     <string name="market_listing_untitled">Başlıksız ilan</string>
     <string name="market_listings_status_held">İnceleme için bekletiliyor</string>

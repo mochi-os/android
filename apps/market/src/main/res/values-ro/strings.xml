@@ -642,7 +642,7 @@
     <string name="market_listing_detail_buy_now_price">Cumpără acum — %1$s</string>
     <string name="market_listing_detail_manage_subscription">Gestionează abonamentul</string>
     <string name="market_listing_detail_view_order">Vizualizează comanda ta</string>
-    <string name="market_listing_held_title">Acest anunț este suspendat în așteptarea verificării</string>
+    <string name="market_listing_held_title">Acest anunț este reținut în așteptarea verificării</string>
     <string name="market_listing_rejected_title">Acest anunț a fost respins</string>
     <string name="market_listing_untitled">Anunț fără titlu</string>
     <string name="market_listings_status_held">Reținut pentru verificare</string>

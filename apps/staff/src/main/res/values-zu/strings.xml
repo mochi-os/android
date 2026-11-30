@@ -3,7 +3,7 @@
     <string name="app_name">Abasebenzi</string>
     <string name="launcher_staff">Abasebenzi be-Mochi</string>
     <string name="staff_accounts_action_ban_title">Vimba i-akhawunti</string>
-    <string name="staff_accounts_action_suspend_title">Misa i-akhawunti</string>
+    <string name="staff_accounts_action_suspend_title">Nqunyanyisa i-akhawunti</string>
     <string name="staff_accounts_action_unban_title">Susa ukuvalwa</string>
     <string name="staff_accounts_any_seller">Konke</string>
     <string name="staff_accounts_any_status">Konke</string>
@@ -25,15 +25,15 @@
     <string name="staff_accounts_seller_sellers">Abathengisi</string>
     <string name="staff_accounts_status_active">Iyasebenza</string>
     <string name="staff_accounts_status_banned">Kuvinjelwe</string>
-    <string name="staff_accounts_status_suspended">Kumisiwe</string>
+    <string name="staff_accounts_status_suspended">Kunqunyanyisiwe</string>
     <string name="staff_accounts_submitting">Iyathunyelwa…</string>
-    <string name="staff_accounts_suspend">Misa</string>
-    <string name="staff_accounts_suspended_toast">I-akhawunti imisiwe okwesikhashana</string>
+    <string name="staff_accounts_suspend">Nqunyanyisa</string>
+    <string name="staff_accounts_suspended_toast">I-akhawunti inqunyanyisiwe</string>
     <string name="staff_accounts_unban">Susa ukuvinjelwa</string>
     <string name="staff_accounts_unbanned_toast">I-akhawunti ikhululiwe</string>
     <string name="staff_accounts_unnamed">Akunalo igama</string>
-    <string name="staff_accounts_unsuspend">Susa ukumiswa</string>
-    <string name="staff_accounts_unsuspended_toast">I-akhawunti ibuyiselwe</string>
+    <string name="staff_accounts_unsuspend">Susa ukunqunyanyiswa</string>
+    <string name="staff_accounts_unsuspended_toast">Ukunqunyanyiswa kwe-akhawunti kususiwe</string>
     <string name="staff_accounts_verification_level">L%1$s</string>
     <string name="staff_appeals_cancel">Khansela</string>
     <string name="staff_appeals_decide">Nquma</string>
@@ -53,9 +53,9 @@
     <string name="staff_audit_action_account_stripe_disconnected">I-Stripe inqamukile</string>
     <string name="staff_audit_action_account_stripe_onboarded">I-Stripe ifakiwe</string>
     <string name="staff_audit_action_account_stripe_restricted">I-Stripe ivinjelwe</string>
-    <string name="staff_audit_action_account_suspended">Kumiswe njengomthengisi</string>
+    <string name="staff_audit_action_account_suspended">Kunqunyanyiswe njengomthengisi</string>
     <string name="staff_audit_action_account_unbanned">Ukuvinjelwa kususiwe</string>
-    <string name="staff_audit_action_account_unsuspended">Ukumiswa kususiwe</string>
+    <string name="staff_audit_action_account_unsuspended">Ukunqunyanyiswa kususiwe</string>
     <string name="staff_audit_action_auction_bid_placed">Ukuncintisana kufakiwe</string>
     <string name="staff_audit_action_auction_created">Indali idaliwe</string>
     <string name="staff_audit_action_auction_ended_sold">Indali ithengisiwe</string>
@@ -261,7 +261,7 @@
     <string name="staff_reports_action_dismiss">Cashisa</string>
     <string name="staff_reports_action_label">Isenzo</string>
     <string name="staff_reports_action_remove">Khipha</string>
-    <string name="staff_reports_action_suspend">Misa njengomthengisi</string>
+    <string name="staff_reports_action_suspend">Nqunyanyisa njengomthengisi</string>
     <string name="staff_reports_action_taken_toast">Isenzo sokubika sithathiwe</string>
     <string name="staff_reports_action_warn">Xwayisa</string>
     <string name="staff_reports_any_status">Zonke izimo</string>
@@ -345,7 +345,7 @@
     <string name="staff_status_review">Kulindele ukuhlolwa</string>
     <string name="staff_status_sold">Kudayisiwe</string>
     <string name="staff_status_support">Usekelo</string>
-    <string name="staff_status_suspended">Kumisiwe</string>
+    <string name="staff_status_suspended">Kunqunyanyisiwe</string>
     <string name="staff_team_action_remove">Khipha</string>
     <string name="staff_team_add_member">Engeza ilungu</string>
     <string name="staff_team_added_by_label">Kwengezwe ngu:</string>
@@ -370,7 +370,7 @@
     <string name="staff_team_toast_role_updated">Indima ibuyekeziwe</string>
     <string name="staff_audit_action_auction_cancelled">Indali ikhanseliwe</string>
 
-    <string name="staff_accounts_action_unsuspend_title">Susa ukumiswa</string>
+    <string name="staff_accounts_action_unsuspend_title">Susa ukunqunyanyiswa</string>
     <string name="staff_accounts_reason_optional_label">Isizathu (akudingekile)</string>
     <string name="staff_appeals_reason_label">Isizathu sokudlulisa kukamthengisi</string>
     <string name="staff_audit_action_staff_team_role_changed">Indima yesisebenzi ishintshiwe</string>

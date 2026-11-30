@@ -640,7 +640,7 @@
     <string name="market_listing_detail_buy_now_price">Азыр сатып алуу — %1$s</string>
     <string name="market_listing_detail_manage_subscription">Жазылууну башкаруу</string>
     <string name="market_listing_detail_view_order">Буйрутмаңызды көрүү</string>
-    <string name="market_listing_held_title">Бул жарнама текшерүүгө чейин токтотулду</string>
+    <string name="market_listing_held_title">Бул жарнама текшерилгенге чейин кармалып турат</string>
     <string name="market_listing_rejected_title">Бул жарнама четке кагылды</string>
     <string name="market_listing_untitled">Аталышсыз тизме</string>
     <string name="market_listings_status_held">Карап чыгуу үчүн кармалган</string>

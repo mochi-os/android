@@ -640,7 +640,7 @@
     <string name="market_listing_detail_buy_now_price">هم‌اکنون بخرید — %1$s</string>
     <string name="market_listing_detail_manage_subscription">مدیریت اشتراک</string>
     <string name="market_listing_detail_view_order">نمایش سفارش شما</string>
-    <string name="market_listing_held_title">این آگهی تا بررسی متوقف شده است</string>
+    <string name="market_listing_held_title">این آگهی تا بررسی نگه داشته شده است</string>
     <string name="market_listing_rejected_title">این آگهی رد شد</string>
     <string name="market_listing_untitled">آگهی بدون عنوان</string>
     <string name="market_listings_status_held">در انتظار بازبینی</string>

@@ -640,7 +640,7 @@
     <string name="market_listing_detail_buy_now_price">Blije tani — %1$s</string>
     <string name="market_listing_detail_manage_subscription">Menaxho abonimin</string>
     <string name="market_listing_detail_view_order">Shiko porosinë tënde</string>
-    <string name="market_listing_held_title">Kjo shpallje është pezulluar në pritje të shqyrtimit</string>
+    <string name="market_listing_held_title">Kjo shpallje mbahet në pritje të shqyrtimit</string>
     <string name="market_listing_rejected_title">Kjo shpallje u refuzua</string>
     <string name="market_listing_untitled">Shpallje pa titull</string>
     <string name="market_listings_status_held">Mbajtur për shqyrtim</string>

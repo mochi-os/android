@@ -152,7 +152,7 @@
     <string name="staff_categories_type_physical">Fisico</string>
     <string name="staff_channel_name">Staff</string>
     <string name="staff_config_field_auto_approve">Soglia di approvazione automatica</string>
-    <string name="staff_config_field_hold">Soglia di sospensione</string>
+    <string name="staff_config_field_hold">Soglia di messa in attesa</string>
     <string name="staff_config_field_platform_fee">Commissione piattaforma</string>
     <string name="staff_config_field_review_window">Finestra di recensione</string>
     <string name="staff_config_field_stripe_oauth_client">ID client OAuth</string>
