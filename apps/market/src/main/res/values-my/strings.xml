@@ -345,7 +345,7 @@
     <string name="market_status_disputed">အငြင်းပွားနေသည်</string>
     <string name="market_status_paid">ပေးချေပြီး</string>
     <string name="market_status_paused">ခေတ္တရပ်ထားသည်</string>
-    <string name="market_status_pending">ဆိုင်းငံ့ထား</string>
+    <string name="market_status_pending">စောင့်ဆိုင်းဆဲ</string>
     <string name="market_status_refunded">ပြန်အမ်းပြီး</string>
     <string name="market_status_shipped">ပို့ဆောင်ပြီး</string>
     <string name="market_stripe_onboarding_check">အခြေအနေ စစ်ဆေးမည်</string>
@@ -643,7 +643,7 @@
     <string name="market_listing_held_title">ဤစာရင်းကို ပြန်လည်သုံးသပ်ရန် ထိန်းထားသည်</string>
     <string name="market_listing_rejected_title">ဤစာရင်းကို ငြင်းပယ်ခဲ့သည်</string>
     <string name="market_listing_untitled">ခေါင်းစဉ်မရှိသော စာရင်းသွင်းပစ္စည်း</string>
-    <string name="market_listings_status_held">သုံးသပ်ရန် ကိုင်ထား</string>
+    <string name="market_listings_status_held">သုံးသပ်ရန် ထိန်းထား</string>
     <string name="market_refund_dialog_amount_remaining">ကျန်ရှိသော %1$s အပြည့် ပြန်အမ်းရန် ဗလာထားပါ။</string>
     <string name="market_fee_preview_auction">Mochi သည် နောက်ဆုံး အနိုင်ရ လေလံ၏ %1$s%% ကို ယူသည်။ Stripe လုပ်ဆောင်ခများသည် ကျန်ငွေမှ ထုတ်ပါသည်။</string>
     <string name="market_fee_preview_sale">Mochi သည် ရောင်းချမှုတစ်ခုစီ၏ %1$s%% ကို ယူသည်။ Stripe လုပ်ဆောင်ခများသည် ကျန်ငွေမှ ထုတ်ပါသည်။</string>
@@ -702,7 +702,7 @@
     <string name="market_audit_appeal_denied">အယူခံ ငြင်းပယ်ပြီး</string>
     <string name="market_audit_appeal_upheld">အယူခံ ထောက်ခံပြီး</string>
     <string name="market_audit_moderation_approved">အတည်ပြုပြီး</string>
-    <string name="market_audit_moderation_hold">သုံးသပ်ရန် ကိုင်ထား</string>
+    <string name="market_audit_moderation_hold">သုံးသပ်ရန် ထိန်းထား</string>
     <string name="market_audit_moderation_rejected">ငြင်းပယ်ပြီး</string>
     <string name="market_audit_reason_checkout_expired">ငွေပေးချေမှု သက်တမ်းကုန်ပြီး</string>
     <string name="market_audit_reason_deauthorized">Stripe ဝင်ခွင့် ရုပ်သိမ်းပြီး</string>

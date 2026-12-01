@@ -643,7 +643,7 @@
     <string name="market_listing_held_title">ការផ្សាយនេះត្រូវបានឃាត់ទុកដើម្បីរង់ចាំការពិនិត្យ</string>
     <string name="market_listing_rejected_title">ការផ្សាយនេះត្រូវបានបដិសេធ</string>
     <string name="market_listing_untitled">បញ្ជីគ្មានចំណងជើង</string>
-    <string name="market_listings_status_held">កំពុងរង់ចាំការត្រួតពិនិត្យ</string>
+    <string name="market_listings_status_held">ឃាត់ទុកដើម្បីពិនិត្យ</string>
     <string name="market_refund_dialog_amount_remaining">ទុកឲ្យទទេដើម្បីសងប្រាក់នៅសល់ពេញលេញ %1$s។</string>
     <string name="market_fee_preview_auction">Mochi យក %1$s%% នៃការដេញថ្លៃឈ្នះចុងក្រោយ។ កម្រៃដំណើរការ Stripe ត្រូវកាត់ចេញពីការនៅសល់។</string>
     <string name="market_fee_preview_sale">Mochi យក %1$s%% នៃការលក់នីមួយៗ។ កម្រៃដំណើរការ Stripe ត្រូវកាត់ចេញពីការនៅសល់។</string>
@@ -702,7 +702,7 @@
     <string name="market_audit_appeal_denied">បណ្ដឹងឧទ្ធរណ៍ត្រូវបានបដិសេធ</string>
     <string name="market_audit_appeal_upheld">បណ្ដឹងឧទ្ធរណ៍ត្រូវបានទទួលស្គាល់</string>
     <string name="market_audit_moderation_approved">បានយល់ព្រម</string>
-    <string name="market_audit_moderation_hold">កំពុងរង់ចាំការត្រួតពិនិត្យ</string>
+    <string name="market_audit_moderation_hold">ឃាត់ទុកដើម្បីពិនិត្យ</string>
     <string name="market_audit_moderation_rejected">បានបដិសេធ</string>
     <string name="market_audit_reason_checkout_expired">ការទូទាត់ផុតកំណត់</string>
     <string name="market_audit_reason_deauthorized">បានដកការចូលប្រើ Stripe</string>

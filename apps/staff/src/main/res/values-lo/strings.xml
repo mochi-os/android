@@ -29,7 +29,7 @@
     <string name="staff_accounts_status_suspended">ໂຈະແລ້ວ</string>
     <string name="staff_accounts_submitting">ກຳລັງສົ່ງ…</string>
     <string name="staff_accounts_suspend">ໂຈະ</string>
-    <string name="staff_accounts_suspended_toast">ບັນຊີຖືກລະງັບ</string>
+    <string name="staff_accounts_suspended_toast">ບັນຊີຖືກໂຈະ</string>
     <string name="staff_accounts_unban">ປົດການແບນ</string>
     <string name="staff_accounts_unbanned_toast">ປົດການແບນບັນຊີແລ້ວ</string>
     <string name="staff_accounts_unnamed">ບໍ່ມີຊື່</string>
@@ -146,7 +146,7 @@
     <string name="staff_categories_type_physical">ກາຍະພາບ</string>
     <string name="staff_channel_name">ພະນັກງານ Mochi</string>
     <string name="staff_config_field_auto_approve">ຂີດຈຳກັດການອະນຸມັດອັດຕະໂນມັດ</string>
-    <string name="staff_config_field_hold">ຂອບເຂດການຄ້າງ</string>
+    <string name="staff_config_field_hold">ຂອບເຂດການພັກໄວ້</string>
     <string name="staff_config_field_platform_fee">ຄ່າທຳນຽມແພລດຟອມ</string>
     <string name="staff_config_field_review_window">ໜ້າຕ່າງຄຳວິຈານ</string>
     <string name="staff_config_field_stripe_oauth_client">ID ລູກຄ້າ OAuth</string>

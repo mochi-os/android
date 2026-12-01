@@ -5,7 +5,7 @@
     <string name="market_account_location_label">Locatie</string>
     <string name="market_account_save">Opslaan</string>
     <string name="market_account_status_banned_title">Account verbannen</string>
-    <string name="market_account_status_suspended_title">Account opgeschort</string>
+    <string name="market_account_status_suspended_title">Account geschorst</string>
     <string name="market_account_stripe_connect_failed">Kan geen verbinding maken met Stripe</string>
     <string name="market_account_stripe_dashboard">Stripe-dashboard openen</string>
     <string name="market_account_stripe_title">Stripe</string>
@@ -640,10 +640,10 @@
     <string name="market_listing_detail_buy_now_price">Nu kopen — %1$s</string>
     <string name="market_listing_detail_manage_subscription">Abonnement beheren</string>
     <string name="market_listing_detail_view_order">Bestelling bekijken</string>
-    <string name="market_listing_held_title">Deze advertentie is in afwachting van beoordeling</string>
+    <string name="market_listing_held_title">Deze advertentie wordt vastgehouden in afwachting van beoordeling</string>
     <string name="market_listing_rejected_title">Deze advertentie is afgewezen</string>
     <string name="market_listing_untitled">Naamloze advertentie</string>
-    <string name="market_listings_status_held">Wacht op beoordeling</string>
+    <string name="market_listings_status_held">Vastgehouden voor beoordeling</string>
     <string name="market_refund_dialog_amount_remaining">Laat leeg om het volledige resterende bedrag van %1$s terug te betalen.</string>
     <string name="market_fee_preview_auction">Mochi neemt %1$s%% van het uiteindelijke winnende bod. Stripe-verwerkingskosten worden afgetrokken van het resterende bedrag.</string>
     <string name="market_fee_preview_sale">Mochi neemt %1$s%% van elke verkoop. Stripe-verwerkingskosten worden afgetrokken van het resterende bedrag.</string>
@@ -707,7 +707,7 @@
     <string name="market_audit_appeal_denied">Bezwaar geweigerd</string>
     <string name="market_audit_appeal_upheld">Bezwaar gehonoreerd</string>
     <string name="market_audit_moderation_approved">Goedgekeurd</string>
-    <string name="market_audit_moderation_hold">Wacht op beoordeling</string>
+    <string name="market_audit_moderation_hold">Vastgehouden voor beoordeling</string>
     <string name="market_audit_moderation_rejected">Afgewezen</string>
     <string name="market_audit_reason_checkout_expired">Afrekenen verlopen</string>
     <string name="market_audit_reason_deauthorized">Stripe-toegang ingetrokken</string>

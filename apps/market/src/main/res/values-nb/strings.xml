@@ -640,10 +640,10 @@
     <string name="market_listing_detail_buy_now_price">Kjøp nå — %1$s</string>
     <string name="market_listing_detail_manage_subscription">Administrer abonnement</string>
     <string name="market_listing_detail_view_order">Se ordren din</string>
-    <string name="market_listing_held_title">Denne annonsen er satt på vent i påvente av gjennomgang</string>
+    <string name="market_listing_held_title">Denne annonsen er tilbakeholdt i påvente av gjennomgang</string>
     <string name="market_listing_rejected_title">Denne annonsen ble avvist</string>
     <string name="market_listing_untitled">Annonse uten tittel</string>
-    <string name="market_listings_status_held">Holdt for gjennomgang</string>
+    <string name="market_listings_status_held">Tilbakeholdt for gjennomgang</string>
     <string name="market_refund_dialog_amount_remaining">La stå tom for å refundere hele det resterende beløpet på %1$s.</string>
     <string name="market_fee_preview_auction">Mochi tar %1$s%% av det endelige vinnerbudet. Stripes behandlingsgebyrer trekkes fra resten.</string>
     <string name="market_fee_preview_sale">Mochi tar %1$s%% av hvert salg. Stripes behandlingsgebyrer trekkes fra resten.</string>
@@ -707,7 +707,7 @@
     <string name="market_audit_appeal_denied">Anke avslått</string>
     <string name="market_audit_appeal_upheld">Anke tatt til følge</string>
     <string name="market_audit_moderation_approved">Godkjent</string>
-    <string name="market_audit_moderation_hold">Holdt for gjennomgang</string>
+    <string name="market_audit_moderation_hold">Tilbakeholdt for gjennomgang</string>
     <string name="market_audit_moderation_rejected">Avvist</string>
     <string name="market_audit_reason_checkout_expired">Kasse utløpt</string>
     <string name="market_audit_reason_deauthorized">Stripe-tilgang tilbakekalt</string>

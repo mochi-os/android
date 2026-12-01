@@ -344,7 +344,7 @@
     <string name="market_status_delivered">Apachisqa</string>
     <string name="market_status_disputed">Disputasqa</string>
     <string name="market_status_paid">Pagasqa</string>
-    <string name="market_status_paused">Sayachisqa</string>
+    <string name="market_status_paused">Samachisqa</string>
     <string name="market_status_pending">Suyakuchkan</string>
     <string name="market_status_refunded">Qullqi kutichisqa</string>
     <string name="market_status_shipped">Apachisqa</string>
@@ -354,7 +354,7 @@
     <string name="market_subscribers_load_failed">Mana suscriptorkunata cargayta atinchu</string>
     <string name="market_subscription_detail_next_billing">Qatiq facturación p\'unchaw: %1$s</string>
     <string name="market_subscriptions_action_cancel">Mana ruway</string>
-    <string name="market_subscriptions_action_pause">Sayachiy</string>
+    <string name="market_subscriptions_action_pause">Samachiy</string>
     <string name="market_subscriptions_action_reactivate">Kutimanta activay</string>
     <string name="market_subscriptions_action_resume">Kutimanta qallariy</string>
     <string name="market_subscriptions_action_resubscribe">Yapamanta suscribikuy</string>
@@ -599,7 +599,7 @@
     <string name="market_audit_subscription_chargeback_won">Contracargo qichusqa</string>
     <string name="market_audit_subscription_created">Suscripción kamarisqa</string>
     <string name="market_audit_subscription_past_due">Pago pachan yallisqa</string>
-    <string name="market_audit_subscription_paused">Sayachisqa</string>
+    <string name="market_audit_subscription_paused">Samachisqa</string>
     <string name="market_audit_subscription_reactivated">Kutimanta activasqa</string>
     <string name="market_audit_subscription_resumed">Kutimanta qallarisqa</string>
     <string name="market_listings_remove_confirm">Qichuy</string>
@@ -640,7 +640,7 @@
     <string name="market_listing_detail_buy_now_price">Kunan rantiy — %1$s</string>
     <string name="market_listing_detail_manage_subscription">Suscripción kamachiy</string>
     <string name="market_listing_detail_view_order">Pedidoykita qhaway</string>
-    <string name="market_listing_held_title">Kay listadoqa qhawarinankama hark\'asqa kachkan</string>
+    <string name="market_listing_held_title">Kay listadoqa qhawarinankama hap\'isqa kachkan</string>
     <string name="market_listing_rejected_title">Kay listadoqa rechazasqa karqan</string>
     <string name="market_listing_untitled">Mana sutinchayniyuq listado</string>
     <string name="market_listings_status_held">Qhawarinapaq hap\'isqa</string>

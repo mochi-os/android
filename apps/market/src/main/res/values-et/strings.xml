@@ -301,7 +301,7 @@
     <string name="market_status_delivered">Tarnitud</string>
     <string name="market_status_disputed">Vaidluses</string>
     <string name="market_status_paid">Makstud</string>
-    <string name="market_status_paused">Peatatud</string>
+    <string name="market_status_paused">Pausitud</string>
     <string name="market_status_pending">Ootel</string>
     <string name="market_status_refunded">Tagasimakstud</string>
     <string name="market_status_shipped">Saadetud</string>
@@ -311,7 +311,7 @@
     <string name="market_subscribers_load_failed">Tellijate laadimine ebaõnnestus</string>
     <string name="market_subscription_detail_next_billing">Järgmine arvelduskuupäev: %1$s</string>
     <string name="market_subscriptions_action_cancel">Tühista</string>
-    <string name="market_subscriptions_action_pause">Peata</string>
+    <string name="market_subscriptions_action_pause">Pausi</string>
     <string name="market_subscriptions_action_reactivate">Reaktiveeri</string>
     <string name="market_subscriptions_action_resume">Jätka</string>
     <string name="market_subscriptions_action_resubscribe">Telli uuesti</string>
@@ -599,7 +599,7 @@
     <string name="market_audit_subscription_chargeback_won">Tagasinõue tagasi lükatud</string>
     <string name="market_audit_subscription_created">Tellimus loodud</string>
     <string name="market_audit_subscription_past_due">Makse tähtaeg möödas</string>
-    <string name="market_audit_subscription_paused">Peatatud</string>
+    <string name="market_audit_subscription_paused">Pausitud</string>
     <string name="market_audit_subscription_reactivated">Reaktiveeritud</string>
     <string name="market_audit_subscription_resumed">Jätkatud</string>
     <string name="market_listings_remove_confirm">Eemalda</string>
@@ -640,10 +640,10 @@
     <string name="market_listing_detail_buy_now_price">Osta kohe — %1$s</string>
     <string name="market_listing_detail_manage_subscription">Halda tellimust</string>
     <string name="market_listing_detail_view_order">Vaata oma tellimust</string>
-    <string name="market_listing_held_title">See kuulutus on ülevaatuseni ootel</string>
+    <string name="market_listing_held_title">See kuulutus on ülevaatuseni kinni peetud</string>
     <string name="market_listing_rejected_title">See kuulutus lükati tagasi</string>
     <string name="market_listing_untitled">Pealkirjata kuulutus</string>
-    <string name="market_listings_status_held">Ülevaatamiseks ootel</string>
+    <string name="market_listings_status_held">Ülevaatamiseks kinni peetud</string>
     <string name="market_refund_dialog_amount_remaining">Jäta tühjaks, et tagastada kogu järelejäänud %1$s.</string>
     <string name="market_fee_preview_auction">Mochi võtab %1$s%% lõplikust võitvast pakkumisest. Stripe\'i töötlemistasud arvatakse maha ülejäänud osast.</string>
     <string name="market_fee_preview_sale">Mochi võtab igast müügist %1$s%%. Stripe\'i töötlemistasud arvatakse maha ülejäänud osast.</string>
@@ -707,7 +707,7 @@
     <string name="market_audit_appeal_denied">Apellatsioon tagasi lükatud</string>
     <string name="market_audit_appeal_upheld">Apellatsioon rahuldatud</string>
     <string name="market_audit_moderation_approved">Kinnitatud</string>
-    <string name="market_audit_moderation_hold">Ülevaatamiseks ootel</string>
+    <string name="market_audit_moderation_hold">Ülevaatamiseks kinni peetud</string>
     <string name="market_audit_moderation_rejected">Tagasi lükatud</string>
     <string name="market_audit_reason_checkout_expired">Kassa aegus</string>
     <string name="market_audit_reason_deauthorized">Stripe\'i juurdepääs võeti ära</string>

@@ -5,7 +5,7 @@
     <string name="market_account_location_label">स्थान</string>
     <string name="market_account_save">सेव करें</string>
     <string name="market_account_status_banned_title">अकाउंट बैन किया गया</string>
-    <string name="market_account_status_suspended_title">अकाउंट निलंबित</string>
+    <string name="market_account_status_suspended_title">अकाउंट सस्पेंड किया गया</string>
     <string name="market_account_stripe_connect_failed">Stripe से कनेक्ट नहीं हो सका</string>
     <string name="market_account_stripe_dashboard">Stripe डैशबोर्ड खोलें</string>
     <string name="market_account_stripe_title">Stripe</string>
@@ -640,10 +640,10 @@
     <string name="market_listing_detail_buy_now_price">अभी खरीदें — %1$s</string>
     <string name="market_listing_detail_manage_subscription">सदस्यता प्रबंधित करें</string>
     <string name="market_listing_detail_view_order">अपना ऑर्डर देखें</string>
-    <string name="market_listing_held_title">यह लिस्टिंग समीक्षा लंबित रहने तक रोकी गई है</string>
+    <string name="market_listing_held_title">यह लिस्टिंग समीक्षा लंबित रहने तक होल्ड पर है</string>
     <string name="market_listing_rejected_title">यह लिस्टिंग अस्वीकृत कर दी गई</string>
     <string name="market_listing_untitled">बिना शीर्षक की लिस्टिंग</string>
-    <string name="market_listings_status_held">समीक्षा के लिए रोका गया</string>
+    <string name="market_listings_status_held">समीक्षा के लिए होल्ड पर</string>
     <string name="market_refund_dialog_amount_remaining">पूर्ण शेष %1$s वापस करने के लिए खाली छोड़ दें।</string>
     <string name="market_fee_preview_auction">Mochi अंतिम विजयी बोली का %1$s%% लेता है। Stripe प्रसंस्करण शुल्क शेष से कटते हैं।</string>
     <string name="market_fee_preview_sale">Mochi प्रत्येक बिक्री का %1$s%% लेता है। Stripe प्रसंस्करण शुल्क शेष से कटते हैं।</string>
@@ -707,7 +707,7 @@
     <string name="market_audit_appeal_denied">अपील अस्वीकृत</string>
     <string name="market_audit_appeal_upheld">अपील बरकरार रखी गई</string>
     <string name="market_audit_moderation_approved">स्वीकृत</string>
-    <string name="market_audit_moderation_hold">समीक्षा के लिए रोका गया</string>
+    <string name="market_audit_moderation_hold">समीक्षा के लिए होल्ड पर</string>
     <string name="market_audit_moderation_rejected">अस्वीकृत</string>
     <string name="market_audit_reason_checkout_expired">चेकआउट समाप्त हो गया</string>
     <string name="market_audit_reason_deauthorized">Stripe एक्सेस वापस ले लिया गया</string>

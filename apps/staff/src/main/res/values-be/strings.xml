@@ -113,7 +113,7 @@
     <string name="staff_audit_action_subscription_chargeback_won">Запыт на вяртанне плацяжу адхілены</string>
     <string name="staff_audit_action_subscription_created">Падпіска створана</string>
     <string name="staff_audit_action_subscription_past_due">Аплата пратэрмінавана</string>
-    <string name="staff_audit_action_subscription_paused">Прыпынена</string>
+    <string name="staff_audit_action_subscription_paused">На паўзе</string>
     <string name="staff_audit_action_subscription_reactivated">Рэактывавана</string>
     <string name="staff_audit_action_subscription_resumed">Аднаўлена</string>
     <string name="staff_audit_actor_system">Сістэма</string>

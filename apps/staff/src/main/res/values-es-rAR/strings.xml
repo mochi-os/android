@@ -39,23 +39,10 @@
     <string name="staff_accounts_any_seller">Todos</string>
     <string name="staff_accounts_any_status">Todos</string>
 
-    <string name="staff_accounts_action_ban_title">Banear cuenta</string>
-    <string name="staff_accounts_action_unban_title">Levantar baneo</string>
-    <string name="staff_accounts_action_unsuspend_title">Levantar suspensión</string>
-    <string name="staff_accounts_ban">Banear</string>
-    <string name="staff_accounts_banned_toast">Cuenta baneada</string>
-    <string name="staff_accounts_status_banned">Baneada</string>
-    <string name="staff_accounts_status_suspended">Suspendida</string>
-    <string name="staff_accounts_unban">Desbanear</string>
-    <string name="staff_accounts_unbanned_toast">Cuenta desbaneada</string>
-    <string name="staff_accounts_unsuspend">Reactivar</string>
     <string name="staff_accounts_verification_level">N%1$s</string>
     <string name="staff_appeals_decision_denied">Mantener publicación rechazada</string>
     <string name="staff_appeals_upheld_toast">Apelación aceptada</string>
-    <string name="staff_audit_action_account_banned">Baneada</string>
     <string name="staff_audit_action_account_stripe_onboarded">Stripe configurado</string>
-    <string name="staff_audit_action_account_unbanned">Desbaneada</string>
-    <string name="staff_audit_action_account_unsuspended">Reactivada</string>
     <string name="staff_audit_action_auction_bid_placed">Oferta realizada</string>
     <string name="staff_audit_action_auction_ended_unsold">Subasta finalizada sin vender</string>
     <string name="staff_audit_action_listing_approved">Aprobada por staff</string>
@@ -69,7 +56,6 @@
     <string name="staff_audit_action_subscription_active">Vuelta a activa</string>
     <string name="staff_audit_action_subscription_cancelled">Cancelada</string>
     <string name="staff_audit_action_subscription_chargeback_lost">Contracargo confirmado</string>
-    <string name="staff_audit_action_subscription_paused">Pausada</string>
     <string name="staff_audit_action_subscription_reactivated">Reactivada</string>
     <string name="staff_audit_action_subscription_resumed">Reanudada</string>
     <string name="staff_categories_delete_desc">¿Eliminar “%1$s”? Esta acción no se puede deshacer.</string>
@@ -107,7 +93,6 @@
     <string name="staff_listings_status_removed">Eliminada</string>
     <string name="staff_listings_status_sold">Vendida</string>
     <string name="staff_moderation_empty">Sin entradas de moderación</string>
-    <string name="staff_reports_action_ban">Banear usuario</string>
     <string name="staff_reports_action_taken_toast">Acción aplicada al reporte</string>
     <string name="staff_reports_dialog_title_action">Aplicar acción al reporte</string>
     <string name="staff_reports_empty">Sin reportes</string>

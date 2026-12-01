@@ -10,7 +10,7 @@
     <string name="market_account_saved">Өөрчлөлт хадгалагдсан</string>
     <string name="market_account_status_banned_title">Бүртгэлд хориг тавьсан</string>
     <string name="market_account_status_restrictions">Таны бүртгэл энэ төлөвт байгаа үед шинэ зар үүсгэх, захиалга гүйцэтгэх зэрэг зарим үйлдэл хязгаарлагдсан.</string>
-    <string name="market_account_status_suspended_title">Бүртгэлийг түр зогсоосон</string>
+    <string name="market_account_status_suspended_title">Бүртгэлийг түдгэлзүүлсэн</string>
     <string name="market_account_stripe_charges_disabled">Төлбөр идэвхгүй</string>
     <string name="market_account_stripe_charges_enabled">Төлбөр идэвхтэй</string>
     <string name="market_account_stripe_connect_failed">Stripe-тэй холбогдож чадсангүй</string>
@@ -299,7 +299,7 @@
     <string name="market_profile_no_reviews">Одоогоор үнэлгээ алга.</string>
     <string name="market_profile_reviews_section">Шүүмжүүд</string>
     <string name="market_profile_status_banned">Хориглосон</string>
-    <string name="market_profile_status_suspended">Түр зогсоосон</string>
+    <string name="market_profile_status_suspended">Түдгэлзүүлсэн</string>
     <string name="market_profile_verified">Баталгаажсан</string>
     <string name="market_purchase_confirm_delivery">Хүлээж авсан гэдгийг баталгаажуулах</string>
     <string name="market_purchase_delivery">Хүргэлт</string>
@@ -516,7 +516,7 @@
     <string name="market_seller_status_banned">Хориглосон</string>
     <string name="market_seller_status_not_activated">Идэвхжээгүй</string>
     <string name="market_seller_status_setup_incomplete">Тохиргоо дуусаагүй</string>
-    <string name="market_seller_status_suspended">Түр зогсоосон</string>
+    <string name="market_seller_status_suspended">Түдгэлзүүлсэн</string>
     <string name="market_seller_step_activate_desc">Бараа байршуулж эхлэхийн тулд худалдагчийн профайлаа үүсгэнэ үү</string>
     <string name="market_seller_step_activate_title">Худалдагчийн бүртгэлийг идэвхжүүлэх</string>
     <string name="market_seller_step_stripe_desc">Худалдан авагчдаас төлбөр хүлээн авахын тулд Stripe бүртгэлийг холбоно уу</string>
@@ -551,9 +551,9 @@
     <string name="market_audit_account_stripe_disconnected">Stripe салгагдсан</string>
     <string name="market_audit_account_stripe_onboarded">Stripe бүртгэгдсэн</string>
     <string name="market_audit_account_stripe_restricted">Stripe хязгаарлагдсан</string>
-    <string name="market_audit_account_suspended">Худалдагчаар түр зогсоосон</string>
+    <string name="market_audit_account_suspended">Худалдагчаар түдгэлзүүлсэн</string>
     <string name="market_audit_account_unbanned">Хоригоос гаргасан</string>
-    <string name="market_audit_account_unsuspended">Түр зогсоолтыг арилгалаа</string>
+    <string name="market_audit_account_unsuspended">Түдгэлзүүлэлтийг арилгалаа</string>
     <string name="market_audit_auction_bid_placed">Санал гаргасан</string>
     <string name="market_audit_auction_created">Дуудлага худалдаа үүсгэсэн</string>
     <string name="market_audit_auction_ended_sold">Дуудлага худалдаа зарагдсан</string>
@@ -639,10 +639,10 @@
     <string name="market_listing_detail_buy_now_price">Одоо худалдан авах — %1$s</string>
     <string name="market_listing_detail_manage_subscription">Захиалгыг удирдах</string>
     <string name="market_listing_detail_view_order">Захиалгаа үзэх</string>
-    <string name="market_listing_held_title">Энэ зарыг хянах хүртэл хүлээлэгт оруулсан</string>
+    <string name="market_listing_held_title">Энэ зарыг хянах хүртэл саатуулсан</string>
     <string name="market_listing_rejected_title">Энэ зарыг татгалзсан</string>
     <string name="market_listing_untitled">Гарчиггүй зар</string>
-    <string name="market_listings_status_held">Хяналт хийгдэж байна</string>
+    <string name="market_listings_status_held">Хянахаар саатуулсан</string>
     <string name="market_refund_dialog_amount_remaining">Үлдсэн %1$s-н бүрэн буцаалтын хувьд хоосон үлдээнэ үү.</string>
     <string name="market_fee_preview_auction">Mochi эцсийн ялагч үнийн саналын %1$s%%-г авна. Stripe боловсруулалтын шимтгэлүүд үлдсэнээс гарна.</string>
     <string name="market_fee_preview_sale">Mochi худалдаа тус бүрээс %1$s%%-г авна. Stripe боловсруулалтын шимтгэлүүд үлдсэнээс гарна.</string>
@@ -706,7 +706,7 @@
     <string name="market_audit_appeal_denied">Гомдол татгалзсан</string>
     <string name="market_audit_appeal_upheld">Гомдол хүчинтэй</string>
     <string name="market_audit_moderation_approved">Зөвшөөрсөн</string>
-    <string name="market_audit_moderation_hold">Хяналт хийгдэж байна</string>
+    <string name="market_audit_moderation_hold">Хянахаар саатуулсан</string>
     <string name="market_audit_moderation_rejected">Татгалзсан</string>
     <string name="market_audit_reason_checkout_expired">Төлбөрийн хугацаа дууссан</string>
     <string name="market_audit_reason_deauthorized">Stripe хандалтыг хүчингүй болголоо</string>

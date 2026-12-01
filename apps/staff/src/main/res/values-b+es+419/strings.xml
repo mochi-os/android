@@ -3,14 +3,14 @@
 
     <string name="launcher_staff">Mochi Personal</string>
     <string name="staff_accounts_action_ban_title">Bloquear cuenta</string>
-    <string name="staff_accounts_action_unban_title">Quitar el baneo</string>
+    <string name="staff_accounts_action_unban_title">Quitar el bloqueo</string>
     <string name="staff_accounts_action_unsuspend_title">Quitar la suspensión</string>
     <string name="staff_accounts_any_seller">Todo</string>
     <string name="staff_accounts_any_status">Todo</string>
     <string name="staff_accounts_ban">Bloquear</string>
     <string name="staff_accounts_banned_toast">Cuenta bloqueada</string>
     <string name="staff_accounts_status_banned">Bloqueado</string>
-    <string name="staff_accounts_unban">Quitar veto</string>
+    <string name="staff_accounts_unban">Desbloquear</string>
     <string name="staff_accounts_unbanned_toast">Cuenta desbloqueada</string>
     <string name="staff_accounts_unsuspend">Quitar suspensión</string>
     <string name="staff_appeals_denied_toast">Apelación denegada</string>
@@ -18,7 +18,7 @@
     <string name="staff_appeals_upheld_toast">Apelación admitida</string>
     <string name="staff_audit_action_account_banned">Bloqueado</string>
     <string name="staff_audit_action_account_stripe_onboarded">Stripe registrado</string>
-    <string name="staff_audit_action_account_unbanned">Veto eliminado</string>
+    <string name="staff_audit_action_account_unbanned">Desbloqueado</string>
     <string name="staff_audit_action_account_unsuspended">Suspensión eliminada</string>
     <string name="staff_audit_action_auction_payment_overdue">Pago de subasta vencido</string>
     <string name="staff_audit_action_dispute_responded">El vendedor respondió</string>

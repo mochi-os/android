@@ -8,7 +8,7 @@
     <string name="market_account_save">ບັນທຶກ</string>
     <string name="market_account_saved">ບັນທຶກການປ່ຽນແປງແລ້ວ</string>
     <string name="market_account_status_banned_title">ບັນຊີຖືກແບນ</string>
-    <string name="market_account_status_suspended_title">ບັນຊີຖືກລະງັບ</string>
+    <string name="market_account_status_suspended_title">ບັນຊີຖືກໂຈະ</string>
     <string name="market_account_stripe_connect_failed">ບໍ່ສາມາດເຊື່ອມຕໍ່ Stripe ໄດ້</string>
     <string name="market_account_stripe_dashboard">ເປີດແດັຊບອດ Stripe</string>
     <string name="market_account_stripe_title">Stripe</string>
@@ -640,10 +640,10 @@
     <string name="market_listing_detail_buy_now_price">ຊື້ດຽວນີ້ — %1$s</string>
     <string name="market_listing_detail_manage_subscription">ຈັດການການສະໝັກ</string>
     <string name="market_listing_detail_view_order">ເບິ່ງຄຳສັ່ງຊື້ຂອງທ່ານ</string>
-    <string name="market_listing_held_title">ລາຍການນີ້ຖືກລະງັບໄວ້ລໍຖ້າການກວດສອບ</string>
+    <string name="market_listing_held_title">ລາຍການນີ້ຖືກພັກໄວ້ລໍຖ້າການກວດສອບ</string>
     <string name="market_listing_rejected_title">ລາຍການນີ້ຖືກປະຕິເສດ</string>
     <string name="market_listing_untitled">ລາຍການບໍ່ມີຊື່</string>
-    <string name="market_listings_status_held">ຄ້າງໄວ້ເພື່ອທົບທວນ</string>
+    <string name="market_listings_status_held">ພັກໄວ້ເພື່ອທົບທວນ</string>
     <string name="market_refund_dialog_amount_remaining">ປະໄວ້ຫວ່າງເພື່ອຄືນເງິນເຕັມຈຳນວນທີ່ຍັງເຫຼືອ %1$s.</string>
     <string name="market_fee_preview_auction">Mochi ເອົາ %1$s%% ຂອງການປະມູນທີ່ຊະນະສຸດທ້າຍ. ຄ່າທຳນຽມການປະມວນຜົນ Stripe ມາຈາກສ່ວນທີ່ເຫຼືອ.</string>
     <string name="market_fee_preview_sale">Mochi ເອົາ %1$s%% ຂອງແຕ່ລະການຂາຍ. ຄ່າທຳນຽມການປະມວນຜົນ Stripe ມາຈາກສ່ວນທີ່ເຫຼືອ.</string>
@@ -702,7 +702,7 @@
     <string name="market_audit_appeal_denied">ປະຕິເສດອຸທອນ</string>
     <string name="market_audit_appeal_upheld">ຍຶດໝັ້ນອຸທອນ</string>
     <string name="market_audit_moderation_approved">ອະນຸມັດແລ້ວ</string>
-    <string name="market_audit_moderation_hold">ຄ້າງໄວ້ເພື່ອທົບທວນ</string>
+    <string name="market_audit_moderation_hold">ພັກໄວ້ເພື່ອທົບທວນ</string>
     <string name="market_audit_moderation_rejected">ປະຕິເສດແລ້ວ</string>
     <string name="market_audit_reason_checkout_expired">ການຊຳລະເງິນໝົດອາຍຸ</string>
     <string name="market_audit_reason_deauthorized">ການເຂົ້າເຖິງ Stripe ຖືກຖອນຄືນແລ້ວ</string>

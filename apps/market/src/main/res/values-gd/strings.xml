@@ -8,7 +8,7 @@
     <string name="market_account_save">Sàbhail</string>
     <string name="market_account_saved">Chaidh na h-atharraichean a shàbhaladh</string>
     <string name="market_account_status_banned_title">Cunntas toirmisgte</string>
-    <string name="market_account_status_suspended_title">Cunntas air a chur à bith</string>
+    <string name="market_account_status_suspended_title">Cunntas air a chur an dàil</string>
     <string name="market_account_stripe_connect_failed">Cha b’ urrainn dhuinn ceangal ri Stripe</string>
     <string name="market_account_stripe_dashboard">Fosgail deas-bhòrd Stripe</string>
     <string name="market_account_stripe_refresh">Ath-nuadhaich an staid</string>
@@ -227,7 +227,7 @@
     <string name="market_profile_no_reviews">Gun lèirmheasan fhathast.</string>
     <string name="market_profile_reviews_section">Lèirmheasan</string>
     <string name="market_profile_status_banned">Toirmisgte</string>
-    <string name="market_profile_status_suspended">An cois</string>
+    <string name="market_profile_status_suspended">An dàil</string>
     <string name="market_profile_verified">Dearbhte</string>
     <string name="market_purchase_confirm_delivery">Dearbhaich faighinn</string>
     <string name="market_purchase_delivery">Lìbhrigeadh</string>
@@ -517,7 +517,7 @@
     <string name="market_seller_status_banned">Toirmisgte</string>
     <string name="market_seller_status_not_activated">Gun chur an gnìomh</string>
     <string name="market_seller_status_setup_incomplete">Suidheachadh neo-choileanta</string>
-    <string name="market_seller_status_suspended">An cois</string>
+    <string name="market_seller_status_suspended">An dàil</string>
     <string name="market_seller_step_activate_desc">Cruthaich a\' phròifil reiceadair agad gus tòiseachadh air nithean a chlàradh</string>
     <string name="market_seller_step_activate_title">Cuir an gnìomh cunntas reiceadair</string>
     <string name="market_seller_step_stripe_desc">Ceangail cunntas Stripe gus pàighidhean o luchd-ceannach a ghabhail</string>
@@ -552,9 +552,9 @@
     <string name="market_audit_account_stripe_disconnected">Stripe gun cheangal</string>
     <string name="market_audit_account_stripe_onboarded">Stripe air a chur air bòrd</string>
     <string name="market_audit_account_stripe_restricted">Stripe cuibhrichte</string>
-    <string name="market_audit_account_suspended">An cois mar reiceadair</string>
+    <string name="market_audit_account_suspended">An dàil mar reiceadair</string>
     <string name="market_audit_account_unbanned">Toirmeasg dheth</string>
-    <string name="market_audit_account_unsuspended">Cur an cois dheth</string>
+    <string name="market_audit_account_unsuspended">Cur-an-dàil air a thogail</string>
     <string name="market_audit_auction_bid_placed">Tairgse air a cur</string>
     <string name="market_audit_auction_created">Reic-tairgse air a chruthachadh</string>
     <string name="market_audit_auction_ended_sold">Reic-tairgse air a reic</string>

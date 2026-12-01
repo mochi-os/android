@@ -643,7 +643,7 @@
     <string name="market_listing_held_title">ಈ ಪಟ್ಟಿಯನ್ನು ಪರಿಶೀಲನೆ ಬಾಕಿ ಇರುವುದರಿಂದ ತಡೆಹಿಡಿಯಲಾಗಿದೆ</string>
     <string name="market_listing_rejected_title">ಈ ಪಟ್ಟಿಯನ್ನು ತಿರಸ್ಕರಿಸಲಾಗಿದೆ</string>
     <string name="market_listing_untitled">ಶೀರ್ಷಿಕೆಯಿಲ್ಲದ ಪಟ್ಟಿ</string>
-    <string name="market_listings_status_held">ಪರಿಶೀಲನೆಗಾಗಿ ಇರಿಸಲಾಗಿದೆ</string>
+    <string name="market_listings_status_held">ಪರಿಶೀಲನೆಗಾಗಿ ತಡೆಹಿಡಿಯಲಾಗಿದೆ</string>
     <string name="market_refund_dialog_amount_remaining">ಪೂರ್ಣ ಉಳಿದ %1$s ಮರುಪಾವತಿಗೆ ಖಾಲಿ ಬಿಡಿ.</string>
     <string name="market_fee_preview_auction">Mochi ಅಂತಿಮ ಗೆಲುವಿನ ಬಿಡ್‌ನ %1$s%% ತೆಗೆದುಕೊಳ್ಳುತ್ತದೆ. Stripe ಪ್ರಕ್ರಿಯೆ ಶುಲ್ಕಗಳು ಉಳಿದದ್ದರಿಂದ ಬರುತ್ತವೆ.</string>
     <string name="market_fee_preview_sale">Mochi ಪ್ರತಿ ಮಾರಾಟದ %1$s%% ತೆಗೆದುಕೊಳ್ಳುತ್ತದೆ. Stripe ಪ್ರಕ್ರಿಯೆ ಶುಲ್ಕಗಳು ಉಳಿದದ್ದರಿಂದ ಬರುತ್ತವೆ.</string>
@@ -707,7 +707,7 @@
     <string name="market_audit_appeal_denied">ಮನವಿ ನಿರಾಕರಿಸಲಾಗಿದೆ</string>
     <string name="market_audit_appeal_upheld">ಮನವಿ ಎತ್ತಿಹಿಡಿಯಲಾಗಿದೆ</string>
     <string name="market_audit_moderation_approved">ಅನುಮೋದಿಸಲಾಗಿದೆ</string>
-    <string name="market_audit_moderation_hold">ಪರಿಶೀಲನೆಗಾಗಿ ಇರಿಸಲಾಗಿದೆ</string>
+    <string name="market_audit_moderation_hold">ಪರಿಶೀಲನೆಗಾಗಿ ತಡೆಹಿಡಿಯಲಾಗಿದೆ</string>
     <string name="market_audit_moderation_rejected">ತಿರಸ್ಕರಿಸಲಾಗಿದೆ</string>
     <string name="market_audit_reason_checkout_expired">ಚೆಕ್‌ಔಟ್ ಅವಧಿ ಮುಗಿದಿದೆ</string>
     <string name="market_audit_reason_deauthorized">Stripe ಪ್ರವೇಶವನ್ನು ಹಿಂಪಡೆಯಲಾಗಿದೆ</string>

@@ -640,10 +640,10 @@
     <string name="market_listing_detail_buy_now_price">Niha bikire — %1$s</string>
     <string name="market_listing_detail_manage_subscription">Bibûrîna abonetiyê</string>
     <string name="market_listing_detail_view_order">Sîparîşa xwe bibîne</string>
-    <string name="market_listing_held_title">Ev reklam heta nirxandinê hatiye girtin</string>
+    <string name="market_listing_held_title">Ev reklam heta nirxandinê hatiye ragirtin</string>
     <string name="market_listing_rejected_title">Ev reklam hate redkirin</string>
     <string name="market_listing_untitled">Lîsteya bê sernav</string>
-    <string name="market_listings_status_held">Ji bo lêkolîn hat girtin</string>
+    <string name="market_listings_status_held">Ji bo lêkolîn hat ragirtin</string>
     <string name="market_refund_dialog_amount_remaining">Vala bihêle ji bo vegerandina tev ya berdewamê %1$s.</string>
     <string name="market_fee_preview_auction">Mochi %1$s%% ji pêşniyariya herî dawî ya serketî digire. Mesrefên kirpandinê yên Stripe ji yên mayî tên derxistin.</string>
     <string name="market_fee_preview_sale">Mochi %1$s%% ji her firotinê digire. Mesrefên kirpandinê yên Stripe ji yên mayî tên derxistin.</string>
@@ -707,7 +707,7 @@
     <string name="market_audit_appeal_denied">Îtîraz hat redkirin</string>
     <string name="market_audit_appeal_upheld">Îtîraz hat pejirandin</string>
     <string name="market_audit_moderation_approved">Erêkirî</string>
-    <string name="market_audit_moderation_hold">Ji bo lêkolîn hat girtin</string>
+    <string name="market_audit_moderation_hold">Ji bo lêkolîn hat ragirtin</string>
     <string name="market_audit_moderation_rejected">Hatiye redkirin</string>
     <string name="market_audit_reason_checkout_expired">Derketin diqede</string>
     <string name="market_audit_reason_deauthorized">Gihîştina Stripe hate vekişandin</string>

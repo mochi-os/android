@@ -8,7 +8,7 @@
     <string name="market_account_save">היט אויף</string>
     <string name="market_account_saved">ענדערונגען זענען געווארן אפגעראטעוועט</string>
     <string name="market_account_status_banned_title">קאָנטע פֿאַרבאָטן</string>
-    <string name="market_account_status_suspended_title">קאָנטע אויפֿגעהאַנגען</string>
+    <string name="market_account_status_suspended_title">קאָנטע סוספּענדירט</string>
     <string name="market_account_stripe_connect_failed">מען האָט נישט געקענט פֿאַרבינדן Stripe</string>
     <string name="market_account_stripe_dashboard">עפֿענען Stripe דאַשבאָרד</string>
     <string name="market_account_stripe_title">Stripe</string>

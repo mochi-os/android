@@ -113,7 +113,7 @@
     <string name="staff_audit_action_subscription_chargeback_won">Chargeback zamítnut</string>
     <string name="staff_audit_action_subscription_created">Předplatné vytvořeno</string>
     <string name="staff_audit_action_subscription_past_due">Platba po splatnosti</string>
-    <string name="staff_audit_action_subscription_paused">Pozastaveno</string>
+    <string name="staff_audit_action_subscription_paused">Přerušeno</string>
     <string name="staff_audit_action_subscription_reactivated">Znovu aktivováno</string>
     <string name="staff_audit_action_subscription_resumed">Pokračování obnoveno</string>
     <string name="staff_audit_actor_system">Systém</string>

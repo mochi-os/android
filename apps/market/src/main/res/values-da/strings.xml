@@ -640,7 +640,7 @@
     <string name="market_listing_detail_buy_now_price">Køb nu — %1$s</string>
     <string name="market_listing_detail_manage_subscription">Administrer abonnement</string>
     <string name="market_listing_detail_view_order">Se din ordre</string>
-    <string name="market_listing_held_title">Denne annonce er sat på hold, indtil den er gennemgået</string>
+    <string name="market_listing_held_title">Denne annonce er tilbageholdt, indtil den er gennemgået</string>
     <string name="market_listing_rejected_title">Denne annonce blev afvist</string>
     <string name="market_listing_untitled">Annonce uden titel</string>
     <string name="market_listings_status_held">Tilbageholdt til gennemgang</string>

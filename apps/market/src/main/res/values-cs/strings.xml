@@ -301,7 +301,7 @@
     <string name="market_status_delivered">Doručeno</string>
     <string name="market_status_disputed">Ve sporu</string>
     <string name="market_status_paid">Zaplaceno</string>
-    <string name="market_status_paused">Pozastaveno</string>
+    <string name="market_status_paused">Přerušeno</string>
     <string name="market_status_pending">Čeká</string>
     <string name="market_status_refunded">Refundováno</string>
     <string name="market_status_shipped">Odesláno</string>
@@ -311,7 +311,7 @@
     <string name="market_subscribers_load_failed">Nepodařilo se načíst odběratele</string>
     <string name="market_subscription_detail_next_billing">Další datum fakturace: %1$s</string>
     <string name="market_subscriptions_action_cancel">Zrušit</string>
-    <string name="market_subscriptions_action_pause">Pozastavit</string>
+    <string name="market_subscriptions_action_pause">Přerušit</string>
     <string name="market_subscriptions_action_reactivate">Znovu aktivovat</string>
     <string name="market_subscriptions_action_resume">Pokračovat</string>
     <string name="market_subscriptions_action_resubscribe">Znovu předplatit</string>
@@ -599,7 +599,7 @@
     <string name="market_audit_subscription_chargeback_won">Chargeback zamítnut</string>
     <string name="market_audit_subscription_created">Předplatné vytvořeno</string>
     <string name="market_audit_subscription_past_due">Platba po splatnosti</string>
-    <string name="market_audit_subscription_paused">Pozastaveno</string>
+    <string name="market_audit_subscription_paused">Přerušeno</string>
     <string name="market_audit_subscription_reactivated">Znovu aktivováno</string>
     <string name="market_audit_subscription_resumed">Pokračování obnoveno</string>
     <string name="market_listings_remove_confirm">Odebrat</string>

@@ -344,7 +344,7 @@
     <string name="market_status_delivered">I dorëzuar</string>
     <string name="market_status_disputed">I kontestuar</string>
     <string name="market_status_paid">I paguar</string>
-    <string name="market_status_paused">I ndaluar</string>
+    <string name="market_status_paused">I pauzuar</string>
     <string name="market_status_pending">Në pritje</string>
     <string name="market_status_refunded">I rimbursuar</string>
     <string name="market_status_shipped">Dërguar</string>
@@ -354,7 +354,7 @@
     <string name="market_subscribers_load_failed">Ngarkimi i abonentëve dështoi</string>
     <string name="market_subscription_detail_next_billing">Data tjetër e faturimit: %1$s</string>
     <string name="market_subscriptions_action_cancel">Anulo</string>
-    <string name="market_subscriptions_action_pause">Ndalo</string>
+    <string name="market_subscriptions_action_pause">Pauzo</string>
     <string name="market_subscriptions_action_reactivate">Riaktivizo</string>
     <string name="market_subscriptions_action_resume">Vazhdo</string>
     <string name="market_subscriptions_action_resubscribe">Abonohu përsëri</string>
@@ -599,7 +599,7 @@
     <string name="market_audit_subscription_chargeback_won">Chargeback u hodh poshtë</string>
     <string name="market_audit_subscription_created">Abonimi u krijua</string>
     <string name="market_audit_subscription_past_due">Pagesa e kaluar afatit</string>
-    <string name="market_audit_subscription_paused">I ndaluar</string>
+    <string name="market_audit_subscription_paused">I pauzuar</string>
     <string name="market_audit_subscription_reactivated">I riaktivizuar</string>
     <string name="market_audit_subscription_resumed">I rifilluar</string>
     <string name="market_listings_remove_confirm">Hiq</string>

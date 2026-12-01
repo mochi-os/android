@@ -3,9 +3,9 @@
     <string name="app_name">సిబ్బంది</string>
     <string name="launcher_staff">Mochi సిబ్బంది</string>
     <string name="staff_accounts_action_ban_title">ఖాతాను నిషేధించండి</string>
-    <string name="staff_accounts_action_suspend_title">ఖాతాను నిలిపివేయండి</string>
+    <string name="staff_accounts_action_suspend_title">ఖాతాను సస్పెండ్ చేయండి</string>
     <string name="staff_accounts_action_unban_title">నిషేధాన్ని తొలగించు</string>
-    <string name="staff_accounts_action_unsuspend_title">నిలిపివేతను తొలగించు</string>
+    <string name="staff_accounts_action_unsuspend_title">సస్పెన్షన్‌ను తొలగించు</string>
     <string name="staff_accounts_any_seller">అన్నీ</string>
     <string name="staff_accounts_any_status">అన్నీ</string>
     <string name="staff_accounts_ban">నిషేధించండి</string>

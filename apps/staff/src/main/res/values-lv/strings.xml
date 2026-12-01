@@ -113,7 +113,7 @@
     <string name="staff_audit_action_subscription_chargeback_won">Maksājuma apstrīdēšana noraidīta</string>
     <string name="staff_audit_action_subscription_created">Abonements izveidots</string>
     <string name="staff_audit_action_subscription_past_due">Maksājuma termiņš pagājis</string>
-    <string name="staff_audit_action_subscription_paused">Apturēts</string>
+    <string name="staff_audit_action_subscription_paused">Pauzēts</string>
     <string name="staff_audit_action_subscription_reactivated">Atkārtoti aktivizēts</string>
     <string name="staff_audit_action_subscription_resumed">Atsākts</string>
     <string name="staff_audit_actor_system">Sistēma</string>

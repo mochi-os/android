@@ -444,7 +444,7 @@
     <string name="market_status_disputed">Mübahisə altında</string>
     <string name="market_status_paid">Ödənildi</string>
     <string name="market_status_past_due">Vaxtı keçmiş</string>
-    <string name="market_status_paused">Dayandırıldı</string>
+    <string name="market_status_paused">Pauzada</string>
     <string name="market_status_pending">Gözləmədə</string>
     <string name="market_status_refunded">Geri qaytarıldı</string>
     <string name="market_status_shipped">Göndərildi</string>
@@ -598,7 +598,7 @@
     <string name="market_audit_subscription_chargeback_won">Chargeback rədd edildi</string>
     <string name="market_audit_subscription_created">Abunə yaradıldı</string>
     <string name="market_audit_subscription_past_due">Ödəniş vaxtı keçmişdir</string>
-    <string name="market_audit_subscription_paused">Dayandırıldı</string>
+    <string name="market_audit_subscription_paused">Pauzada</string>
     <string name="market_audit_subscription_reactivated">Yenidən aktivləşdirildi</string>
     <string name="market_audit_subscription_resumed">Davam etdirildi</string>
     <string name="market_listings_remove_confirm">Sil</string>

@@ -106,7 +106,7 @@
     <string name="staff_audit_action_subscription_chargeback_won">Contracargo apaqata</string>
     <string name="staff_audit_action_subscription_created">Suscripción luratawa</string>
     <string name="staff_audit_action_subscription_past_due">Pago pachapat qhiparata</string>
-    <string name="staff_audit_action_subscription_paused">Sayt\'ayata</string>
+    <string name="staff_audit_action_subscription_paused">Samart\'ayata</string>
     <string name="staff_audit_action_subscription_reactivated">Wasitat activata</string>
     <string name="staff_audit_action_subscription_resumed">Sarantayata</string>
     <string name="staff_audit_actor_system">Sistema</string>

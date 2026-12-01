@@ -640,10 +640,10 @@
     <string name="market_listing_detail_buy_now_price">ఇప్పుడే కొనండి — %1$s</string>
     <string name="market_listing_detail_manage_subscription">సభ్యత్వాన్ని నిర్వహించండి</string>
     <string name="market_listing_detail_view_order">మీ ఆర్డర్‌ను వీక్షించండి</string>
-    <string name="market_listing_held_title">ఈ లిస్టింగ్ సమీక్ష పెండింగ్‌లో ఉన్నందున నిలిపివేయబడింది</string>
+    <string name="market_listing_held_title">ఈ లిస్టింగ్ సమీక్ష పెండింగ్‌లో ఉన్నందున హోల్డ్‌లో ఉంది</string>
     <string name="market_listing_rejected_title">ఈ లిస్టింగ్ తిరస్కరించబడింది</string>
     <string name="market_listing_untitled">శీర్షిక లేని జాబితా</string>
-    <string name="market_listings_status_held">సమీక్ష కోసం ఉంచబడింది</string>
+    <string name="market_listings_status_held">సమీక్ష కోసం హోల్డ్‌లో ఉంది</string>
     <string name="market_refund_dialog_amount_remaining">పూర్తి మిగిలిన %1$s ని తిరిగి ఇవ్వడానికి ఖాళీగా ఉంచండి.</string>
     <string name="market_fee_preview_auction">Mochi తుది గెలుపు బిడ్‌లో %1$s%% తీసుకుంటుంది. Stripe ప్రాసెసింగ్ రుసుములు మిగిలిన దాని నుండి వస్తాయి.</string>
     <string name="market_fee_preview_sale">Mochi ప్రతి అమ్మకంలో %1$s%% తీసుకుంటుంది. Stripe ప్రాసెసింగ్ రుసుములు మిగిలిన దాని నుండి వస్తాయి.</string>
@@ -707,7 +707,7 @@
     <string name="market_audit_appeal_denied">అప్పీల్ తిరస్కరించబడింది</string>
     <string name="market_audit_appeal_upheld">అప్పీల్ సమర్థించబడింది</string>
     <string name="market_audit_moderation_approved">ఆమోదించబడింది</string>
-    <string name="market_audit_moderation_hold">సమీక్ష కోసం ఉంచబడింది</string>
+    <string name="market_audit_moderation_hold">సమీక్ష కోసం హోల్డ్‌లో ఉంది</string>
     <string name="market_audit_moderation_rejected">తిరస్కరించబడింది</string>
     <string name="market_audit_reason_checkout_expired">చెకౌట్ గడువు ముగిసింది</string>
     <string name="market_audit_reason_deauthorized">Stripe యాక్సెస్ ఉపసంహరించబడింది</string>

@@ -301,7 +301,7 @@
     <string name="market_status_delivered">Доставлено</string>
     <string name="market_status_disputed">Оспорено</string>
     <string name="market_status_paid">Оплачено</string>
-    <string name="market_status_paused">Приостановлено</string>
+    <string name="market_status_paused">На паузе</string>
     <string name="market_status_pending">Ожидание</string>
     <string name="market_status_refunded">Возвращено</string>
     <string name="market_status_shipped">Отправлено</string>
@@ -599,7 +599,7 @@
     <string name="market_audit_subscription_chargeback_won">Чарджбэк отклонён</string>
     <string name="market_audit_subscription_created">Подписка создана</string>
     <string name="market_audit_subscription_past_due">Платёж просрочен</string>
-    <string name="market_audit_subscription_paused">Приостановлено</string>
+    <string name="market_audit_subscription_paused">На паузе</string>
     <string name="market_audit_subscription_reactivated">Реактивировано</string>
     <string name="market_audit_subscription_resumed">Возобновлено</string>
     <string name="market_listings_remove_confirm">Удалить</string>

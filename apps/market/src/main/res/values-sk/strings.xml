@@ -301,7 +301,7 @@
     <string name="market_status_delivered">Doručené</string>
     <string name="market_status_disputed">Sporné</string>
     <string name="market_status_paid">Zaplatené</string>
-    <string name="market_status_paused">Pozastavené</string>
+    <string name="market_status_paused">Prerušené</string>
     <string name="market_status_pending">Čaká sa</string>
     <string name="market_status_refunded">Refundované</string>
     <string name="market_status_shipped">Odoslané</string>
@@ -311,7 +311,7 @@
     <string name="market_subscribers_load_failed">Nepodarilo sa načítať odberateľov</string>
     <string name="market_subscription_detail_next_billing">Ďalší dátum fakturácie: %1$s</string>
     <string name="market_subscriptions_action_cancel">Zrušiť</string>
-    <string name="market_subscriptions_action_pause">Pozastaviť</string>
+    <string name="market_subscriptions_action_pause">Prerušiť</string>
     <string name="market_subscriptions_action_reactivate">Reaktivovať</string>
     <string name="market_subscriptions_action_resume">Pokračovať</string>
     <string name="market_subscriptions_action_resubscribe">Znova predplatiť</string>
@@ -599,7 +599,7 @@
     <string name="market_audit_subscription_chargeback_won">Chargeback zamietnutý</string>
     <string name="market_audit_subscription_created">Predplatné vytvorené</string>
     <string name="market_audit_subscription_past_due">Platba po splatnosti</string>
-    <string name="market_audit_subscription_paused">Pozastavené</string>
+    <string name="market_audit_subscription_paused">Prerušené</string>
     <string name="market_audit_subscription_reactivated">Reaktivované</string>
     <string name="market_audit_subscription_resumed">Pokračuje</string>
     <string name="market_listings_remove_confirm">Odstrániť</string>

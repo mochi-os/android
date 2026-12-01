@@ -7,7 +7,7 @@
     <string name="market_account_location_label">Staðsetning</string>
     <string name="market_account_save">Vista</string>
     <string name="market_account_saved">Breytingar vistaðar</string>
-    <string name="market_account_status_banned_title">Reikningi lokað</string>
+    <string name="market_account_status_banned_title">Reikningur bannaður</string>
     <string name="market_account_status_suspended_title">Reikningur frystur</string>
     <string name="market_account_stripe_charges_disabled">Gjöld óvirk</string>
     <string name="market_account_stripe_charges_enabled">Gjöld virk</string>
@@ -232,7 +232,7 @@
     <string name="market_profile_no_reviews">Engar umsagnir enn.</string>
     <string name="market_profile_reviews_section">Umsagnir</string>
     <string name="market_profile_status_banned">Bannaður</string>
-    <string name="market_profile_status_suspended">Frestað</string>
+    <string name="market_profile_status_suspended">Frystur</string>
     <string name="market_profile_verified">Sannprófað</string>
     <string name="market_purchase_confirm_delivery">Staðfesta móttöku</string>
     <string name="market_purchase_delivery">Afhending</string>
@@ -517,7 +517,7 @@
     <string name="market_seller_status_banned">Bannaður</string>
     <string name="market_seller_status_not_activated">Ekki virkjað</string>
     <string name="market_seller_status_setup_incomplete">Uppsetningu ólokið</string>
-    <string name="market_seller_status_suspended">Frestað</string>
+    <string name="market_seller_status_suspended">Frystur</string>
     <string name="market_seller_step_activate_desc">Búðu til seljandasniðið þitt til að byrja að skrá hluti</string>
     <string name="market_seller_step_activate_title">Virkja seljandareikning</string>
     <string name="market_seller_step_stripe_desc">Tengdu Stripe reikning til að taka við greiðslum frá kaupendum</string>
@@ -552,9 +552,9 @@
     <string name="market_audit_account_stripe_disconnected">Stripe aftengt</string>
     <string name="market_audit_account_stripe_onboarded">Stripe-innskráning lokið</string>
     <string name="market_audit_account_stripe_restricted">Stripe takmarkað</string>
-    <string name="market_audit_account_suspended">Frestað sem seljanda</string>
+    <string name="market_audit_account_suspended">Frystur sem seljandi</string>
     <string name="market_audit_account_unbanned">Afbannað</string>
-    <string name="market_audit_account_unsuspended">Frestun afturkölluð</string>
+    <string name="market_audit_account_unsuspended">Frystingu aflétt</string>
     <string name="market_audit_auction_bid_placed">Boð sett fram</string>
     <string name="market_audit_auction_created">Uppboð búið til</string>
     <string name="market_audit_auction_ended_sold">Uppboð selt</string>
@@ -640,10 +640,10 @@
     <string name="market_listing_detail_buy_now_price">Kaupa núna — %1$s</string>
     <string name="market_listing_detail_manage_subscription">Stjórna áskrift</string>
     <string name="market_listing_detail_view_order">Skoða pöntunina þína</string>
-    <string name="market_listing_held_title">Þessi auglýsing er í bið þar til hún hefur verið yfirfarin</string>
+    <string name="market_listing_held_title">Þessari auglýsingu er haldið eftir þar til hún hefur verið yfirfarin</string>
     <string name="market_listing_rejected_title">Þessari auglýsingu var hafnað</string>
     <string name="market_listing_untitled">Auglýsing án titils</string>
-    <string name="market_listings_status_held">Bíður yfirferðar</string>
+    <string name="market_listings_status_held">Haldið eftir til yfirferðar</string>
     <string name="market_refund_dialog_amount_remaining">Skildu eftir autt til að endurgreiða allt sem eftir er, %1$s.</string>
     <string name="market_fee_preview_auction">Mochi tekur %1$s%% af endanlega sigurtilboðinu. Vinnslugjöld Stripe dragast frá afganginum.</string>
     <string name="market_fee_preview_sale">Mochi tekur %1$s%% af hverri sölu. Vinnslugjöld Stripe dragast frá afganginum.</string>
@@ -707,7 +707,7 @@
     <string name="market_audit_appeal_denied">Áfrýjun hafnað</string>
     <string name="market_audit_appeal_upheld">Áfrýjun staðfest</string>
     <string name="market_audit_moderation_approved">Samþykkt</string>
-    <string name="market_audit_moderation_hold">Bíður yfirferðar</string>
+    <string name="market_audit_moderation_hold">Haldið eftir til yfirferðar</string>
     <string name="market_audit_moderation_rejected">Hafnað</string>
     <string name="market_audit_reason_checkout_expired">Greiðsla útrunnin</string>
     <string name="market_audit_reason_deauthorized">Stripe-aðgangur afturkallaður</string>
@@ -721,7 +721,7 @@
     <string name="market_audit_reason_timeout">Umsagnartímabili lokið</string>
     <string name="market_audit_reason_unreachable">Ekki næst í Stripe-reikning</string>
     <string name="market_audit_refund_of">af %1$s</string>
-    <string name="market_audit_report_ban">Reikningi lokað</string>
+    <string name="market_audit_report_ban">Reikningur bannaður</string>
     <string name="market_audit_report_dismiss">Hafnað</string>
     <string name="market_audit_via_automatic">Lokið sjálfkrafa</string>
     <string name="market_audit_via_instant">Tafarlaus kaup</string>

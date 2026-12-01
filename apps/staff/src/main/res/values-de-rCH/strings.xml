@@ -44,7 +44,6 @@
     <string name="staff_categories_delete_desc">«%1$s» löschen? Dies kann nicht rückgängig gemacht werden.</string>
     <string name="staff_categories_dialog_creating">Wird erstellt…</string>
     <string name="staff_config_field_auto_approve">Schwelle für automatische Freigabe</string>
-    <string name="staff_config_field_hold">Schwelle für Zurückhaltung</string>
     <string name="staff_config_field_review_window">Prüfzeitraum</string>
     <string name="staff_dashboard_empty_listings">Keine aktuellen Inserate</string>
     <string name="staff_dashboard_empty_signups">Keine aktuellen Anmeldungen</string>

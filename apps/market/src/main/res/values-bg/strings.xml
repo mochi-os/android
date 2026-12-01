@@ -301,7 +301,7 @@
     <string name="market_status_delivered">Доставено</string>
     <string name="market_status_disputed">Оспорено</string>
     <string name="market_status_paid">Платено</string>
-    <string name="market_status_paused">Спрян</string>
+    <string name="market_status_paused">На пауза</string>
     <string name="market_status_pending">В очакване</string>
     <string name="market_status_refunded">Възстановено</string>
     <string name="market_status_shipped">Изпратено</string>
@@ -601,7 +601,7 @@
     <string name="market_audit_subscription_chargeback_won">Обратното плащане е отхвърлено</string>
     <string name="market_audit_subscription_created">Абонаментът е създаден</string>
     <string name="market_audit_subscription_past_due">Плащането е просрочено</string>
-    <string name="market_audit_subscription_paused">Спрян</string>
+    <string name="market_audit_subscription_paused">На пауза</string>
     <string name="market_audit_subscription_reactivated">Реактивиран</string>
     <string name="market_audit_subscription_resumed">Възобновен</string>
     <string name="market_listings_remove_confirm">Премахни</string>

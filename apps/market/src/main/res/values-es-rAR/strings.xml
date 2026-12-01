@@ -43,20 +43,17 @@
     <string name="market_listing_detail_title">Anuncio</string>
     <string name="market_section_listings">Avisos recientes</string>
     <string name="market_sidebar_listings">Anuncios</string>
-    <string name="market_account_status_banned_title">Cuenta baneada</string>
     <string name="market_bid_dialog_success">Oferta realizada</string>
     <string name="market_bids_tab_outbid">Superado</string>
     <string name="market_listing_detail_already_reported">Denunciado</string>
     <string name="market_listings_filter_expired">Vencida</string>
     <string name="market_listings_filter_rejected">Rechazada</string>
     <string name="market_listings_filter_sold">Vendida</string>
-    <string name="market_profile_status_banned">Baneada</string>
     <string name="market_purchase_review_body">Revisar</string>
     <string name="market_purchase_review_rating">Calificación</string>
     <string name="market_refund_reason_not_as_described">No coincide con la descripción</string>
     <string name="market_reviews_tab_received">Recibidas</string>
     <string name="market_reviews_tab_sent">Enviadas</string>
-    <string name="market_status_paused">Pausada</string>
 
     <string name="market_account_status_restrictions">Algunas acciones, como crear nuevos anuncios y completar pedidos, están restringidas mientras la cuenta esté en este estado.</string>
     <string name="market_appeal_dialog_failed">No se pudo enviar la apelación</string>
@@ -160,16 +157,12 @@
     <string name="market_seller_manage_stripe">Gestionar Stripe</string>
     <string name="market_seller_settings_title">Ajustes de vendedor</string>
     <string name="market_seller_setup_desc_ready">Tu configuración de vendedor está completa. Aquí puedes gestionar Stripe o consultar el estado actual de tu cuenta.</string>
-    <string name="market_seller_status_banned">Vetado</string>
     <string name="market_sidebar_seller_settings">Ajustes de vendedor</string>
     <string name="market_editor_start_time_help">Dejalo en blanco para empezar al publicar.</string>
     <string name="market_editor_start_time_clear">Quitar</string>
     <string name="market_listings_remove_confirm">Quitá</string>
     <string name="market_listings_remove_title">¿Quitás este aviso?</string>
-    <string name="market_audit_account_banned">Baneada</string>
     <string name="market_audit_account_stripe_onboarded">Stripe configurado</string>
-    <string name="market_audit_account_unbanned">Desbaneada</string>
-    <string name="market_audit_account_unsuspended">Reactivada</string>
     <string name="market_audit_auction_bid_placed">Oferta realizada</string>
     <string name="market_audit_auction_ended_unsold">Subasta finalizada sin vender</string>
     <string name="market_audit_listing_approved">Aprobada por staff</string>
@@ -180,7 +173,6 @@
     <string name="market_audit_report_actioned">Denuncia atendida</string>
     <string name="market_audit_report_created">Denunciado</string>
     <string name="market_audit_subscription_chargeback_lost">Contracargo confirmado</string>
-    <string name="market_audit_subscription_paused">Pausada</string>
     <string name="market_audit_subscription_reactivated">Reactivada</string>
     <string name="market_audit_subscription_resumed">Reanudada</string>
     <string name="market_dispute_status_responded">Respondida</string>
@@ -206,6 +198,5 @@
     <string name="market_subscriptions_cancel_past_due_body">Esto va a cancelar tu suscripción ahora. El pago de la renovación falló, así que el acceso termina de inmediato.</string>
     <string name="market_audit_appeal_upheld">Apelación aceptada</string>
     <string name="market_audit_moderation_rejected">Rechazada</string>
-    <string name="market_audit_report_ban">Cuenta baneada</string>
     <string name="market_audit_report_dismiss">Desestimado</string>
 </resources>

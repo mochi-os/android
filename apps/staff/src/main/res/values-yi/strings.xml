@@ -29,12 +29,12 @@
     <string name="staff_accounts_status_suspended">סוספּענדירט</string>
     <string name="staff_accounts_submitting">שיקט…</string>
     <string name="staff_accounts_suspend">סוספּענדיר</string>
-    <string name="staff_accounts_suspended_toast">קאָנטע אויפֿגעהאַנגען</string>
+    <string name="staff_accounts_suspended_toast">קאָנטע סוספּענדירט</string>
     <string name="staff_accounts_unban">אומבאַנען</string>
     <string name="staff_accounts_unbanned_toast">קאָנטע אומפֿאַרבאָטן</string>
     <string name="staff_accounts_unnamed">אָן נאָמען</string>
     <string name="staff_accounts_unsuspend">אומסוספּענדירן</string>
-    <string name="staff_accounts_unsuspended_toast">קאָנטע אומאויפֿגעהאַנגען</string>
+    <string name="staff_accounts_unsuspended_toast">קאָנטע אומסוספּענדירט</string>
     <string name="staff_accounts_verification_level">L%1$s</string>
     <string name="staff_appeals_cancel">אָפּזאָגן</string>
     <string name="staff_appeals_decide">פּסקנען</string>

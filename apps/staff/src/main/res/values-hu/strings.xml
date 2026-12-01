@@ -152,7 +152,7 @@
     <string name="staff_categories_type_physical">Fizikai</string>
     <string name="staff_channel_name">Munkatársak</string>
     <string name="staff_config_field_auto_approve">Automatikus jóváhagyás küszöbe</string>
-    <string name="staff_config_field_hold">Várakozási küszöb</string>
+    <string name="staff_config_field_hold">Visszatartási küszöb</string>
     <string name="staff_config_field_platform_fee">Platformdíj</string>
     <string name="staff_config_field_review_window">Értékelési ablak</string>
     <string name="staff_config_field_stripe_oauth_client">OAuth kliens-azonosító</string>

@@ -8,7 +8,7 @@
     <string name="market_account_save">Olkaa\'i</string>
     <string name="market_account_saved">Jijjiiramooti olfaman</string>
     <string name="market_account_status_banned_title">Akkaawuntiin dhorkame</string>
-    <string name="market_account_status_suspended_title">Akkaawuntiin yeroof dhaabbate</string>
+    <string name="market_account_status_suspended_title">Akkaawuntiin hidhame</string>
     <string name="market_account_stripe_connect_failed">Stripe wajjin walqabsiisuun hin dandaʼamne</string>
     <string name="market_account_stripe_dashboard">Daashboordii Stripe banuu</string>
     <string name="market_account_stripe_title">Stripe</string>
@@ -553,7 +553,7 @@
     <string name="market_audit_account_stripe_onboarded">Stripe galmaa\'eera</string>
     <string name="market_audit_account_stripe_restricted">Stripe daangeessameera</string>
     <string name="market_audit_account_suspended">Akka gurguraatti hidhameera</string>
-    <string name="market_audit_account_unbanned">Hidhuu kaafameera</string>
+    <string name="market_audit_account_unbanned">Dhorkaan kaafameera</string>
     <string name="market_audit_account_unsuspended">Hidhamuun kaafameera</string>
     <string name="market_audit_auction_bid_placed">Iyyannoon kaa\'ame</string>
     <string name="market_audit_auction_created">Gurgurtaan caaltuu uumame</string>
@@ -643,7 +643,7 @@
     <string name="market_listing_held_title">Tarreeffamni kun hanga ilaalamutti qabamee jira</string>
     <string name="market_listing_rejected_title">Tarreeffamni kun kufaa ta\'eera</string>
     <string name="market_listing_untitled">Tarreeffama mata dureen hin qabne</string>
-    <string name="market_listings_status_held">Madaallii eeggate</string>
+    <string name="market_listings_status_held">Madaalliif qabame</string>
     <string name="market_refund_dialog_amount_remaining">Hanga hafa guutuu %1$s deebisuuf duwwaa kaa\'i.</string>
     <string name="market_fee_preview_auction">Mochi bittaa olaanaa %1$s%% fudhata. Kaffaltiin Stripe hafee irraa fudhatama.</string>
     <string name="market_fee_preview_sale">Mochi gurgurtaa tokkoon tokkoon irraa %1$s%% fudhata. Kaffaltiin Stripe hafee irraa fudhatama.</string>
@@ -707,7 +707,7 @@
     <string name="market_audit_appeal_denied">Iyyannoon dhorkame</string>
     <string name="market_audit_appeal_upheld">Iyyannoon eegameera</string>
     <string name="market_audit_moderation_approved">Mirkanaa\'e</string>
-    <string name="market_audit_moderation_hold">Madaallii eeggate</string>
+    <string name="market_audit_moderation_hold">Madaalliif qabame</string>
     <string name="market_audit_moderation_rejected">Didame</string>
     <string name="market_audit_reason_checkout_expired">Bitannoon xumurame yeroo darbeera</string>
     <string name="market_audit_reason_deauthorized">Argamni Stripe deebifatameera</string>

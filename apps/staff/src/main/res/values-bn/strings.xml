@@ -152,7 +152,7 @@
     <string name="staff_categories_type_physical">ভৌত</string>
     <string name="staff_channel_name">স্টাফ</string>
     <string name="staff_config_field_auto_approve">স্বয়ংক্রিয় অনুমোদন সীমা</string>
-    <string name="staff_config_field_hold">হোল্ড সীমা</string>
+    <string name="staff_config_field_hold">আটকে রাখার সীমা</string>
     <string name="staff_config_field_platform_fee">প্ল্যাটফর্ম ফি</string>
     <string name="staff_config_field_review_window">পর্যালোচনা উইন্ডো</string>
     <string name="staff_config_field_stripe_oauth_client">OAuth ক্লায়েন্ট আইডি</string>

@@ -643,7 +643,7 @@
     <string name="market_listing_held_title">Nakahold ang listing na ito habang hinihintay ang pagsusuri</string>
     <string name="market_listing_rejected_title">Tinanggihan ang listing na ito</string>
     <string name="market_listing_untitled">Listing na walang pamagat</string>
-    <string name="market_listings_status_held">Hinahawakan para sa pagsusuri</string>
+    <string name="market_listings_status_held">Naka-hold para sa pagsusuri</string>
     <string name="market_refund_dialog_amount_remaining">Iwanan blangko para isauli ang kabuuang natitirang %1$s.</string>
     <string name="market_fee_preview_auction">Kinukuha ng Mochi ang %1$s%% ng panghuling nanalong bid. Ang mga bayad sa pagproseso ng Stripe ay nagmumula sa natitirang halaga.</string>
     <string name="market_fee_preview_sale">Kinukuha ng Mochi ang %1$s%% ng bawat benta. Ang mga bayad sa pagproseso ng Stripe ay nagmumula sa natitirang halaga.</string>
@@ -707,7 +707,7 @@
     <string name="market_audit_appeal_denied">Tinanggihan ang apela</string>
     <string name="market_audit_appeal_upheld">Pinanindigan ang apela</string>
     <string name="market_audit_moderation_approved">Inaprubahan</string>
-    <string name="market_audit_moderation_hold">Hinahawakan para sa pagsusuri</string>
+    <string name="market_audit_moderation_hold">Naka-hold para sa pagsusuri</string>
     <string name="market_audit_moderation_rejected">Tinanggihan</string>
     <string name="market_audit_reason_checkout_expired">Nag-expire ang checkout</string>
     <string name="market_audit_reason_deauthorized">Binawi ang Stripe access</string>

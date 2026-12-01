@@ -643,7 +643,7 @@
     <string name="market_listing_held_title">این آگهی تا بررسی نگه داشته شده است</string>
     <string name="market_listing_rejected_title">این آگهی رد شد</string>
     <string name="market_listing_untitled">آگهی بدون عنوان</string>
-    <string name="market_listings_status_held">در انتظار بازبینی</string>
+    <string name="market_listings_status_held">نگه‌داشته‌شده برای بازبینی</string>
     <string name="market_refund_dialog_amount_remaining">برای بازپرداخت کامل باقی‌مانده %1$s خالی بگذارید.</string>
     <string name="market_fee_preview_auction">Mochi %1$s٪ از پیشنهاد برنده نهایی را برمی‌دارد. کارمزد پردازش Stripe از باقی‌مانده کسر می‌شود.</string>
     <string name="market_fee_preview_sale">Mochi %1$s٪ از هر فروش را برمی‌دارد. کارمزد پردازش Stripe از باقی‌مانده کسر می‌شود.</string>
@@ -707,7 +707,7 @@
     <string name="market_audit_appeal_denied">درخواست تجدیدنظر رد شد</string>
     <string name="market_audit_appeal_upheld">درخواست تجدیدنظر پذیرفته شد</string>
     <string name="market_audit_moderation_approved">تأیید شد</string>
-    <string name="market_audit_moderation_hold">در انتظار بازبینی</string>
+    <string name="market_audit_moderation_hold">نگه‌داشته‌شده برای بازبینی</string>
     <string name="market_audit_moderation_rejected">رد شد</string>
     <string name="market_audit_reason_checkout_expired">تسویه‌حساب منقضی شد</string>
     <string name="market_audit_reason_deauthorized">دسترسی Stripe ابطال شد</string>

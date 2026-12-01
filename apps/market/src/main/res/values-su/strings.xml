@@ -227,7 +227,7 @@
     <string name="market_profile_no_reviews">Teu aya ulasan.</string>
     <string name="market_profile_reviews_section">Ulasan</string>
     <string name="market_profile_status_banned">Diblokir</string>
-    <string name="market_profile_status_suspended">Ditunda</string>
+    <string name="market_profile_status_suspended">Diskors</string>
     <string name="market_profile_verified">Diverifikasi</string>
     <string name="market_purchase_confirm_delivery">Konfirmasi panarimaan</string>
     <string name="market_purchase_delivery">Pangiriman</string>
@@ -517,7 +517,7 @@
     <string name="market_seller_status_banned">Diblokir</string>
     <string name="market_seller_status_not_activated">Teu acan diaktipkeun</string>
     <string name="market_seller_status_setup_incomplete">Setelan teu acan réngsé</string>
-    <string name="market_seller_status_suspended">Ditunda</string>
+    <string name="market_seller_status_suspended">Diskors</string>
     <string name="market_seller_step_activate_desc">Jieun profil penjual anjeun pikeun mimiti ngadaptarkeun barang</string>
     <string name="market_seller_step_activate_title">Aktipkeun akun penjual</string>
     <string name="market_seller_step_stripe_desc">Sambungkeun akun Stripe pikeun narima pamayaran ti nu meuli</string>
@@ -552,9 +552,9 @@
     <string name="market_audit_account_stripe_disconnected">Stripe dipegatkeun</string>
     <string name="market_audit_account_stripe_onboarded">Stripe parantos diaktipkeun</string>
     <string name="market_audit_account_stripe_restricted">Stripe diwatesan</string>
-    <string name="market_audit_account_suspended">Ditunda salaku penjual</string>
+    <string name="market_audit_account_suspended">Diskors salaku penjual</string>
     <string name="market_audit_account_unbanned">Larangan dicabut</string>
-    <string name="market_audit_account_unsuspended">Tunda dicabut</string>
+    <string name="market_audit_account_unsuspended">Skors dicabut</string>
     <string name="market_audit_auction_bid_placed">Bid disimpen</string>
     <string name="market_audit_auction_created">Léléang dijieun</string>
     <string name="market_audit_auction_ended_sold">Léléang kajual</string>

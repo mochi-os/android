@@ -8,7 +8,7 @@
     <string name="market_account_save">சேமி</string>
     <string name="market_account_saved">மாற்றங்கள் சேமிக்கப்பட்டன</string>
     <string name="market_account_status_banned_title">கணக்கு தடைசெய்யப்பட்டது</string>
-    <string name="market_account_status_suspended_title">கணக்கு இடைநிறுத்தப்பட்டது</string>
+    <string name="market_account_status_suspended_title">கணக்கு இடைநீக்கப்பட்டது</string>
     <string name="market_account_stripe_connect_failed">Stripe ஐ இணைக்க முடியவில்லை</string>
     <string name="market_account_stripe_dashboard">Stripe டாஷ்போர்டைத் திற</string>
     <string name="market_account_stripe_title">Stripe</string>
@@ -227,7 +227,7 @@
     <string name="market_profile_no_reviews">மதிப்புரைகள் இல்லை.</string>
     <string name="market_profile_reviews_section">மதிப்புரைகள்</string>
     <string name="market_profile_status_banned">தடைசெய்யப்பட்டது</string>
-    <string name="market_profile_status_suspended">இடைநிறுத்தப்பட்டது</string>
+    <string name="market_profile_status_suspended">இடைநீக்கப்பட்டது</string>
     <string name="market_profile_verified">சரிபார்க்கப்பட்டது</string>
     <string name="market_purchase_confirm_delivery">ரசீதை உறுதிசெய்</string>
     <string name="market_purchase_delivery">விநியோகம்</string>
@@ -517,7 +517,7 @@
     <string name="market_seller_status_banned">தடைசெய்யப்பட்டது</string>
     <string name="market_seller_status_not_activated">செயல்படுத்தப்படவில்லை</string>
     <string name="market_seller_status_setup_incomplete">அமைப்பு முழுமையடையவில்லை</string>
-    <string name="market_seller_status_suspended">இடைநிறுத்தப்பட்டது</string>
+    <string name="market_seller_status_suspended">இடைநீக்கப்பட்டது</string>
     <string name="market_seller_step_activate_desc">பொருட்களை பட்டியலிடத் தொடங்க உங்கள் விற்பனையாளர் சுயவிவரத்தை உருவாக்குங்கள்</string>
     <string name="market_seller_step_activate_title">விற்பனையாளர் கணக்கை செயல்படுத்து</string>
     <string name="market_seller_step_stripe_desc">வாங்குபவர்களிடமிருந்து கட்டணங்களை ஏற்க Stripe கணக்கை இணைக்கவும்</string>
@@ -552,9 +552,9 @@
     <string name="market_audit_account_stripe_disconnected">Stripe துண்டிக்கப்பட்டது</string>
     <string name="market_audit_account_stripe_onboarded">Stripe ஆன்போர்ட் செய்யப்பட்டது</string>
     <string name="market_audit_account_stripe_restricted">Stripe கட்டுப்படுத்தப்பட்டது</string>
-    <string name="market_audit_account_suspended">விற்பனையாளராக இடைநிறுத்தப்பட்டது</string>
+    <string name="market_audit_account_suspended">விற்பனையாளராக இடைநீக்கப்பட்டது</string>
     <string name="market_audit_account_unbanned">தடை நீக்கப்பட்டது</string>
-    <string name="market_audit_account_unsuspended">இடைநிறுத்தம் நீக்கப்பட்டது</string>
+    <string name="market_audit_account_unsuspended">இடைநீக்கம் அகற்றப்பட்டது</string>
     <string name="market_audit_auction_bid_placed">ஏலம் வைக்கப்பட்டது</string>
     <string name="market_audit_auction_created">ஏலம் உருவாக்கப்பட்டது</string>
     <string name="market_audit_auction_ended_sold">ஏலம் விற்கப்பட்டது</string>
@@ -643,7 +643,7 @@
     <string name="market_listing_held_title">இந்தப் பட்டியல் மதிப்பாய்வுக்காக நிறுத்திவைக்கப்பட்டுள்ளது</string>
     <string name="market_listing_rejected_title">இந்தப் பட்டியல் நிராகரிக்கப்பட்டது</string>
     <string name="market_listing_untitled">தலைப்பு இல்லாத பட்டியல்</string>
-    <string name="market_listings_status_held">மதிப்பாய்விற்காக வைக்கப்பட்டது</string>
+    <string name="market_listings_status_held">மதிப்பாய்விற்காக நிறுத்தி வைக்கப்பட்டது</string>
     <string name="market_refund_dialog_amount_remaining">முழு மீதி %1$s திருப்ப காலியாக விடவும்.</string>
     <string name="market_fee_preview_auction">Mochi இறுதி வெற்றி ஏலத்தின் %1$s%% எடுக்கும். Stripe செயலாக்க கட்டணங்கள் மீதியிலிருந்து வரும்.</string>
     <string name="market_fee_preview_sale">Mochi ஒவ்வொரு விற்பனையின் %1$s%% எடுக்கும். Stripe செயலாக்க கட்டணங்கள் மீதியிலிருந்து வரும்.</string>
@@ -707,7 +707,7 @@
     <string name="market_audit_appeal_denied">மேல்முறையீடு மறுக்கப்பட்டது</string>
     <string name="market_audit_appeal_upheld">மேல்முறையீடு உறுதிசெய்யப்பட்டது</string>
     <string name="market_audit_moderation_approved">அங்கீகரிக்கப்பட்டது</string>
-    <string name="market_audit_moderation_hold">மதிப்பாய்விற்காக வைக்கப்பட்டது</string>
+    <string name="market_audit_moderation_hold">மதிப்பாய்விற்காக நிறுத்தி வைக்கப்பட்டது</string>
     <string name="market_audit_moderation_rejected">நிராகரிக்கப்பட்டது</string>
     <string name="market_audit_reason_checkout_expired">கட்டண முறை காலாவதியானது</string>
     <string name="market_audit_reason_deauthorized">Stripe அணுகல் திரும்பப் பெறப்பட்டது</string>

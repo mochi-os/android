@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <string name="staff_accounts_action_ban_title">封禁賬戶</string>
+    <string name="staff_accounts_action_ban_title">封鎖賬戶</string>
     <string name="staff_accounts_action_suspend_title">停權賬戶</string>
-    <string name="staff_accounts_banned_toast">賬戶已封禁</string>
+    <string name="staff_accounts_banned_toast">賬戶已封鎖</string>
     <string name="staff_accounts_empty">找不到賬戶</string>
     <string name="staff_accounts_history_title">賬戶歷史</string>
     <string name="staff_accounts_suspended_toast">賬戶已停權</string>
-    <string name="staff_accounts_unbanned_toast">賬戶已解除封禁</string>
+    <string name="staff_accounts_unbanned_toast">賬戶已解除封鎖</string>
     <string name="staff_accounts_unsuspended_toast">賬戶已解除停權</string>
-    <string name="staff_reports_action_ban">封禁用戶</string>
+    <string name="staff_reports_action_ban">封鎖用戶</string>
     <string name="staff_reports_type_user">用戶</string>
     <string name="staff_sidebar_accounts">賬戶</string>
 
@@ -39,21 +39,13 @@
     <string name="staff_team_add_member">加入成員</string>
     <string name="staff_categories_dialog_digital">數碼</string>
     <string name="staff_categories_type_digital">數碼</string>
-    <string name="staff_accounts_status_banned">已封禁</string>
-    <string name="staff_audit_action_account_banned">已封禁</string>
-    <string name="staff_status_banned">已封禁</string>
-    <string name="staff_accounts_status_suspended">已暫停</string>
-    <string name="staff_status_suspended">已暫停</string>
     <string name="staff_disputes_review">評論</string>
     <string name="staff_listings_moderation_review">評論</string>
     <string name="staff_status_review">評論</string>
     <string name="staff_sidebar_categories">分類</string>
 
-    <string name="staff_accounts_ban">封禁</string>
     <string name="staff_accounts_reason_optional_label">原因（可選）</string>
     <string name="staff_accounts_seller_buyers">只限買家</string>
-    <string name="staff_accounts_unban">解封</string>
-    <string name="staff_accounts_unsuspend">復權</string>
     <string name="staff_appeals_decision_denied">維持拒登</string>
     <string name="staff_appeals_decision_upheld">批准刊登</string>
     <string name="staff_appeals_denied_toast">上訴駁回</string>
@@ -65,8 +57,6 @@
     <string name="staff_audit_action_account_stripe_disconnected">已中斷 Stripe</string>
     <string name="staff_audit_action_account_stripe_onboarded">已完成 Stripe 註冊</string>
     <string name="staff_audit_action_account_stripe_restricted">Stripe 受限</string>
-    <string name="staff_audit_action_account_unbanned">已解封</string>
-    <string name="staff_audit_action_account_unsuspended">已復權</string>
     <string name="staff_audit_action_auction_created">已建立拍賣</string>
     <string name="staff_audit_action_auction_ended_sold">拍賣成交</string>
     <string name="staff_audit_action_auction_ended_unsold">拍賣流標</string>
@@ -113,7 +103,7 @@
     <string name="staff_categories_toast_updated">已更新類別</string>
     <string name="staff_channel_name">職員</string>
     <string name="staff_config_field_auto_approve">自動核准門檻</string>
-    <string name="staff_config_field_hold">保留門檻</string>
+    <string name="staff_config_field_hold">擱置門檻</string>
     <string name="staff_config_field_platform_fee">平台費用</string>
     <string name="staff_config_field_review_window">審核期</string>
     <string name="staff_config_field_stripe_publishable">可發佈金鑰</string>
@@ -164,7 +154,6 @@
     <string name="staff_moderation_empty">沒有審核紀錄</string>
     <string name="staff_reports_action">處理</string>
     <string name="staff_reports_action_label">處理</string>
-    <string name="staff_reports_action_suspend">暫停賣家資格</string>
     <string name="staff_reports_action_taken_toast">已處理舉報</string>
     <string name="staff_reports_dialog_title_action">處理舉報</string>
     <string name="staff_reports_dialog_title_view">舉報</string>

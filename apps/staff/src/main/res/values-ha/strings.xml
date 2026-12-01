@@ -4,7 +4,7 @@
     <string name="launcher_staff">Ma\'aikatan Mochi</string>
     <string name="staff_accounts_action_ban_title">Hana asusu</string>
     <string name="staff_accounts_action_suspend_title">Dakatar da asusu</string>
-    <string name="staff_accounts_action_unban_title">Cire dakatarwa</string>
+    <string name="staff_accounts_action_unban_title">Cire hani</string>
     <string name="staff_accounts_any_seller">Duk</string>
     <string name="staff_accounts_any_status">Duk</string>
     <string name="staff_accounts_ban">Hana</string>
@@ -29,7 +29,7 @@
     <string name="staff_accounts_submitting">Ana aikawa…</string>
     <string name="staff_accounts_suspend">Dakatarwa</string>
     <string name="staff_accounts_suspended_toast">An dakatar da asusu</string>
-    <string name="staff_accounts_unban">Ba dadi sake bayar da damar</string>
+    <string name="staff_accounts_unban">Ɗage hani</string>
     <string name="staff_accounts_unbanned_toast">An ɗage hanin asusu</string>
     <string name="staff_accounts_unnamed">Ba a sa wa suna ba</string>
     <string name="staff_accounts_unsuspend">Cire dakatarwa</string>
@@ -107,7 +107,7 @@
     <string name="staff_audit_action_subscription_chargeback_won">An yi watsi da chargeback</string>
     <string name="staff_audit_action_subscription_created">An ƙirƙira subscription</string>
     <string name="staff_audit_action_subscription_past_due">Biyan kuɗi ya wuce lokaci</string>
-    <string name="staff_audit_action_subscription_paused">An tsaya</string>
+    <string name="staff_audit_action_subscription_paused">An tsayar</string>
     <string name="staff_audit_action_subscription_reactivated">An sake kunnawa</string>
     <string name="staff_audit_action_subscription_resumed">An ci gaba</string>
     <string name="staff_audit_actor_system">Tsari</string>

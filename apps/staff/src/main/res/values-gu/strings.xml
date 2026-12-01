@@ -5,7 +5,7 @@
     <string name="staff_accounts_action_ban_title">ખાતું પ્રતિબંધિત કરો</string>
     <string name="staff_accounts_action_suspend_title">ખાતું સસ્પેન્ડ કરો</string>
     <string name="staff_accounts_action_unban_title">પ્રતિબંધ દૂર કરો</string>
-    <string name="staff_accounts_action_unsuspend_title">સ્થગિતતા દૂર કરો</string>
+    <string name="staff_accounts_action_unsuspend_title">સસ્પેન્શન દૂર કરો</string>
     <string name="staff_accounts_any_seller">બધા</string>
     <string name="staff_accounts_any_status">બધા</string>
     <string name="staff_accounts_ban">પ્રતિબંધ</string>
@@ -29,7 +29,7 @@
     <string name="staff_accounts_status_suspended">સસ્પેન્ડ કર્યા</string>
     <string name="staff_accounts_submitting">મોકલી રહ્યું છે…</string>
     <string name="staff_accounts_suspend">સસ્પેન્ડ કરો</string>
-    <string name="staff_accounts_suspended_toast">ખાતું સ્થગિત</string>
+    <string name="staff_accounts_suspended_toast">ખાતું સસ્પેન્ડ કર્યું</string>
     <string name="staff_accounts_unban">અનબેન કરો</string>
     <string name="staff_accounts_unbanned_toast">ખાતાનો પ્રતિબંધ દૂર કર્યો</string>
     <string name="staff_accounts_unnamed">નામ વગરનું</string>

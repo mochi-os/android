@@ -351,7 +351,7 @@
     <string name="market_status_delivered">A fi ránṣẹ́</string>
     <string name="market_status_disputed">Tí a fa àríyànjiyàn</string>
     <string name="market_status_paid">A san</string>
-    <string name="market_status_paused">Ti dúró</string>
+    <string name="market_status_paused">Ti dánudúró</string>
     <string name="market_status_pending">Ń dúró</string>
     <string name="market_status_refunded">Ti pa padà</string>
     <string name="market_status_shipped">Ti fi ránṣẹ́</string>
@@ -361,7 +361,7 @@
     <string name="market_subscribers_load_failed">Kò lè ṣí àwọn alábàápín lọ̀</string>
     <string name="market_subscription_detail_next_billing">Ọjọ́ ìsanwó tó ń bọ̀: %1$s</string>
     <string name="market_subscriptions_action_cancel">Fagilé</string>
-    <string name="market_subscriptions_action_pause">Dáwọ́ dúró</string>
+    <string name="market_subscriptions_action_pause">Dánudúró</string>
     <string name="market_subscriptions_action_reactivate">Tún mú ṣiṣẹ́</string>
     <string name="market_subscriptions_action_resume">Tẹ̀síwájú</string>
     <string name="market_subscriptions_action_resubscribe">Tún ṣe àbápín</string>
@@ -599,7 +599,7 @@
     <string name="market_audit_subscription_chargeback_won">A ti yọ chargeback kúrò</string>
     <string name="market_audit_subscription_created">Ìforúkọsílẹ̀ ti dá</string>
     <string name="market_audit_subscription_past_due">Ìsanwó ti kọjá ọjọ́</string>
-    <string name="market_audit_subscription_paused">Ti dúró</string>
+    <string name="market_audit_subscription_paused">Ti dánudúró</string>
     <string name="market_audit_subscription_reactivated">Ti tún mú ṣiṣẹ́</string>
     <string name="market_audit_subscription_resumed">Ti tẹ̀síwájú</string>
     <string name="market_listings_remove_confirm">Yọ kúrò</string>
@@ -640,7 +640,7 @@
     <string name="market_listing_detail_buy_now_price">Ra ni bayi — %1$s</string>
     <string name="market_listing_detail_manage_subscription">Ṣàkóso ìforúkọsílẹ̀</string>
     <string name="market_listing_detail_view_order">Wo ọjà rẹ</string>
-    <string name="market_listing_held_title">A ti dá àtòjọ yìí dúró fún àyẹ̀wò</string>
+    <string name="market_listing_held_title">A ti di àtòjọ yìí mú fún àyẹ̀wò</string>
     <string name="market_listing_rejected_title">A kọ àtòjọ yìí</string>
     <string name="market_listing_untitled">Atokọ aláìlórúkọ</string>
     <string name="market_listings_status_held">A dìmú fún àtúnyẹ̀wò</string>

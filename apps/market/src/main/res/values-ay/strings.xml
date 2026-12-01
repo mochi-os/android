@@ -362,7 +362,7 @@
     <string name="market_status_disputed">Ch\'axwata</string>
     <string name="market_status_paid">Pagata</string>
     <string name="market_status_past_due">Pachapat qhiparata</string>
-    <string name="market_status_paused">Sayt\'ayata</string>
+    <string name="market_status_paused">Samart\'ayata</string>
     <string name="market_status_pending">Suyaski</string>
     <string name="market_status_refunded">Kutt\'ayata</string>
     <string name="market_status_shipped">Apayata</string>
@@ -372,7 +372,7 @@
     <string name="market_subscribers_load_failed">Janiw suscriptornak apaqaña atkiti</string>
     <string name="market_subscription_detail_next_billing">Jutïr pagañ uru: %1$s</string>
     <string name="market_subscriptions_action_cancel">Jaytaña</string>
-    <string name="market_subscriptions_action_pause">Sayt\'ayaña</string>
+    <string name="market_subscriptions_action_pause">Samart\'ayaña</string>
     <string name="market_subscriptions_action_reactivate">Wasitat activaña</string>
     <string name="market_subscriptions_action_resume">Sarantayaña</string>
     <string name="market_subscriptions_action_resubscribe">Wasitat suscribirxañani</string>
@@ -599,7 +599,7 @@
     <string name="market_audit_subscription_chargeback_won">Contracargo apaqata</string>
     <string name="market_audit_subscription_created">Suscripción luratawa</string>
     <string name="market_audit_subscription_past_due">Pago pachapat qhiparata</string>
-    <string name="market_audit_subscription_paused">Sayt\'ayata</string>
+    <string name="market_audit_subscription_paused">Samart\'ayata</string>
     <string name="market_audit_subscription_reactivated">Wasitat activata</string>
     <string name="market_audit_subscription_resumed">Sarantayata</string>
     <string name="market_listings_remove_confirm">Aparma</string>
@@ -643,7 +643,7 @@
     <string name="market_listing_held_title">Aka listadox uñakipañatakiw katuntata</string>
     <string name="market_listing_rejected_title">Aka listadox jan iyawsatawa</string>
     <string name="market_listing_untitled">Jan sutini listado</string>
-    <string name="market_listings_status_held">Uñakipañatak imata</string>
+    <string name="market_listings_status_held">Uñakipañatak katuntata</string>
     <string name="market_refund_dialog_amount_remaining">Qhiparir taqpach %1$s kutt\'ayañatakix ch\'usak jaytam.</string>
     <string name="market_fee_preview_auction">Mochix qhipa atipir pujat %1$s%% apsu. Stripe procesamiento cobronakax qhiparir qullqit mistu.</string>
     <string name="market_fee_preview_sale">Mochix sapa aljäwit %1$s%% apsu. Stripe procesamiento cobronakax qhiparir qullqit mistu.</string>
@@ -702,7 +702,7 @@
     <string name="market_audit_appeal_denied">Apelación jark\'ata</string>
     <string name="market_audit_appeal_upheld">Apelación iyawsata</string>
     <string name="market_audit_moderation_approved">Iyawsata</string>
-    <string name="market_audit_moderation_hold">Uñakipañatak imata</string>
+    <string name="market_audit_moderation_hold">Uñakipañatak katuntata</string>
     <string name="market_audit_moderation_rejected">Rechazata</string>
     <string name="market_audit_reason_checkout_expired">Pagaña pachapax tukusxiwa</string>
     <string name="market_audit_reason_deauthorized">Stripe mantañax apaqata</string>

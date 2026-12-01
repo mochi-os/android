@@ -640,7 +640,7 @@
     <string name="market_listing_detail_buy_now_price">Hozir sotib olish — %1$s</string>
     <string name="market_listing_detail_manage_subscription">Obunani boshqarish</string>
     <string name="market_listing_detail_view_order">Buyurtmangizni koʻrish</string>
-    <string name="market_listing_held_title">Bu eʼlon tekshiruvgacha toʻxtatilgan</string>
+    <string name="market_listing_held_title">Bu eʼlon tekshiruvgacha ushlab turilgan</string>
     <string name="market_listing_rejected_title">Bu eʼlon rad etildi</string>
     <string name="market_listing_untitled">Sarlavhasiz eʼlon</string>
     <string name="market_listings_status_held">Tekshiruv uchun ushlab turilgan</string>

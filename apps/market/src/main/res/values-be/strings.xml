@@ -444,7 +444,7 @@
     <string name="market_status_disputed">Аспрэчана</string>
     <string name="market_status_paid">Аплачана</string>
     <string name="market_status_past_due">Пратэрмінавана</string>
-    <string name="market_status_paused">Прыпынена</string>
+    <string name="market_status_paused">На паўзе</string>
     <string name="market_status_pending">У чаканні</string>
     <string name="market_status_refunded">Сродкі вернуты</string>
     <string name="market_status_shipped">Адпраўлена</string>
@@ -462,7 +462,7 @@
     <string name="market_subscribers_title">Мае падпісчыкі</string>
     <string name="market_subscription_detail_next_billing">Дата наступнай аплаты: %1$s</string>
     <string name="market_subscriptions_action_cancel">Адмяніць</string>
-    <string name="market_subscriptions_action_pause">Прыпыніць</string>
+    <string name="market_subscriptions_action_pause">Паставіць на паўзу</string>
     <string name="market_subscriptions_action_reactivate">Рэактываваць</string>
     <string name="market_subscriptions_action_resume">Працягнуць</string>
     <string name="market_subscriptions_action_resubscribe">Падпісацца зноў</string>
@@ -598,7 +598,7 @@
     <string name="market_audit_subscription_chargeback_won">Запыт на вяртанне плацяжу адхілены</string>
     <string name="market_audit_subscription_created">Падпіска створана</string>
     <string name="market_audit_subscription_past_due">Аплата пратэрмінавана</string>
-    <string name="market_audit_subscription_paused">Прыпынена</string>
+    <string name="market_audit_subscription_paused">На паўзе</string>
     <string name="market_audit_subscription_reactivated">Рэактывавана</string>
     <string name="market_audit_subscription_resumed">Аднаўлена</string>
     <string name="market_listings_remove_confirm">Выдаліць</string>
@@ -646,7 +646,7 @@
     <string name="market_listing_held_title">Гэтая аб\'ява затрымана да праверкі</string>
     <string name="market_listing_rejected_title">Гэтая аб\'ява адхілена</string>
     <string name="market_listing_untitled">Аб\'ява без назвы</string>
-    <string name="market_listings_status_held">На разглядзе</string>
+    <string name="market_listings_status_held">Затрымана для разгляду</string>
     <string name="market_refund_dialog_amount_remaining">Пакіньце пустым, каб вярнуць увесь астатак %1$s.</string>
     <string name="market_fee_preview_auction">Mochi бярэ %1$s%% ад фінальнай выйгрышнай стаўкі. Камісіі апрацоўкі Stripe выдаткоўваюцца з астатку.</string>
     <string name="market_fee_preview_sale">Mochi бярэ %1$s%% з кожнай продажу. Камісіі апрацоўкі Stripe выдаткоўваюцца з астатку.</string>
@@ -720,7 +720,7 @@
     <string name="market_audit_appeal_denied">Апеляцыя адхілена</string>
     <string name="market_audit_appeal_upheld">Апеляцыя падтрымана</string>
     <string name="market_audit_moderation_approved">Ухвалена</string>
-    <string name="market_audit_moderation_hold">На разглядзе</string>
+    <string name="market_audit_moderation_hold">Затрымана для разгляду</string>
     <string name="market_audit_moderation_rejected">Адхілена</string>
     <string name="market_audit_reason_checkout_expired">Тэрмін аплаты скончыўся</string>
     <string name="market_audit_reason_deauthorized">Доступ Stripe адкліканы</string>

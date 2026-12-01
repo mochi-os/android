@@ -191,7 +191,7 @@
     <string name="market_open_sidebar">Avaa valikko</string>
     <string name="market_profile_reviews_section">Arvostelut</string>
     <string name="market_profile_status_banned">Estetty</string>
-    <string name="market_profile_status_suspended">Keskeytetty</string>
+    <string name="market_profile_status_suspended">Jäädytetty</string>
     <string name="market_profile_verified">Vahvistettu</string>
     <string name="market_purchase_confirm_delivery">Vahvista vastaanotto</string>
     <string name="market_purchase_delivery">Toimitus</string>
@@ -517,7 +517,7 @@
     <string name="market_seller_status_banned">Estetty</string>
     <string name="market_seller_status_not_activated">Ei aktivoitu</string>
     <string name="market_seller_status_setup_incomplete">Määritykset keskeneräiset</string>
-    <string name="market_seller_status_suspended">Keskeytetty</string>
+    <string name="market_seller_status_suspended">Jäädytetty</string>
     <string name="market_seller_step_activate_desc">Luo myyjäprofiilisi, niin voit alkaa listata tuotteita</string>
     <string name="market_seller_step_activate_title">Aktivoi myyjätili</string>
     <string name="market_seller_step_stripe_desc">Yhdistä Stripe-tili, niin voit vastaanottaa maksuja ostajilta</string>
@@ -552,9 +552,9 @@
     <string name="market_audit_account_stripe_disconnected">Stripe-yhteys katkaistu</string>
     <string name="market_audit_account_stripe_onboarded">Stripe käyttöönotettu</string>
     <string name="market_audit_account_stripe_restricted">Stripe rajoitettu</string>
-    <string name="market_audit_account_suspended">Keskeytetty myyjänä</string>
+    <string name="market_audit_account_suspended">Jäädytetty myyjänä</string>
     <string name="market_audit_account_unbanned">Esto poistettu</string>
-    <string name="market_audit_account_unsuspended">Keskeytys poistettu</string>
+    <string name="market_audit_account_unsuspended">Jäädytys poistettu</string>
     <string name="market_audit_auction_bid_placed">Tarjous tehty</string>
     <string name="market_audit_auction_created">Huutokauppa luotu</string>
     <string name="market_audit_auction_ended_sold">Huutokauppa myyty</string>
@@ -643,7 +643,7 @@
     <string name="market_listing_held_title">Tämä ilmoitus on pidossa tarkistusta odottaen</string>
     <string name="market_listing_rejected_title">Tämä ilmoitus hylättiin</string>
     <string name="market_listing_untitled">Nimetön ilmoitus</string>
-    <string name="market_listings_status_held">Odottaa tarkistusta</string>
+    <string name="market_listings_status_held">Pidossa tarkistusta varten</string>
     <string name="market_refund_dialog_amount_remaining">Jätä tyhjäksi palauttaaksesi koko jäljellä olevan summan %1$s.</string>
     <string name="market_fee_preview_auction">Mochi ottaa %1$s%% lopullisesta voittotarjouksesta. Stripen käsittelymaksut vähennetään jäljelle jäävästä summasta.</string>
     <string name="market_fee_preview_sale">Mochi ottaa %1$s%% jokaisesta myynnistä. Stripen käsittelymaksut vähennetään jäljelle jäävästä summasta.</string>
@@ -707,7 +707,7 @@
     <string name="market_audit_appeal_denied">Valitus evätty</string>
     <string name="market_audit_appeal_upheld">Valitus pidetty voimassa</string>
     <string name="market_audit_moderation_approved">Hyväksytty</string>
-    <string name="market_audit_moderation_hold">Odottaa tarkistusta</string>
+    <string name="market_audit_moderation_hold">Pidossa tarkistusta varten</string>
     <string name="market_audit_moderation_rejected">Hylätty</string>
     <string name="market_audit_reason_checkout_expired">Kassa vanhentui</string>
     <string name="market_audit_reason_deauthorized">Stripe-käyttöoikeus poistettu</string>

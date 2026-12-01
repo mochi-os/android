@@ -5,7 +5,7 @@
     <string name="market_account_location_label">位置</string>
     <string name="market_account_save">保存</string>
     <string name="market_account_status_banned_title">账户已封禁</string>
-    <string name="market_account_status_suspended_title">账户已暂停</string>
+    <string name="market_account_status_suspended_title">账户已停权</string>
     <string name="market_account_stripe_connect_failed">无法连接 Stripe</string>
     <string name="market_account_stripe_dashboard">打开 Stripe 控制台</string>
     <string name="market_account_stripe_title">Stripe</string>
@@ -191,7 +191,7 @@
     <string name="market_open_sidebar">打开菜单</string>
     <string name="market_profile_reviews_section">评价</string>
     <string name="market_profile_status_banned">已封禁</string>
-    <string name="market_profile_status_suspended">已暂停</string>
+    <string name="market_profile_status_suspended">已停权</string>
     <string name="market_profile_verified">已验证</string>
     <string name="market_purchase_confirm_delivery">确认收货</string>
     <string name="market_purchase_delivery">配送</string>
@@ -517,7 +517,7 @@
     <string name="market_seller_status_banned">已封禁</string>
     <string name="market_seller_status_not_activated">未激活</string>
     <string name="market_seller_status_setup_incomplete">设置未完成</string>
-    <string name="market_seller_status_suspended">已暂停</string>
+    <string name="market_seller_status_suspended">已停权</string>
     <string name="market_seller_step_activate_desc">创建您的卖家资料即可开始上架商品</string>
     <string name="market_seller_step_activate_title">激活卖家账户</string>
     <string name="market_seller_step_stripe_desc">关联 Stripe 账户以接受买家付款</string>
@@ -552,9 +552,9 @@
     <string name="market_audit_account_stripe_disconnected">Stripe 已断开</string>
     <string name="market_audit_account_stripe_onboarded">Stripe 已入驻</string>
     <string name="market_audit_account_stripe_restricted">Stripe 已受限</string>
-    <string name="market_audit_account_suspended">卖家身份已暂停</string>
+    <string name="market_audit_account_suspended">卖家身份已停权</string>
     <string name="market_audit_account_unbanned">已解除封禁</string>
-    <string name="market_audit_account_unsuspended">已解除暂停</string>
+    <string name="market_audit_account_unsuspended">已解除停权</string>
     <string name="market_audit_auction_bid_placed">出价已提交</string>
     <string name="market_audit_auction_created">拍卖已创建</string>
     <string name="market_audit_auction_ended_sold">拍卖成交</string>
@@ -643,7 +643,7 @@
     <string name="market_listing_held_title">此商品已扣留，等待审核</string>
     <string name="market_listing_rejected_title">此商品已被拒绝</string>
     <string name="market_listing_untitled">无标题商品</string>
-    <string name="market_listings_status_held">等待审核</string>
+    <string name="market_listings_status_held">扣留待审核</string>
     <string name="market_refund_dialog_amount_remaining">留空以退还全部剩余的%1$s。</string>
     <string name="market_fee_preview_auction">Mochi从最终中标价中收取%1$s%%。Stripe处理费从剩余金额中扣除。</string>
     <string name="market_fee_preview_sale">Mochi从每笔销售中收取%1$s%%。Stripe处理费从剩余金额中扣除。</string>
@@ -702,7 +702,7 @@
     <string name="market_audit_appeal_denied">申诉已驳回</string>
     <string name="market_audit_appeal_upheld">申诉成立</string>
     <string name="market_audit_moderation_approved">已批准</string>
-    <string name="market_audit_moderation_hold">等待审核</string>
+    <string name="market_audit_moderation_hold">扣留待审核</string>
     <string name="market_audit_moderation_rejected">已拒绝</string>
     <string name="market_audit_reason_checkout_expired">结账已过期</string>
     <string name="market_audit_reason_deauthorized">Stripe 访问权限已撤销</string>

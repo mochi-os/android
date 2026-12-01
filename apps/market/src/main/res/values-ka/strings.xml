@@ -345,7 +345,7 @@
     <string name="market_status_delivered">მიწოდებულია</string>
     <string name="market_status_disputed">სადავო</string>
     <string name="market_status_paid">გადახდილი</string>
-    <string name="market_status_paused">შეჩერებული</string>
+    <string name="market_status_paused">დაპაუზებული</string>
     <string name="market_status_pending">მოლოდინში</string>
     <string name="market_status_refunded">დაბრუნებული</string>
     <string name="market_status_shipped">გაგზავნილია</string>
@@ -355,7 +355,7 @@
     <string name="market_subscribers_load_failed">გამომწერების ჩატვირთვა ვერ მოხერხდა</string>
     <string name="market_subscription_detail_next_billing">შემდეგი ანგარიშსწორების თარიღი: %1$s</string>
     <string name="market_subscriptions_action_cancel">გაუქმება</string>
-    <string name="market_subscriptions_action_pause">შეჩერება</string>
+    <string name="market_subscriptions_action_pause">დაპაუზება</string>
     <string name="market_subscriptions_action_reactivate">რეაქტივაცია</string>
     <string name="market_subscriptions_action_resume">გაგრძელება</string>
     <string name="market_subscriptions_action_resubscribe">ხელახლა გამოწერა</string>
@@ -599,7 +599,7 @@
     <string name="market_audit_subscription_chargeback_won">გადახდის გასაჩივრება უარყოფილია</string>
     <string name="market_audit_subscription_created">გამოწერა შეიქმნა</string>
     <string name="market_audit_subscription_past_due">გადახდის ვადა გავიდა</string>
-    <string name="market_audit_subscription_paused">შეჩერებული</string>
+    <string name="market_audit_subscription_paused">დაპაუზებული</string>
     <string name="market_audit_subscription_reactivated">რეაქტივირებული</string>
     <string name="market_audit_subscription_resumed">გაგრძელებული</string>
     <string name="market_listings_remove_confirm">წაშლა</string>

@@ -146,7 +146,7 @@
     <string name="staff_categories_type_physical">භෞතික</string>
     <string name="staff_channel_name">කාර්ය මණ්ඩලය</string>
     <string name="staff_config_field_auto_approve">ස්වයං-අනුමැති සීමාව</string>
-    <string name="staff_config_field_hold">තබාගැනීමේ සීමාව</string>
+    <string name="staff_config_field_hold">රඳවා ගැනීමේ සීමාව</string>
     <string name="staff_config_field_platform_fee">වේදිකා ගාස්තුව</string>
     <string name="staff_config_field_review_window">සමාලෝචන කවුළුව</string>
     <string name="staff_config_field_stripe_oauth_client">OAuth සේවාලාභී ID</string>

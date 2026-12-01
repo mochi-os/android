@@ -5,7 +5,7 @@
     <string name="staff_accounts_action_ban_title">Hasaby gadagan etmek</string>
     <string name="staff_accounts_action_suspend_title">Hasaby togtat</string>
     <string name="staff_accounts_action_unban_title">Gadagan etmekligi aýyr</string>
-    <string name="staff_accounts_action_unsuspend_title">Saklamagy aýyr</string>
+    <string name="staff_accounts_action_unsuspend_title">Togtatmany aýyr</string>
     <string name="staff_accounts_any_seller">Hemmesi</string>
     <string name="staff_accounts_any_status">Hemmesi</string>
     <string name="staff_accounts_ban">Gadagan etmek</string>
@@ -108,7 +108,7 @@
     <string name="staff_audit_action_subscription_chargeback_won">Chargeback ret edildi</string>
     <string name="staff_audit_action_subscription_created">Abuna döredildi</string>
     <string name="staff_audit_action_subscription_past_due">Töleg möhleti geçen</string>
-    <string name="staff_audit_action_subscription_paused">Saklanan</string>
+    <string name="staff_audit_action_subscription_paused">Duruzyldy</string>
     <string name="staff_audit_action_subscription_reactivated">Gaýtadan işjeňleşdirildi</string>
     <string name="staff_audit_action_subscription_resumed">Dowam edildi</string>
     <string name="staff_audit_actor_system">Ulgam</string>

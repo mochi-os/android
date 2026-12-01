@@ -3,7 +3,7 @@
     <string name="app_name">Staf Mochi</string>
     <string name="launcher_staff">Staf Mochi</string>
     <string name="staff_accounts_action_ban_title">Blokir akun</string>
-    <string name="staff_accounts_action_suspend_title">Tunda akun</string>
+    <string name="staff_accounts_action_suspend_title">Skors akun</string>
     <string name="staff_accounts_action_unban_title">Cabut larangan</string>
     <string name="staff_accounts_any_seller">Sadaya</string>
     <string name="staff_accounts_any_status">Sadaya</string>
@@ -25,14 +25,14 @@
     <string name="staff_accounts_seller_sellers">Penjual</string>
     <string name="staff_accounts_status_active">Aktif</string>
     <string name="staff_accounts_status_banned">Diblokir</string>
-    <string name="staff_accounts_status_suspended">Ditunda</string>
+    <string name="staff_accounts_status_suspended">Diskors</string>
     <string name="staff_accounts_submitting">Ngirim…</string>
-    <string name="staff_accounts_suspend">Tunda</string>
+    <string name="staff_accounts_suspend">Skors</string>
     <string name="staff_accounts_suspended_toast">Akun diskors</string>
     <string name="staff_accounts_unban">Cabut larangan</string>
     <string name="staff_accounts_unbanned_toast">Akun teu diblokir</string>
     <string name="staff_accounts_unnamed">Tanpa ngaran</string>
-    <string name="staff_accounts_unsuspend">Cabut tunda</string>
+    <string name="staff_accounts_unsuspend">Cabut skors</string>
     <string name="staff_accounts_unsuspended_toast">Akun teu diskors</string>
     <string name="staff_accounts_verification_level">L%1$s</string>
     <string name="staff_appeals_cancel">Batalkeun</string>
@@ -53,9 +53,9 @@
     <string name="staff_audit_action_account_stripe_disconnected">Stripe dipegatkeun</string>
     <string name="staff_audit_action_account_stripe_onboarded">Stripe parantos diaktipkeun</string>
     <string name="staff_audit_action_account_stripe_restricted">Stripe diwatesan</string>
-    <string name="staff_audit_action_account_suspended">Ditunda salaku penjual</string>
+    <string name="staff_audit_action_account_suspended">Diskors salaku penjual</string>
     <string name="staff_audit_action_account_unbanned">Larangan dicabut</string>
-    <string name="staff_audit_action_account_unsuspended">Tunda dicabut</string>
+    <string name="staff_audit_action_account_unsuspended">Skors dicabut</string>
     <string name="staff_audit_action_auction_bid_placed">Bid disimpen</string>
     <string name="staff_audit_action_auction_created">Léléang dijieun</string>
     <string name="staff_audit_action_auction_ended_sold">Léléang kajual</string>
@@ -260,7 +260,7 @@
     <string name="staff_reports_action_dismiss">Tolak</string>
     <string name="staff_reports_action_label">Aksi</string>
     <string name="staff_reports_action_remove">Pupus</string>
-    <string name="staff_reports_action_suspend">Tunda salaku penjual</string>
+    <string name="staff_reports_action_suspend">Skors salaku penjual</string>
     <string name="staff_reports_action_taken_toast">Aksi laporan dilakukeun</string>
     <string name="staff_reports_action_warn">Peringatan</string>
     <string name="staff_reports_any_status">Sadaya status</string>
@@ -344,7 +344,7 @@
     <string name="staff_status_review">Pamariksaan</string>
     <string name="staff_status_sold">Dijual</string>
     <string name="staff_status_support">Pangrojong</string>
-    <string name="staff_status_suspended">Ditunda</string>
+    <string name="staff_status_suspended">Diskors</string>
     <string name="staff_team_action_remove">Pupus</string>
     <string name="staff_team_add_member">Tambah anggota</string>
     <string name="staff_team_added_by_label">Ditambahkeun ku:</string>
@@ -369,7 +369,7 @@
     <string name="staff_team_toast_role_updated">Pancén diropéa</string>
     <string name="staff_audit_action_auction_cancelled">Lélang dibatalkeun</string>
 
-    <string name="staff_accounts_action_unsuspend_title">Cabut panyepenan</string>
+    <string name="staff_accounts_action_unsuspend_title">Cabut skors</string>
     <string name="staff_accounts_reason_optional_label">Alesan (opsional)</string>
     <string name="staff_appeals_reason_label">Alesan banding ti penjual</string>
     <string name="staff_audit_action_staff_team_role_changed">Peran staf dirobah</string>

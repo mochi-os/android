@@ -5,7 +5,7 @@
     <string name="market_account_location_label">Lokacija</string>
     <string name="market_account_save">Spremi</string>
     <string name="market_account_status_banned_title">Račun blokiran</string>
-    <string name="market_account_status_suspended_title">Račun obustavljen</string>
+    <string name="market_account_status_suspended_title">Račun suspendiran</string>
     <string name="market_account_stripe_connect_failed">Povezivanje sa Stripeom nije uspjelo</string>
     <string name="market_account_stripe_dashboard">Otvori Stripe ploču</string>
     <string name="market_account_stripe_title">Stripe</string>

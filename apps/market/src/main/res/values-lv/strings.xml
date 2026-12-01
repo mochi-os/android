@@ -301,7 +301,7 @@
     <string name="market_status_delivered">Piegādāts</string>
     <string name="market_status_disputed">Strīdīgs</string>
     <string name="market_status_paid">Apmaksāts</string>
-    <string name="market_status_paused">Apturēts</string>
+    <string name="market_status_paused">Pauzēts</string>
     <string name="market_status_pending">Gaida</string>
     <string name="market_status_refunded">Atmaksāts</string>
     <string name="market_status_shipped">Nosūtīts</string>
@@ -311,7 +311,7 @@
     <string name="market_subscribers_load_failed">Neizdevās ielādēt abonentus</string>
     <string name="market_subscription_detail_next_billing">Nākamais norēķinu datums: %1$s</string>
     <string name="market_subscriptions_action_cancel">Atcelt</string>
-    <string name="market_subscriptions_action_pause">Apturēt</string>
+    <string name="market_subscriptions_action_pause">Pauzēt</string>
     <string name="market_subscriptions_action_reactivate">Atkārtoti aktivizēt</string>
     <string name="market_subscriptions_action_resume">Atsākt</string>
     <string name="market_subscriptions_action_resubscribe">Abonēt vēlreiz</string>
@@ -599,7 +599,7 @@
     <string name="market_audit_subscription_chargeback_won">Maksājuma apstrīdēšana noraidīta</string>
     <string name="market_audit_subscription_created">Abonements izveidots</string>
     <string name="market_audit_subscription_past_due">Maksājuma termiņš pagājis</string>
-    <string name="market_audit_subscription_paused">Apturēts</string>
+    <string name="market_audit_subscription_paused">Pauzēts</string>
     <string name="market_audit_subscription_reactivated">Atkārtoti aktivizēts</string>
     <string name="market_audit_subscription_resumed">Atsākts</string>
     <string name="market_listings_remove_confirm">Noņemt</string>

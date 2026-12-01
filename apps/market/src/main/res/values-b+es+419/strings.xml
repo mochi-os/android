@@ -123,7 +123,7 @@
     <string name="market_bid_dialog_ceiling_label">Oferta máxima (opcional)</string>
     <string name="market_audit_account_banned">Bloqueado</string>
     <string name="market_audit_account_stripe_onboarded">Stripe registrado</string>
-    <string name="market_audit_account_unbanned">Veto eliminado</string>
+    <string name="market_audit_account_unbanned">Desbloqueado</string>
     <string name="market_audit_account_unsuspended">Suspensión eliminada</string>
     <string name="market_audit_auction_payment_overdue">Pago de subasta vencido</string>
     <string name="market_audit_dispute_responded">El vendedor respondió</string>

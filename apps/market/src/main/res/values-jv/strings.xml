@@ -8,7 +8,7 @@
     <string name="market_account_save">Simpen</string>
     <string name="market_account_saved">Owahan disimpen</string>
     <string name="market_account_status_banned_title">Akun diblokir</string>
-    <string name="market_account_status_suspended_title">Akun digantung</string>
+    <string name="market_account_status_suspended_title">Akun disetop</string>
     <string name="market_account_stripe_charges_disabled">Tarif dipateni</string>
     <string name="market_account_stripe_charges_enabled">Tarif diaktifake</string>
     <string name="market_account_stripe_connect_failed">Ora bisa nyambungake Stripe</string>

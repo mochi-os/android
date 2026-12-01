@@ -10,7 +10,7 @@
     <string name="market_account_saved">ለውጦች ተቀምጠዋል</string>
     <string name="market_account_status_banned_title">መለያ ታግዷል</string>
     <string name="market_account_status_restrictions">መለያዎ በዚህ ሁኔታ ላይ እያለ አንዳንድ ድርጊቶች፣ አዲስ ዝርዝሮችን መፍጠር እና ትዕዛዞችን ማጠናቀቅን ጨምሮ፣ ተገድበዋል።</string>
-    <string name="market_account_status_suspended_title">መለያ ታግዷል</string>
+    <string name="market_account_status_suspended_title">መለያ ተገድቧል</string>
     <string name="market_account_stripe_charges_disabled">ክፍያዎች ተሰናክለዋል</string>
     <string name="market_account_stripe_charges_enabled">ክፍያዎች ነቅተዋል</string>
     <string name="market_account_stripe_connect_failed">Stripe ጋር ማገናኘት አልተቻለም</string>
@@ -299,7 +299,7 @@
     <string name="market_profile_no_reviews">ገና ግምገማዎች የሉም።</string>
     <string name="market_profile_reviews_section">ግምገማዎች</string>
     <string name="market_profile_status_banned">ታግዷል</string>
-    <string name="market_profile_status_suspended">ቆሟል</string>
+    <string name="market_profile_status_suspended">ተገድቧል</string>
     <string name="market_profile_verified">ተረጋግጧል</string>
     <string name="market_purchase_confirm_delivery">ደረሰኝ አረጋግጥ</string>
     <string name="market_purchase_delivery">መላኪያ</string>
@@ -516,7 +516,7 @@
     <string name="market_seller_status_banned">ታግዷል</string>
     <string name="market_seller_status_not_activated">አልነቃም</string>
     <string name="market_seller_status_setup_incomplete">ማዋቀር ያልተጠናቀቀ</string>
-    <string name="market_seller_status_suspended">ቆሟል</string>
+    <string name="market_seller_status_suspended">ተገድቧል</string>
     <string name="market_seller_step_activate_desc">ዕቃዎችን መዘርዘር ለመጀመር የሻጭ መገለጫዎን ይፍጠሩ</string>
     <string name="market_seller_step_activate_title">የሻጭ መለያ ያንቁ</string>
     <string name="market_seller_step_stripe_desc">ከገዢዎች ክፍያ ለመቀበል የStripe መለያ ያገናኙ</string>
@@ -551,9 +551,9 @@
     <string name="market_audit_account_stripe_disconnected">Stripe ተቋርጧል</string>
     <string name="market_audit_account_stripe_onboarded">Stripe ተቀላቅሏል</string>
     <string name="market_audit_account_stripe_restricted">Stripe ተገድቧል</string>
-    <string name="market_audit_account_suspended">እንደ ሻጭ ቆሟል</string>
+    <string name="market_audit_account_suspended">እንደ ሻጭ ተገድቧል</string>
     <string name="market_audit_account_unbanned">እገዳ ተነስቷል</string>
-    <string name="market_audit_account_unsuspended">እገዳ ተነስቷል</string>
+    <string name="market_audit_account_unsuspended">ገደብ ተነስቷል</string>
     <string name="market_audit_auction_bid_placed">ጨረታ ተጠይቋል</string>
     <string name="market_audit_auction_created">ጨረታ ተፈጥሯል</string>
     <string name="market_audit_auction_ended_sold">ጨረታ ተሸጧል</string>
@@ -642,7 +642,7 @@
     <string name="market_listing_held_title">ይህ ዝርዝር ግምገማ እስኪደረግ ድረስ በማቆያ ላይ ነው</string>
     <string name="market_listing_rejected_title">ይህ ዝርዝር ውድቅ ተደርጓል</string>
     <string name="market_listing_untitled">ርዕስ የለሽ ዝርዝር</string>
-    <string name="market_listings_status_held">ለግምገማ ተይዟል</string>
+    <string name="market_listings_status_held">ለግምገማ በማቆያ ላይ</string>
     <string name="market_refund_dialog_amount_remaining">ሙሉ ቀሪውን %1$s ለመመለስ ባዶ ይተውት።</string>
     <string name="market_fee_preview_auction">Mochi ከመጨረሻው አሸናፊ ጨረታ %1$s%% ይወስዳል። የStripe ሂደት ክፍያዎች ከቀሪው ይወጣሉ።</string>
     <string name="market_fee_preview_sale">Mochi ከእያንዳንዱ ሽያጭ %1$s%% ይወስዳል። የStripe ሂደት ክፍያዎች ከቀሪው ይወጣሉ።</string>
@@ -706,7 +706,7 @@
     <string name="market_audit_appeal_denied">ይግባኝ ተከልክሏል</string>
     <string name="market_audit_appeal_upheld">ይግባኝ ተቀባይነት አግኝቷል</string>
     <string name="market_audit_moderation_approved">ጸድቋል</string>
-    <string name="market_audit_moderation_hold">ለግምገማ ተይዟል</string>
+    <string name="market_audit_moderation_hold">ለግምገማ በማቆያ ላይ</string>
     <string name="market_audit_moderation_rejected">ውድቅ ተደርጓል</string>
     <string name="market_audit_reason_checkout_expired">ቼክአውት ጊዜው አልፏል</string>
     <string name="market_audit_reason_deauthorized">የStripe መዳረሻ ተሽሯል</string>

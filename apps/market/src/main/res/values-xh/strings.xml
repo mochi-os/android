@@ -227,7 +227,7 @@
     <string name="market_profile_no_reviews">Akukho zinikezelelo.</string>
     <string name="market_profile_reviews_section">Uphononongo</string>
     <string name="market_profile_status_banned">Kuvaliwe</string>
-    <string name="market_profile_status_suspended">Imisiwe okwexeshana</string>
+    <string name="market_profile_status_suspended">Inqunyanyisiwe</string>
     <string name="market_profile_verified">Kuqinisekisiwe</string>
     <string name="market_purchase_confirm_delivery">Qinisekisa ukufumana</string>
     <string name="market_purchase_delivery">Ukuhanjiswa</string>
@@ -517,7 +517,7 @@
     <string name="market_seller_status_banned">Kuvaliwe</string>
     <string name="market_seller_status_not_activated">Ayisebenzanga</string>
     <string name="market_seller_status_setup_incomplete">Uqwalaselo aluphelelanga</string>
-    <string name="market_seller_status_suspended">Imisiwe okwexeshana</string>
+    <string name="market_seller_status_suspended">Inqunyanyisiwe</string>
     <string name="market_seller_step_activate_desc">Dala iprofayile yakho yomthengisi ukuze uqalise ukufaka izinto</string>
     <string name="market_seller_step_activate_title">Vula i-akhawunti yomthengisi</string>
     <string name="market_seller_step_stripe_desc">Dibanisa i-akhawunti ye-Stripe ukuze wamkele iintlawulo kubathengi</string>
@@ -552,9 +552,9 @@
     <string name="market_audit_account_stripe_disconnected">I-Stripe yahlulahluliwe</string>
     <string name="market_audit_account_stripe_onboarded">I-Stripe ingenisiwe</string>
     <string name="market_audit_account_stripe_restricted">I-Stripe ithintelwe</string>
-    <string name="market_audit_account_suspended">Imisiwe okwexeshana njengomthengisi</string>
+    <string name="market_audit_account_suspended">Unqunyanyisiwe njengomthengisi</string>
     <string name="market_audit_account_unbanned">Ikhululiwe kwisivimbo</string>
-    <string name="market_audit_account_unsuspended">Kususwe ukumiswa</string>
+    <string name="market_audit_account_unsuspended">Ukunqunyanyiswa kususiwe</string>
     <string name="market_audit_auction_bid_placed">Ibhidi ibekiwe</string>
     <string name="market_audit_auction_created">Ifandesi yenziwe</string>
     <string name="market_audit_auction_ended_sold">Ifandesi ithengisiwe</string>

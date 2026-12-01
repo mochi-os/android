@@ -227,7 +227,7 @@
     <string name="market_profile_no_reviews">هیڅ کتنې نشته.</string>
     <string name="market_profile_reviews_section">بیاکتنې</string>
     <string name="market_profile_status_banned">بند شو</string>
-    <string name="market_profile_status_suspended">ودرول شو</string>
+    <string name="market_profile_status_suspended">ځنډول شوی</string>
     <string name="market_profile_verified">تصدیق شو</string>
     <string name="market_purchase_confirm_delivery">ترلاسه تایید کړئ</string>
     <string name="market_purchase_delivery">لیږد</string>
@@ -517,7 +517,7 @@
     <string name="market_seller_status_banned">بند شو</string>
     <string name="market_seller_status_not_activated">فعال شوی نه دی</string>
     <string name="market_seller_status_setup_incomplete">تنظیم نابشپړ دی</string>
-    <string name="market_seller_status_suspended">ودرول شو</string>
+    <string name="market_seller_status_suspended">ځنډول شوی</string>
     <string name="market_seller_step_activate_desc">د توکو د لیست کولو پیلولو لپاره خپل د پلورونکي پروفایل جوړ کړئ</string>
     <string name="market_seller_step_activate_title">د پلورونکي حساب فعال کړئ</string>
     <string name="market_seller_step_stripe_desc">د پیرودونکو څخه د تادیاتو منلو لپاره د Stripe حساب وصل کړئ</string>
@@ -552,9 +552,9 @@
     <string name="market_audit_account_stripe_disconnected">Stripe بې وصله شو</string>
     <string name="market_audit_account_stripe_onboarded">Stripe بشپړ شو</string>
     <string name="market_audit_account_stripe_restricted">Stripe محدود شو</string>
-    <string name="market_audit_account_suspended">د خرڅوونکي په توګه ودرول شو</string>
+    <string name="market_audit_account_suspended">د خرڅوونکي په توګه وځنډول شو</string>
     <string name="market_audit_account_unbanned">بندیز لرې شو</string>
-    <string name="market_audit_account_unsuspended">ودرول لرې شو</string>
+    <string name="market_audit_account_unsuspended">ځنډول لرې شو</string>
     <string name="market_audit_auction_bid_placed">بولۍ کېښودل شوه</string>
     <string name="market_audit_auction_created">نیلام جوړ شو</string>
     <string name="market_audit_auction_ended_sold">نیلام پلورل شو</string>
@@ -640,7 +640,7 @@
     <string name="market_listing_detail_buy_now_price">اوس یې واخلئ — %1$s</string>
     <string name="market_listing_detail_manage_subscription">ګډون اداره کړئ</string>
     <string name="market_listing_detail_view_order">خپل امر وګورئ</string>
-    <string name="market_listing_held_title">دا اعلان تر بیاکتنې پورې ځنډول شوی</string>
+    <string name="market_listing_held_title">دا اعلان تر بیاکتنې پورې نیول شوی</string>
     <string name="market_listing_rejected_title">دا اعلان رد شو</string>
     <string name="market_listing_untitled">بې سرلیکه لیست</string>
     <string name="market_listings_status_held">د بیا کتنې لپاره ونیول شوی</string>

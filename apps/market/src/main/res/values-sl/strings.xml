@@ -191,7 +191,7 @@
     <string name="market_open_sidebar">Odpri meni</string>
     <string name="market_profile_reviews_section">Ocene</string>
     <string name="market_profile_status_banned">Prepovedano</string>
-    <string name="market_profile_status_suspended">Začasno ustavljeno</string>
+    <string name="market_profile_status_suspended">Suspendirano</string>
     <string name="market_profile_verified">Preverjeno</string>
     <string name="market_purchase_confirm_delivery">Potrdi prejem</string>
     <string name="market_purchase_delivery">Dostava</string>
@@ -517,7 +517,7 @@
     <string name="market_seller_status_banned">Prepovedano</string>
     <string name="market_seller_status_not_activated">Ni aktivirano</string>
     <string name="market_seller_status_setup_incomplete">Nastavitev ni dokončana</string>
-    <string name="market_seller_status_suspended">Začasno ustavljeno</string>
+    <string name="market_seller_status_suspended">Suspendirano</string>
     <string name="market_seller_step_activate_desc">Ustvarite prodajalski profil in začnite dodajati izdelke</string>
     <string name="market_seller_step_activate_title">Aktiviraj prodajalski račun</string>
     <string name="market_seller_step_stripe_desc">Povežite račun Stripe za sprejemanje plačil od kupcev</string>
@@ -552,9 +552,9 @@
     <string name="market_audit_account_stripe_disconnected">Stripe odklopljen</string>
     <string name="market_audit_account_stripe_onboarded">Stripe nastavljen</string>
     <string name="market_audit_account_stripe_restricted">Stripe omejen</string>
-    <string name="market_audit_account_suspended">Začasno ustavljen kot prodajalec</string>
+    <string name="market_audit_account_suspended">Suspendiran kot prodajalec</string>
     <string name="market_audit_account_unbanned">Prepoved odstranjena</string>
-    <string name="market_audit_account_unsuspended">Začasna ustavitev odpravljena</string>
+    <string name="market_audit_account_unsuspended">Suspenz odpravljen</string>
     <string name="market_audit_auction_bid_placed">Ponudba oddana</string>
     <string name="market_audit_auction_created">Dražba ustvarjena</string>
     <string name="market_audit_auction_ended_sold">Dražba prodana</string>

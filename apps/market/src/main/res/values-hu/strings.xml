@@ -645,7 +645,7 @@
     <string name="market_listing_held_title">Ez a hirdetés felülvizsgálatig visszatartva</string>
     <string name="market_listing_rejected_title">Ezt a hirdetést elutasították</string>
     <string name="market_listing_untitled">Cím nélküli hirdetés</string>
-    <string name="market_listings_status_held">Felülvizsgálatra fenntartva</string>
+    <string name="market_listings_status_held">Felülvizsgálatra visszatartva</string>
     <string name="market_refund_dialog_amount_remaining">Hagyd üresen a teljes hátralévő %1$s visszatérítéséhez.</string>
     <string name="market_fee_preview_auction">A Mochi %1$s%%-ot vesz le a végső nyertes licitből. A Stripe feldolgozási díjak a maradékból mennek.</string>
     <string name="market_fee_preview_sale">A Mochi %1$s%%-ot vesz le minden eladásból. A Stripe feldolgozási díjak a maradékból mennek.</string>
@@ -709,7 +709,7 @@
     <string name="market_audit_appeal_denied">Fellebbezés elutasítva</string>
     <string name="market_audit_appeal_upheld">Fellebbezés helyt adva</string>
     <string name="market_audit_moderation_approved">Jóváhagyva</string>
-    <string name="market_audit_moderation_hold">Felülvizsgálatra fenntartva</string>
+    <string name="market_audit_moderation_hold">Felülvizsgálatra visszatartva</string>
     <string name="market_audit_moderation_rejected">Elutasítva</string>
     <string name="market_audit_reason_checkout_expired">A pénztár lejárt</string>
     <string name="market_audit_reason_deauthorized">Stripe-hozzáférés visszavonva</string>

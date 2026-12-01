@@ -102,9 +102,7 @@
     <string name="staff_audit_action_subscription_active">Remis à l\'état actif</string>
     <string name="staff_audit_action_subscription_cancel_scheduled">Annulation planifiée</string>
     <string name="staff_audit_action_subscription_chargeback_lost">Rétrofacturation maintenue</string>
-    <string name="staff_audit_action_subscription_paused">Suspendu</string>
     <string name="staff_categories_dialog_slug">Identifiant</string>
-    <string name="staff_config_field_hold">Seuil de retenue</string>
     <string name="staff_config_field_review_window">Fenêtre de révision</string>
     <string name="staff_config_field_stripe_oauth_client">Identifiant client OAuth</string>
     <string name="staff_config_field_stripe_publishable">Clé publiable</string>

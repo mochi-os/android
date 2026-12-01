@@ -5,7 +5,7 @@
     <string name="market_account_location_label">位置</string>
     <string name="market_account_save">儲存</string>
     <string name="market_account_status_banned_title">帳戶已封鎖</string>
-    <string name="market_account_status_suspended_title">帳戶已暫停</string>
+    <string name="market_account_status_suspended_title">帳戶已停權</string>
     <string name="market_account_stripe_connect_failed">無法連接 Stripe</string>
     <string name="market_account_stripe_dashboard">開啟 Stripe 主控台</string>
     <string name="market_account_stripe_title">Stripe</string>
@@ -643,7 +643,7 @@
     <string name="market_listing_held_title">此商品已擱置，等待審核</string>
     <string name="market_listing_rejected_title">此商品已被拒絕</string>
     <string name="market_listing_untitled">無標題商品</string>
-    <string name="market_listings_status_held">等待審核</string>
+    <string name="market_listings_status_held">擱置待審核</string>
     <string name="market_refund_dialog_amount_remaining">留空以退還全部剩餘的%1$s。</string>
     <string name="market_fee_preview_auction">Mochi從最終中標價中收取%1$s%%。Stripe處理費從餘額中扣除。</string>
     <string name="market_fee_preview_sale">Mochi從每筆銷售中收取%1$s%%。Stripe處理費從餘額中扣除。</string>
@@ -702,7 +702,7 @@
     <string name="market_audit_appeal_denied">申訴已駁回</string>
     <string name="market_audit_appeal_upheld">申訴成立</string>
     <string name="market_audit_moderation_approved">已核准</string>
-    <string name="market_audit_moderation_hold">等待審核</string>
+    <string name="market_audit_moderation_hold">擱置待審核</string>
     <string name="market_audit_moderation_rejected">已拒絕</string>
     <string name="market_audit_reason_checkout_expired">結帳已過期</string>
     <string name="market_audit_reason_deauthorized">Stripe 存取權已撤銷</string>

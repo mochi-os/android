@@ -301,7 +301,7 @@
     <string name="market_status_delivered">Imewasilishwa</string>
     <string name="market_status_disputed">Umepingwa</string>
     <string name="market_status_paid">Imelipwa</string>
-    <string name="market_status_paused">Imesimamishwa</string>
+    <string name="market_status_paused">Imesitishwa</string>
     <string name="market_status_pending">Inasubiri</string>
     <string name="market_status_refunded">Imerejeshwa</string>
     <string name="market_status_shipped">Imetumwa</string>
@@ -311,7 +311,7 @@
     <string name="market_subscribers_load_failed">Imeshindwa kupakia wafuasi</string>
     <string name="market_subscription_detail_next_billing">Tarehe ijayo ya malipo: %1$s</string>
     <string name="market_subscriptions_action_cancel">Ghairi</string>
-    <string name="market_subscriptions_action_pause">Simamisha</string>
+    <string name="market_subscriptions_action_pause">Sitisha</string>
     <string name="market_subscriptions_action_reactivate">Wezesha tena</string>
     <string name="market_subscriptions_action_resume">Endelea</string>
     <string name="market_subscriptions_action_resubscribe">Jiandikishe tena</string>
@@ -599,7 +599,7 @@
     <string name="market_audit_subscription_chargeback_won">Mlipuko umetupiliwa mbali</string>
     <string name="market_audit_subscription_created">Usajili umeundwa</string>
     <string name="market_audit_subscription_past_due">Malipo yamechelewa</string>
-    <string name="market_audit_subscription_paused">Imesimamishwa</string>
+    <string name="market_audit_subscription_paused">Imesitishwa</string>
     <string name="market_audit_subscription_reactivated">Imewezeshwa tena</string>
     <string name="market_audit_subscription_resumed">Imeendelezwa</string>
     <string name="market_listings_remove_confirm">Ondoa</string>
@@ -640,10 +640,10 @@
     <string name="market_listing_detail_buy_now_price">Nunua sasa — %1$s</string>
     <string name="market_listing_detail_manage_subscription">Dhibiti usajili</string>
     <string name="market_listing_detail_view_order">Tazama agizo lako</string>
-    <string name="market_listing_held_title">Tangazo hili limezuiliwa likisubiri ukaguzi</string>
+    <string name="market_listing_held_title">Tangazo hili limeshikiliwa likisubiri ukaguzi</string>
     <string name="market_listing_rejected_title">Tangazo hili limekataliwa</string>
     <string name="market_listing_untitled">Tangazo bila kichwa</string>
-    <string name="market_listings_status_held">Imezuiliwa kwa ukaguzi</string>
+    <string name="market_listings_status_held">Imeshikiliwa kwa ukaguzi</string>
     <string name="market_refund_dialog_amount_remaining">Acha tupu kurudisha kiasi chote kilichobaki %1$s.</string>
     <string name="market_fee_preview_auction">Mochi inachukua %1$s%% ya bei ya mwisho ya kushinda. Ada za usindikaji wa Stripe zinatolewa kutoka iliyobaki.</string>
     <string name="market_fee_preview_sale">Mochi inachukua %1$s%% ya kila uuzaji. Ada za usindikaji wa Stripe zinatolewa kutoka iliyobaki.</string>
@@ -707,7 +707,7 @@
     <string name="market_audit_appeal_denied">Rufaa imekataliwa</string>
     <string name="market_audit_appeal_upheld">Rufaa imethibitishwa</string>
     <string name="market_audit_moderation_approved">Imeidhinishwa</string>
-    <string name="market_audit_moderation_hold">Imezuiliwa kwa ukaguzi</string>
+    <string name="market_audit_moderation_hold">Imeshikiliwa kwa ukaguzi</string>
     <string name="market_audit_moderation_rejected">Imekataliwa</string>
     <string name="market_audit_reason_checkout_expired">Malipo yamekwisha muda</string>
     <string name="market_audit_reason_deauthorized">Ufikiaji wa Stripe umebatilishwa</string>

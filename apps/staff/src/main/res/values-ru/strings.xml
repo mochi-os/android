@@ -113,7 +113,7 @@
     <string name="staff_audit_action_subscription_chargeback_won">Чарджбэк отклонён</string>
     <string name="staff_audit_action_subscription_created">Подписка создана</string>
     <string name="staff_audit_action_subscription_past_due">Платёж просрочен</string>
-    <string name="staff_audit_action_subscription_paused">Приостановлено</string>
+    <string name="staff_audit_action_subscription_paused">На паузе</string>
     <string name="staff_audit_action_subscription_reactivated">Реактивировано</string>
     <string name="staff_audit_action_subscription_resumed">Возобновлено</string>
     <string name="staff_audit_actor_system">Система</string>

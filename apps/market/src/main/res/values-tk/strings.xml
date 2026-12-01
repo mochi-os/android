@@ -344,7 +344,7 @@
     <string name="market_status_delivered">Eltirildi</string>
     <string name="market_status_disputed">Jedelli</string>
     <string name="market_status_paid">Tölenen</string>
-    <string name="market_status_paused">Saklanan</string>
+    <string name="market_status_paused">Duruzyldy</string>
     <string name="market_status_pending">Garaşylýar</string>
     <string name="market_status_refunded">Yzyna gaýtaryldy</string>
     <string name="market_status_shipped">Ugradyldy</string>
@@ -354,7 +354,7 @@
     <string name="market_subscribers_load_failed">Abunaçylar ýüklenmedi</string>
     <string name="market_subscription_detail_next_billing">Indiki tölegiň senesi: %1$s</string>
     <string name="market_subscriptions_action_cancel">Ýatyrmak</string>
-    <string name="market_subscriptions_action_pause">Saklat</string>
+    <string name="market_subscriptions_action_pause">Duruz</string>
     <string name="market_subscriptions_action_reactivate">Gaýtadan işjeňleşdir</string>
     <string name="market_subscriptions_action_resume">Dowam et</string>
     <string name="market_subscriptions_action_resubscribe">Täzeden ýazyl</string>
@@ -599,7 +599,7 @@
     <string name="market_audit_subscription_chargeback_won">Chargeback ret edildi</string>
     <string name="market_audit_subscription_created">Abuna döredildi</string>
     <string name="market_audit_subscription_past_due">Töleg möhleti geçen</string>
-    <string name="market_audit_subscription_paused">Saklanan</string>
+    <string name="market_audit_subscription_paused">Duruzyldy</string>
     <string name="market_audit_subscription_reactivated">Gaýtadan işjeňleşdirildi</string>
     <string name="market_audit_subscription_resumed">Dowam edildi</string>
     <string name="market_listings_remove_confirm">Aýyr</string>

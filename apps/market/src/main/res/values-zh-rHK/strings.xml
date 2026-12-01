@@ -3,7 +3,7 @@
 
     <string name="app_name">市場</string>
     <string name="market_account_saved">已儲存變更</string>
-    <string name="market_account_status_banned_title">賬戶已封禁</string>
+    <string name="market_account_status_banned_title">賬戶已封鎖</string>
     <string name="market_account_status_suspended_title">賬戶已停權</string>
     <string name="market_account_stripe_charges_disabled">已停用收款</string>
     <string name="market_account_stripe_charges_enabled">已啟用收款</string>
@@ -139,8 +139,6 @@
     <string name="market_shipping_days_value">%1$s 日</string>
     <string name="market_editor_type_digital">數碼</string>
     <string name="market_filter_type_digital">數碼</string>
-    <string name="market_profile_status_banned">已封禁</string>
-    <string name="market_profile_status_suspended">已暫停</string>
 
     <string name="market_account_status_restrictions">帳戶處於此狀態時，部分操作（包括建立新刊登及完成訂單）會受到限制。</string>
     <string name="market_chargeback_reason_check_returned">支票退票</string>
@@ -235,12 +233,9 @@
     <string name="market_seller_activating">正在啟用...</string>
     <string name="market_editor_start_time_next">下一步</string>
     <string name="market_recently_viewed_clear">清除全部</string>
-    <string name="market_audit_account_banned">已封禁</string>
     <string name="market_audit_account_stripe_disconnected">已中斷 Stripe</string>
     <string name="market_audit_account_stripe_onboarded">已完成 Stripe 註冊</string>
     <string name="market_audit_account_stripe_restricted">Stripe 受限</string>
-    <string name="market_audit_account_unbanned">已解封</string>
-    <string name="market_audit_account_unsuspended">已復權</string>
     <string name="market_audit_auction_bid_placed">出價成功</string>
     <string name="market_audit_auction_created">已建立拍賣</string>
     <string name="market_audit_auction_ended_sold">拍賣成交</string>
@@ -308,5 +303,5 @@
     <string name="market_audit_appeal_upheld">上訴獲批</string>
     <string name="market_audit_moderation_approved">已批准</string>
     <string name="market_audit_refund_of">／%1$s</string>
-    <string name="market_audit_report_ban">賬戶已封禁</string>
+    <string name="market_audit_report_ban">賬戶已封鎖</string>
 </resources>

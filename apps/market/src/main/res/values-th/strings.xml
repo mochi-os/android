@@ -643,7 +643,7 @@
     <string name="market_listing_held_title">ประกาศนี้ถูกพักไว้ระหว่างรอการตรวจสอบ</string>
     <string name="market_listing_rejected_title">ประกาศนี้ถูกปฏิเสธ</string>
     <string name="market_listing_untitled">รายการไม่มีชื่อ</string>
-    <string name="market_listings_status_held">รอการตรวจสอบ</string>
+    <string name="market_listings_status_held">พักไว้เพื่อตรวจสอบ</string>
     <string name="market_refund_dialog_amount_remaining">เว้นว่างเพื่อคืนเงินทั้งหมดที่เหลือ %1$s</string>
     <string name="market_fee_preview_auction">Mochi รับ %1$s%% ของราคาประมูลที่ชนะสุดท้าย ค่าธรรมเนียมการประมวลผลของ Stripe หักจากส่วนที่เหลือ</string>
     <string name="market_fee_preview_sale">Mochi รับ %1$s%% ของแต่ละการขาย ค่าธรรมเนียมการประมวลผลของ Stripe หักจากส่วนที่เหลือ</string>
@@ -702,7 +702,7 @@
     <string name="market_audit_appeal_denied">ปฏิเสธการอุทธรณ์แล้ว</string>
     <string name="market_audit_appeal_upheld">ยืนยันการอุทธรณ์แล้ว</string>
     <string name="market_audit_moderation_approved">อนุมัติแล้ว</string>
-    <string name="market_audit_moderation_hold">รอการตรวจสอบ</string>
+    <string name="market_audit_moderation_hold">พักไว้เพื่อตรวจสอบ</string>
     <string name="market_audit_moderation_rejected">ปฏิเสธแล้ว</string>
     <string name="market_audit_reason_checkout_expired">การชำระเงินหมดอายุแล้ว</string>
     <string name="market_audit_reason_deauthorized">เพิกถอนการเข้าถึง Stripe แล้ว</string>

@@ -640,10 +640,10 @@
     <string name="market_listing_detail_buy_now_price">Acheter maintenant — %1$s</string>
     <string name="market_listing_detail_manage_subscription">Gérer l\'abonnement</string>
     <string name="market_listing_detail_view_order">Voir votre commande</string>
-    <string name="market_listing_held_title">Cette annonce est en attente de vérification</string>
+    <string name="market_listing_held_title">Cette annonce est retenue en attendant sa vérification</string>
     <string name="market_listing_rejected_title">Cette annonce a été refusée</string>
     <string name="market_listing_untitled">Annonce sans titre</string>
-    <string name="market_listings_status_held">En attente de vérification</string>
+    <string name="market_listings_status_held">Retenu pour vérification</string>
     <string name="market_refund_dialog_amount_remaining">Laissez vide pour rembourser la totalité du solde de %1$s.</string>
     <string name="market_fee_preview_auction">Mochi prélève %1$s%% de l\'enchère gagnante finale. Les frais de traitement Stripe sont déduits du reste.</string>
     <string name="market_fee_preview_sale">Mochi prélève %1$s%% sur chaque vente. Les frais de traitement Stripe sont déduits du reste.</string>
@@ -707,7 +707,7 @@
     <string name="market_audit_appeal_denied">Recours refusé</string>
     <string name="market_audit_appeal_upheld">Recours accepté</string>
     <string name="market_audit_moderation_approved">Approuvé</string>
-    <string name="market_audit_moderation_hold">En attente de vérification</string>
+    <string name="market_audit_moderation_hold">Retenu pour vérification</string>
     <string name="market_audit_moderation_rejected">Rejeté</string>
     <string name="market_audit_reason_checkout_expired">Paiement expiré</string>
     <string name="market_audit_reason_deauthorized">Accès Stripe révoqué</string>

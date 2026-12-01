@@ -4,7 +4,7 @@
     <string name="app_name">工作人员</string>
     <string name="launcher_staff">Mochi 工作人员</string>
     <string name="staff_accounts_action_ban_title">封禁账户</string>
-    <string name="staff_accounts_action_suspend_title">暂停账户</string>
+    <string name="staff_accounts_action_suspend_title">停权账户</string>
     <string name="staff_accounts_action_unban_title">解除封禁</string>
     <string name="staff_accounts_action_unsuspend_title">解除停权</string>
     <string name="staff_accounts_any_seller">全部</string>
@@ -28,14 +28,14 @@
     <string name="staff_accounts_seller_sellers">卖家</string>
     <string name="staff_accounts_status_active">活跃</string>
     <string name="staff_accounts_status_banned">已封禁</string>
-    <string name="staff_accounts_status_suspended">已暂停</string>
+    <string name="staff_accounts_status_suspended">已停权</string>
     <string name="staff_accounts_submitting">提交中…</string>
-    <string name="staff_accounts_suspend">暂停</string>
-    <string name="staff_accounts_suspended_toast">账户已暂停</string>
+    <string name="staff_accounts_suspend">停权</string>
+    <string name="staff_accounts_suspended_toast">账户已停权</string>
     <string name="staff_accounts_unban">解除封禁</string>
     <string name="staff_accounts_unbanned_toast">账户已解除封禁</string>
     <string name="staff_accounts_unnamed">未命名</string>
-    <string name="staff_accounts_unsuspend">解除暂停</string>
+    <string name="staff_accounts_unsuspend">解除停权</string>
     <string name="staff_accounts_unsuspended_toast">账户已恢复</string>
     <string name="staff_accounts_verification_level">L%1$s</string>
     <string name="staff_appeals_cancel">取消</string>
@@ -57,9 +57,9 @@
     <string name="staff_audit_action_account_stripe_disconnected">Stripe 已断开</string>
     <string name="staff_audit_action_account_stripe_onboarded">Stripe 已入驻</string>
     <string name="staff_audit_action_account_stripe_restricted">Stripe 已受限</string>
-    <string name="staff_audit_action_account_suspended">卖家身份已暂停</string>
+    <string name="staff_audit_action_account_suspended">卖家身份已停权</string>
     <string name="staff_audit_action_account_unbanned">已解除封禁</string>
-    <string name="staff_audit_action_account_unsuspended">已解除暂停</string>
+    <string name="staff_audit_action_account_unsuspended">已解除停权</string>
     <string name="staff_audit_action_auction_bid_placed">出价已提交</string>
     <string name="staff_audit_action_auction_cancelled">拍卖已取消</string>
     <string name="staff_audit_action_auction_created">拍卖已创建</string>
@@ -152,7 +152,7 @@
     <string name="staff_categories_type_physical">实体</string>
     <string name="staff_channel_name">工作人员</string>
     <string name="staff_config_field_auto_approve">自动批准阈值</string>
-    <string name="staff_config_field_hold">保留阈值</string>
+    <string name="staff_config_field_hold">扣留阈值</string>
     <string name="staff_config_field_platform_fee">平台费</string>
     <string name="staff_config_field_review_window">评论窗口</string>
     <string name="staff_config_field_stripe_oauth_client">OAuth 客户端 ID</string>
@@ -294,7 +294,7 @@
     <string name="staff_reports_action_dismiss">驳回</string>
     <string name="staff_reports_action_label">操作</string>
     <string name="staff_reports_action_remove">移除</string>
-    <string name="staff_reports_action_suspend">暂停卖家身份</string>
+    <string name="staff_reports_action_suspend">停权卖家身份</string>
     <string name="staff_reports_action_taken_toast">已对举报采取行动</string>
     <string name="staff_reports_action_warn">警告</string>
     <string name="staff_reports_any_status">所有状态</string>
@@ -381,7 +381,7 @@
     <string name="staff_status_review">待审核</string>
     <string name="staff_status_sold">已售出</string>
     <string name="staff_status_support">支持</string>
-    <string name="staff_status_suspended">已暂停</string>
+    <string name="staff_status_suspended">已停权</string>
     <string name="staff_team_action_remove">移除</string>
     <string name="staff_team_add_member">添加成员</string>
     <string name="staff_team_added_by_label">添加者：</string>

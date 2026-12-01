@@ -5,7 +5,7 @@
     <string name="market_account_location_label">Vị trí</string>
     <string name="market_account_save">Lưu</string>
     <string name="market_account_status_banned_title">Đã cấm tài khoản</string>
-    <string name="market_account_status_suspended_title">Đã tạm ngưng tài khoản</string>
+    <string name="market_account_status_suspended_title">Đã đình chỉ tài khoản</string>
     <string name="market_account_stripe_connect_failed">Không thể kết nối Stripe</string>
     <string name="market_account_stripe_dashboard">Mở bảng điều khiển Stripe</string>
     <string name="market_account_stripe_title">Stripe</string>
@@ -645,7 +645,7 @@
     <string name="market_listing_held_title">Tin đăng này đang bị tạm giữ chờ xem xét</string>
     <string name="market_listing_rejected_title">Tin đăng này đã bị từ chối</string>
     <string name="market_listing_untitled">Tin đăng không tiêu đề</string>
-    <string name="market_listings_status_held">Đang chờ xét duyệt</string>
+    <string name="market_listings_status_held">Tạm giữ để xét duyệt</string>
     <string name="market_refund_dialog_amount_remaining">Để trống để hoàn lại toàn bộ %1$s còn lại.</string>
     <string name="market_fee_preview_auction">Mochi lấy %1$s%% giá thắng cuối cùng. Phí xử lý Stripe được trừ vào phần còn lại.</string>
     <string name="market_fee_preview_sale">Mochi lấy %1$s%% mỗi giao dịch. Phí xử lý Stripe được trừ vào phần còn lại.</string>
@@ -704,7 +704,7 @@
     <string name="market_audit_appeal_denied">Đã từ chối khiếu nại</string>
     <string name="market_audit_appeal_upheld">Khiếu nại được chấp nhận</string>
     <string name="market_audit_moderation_approved">Đã phê duyệt</string>
-    <string name="market_audit_moderation_hold">Đang chờ xét duyệt</string>
+    <string name="market_audit_moderation_hold">Tạm giữ để xét duyệt</string>
     <string name="market_audit_moderation_rejected">Đã từ chối</string>
     <string name="market_audit_reason_checkout_expired">Phiên thanh toán đã hết hạn</string>
     <string name="market_audit_reason_deauthorized">Đã thu hồi quyền truy cập Stripe</string>

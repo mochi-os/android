@@ -146,7 +146,7 @@
     <string name="staff_categories_type_physical">ရုပ်ပိုင်း</string>
     <string name="staff_channel_name">ဝန်ထမ်း</string>
     <string name="staff_config_field_auto_approve">အလိုအလျောက်အတည်ပြု ကန့်သတ်ချက်</string>
-    <string name="staff_config_field_hold">ကိုင်ထား အကန့်အသတ်</string>
+    <string name="staff_config_field_hold">ထိန်းထား အကန့်အသတ်</string>
     <string name="staff_config_field_platform_fee">ပလက်ဖောင်း အခကြေးငွေ</string>
     <string name="staff_config_field_review_window">သုံးသပ် ဝင်းဒိုး</string>
     <string name="staff_config_field_stripe_oauth_client">OAuth ကလိုင်းယင့် ID</string>
@@ -290,7 +290,7 @@
     <string name="staff_reports_reason_spam">စပမ်း သို့မဟုတ် လိမ်လည်မှု</string>
     <string name="staff_reports_status_actioned">လုပ်ဆောင်ပြီး</string>
     <string name="staff_reports_status_dismissed">ပယ်ပြီး</string>
-    <string name="staff_reports_status_pending">ဆိုင်းငံ့ထား</string>
+    <string name="staff_reports_status_pending">စောင့်ဆိုင်းဆဲ</string>
     <string name="staff_reports_submit">တင်ပြမည်</string>
     <string name="staff_reports_submitting">ပို့နေသည်…</string>
     <string name="staff_reports_type_listing">စာရင်း</string>
@@ -337,7 +337,7 @@
     <string name="staff_status_manual">ကိုယ်တိုင်</string>
     <string name="staff_status_moderator">စိစစ်သူ</string>
     <string name="staff_status_open">ဖွင့်ထား</string>
-    <string name="staff_status_pending">ဆိုင်းငံ့ထား</string>
+    <string name="staff_status_pending">စောင့်ဆိုင်းဆဲ</string>
     <string name="staff_status_published">ထုတ်ဝေပြီးသည်</string>
     <string name="staff_status_rejected">ငြင်းပယ်ပြီး</string>
     <string name="staff_status_removed">ဖယ်ရှားပြီး</string>

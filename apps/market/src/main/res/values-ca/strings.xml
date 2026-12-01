@@ -643,7 +643,7 @@
     <string name="market_listing_held_title">Aquest anunci està retingut pendent de revisió</string>
     <string name="market_listing_rejected_title">Aquest anunci s\'ha rebutjat</string>
     <string name="market_listing_untitled">Anunci sense títol</string>
-    <string name="market_listings_status_held">En espera de revisió</string>
+    <string name="market_listings_status_held">Retingut per a revisió</string>
     <string name="market_refund_dialog_amount_remaining">Deixa-ho en blanc per reemborsar el total restant de %1$s.</string>
     <string name="market_fee_preview_auction">Mochi pren el %1$s%% de l\'oferta guanyadora final. Les comissions de processament de Stripe surten del que queda.</string>
     <string name="market_fee_preview_sale">Mochi pren el %1$s%% de cada venda. Les comissions de processament de Stripe surten del que queda.</string>
@@ -707,7 +707,7 @@
     <string name="market_audit_appeal_denied">Recurs denegat</string>
     <string name="market_audit_appeal_upheld">Recurs estimat</string>
     <string name="market_audit_moderation_approved">Aprovat</string>
-    <string name="market_audit_moderation_hold">En espera de revisió</string>
+    <string name="market_audit_moderation_hold">Retingut per a revisió</string>
     <string name="market_audit_moderation_rejected">Rebutjat</string>
     <string name="market_audit_reason_checkout_expired">La tramitació ha caducat</string>
     <string name="market_audit_reason_deauthorized">Accés a Stripe revocat</string>

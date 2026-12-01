@@ -640,10 +640,10 @@
     <string name="market_listing_detail_buy_now_price">ਹੁਣੇ ਖਰੀਦੋ — %1$s</string>
     <string name="market_listing_detail_manage_subscription">ਗਾਹਕੀ ਪ੍ਰਬੰਧਿਤ ਕਰੋ</string>
     <string name="market_listing_detail_view_order">ਆਪਣਾ ਆਰਡਰ ਦੇਖੋ</string>
-    <string name="market_listing_held_title">ਇਹ ਸੂਚੀ ਸਮੀਖਿਆ ਲਈ ਰੋਕੀ ਗਈ ਹੈ</string>
+    <string name="market_listing_held_title">ਇਹ ਸੂਚੀ ਸਮੀਖਿਆ ਲਈ ਹੋਲਡ \'ਤੇ ਹੈ</string>
     <string name="market_listing_rejected_title">ਇਹ ਸੂਚੀ ਰੱਦ ਕਰ ਦਿੱਤੀ ਗਈ</string>
     <string name="market_listing_untitled">ਬਿਨਾਂ ਸਿਰਲੇਖ ਲਿਸਟਿੰਗ</string>
-    <string name="market_listings_status_held">ਸਮੀਖਿਆ ਲਈ ਰੱਖਿਆ</string>
+    <string name="market_listings_status_held">ਸਮੀਖਿਆ ਲਈ ਹੋਲਡ \'ਤੇ</string>
     <string name="market_refund_dialog_amount_remaining">ਪੂਰੇ ਬਾਕੀ %1$s ਨੂੰ ਵਾਪਸ ਕਰਨ ਲਈ ਖਾਲੀ ਛੱਡੋ।</string>
     <string name="market_fee_preview_auction">Mochi ਅੰਤਮ ਜਿੱਤਣ ਵਾਲੀ ਬੋਲੀ ਦਾ %1$s%% ਲੈਂਦਾ ਹੈ। Stripe ਪ੍ਰੋਸੈਸਿੰਗ ਫੀਸਾਂ ਬਾਕੀ ਤੋਂ ਆਉਂਦੀਆਂ ਹਨ।</string>
     <string name="market_fee_preview_sale">Mochi ਹਰੇਕ ਵਿਕਰੀ ਦਾ %1$s%% ਲੈਂਦਾ ਹੈ। Stripe ਪ੍ਰੋਸੈਸਿੰਗ ਫੀਸਾਂ ਬਾਕੀ ਤੋਂ ਆਉਂਦੀਆਂ ਹਨ।</string>
@@ -707,7 +707,7 @@
     <string name="market_audit_appeal_denied">ਅਪੀਲ ਰੱਦ</string>
     <string name="market_audit_appeal_upheld">ਅਪੀਲ ਬਰਕਰਾਰ</string>
     <string name="market_audit_moderation_approved">ਮਨਜ਼ੂਰ</string>
-    <string name="market_audit_moderation_hold">ਸਮੀਖਿਆ ਲਈ ਰੱਖਿਆ</string>
+    <string name="market_audit_moderation_hold">ਸਮੀਖਿਆ ਲਈ ਹੋਲਡ \'ਤੇ</string>
     <string name="market_audit_moderation_rejected">ਅਸਵੀਕਾਰ ਕੀਤਾ ਗਿਆ</string>
     <string name="market_audit_reason_checkout_expired">ਚੈੱਕਆਉਟ ਦੀ ਮਿਆਦ ਖਤਮ</string>
     <string name="market_audit_reason_deauthorized">Stripe ਪਹੁੰਚ ਵਾਪਸ ਲੈ ਲਈ ਗਈ</string>

@@ -355,7 +355,7 @@
     <string name="market_status_delivered">An kawo</string>
     <string name="market_status_disputed">An yi gardama</string>
     <string name="market_status_paid">An biya</string>
-    <string name="market_status_paused">An tsaya</string>
+    <string name="market_status_paused">An tsayar</string>
     <string name="market_status_pending">Jiran</string>
     <string name="market_status_refunded">An refund</string>
     <string name="market_status_shipped">An aika</string>
@@ -365,7 +365,7 @@
     <string name="market_subscribers_load_failed">An gaza loading subscribers</string>
     <string name="market_subscription_detail_next_billing">Ranar biyan kuɗi ta gaba: %1$s</string>
     <string name="market_subscriptions_action_cancel">Soke</string>
-    <string name="market_subscriptions_action_pause">Dakata</string>
+    <string name="market_subscriptions_action_pause">Tsayar</string>
     <string name="market_subscriptions_action_reactivate">Sake kunnawa</string>
     <string name="market_subscriptions_action_resume">Ci gaba</string>
     <string name="market_subscriptions_action_resubscribe">Sake yin rajista</string>
@@ -599,7 +599,7 @@
     <string name="market_audit_subscription_chargeback_won">An yi watsi da chargeback</string>
     <string name="market_audit_subscription_created">An ƙirƙira subscription</string>
     <string name="market_audit_subscription_past_due">Biyan kuɗi ya wuce lokaci</string>
-    <string name="market_audit_subscription_paused">An tsaya</string>
+    <string name="market_audit_subscription_paused">An tsayar</string>
     <string name="market_audit_subscription_reactivated">An sake kunnawa</string>
     <string name="market_audit_subscription_resumed">An ci gaba</string>
     <string name="market_listings_remove_confirm">Cire</string>

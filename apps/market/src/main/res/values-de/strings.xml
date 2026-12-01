@@ -642,7 +642,7 @@
     <string name="market_listing_detail_buy_now_price">Sofort kaufen — %1$s</string>
     <string name="market_listing_detail_manage_subscription">Abonnement verwalten</string>
     <string name="market_listing_detail_view_order">Ihre Bestellung anzeigen</string>
-    <string name="market_listing_held_title">Dieses Angebot ist bis zur Prüfung zurückgestellt</string>
+    <string name="market_listing_held_title">Dieses Angebot wird bis zur Prüfung zurückgehalten</string>
     <string name="market_listing_rejected_title">Dieses Angebot wurde abgelehnt</string>
     <string name="market_listing_untitled">Unbenanntes Angebot</string>
     <string name="market_listings_status_held">Zur Prüfung zurückgehalten</string>

@@ -113,7 +113,7 @@
     <string name="staff_audit_action_subscription_chargeback_won">გადახდის გასაჩივრება უარყოფილია</string>
     <string name="staff_audit_action_subscription_created">გამოწერა შეიქმნა</string>
     <string name="staff_audit_action_subscription_past_due">გადახდის ვადა გავიდა</string>
-    <string name="staff_audit_action_subscription_paused">შეჩერებული</string>
+    <string name="staff_audit_action_subscription_paused">დაპაუზებული</string>
     <string name="staff_audit_action_subscription_reactivated">რეაქტივირებული</string>
     <string name="staff_audit_action_subscription_resumed">გაგრძელებული</string>
     <string name="staff_audit_actor_system">სისტემა</string>
@@ -152,7 +152,7 @@
     <string name="staff_categories_type_physical">ფიზიკური</string>
     <string name="staff_channel_name">პერსონალი</string>
     <string name="staff_config_field_auto_approve">ავტო-დამტკიცების ზღვარი</string>
-    <string name="staff_config_field_hold">დაყოვნების ზღვარი</string>
+    <string name="staff_config_field_hold">შეკავების ზღვარი</string>
     <string name="staff_config_field_platform_fee">პლატფორმის საფასური</string>
     <string name="staff_config_field_review_window">მიმოხილვის ფანჯარა</string>
     <string name="staff_config_field_stripe_oauth_client">OAuth კლიენტის ID</string>
