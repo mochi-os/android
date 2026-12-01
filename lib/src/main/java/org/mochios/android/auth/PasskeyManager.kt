@@ -73,7 +73,7 @@ class PasskeyManager @Inject constructor(
      * `credential` to `passkey/register/finish`.
      */
     suspend fun register(options: JsonObject): String {
-        requireSite(options.getAsJsonObject("rp")?.get("id"))
+        requireSite(options.get("rp")?.takeIf { it.isJsonObject }?.asJsonObject?.get("id"))
         val request = CreatePublicKeyCredentialRequest(requestJson = options.toString())
         val response: CreateCredentialResponse = credentialManager.createCredential(
             context = context,
