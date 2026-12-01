@@ -4,7 +4,7 @@
     <string name="launcher_staff">Karmendên Mochi</string>
     <string name="staff_accounts_action_ban_title">Hesabê asteng bike</string>
     <string name="staff_accounts_action_suspend_title">Hesabê biseknîne</string>
-    <string name="staff_accounts_action_unban_title">Qedexeyê rake</string>
+    <string name="staff_accounts_action_unban_title">Rakirina astengkirinê</string>
     <string name="staff_accounts_any_seller">Hemû</string>
     <string name="staff_accounts_any_status">Hemû</string>
     <string name="staff_accounts_ban">Asteng bike</string>
@@ -29,8 +29,8 @@
     <string name="staff_accounts_submitting">Tê şandin…</string>
     <string name="staff_accounts_suspend">Sekinandin</string>
     <string name="staff_accounts_suspended_toast">Hesab hat sekinandin</string>
-    <string name="staff_accounts_unban">Qedexe rake</string>
-    <string name="staff_accounts_unbanned_toast">Astengiya hesabê hat rakirin</string>
+    <string name="staff_accounts_unban">Astengkirinê rake</string>
+    <string name="staff_accounts_unbanned_toast">Astengkirina hesabê hat rakirin</string>
     <string name="staff_accounts_unnamed">Bê nav</string>
     <string name="staff_accounts_unsuspend">Sekinandin rake</string>
     <string name="staff_accounts_unsuspended_toast">Sekinandina hesabê hat rakirin</string>
@@ -54,7 +54,7 @@
     <string name="staff_audit_action_account_stripe_onboarded">Stripe ji nû ve hat sazkirin</string>
     <string name="staff_audit_action_account_stripe_restricted">Stripe sînordar e</string>
     <string name="staff_audit_action_account_suspended">Wek firoşker hat sekinandin</string>
-    <string name="staff_audit_action_account_unbanned">Qedexe hat rakirin</string>
+    <string name="staff_audit_action_account_unbanned">Astengkirin hat rakirin</string>
     <string name="staff_audit_action_account_unsuspended">Sekinandin hat rakirin</string>
     <string name="staff_audit_action_auction_bid_placed">Pêşkêş hat danîn</string>
     <string name="staff_audit_action_auction_created">Mezad hat çêkirin</string>

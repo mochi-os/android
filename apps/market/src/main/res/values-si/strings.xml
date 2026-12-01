@@ -59,7 +59,7 @@
     <string name="market_checkout_address_heading">යැවීමේ ලිපිනය</string>
     <string name="market_checkout_address_line1">ලිපිනය පේළිය 1</string>
     <string name="market_checkout_address_line2">ලිපිනය පේළිය 2</string>
-    <string name="market_checkout_address_name">නම</string>
+    <string name="market_checkout_address_name">සම්පූර්ණ නම</string>
     <string name="market_checkout_address_postcode">තැපැල් කේතය</string>
     <string name="market_checkout_address_region">කලාපය</string>
     <string name="market_checkout_delivery_download">බාගත කිරීම</string>

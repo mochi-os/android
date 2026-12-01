@@ -5,7 +5,7 @@
     <string name="launcher_staff">Mochi Personál</string>
     <string name="staff_accounts_action_ban_title">Zablokovať účet</string>
     <string name="staff_accounts_action_suspend_title">Pozastaviť účet</string>
-    <string name="staff_accounts_action_unban_title">Odvolať zákaz</string>
+    <string name="staff_accounts_action_unban_title">Zrušiť zablokovanie</string>
     <string name="staff_accounts_action_unsuspend_title">Ukončiť pozastavenie</string>
     <string name="staff_accounts_any_seller">Všetko</string>
     <string name="staff_accounts_any_status">Všetko</string>
@@ -32,8 +32,8 @@
     <string name="staff_accounts_submitting">Odosielanie…</string>
     <string name="staff_accounts_suspend">Pozastaviť</string>
     <string name="staff_accounts_suspended_toast">Účet pozastavený</string>
-    <string name="staff_accounts_unban">Odvolať zákaz</string>
-    <string name="staff_accounts_unbanned_toast">Zákaz účtu odvolaný</string>
+    <string name="staff_accounts_unban">Odblokovať</string>
+    <string name="staff_accounts_unbanned_toast">Účet odblokovaný</string>
     <string name="staff_accounts_unnamed">Bez názvu</string>
     <string name="staff_accounts_unsuspend">Ukončiť pozastavenie</string>
     <string name="staff_accounts_unsuspended_toast">Pozastavenie účtu ukončené</string>
@@ -58,7 +58,7 @@
     <string name="staff_audit_action_account_stripe_onboarded">Stripe nakonfigurovaný</string>
     <string name="staff_audit_action_account_stripe_restricted">Stripe obmedzený</string>
     <string name="staff_audit_action_account_suspended">Pozastavený ako predajca</string>
-    <string name="staff_audit_action_account_unbanned">Zákaz odvolaný</string>
+    <string name="staff_audit_action_account_unbanned">Odblokovaný</string>
     <string name="staff_audit_action_account_unsuspended">Pozastavenie ukončené</string>
     <string name="staff_audit_action_auction_bid_placed">Ponuka podaná</string>
     <string name="staff_audit_action_auction_cancelled">Aukcia zrušená</string>
@@ -418,7 +418,7 @@
     <string name="staff_status_completed">Dokončené</string>
     <string name="staff_status_disputed">Sporné</string>
     <string name="staff_status_refunded">Refundované</string>
-    <string name="staff_status_cancelled">Zrušené</string>
+    <string name="staff_status_cancelled">Zrušená</string>
     <string name="staff_status_inactive">Neaktívne</string>
     <string name="staff_status_unknown">Neznáme</string>
     <string name="staff_audit_action_order_staff_read">Objednávku zobrazil personál</string>

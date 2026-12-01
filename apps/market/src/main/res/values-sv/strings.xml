@@ -52,7 +52,7 @@
     <string name="market_checkout_address_heading">Leveransadress</string>
     <string name="market_checkout_address_line1">Adressrad 1</string>
     <string name="market_checkout_address_line2">Adressrad 2</string>
-    <string name="market_checkout_address_name">Namn</string>
+    <string name="market_checkout_address_name">Fullständigt namn</string>
     <string name="market_checkout_address_postcode">Postnummer</string>
     <string name="market_checkout_address_region">Region</string>
     <string name="market_checkout_delivery_download">Nedladdning</string>
@@ -296,7 +296,7 @@
     <string name="market_sidebar_subscribers">Prenumeranter</string>
     <string name="market_sidebar_subscriptions">Prenumerationer</string>
     <string name="market_status_active">Aktiv</string>
-    <string name="market_status_cancelled">Avbruten</string>
+    <string name="market_status_cancelled">Annullerad</string>
     <string name="market_status_completed">Slutförd</string>
     <string name="market_status_delivered">Levererad</string>
     <string name="market_status_disputed">Bestridd</string>
@@ -553,7 +553,7 @@
     <string name="market_audit_account_stripe_onboarded">Stripe-introduktion klar</string>
     <string name="market_audit_account_stripe_restricted">Stripe begränsad</string>
     <string name="market_audit_account_suspended">Avstängd som säljare</string>
-    <string name="market_audit_account_unbanned">Förbud hävt</string>
+    <string name="market_audit_account_unbanned">Bannlysning hävd</string>
     <string name="market_audit_account_unsuspended">Avstängning hävd</string>
     <string name="market_audit_auction_bid_placed">Bud lagt</string>
     <string name="market_audit_auction_created">Auktion skapad</string>
@@ -593,7 +593,7 @@
     <string name="market_audit_review_revealed">Recension visad</string>
     <string name="market_audit_subscription_activated">Prenumeration aktiverad</string>
     <string name="market_audit_subscription_cancel_scheduled">Avbokning schemalagd</string>
-    <string name="market_audit_subscription_cancelled">Avbruten</string>
+    <string name="market_audit_subscription_cancelled">Uppsagd</string>
     <string name="market_audit_subscription_chargeback">Återkrav mottaget</string>
     <string name="market_audit_subscription_chargeback_lost">Återkrav bifallet</string>
     <string name="market_audit_subscription_chargeback_won">Återkrav avvisat</string>

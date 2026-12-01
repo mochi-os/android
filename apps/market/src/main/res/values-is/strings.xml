@@ -64,7 +64,7 @@
     <string name="market_checkout_address_heading">Sendingaraðress</string>
     <string name="market_checkout_address_line1">Heimilisfang lína 1</string>
     <string name="market_checkout_address_line2">Heimilisfang lína 2</string>
-    <string name="market_checkout_address_name">Nafn</string>
+    <string name="market_checkout_address_name">Fullt nafn</string>
     <string name="market_checkout_address_postcode">Póstnúmer</string>
     <string name="market_checkout_address_region">Svæði</string>
     <string name="market_checkout_delivery_download">Niðurhal</string>
@@ -593,7 +593,7 @@
     <string name="market_audit_review_revealed">Umsögn sýnd</string>
     <string name="market_audit_subscription_activated">Áskrift virkjuð</string>
     <string name="market_audit_subscription_cancel_scheduled">Uppsögn áætluð</string>
-    <string name="market_audit_subscription_cancelled">Hætt við</string>
+    <string name="market_audit_subscription_cancelled">Sagt upp</string>
     <string name="market_audit_subscription_chargeback">Endurkrafa móttekin</string>
     <string name="market_audit_subscription_chargeback_lost">Endurkrafa staðfest</string>
     <string name="market_audit_subscription_chargeback_won">Endurkröfu vísað frá</string>

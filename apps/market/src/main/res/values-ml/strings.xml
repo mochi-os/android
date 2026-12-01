@@ -59,7 +59,7 @@
     <string name="market_checkout_address_heading">ഷിപ്പിംഗ് വിലാസം</string>
     <string name="market_checkout_address_line1">വിലാസം വരി 1</string>
     <string name="market_checkout_address_line2">വിലാസം വരി 2</string>
-    <string name="market_checkout_address_name">പേര്</string>
+    <string name="market_checkout_address_name">പൂർണ്ണനാമം</string>
     <string name="market_checkout_address_postcode">പോസ്റ്റ്കോഡ്</string>
     <string name="market_checkout_address_region">പ്രദേശം</string>
     <string name="market_checkout_delivery_download">ഡൗൺലോഡ്</string>
@@ -553,7 +553,7 @@
     <string name="market_audit_account_stripe_onboarded">Stripe ഓൺബോർഡ് ചെയ്തു</string>
     <string name="market_audit_account_stripe_restricted">Stripe നിയന്ത്രിച്ചു</string>
     <string name="market_audit_account_suspended">വിൽപ്പനക്കാരനായി സസ്പെൻഡ് ചെയ്തു</string>
-    <string name="market_audit_account_unbanned">നിരോധനം നീക്കി</string>
+    <string name="market_audit_account_unbanned">വിലക്ക് നീക്കി</string>
     <string name="market_audit_account_unsuspended">സസ്പെൻഷൻ നീക്കി</string>
     <string name="market_audit_auction_bid_placed">ബിഡ് നൽകി</string>
     <string name="market_audit_auction_created">ലേലം സൃഷ്ടിച്ചു</string>

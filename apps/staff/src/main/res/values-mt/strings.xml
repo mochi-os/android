@@ -420,7 +420,7 @@
     <string name="staff_status_completed">Lest</string>
     <string name="staff_status_disputed">Tilwim</string>
     <string name="staff_status_refunded">Irrifondut</string>
-    <string name="staff_status_cancelled">Ikkanċellat</string>
+    <string name="staff_status_cancelled">Ikkanċellata</string>
     <string name="staff_status_inactive">Mhux Attiv</string>
     <string name="staff_status_unknown">Mhux magħruf</string>
     <string name="staff_audit_action_order_staff_read">L-istaff qara l-ordni</string>

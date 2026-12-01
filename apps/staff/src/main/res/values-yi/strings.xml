@@ -4,7 +4,7 @@
     <string name="launcher_staff">Mochi פּערסאָנאַל</string>
     <string name="staff_accounts_action_ban_title">פֿאַרבאָטן קאָנטע</string>
     <string name="staff_accounts_action_suspend_title">סוספּענדיר קאָנטע</string>
-    <string name="staff_accounts_action_unban_title">אַראָפּנעמען בּאַן</string>
+    <string name="staff_accounts_action_unban_title">אַראָפּנעמען פֿאַרבאָט</string>
     <string name="staff_accounts_action_unsuspend_title">אַראָפּנעמען סוספּענזיע</string>
     <string name="staff_accounts_any_seller">אַלע</string>
     <string name="staff_accounts_any_status">אַלע</string>
@@ -30,7 +30,7 @@
     <string name="staff_accounts_submitting">שיקט…</string>
     <string name="staff_accounts_suspend">סוספּענדיר</string>
     <string name="staff_accounts_suspended_toast">קאָנטע סוספּענדירט</string>
-    <string name="staff_accounts_unban">אומבאַנען</string>
+    <string name="staff_accounts_unban">אַראָפּנעמען פֿאַרבאָט</string>
     <string name="staff_accounts_unbanned_toast">קאָנטע אומפֿאַרבאָטן</string>
     <string name="staff_accounts_unnamed">אָן נאָמען</string>
     <string name="staff_accounts_unsuspend">אומסוספּענדירן</string>
@@ -55,7 +55,7 @@
     <string name="staff_audit_action_account_stripe_onboarded">Stripe אָנבאָרדעד</string>
     <string name="staff_audit_action_account_stripe_restricted">Stripe באַגרענעצט</string>
     <string name="staff_audit_action_account_suspended">סוספּענדירט ווי פֿאַרקויפֿער</string>
-    <string name="staff_audit_action_account_unbanned">אומבאַנד</string>
+    <string name="staff_audit_action_account_unbanned">פֿאַרבאָט אַראָפּגענומען</string>
     <string name="staff_audit_action_account_unsuspended">אומסוספּענדירט</string>
     <string name="staff_audit_action_auction_bid_placed">אָפֿערט אַרײַנגעלייגט</string>
     <string name="staff_audit_action_auction_created">ליציטאַציע באַשאַפֿן</string>

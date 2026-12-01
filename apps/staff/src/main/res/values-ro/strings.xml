@@ -5,7 +5,7 @@
     <string name="launcher_staff">Personal Mochi</string>
     <string name="staff_accounts_action_ban_title">Blochează contul</string>
     <string name="staff_accounts_action_suspend_title">Suspendă contul</string>
-    <string name="staff_accounts_action_unban_title">Ridică interdicția</string>
+    <string name="staff_accounts_action_unban_title">Ridică blocarea</string>
     <string name="staff_accounts_action_unsuspend_title">Ridică suspendarea</string>
     <string name="staff_accounts_any_seller">Toate</string>
     <string name="staff_accounts_any_status">Toate</string>
@@ -32,8 +32,8 @@
     <string name="staff_accounts_submitting">Se trimite…</string>
     <string name="staff_accounts_suspend">Suspendă</string>
     <string name="staff_accounts_suspended_toast">Cont suspendat</string>
-    <string name="staff_accounts_unban">Ridică interdicția</string>
-    <string name="staff_accounts_unbanned_toast">Interdicția contului a fost ridicată</string>
+    <string name="staff_accounts_unban">Ridică blocarea</string>
+    <string name="staff_accounts_unbanned_toast">Blocarea contului a fost ridicată</string>
     <string name="staff_accounts_unnamed">Fără nume</string>
     <string name="staff_accounts_unsuspend">Ridică suspendarea</string>
     <string name="staff_accounts_unsuspended_toast">Suspendarea contului a fost ridicată</string>
@@ -58,7 +58,7 @@
     <string name="staff_audit_action_account_stripe_onboarded">Stripe înregistrat</string>
     <string name="staff_audit_action_account_stripe_restricted">Stripe restricționat</string>
     <string name="staff_audit_action_account_suspended">Suspendat ca vânzător</string>
-    <string name="staff_audit_action_account_unbanned">Interdicție ridicată</string>
+    <string name="staff_audit_action_account_unbanned">Blocare ridicată</string>
     <string name="staff_audit_action_account_unsuspended">Suspendare ridicată</string>
     <string name="staff_audit_action_auction_bid_placed">Ofertă plasată</string>
     <string name="staff_audit_action_auction_cancelled">Licitație anulată</string>
@@ -418,7 +418,7 @@
     <string name="staff_status_completed">Finalizat</string>
     <string name="staff_status_disputed">Disputat</string>
     <string name="staff_status_refunded">Rambursat</string>
-    <string name="staff_status_cancelled">Anulat</string>
+    <string name="staff_status_cancelled">Anulată</string>
     <string name="staff_status_inactive">Inactiv</string>
     <string name="staff_status_unknown">Necunoscut</string>
     <string name="staff_audit_action_order_staff_read">Comandă citită de personal</string>

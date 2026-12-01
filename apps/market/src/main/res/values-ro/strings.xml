@@ -52,7 +52,7 @@
     <string name="market_checkout_address_heading">Adresa de expediere</string>
     <string name="market_checkout_address_line1">Adresă linia 1</string>
     <string name="market_checkout_address_line2">Adresă linia 2</string>
-    <string name="market_checkout_address_name">Nume</string>
+    <string name="market_checkout_address_name">Nume complet</string>
     <string name="market_checkout_address_postcode">Cod poștal</string>
     <string name="market_checkout_address_region">Regiune</string>
     <string name="market_checkout_delivery_download">Descărcare</string>
@@ -296,7 +296,7 @@
     <string name="market_sidebar_subscribers">Abonați</string>
     <string name="market_sidebar_subscriptions">Abonamente</string>
     <string name="market_status_active">Activ</string>
-    <string name="market_status_cancelled">Anulat</string>
+    <string name="market_status_cancelled">Anulată</string>
     <string name="market_status_completed">Finalizat</string>
     <string name="market_status_delivered">Livrat</string>
     <string name="market_status_disputed">Disputat</string>
@@ -553,7 +553,7 @@
     <string name="market_audit_account_stripe_onboarded">Stripe înregistrat</string>
     <string name="market_audit_account_stripe_restricted">Stripe restricționat</string>
     <string name="market_audit_account_suspended">Suspendat ca vânzător</string>
-    <string name="market_audit_account_unbanned">Interdicție ridicată</string>
+    <string name="market_audit_account_unbanned">Blocare ridicată</string>
     <string name="market_audit_account_unsuspended">Suspendare ridicată</string>
     <string name="market_audit_auction_bid_placed">Ofertă plasată</string>
     <string name="market_audit_auction_created">Licitație creată</string>

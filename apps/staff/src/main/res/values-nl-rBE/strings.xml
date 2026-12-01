@@ -3,14 +3,11 @@
 
     <string name="staff_accounts_any_seller">Alle</string>
     <string name="staff_accounts_any_status">Alle</string>
-    <string name="staff_accounts_unban">Blokkering opheffen</string>
-    <string name="staff_accounts_unsuspended_toast">Account hersteld</string>
     <string name="staff_appeals_denied_toast">Beroep afgewezen</string>
     <string name="staff_appeals_dialog_title">Beslissen over beroep</string>
     <string name="staff_appeals_empty">Geen openstaande beroepen</string>
     <string name="staff_appeals_submit">Indienen</string>
     <string name="staff_appeals_upheld_toast">Beroep toegewezen</string>
-    <string name="staff_audit_action_account_unbanned">Blokkering opgeheven</string>
     <string name="staff_audit_action_auction_ended_unsold">Veiling beëindigd zonder verkoop</string>
     <string name="staff_audit_action_auction_payment_overdue">Veilingbetaling te laat</string>
     <string name="staff_audit_action_dispute_resolved_seller">Terugbetaling geweigerd</string>
@@ -38,7 +35,7 @@
     <string name="staff_disputes_meta_evidence_due">Bewijs in te dienen vóór</string>
     <string name="staff_disputes_meta_seller_no_response">Verkoper heeft nog niet gereageerd.</string>
     <string name="staff_disputes_reason_other">Andere</string>
-    <string name="staff_disputes_reason_unauthorised">Niet geautoriseerd</string>
+    <string name="staff_disputes_reason_unauthorised">Betaling niet door mij gedaan</string>
     <string name="staff_disputes_view">Weergeven</string>
     <string name="staff_listings_search_placeholder">Zoek in titel of beschrijving</string>
     <string name="staff_moderation_empty">Geen moderatiegegevens</string>

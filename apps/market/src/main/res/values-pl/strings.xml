@@ -553,7 +553,7 @@
     <string name="market_audit_account_stripe_onboarded">Stripe skonfigurowane</string>
     <string name="market_audit_account_stripe_restricted">Stripe ograniczone</string>
     <string name="market_audit_account_suspended">Zawieszono jako sprzedającego</string>
-    <string name="market_audit_account_unbanned">Blokada cofnięta</string>
+    <string name="market_audit_account_unbanned">Ban cofnięty</string>
     <string name="market_audit_account_unsuspended">Zawieszenie cofnięte</string>
     <string name="market_audit_auction_bid_placed">Oferta złożona</string>
     <string name="market_audit_auction_created">Aukcja utworzona</string>
@@ -593,7 +593,7 @@
     <string name="market_audit_review_revealed">Recenzja odkryta</string>
     <string name="market_audit_subscription_activated">Subskrypcja aktywowana</string>
     <string name="market_audit_subscription_cancel_scheduled">Anulowanie zaplanowane</string>
-    <string name="market_audit_subscription_cancelled">Anulowane</string>
+    <string name="market_audit_subscription_cancelled">Anulowana</string>
     <string name="market_audit_subscription_chargeback">Chargeback otrzymany</string>
     <string name="market_audit_subscription_chargeback_lost">Chargeback utrzymany</string>
     <string name="market_audit_subscription_chargeback_won">Chargeback odrzucony</string>

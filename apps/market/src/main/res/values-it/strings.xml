@@ -52,7 +52,7 @@
     <string name="market_checkout_address_heading">Indirizzo di spedizione</string>
     <string name="market_checkout_address_line1">Indirizzo riga 1</string>
     <string name="market_checkout_address_line2">Indirizzo riga 2</string>
-    <string name="market_checkout_address_name">Nome</string>
+    <string name="market_checkout_address_name">Nome completo</string>
     <string name="market_checkout_address_postcode">CAP</string>
     <string name="market_checkout_address_region">Regione</string>
     <string name="market_checkout_delivery_download">Download</string>
@@ -553,8 +553,8 @@
     <string name="market_audit_account_stripe_onboarded">Stripe attivato</string>
     <string name="market_audit_account_stripe_restricted">Stripe limitato</string>
     <string name="market_audit_account_suspended">Sospeso come venditore</string>
-    <string name="market_audit_account_unbanned">Ban rimosso</string>
-    <string name="market_audit_account_unsuspended">Riattivato</string>
+    <string name="market_audit_account_unbanned">Ban revocato</string>
+    <string name="market_audit_account_unsuspended">Sospensione revocata</string>
     <string name="market_audit_auction_bid_placed">Offerta presentata</string>
     <string name="market_audit_auction_created">Asta creata</string>
     <string name="market_audit_auction_ended_sold">Asta venduta</string>
@@ -593,7 +593,7 @@
     <string name="market_audit_review_revealed">Recensione mostrata</string>
     <string name="market_audit_subscription_activated">Abbonamento attivato</string>
     <string name="market_audit_subscription_cancel_scheduled">Annullamento programmato</string>
-    <string name="market_audit_subscription_cancelled">Annullato</string>
+    <string name="market_audit_subscription_cancelled">Disdetto</string>
     <string name="market_audit_subscription_chargeback">Storno ricevuto</string>
     <string name="market_audit_subscription_chargeback_lost">Storno accolto</string>
     <string name="market_audit_subscription_chargeback_won">Storno respinto</string>

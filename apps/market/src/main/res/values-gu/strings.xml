@@ -59,7 +59,7 @@
     <string name="market_checkout_address_heading">શિપિંગ સરનામું</string>
     <string name="market_checkout_address_line1">સરનામું લાઇન 1</string>
     <string name="market_checkout_address_line2">સરનામું લાઇન 2</string>
-    <string name="market_checkout_address_name">નામ</string>
+    <string name="market_checkout_address_name">પૂરું નામ</string>
     <string name="market_checkout_address_postcode">પોસ્ટકોડ</string>
     <string name="market_checkout_address_region">પ્રદેશ</string>
     <string name="market_checkout_delivery_download">ડાઉનલોડ</string>
@@ -553,7 +553,7 @@
     <string name="market_audit_account_stripe_onboarded">Stripe ઑનબોર્ડ થયું</string>
     <string name="market_audit_account_stripe_restricted">Stripe પ્રતિબંધિત</string>
     <string name="market_audit_account_suspended">વિક્રેતા તરીકે સસ્પેન્ડ કર્યા</string>
-    <string name="market_audit_account_unbanned">અનબેન કર્યું</string>
+    <string name="market_audit_account_unbanned">પ્રતિબંધ દૂર કર્યો</string>
     <string name="market_audit_account_unsuspended">સસ્પેન્શન દૂર કર્યું</string>
     <string name="market_audit_auction_bid_placed">બોલી મૂકી</string>
     <string name="market_audit_auction_created">હરાજી બનાવી</string>

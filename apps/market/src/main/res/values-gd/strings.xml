@@ -60,7 +60,7 @@
     <string name="market_checkout_address_heading">Seòladh lìbhrigidh</string>
     <string name="market_checkout_address_line1">Loidhne seòlaidh 1</string>
     <string name="market_checkout_address_line2">Loidhne seòlaidh 2</string>
-    <string name="market_checkout_address_name">Ainm</string>
+    <string name="market_checkout_address_name">Ainm slàn</string>
     <string name="market_checkout_address_postcode">Còd-puist</string>
     <string name="market_checkout_address_region">Roinn</string>
     <string name="market_checkout_delivery_download">Luchdadh a-nuas</string>
@@ -339,7 +339,7 @@
     <string name="market_sidebar_subscribers">Fo-sgrìobhaichean</string>
     <string name="market_sidebar_subscriptions">Fo-sgrìobhaidhean</string>
     <string name="market_status_active">Gnìomhach</string>
-    <string name="market_status_cancelled">Sguirte</string>
+    <string name="market_status_cancelled">Air a chur dheth</string>
     <string name="market_status_completed">Crìochnaichte</string>
     <string name="market_status_delivered">Air a lìbhrigeadh</string>
     <string name="market_status_disputed">Air a chonnspaid</string>
@@ -553,7 +553,7 @@
     <string name="market_audit_account_stripe_onboarded">Stripe air a chur air bòrd</string>
     <string name="market_audit_account_stripe_restricted">Stripe cuibhrichte</string>
     <string name="market_audit_account_suspended">An dàil mar reiceadair</string>
-    <string name="market_audit_account_unbanned">Toirmeasg dheth</string>
+    <string name="market_audit_account_unbanned">Toirmeasg air a thogail</string>
     <string name="market_audit_account_unsuspended">Cur-an-dàil air a thogail</string>
     <string name="market_audit_auction_bid_placed">Tairgse air a cur</string>
     <string name="market_audit_auction_created">Reic-tairgse air a chruthachadh</string>
@@ -593,7 +593,7 @@
     <string name="market_audit_review_revealed">Lèirmheas air fhoillseachadh</string>
     <string name="market_audit_subscription_activated">Fo-sgrìobhadh gnìomhaichte</string>
     <string name="market_audit_subscription_cancel_scheduled">Sgur sgeidealaichte</string>
-    <string name="market_audit_subscription_cancelled">Sguirte</string>
+    <string name="market_audit_subscription_cancelled">Air a chur dheth</string>
     <string name="market_audit_subscription_chargeback">Cur an aghaidh air fhaighinn</string>
     <string name="market_audit_subscription_chargeback_lost">Cur an aghaidh air a chumail suas</string>
     <string name="market_audit_subscription_chargeback_won">Cur an aghaidh air a leigeil seachad</string>

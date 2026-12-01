@@ -59,7 +59,7 @@
     <string name="market_checkout_address_heading">Adresa e dërgesës</string>
     <string name="market_checkout_address_line1">Adresa rreshti 1</string>
     <string name="market_checkout_address_line2">Adresa rreshti 2</string>
-    <string name="market_checkout_address_name">Emri</string>
+    <string name="market_checkout_address_name">Emri i plotë</string>
     <string name="market_checkout_address_postcode">Kodi postar</string>
     <string name="market_checkout_address_region">Rajoni</string>
     <string name="market_checkout_delivery_download">Shkarkim</string>
@@ -339,7 +339,7 @@
     <string name="market_sidebar_subscribers">Abonuesit</string>
     <string name="market_sidebar_subscriptions">Abonimet</string>
     <string name="market_status_active">Aktiv</string>
-    <string name="market_status_cancelled">I anuluar</string>
+    <string name="market_status_cancelled">E anuluar</string>
     <string name="market_status_completed">I përfunduar</string>
     <string name="market_status_delivered">I dorëzuar</string>
     <string name="market_status_disputed">I kontestuar</string>
@@ -553,7 +553,7 @@
     <string name="market_audit_account_stripe_onboarded">Stripe u konfigurua</string>
     <string name="market_audit_account_stripe_restricted">Stripe i kufizuar</string>
     <string name="market_audit_account_suspended">Pezulluar si shitës</string>
-    <string name="market_audit_account_unbanned">Ndalimi u hoq</string>
+    <string name="market_audit_account_unbanned">Përjashtimi u hoq</string>
     <string name="market_audit_account_unsuspended">Pezullimi u hoq</string>
     <string name="market_audit_auction_bid_placed">Oferta u vendos</string>
     <string name="market_audit_auction_created">Ankandi u krijua</string>

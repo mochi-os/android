@@ -75,7 +75,7 @@
     <string name="market_checkout_address_heading">Адреса за испорака</string>
     <string name="market_checkout_address_line1">Адреса (ред 1)</string>
     <string name="market_checkout_address_line2">Адреса (ред 2)</string>
-    <string name="market_checkout_address_name">Име</string>
+    <string name="market_checkout_address_name">Полно име</string>
     <string name="market_checkout_address_postcode">Поштенски код</string>
     <string name="market_checkout_address_region">Регион</string>
     <string name="market_checkout_browser_unavailable">Нема прелистувач за да се отвори страницата за плаќање</string>
@@ -552,7 +552,7 @@
     <string name="market_audit_account_stripe_onboarded">Stripe е приклучен</string>
     <string name="market_audit_account_stripe_restricted">Stripe е ограничен</string>
     <string name="market_audit_account_suspended">Суспендирано како продавач</string>
-    <string name="market_audit_account_unbanned">Забраната е отстранета</string>
+    <string name="market_audit_account_unbanned">Блокадата е отстранета</string>
     <string name="market_audit_account_unsuspended">Суспензијата е отстранета</string>
     <string name="market_audit_auction_bid_placed">Понудата е поставена</string>
     <string name="market_audit_auction_created">Аукцијата е создадена</string>

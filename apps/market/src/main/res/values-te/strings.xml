@@ -59,7 +59,7 @@
     <string name="market_checkout_address_heading">షిప్పింగ్ చిరునామా</string>
     <string name="market_checkout_address_line1">చిరునామా లైన్ 1</string>
     <string name="market_checkout_address_line2">చిరునామా లైన్ 2</string>
-    <string name="market_checkout_address_name">పేరు</string>
+    <string name="market_checkout_address_name">పూర్తి పేరు</string>
     <string name="market_checkout_address_postcode">పోస్ట్‌కోడ్</string>
     <string name="market_checkout_address_region">ప్రాంతం</string>
     <string name="market_checkout_delivery_download">డౌన్‌లోడ్</string>

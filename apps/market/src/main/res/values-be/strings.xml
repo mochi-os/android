@@ -75,7 +75,7 @@
     <string name="market_checkout_address_heading">Адрас дастаўкі</string>
     <string name="market_checkout_address_line1">Адрас, радок 1</string>
     <string name="market_checkout_address_line2">Адрас, радок 2</string>
-    <string name="market_checkout_address_name">Імя</string>
+    <string name="market_checkout_address_name">Поўнае імя</string>
     <string name="market_checkout_address_postcode">Паштовы індэкс</string>
     <string name="market_checkout_address_region">Рэгіён</string>
     <string name="market_checkout_browser_unavailable">Няма браўзера для адкрыцця старонкі аплаты</string>
@@ -438,7 +438,7 @@
     <string name="market_sidebar_subscribers">Падпісчыкі</string>
     <string name="market_sidebar_subscriptions">Падпіскі</string>
     <string name="market_status_active">Актыўны</string>
-    <string name="market_status_cancelled">Адменена</string>
+    <string name="market_status_cancelled">Адменены</string>
     <string name="market_status_completed">Завершана</string>
     <string name="market_status_delivered">Дастаўлена</string>
     <string name="market_status_disputed">Аспрэчана</string>

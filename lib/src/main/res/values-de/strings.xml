@@ -323,7 +323,7 @@
     <string name="rss_revoked">RSS-Zugriff widerrufen</string>
     <string name="game_empty_title">Noch keine Spiele</string>
     <string name="game_select_title">Spiel auswählen</string>
-    <string name="game_select_subtitle">Wähle ein Spiel in der Seitenleiste oder starte ein neues.</string>
+    <string name="game_select_subtitle">Wählen Sie ein Spiel in der Seitenleiste oder starten Sie ein neues.</string>
     <string name="settings_card">Kartenstil</string>
     <string name="settings_card_theme">Vom Design</string>
     <string name="settings_card_flat">Flach</string>
@@ -398,7 +398,7 @@
     <string name="devices_title">Verbundene Geräte</string>
     <string name="devices_used">Zuletzt verwendet %1$s</string>
     <string name="devices_username">Benutzername</string>
-    <string name="devices_warning">Kopiere das Passwort jetzt: es kann nicht erneut angezeigt werden.</string>
+    <string name="devices_warning">Kopieren Sie das Passwort jetzt: es kann nicht erneut angezeigt werden.</string>
     <string name="devices_unused">Nie verwendet</string>
     <string name="field_type_text">Text</string>
     <string name="field_type_number">Zahl</string>

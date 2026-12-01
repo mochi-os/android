@@ -5,8 +5,8 @@
     <string name="launcher_staff">Personal de Mochi</string>
     <string name="staff_accounts_action_ban_title">Veta el compte</string>
     <string name="staff_accounts_action_suspend_title">Suspèn el compte</string>
-    <string name="staff_accounts_action_unban_title">Anul·lar el bloqueig</string>
-    <string name="staff_accounts_action_unsuspend_title">Anul·lar la suspensió</string>
+    <string name="staff_accounts_action_unban_title">Aixeca el veto</string>
+    <string name="staff_accounts_action_unsuspend_title">Aixeca la suspensió</string>
     <string name="staff_accounts_any_seller">Tot</string>
     <string name="staff_accounts_any_status">Tot</string>
     <string name="staff_accounts_ban">Veta</string>
@@ -32,11 +32,11 @@
     <string name="staff_accounts_submitting">S\'està enviant…</string>
     <string name="staff_accounts_suspend">Suspèn</string>
     <string name="staff_accounts_suspended_toast">Compte suspès</string>
-    <string name="staff_accounts_unban">Desbloqueja</string>
-    <string name="staff_accounts_unbanned_toast">Compte desvetat</string>
+    <string name="staff_accounts_unban">Aixeca el veto</string>
+    <string name="staff_accounts_unbanned_toast">Veto del compte aixecat</string>
     <string name="staff_accounts_unnamed">Sense nom</string>
-    <string name="staff_accounts_unsuspend">Reactiva</string>
-    <string name="staff_accounts_unsuspended_toast">Compte no suspès</string>
+    <string name="staff_accounts_unsuspend">Aixeca la suspensió</string>
+    <string name="staff_accounts_unsuspended_toast">Suspensió del compte aixecada</string>
     <string name="staff_accounts_verification_level">L%1$s</string>
     <string name="staff_appeals_cancel">Cancel·la</string>
     <string name="staff_appeals_decide">Decideix</string>
@@ -58,8 +58,8 @@
     <string name="staff_audit_action_account_stripe_onboarded">Incorporació a Stripe completada</string>
     <string name="staff_audit_action_account_stripe_restricted">Stripe restringit</string>
     <string name="staff_audit_action_account_suspended">Suspès com a venedor</string>
-    <string name="staff_audit_action_account_unbanned">Desbloquejat</string>
-    <string name="staff_audit_action_account_unsuspended">Reactivat</string>
+    <string name="staff_audit_action_account_unbanned">Veto aixecat</string>
+    <string name="staff_audit_action_account_unsuspended">Suspensió aixecada</string>
     <string name="staff_audit_action_auction_bid_placed">Puja realitzada</string>
     <string name="staff_audit_action_auction_cancelled">Subhasta cancel·lada</string>
     <string name="staff_audit_action_auction_created">Subhasta creada</string>
@@ -107,7 +107,7 @@
     <string name="staff_audit_action_subscription_activated">Subscripció activada</string>
     <string name="staff_audit_action_subscription_active">Tornat a actiu</string>
     <string name="staff_audit_action_subscription_cancel_scheduled">Cancel·lació programada</string>
-    <string name="staff_audit_action_subscription_cancelled">Cancel·lat</string>
+    <string name="staff_audit_action_subscription_cancelled">Cancel·lada</string>
     <string name="staff_audit_action_subscription_chargeback">Reclamació de càrrec rebuda</string>
     <string name="staff_audit_action_subscription_chargeback_lost">Reclamació de càrrec estimada</string>
     <string name="staff_audit_action_subscription_chargeback_won">Reclamació de càrrec desestimada</string>
@@ -418,7 +418,7 @@
     <string name="staff_status_completed">Completat</string>
     <string name="staff_status_disputed">Disputat</string>
     <string name="staff_status_refunded">Reemborsat</string>
-    <string name="staff_status_cancelled">Cancel·lat</string>
+    <string name="staff_status_cancelled">Cancel·lada</string>
     <string name="staff_status_inactive">Inactiu</string>
     <string name="staff_status_unknown">Desconegut</string>
     <string name="staff_audit_action_order_staff_read">El personal ha consultat la comanda</string>

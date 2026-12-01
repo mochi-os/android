@@ -62,7 +62,7 @@
     <string name="market_checkout_address_heading">Alamat pengiriman</string>
     <string name="market_checkout_address_line1">Baris alamat 1</string>
     <string name="market_checkout_address_line2">Baris alamat 2</string>
-    <string name="market_checkout_address_name">Jeneng</string>
+    <string name="market_checkout_address_name">Jeneng lengkap</string>
     <string name="market_checkout_address_postcode">Kode pos</string>
     <string name="market_checkout_address_region">Wilayah</string>
     <string name="market_checkout_delivery_download">Undhuhan</string>
@@ -553,7 +553,7 @@
     <string name="market_audit_account_stripe_onboarded">Stripe wis onboard</string>
     <string name="market_audit_account_stripe_restricted">Stripe diwatesi</string>
     <string name="market_audit_account_suspended">Disetop dadi sing dodol</string>
-    <string name="market_audit_account_unbanned">Wis dibukak ban</string>
+    <string name="market_audit_account_unbanned">Wis dibukak blokir</string>
     <string name="market_audit_account_unsuspended">Wis dibukak setop</string>
     <string name="market_audit_auction_bid_placed">Penawaran wis dipasang</string>
     <string name="market_audit_auction_created">Lélang digawé</string>

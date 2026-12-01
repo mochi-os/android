@@ -5,7 +5,7 @@
     <string name="launcher_staff">Mochi osoblje</string>
     <string name="staff_accounts_action_ban_title">Blokiraj račun</string>
     <string name="staff_accounts_action_suspend_title">Suspendiraj račun</string>
-    <string name="staff_accounts_action_unban_title">Ukloni zabranu</string>
+    <string name="staff_accounts_action_unban_title">Ukloni blokadu</string>
     <string name="staff_accounts_action_unsuspend_title">Ukloni suspenziju</string>
     <string name="staff_accounts_any_seller">Sve</string>
     <string name="staff_accounts_any_status">Sve</string>
@@ -32,7 +32,7 @@
     <string name="staff_accounts_submitting">Slanje…</string>
     <string name="staff_accounts_suspend">Suspendiraj</string>
     <string name="staff_accounts_suspended_toast">Račun suspendiran</string>
-    <string name="staff_accounts_unban">Ukloni zabranu</string>
+    <string name="staff_accounts_unban">Ukloni blokadu</string>
     <string name="staff_accounts_unbanned_toast">Račun deblokiran</string>
     <string name="staff_accounts_unnamed">Bezimeno</string>
     <string name="staff_accounts_unsuspend">Ukloni suspenziju</string>
@@ -58,7 +58,7 @@
     <string name="staff_audit_action_account_stripe_onboarded">Stripe konfiguriran</string>
     <string name="staff_audit_action_account_stripe_restricted">Stripe ograničen</string>
     <string name="staff_audit_action_account_suspended">Suspendirano kao prodavač</string>
-    <string name="staff_audit_action_account_unbanned">Zabrana uklonjena</string>
+    <string name="staff_audit_action_account_unbanned">Blokada uklonjena</string>
     <string name="staff_audit_action_account_unsuspended">Suspenzija uklonjena</string>
     <string name="staff_audit_action_auction_bid_placed">Ponuda dana</string>
     <string name="staff_audit_action_auction_cancelled">Aukcija otkazana</string>

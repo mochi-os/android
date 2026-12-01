@@ -4,7 +4,7 @@
     <string name="launcher_staff">Mochi کارمندان</string>
     <string name="staff_accounts_action_ban_title">حساب بند کړه</string>
     <string name="staff_accounts_action_suspend_title">حساب ځنډول</string>
-    <string name="staff_accounts_action_unban_title">پابندي لرې کړئ</string>
+    <string name="staff_accounts_action_unban_title">بندیز لرې کړئ</string>
     <string name="staff_accounts_any_seller">ټول</string>
     <string name="staff_accounts_any_status">ټول</string>
     <string name="staff_accounts_ban">بند کړه</string>

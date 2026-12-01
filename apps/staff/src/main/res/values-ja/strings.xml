@@ -107,14 +107,14 @@
     <string name="staff_audit_action_subscription_activated">サブスクリプションアクティブ化</string>
     <string name="staff_audit_action_subscription_active">アクティブに戻る</string>
     <string name="staff_audit_action_subscription_cancel_scheduled">キャンセル予定</string>
-    <string name="staff_audit_action_subscription_cancelled">キャンセル済み</string>
+    <string name="staff_audit_action_subscription_cancelled">解約済み</string>
     <string name="staff_audit_action_subscription_chargeback">チャージバック受領</string>
     <string name="staff_audit_action_subscription_chargeback_lost">チャージバック支持</string>
     <string name="staff_audit_action_subscription_chargeback_won">チャージバック却下</string>
     <string name="staff_audit_action_subscription_created">サブスクリプション作成</string>
     <string name="staff_audit_action_subscription_past_due">支払い期限超過</string>
     <string name="staff_audit_action_subscription_paused">一時停止</string>
-    <string name="staff_audit_action_subscription_reactivated">再アクティブ化</string>
+    <string name="staff_audit_action_subscription_reactivated">再有効化</string>
     <string name="staff_audit_action_subscription_resumed">再開</string>
     <string name="staff_audit_actor_system">システム</string>
     <string name="staff_audit_empty">監査履歴はありません</string>

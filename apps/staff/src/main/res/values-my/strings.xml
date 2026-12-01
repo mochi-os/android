@@ -4,7 +4,7 @@
     <string name="launcher_staff">Mochi ဝန်ထမ်း</string>
     <string name="staff_accounts_action_ban_title">အကောင့် ပိတ်ပင်မည်</string>
     <string name="staff_accounts_action_suspend_title">အကောင့်ကို ဆိုင်းငံ့မည်</string>
-    <string name="staff_accounts_action_unban_title">ပိတ်ဆို့မှုကို ဖြုတ်ပါ</string>
+    <string name="staff_accounts_action_unban_title">ပိတ်ပင်မှုကို ဖြုတ်ပါ</string>
     <string name="staff_accounts_action_unsuspend_title">ဆိုင်းငံ့မှုကို ဖြုတ်ပါ</string>
     <string name="staff_accounts_any_seller">အားလုံး</string>
     <string name="staff_accounts_any_status">အားလုံး</string>
@@ -30,7 +30,7 @@
     <string name="staff_accounts_submitting">ပို့နေသည်…</string>
     <string name="staff_accounts_suspend">ဆိုင်းငံ့မည်</string>
     <string name="staff_accounts_suspended_toast">အကောင့် ဆိုင်းငံ့ထားသည်</string>
-    <string name="staff_accounts_unban">Ban ဖြုတ်မည်</string>
+    <string name="staff_accounts_unban">ပိတ်ပင်မှု ဖြုတ်မည်</string>
     <string name="staff_accounts_unbanned_toast">အကောင့် ပိတ်ပင်မှု ဖြုတ်ပြီး</string>
     <string name="staff_accounts_unnamed">အမည်မရှိ</string>
     <string name="staff_accounts_unsuspend">ဆိုင်းငံ့ခြင်း ဖြုတ်မည်</string>
@@ -55,7 +55,7 @@
     <string name="staff_audit_action_account_stripe_onboarded">Stripe စတင်ချိတ်ဆက်ပြီး</string>
     <string name="staff_audit_action_account_stripe_restricted">Stripe ကန့်သတ်ထား</string>
     <string name="staff_audit_action_account_suspended">ရောင်းသူအဖြစ် ဆိုင်းငံ့ထား</string>
-    <string name="staff_audit_action_account_unbanned">Ban ဖြုတ်ပြီး</string>
+    <string name="staff_audit_action_account_unbanned">ပိတ်ပင်မှု ဖြုတ်ပြီး</string>
     <string name="staff_audit_action_account_unsuspended">ဆိုင်းငံ့ခြင်း ဖြုတ်ပြီး</string>
     <string name="staff_audit_action_auction_bid_placed">လေလံ တင်ပြီး</string>
     <string name="staff_audit_action_auction_created">လေလံ ဖန်တီးပြီး</string>

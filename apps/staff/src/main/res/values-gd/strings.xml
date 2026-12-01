@@ -31,11 +31,11 @@
     <string name="staff_accounts_submitting">Ga chur…</string>
     <string name="staff_accounts_suspend">Cuir an dàil</string>
     <string name="staff_accounts_suspended_toast">Cunntas air a chur an dàil</string>
-    <string name="staff_accounts_unban">Toirmisg dheth</string>
-    <string name="staff_accounts_unbanned_toast">Cunntas air ath-cheadachadh</string>
+    <string name="staff_accounts_unban">Tog an toirmeasg</string>
+    <string name="staff_accounts_unbanned_toast">Toirmeasg a\' chunntais air a thogail</string>
     <string name="staff_accounts_unnamed">Gun ainm</string>
     <string name="staff_accounts_unsuspend">Tog an cur-an-dàil</string>
-    <string name="staff_accounts_unsuspended_toast">Cunntas ath-bheothaichte</string>
+    <string name="staff_accounts_unsuspended_toast">Cur-an-dàil a\' chunntais air a thogail</string>
     <string name="staff_accounts_verification_level">L%1$s</string>
     <string name="staff_appeals_cancel">Sguir dheth</string>
     <string name="staff_appeals_decide">Dèan co-dhùnadh</string>
@@ -57,7 +57,7 @@
     <string name="staff_audit_action_account_stripe_onboarded">Stripe air a chur air bòrd</string>
     <string name="staff_audit_action_account_stripe_restricted">Stripe cuibhrichte</string>
     <string name="staff_audit_action_account_suspended">An dàil mar reiceadair</string>
-    <string name="staff_audit_action_account_unbanned">Toirmeasg dheth</string>
+    <string name="staff_audit_action_account_unbanned">Toirmeasg air a thogail</string>
     <string name="staff_audit_action_account_unsuspended">Cur-an-dàil air a thogail</string>
     <string name="staff_audit_action_auction_bid_placed">Tairgse air a cur</string>
     <string name="staff_audit_action_auction_cancelled">Reic-tairgse air a chur dheth</string>
@@ -106,7 +106,7 @@
     <string name="staff_audit_action_subscription_activated">Fo-sgrìobhadh gnìomhaichte</string>
     <string name="staff_audit_action_subscription_active">Air a thilleadh gu gnìomhach</string>
     <string name="staff_audit_action_subscription_cancel_scheduled">Sgur sgeidealaichte</string>
-    <string name="staff_audit_action_subscription_cancelled">Sguirte</string>
+    <string name="staff_audit_action_subscription_cancelled">Air a chur dheth</string>
     <string name="staff_audit_action_subscription_chargeback">Cur an aghaidh air fhaighinn</string>
     <string name="staff_audit_action_subscription_chargeback_lost">Cur an aghaidh air a chumail suas</string>
     <string name="staff_audit_action_subscription_chargeback_won">Cur an aghaidh air a leigeil seachad</string>
@@ -418,7 +418,7 @@
     <string name="staff_status_completed">Crìochnaichte</string>
     <string name="staff_status_disputed">Air a chonnspaid</string>
     <string name="staff_status_refunded">Air ath-dhìoladh</string>
-    <string name="staff_status_cancelled">Sguirte</string>
+    <string name="staff_status_cancelled">Air a chur dheth</string>
     <string name="staff_status_inactive">Neo-ghnìomhach</string>
     <string name="staff_status_unknown">Neo-aithnichte</string>
     <string name="staff_audit_action_order_staff_read">Òrdugh air a leughadh leis an sgioba</string>

@@ -75,7 +75,7 @@
     <string name="market_checkout_address_heading">Cyfeiriad cludo</string>
     <string name="market_checkout_address_line1">Llinell cyfeiriad 1</string>
     <string name="market_checkout_address_line2">Llinell cyfeiriad 2</string>
-    <string name="market_checkout_address_name">Enw</string>
+    <string name="market_checkout_address_name">Enw llawn</string>
     <string name="market_checkout_address_postcode">Cod post</string>
     <string name="market_checkout_address_region">Rhanbarth</string>
     <string name="market_checkout_browser_unavailable">Dim porwr ar gael i agor y tudalen talu</string>

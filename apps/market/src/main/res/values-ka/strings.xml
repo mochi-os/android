@@ -7,7 +7,7 @@
     <string name="market_account_location_label">მდებარეობა</string>
     <string name="market_account_save">შენახვა</string>
     <string name="market_account_saved">ცვლილებები შენახულია</string>
-    <string name="market_account_status_banned_title">ანგარიში დაბლოკილია</string>
+    <string name="market_account_status_banned_title">ანგარიში აკრძალულია</string>
     <string name="market_account_status_suspended_title">ანგარიში შეჩერებულია</string>
     <string name="market_account_stripe_connect_failed">Stripe-თან დაკავშირება ვერ მოხერხდა</string>
     <string name="market_account_stripe_dashboard">Stripe დაფის გახსნა</string>
@@ -60,7 +60,7 @@
     <string name="market_checkout_address_heading">მიწოდების მისამართი</string>
     <string name="market_checkout_address_line1">მისამართის ხაზი 1</string>
     <string name="market_checkout_address_line2">მისამართის ხაზი 2</string>
-    <string name="market_checkout_address_name">სახელი</string>
+    <string name="market_checkout_address_name">სრული სახელი</string>
     <string name="market_checkout_address_postcode">საფოსტო კოდი</string>
     <string name="market_checkout_address_region">რეგიონი</string>
     <string name="market_checkout_delivery_download">ჩამოტვირთვა</string>
@@ -721,7 +721,7 @@
     <string name="market_audit_reason_timeout">მიმოხილვის პერიოდი დასრულდა</string>
     <string name="market_audit_reason_unreachable">Stripe-ის ანგარიში მიუწვდომელია</string>
     <string name="market_audit_refund_of">%1$s-დან</string>
-    <string name="market_audit_report_ban">ანგარიში დაბლოკილია</string>
+    <string name="market_audit_report_ban">ანგარიში აკრძალულია</string>
     <string name="market_audit_report_dismiss">უარყოფილი</string>
     <string name="market_audit_via_automatic">ავტომატურად დასრულდა</string>
     <string name="market_audit_via_instant">მყისიერი შეძენა</string>

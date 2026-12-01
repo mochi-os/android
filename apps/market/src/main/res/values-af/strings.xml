@@ -75,7 +75,7 @@
     <string name="market_checkout_address_heading">Versendingsadres</string>
     <string name="market_checkout_address_line1">Adres reël 1</string>
     <string name="market_checkout_address_line2">Adres reël 2</string>
-    <string name="market_checkout_address_name">Naam</string>
+    <string name="market_checkout_address_name">Volle naam</string>
     <string name="market_checkout_address_postcode">Poskode</string>
     <string name="market_checkout_address_region">Streek</string>
     <string name="market_checkout_browser_unavailable">Geen blaaier beskikbaar om betaalbladsy oop te maak nie</string>

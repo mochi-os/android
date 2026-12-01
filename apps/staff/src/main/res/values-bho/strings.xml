@@ -366,7 +366,7 @@
     <string name="staff_team_toast_added">सदस्य जोड़ल गइल</string>
     <string name="staff_team_toast_role_updated">भूमिका अपडेट हो गइल</string>
 
-    <string name="staff_accounts_action_unban_title">बैन हटाईं</string>
+    <string name="staff_accounts_action_unban_title">प्रतिबंध हटाईं</string>
     <string name="staff_accounts_action_unsuspend_title">निलंबन हटाईं</string>
     <string name="staff_accounts_reason_optional_label">कारण (वैकल्पिक)</string>
     <string name="staff_appeals_reason_label">विक्रेता के अपील के कारण</string>

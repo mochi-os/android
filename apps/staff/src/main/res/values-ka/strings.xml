@@ -10,7 +10,7 @@
     <string name="staff_accounts_any_seller">ყველა</string>
     <string name="staff_accounts_any_status">ყველა</string>
     <string name="staff_accounts_ban">აკრძალვა</string>
-    <string name="staff_accounts_banned_toast">ანგარიში დაბლოკილია</string>
+    <string name="staff_accounts_banned_toast">ანგარიში აკრძალულია</string>
     <string name="staff_accounts_cancel">გაუქმება</string>
     <string name="staff_accounts_close">დახურვა</string>
     <string name="staff_accounts_empty">ანგარიშები ვერ მოიძებნა</string>
@@ -33,10 +33,10 @@
     <string name="staff_accounts_suspend">შეჩერება</string>
     <string name="staff_accounts_suspended_toast">ანგარიში შეჩერებულია</string>
     <string name="staff_accounts_unban">აკრძალვის მოხსნა</string>
-    <string name="staff_accounts_unbanned_toast">ანგარიში განბლოკილია</string>
+    <string name="staff_accounts_unbanned_toast">ანგარიშის აკრძალვა მოხსნილია</string>
     <string name="staff_accounts_unnamed">უსახელო</string>
     <string name="staff_accounts_unsuspend">შეჩერების მოხსნა</string>
-    <string name="staff_accounts_unsuspended_toast">ანგარიში აღდგენილია</string>
+    <string name="staff_accounts_unsuspended_toast">ანგარიშის შეჩერება მოხსნილია</string>
     <string name="staff_accounts_verification_level">L%1$s</string>
     <string name="staff_appeals_cancel">გაუქმება</string>
     <string name="staff_appeals_decide">გადაწყვეტა</string>

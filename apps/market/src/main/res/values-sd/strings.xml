@@ -59,7 +59,7 @@
     <string name="market_checkout_address_heading">شپنگ ايڊريس</string>
     <string name="market_checkout_address_line1">پتو لائين 1</string>
     <string name="market_checkout_address_line2">پتو لائين 2</string>
-    <string name="market_checkout_address_name">نالو</string>
+    <string name="market_checkout_address_name">پورو نالو</string>
     <string name="market_checkout_address_postcode">پوسٽ ڪوڊ</string>
     <string name="market_checkout_address_region">علائقو</string>
     <string name="market_checkout_delivery_download">ڊائون لوڊ</string>

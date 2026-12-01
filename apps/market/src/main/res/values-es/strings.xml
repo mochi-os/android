@@ -52,7 +52,7 @@
     <string name="market_checkout_address_heading">Dirección de envío</string>
     <string name="market_checkout_address_line1">Dirección línea 1</string>
     <string name="market_checkout_address_line2">Dirección línea 2</string>
-    <string name="market_checkout_address_name">Nombre</string>
+    <string name="market_checkout_address_name">Nombre completo</string>
     <string name="market_checkout_address_postcode">Código postal</string>
     <string name="market_checkout_address_region">Región</string>
     <string name="market_checkout_delivery_download">Descarga</string>
@@ -60,7 +60,7 @@
     <string name="market_checkout_delivery_pickup">Recogida</string>
     <string name="market_checkout_delivery_shipping">Envío</string>
     <string name="market_checkout_get_free">Consíguelo gratis</string>
-    <string name="market_checkout_item">Elemento</string>
+    <string name="market_checkout_item">Artículo</string>
     <string name="market_checkout_listing_not_found">Anuncio no encontrado</string>
     <string name="market_checkout_secure">Pago seguro con Stripe</string>
     <string name="market_checkout_select_option">Seleccionar opción</string>
@@ -106,7 +106,7 @@
     <string name="market_editor_reserve">Precio de reserva</string>
     <string name="market_editor_save">Guardar</string>
     <string name="market_editor_saved">Guardado</string>
-    <string name="market_editor_section_assets">Activos digitales</string>
+    <string name="market_editor_section_assets">Recursos digitales</string>
     <string name="market_editor_section_delivery">Entrega</string>
     <string name="market_editor_section_location">Ubicación</string>
     <string name="market_editor_section_photos">Fotos</string>
@@ -119,7 +119,7 @@
     <string name="market_editor_type_physical">Físico</string>
     <string name="market_editor_zone_cancel">Cancelar</string>
     <string name="market_editor_zone_region">Región</string>
-    <string name="market_fee_preview_item">Elemento</string>
+    <string name="market_fee_preview_item">Artículo</string>
     <string name="market_fee_preview_payout">Tu pago</string>
     <string name="market_filter_all">Todos</string>
     <string name="market_filter_apply">Aplicar</string>
@@ -150,11 +150,11 @@
     <string name="market_filter_type_digital">Digital</string>
     <string name="market_filter_type_physical">Físico</string>
     <string name="market_listing_detail_already_reported">Denunciado</string>
-    <string name="market_listing_detail_assets_heading">Activos digitales</string>
+    <string name="market_listing_detail_assets_heading">Recursos digitales</string>
     <string name="market_listing_detail_bids_heading">Historial de pujas</string>
     <string name="market_listing_detail_buy_now">Comprar ya</string>
     <string name="market_listing_detail_information_heading">Información de entrega</string>
-    <string name="market_listing_detail_listed">Publicado %1$s</string>
+    <string name="market_listing_detail_listed">Publicado el %1$s</string>
     <string name="market_listing_detail_message">Enviar mensaje</string>
     <string name="market_listing_detail_not_found">Anuncio no encontrado</string>
     <string name="market_listing_detail_place_bid">Pujar</string>
@@ -200,7 +200,7 @@
     <string name="market_purchase_dispute_resolution">Resolución del personal</string>
     <string name="market_purchase_dispute_title">Solicitud de reembolso</string>
     <string name="market_purchase_download_section">Tu compra está lista</string>
-    <string name="market_purchase_item">Elemento</string>
+    <string name="market_purchase_item">Artículo</string>
     <string name="market_purchase_message_seller">Enviar mensaje al vendedor</string>
     <string name="market_purchase_not_found">Pedido no encontrado</string>
     <string name="market_purchase_purchased">Comprado</string>
@@ -272,7 +272,7 @@
     <string name="market_audit_history">Historial</string>
     <string name="market_sale_review_of_buyer">Tu reseña del comprador</string>
     <string name="market_sale_tracking_label">Número de seguimiento</string>
-    <string name="market_saved_title">Guardado</string>
+    <string name="market_saved_title">Guardados</string>
     <string name="market_search_clear">Borrar búsqueda</string>
     <string name="market_section_listings">Anuncios recientes</string>
     <string name="market_ship_dialog_cancel">Cancelar</string>
@@ -290,7 +290,7 @@
     <string name="market_sidebar_purchases">Compras</string>
     <string name="market_sidebar_reviews">Reseñas</string>
     <string name="market_sidebar_sales">Ventas</string>
-    <string name="market_sidebar_saved">Guardado</string>
+    <string name="market_sidebar_saved">Guardados</string>
     <string name="market_sidebar_selling">Vendiendo</string>
     <string name="market_sidebar_settings">Ajustes</string>
     <string name="market_sidebar_subscribers">Suscriptores</string>
@@ -553,7 +553,7 @@
     <string name="market_audit_account_stripe_onboarded">Stripe activado</string>
     <string name="market_audit_account_stripe_restricted">Stripe restringido</string>
     <string name="market_audit_account_suspended">Suspendido como vendedor</string>
-    <string name="market_audit_account_unbanned">Expulsión anulada</string>
+    <string name="market_audit_account_unbanned">Veto anulado</string>
     <string name="market_audit_account_unsuspended">Suspensión anulada</string>
     <string name="market_audit_auction_bid_placed">Puja realizada</string>
     <string name="market_audit_auction_created">Subasta creada</string>
@@ -593,7 +593,7 @@
     <string name="market_audit_review_revealed">Reseña mostrada</string>
     <string name="market_audit_subscription_activated">Suscripción activada</string>
     <string name="market_audit_subscription_cancel_scheduled">Cancelación programada</string>
-    <string name="market_audit_subscription_cancelled">Cancelado</string>
+    <string name="market_audit_subscription_cancelled">Cancelada</string>
     <string name="market_audit_subscription_chargeback">Contracargo recibido</string>
     <string name="market_audit_subscription_chargeback_lost">Contracargo estimado</string>
     <string name="market_audit_subscription_chargeback_won">Contracargo desestimado</string>
@@ -691,14 +691,14 @@
     <string name="market_region_world">Todo el mundo</string>
     <string name="market_audit_order_staff_read">Visto por el personal</string>
     <string name="market_audit_other">Otra actividad</string>
-    <string name="market_audit_order_refund_failed">El reembolso falló</string>
+    <string name="market_audit_order_refund_failed">Reembolso fallido</string>
     <string name="market_bid_dialog_instant_confirm">Comprar ya</string>
     <string name="market_dispute_withdrawn_by_buyer">Retirada por el comprador</string>
     <string name="market_profile_listings_section">Anuncios</string>
     <string name="market_bid_dialog_instant_title">¿Comprar ya?</string>
     <string name="market_bid_dialog_instant_body">Tu puja alcanza el precio de compra inmediata, así que compra el artículo ahora por %1$s. Después tienes 96 horas para pagar.</string>
     <string name="market_editor_asset_too_large">%1$s es demasiado grande. Un archivo puede ocupar como máximo %2$s.</string>
-    <string name="market_purchase_dispute_withdraw">Retirar la disputa</string>
+    <string name="market_purchase_dispute_withdraw">Retirar disputa</string>
     <string name="market_purchase_dispute_withdraw_title">¿Retirar la disputa?</string>
     <string name="market_purchase_dispute_withdraw_body">La disputa se cierra para el vendedor y el pedido vuelve al estado en que estaba.</string>
     <string name="market_purchase_dispute_withdrawn">Disputa retirada</string>

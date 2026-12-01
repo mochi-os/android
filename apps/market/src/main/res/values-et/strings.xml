@@ -52,7 +52,7 @@
     <string name="market_checkout_address_heading">Tarneaadress</string>
     <string name="market_checkout_address_line1">Aadressi rida 1</string>
     <string name="market_checkout_address_line2">Aadressi rida 2</string>
-    <string name="market_checkout_address_name">Nimi</string>
+    <string name="market_checkout_address_name">Täisnimi</string>
     <string name="market_checkout_address_postcode">Postiindeks</string>
     <string name="market_checkout_address_region">Piirkond</string>
     <string name="market_checkout_delivery_download">Allalaadimine</string>
@@ -553,7 +553,7 @@
     <string name="market_audit_account_stripe_onboarded">Stripe seadistatud</string>
     <string name="market_audit_account_stripe_restricted">Stripe piiratud</string>
     <string name="market_audit_account_suspended">Peatatud müüjana</string>
-    <string name="market_audit_account_unbanned">Bann eemaldatud</string>
+    <string name="market_audit_account_unbanned">Blokeering eemaldatud</string>
     <string name="market_audit_account_unsuspended">Peatamine eemaldatud</string>
     <string name="market_audit_auction_bid_placed">Pakkumine tehtud</string>
     <string name="market_audit_auction_created">Oksjon loodud</string>

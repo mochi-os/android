@@ -52,7 +52,7 @@
     <string name="market_checkout_address_heading">כתובת למשלוח</string>
     <string name="market_checkout_address_line1">כתובת שורה 1</string>
     <string name="market_checkout_address_line2">כתובת שורה 2</string>
-    <string name="market_checkout_address_name">שם</string>
+    <string name="market_checkout_address_name">שם מלא</string>
     <string name="market_checkout_address_postcode">מיקוד</string>
     <string name="market_checkout_address_region">אזור</string>
     <string name="market_checkout_delivery_download">הורדה</string>
@@ -296,7 +296,7 @@
     <string name="market_sidebar_subscribers">מנויים</string>
     <string name="market_sidebar_subscriptions">מנויים</string>
     <string name="market_status_active">פעיל</string>
-    <string name="market_status_cancelled">בוטל</string>
+    <string name="market_status_cancelled">בוטלה</string>
     <string name="market_status_completed">הושלם</string>
     <string name="market_status_delivered">נמסר</string>
     <string name="market_status_disputed">במחלוקת</string>

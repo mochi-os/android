@@ -107,7 +107,7 @@
     <string name="staff_audit_action_subscription_activated">Előfizetés aktiválva</string>
     <string name="staff_audit_action_subscription_active">Visszaállítva aktívra</string>
     <string name="staff_audit_action_subscription_cancel_scheduled">Lemondás ütemezve</string>
-    <string name="staff_audit_action_subscription_cancelled">Visszavonva</string>
+    <string name="staff_audit_action_subscription_cancelled">Lemondva</string>
     <string name="staff_audit_action_subscription_chargeback">Visszaterhelés érkezett</string>
     <string name="staff_audit_action_subscription_chargeback_lost">Visszaterhelésnek helyt adva</string>
     <string name="staff_audit_action_subscription_chargeback_won">Visszaterhelés elutasítva</string>
@@ -418,7 +418,7 @@
     <string name="staff_status_completed">Teljesítve</string>
     <string name="staff_status_disputed">Vitatott</string>
     <string name="staff_status_refunded">Visszatérítve</string>
-    <string name="staff_status_cancelled">Visszavonva</string>
+    <string name="staff_status_cancelled">Törölve</string>
     <string name="staff_status_inactive">Inaktív</string>
     <string name="staff_status_unknown">Ismeretlen</string>
     <string name="staff_audit_action_order_staff_read">A munkatárs megtekintette a rendelést</string>

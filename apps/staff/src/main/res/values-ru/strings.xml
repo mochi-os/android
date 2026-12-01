@@ -32,11 +32,11 @@
     <string name="staff_accounts_submitting">Отправка…</string>
     <string name="staff_accounts_suspend">Приостановить</string>
     <string name="staff_accounts_suspended_toast">Аккаунт приостановлен</string>
-    <string name="staff_accounts_unban">Разбанить</string>
+    <string name="staff_accounts_unban">Разблокировать</string>
     <string name="staff_accounts_unbanned_toast">Аккаунт разблокирован</string>
     <string name="staff_accounts_unnamed">Без имени</string>
     <string name="staff_accounts_unsuspend">Снять приостановку</string>
-    <string name="staff_accounts_unsuspended_toast">Аккаунт восстановлен</string>
+    <string name="staff_accounts_unsuspended_toast">Приостановка аккаунта снята</string>
     <string name="staff_accounts_verification_level">L%1$s</string>
     <string name="staff_appeals_cancel">Отмена</string>
     <string name="staff_appeals_decide">Решить</string>
@@ -58,7 +58,7 @@
     <string name="staff_audit_action_account_stripe_onboarded">Stripe подключён</string>
     <string name="staff_audit_action_account_stripe_restricted">Stripe ограничен</string>
     <string name="staff_audit_action_account_suspended">Приостановлен как продавец</string>
-    <string name="staff_audit_action_account_unbanned">Разбанено</string>
+    <string name="staff_audit_action_account_unbanned">Разблокирован</string>
     <string name="staff_audit_action_account_unsuspended">Приостановка снята</string>
     <string name="staff_audit_action_auction_bid_placed">Ставка сделана</string>
     <string name="staff_audit_action_auction_cancelled">Аукцион отменён</string>
@@ -107,7 +107,7 @@
     <string name="staff_audit_action_subscription_activated">Подписка активирована</string>
     <string name="staff_audit_action_subscription_active">Возвращено в активные</string>
     <string name="staff_audit_action_subscription_cancel_scheduled">Отмена запланирована</string>
-    <string name="staff_audit_action_subscription_cancelled">Отменено</string>
+    <string name="staff_audit_action_subscription_cancelled">Отменена</string>
     <string name="staff_audit_action_subscription_chargeback">Получен чарджбэк</string>
     <string name="staff_audit_action_subscription_chargeback_lost">Чарджбэк удовлетворён</string>
     <string name="staff_audit_action_subscription_chargeback_won">Чарджбэк отклонён</string>
@@ -418,7 +418,7 @@
     <string name="staff_status_completed">Завершено</string>
     <string name="staff_status_disputed">Оспорено</string>
     <string name="staff_status_refunded">Возвращено</string>
-    <string name="staff_status_cancelled">Отменено</string>
+    <string name="staff_status_cancelled">Отменён</string>
     <string name="staff_status_inactive">Неактивно</string>
     <string name="staff_status_unknown">Неизвестно</string>
     <string name="staff_audit_action_order_staff_read">Заказ просмотрен сотрудником</string>

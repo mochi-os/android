@@ -52,7 +52,7 @@
     <string name="market_checkout_address_heading">ที่อยู่จัดส่ง</string>
     <string name="market_checkout_address_line1">ที่อยู่บรรทัด 1</string>
     <string name="market_checkout_address_line2">ที่อยู่บรรทัด 2</string>
-    <string name="market_checkout_address_name">ชื่อ</string>
+    <string name="market_checkout_address_name">ชื่อ-นามสกุล</string>
     <string name="market_checkout_address_postcode">รหัสไปรษณีย์</string>
     <string name="market_checkout_address_region">ภูมิภาค</string>
     <string name="market_checkout_delivery_download">ดาวน์โหลด</string>

@@ -32,7 +32,7 @@
     <string name="staff_accounts_submitting">Слање…</string>
     <string name="staff_accounts_suspend">Суспендуј</string>
     <string name="staff_accounts_suspended_toast">Налог суспендован</string>
-    <string name="staff_accounts_unban">Уклони бан</string>
+    <string name="staff_accounts_unban">Уклони забрану</string>
     <string name="staff_accounts_unbanned_toast">Налогу укинута забрана</string>
     <string name="staff_accounts_unnamed">Без имена</string>
     <string name="staff_accounts_unsuspend">Уклони суспензију</string>
@@ -58,7 +58,7 @@
     <string name="staff_audit_action_account_stripe_onboarded">Stripe увођење завршено</string>
     <string name="staff_audit_action_account_stripe_restricted">Stripe ограничен</string>
     <string name="staff_audit_action_account_suspended">Суспендован као продавац</string>
-    <string name="staff_audit_action_account_unbanned">Бан уклоњен</string>
+    <string name="staff_audit_action_account_unbanned">Забрана уклоњена</string>
     <string name="staff_audit_action_account_unsuspended">Суспензија уклоњена</string>
     <string name="staff_audit_action_auction_bid_placed">Понуда дата</string>
     <string name="staff_audit_action_auction_cancelled">Аукција је отказана</string>

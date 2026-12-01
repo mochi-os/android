@@ -5,7 +5,7 @@
     <string name="launcher_staff">Mochi-henkilöstö</string>
     <string name="staff_accounts_action_ban_title">Estä tili</string>
     <string name="staff_accounts_action_suspend_title">Jäädytä tili</string>
-    <string name="staff_accounts_action_unban_title">Poista kielto</string>
+    <string name="staff_accounts_action_unban_title">Poista esto</string>
     <string name="staff_accounts_action_unsuspend_title">Poista jäädytys</string>
     <string name="staff_accounts_any_seller">Kaikki</string>
     <string name="staff_accounts_any_status">Kaikki</string>

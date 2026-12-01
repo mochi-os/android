@@ -29,11 +29,11 @@
     <string name="staff_accounts_submitting">Iyathunyelwa…</string>
     <string name="staff_accounts_suspend">Nqunyanyisa</string>
     <string name="staff_accounts_suspended_toast">I-akhawunti inqunyanyisiwe</string>
-    <string name="staff_accounts_unban">Khulula kwisivimbo</string>
-    <string name="staff_accounts_unbanned_toast">I-akhawunti ivuliwe</string>
+    <string name="staff_accounts_unban">Susa ukuvalelwa</string>
+    <string name="staff_accounts_unbanned_toast">Ukuvalelwa kwe-akhawunti kususiwe</string>
     <string name="staff_accounts_unnamed">Engenagama</string>
     <string name="staff_accounts_unsuspend">Susa ukunqunyanyiswa</string>
-    <string name="staff_accounts_unsuspended_toast">I-akhawunti ibuyiselwe</string>
+    <string name="staff_accounts_unsuspended_toast">Ukunqunyanyiswa kwe-akhawunti kususiwe</string>
     <string name="staff_accounts_verification_level">L%1$s</string>
     <string name="staff_appeals_cancel">Rhoxisa</string>
     <string name="staff_appeals_decide">Gqiba</string>
@@ -54,7 +54,7 @@
     <string name="staff_audit_action_account_stripe_onboarded">I-Stripe ingenisiwe</string>
     <string name="staff_audit_action_account_stripe_restricted">I-Stripe ithintelwe</string>
     <string name="staff_audit_action_account_suspended">Unqunyanyisiwe njengomthengisi</string>
-    <string name="staff_audit_action_account_unbanned">Ikhululiwe kwisivimbo</string>
+    <string name="staff_audit_action_account_unbanned">Ukuvalelwa kususiwe</string>
     <string name="staff_audit_action_account_unsuspended">Ukunqunyanyiswa kususiwe</string>
     <string name="staff_audit_action_auction_bid_placed">Ibhidi ibekiwe</string>
     <string name="staff_audit_action_auction_created">Ifandesi yenziwe</string>

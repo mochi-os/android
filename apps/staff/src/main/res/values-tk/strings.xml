@@ -4,7 +4,7 @@
     <string name="launcher_staff">Mochi Işgärleri</string>
     <string name="staff_accounts_action_ban_title">Hasaby gadagan etmek</string>
     <string name="staff_accounts_action_suspend_title">Hasaby togtat</string>
-    <string name="staff_accounts_action_unban_title">Gadagan etmekligi aýyr</string>
+    <string name="staff_accounts_action_unban_title">Gadaganlygy aýyr</string>
     <string name="staff_accounts_action_unsuspend_title">Togtatmany aýyr</string>
     <string name="staff_accounts_any_seller">Hemmesi</string>
     <string name="staff_accounts_any_status">Hemmesi</string>
@@ -30,11 +30,11 @@
     <string name="staff_accounts_submitting">Iberilýär…</string>
     <string name="staff_accounts_suspend">Togtatmak</string>
     <string name="staff_accounts_suspended_toast">Hasap togtadyldy</string>
-    <string name="staff_accounts_unban">Bany aýyr</string>
+    <string name="staff_accounts_unban">Gadaganlygy aýyr</string>
     <string name="staff_accounts_unbanned_toast">Hasaba gadaganlyk aýryldy</string>
     <string name="staff_accounts_unnamed">Atsyz</string>
     <string name="staff_accounts_unsuspend">Togtatmany ýatyr</string>
-    <string name="staff_accounts_unsuspended_toast">Hasap dikeldildi</string>
+    <string name="staff_accounts_unsuspended_toast">Hasap togtatmasy ýatyryldy</string>
     <string name="staff_accounts_verification_level">L%1$s</string>
     <string name="staff_appeals_cancel">Ýatyrmak</string>
     <string name="staff_appeals_decide">Karar</string>
@@ -55,7 +55,7 @@
     <string name="staff_audit_action_account_stripe_onboarded">Stripe taýýarlandy</string>
     <string name="staff_audit_action_account_stripe_restricted">Stripe çäklendirildi</string>
     <string name="staff_audit_action_account_suspended">Satyjy hökmünde togtadyldy</string>
-    <string name="staff_audit_action_account_unbanned">Bany aýryldy</string>
+    <string name="staff_audit_action_account_unbanned">Gadaganlyk aýryldy</string>
     <string name="staff_audit_action_account_unsuspended">Togtatma ýatyryldy</string>
     <string name="staff_audit_action_auction_bid_placed">Teklip goýuldy</string>
     <string name="staff_audit_action_auction_created">Auksion döredildi</string>

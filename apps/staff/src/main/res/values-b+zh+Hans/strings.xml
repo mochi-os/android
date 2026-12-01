@@ -36,7 +36,7 @@
     <string name="staff_accounts_unbanned_toast">账户已解除封禁</string>
     <string name="staff_accounts_unnamed">未命名</string>
     <string name="staff_accounts_unsuspend">解除停权</string>
-    <string name="staff_accounts_unsuspended_toast">账户已恢复</string>
+    <string name="staff_accounts_unsuspended_toast">账户已解除停权</string>
     <string name="staff_accounts_verification_level">L%1$s</string>
     <string name="staff_appeals_cancel">取消</string>
     <string name="staff_appeals_decide">裁决</string>
@@ -105,7 +105,7 @@
     <string name="staff_audit_action_staff_team_removed">已移除员工</string>
     <string name="staff_audit_action_staff_team_role_changed">员工角色已变更</string>
     <string name="staff_audit_action_subscription_activated">订阅已激活</string>
-    <string name="staff_audit_action_subscription_active">已恢复为活跃</string>
+    <string name="staff_audit_action_subscription_active">已回到活跃状态</string>
     <string name="staff_audit_action_subscription_cancel_scheduled">已安排取消</string>
     <string name="staff_audit_action_subscription_cancelled">已取消</string>
     <string name="staff_audit_action_subscription_chargeback">已收到拒付</string>
@@ -232,7 +232,7 @@
     <string name="staff_disputes_resolved_toast">争议已解决</string>
     <string name="staff_disputes_resolving">处理中…</string>
     <string name="staff_disputes_review">审核</string>
-    <string name="staff_disputes_status_open">开放</string>
+    <string name="staff_disputes_status_open">未解决</string>
     <string name="staff_disputes_status_resolved_buyer">已解决(买家)</string>
     <string name="staff_disputes_status_resolved_seller">已解决(卖家)</string>
     <string name="staff_disputes_status_responded">已回复</string>
@@ -370,7 +370,7 @@
     <string name="staff_status_hold">已扣留</string>
     <string name="staff_status_manual">手动</string>
     <string name="staff_status_moderator">审核员</string>
-    <string name="staff_status_open">开放</string>
+    <string name="staff_status_open">未解决</string>
     <string name="staff_status_pending">待处理</string>
     <string name="staff_status_published">已发布</string>
     <string name="staff_status_rejected">已拒绝</string>

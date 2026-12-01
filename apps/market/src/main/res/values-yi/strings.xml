@@ -59,7 +59,7 @@
     <string name="market_checkout_address_heading">צושטעלונג־אַדרעס</string>
     <string name="market_checkout_address_line1">אַדרעס שורה 1</string>
     <string name="market_checkout_address_line2">אַדרעס שורה 2</string>
-    <string name="market_checkout_address_name">נאָמען</string>
+    <string name="market_checkout_address_name">פֿולער נאָמען</string>
     <string name="market_checkout_address_postcode">פּאָסט קאָד</string>
     <string name="market_checkout_address_region">ראַיאָן</string>
     <string name="market_checkout_delivery_download">אַראָפּלאָד</string>
@@ -553,7 +553,7 @@
     <string name="market_audit_account_stripe_onboarded">Stripe אָנבאָרדעד</string>
     <string name="market_audit_account_stripe_restricted">Stripe באַגרענעצט</string>
     <string name="market_audit_account_suspended">סוספּענדירט ווי פֿאַרקויפֿער</string>
-    <string name="market_audit_account_unbanned">אומבאַנד</string>
+    <string name="market_audit_account_unbanned">פֿאַרבאָט אַראָפּגענומען</string>
     <string name="market_audit_account_unsuspended">אומסוספּענדירט</string>
     <string name="market_audit_auction_bid_placed">אָפֿערט אַרײַנגעלייגט</string>
     <string name="market_audit_auction_created">ליציטאַציע באַשאַפֿן</string>

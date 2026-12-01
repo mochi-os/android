@@ -59,7 +59,7 @@
     <string name="market_checkout_address_heading">ပို့ဆောင်ရန်လိပ်စာ</string>
     <string name="market_checkout_address_line1">လိပ်စာ စာကြောင်း ၁</string>
     <string name="market_checkout_address_line2">လိပ်စာ စာကြောင်း ၂</string>
-    <string name="market_checkout_address_name">အမည်</string>
+    <string name="market_checkout_address_name">အမည်အပြည့်အစုံ</string>
     <string name="market_checkout_address_postcode">စာတိုက်သင်္ကေတ</string>
     <string name="market_checkout_address_region">ဒေသ</string>
     <string name="market_checkout_delivery_download">ဒေါင်းလုဒ်</string>
@@ -553,7 +553,7 @@
     <string name="market_audit_account_stripe_onboarded">Stripe စတင်ချိတ်ဆက်ပြီး</string>
     <string name="market_audit_account_stripe_restricted">Stripe ကန့်သတ်ထား</string>
     <string name="market_audit_account_suspended">ရောင်းသူအဖြစ် ဆိုင်းငံ့ထား</string>
-    <string name="market_audit_account_unbanned">Ban ဖြုတ်ပြီး</string>
+    <string name="market_audit_account_unbanned">ပိတ်ပင်မှု ဖြုတ်ပြီး</string>
     <string name="market_audit_account_unsuspended">ဆိုင်းငံ့ခြင်း ဖြုတ်ပြီး</string>
     <string name="market_audit_auction_bid_placed">လေလံ တင်ပြီး</string>
     <string name="market_audit_auction_created">လေလံ ဖန်တီးပြီး</string>

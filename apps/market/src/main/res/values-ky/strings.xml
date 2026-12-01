@@ -59,7 +59,7 @@
     <string name="market_checkout_address_heading">Жеткирүү дареги</string>
     <string name="market_checkout_address_line1">Дарек сабы 1</string>
     <string name="market_checkout_address_line2">Дарек сабы 2</string>
-    <string name="market_checkout_address_name">Аты</string>
+    <string name="market_checkout_address_name">Толук аты-жөнү</string>
     <string name="market_checkout_address_postcode">Почта индекси</string>
     <string name="market_checkout_address_region">Регион</string>
     <string name="market_checkout_delivery_download">Жүктөп алуу</string>

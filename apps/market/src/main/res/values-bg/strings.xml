@@ -52,7 +52,7 @@
     <string name="market_checkout_address_heading">Адрес за доставка</string>
     <string name="market_checkout_address_line1">Адрес ред 1</string>
     <string name="market_checkout_address_line2">Адрес ред 2</string>
-    <string name="market_checkout_address_name">Име</string>
+    <string name="market_checkout_address_name">Пълно име</string>
     <string name="market_checkout_address_postcode">Пощенски код</string>
     <string name="market_checkout_address_region">Регион</string>
     <string name="market_checkout_delivery_download">Изтегляне</string>
@@ -296,7 +296,7 @@
     <string name="market_sidebar_subscribers">Абонати</string>
     <string name="market_sidebar_subscriptions">Абонаменти</string>
     <string name="market_status_active">Активно</string>
-    <string name="market_status_cancelled">Отказано</string>
+    <string name="market_status_cancelled">Отменена</string>
     <string name="market_status_completed">Завършено</string>
     <string name="market_status_delivered">Доставено</string>
     <string name="market_status_disputed">Оспорено</string>
@@ -555,7 +555,7 @@
     <string name="market_audit_account_stripe_onboarded">Stripe е настроен</string>
     <string name="market_audit_account_stripe_restricted">Stripe е ограничен</string>
     <string name="market_audit_account_suspended">Спрян като продавач</string>
-    <string name="market_audit_account_unbanned">Забраната е премахната</string>
+    <string name="market_audit_account_unbanned">Блокировката е премахната</string>
     <string name="market_audit_account_unsuspended">Спирането е премахнато</string>
     <string name="market_audit_auction_bid_placed">Офертата е подадена</string>
     <string name="market_audit_auction_created">Търгът е създаден</string>
@@ -595,7 +595,7 @@
     <string name="market_audit_review_revealed">Ревюто е разкрито</string>
     <string name="market_audit_subscription_activated">Абонаментът е активиран</string>
     <string name="market_audit_subscription_cancel_scheduled">Отказването е насрочено</string>
-    <string name="market_audit_subscription_cancelled">Отказано</string>
+    <string name="market_audit_subscription_cancelled">Отменен</string>
     <string name="market_audit_subscription_chargeback">Обратното плащане е получено</string>
     <string name="market_audit_subscription_chargeback_lost">Обратното плащане е уважено</string>
     <string name="market_audit_subscription_chargeback_won">Обратното плащане е отхвърлено</string>

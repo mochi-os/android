@@ -75,7 +75,7 @@
     <string name="market_checkout_address_heading">Çatdırılma ünvanı</string>
     <string name="market_checkout_address_line1">Ünvan sətri 1</string>
     <string name="market_checkout_address_line2">Ünvan sətri 2</string>
-    <string name="market_checkout_address_name">Ad</string>
+    <string name="market_checkout_address_name">Tam ad</string>
     <string name="market_checkout_address_postcode">Poçt kodu</string>
     <string name="market_checkout_address_region">Bölgə</string>
     <string name="market_checkout_browser_unavailable">Ödəniş səhifəsini açmaq üçün brauzer yoxdur</string>
@@ -552,7 +552,7 @@
     <string name="market_audit_account_stripe_onboarded">Stripe qoşuldu</string>
     <string name="market_audit_account_stripe_restricted">Stripe məhdudlaşdırıldı</string>
     <string name="market_audit_account_suspended">Satıcı kimi dayandırıldı</string>
-    <string name="market_audit_account_unbanned">Banı götürüldü</string>
+    <string name="market_audit_account_unbanned">Blokdan çıxarıldı</string>
     <string name="market_audit_account_unsuspended">Dayandırma götürüldü</string>
     <string name="market_audit_auction_bid_placed">Təklif verildi</string>
     <string name="market_audit_auction_created">Auksion yaradıldı</string>

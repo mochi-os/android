@@ -52,7 +52,7 @@
     <string name="market_checkout_address_heading">Leveringsadresse</string>
     <string name="market_checkout_address_line1">Adresselinje 1</string>
     <string name="market_checkout_address_line2">Adresselinje 2</string>
-    <string name="market_checkout_address_name">Navn</string>
+    <string name="market_checkout_address_name">Fullt navn</string>
     <string name="market_checkout_address_postcode">Postnummer</string>
     <string name="market_checkout_address_region">Region</string>
     <string name="market_checkout_delivery_download">Nedlasting</string>
@@ -296,7 +296,7 @@
     <string name="market_sidebar_subscribers">Abonnenter</string>
     <string name="market_sidebar_subscriptions">Abonnementer</string>
     <string name="market_status_active">Aktiv</string>
-    <string name="market_status_cancelled">Avbrutt</string>
+    <string name="market_status_cancelled">Kansellert</string>
     <string name="market_status_completed">Fullført</string>
     <string name="market_status_delivered">Levert</string>
     <string name="market_status_disputed">Bestridt</string>
@@ -593,7 +593,7 @@
     <string name="market_audit_review_revealed">Anmeldelse vist</string>
     <string name="market_audit_subscription_activated">Abonnement aktivert</string>
     <string name="market_audit_subscription_cancel_scheduled">Oppsigelse planlagt</string>
-    <string name="market_audit_subscription_cancelled">Avbrutt</string>
+    <string name="market_audit_subscription_cancelled">Sagt opp</string>
     <string name="market_audit_subscription_chargeback">Tilbakeføring mottatt</string>
     <string name="market_audit_subscription_chargeback_lost">Tilbakeføring opprettholdt</string>
     <string name="market_audit_subscription_chargeback_won">Tilbakeføring avvist</string>

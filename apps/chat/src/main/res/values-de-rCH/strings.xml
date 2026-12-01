@@ -1,10 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="chat_members_you">Du</string>
-
     <string name="chat_messages_empty">Noch keine Nachrichten – sagen Sie Hallo!</string>
     <string name="chat_settings_delete_message">Dies entfernt den Chat und seine Nachrichten nur von diesem Gerät.</string>
     <string name="chat_delete_confirm_body">Damit wird die Nachricht für alle gelöscht und kann nicht rückgängig gemacht werden.</string>
-    <string name="chat_delete_own_only">Du chasch nur dini eigene Nachrichte lösche</string>
 
 </resources>

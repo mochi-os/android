@@ -52,7 +52,7 @@
     <string name="market_checkout_address_heading">Lieferadresse</string>
     <string name="market_checkout_address_line1">Adresszeile 1</string>
     <string name="market_checkout_address_line2">Adresszeile 2</string>
-    <string name="market_checkout_address_name">Name</string>
+    <string name="market_checkout_address_name">Vollständiger Name</string>
     <string name="market_checkout_address_postcode">Postleitzahl</string>
     <string name="market_checkout_address_region">Region</string>
     <string name="market_checkout_delivery_download">Download</string>
@@ -60,7 +60,7 @@
     <string name="market_checkout_delivery_pickup">Abholung</string>
     <string name="market_checkout_delivery_shipping">Versand</string>
     <string name="market_checkout_get_free">Kostenlos erhalten</string>
-    <string name="market_checkout_item">Element</string>
+    <string name="market_checkout_item">Artikel</string>
     <string name="market_checkout_listing_not_found">Angebot nicht gefunden</string>
     <string name="market_checkout_secure">Sichere Zahlung über Stripe</string>
     <string name="market_checkout_select_option">Option auswählen</string>
@@ -106,7 +106,7 @@
     <string name="market_editor_reserve">Mindestpreis</string>
     <string name="market_editor_save">Speichern</string>
     <string name="market_editor_saved">Gespeichert</string>
-    <string name="market_editor_section_assets">Digitale Vermögenswerte</string>
+    <string name="market_editor_section_assets">Digitale Inhalte</string>
     <string name="market_editor_section_delivery">Lieferung</string>
     <string name="market_editor_section_location">Ort</string>
     <string name="market_editor_section_photos">Fotos</string>
@@ -119,7 +119,7 @@
     <string name="market_editor_type_physical">Physisch</string>
     <string name="market_editor_zone_cancel">Abbrechen</string>
     <string name="market_editor_zone_region">Region</string>
-    <string name="market_fee_preview_item">Element</string>
+    <string name="market_fee_preview_item">Artikel</string>
     <string name="market_fee_preview_payout">Ihre Auszahlung</string>
     <string name="market_filter_all">Alle</string>
     <string name="market_filter_apply">Anwenden</string>
@@ -150,7 +150,7 @@
     <string name="market_filter_type_digital">Digital</string>
     <string name="market_filter_type_physical">Physisch</string>
     <string name="market_listing_detail_already_reported">Gemeldet</string>
-    <string name="market_listing_detail_assets_heading">Digitale Vermögenswerte</string>
+    <string name="market_listing_detail_assets_heading">Digitale Inhalte</string>
     <string name="market_listing_detail_bids_heading">Gebotsverlauf</string>
     <string name="market_listing_detail_buy_now">Jetzt kaufen</string>
     <string name="market_listing_detail_information_heading">Lieferinformationen</string>
@@ -200,7 +200,7 @@
     <string name="market_purchase_dispute_resolution">Lösung durch Mitarbeiter</string>
     <string name="market_purchase_dispute_title">Erstattungsanfrage</string>
     <string name="market_purchase_download_section">Ihr Kauf ist bereit</string>
-    <string name="market_purchase_item">Element</string>
+    <string name="market_purchase_item">Artikel</string>
     <string name="market_purchase_message_seller">Verkäufer kontaktieren</string>
     <string name="market_purchase_not_found">Bestellung nicht gefunden</string>
     <string name="market_purchase_purchased">Gekauft</string>
@@ -282,7 +282,7 @@
     <string name="market_sidebar_account">Konto</string>
     <string name="market_sidebar_bids">Gebote</string>
     <string name="market_sidebar_browse">Durchsuchen</string>
-    <string name="market_sidebar_buying">Kauf</string>
+    <string name="market_sidebar_buying">Einkaufen</string>
     <string name="market_sidebar_home">Startseite</string>
     <string name="market_sidebar_inbox">Posteingang</string>
     <string name="market_sidebar_listings">Angebote</string>
@@ -291,12 +291,12 @@
     <string name="market_sidebar_reviews">Bewertungen</string>
     <string name="market_sidebar_sales">Verkäufe</string>
     <string name="market_sidebar_saved">Gespeichert</string>
-    <string name="market_sidebar_selling">Verkaufend</string>
+    <string name="market_sidebar_selling">Verkaufen</string>
     <string name="market_sidebar_settings">Einstellungen</string>
     <string name="market_sidebar_subscribers">Abonnenten</string>
     <string name="market_sidebar_subscriptions">Abonnements</string>
     <string name="market_status_active">Aktiv</string>
-    <string name="market_status_cancelled">Abgebrochen</string>
+    <string name="market_status_cancelled">Storniert</string>
     <string name="market_status_completed">Abgeschlossen</string>
     <string name="market_status_delivered">Geliefert</string>
     <string name="market_status_disputed">Strittig</string>
@@ -387,7 +387,7 @@
     <string name="market_editor_stripe_banner_title">Stripe-Einrichtung abschließen</string>
     <string name="market_editor_tags_field">Schlagwörter (durch Kommas getrennt)</string>
     <string name="market_editor_title_new">Neues Angebot</string>
-    <string name="market_editor_title_required">Gib einen Titel ein, bevor du Fotos oder Dateien hinzufügst</string>
+    <string name="market_editor_title_required">Geben Sie einen Titel ein, bevor Sie Fotos oder Dateien hinzufügen</string>
     <string name="market_editor_type">Liefermethoden</string>
     <string name="market_editor_zone_add">Zone hinzufügen</string>
     <string name="market_purchases_refunded_partial">−%1$s erstattet</string>
@@ -520,11 +520,11 @@
     <string name="market_seller_status_not_activated">Nicht aktiviert</string>
     <string name="market_seller_status_setup_incomplete">Einrichtung unvollständig</string>
     <string name="market_seller_status_suspended">Suspendiert</string>
-    <string name="market_seller_step_activate_desc">Erstelle dein Verkäuferprofil, um Artikel einzustellen</string>
+    <string name="market_seller_step_activate_desc">Erstellen Sie Ihr Verkäuferprofil, um Artikel einzustellen</string>
     <string name="market_seller_step_activate_title">Verkäuferkonto aktivieren</string>
-    <string name="market_seller_step_stripe_desc">Verknüpfe ein Stripe-Konto, um Zahlungen von Käufern zu empfangen</string>
+    <string name="market_seller_step_stripe_desc">Verknüpfen Sie ein Stripe-Konto, um Zahlungen von Käufern zu empfangen</string>
     <string name="market_seller_step_stripe_title">Stripe verbinden</string>
-    <string name="market_seller_stripe_more_info">Stripe benötigt weitere Informationen, bevor du Zahlungen akzeptieren kannst. Erfülle die Anforderungen in deinem Stripe Dashboard und klicke dann auf Status prüfen.</string>
+    <string name="market_seller_stripe_more_info">Stripe benötigt weitere Informationen, bevor Sie Zahlungen akzeptieren können. Erfüllen Sie die Anforderungen in Ihrem Stripe Dashboard und klicken Sie dann auf Status prüfen.</string>
     <string name="market_seller_summary_account_status">Kontostatus</string>
     <string name="market_seller_summary_fees">Gebühren</string>
     <string name="market_seller_summary_payments">Zahlungen</string>
@@ -595,7 +595,7 @@
     <string name="market_audit_review_revealed">Bewertung angezeigt</string>
     <string name="market_audit_subscription_activated">Abonnement aktiviert</string>
     <string name="market_audit_subscription_cancel_scheduled">Kündigung geplant</string>
-    <string name="market_audit_subscription_cancelled">Abgebrochen</string>
+    <string name="market_audit_subscription_cancelled">Gekündigt</string>
     <string name="market_audit_subscription_chargeback">Rückbuchung erhalten</string>
     <string name="market_audit_subscription_chargeback_lost">Rückbuchung stattgegeben</string>
     <string name="market_audit_subscription_chargeback_won">Rückbuchung abgewiesen</string>
@@ -607,7 +607,7 @@
     <string name="market_listings_remove_confirm">Entfernen</string>
     <string name="market_listings_remove_listing">Angebot entfernen</string>
     <string name="market_listings_remove_message">Das Angebot wird vor Käufern ausgeblendet. Dies kann nicht rückgängig gemacht werden, aber Sie können es später als neuen Entwurf wieder einstellen.</string>
-    <string name="market_listings_remove_message_auction">Dadurch wird die Auktion abgebrochen. Das Inserat wird vor Käufern verborgen; du kannst es später als neuen Entwurf wieder einstellen.</string>
+    <string name="market_listings_remove_message_auction">Dadurch wird die Auktion abgebrochen. Das Angebot wird vor Käufern verborgen; Sie können es später als neuen Entwurf wieder einstellen.</string>
     <string name="market_listings_remove_title">Dieses Angebot entfernen?</string>
     <string name="market_audit_actor_staff">Personal</string>
     <plurals name="market_listings_remove_message_bidders">

@@ -36,7 +36,7 @@
     <string name="staff_accounts_unbanned_toast">Уліковы запіс разблакаваны</string>
     <string name="staff_accounts_unnamed">Без назвы</string>
     <string name="staff_accounts_unsuspend">Зняць прыпыненне</string>
-    <string name="staff_accounts_unsuspended_toast">Уліковы запіс адноўлены</string>
+    <string name="staff_accounts_unsuspended_toast">Прыпыненне ўліковага запісу знята</string>
     <string name="staff_accounts_verification_level">L%1$s</string>
     <string name="staff_appeals_cancel">Адмена</string>
     <string name="staff_appeals_decide">Вырашыць</string>
@@ -420,7 +420,7 @@
     <string name="staff_status_completed">Завершана</string>
     <string name="staff_status_disputed">Аспрэчана</string>
     <string name="staff_status_refunded">Сродкі вернуты</string>
-    <string name="staff_status_cancelled">Адменена</string>
+    <string name="staff_status_cancelled">Адменены</string>
     <string name="staff_status_inactive">Неактыўны</string>
     <string name="staff_status_unknown">Невядома</string>
     <string name="staff_audit_action_order_staff_read">Заказ прагледжаны супрацоўнікам</string>

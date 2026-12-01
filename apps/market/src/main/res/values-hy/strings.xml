@@ -60,7 +60,7 @@
     <string name="market_checkout_address_heading">Առաքման հասցե</string>
     <string name="market_checkout_address_line1">Հասցե, տող 1</string>
     <string name="market_checkout_address_line2">Հասցե, տող 2</string>
-    <string name="market_checkout_address_name">Անուն</string>
+    <string name="market_checkout_address_name">Լրիվ անուն</string>
     <string name="market_checkout_address_postcode">Փոստային ինդեքս</string>
     <string name="market_checkout_address_region">Տարածաշրջան</string>
     <string name="market_checkout_delivery_download">Ներբեռնում</string>

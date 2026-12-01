@@ -6,7 +6,7 @@
     <string name="staff_accounts_action_ban_title">Bloķēt kontu</string>
     <string name="staff_accounts_action_suspend_title">Apturēt kontu</string>
     <string name="staff_accounts_action_unban_title">Atcelt bloķēšanu</string>
-    <string name="staff_accounts_action_unsuspend_title">Atcelt apturēšanu</string>
+    <string name="staff_accounts_action_unsuspend_title">Noņemt apturēšanu</string>
     <string name="staff_accounts_any_seller">Visi</string>
     <string name="staff_accounts_any_status">Visi</string>
     <string name="staff_accounts_ban">Bloķēt</string>
@@ -35,8 +35,8 @@
     <string name="staff_accounts_unban">Atbloķēt</string>
     <string name="staff_accounts_unbanned_toast">Konts atbloķēts</string>
     <string name="staff_accounts_unnamed">Bez nosaukuma</string>
-    <string name="staff_accounts_unsuspend">Atjaunot</string>
-    <string name="staff_accounts_unsuspended_toast">Konta darbība atjaunota</string>
+    <string name="staff_accounts_unsuspend">Noņemt apturēšanu</string>
+    <string name="staff_accounts_unsuspended_toast">Konta apturēšana noņemta</string>
     <string name="staff_accounts_verification_level">L%1$s</string>
     <string name="staff_appeals_cancel">Atcelt</string>
     <string name="staff_appeals_decide">Izlemt</string>
@@ -59,7 +59,7 @@
     <string name="staff_audit_action_account_stripe_restricted">Stripe ierobežots</string>
     <string name="staff_audit_action_account_suspended">Apturēts kā pārdevējs</string>
     <string name="staff_audit_action_account_unbanned">Atbloķēts</string>
-    <string name="staff_audit_action_account_unsuspended">Atjaunots</string>
+    <string name="staff_audit_action_account_unsuspended">Apturēšana noņemta</string>
     <string name="staff_audit_action_auction_bid_placed">Solījums veikts</string>
     <string name="staff_audit_action_auction_cancelled">Izsole atcelta</string>
     <string name="staff_audit_action_auction_created">Izsole izveidota</string>

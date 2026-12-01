@@ -75,7 +75,7 @@
     <string name="market_checkout_address_heading">Хүргэх хаяг</string>
     <string name="market_checkout_address_line1">Хаяг 1</string>
     <string name="market_checkout_address_line2">Хаяг 2</string>
-    <string name="market_checkout_address_name">Нэр</string>
+    <string name="market_checkout_address_name">Бүтэн нэр</string>
     <string name="market_checkout_address_postcode">Шуудангийн код</string>
     <string name="market_checkout_address_region">Бүс</string>
     <string name="market_checkout_browser_unavailable">Төлбөрийн хуудас нээх хөтөч байхгүй</string>

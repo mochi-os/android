@@ -59,7 +59,7 @@
     <string name="market_checkout_address_heading">Indirizz tat-tbaħħir</string>
     <string name="market_checkout_address_line1">Linja tal-indirizz 1</string>
     <string name="market_checkout_address_line2">Linja tal-indirizz 2</string>
-    <string name="market_checkout_address_name">Isem</string>
+    <string name="market_checkout_address_name">Isem sħiħ</string>
     <string name="market_checkout_address_postcode">Kodiċi postali</string>
     <string name="market_checkout_address_region">Reġjun</string>
     <string name="market_checkout_delivery_download">Tniżżil</string>
@@ -339,7 +339,7 @@
     <string name="market_sidebar_subscribers">Abbonati</string>
     <string name="market_sidebar_subscriptions">Abbonamenti</string>
     <string name="market_status_active">Attiv</string>
-    <string name="market_status_cancelled">Ikkanċellat</string>
+    <string name="market_status_cancelled">Ikkanċellata</string>
     <string name="market_status_completed">Lest</string>
     <string name="market_status_delivered">Mwassal</string>
     <string name="market_status_disputed">Tilwim</string>

@@ -52,7 +52,7 @@
     <string name="market_checkout_address_heading">Piegādes adrese</string>
     <string name="market_checkout_address_line1">Adreses 1. rinda</string>
     <string name="market_checkout_address_line2">Adreses 2. rinda</string>
-    <string name="market_checkout_address_name">Vārds</string>
+    <string name="market_checkout_address_name">Pilns vārds</string>
     <string name="market_checkout_address_postcode">Pasta indekss</string>
     <string name="market_checkout_address_region">Reģions</string>
     <string name="market_checkout_delivery_download">Lejupielāde</string>
@@ -554,7 +554,7 @@
     <string name="market_audit_account_stripe_restricted">Stripe ierobežots</string>
     <string name="market_audit_account_suspended">Apturēts kā pārdevējs</string>
     <string name="market_audit_account_unbanned">Atbloķēts</string>
-    <string name="market_audit_account_unsuspended">Atjaunots</string>
+    <string name="market_audit_account_unsuspended">Apturēšana noņemta</string>
     <string name="market_audit_auction_bid_placed">Solījums veikts</string>
     <string name="market_audit_auction_created">Izsole izveidota</string>
     <string name="market_audit_auction_ended_sold">Izsole pārdota</string>

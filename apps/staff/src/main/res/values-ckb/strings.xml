@@ -5,7 +5,7 @@
     <string name="launcher_staff">ستافی Mochi</string>
     <string name="staff_accounts_action_ban_title">بلۆککردنی هەژمار</string>
     <string name="staff_accounts_action_suspend_title">هەژمار ڕابگرە</string>
-    <string name="staff_accounts_action_unban_title">لابردنی قەدەغەکردن</string>
+    <string name="staff_accounts_action_unban_title">لابردنی بلۆککردن</string>
     <string name="staff_accounts_action_unsuspend_title">لابردنی ڕاگرتن</string>
     <string name="staff_accounts_any_seller">هەموو</string>
     <string name="staff_accounts_any_status">هەموو</string>
@@ -32,8 +32,8 @@
     <string name="staff_accounts_submitting">دەنێردرێت…</string>
     <string name="staff_accounts_suspend">ڕاگرتن</string>
     <string name="staff_accounts_suspended_toast">هەژمار ڕاگیراوە</string>
-    <string name="staff_accounts_unban">لابردنی قەدەغە</string>
-    <string name="staff_accounts_unbanned_toast">قەدەغەی هەژمار لابرا</string>
+    <string name="staff_accounts_unban">لابردنی بلۆک</string>
+    <string name="staff_accounts_unbanned_toast">بلۆکی هەژمار لابرا</string>
     <string name="staff_accounts_unnamed">بێ ناو</string>
     <string name="staff_accounts_unsuspend">لابردنی ڕاگرتن</string>
     <string name="staff_accounts_unsuspended_toast">ڕاگیرانی هەژمار لابرا</string>
@@ -57,7 +57,7 @@
     <string name="staff_audit_action_account_stripe_onboarded">Stripe بەکارخرا</string>
     <string name="staff_audit_action_account_stripe_restricted">Stripe سنووردارکراوە</string>
     <string name="staff_audit_action_account_suspended">وەک فرۆشیار ڕاگیراوە</string>
-    <string name="staff_audit_action_account_unbanned">قەدەغە لابرا</string>
+    <string name="staff_audit_action_account_unbanned">بلۆک لابرا</string>
     <string name="staff_audit_action_account_unsuspended">ڕاگرتن لابرا</string>
     <string name="staff_audit_action_auction_bid_placed">نرخ دانرا</string>
     <string name="staff_audit_action_auction_created">مەزایدە دروستکرا</string>

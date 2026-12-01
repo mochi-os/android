@@ -59,7 +59,7 @@
     <string name="market_checkout_address_heading">Idilesi yokuhanjiswa</string>
     <string name="market_checkout_address_line1">Umgca wedilesi 1</string>
     <string name="market_checkout_address_line2">Umgca wedilesi 2</string>
-    <string name="market_checkout_address_name">Igama</string>
+    <string name="market_checkout_address_name">Igama elipheleleyo</string>
     <string name="market_checkout_address_postcode">Iposi-khowudi</string>
     <string name="market_checkout_address_region">Ummandla</string>
     <string name="market_checkout_delivery_download">Ukukhuphela</string>
@@ -553,7 +553,7 @@
     <string name="market_audit_account_stripe_onboarded">I-Stripe ingenisiwe</string>
     <string name="market_audit_account_stripe_restricted">I-Stripe ithintelwe</string>
     <string name="market_audit_account_suspended">Unqunyanyisiwe njengomthengisi</string>
-    <string name="market_audit_account_unbanned">Ikhululiwe kwisivimbo</string>
+    <string name="market_audit_account_unbanned">Ukuvalelwa kususiwe</string>
     <string name="market_audit_account_unsuspended">Ukunqunyanyiswa kususiwe</string>
     <string name="market_audit_auction_bid_placed">Ibhidi ibekiwe</string>
     <string name="market_audit_auction_created">Ifandesi yenziwe</string>

@@ -52,7 +52,7 @@
     <string name="market_checkout_address_heading">Szállítási cím</string>
     <string name="market_checkout_address_line1">Cím 1. sor</string>
     <string name="market_checkout_address_line2">Cím 2. sor</string>
-    <string name="market_checkout_address_name">Név</string>
+    <string name="market_checkout_address_name">Teljes név</string>
     <string name="market_checkout_address_postcode">Irányítószám</string>
     <string name="market_checkout_address_region">Régió</string>
     <string name="market_checkout_delivery_download">Letöltés</string>
@@ -296,7 +296,7 @@
     <string name="market_sidebar_subscribers">Feliratkozók</string>
     <string name="market_sidebar_subscriptions">Előfizetések</string>
     <string name="market_status_active">Aktív</string>
-    <string name="market_status_cancelled">Visszavonva</string>
+    <string name="market_status_cancelled">Törölve</string>
     <string name="market_status_completed">Teljesítve</string>
     <string name="market_status_delivered">Kézbesítve</string>
     <string name="market_status_disputed">Vitatott</string>
@@ -595,7 +595,7 @@
     <string name="market_audit_review_revealed">Értékelés felfedve</string>
     <string name="market_audit_subscription_activated">Előfizetés aktiválva</string>
     <string name="market_audit_subscription_cancel_scheduled">Lemondás ütemezve</string>
-    <string name="market_audit_subscription_cancelled">Visszavonva</string>
+    <string name="market_audit_subscription_cancelled">Lemondva</string>
     <string name="market_audit_subscription_chargeback">Visszaterhelés érkezett</string>
     <string name="market_audit_subscription_chargeback_lost">Visszaterhelésnek helyt adva</string>
     <string name="market_audit_subscription_chargeback_won">Visszaterhelés elutasítva</string>

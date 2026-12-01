@@ -52,7 +52,7 @@
     <string name="market_checkout_address_heading">Địa chỉ giao hàng</string>
     <string name="market_checkout_address_line1">Dòng địa chỉ 1</string>
     <string name="market_checkout_address_line2">Dòng địa chỉ 2</string>
-    <string name="market_checkout_address_name">Tên</string>
+    <string name="market_checkout_address_name">Họ và tên</string>
     <string name="market_checkout_address_postcode">Mã bưu chính</string>
     <string name="market_checkout_address_region">Khu vực</string>
     <string name="market_checkout_delivery_download">Tải xuống</string>

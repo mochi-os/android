@@ -5,7 +5,7 @@
     <string name="launcher_staff">Mochi кадар</string>
     <string name="staff_accounts_action_ban_title">Блокирај сметка</string>
     <string name="staff_accounts_action_suspend_title">Суспендирај сметка</string>
-    <string name="staff_accounts_action_unban_title">Отстрани забрана</string>
+    <string name="staff_accounts_action_unban_title">Отстрани блокада</string>
     <string name="staff_accounts_action_unsuspend_title">Отстрани суспензија</string>
     <string name="staff_accounts_any_seller">Сите</string>
     <string name="staff_accounts_any_status">Сите</string>
@@ -32,7 +32,7 @@
     <string name="staff_accounts_submitting">Се испраќа…</string>
     <string name="staff_accounts_suspend">Суспендирај</string>
     <string name="staff_accounts_suspended_toast">Сметката е суспендирана</string>
-    <string name="staff_accounts_unban">Отстрани забрана</string>
+    <string name="staff_accounts_unban">Отстрани блокада</string>
     <string name="staff_accounts_unbanned_toast">Сметката е одблокирана</string>
     <string name="staff_accounts_unnamed">Неименувано</string>
     <string name="staff_accounts_unsuspend">Отстрани суспензија</string>
@@ -58,7 +58,7 @@
     <string name="staff_audit_action_account_stripe_onboarded">Stripe е приклучен</string>
     <string name="staff_audit_action_account_stripe_restricted">Stripe е ограничен</string>
     <string name="staff_audit_action_account_suspended">Суспендирано како продавач</string>
-    <string name="staff_audit_action_account_unbanned">Забраната е отстранета</string>
+    <string name="staff_audit_action_account_unbanned">Блокадата е отстранета</string>
     <string name="staff_audit_action_account_unsuspended">Суспензијата е отстранета</string>
     <string name="staff_audit_action_auction_bid_placed">Понудата е поставена</string>
     <string name="staff_audit_action_auction_cancelled">Аукцијата е откажана</string>

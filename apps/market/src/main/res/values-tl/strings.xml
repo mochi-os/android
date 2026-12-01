@@ -59,7 +59,7 @@
     <string name="market_checkout_address_heading">Shipping address</string>
     <string name="market_checkout_address_line1">Address linya 1</string>
     <string name="market_checkout_address_line2">Address linya 2</string>
-    <string name="market_checkout_address_name">Pangalan</string>
+    <string name="market_checkout_address_name">Buong pangalan</string>
     <string name="market_checkout_address_postcode">Zip code</string>
     <string name="market_checkout_address_region">Rehiyon</string>
     <string name="market_checkout_delivery_download">Download</string>

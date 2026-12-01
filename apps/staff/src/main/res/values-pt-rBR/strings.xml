@@ -7,7 +7,7 @@
     <string name="staff_accounts_action_unsuspend_title">Remover suspensão</string>
     <string name="staff_accounts_submitting">Enviando…</string>
     <string name="staff_accounts_unban">Desbanir</string>
-    <string name="staff_accounts_unsuspend">Reativar</string>
+    <string name="staff_accounts_unsuspend">Remover suspensão</string>
     <string name="staff_accounts_unsuspended_toast">Suspensão da conta removida</string>
     <string name="staff_appeals_empty">Nenhuma apelação pendente</string>
     <string name="staff_appeals_submit">Enviar</string>
@@ -16,7 +16,7 @@
     <string name="staff_audit_action_account_stripe_connected">Stripe conectado</string>
     <string name="staff_audit_action_account_stripe_disconnected">Stripe desconectado</string>
     <string name="staff_audit_action_account_unbanned">Desbanido</string>
-    <string name="staff_audit_action_account_unsuspended">Reativado</string>
+    <string name="staff_audit_action_account_unsuspended">Suspensão removida</string>
     <string name="staff_audit_action_auction_bid_placed">Lance feito</string>
     <string name="staff_audit_action_auction_ended_unsold">Leilão encerrado sem venda</string>
     <string name="staff_audit_action_category_deleted">Categoria excluída</string>
@@ -73,7 +73,7 @@
     <string name="staff_disputes_empty">Nenhuma disputa</string>
     <string name="staff_disputes_meta_chargeback_fee">Taxa de chargeback</string>
     <string name="staff_disputes_meta_evidence_due">Evidências até</string>
-    <string name="staff_disputes_reason_unauthorised">Não permitido</string>
+    <string name="staff_disputes_reason_unauthorised">Pagamento não feito por mim</string>
     <string name="staff_disputes_refund_help">Deixe em branco para um reembolso total de %1$s. Insira um valor menor para um reembolso parcial.</string>
     <string name="staff_disputes_refund_must_be_positive">O valor do reembolso deve ser maior que zero</string>
     <string name="staff_disputes_resolving">Resolvendo…</string>
@@ -83,7 +83,6 @@
     <string name="staff_listings_any_status">Qualquer status</string>
     <string name="staff_listings_empty">Nenhum anúncio</string>
     <string name="staff_listings_moderation_rejected">Recusado</string>
-    <string name="staff_listings_moderation_review">Aguardando revisão</string>
     <string name="staff_listings_reject">Recusar</string>
     <string name="staff_listings_submitting">Enviando…</string>
     <string name="staff_moderation_empty">Nenhuma entrada de moderação</string>
@@ -106,7 +105,6 @@
     <string name="staff_sidebar_team">Equipe</string>
     <string name="staff_status_appealed">Recorrido</string>
     <string name="staff_status_rejected">Recusado</string>
-    <string name="staff_status_review">Aguardando revisão</string>
     <string name="staff_team_dialog_add_title">Adicionar membro do time</string>
     <string name="staff_team_dialog_adding">Adicionando…</string>
     <string name="staff_team_dialog_role_placeholder">Selecionar função</string>
@@ -134,5 +132,12 @@
     <string name="staff_audit_reason_timeout">Período de avaliações encerrado</string>
     <string name="staff_audit_reason_duplicate">Conta Stripe vinculada a outra conta</string>
     <string name="staff_audit_via_staff">Reembolsado pela equipe</string>
-    <string name="staff_payments_empty">Não há pagamentos sem pedido</string>
+    <string name="staff_payments_empty">Nenhum pagamento sem pedido</string>
+    <string name="staff_accounts_filter_status_label">Status</string>
+    <string name="staff_disputes_filter_status_label">Status</string>
+    <string name="staff_filter_label_status">Status</string>
+    <string name="staff_listings_filter_status_label">Status</string>
+    <string name="staff_reports_filter_status_label">Status</string>
+    <string name="staff_disputes_stripe_insufficient_funds">Saldo insuficiente</string>
+    <string name="staff_status_cancelled">Cancelado</string>
 </resources>

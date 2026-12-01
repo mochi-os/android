@@ -35,8 +35,8 @@
     <string name="staff_accounts_unban">Débannir</string>
     <string name="staff_accounts_unbanned_toast">Compte débanni</string>
     <string name="staff_accounts_unnamed">Sans nom</string>
-    <string name="staff_accounts_unsuspend">Rétablir</string>
-    <string name="staff_accounts_unsuspended_toast">Compte rétabli</string>
+    <string name="staff_accounts_unsuspend">Lever la suspension</string>
+    <string name="staff_accounts_unsuspended_toast">Suspension du compte levée</string>
     <string name="staff_accounts_verification_level">N%1$s</string>
     <string name="staff_appeals_cancel">Annuler</string>
     <string name="staff_appeals_decide">Décider</string>
@@ -59,7 +59,7 @@
     <string name="staff_audit_action_account_stripe_restricted">Stripe restreint</string>
     <string name="staff_audit_action_account_suspended">Suspendu en tant que vendeur</string>
     <string name="staff_audit_action_account_unbanned">Débanni</string>
-    <string name="staff_audit_action_account_unsuspended">Réactivé</string>
+    <string name="staff_audit_action_account_unsuspended">Suspension levée</string>
     <string name="staff_audit_action_auction_bid_placed">Enchère placée</string>
     <string name="staff_audit_action_auction_cancelled">Enchère annulée</string>
     <string name="staff_audit_action_auction_created">Enchère créée</string>
@@ -105,9 +105,9 @@
     <string name="staff_audit_action_staff_team_removed">Membre du personnel supprimé</string>
     <string name="staff_audit_action_staff_team_role_changed">Rôle du membre du personnel modifié</string>
     <string name="staff_audit_action_subscription_activated">Abonnement activé</string>
-    <string name="staff_audit_action_subscription_active">Retour à l\'actif</string>
+    <string name="staff_audit_action_subscription_active">Remis à l\'état actif</string>
     <string name="staff_audit_action_subscription_cancel_scheduled">Annulation programmée</string>
-    <string name="staff_audit_action_subscription_cancelled">Annulé</string>
+    <string name="staff_audit_action_subscription_cancelled">Résilié</string>
     <string name="staff_audit_action_subscription_chargeback">Rétrofacturation reçue</string>
     <string name="staff_audit_action_subscription_chargeback_lost">Rétrofacturation confirmée</string>
     <string name="staff_audit_action_subscription_chargeback_won">Rétrofacturation rejetée</string>
@@ -156,7 +156,7 @@
     <string name="staff_config_field_platform_fee">Frais de plateforme</string>
     <string name="staff_config_field_review_window">Fenêtre d\'avis</string>
     <string name="staff_config_field_stripe_oauth_client">ID client OAuth</string>
-    <string name="staff_config_field_stripe_publishable">Clé publique</string>
+    <string name="staff_config_field_stripe_publishable">Clé publiable</string>
     <string name="staff_config_field_stripe_secret">Clé secrète</string>
     <string name="staff_config_group_moderation">Modération</string>
     <string name="staff_config_group_payments">Paiements</string>
@@ -418,7 +418,7 @@
     <string name="staff_status_completed">Terminé</string>
     <string name="staff_status_disputed">Contesté</string>
     <string name="staff_status_refunded">Remboursé</string>
-    <string name="staff_status_cancelled">Annulé</string>
+    <string name="staff_status_cancelled">Annulée</string>
     <string name="staff_status_inactive">Inactif</string>
     <string name="staff_status_unknown">Inconnu</string>
     <string name="staff_audit_action_order_staff_read">Commande consultée par le personnel</string>

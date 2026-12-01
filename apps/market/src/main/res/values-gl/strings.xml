@@ -64,7 +64,7 @@
     <string name="market_checkout_address_heading">Enderezo de envío</string>
     <string name="market_checkout_address_line1">Liña de enderezo 1</string>
     <string name="market_checkout_address_line2">Liña de enderezo 2</string>
-    <string name="market_checkout_address_name">Nome</string>
+    <string name="market_checkout_address_name">Nome completo</string>
     <string name="market_checkout_address_postcode">Código postal</string>
     <string name="market_checkout_address_region">Rexión</string>
     <string name="market_checkout_delivery_download">Descarga</string>
@@ -553,7 +553,7 @@
     <string name="market_audit_account_stripe_onboarded">Stripe incorporado</string>
     <string name="market_audit_account_stripe_restricted">Stripe restrinxido</string>
     <string name="market_audit_account_suspended">Suspendido como vendedor</string>
-    <string name="market_audit_account_unbanned">Desbloqueado</string>
+    <string name="market_audit_account_unbanned">Veto levantado</string>
     <string name="market_audit_account_unsuspended">Suspensión levantada</string>
     <string name="market_audit_auction_bid_placed">Poxa realizada</string>
     <string name="market_audit_auction_created">Poxa creada</string>
@@ -593,7 +593,7 @@
     <string name="market_audit_review_revealed">Reseña revelada</string>
     <string name="market_audit_subscription_activated">Subscrición activada</string>
     <string name="market_audit_subscription_cancel_scheduled">Cancelación programada</string>
-    <string name="market_audit_subscription_cancelled">Cancelado</string>
+    <string name="market_audit_subscription_cancelled">Cancelada</string>
     <string name="market_audit_subscription_chargeback">Devolución recibida</string>
     <string name="market_audit_subscription_chargeback_lost">Devolución confirmada</string>
     <string name="market_audit_subscription_chargeback_won">Devolución desestimada</string>

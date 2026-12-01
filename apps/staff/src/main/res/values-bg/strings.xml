@@ -5,7 +5,7 @@
     <string name="launcher_staff">Mochi персонал</string>
     <string name="staff_accounts_action_ban_title">Блокирай акаунта</string>
     <string name="staff_accounts_action_suspend_title">Спри профила</string>
-    <string name="staff_accounts_action_unban_title">Премахни забраната</string>
+    <string name="staff_accounts_action_unban_title">Премахни блокировката</string>
     <string name="staff_accounts_action_unsuspend_title">Премахни спирането</string>
     <string name="staff_accounts_any_seller">Всички</string>
     <string name="staff_accounts_any_status">Всички</string>
@@ -32,7 +32,7 @@
     <string name="staff_accounts_submitting">Изпращане…</string>
     <string name="staff_accounts_suspend">Спри</string>
     <string name="staff_accounts_suspended_toast">Акаунтът е спрян</string>
-    <string name="staff_accounts_unban">Премахни забраната</string>
+    <string name="staff_accounts_unban">Премахни блокировката</string>
     <string name="staff_accounts_unbanned_toast">Блокировката на акаунта е премахната</string>
     <string name="staff_accounts_unnamed">Без име</string>
     <string name="staff_accounts_unsuspend">Премахни спирането</string>
@@ -58,7 +58,7 @@
     <string name="staff_audit_action_account_stripe_onboarded">Stripe е настроен</string>
     <string name="staff_audit_action_account_stripe_restricted">Stripe е ограничен</string>
     <string name="staff_audit_action_account_suspended">Спрян като продавач</string>
-    <string name="staff_audit_action_account_unbanned">Забраната е премахната</string>
+    <string name="staff_audit_action_account_unbanned">Блокировката е премахната</string>
     <string name="staff_audit_action_account_unsuspended">Спирането е премахнато</string>
     <string name="staff_audit_action_auction_bid_placed">Офертата е подадена</string>
     <string name="staff_audit_action_auction_cancelled">Търгът е отменен</string>
@@ -107,7 +107,7 @@
     <string name="staff_audit_action_subscription_activated">Абонаментът е активиран</string>
     <string name="staff_audit_action_subscription_active">Върнат към активен</string>
     <string name="staff_audit_action_subscription_cancel_scheduled">Отказването е насрочено</string>
-    <string name="staff_audit_action_subscription_cancelled">Отказано</string>
+    <string name="staff_audit_action_subscription_cancelled">Отменен</string>
     <string name="staff_audit_action_subscription_chargeback">Обратното плащане е получено</string>
     <string name="staff_audit_action_subscription_chargeback_lost">Обратното плащане е уважено</string>
     <string name="staff_audit_action_subscription_chargeback_won">Обратното плащане е отхвърлено</string>
@@ -418,7 +418,7 @@
     <string name="staff_status_completed">Завършено</string>
     <string name="staff_status_disputed">Оспорено</string>
     <string name="staff_status_refunded">Възстановено</string>
-    <string name="staff_status_cancelled">Отказано</string>
+    <string name="staff_status_cancelled">Отменена</string>
     <string name="staff_status_inactive">Неактивен</string>
     <string name="staff_status_unknown">Неизвестно</string>
     <string name="staff_audit_action_order_staff_read">Поръчката е прегледана от персонала</string>

@@ -40,9 +40,9 @@
     <string name="staff_accounts_verification_level">L%1$s</string>
     <string name="staff_appeals_cancel">Abbrechen</string>
     <string name="staff_appeals_decide">Entscheiden</string>
-    <string name="staff_appeals_decision_denied">Anzeige abgelehnt lassen</string>
+    <string name="staff_appeals_decision_denied">Ablehnung des Angebots beibehalten</string>
     <string name="staff_appeals_decision_label">Entscheidung</string>
-    <string name="staff_appeals_decision_upheld">Anzeige genehmigen</string>
+    <string name="staff_appeals_decision_upheld">Angebot genehmigen</string>
     <string name="staff_appeals_denied_toast">Einspruch abgelehnt</string>
     <string name="staff_appeals_dialog_title">Über Einspruch entscheiden</string>
     <string name="staff_appeals_empty">Keine ausstehenden Einsprüche</string>
@@ -105,9 +105,9 @@
     <string name="staff_audit_action_staff_team_removed">Mitarbeiter entfernt</string>
     <string name="staff_audit_action_staff_team_role_changed">Mitarbeiterrolle geändert</string>
     <string name="staff_audit_action_subscription_activated">Abonnement aktiviert</string>
-    <string name="staff_audit_action_subscription_active">Wieder aktiviert</string>
+    <string name="staff_audit_action_subscription_active">Wieder aktiv</string>
     <string name="staff_audit_action_subscription_cancel_scheduled">Kündigung geplant</string>
-    <string name="staff_audit_action_subscription_cancelled">Abgebrochen</string>
+    <string name="staff_audit_action_subscription_cancelled">Gekündigt</string>
     <string name="staff_audit_action_subscription_chargeback">Rückbuchung erhalten</string>
     <string name="staff_audit_action_subscription_chargeback_lost">Rückbuchung stattgegeben</string>
     <string name="staff_audit_action_subscription_chargeback_won">Rückbuchung abgewiesen</string>
@@ -255,7 +255,7 @@
     <string name="staff_filter_label_seller">Verkäufer</string>
     <string name="staff_filter_label_status">Status</string>
     <string name="staff_filter_label_type">Typ</string>
-    <string name="staff_listings_action_approve_title">Anzeige genehmigen</string>
+    <string name="staff_listings_action_approve_title">Angebot genehmigen</string>
     <string name="staff_listings_action_reject_title">Angebot ablehnen</string>
     <string name="staff_listings_action_remove_title">Angebot entfernen</string>
     <string name="staff_listings_any_moderation">Beliebige Moderation</string>
@@ -321,7 +321,7 @@
     <string name="staff_reports_reason_prohibited">Verbotener oder illegaler Artikel</string>
     <string name="staff_reports_reason_spam">Spam oder Betrug</string>
     <string name="staff_reports_status_actioned">Bearbeitet</string>
-    <string name="staff_reports_status_dismissed">Geschlossen</string>
+    <string name="staff_reports_status_dismissed">Verworfen</string>
     <string name="staff_reports_status_pending">Ausstehend</string>
     <string name="staff_reports_submit">Absenden</string>
     <string name="staff_reports_submitting">Wird gesendet…</string>
@@ -364,7 +364,7 @@
     <string name="staff_status_appealed">Einspruch eingelegt</string>
     <string name="staff_status_approved">Genehmigt</string>
     <string name="staff_status_banned">Gesperrt</string>
-    <string name="staff_status_dismissed">Geschlossen</string>
+    <string name="staff_status_dismissed">Verworfen</string>
     <string name="staff_status_draft">Entwurf</string>
     <string name="staff_status_expired">Abgelaufen</string>
     <string name="staff_status_hold">Zurückgehalten</string>
@@ -418,7 +418,7 @@
     <string name="staff_status_completed">Abgeschlossen</string>
     <string name="staff_status_disputed">Strittig</string>
     <string name="staff_status_refunded">Erstattet</string>
-    <string name="staff_status_cancelled">Abgebrochen</string>
+    <string name="staff_status_cancelled">Storniert</string>
     <string name="staff_status_inactive">Inaktiv</string>
     <string name="staff_status_unknown">Unbekannt</string>
     <string name="staff_audit_action_order_staff_read">Bestellung von Mitarbeitern eingesehen</string>

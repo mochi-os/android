@@ -59,7 +59,7 @@
     <string name="market_checkout_address_heading">ທີ່ຢູ່ການສົ່ງ</string>
     <string name="market_checkout_address_line1">ທີ່ຢູ່ແຖວ 1</string>
     <string name="market_checkout_address_line2">ທີ່ຢູ່ແຖວ 2</string>
-    <string name="market_checkout_address_name">ຊື່</string>
+    <string name="market_checkout_address_name">ຊື່ ແລະ ນາມສະກຸນ</string>
     <string name="market_checkout_address_postcode">ລະຫັດໄປສະນີ</string>
     <string name="market_checkout_address_region">ພາກພື້ນ</string>
     <string name="market_checkout_delivery_download">ດາວໂຫຼດ</string>

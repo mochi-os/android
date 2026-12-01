@@ -624,7 +624,7 @@
     <string name="market_messages_report">举报此对话</string>
     <string name="market_report_conversation_title">举报对话</string>
     <string name="market_audit_auction_cancelled">拍卖已取消</string>
-    <string name="market_dispute_status_open">打开</string>
+    <string name="market_dispute_status_open">未解决</string>
     <string name="market_dispute_status_responded">已回复</string>
     <string name="market_dispute_status_resolved_buyer">已解决(买家)</string>
     <string name="market_dispute_status_resolved_seller">已解决(卖家)</string>

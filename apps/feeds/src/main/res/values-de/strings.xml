@@ -66,8 +66,8 @@
     <string name="feeds_ai_mode_tag_deduplicate">Tag + Duplikate entfernen</string>
     <string name="feeds_feed_not_found">Feed nicht gefunden</string>
     <string name="feeds_post_not_found">Beitrag nicht gefunden</string>
-    <string name="feeds_post_select_feed">Bitte wähle einen Feed aus</string>
-    <string name="feeds_post_empty_content">Bitte gib Text ein oder füge eine Datei an</string>
+    <string name="feeds_post_select_feed">Bitte wählen Sie einen Feed aus</string>
+    <string name="feeds_post_empty_content">Bitte geben Sie Text ein oder fügen Sie eine Datei an</string>
     <string name="feeds_settings_feed_renamed">Feed umbenannt</string>
     <string name="feeds_settings_banner_saved">Banner gespeichert</string>
     <string name="feeds_settings_source_added">Quelle hinzugefügt</string>
@@ -132,15 +132,15 @@
     <string name="feeds_saved_remove">Aus Gespeichertem entfernen</string>
     <string name="feeds_saved_clear_all">Alle leeren</string>
     <string name="feeds_saved_clear_confirm_title">Alle gespeicherten Beiträge löschen?</string>
-    <string name="feeds_saved_clear_confirm_body">Dadurch werden alle Beiträge aus deiner Liste der gespeicherten Beiträge entfernt. Dies kann nicht rückgängig gemacht werden.</string>
+    <string name="feeds_saved_clear_confirm_body">Dadurch werden alle Beiträge aus Ihrer Liste der gespeicherten Beiträge entfernt. Dies kann nicht rückgängig gemacht werden.</string>
     <string name="feeds_saved_empty_title">Noch nichts gespeichert</string>
-    <string name="feeds_saved_empty_subtitle">Tippe auf das Lesezeichen eines Beitrags, um ihn hier für später zu speichern.</string>
+    <string name="feeds_saved_empty_subtitle">Tippen Sie auf das Lesezeichen eines Beitrags, um ihn hier für später zu speichern.</string>
     <string name="feeds_saved_error_clear">Gespeicherte Beiträge konnten nicht gelöscht werden</string>
     <plurals name="feeds_new_posts">
         <item quantity="one">%s neuer Beitrag</item>
         <item quantity="other">%s neue Beiträge</item>
     </plurals>
-    <string name="feeds_caught_up">Du bist auf dem neuesten Stand</string>
+    <string name="feeds_caught_up">Sie sind auf dem neuesten Stand</string>
     <string name="feeds_all_caught_up">Alles erledigt</string>
     <string name="feeds_view_all_posts">Alle Beiträge anzeigen</string>
     <string name="feeds_access_level_none_full">Kein Zugriff</string>
@@ -199,7 +199,7 @@
     <string name="feeds_source_polling_interval">Abruf alle %1$s</string>
     <string name="feeds_access_level_react_full">Reagieren und ansehen</string>
     <string name="feeds_permission_allow">Erlauben</string>
-    <string name="feeds_unsubscribe_confirm_message">Du erhältst keine Updates mehr von diesem Feed. Du kannst ihn jederzeit wieder abonnieren.</string>
+    <string name="feeds_unsubscribe_confirm_message">Sie erhalten keine Updates mehr von diesem Feed. Sie können ihn jederzeit wieder abonnieren.</string>
     <string name="feeds_access_select_rule">Zugriffsregel auswählen</string>
     <string name="feeds_access_authenticated_desc">Alle angemeldeten Benutzer</string>
     <string name="feeds_banner_dismiss">Banner schließen</string>
@@ -246,9 +246,9 @@
     <string name="feeds_block_commenter">%1$s blockieren</string>
     <string name="feeds_report_commenter">%1$s melden</string>
     <string name="feeds_mute_commenter_title">%1$s stummschalten?</string>
-    <string name="feeds_mute_commenter_message">Sie können dir weiterhin folgen, aber nichts mehr, was sie senden, erreicht dich.</string>
+    <string name="feeds_mute_commenter_message">Die Person kann Ihnen weiterhin folgen, aber nichts mehr, was sie sendet, erreicht Sie.</string>
     <string name="feeds_block_commenter_title">%1$s blockieren?</string>
-    <string name="feeds_block_commenter_message">Sie folgen dir nicht mehr, und nichts mehr, was sie senden, erreicht dich.</string>
+    <string name="feeds_block_commenter_message">Die Person folgt Ihnen nicht mehr, und nichts mehr, was sie sendet, erreicht Sie.</string>
     <string name="feeds_report_commenter_title">%1$s melden?</string>
     <string name="feeds_report_commenter_message">Die Meldung geht mit diesem Kommentar an die Moderatoren ihres eigenen Servers.</string>
     <string name="feeds_commenter_muted">Stummgeschaltet</string>
@@ -320,7 +320,7 @@
     <string name="feeds_follow_named">%1$s folgen</string>
     <string name="feeds_following">Gefolgt</string>
     <string name="feeds_community">Gemeinschaft</string>
-    <string name="feeds_people_you_know">Leute, die du kennst</string>
+    <string name="feeds_people_you_know">Leute, die Sie kennen</string>
     <string name="feeds_visibility_unlisted">Nicht gelistet</string>
     <plurals name="feeds_poll_votes">
         <item quantity="one">%s Stimme</item>
@@ -381,8 +381,8 @@
         <item quantity="other">%s bisher hinzugefügt</item>
     </plurals>
     <plurals name="feeds_copies_delete_message">
-        <item quantity="one">Der Feed hat dort %s Beitrag veröffentlicht. Er bleibt bestehen, sofern du ihn nicht löschst.</item>
-        <item quantity="other">Der Feed hat dort %s Beiträge veröffentlicht. Sie bleiben bestehen, sofern du sie nicht löschst.</item>
+        <item quantity="one">Der Feed hat dort %s Beitrag veröffentlicht. Er bleibt bestehen, sofern Sie ihn nicht löschen.</item>
+        <item quantity="other">Der Feed hat dort %s Beiträge veröffentlicht. Die Beiträge bleiben bestehen, sofern Sie sie nicht löschen.</item>
     </plurals>
     <plurals name="feeds_import_sources_more">
         <item quantity="one">Bisher %s Quelle hinzugefügt; der Rest folgt</item>

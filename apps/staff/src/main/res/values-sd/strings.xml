@@ -33,7 +33,7 @@
     <string name="staff_accounts_unbanned_toast">اڪائونٽ تان پابندي هٽائي وئي</string>
     <string name="staff_accounts_unnamed">بي نام</string>
     <string name="staff_accounts_unsuspend">معطلي ھٽايو</string>
-    <string name="staff_accounts_unsuspended_toast">اڪائونٽ بحال ڪيو ويو</string>
+    <string name="staff_accounts_unsuspended_toast">اڪائونٽ جي معطلي ھٽائي وئي</string>
     <string name="staff_accounts_verification_level">L%1$s</string>
     <string name="staff_appeals_cancel">منسوخ ڪريو</string>
     <string name="staff_appeals_decide">فيصلو ڪريو</string>

@@ -5,7 +5,7 @@
     <string name="launcher_staff">Mochi-personale</string>
     <string name="staff_accounts_action_ban_title">Bortvis konto</string>
     <string name="staff_accounts_action_suspend_title">Suspender konto</string>
-    <string name="staff_accounts_action_unban_title">Ophæv forbud</string>
+    <string name="staff_accounts_action_unban_title">Ophæv bortvisning</string>
     <string name="staff_accounts_action_unsuspend_title">Ophæv suspension</string>
     <string name="staff_accounts_any_seller">Alle</string>
     <string name="staff_accounts_any_status">Alle</string>
@@ -32,11 +32,11 @@
     <string name="staff_accounts_submitting">Sender…</string>
     <string name="staff_accounts_suspend">Suspendér</string>
     <string name="staff_accounts_suspended_toast">Konto suspenderet</string>
-    <string name="staff_accounts_unban">Ophæv ban</string>
-    <string name="staff_accounts_unbanned_toast">Konto genaktiveret</string>
+    <string name="staff_accounts_unban">Ophæv bortvisning</string>
+    <string name="staff_accounts_unbanned_toast">Bortvisning af konto ophævet</string>
     <string name="staff_accounts_unnamed">Unavngivet</string>
     <string name="staff_accounts_unsuspend">Ophæv suspendering</string>
-    <string name="staff_accounts_unsuspended_toast">Konto genoptaget</string>
+    <string name="staff_accounts_unsuspended_toast">Suspendering af konto ophævet</string>
     <string name="staff_accounts_verification_level">L%1$s</string>
     <string name="staff_appeals_cancel">Annuller</string>
     <string name="staff_appeals_decide">Afgør</string>
@@ -58,7 +58,7 @@
     <string name="staff_audit_action_account_stripe_onboarded">Stripe onboardet</string>
     <string name="staff_audit_action_account_stripe_restricted">Stripe begrænset</string>
     <string name="staff_audit_action_account_suspended">Suspenderet som sælger</string>
-    <string name="staff_audit_action_account_unbanned">Ban ophævet</string>
+    <string name="staff_audit_action_account_unbanned">Bortvisning ophævet</string>
     <string name="staff_audit_action_account_unsuspended">Suspendering ophævet</string>
     <string name="staff_audit_action_auction_bid_placed">Bud afgivet</string>
     <string name="staff_audit_action_auction_cancelled">Auktion annulleret</string>
@@ -107,7 +107,7 @@
     <string name="staff_audit_action_subscription_activated">Abonnement aktiveret</string>
     <string name="staff_audit_action_subscription_active">Returneret til aktiv</string>
     <string name="staff_audit_action_subscription_cancel_scheduled">Annullering planlagt</string>
-    <string name="staff_audit_action_subscription_cancelled">Annulleret</string>
+    <string name="staff_audit_action_subscription_cancelled">Opsagt</string>
     <string name="staff_audit_action_subscription_chargeback">Tilbageførsel modtaget</string>
     <string name="staff_audit_action_subscription_chargeback_lost">Tilbageførsel taget til følge</string>
     <string name="staff_audit_action_subscription_chargeback_won">Tilbageførsel afvist</string>

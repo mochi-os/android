@@ -52,7 +52,7 @@
     <string name="market_checkout_address_heading">Adreça d\'enviament</string>
     <string name="market_checkout_address_line1">Línia d\'adreça 1</string>
     <string name="market_checkout_address_line2">Línia d\'adreça 2</string>
-    <string name="market_checkout_address_name">Nom</string>
+    <string name="market_checkout_address_name">Nom complet</string>
     <string name="market_checkout_address_postcode">Codi postal</string>
     <string name="market_checkout_address_region">Regió</string>
     <string name="market_checkout_delivery_download">Descàrrega</string>
@@ -296,7 +296,7 @@
     <string name="market_sidebar_subscribers">Subscriptors</string>
     <string name="market_sidebar_subscriptions">Subscripcions</string>
     <string name="market_status_active">Actiu</string>
-    <string name="market_status_cancelled">Cancel·lat</string>
+    <string name="market_status_cancelled">Cancel·lada</string>
     <string name="market_status_completed">Completat</string>
     <string name="market_status_delivered">Lliurat</string>
     <string name="market_status_disputed">Disputat</string>
@@ -553,8 +553,8 @@
     <string name="market_audit_account_stripe_onboarded">Incorporació a Stripe completada</string>
     <string name="market_audit_account_stripe_restricted">Stripe restringit</string>
     <string name="market_audit_account_suspended">Suspès com a venedor</string>
-    <string name="market_audit_account_unbanned">Desbloquejat</string>
-    <string name="market_audit_account_unsuspended">Reactivat</string>
+    <string name="market_audit_account_unbanned">Veto aixecat</string>
+    <string name="market_audit_account_unsuspended">Suspensió aixecada</string>
     <string name="market_audit_auction_bid_placed">Puja realitzada</string>
     <string name="market_audit_auction_created">Subhasta creada</string>
     <string name="market_audit_auction_ended_sold">Subhasta venuda</string>
@@ -593,7 +593,7 @@
     <string name="market_audit_review_revealed">Ressenya revelada</string>
     <string name="market_audit_subscription_activated">Subscripció activada</string>
     <string name="market_audit_subscription_cancel_scheduled">Cancel·lació programada</string>
-    <string name="market_audit_subscription_cancelled">Cancel·lat</string>
+    <string name="market_audit_subscription_cancelled">Cancel·lada</string>
     <string name="market_audit_subscription_chargeback">Reclamació de càrrec rebuda</string>
     <string name="market_audit_subscription_chargeback_lost">Reclamació de càrrec estimada</string>
     <string name="market_audit_subscription_chargeback_won">Reclamació de càrrec desestimada</string>

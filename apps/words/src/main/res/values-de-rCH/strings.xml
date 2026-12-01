@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="words_detail_label_you">Du</string>
-
     <string name="words_channel_name">Words-Benachrichtigungen</string>
     <string name="words_channel_description">Benachrichtigungen über Words-Züge, Buchstabentausch und Spielergebnisse.</string>
     <string name="words_sidebar_empty">Noch keine Spiele.</string>
@@ -17,7 +15,6 @@
     <string name="words_detail_action_more">Spielaktionen</string>
     <string name="words_detail_recall">Zurücknehmen</string>
     <string name="words_detail_submit">Bestätigen</string>
-    <string name="words_detail_resign_message">Möchten Sie wirklich aufgeben?</string>
     <string name="words_detail_chat_you_played">Sie haben %1$s gelegt</string>
     <string name="words_detail_chat_player_played">%1$s hat %2$s gelegt</string>
 

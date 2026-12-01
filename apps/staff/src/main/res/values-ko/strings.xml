@@ -107,7 +107,7 @@
     <string name="staff_audit_action_subscription_activated">구독이 활성화되었어요</string>
     <string name="staff_audit_action_subscription_active">활성으로 복귀했어요</string>
     <string name="staff_audit_action_subscription_cancel_scheduled">취소가 예약되었어요</string>
-    <string name="staff_audit_action_subscription_cancelled">취소됨</string>
+    <string name="staff_audit_action_subscription_cancelled">해지됨</string>
     <string name="staff_audit_action_subscription_chargeback">차지백을 받았어요</string>
     <string name="staff_audit_action_subscription_chargeback_lost">차지백이 인정되었어요</string>
     <string name="staff_audit_action_subscription_chargeback_won">차지백이 기각되었어요</string>

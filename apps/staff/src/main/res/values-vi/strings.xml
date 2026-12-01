@@ -5,7 +5,7 @@
     <string name="launcher_staff">Nhân viên Mochi</string>
     <string name="staff_accounts_action_ban_title">Cấm tài khoản</string>
     <string name="staff_accounts_action_suspend_title">Đình chỉ tài khoản</string>
-    <string name="staff_accounts_action_unban_title">Bỏ chặn</string>
+    <string name="staff_accounts_action_unban_title">Bỏ cấm</string>
     <string name="staff_accounts_action_unsuspend_title">Bỏ đình chỉ</string>
     <string name="staff_accounts_any_seller">Tất cả</string>
     <string name="staff_accounts_any_status">Tất cả</string>

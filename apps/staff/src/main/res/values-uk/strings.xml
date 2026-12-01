@@ -5,7 +5,7 @@
     <string name="launcher_staff">Персонал Mochi</string>
     <string name="staff_accounts_action_ban_title">Заблокувати обліковий запис</string>
     <string name="staff_accounts_action_suspend_title">Відсторонити обліковий запис</string>
-    <string name="staff_accounts_action_unban_title">Зняти бан</string>
+    <string name="staff_accounts_action_unban_title">Зняти блокування</string>
     <string name="staff_accounts_action_unsuspend_title">Зняти відсторонення</string>
     <string name="staff_accounts_any_seller">Усі</string>
     <string name="staff_accounts_any_status">Усі</string>

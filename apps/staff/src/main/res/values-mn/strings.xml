@@ -5,7 +5,7 @@
     <string name="launcher_staff">Mochi ажилтан</string>
     <string name="staff_accounts_action_ban_title">Бүртгэлд хориг тавих</string>
     <string name="staff_accounts_action_suspend_title">Дансыг түдгэлзүүлэх</string>
-    <string name="staff_accounts_action_unban_title">Хорио цуцлах</string>
+    <string name="staff_accounts_action_unban_title">Хоригийг цуцлах</string>
     <string name="staff_accounts_action_unsuspend_title">Түдгэлзүүлэлтийг арилгах</string>
     <string name="staff_accounts_any_seller">Бүгд</string>
     <string name="staff_accounts_any_status">Бүгд</string>
@@ -33,7 +33,7 @@
     <string name="staff_accounts_suspend">Түдгэлзүүлэх</string>
     <string name="staff_accounts_suspended_toast">Бүртгэлийг түдгэлзүүлсэн</string>
     <string name="staff_accounts_unban">Хоригоос гаргах</string>
-    <string name="staff_accounts_unbanned_toast">Бүртгэлийн хорио цуцлагдсан</string>
+    <string name="staff_accounts_unbanned_toast">Бүртгэлийн хориг цуцлагдсан</string>
     <string name="staff_accounts_unnamed">Нэргүй</string>
     <string name="staff_accounts_unsuspend">Түдгэлзүүлэлтийг арилгах</string>
     <string name="staff_accounts_unsuspended_toast">Бүртгэлийн түдгэлзүүлэлтийг арилгалаа</string>

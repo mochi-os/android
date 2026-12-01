@@ -54,7 +54,7 @@
     <string name="staff_audit_action_account_stripe_onboarded">An shigar da Stripe</string>
     <string name="staff_audit_action_account_stripe_restricted">An iyakance Stripe</string>
     <string name="staff_audit_action_account_suspended">An dakatar a matsayin mai sayarwa</string>
-    <string name="staff_audit_action_account_unbanned">An sake bayar da dama</string>
+    <string name="staff_audit_action_account_unbanned">An ɗage hani</string>
     <string name="staff_audit_action_account_unsuspended">An cire dakatarwa</string>
     <string name="staff_audit_action_auction_bid_placed">An sanya bid</string>
     <string name="staff_audit_action_auction_created">An ƙirƙiri auction</string>

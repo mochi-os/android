@@ -5,7 +5,7 @@
     <string name="launcher_staff">Personel Mochi</string>
     <string name="staff_accounts_action_ban_title">Zbanuj konto</string>
     <string name="staff_accounts_action_suspend_title">Zawieś konto</string>
-    <string name="staff_accounts_action_unban_title">Cofnij ban</string>
+    <string name="staff_accounts_action_unban_title">Cofnij bana</string>
     <string name="staff_accounts_action_unsuspend_title">Cofnij zawieszenie</string>
     <string name="staff_accounts_any_seller">Wszystko</string>
     <string name="staff_accounts_any_status">Wszystko</string>
@@ -32,7 +32,7 @@
     <string name="staff_accounts_submitting">Wysyłanie…</string>
     <string name="staff_accounts_suspend">Zawieś</string>
     <string name="staff_accounts_suspended_toast">Konto zawieszone</string>
-    <string name="staff_accounts_unban">Cofnij blokadę</string>
+    <string name="staff_accounts_unban">Cofnij bana</string>
     <string name="staff_accounts_unbanned_toast">Konto odbanowane</string>
     <string name="staff_accounts_unnamed">Bez nazwy</string>
     <string name="staff_accounts_unsuspend">Cofnij zawieszenie</string>
@@ -58,7 +58,7 @@
     <string name="staff_audit_action_account_stripe_onboarded">Stripe skonfigurowane</string>
     <string name="staff_audit_action_account_stripe_restricted">Stripe ograniczone</string>
     <string name="staff_audit_action_account_suspended">Zawieszono jako sprzedającego</string>
-    <string name="staff_audit_action_account_unbanned">Blokada cofnięta</string>
+    <string name="staff_audit_action_account_unbanned">Ban cofnięty</string>
     <string name="staff_audit_action_account_unsuspended">Zawieszenie cofnięte</string>
     <string name="staff_audit_action_auction_bid_placed">Oferta złożona</string>
     <string name="staff_audit_action_auction_cancelled">Aukcja anulowana</string>
@@ -107,7 +107,7 @@
     <string name="staff_audit_action_subscription_activated">Subskrypcja aktywowana</string>
     <string name="staff_audit_action_subscription_active">Przywrócono do aktywnych</string>
     <string name="staff_audit_action_subscription_cancel_scheduled">Anulowanie zaplanowane</string>
-    <string name="staff_audit_action_subscription_cancelled">Anulowane</string>
+    <string name="staff_audit_action_subscription_cancelled">Anulowana</string>
     <string name="staff_audit_action_subscription_chargeback">Chargeback otrzymany</string>
     <string name="staff_audit_action_subscription_chargeback_lost">Chargeback utrzymany</string>
     <string name="staff_audit_action_subscription_chargeback_won">Chargeback odrzucony</string>

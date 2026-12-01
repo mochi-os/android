@@ -5,7 +5,7 @@
     <string name="launcher_staff">Mochi қызметкерлері</string>
     <string name="staff_accounts_action_ban_title">Тіркелгіге тыйым салу</string>
     <string name="staff_accounts_action_suspend_title">Есептік жазбаны тоқтату</string>
-    <string name="staff_accounts_action_unban_title">Бұғаттан шығару</string>
+    <string name="staff_accounts_action_unban_title">Тыйымды алып тастау</string>
     <string name="staff_accounts_action_unsuspend_title">Тоқтатудан шығару</string>
     <string name="staff_accounts_any_seller">Барлығы</string>
     <string name="staff_accounts_any_status">Барлығы</string>
@@ -32,11 +32,11 @@
     <string name="staff_accounts_submitting">Жіберілуде…</string>
     <string name="staff_accounts_suspend">Тоқтату</string>
     <string name="staff_accounts_suspended_toast">Тіркелгі тоқтатылды</string>
-    <string name="staff_accounts_unban">Бұғаттаудан босату</string>
+    <string name="staff_accounts_unban">Тыйымды алу</string>
     <string name="staff_accounts_unbanned_toast">Тіркелгіден тыйым алынды</string>
     <string name="staff_accounts_unnamed">Атаусыз</string>
     <string name="staff_accounts_unsuspend">Тоқтатудан босату</string>
-    <string name="staff_accounts_unsuspended_toast">Тіркелгі қалпына келтірілді</string>
+    <string name="staff_accounts_unsuspended_toast">Тіркелгі тоқтатудан босатылды</string>
     <string name="staff_accounts_verification_level">L%1$s</string>
     <string name="staff_appeals_cancel">Болдырмау</string>
     <string name="staff_appeals_decide">Шешу</string>
@@ -58,7 +58,7 @@
     <string name="staff_audit_action_account_stripe_onboarded">Stripe енгізілді</string>
     <string name="staff_audit_action_account_stripe_restricted">Stripe шектелген</string>
     <string name="staff_audit_action_account_suspended">Сатушы ретінде тоқтатылды</string>
-    <string name="staff_audit_action_account_unbanned">Бұғаттаудан босатылды</string>
+    <string name="staff_audit_action_account_unbanned">Тыйым алынды</string>
     <string name="staff_audit_action_account_unsuspended">Тоқтатудан босатылды</string>
     <string name="staff_audit_action_auction_bid_placed">Ставка қойылды</string>
     <string name="staff_audit_action_auction_cancelled">Аукцион болдырылмады</string>

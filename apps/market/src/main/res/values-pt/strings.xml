@@ -37,11 +37,11 @@
     <string name="market_chargeback_reason_check_returned">Cheque devolvido</string>
     <string name="market_chargeback_reason_credit_not_processed">Crédito não processado</string>
     <string name="market_chargeback_reason_customer_initiated">Iniciado pelo cliente</string>
-    <string name="market_chargeback_reason_debit_not_authorized">Débito não autorizado</string>
+    <string name="market_chargeback_reason_debit_not_authorized">Débito não permitido</string>
     <string name="market_chargeback_reason_duplicate">Cobrança duplicada</string>
     <string name="market_chargeback_reason_fraudulent">Fraudulento</string>
     <string name="market_chargeback_reason_general">Geral</string>
-    <string name="market_chargeback_reason_incorrect_account_details">Detalhes da conta incorretos</string>
+    <string name="market_chargeback_reason_incorrect_account_details">Dados de conta incorretos</string>
     <string name="market_chargeback_reason_insufficient_funds">Fundos insuficientes</string>
     <string name="market_chargeback_reason_product_not_received">Produto não recebido</string>
     <string name="market_chargeback_reason_product_unacceptable">Produto inaceitável</string>
@@ -52,7 +52,7 @@
     <string name="market_checkout_address_heading">Endereço de envio</string>
     <string name="market_checkout_address_line1">Linha de endereço 1</string>
     <string name="market_checkout_address_line2">Linha de endereço 2</string>
-    <string name="market_checkout_address_name">Nome</string>
+    <string name="market_checkout_address_name">Nome completo</string>
     <string name="market_checkout_address_postcode">Código postal</string>
     <string name="market_checkout_address_region">Região</string>
     <string name="market_checkout_delivery_download">Transferência</string>
@@ -296,7 +296,7 @@
     <string name="market_sidebar_subscribers">Subscritores</string>
     <string name="market_sidebar_subscriptions">Subscrições</string>
     <string name="market_status_active">Ativo</string>
-    <string name="market_status_cancelled">Cancelado</string>
+    <string name="market_status_cancelled">Cancelada</string>
     <string name="market_status_completed">Concluído</string>
     <string name="market_status_delivered">Entregue</string>
     <string name="market_status_disputed">Em disputa</string>
@@ -475,7 +475,7 @@
     <string name="market_subscribers_empty_title">Nenhum assinante ainda</string>
     <string name="market_subscribers_title">Meus assinantes</string>
     <string name="market_subscriptions_actions_label">Ações de assinatura</string>
-    <string name="market_subscriptions_cancels_on">Cancela em %1$s</string>
+    <string name="market_subscriptions_cancels_on">Cancela a %1$s</string>
     <string name="market_warnings_title">Avisos</string>
 
     <string name="market_account_address_title">Morada de envio predefinida</string>
@@ -553,7 +553,7 @@
     <string name="market_audit_account_stripe_onboarded">Stripe integrado</string>
     <string name="market_audit_account_stripe_restricted">Stripe restrito</string>
     <string name="market_audit_account_suspended">Suspenso como vendedor</string>
-    <string name="market_audit_account_unbanned">Desbloqueado</string>
+    <string name="market_audit_account_unbanned">Banimento levantado</string>
     <string name="market_audit_account_unsuspended">Suspensão anulada</string>
     <string name="market_audit_auction_bid_placed">Licitação efetuada</string>
     <string name="market_audit_auction_created">Leilão criado</string>
@@ -593,7 +593,7 @@
     <string name="market_audit_review_revealed">Avaliação revelada</string>
     <string name="market_audit_subscription_activated">Subscrição ativada</string>
     <string name="market_audit_subscription_cancel_scheduled">Cancelamento agendado</string>
-    <string name="market_audit_subscription_cancelled">Cancelado</string>
+    <string name="market_audit_subscription_cancelled">Cancelada</string>
     <string name="market_audit_subscription_chargeback">Estorno recebido</string>
     <string name="market_audit_subscription_chargeback_lost">Estorno deferido</string>
     <string name="market_audit_subscription_chargeback_won">Estorno indeferido</string>
@@ -691,7 +691,7 @@
     <string name="market_region_world">Todo o mundo</string>
     <string name="market_audit_order_staff_read">Visto pela equipa</string>
     <string name="market_audit_other">Outra atividade</string>
-    <string name="market_audit_order_refund_failed">O reembolso falhou</string>
+    <string name="market_audit_order_refund_failed">Falha no reembolso</string>
     <string name="market_bid_dialog_instant_confirm">Comprar agora</string>
     <string name="market_dispute_withdrawn_by_buyer">Retirada pelo comprador</string>
     <string name="market_profile_listings_section">Anúncios</string>
@@ -699,7 +699,7 @@
     <string name="market_bid_dialog_instant_body">A sua licitação atinge o preço de compra imediata, por isso compra o artigo agora por %1$s. Depois tem 96 horas para pagar.</string>
     <string name="market_editor_asset_too_large">%1$s é demasiado grande. Um ficheiro pode ter no máximo %2$s.</string>
     <string name="market_purchase_dispute_withdraw">Retirar disputa</string>
-    <string name="market_purchase_dispute_withdraw_title">Retirar disputa?</string>
+    <string name="market_purchase_dispute_withdraw_title">Retirar a disputa?</string>
     <string name="market_purchase_dispute_withdraw_body">A disputa é encerrada para o vendedor e a encomenda volta ao estado anterior.</string>
     <string name="market_purchase_dispute_withdrawn">Disputa retirada</string>
     <string name="market_subscriptions_action_update_payment">Atualizar método de pagamento</string>
@@ -722,14 +722,14 @@
     <string name="market_audit_reason_unreachable">Conta Stripe inacessível</string>
     <string name="market_audit_refund_of">de %1$s</string>
     <string name="market_audit_report_ban">Conta banida</string>
-    <string name="market_audit_report_dismiss">Dispensada</string>
+    <string name="market_audit_report_dismiss">Dispensado</string>
     <string name="market_audit_via_automatic">Concluído automaticamente</string>
     <string name="market_audit_via_instant">Compra imediata</string>
-    <string name="market_audit_via_reconciled">Reembolso confirmado pelo Stripe</string>
+    <string name="market_audit_via_reconciled">Reembolso confirmado pela Stripe</string>
     <string name="market_audit_via_refund">Resolvido com um reembolso</string>
     <string name="market_audit_via_seller">Reembolsado pelo vendedor</string>
     <string name="market_audit_via_staff">Reembolsado pela equipa</string>
-    <string name="market_audit_via_stripe">Reembolso feito no Stripe</string>
+    <string name="market_audit_via_stripe">Reembolso feito na Stripe</string>
     <string name="market_audit_moderation">moderação: %1$s</string>
     <string name="market_audit_moderation_review">Em revisão</string>
     <string name="market_audit_report_warn">Vendedor avisado</string>

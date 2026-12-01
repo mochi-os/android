@@ -52,7 +52,7 @@
     <string name="market_checkout_address_heading">عنوان الشحن</string>
     <string name="market_checkout_address_line1">العنوان السطر 1</string>
     <string name="market_checkout_address_line2">العنوان السطر 2</string>
-    <string name="market_checkout_address_name">الاسم</string>
+    <string name="market_checkout_address_name">الاسم الكامل</string>
     <string name="market_checkout_address_postcode">الرمز البريدي</string>
     <string name="market_checkout_address_region">المنطقة</string>
     <string name="market_checkout_delivery_download">تنزيل</string>

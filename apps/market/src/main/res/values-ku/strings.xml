@@ -59,7 +59,7 @@
     <string name="market_checkout_address_heading">Navnîşana şandinê</string>
     <string name="market_checkout_address_line1">Rêza navnîşan 1</string>
     <string name="market_checkout_address_line2">Rêza navnîşan 2</string>
-    <string name="market_checkout_address_name">Nav</string>
+    <string name="market_checkout_address_name">Navê tevahî</string>
     <string name="market_checkout_address_postcode">Koda postê</string>
     <string name="market_checkout_address_region">Herêm</string>
     <string name="market_checkout_delivery_download">Daxistin</string>
@@ -553,7 +553,7 @@
     <string name="market_audit_account_stripe_onboarded">Stripe ji nû ve hat sazkirin</string>
     <string name="market_audit_account_stripe_restricted">Stripe sînordar e</string>
     <string name="market_audit_account_suspended">Wek firoşker hat sekinandin</string>
-    <string name="market_audit_account_unbanned">Qedexe hat rakirin</string>
+    <string name="market_audit_account_unbanned">Astengkirin hat rakirin</string>
     <string name="market_audit_account_unsuspended">Sekinandin hat rakirin</string>
     <string name="market_audit_auction_bid_placed">Pêşkêş hat danîn</string>
     <string name="market_audit_auction_created">Mezad hat çêkirin</string>

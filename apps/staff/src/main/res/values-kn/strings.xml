@@ -30,7 +30,7 @@
     <string name="staff_accounts_submitting">ಸಲ್ಲಿಸಲಾಗುತ್ತಿದೆ…</string>
     <string name="staff_accounts_suspend">ಅಮಾನತುಗೊಳಿಸಿ</string>
     <string name="staff_accounts_suspended_toast">ಖಾತೆಯನ್ನು ಅಮಾನತುಗೊಳಿಸಲಾಗಿದೆ</string>
-    <string name="staff_accounts_unban">ಬ್ಯಾನ್ ತೆಗೆಯಿರಿ</string>
+    <string name="staff_accounts_unban">ನಿಷೇಧ ತೆಗೆಯಿರಿ</string>
     <string name="staff_accounts_unbanned_toast">ಖಾತೆಯ ನಿಷೇಧ ತೆಗೆದುಹಾಕಲಾಗಿದೆ</string>
     <string name="staff_accounts_unnamed">ಹೆಸರಿಲ್ಲದ</string>
     <string name="staff_accounts_unsuspend">ಅಮಾನತು ತೆಗೆಯಿರಿ</string>
@@ -55,7 +55,7 @@
     <string name="staff_audit_action_account_stripe_onboarded">Stripe ಆನ್‌ಬೋರ್ಡ್ ಮಾಡಲಾಗಿದೆ</string>
     <string name="staff_audit_action_account_stripe_restricted">Stripe ನಿರ್ಬಂಧಿತವಾಗಿದೆ</string>
     <string name="staff_audit_action_account_suspended">ಮಾರಾಟಗಾರನಾಗಿ ಅಮಾನತುಗೊಳಿಸಲಾಗಿದೆ</string>
-    <string name="staff_audit_action_account_unbanned">ಬ್ಯಾನ್ ತೆಗೆಯಲಾಗಿದೆ</string>
+    <string name="staff_audit_action_account_unbanned">ನಿಷೇಧ ತೆಗೆಯಲಾಗಿದೆ</string>
     <string name="staff_audit_action_account_unsuspended">ಅಮಾನತು ತೆಗೆಯಲಾಗಿದೆ</string>
     <string name="staff_audit_action_auction_bid_placed">ಬಿಡ್ ಇಡಲಾಗಿದೆ</string>
     <string name="staff_audit_action_auction_created">ಹರಾಜು ರಚಿಸಲಾಗಿದೆ</string>

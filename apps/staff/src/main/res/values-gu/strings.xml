@@ -30,11 +30,11 @@
     <string name="staff_accounts_submitting">મોકલી રહ્યું છે…</string>
     <string name="staff_accounts_suspend">સસ્પેન્ડ કરો</string>
     <string name="staff_accounts_suspended_toast">ખાતું સસ્પેન્ડ કર્યું</string>
-    <string name="staff_accounts_unban">અનબેન કરો</string>
+    <string name="staff_accounts_unban">પ્રતિબંધ દૂર કરો</string>
     <string name="staff_accounts_unbanned_toast">ખાતાનો પ્રતિબંધ દૂર કર્યો</string>
     <string name="staff_accounts_unnamed">નામ વગરનું</string>
     <string name="staff_accounts_unsuspend">સસ્પેન્શન દૂર કરો</string>
-    <string name="staff_accounts_unsuspended_toast">ખાતું પુનઃચાલુ કર્યું</string>
+    <string name="staff_accounts_unsuspended_toast">ખાતાનું સસ્પેન્શન દૂર કર્યું</string>
     <string name="staff_accounts_verification_level">L%1$s</string>
     <string name="staff_appeals_cancel">રદ કરો</string>
     <string name="staff_appeals_decide">નિર્ણય કરો</string>
@@ -55,7 +55,7 @@
     <string name="staff_audit_action_account_stripe_onboarded">Stripe ઑનબોર્ડ થયું</string>
     <string name="staff_audit_action_account_stripe_restricted">Stripe પ્રતિબંધિત</string>
     <string name="staff_audit_action_account_suspended">વિક્રેતા તરીકે સસ્પેન્ડ કર્યા</string>
-    <string name="staff_audit_action_account_unbanned">અનબેન કર્યું</string>
+    <string name="staff_audit_action_account_unbanned">પ્રતિબંધ દૂર કર્યો</string>
     <string name="staff_audit_action_account_unsuspended">સસ્પેન્શન દૂર કર્યું</string>
     <string name="staff_audit_action_auction_bid_placed">બોલી મૂકી</string>
     <string name="staff_audit_action_auction_created">હરાજી બનાવી</string>

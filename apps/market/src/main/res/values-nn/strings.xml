@@ -50,7 +50,7 @@
     <string name="market_checkout_address_heading">Fraktadresse</string>
     <string name="market_checkout_address_line1">Adresselinje 1</string>
     <string name="market_checkout_address_line2">Adresselinje 2</string>
-    <string name="market_checkout_address_name">Namn</string>
+    <string name="market_checkout_address_name">Fullt namn</string>
     <string name="market_checkout_address_postcode">Postnummer</string>
     <string name="market_checkout_address_region">Region</string>
     <string name="market_checkout_delivery_download">Nedlasting</string>
@@ -555,7 +555,7 @@
     <string name="market_audit_account_stripe_onboarded">Stripe ferdig sett opp</string>
     <string name="market_audit_account_stripe_restricted">Stripe avgrensa</string>
     <string name="market_audit_account_suspended">Suspendert som seljar</string>
-    <string name="market_audit_account_unbanned">Bann oppheva</string>
+    <string name="market_audit_account_unbanned">Utestenging oppheva</string>
     <string name="market_audit_account_unsuspended">Suspensjon oppheva</string>
     <string name="market_audit_auction_bid_placed">Bod lagt inn</string>
     <string name="market_audit_auction_created">Auksjon oppretta</string>
@@ -595,7 +595,7 @@
     <string name="market_audit_review_revealed">Vurdering avslørt</string>
     <string name="market_audit_subscription_activated">Abonnement aktivert</string>
     <string name="market_audit_subscription_cancel_scheduled">Oppseiing planlagd</string>
-    <string name="market_audit_subscription_cancelled">Avbroten</string>
+    <string name="market_audit_subscription_cancelled">Sagd opp</string>
     <string name="market_audit_subscription_chargeback">Tilbakeføring motteken</string>
     <string name="market_audit_subscription_chargeback_lost">Tilbakeføring teken til fylgje</string>
     <string name="market_audit_subscription_chargeback_won">Tilbakeføring avvist</string>

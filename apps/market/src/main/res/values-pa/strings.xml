@@ -59,7 +59,7 @@
     <string name="market_checkout_address_heading">ਸ਼ਿਪਿੰਗ ਪਤਾ</string>
     <string name="market_checkout_address_line1">ਪਤਾ ਲਾਈਨ 1</string>
     <string name="market_checkout_address_line2">ਪਤਾ ਲਾਈਨ 2</string>
-    <string name="market_checkout_address_name">ਨਾਮ</string>
+    <string name="market_checkout_address_name">ਪੂਰਾ ਨਾਮ</string>
     <string name="market_checkout_address_postcode">ਪੋਸਟਕੋਡ</string>
     <string name="market_checkout_address_region">ਖੇਤਰ</string>
     <string name="market_checkout_delivery_download">ਡਾਊਨਲੋਡ</string>
@@ -593,7 +593,7 @@
     <string name="market_audit_review_revealed">ਸਮੀਖਿਆ ਪ੍ਰਗਟ ਕੀਤੀ ਗਈ</string>
     <string name="market_audit_subscription_activated">ਮੈਂਬਰਸ਼ਿਪ ਸਰਗਰਮ ਕੀਤੀ ਗਈ</string>
     <string name="market_audit_subscription_cancel_scheduled">ਰੱਦ ਕਰਨਾ ਅਨੁਸੂਚਿਤ</string>
-    <string name="market_audit_subscription_cancelled">ਰੱਦ ਕੀਤਾ ਗਿਆ</string>
+    <string name="market_audit_subscription_cancelled">ਰੱਦ ਕੀਤੀ ਗਈ</string>
     <string name="market_audit_subscription_chargeback">ਚਾਰਜਬੈਕ ਪ੍ਰਾਪਤ</string>
     <string name="market_audit_subscription_chargeback_lost">ਚਾਰਜਬੈਕ ਬਰਕਰਾਰ</string>
     <string name="market_audit_subscription_chargeback_won">ਚਾਰਜਬੈਕ ਖਾਰਜ</string>

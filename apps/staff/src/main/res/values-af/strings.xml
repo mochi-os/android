@@ -33,10 +33,10 @@
     <string name="staff_accounts_suspend">Skort op</string>
     <string name="staff_accounts_suspended_toast">Rekening opgeskort</string>
     <string name="staff_accounts_unban">Hef verbod op</string>
-    <string name="staff_accounts_unbanned_toast">Rekening ontban</string>
+    <string name="staff_accounts_unbanned_toast">Rekeningverbod opgehef</string>
     <string name="staff_accounts_unnamed">Naamloos</string>
     <string name="staff_accounts_unsuspend">Hef opskorting op</string>
-    <string name="staff_accounts_unsuspended_toast">Rekening heringestel</string>
+    <string name="staff_accounts_unsuspended_toast">Opskorting van rekening opgehef</string>
     <string name="staff_accounts_verification_level">L%1$s</string>
     <string name="staff_appeals_cancel">Kanselleer</string>
     <string name="staff_appeals_decide">Besluit</string>

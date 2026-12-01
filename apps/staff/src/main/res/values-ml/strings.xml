@@ -4,7 +4,7 @@
     <string name="launcher_staff">Mochi സ്റ്റാഫ്</string>
     <string name="staff_accounts_action_ban_title">അക്കൗണ്ട് വിലക്കുക</string>
     <string name="staff_accounts_action_suspend_title">അക്കൗണ്ട് സസ്പെൻഡ് ചെയ്യുക</string>
-    <string name="staff_accounts_action_unban_title">നിരോധനം നീക്കം ചെയ്യുക</string>
+    <string name="staff_accounts_action_unban_title">വിലക്ക് നീക്കം ചെയ്യുക</string>
     <string name="staff_accounts_action_unsuspend_title">സസ്പെൻഷൻ നീക്കം ചെയ്യുക</string>
     <string name="staff_accounts_any_seller">എല്ലാം</string>
     <string name="staff_accounts_any_status">എല്ലാം</string>
@@ -30,7 +30,7 @@
     <string name="staff_accounts_submitting">സമർപ്പിക്കുന്നു…</string>
     <string name="staff_accounts_suspend">സസ്പെൻഡ് ചെയ്യുക</string>
     <string name="staff_accounts_suspended_toast">അക്കൗണ്ട് സസ്പെൻഡ് ചെയ്തു</string>
-    <string name="staff_accounts_unban">നിരോധനം നീക്കുക</string>
+    <string name="staff_accounts_unban">വിലക്ക് നീക്കുക</string>
     <string name="staff_accounts_unbanned_toast">അക്കൗണ്ടിന്റെ വിലക്ക് നീക്കി</string>
     <string name="staff_accounts_unnamed">പേരില്ലാത്തത്</string>
     <string name="staff_accounts_unsuspend">സസ്പെൻഷൻ നീക്കുക</string>
@@ -55,7 +55,7 @@
     <string name="staff_audit_action_account_stripe_onboarded">Stripe ഓൺബോർഡ് ചെയ്തു</string>
     <string name="staff_audit_action_account_stripe_restricted">Stripe നിയന്ത്രിച്ചു</string>
     <string name="staff_audit_action_account_suspended">വിൽപ്പനക്കാരനായി സസ്പെൻഡ് ചെയ്തു</string>
-    <string name="staff_audit_action_account_unbanned">നിരോധനം നീക്കി</string>
+    <string name="staff_audit_action_account_unbanned">വിലക്ക് നീക്കി</string>
     <string name="staff_audit_action_account_unsuspended">സസ്പെൻഷൻ നീക്കി</string>
     <string name="staff_audit_action_auction_bid_placed">ബിഡ് നൽകി</string>
     <string name="staff_audit_action_auction_created">ലേലം സൃഷ്ടിച്ചു</string>

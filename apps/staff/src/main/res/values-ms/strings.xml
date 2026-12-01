@@ -5,7 +5,7 @@
     <string name="launcher_staff">Kakitangan Mochi</string>
     <string name="staff_accounts_action_ban_title">Haramkan akaun</string>
     <string name="staff_accounts_action_suspend_title">Gantung akaun</string>
-    <string name="staff_accounts_action_unban_title">Buka sekatan</string>
+    <string name="staff_accounts_action_unban_title">Tarik balik pengharaman</string>
     <string name="staff_accounts_action_unsuspend_title">Buka penggantungan</string>
     <string name="staff_accounts_any_seller">Semua</string>
     <string name="staff_accounts_any_status">Semua</string>
@@ -32,8 +32,8 @@
     <string name="staff_accounts_submitting">Menghantar…</string>
     <string name="staff_accounts_suspend">Gantung</string>
     <string name="staff_accounts_suspended_toast">Akaun digantung</string>
-    <string name="staff_accounts_unban">Buka sekatan</string>
-    <string name="staff_accounts_unbanned_toast">Larangan akaun ditarik balik</string>
+    <string name="staff_accounts_unban">Tarik balik pengharaman</string>
+    <string name="staff_accounts_unbanned_toast">Pengharaman akaun ditarik balik</string>
     <string name="staff_accounts_unnamed">Tanpa nama</string>
     <string name="staff_accounts_unsuspend">Tamatkan gantungan</string>
     <string name="staff_accounts_unsuspended_toast">Akaun tidak lagi digantung</string>
@@ -58,7 +58,7 @@
     <string name="staff_audit_action_account_stripe_onboarded">Stripe didaftarkan</string>
     <string name="staff_audit_action_account_stripe_restricted">Stripe terhad</string>
     <string name="staff_audit_action_account_suspended">Digantung sebagai penjual</string>
-    <string name="staff_audit_action_account_unbanned">Sekatan dibuka</string>
+    <string name="staff_audit_action_account_unbanned">Pengharaman ditarik balik</string>
     <string name="staff_audit_action_account_unsuspended">Gantungan ditamatkan</string>
     <string name="staff_audit_action_auction_bid_placed">Bida diletakkan</string>
     <string name="staff_audit_action_auction_cancelled">Lelongan dibatalkan</string>

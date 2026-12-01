@@ -6,8 +6,6 @@
     <string name="market_bid_dialog_invalid_ceiling">Maximumbod moet minstens gelijk zijn aan je biedbedrag</string>
     <string name="market_bids_tab_all">Alle</string>
     <string name="market_chargeback_reason_credit_not_processed">Krediet niet verwerkt</string>
-    <string name="market_chargeback_reason_duplicate">Dubbele afboeking</string>
-    <string name="market_chargeback_reason_unrecognized">Niet-herkende afboeking</string>
     <string name="market_checkout_address_city">Stad</string>
     <string name="market_checkout_delivery_method">Leveringsmethode</string>
     <string name="market_checkout_subscribe_intro">U schrijft u in op</string>
@@ -27,7 +25,7 @@
     <string name="market_listing_detail_information_heading">Leveringsinformatie</string>
     <string name="market_listing_detail_report">Advertentie rapporteren</string>
     <string name="market_listings_action_relist">Opnieuw aanbieden</string>
-    <string name="market_listings_clear">Uit mijn zoekertjes verwijderen</string>
+    <string name="market_listings_clear">Wissen uit mijn advertenties</string>
     <string name="market_listings_filter_all">Alle</string>
     <string name="market_listings_relist_failed">Opnieuw plaatsen mislukt</string>
     <string name="market_purchase_delivery">Levering</string>
@@ -40,7 +38,7 @@
     <string name="market_purchase_review_your_review">Uw review</string>
     <string name="market_refund_body">Geef een reden op voor uw terugbetalingsverzoek.</string>
     <string name="market_refund_reason_other">Andere</string>
-    <string name="market_refund_reason_unauthorised">Niet geautoriseerd</string>
+    <string name="market_refund_reason_unauthorised">Betaling niet door mij gedaan</string>
     <string name="market_report_dialog_submit">Indienen</string>
     <string name="market_report_dialog_success">Rapport ingediend</string>
     <string name="market_report_dialog_title">Advertentie rapporteren</string>
@@ -77,7 +75,7 @@
     <string name="market_listings_search_placeholder">Zoek in uw advertenties</string>
     <string name="market_messages_inbox_empty_subtitle">Wanneer u een verkoper een bericht stuurt (of een koper u een bericht stuurt), verschijnt het gesprek hier.</string>
     <string name="market_profile_load_failed">Kon profiel niet laden</string>
-    <string name="market_purchase_dispute_chargeback_body">Uw bank heeft een terugboeking ingediend voor deze bestelling. Stripe handelt het geschil af met de verkoper; de uitkomst verschijnt hier zodra die bekend is.</string>
+    <string name="market_purchase_dispute_chargeback_body">Uw bank heeft een terugboeking ingediend voor deze bestelling. Stripe behandelt het geschil met de verkoper; de uitkomst verschijnt hier zodra die beslist is.</string>
     <string name="market_report_dialog_submitting">Bezig met indienen</string>
     <string name="market_reviews_empty_received_subtitle">Kopers en verkopers kunnen elkaar beoordelen na een voltooide bestelling.</string>
     <string name="market_reviews_empty_sent_subtitle">Open een voltooide bestelling om een beoordeling achter te laten.</string>
@@ -93,7 +91,7 @@
     <string name="market_stripe_onboarding_failed">Kon Stripe niet openen</string>
     <string name="market_stripe_onboarding_opening">Stripe wordt geopend…</string>
     <string name="market_subscribers_empty_subtitle">Abonnees op uw advertenties verschijnen hier.</string>
-    <string name="market_subscriptions_cancels_on">Geannuleerd op %1$s</string>
+    <string name="market_subscriptions_cancels_on">Wordt opgezegd op %1$s</string>
 
     <string name="market_account_seller_card_continue">Instellen voortzetten</string>
     <string name="market_seller_activating">Bezig met activeren…</string>
@@ -103,7 +101,6 @@
     <string name="market_listing_detail_seller_response">Reactie van verkoper</string>
     <string name="market_account_stripe_open_failed">Kon Stripe niet openen</string>
     <string name="market_editor_start_time_help">Laat leeg om te starten bij publiceren.</string>
-    <string name="market_audit_account_unbanned">Blokkering opgeheven</string>
     <string name="market_audit_auction_ended_unsold">Veiling beëindigd zonder verkoop</string>
     <string name="market_audit_auction_payment_overdue">Veilingbetaling te laat</string>
     <string name="market_audit_dispute_resolved_seller">Terugbetaling geweigerd</string>
@@ -121,7 +118,6 @@
     <string name="market_audit_subscription_cancel_scheduled">Annulering gepland</string>
     <string name="market_audit_subscription_chargeback_lost">Chargeback toegewezen</string>
     <string name="market_audit_subscription_past_due">Betaling vervallen</string>
-    <string name="market_listings_remove_listing">Zoekertje verwijderen</string>
     <string name="market_listings_remove_message">De advertentie wordt verborgen voor kopers. Dit kan niet ongedaan worden gemaakt, maar u kunt het later opnieuw als nieuw concept aanbieden.</string>
     <string name="market_messages_report">Dit gesprek rapporteren</string>
     <string name="market_report_conversation_title">Gesprek rapporteren</string>

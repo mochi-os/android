@@ -75,7 +75,7 @@
     <string name="market_checkout_address_heading">Жеткізу мекенжайы</string>
     <string name="market_checkout_address_line1">Мекенжай жолы 1</string>
     <string name="market_checkout_address_line2">Мекенжай жолы 2</string>
-    <string name="market_checkout_address_name">Аты</string>
+    <string name="market_checkout_address_name">Толық аты-жөні</string>
     <string name="market_checkout_address_postcode">Пошта индексі</string>
     <string name="market_checkout_address_region">Аймақ</string>
     <string name="market_checkout_browser_unavailable">Төлем бетін ашуға браузер жоқ</string>
@@ -552,7 +552,7 @@
     <string name="market_audit_account_stripe_onboarded">Stripe енгізілді</string>
     <string name="market_audit_account_stripe_restricted">Stripe шектелген</string>
     <string name="market_audit_account_suspended">Сатушы ретінде тоқтатылды</string>
-    <string name="market_audit_account_unbanned">Бұғаттаудан босатылды</string>
+    <string name="market_audit_account_unbanned">Тыйым алынды</string>
     <string name="market_audit_account_unsuspended">Тоқтатудан босатылды</string>
     <string name="market_audit_auction_bid_placed">Ставка қойылды</string>
     <string name="market_audit_auction_created">Аукцион құрылды</string>

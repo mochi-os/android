@@ -15,7 +15,7 @@
     <string name="go_color_black">Schwarz</string>
     <string name="go_color_white">Weiß</string>
     <string name="go_delete_confirm">Löschen</string>
-    <string name="go_delete_message">Diese Partie wird aus deiner Liste entfernt. Dies kann nicht rückgängig gemacht werden.</string>
+    <string name="go_delete_message">Diese Partie wird aus Ihrer Liste entfernt. Dies kann nicht rückgängig gemacht werden.</string>
     <string name="go_delete_title">Spiel löschen?</string>
     <string name="go_detail_title_with_size">%1$s (%2$s×%2$s)</string>
     <string name="go_draw_accept">Annehmen</string>
@@ -66,7 +66,7 @@
     <string name="go_sidebar_active">Aktive Spiele</string>
     <string name="go_empty_active">Noch keine aktiven Partien.</string>
     <string name="go_new_game_title">Neue Go-Partie</string>
-    <string name="go_new_game_no_friends">Du musst einen Freund hinzufügen, bevor du eine Partie starten kannst.</string>
+    <string name="go_new_game_no_friends">Sie müssen einen Freund hinzufügen, bevor Sie eine Partie starten können.</string>
     <string name="go_new_game_board_size_value">%1$s×%2$s</string>
     <string name="go_new_game_komi_hint">Punkte, die Weiß zur Kompensation gutgeschrieben werden, weil Schwarz zuerst zieht</string>
 

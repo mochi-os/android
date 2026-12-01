@@ -75,7 +75,7 @@
     <string name="market_checkout_address_heading">Bidalketa-helbidea</string>
     <string name="market_checkout_address_line1">Helbidearen 1. lerroa</string>
     <string name="market_checkout_address_line2">Helbidearen 2. lerroa</string>
-    <string name="market_checkout_address_name">Izena</string>
+    <string name="market_checkout_address_name">Izen-abizenak</string>
     <string name="market_checkout_address_postcode">Postakodea</string>
     <string name="market_checkout_address_region">Eskualdea</string>
     <string name="market_checkout_browser_unavailable">Ez dago nabigatzailerik ordainketa orria irekitzeko</string>

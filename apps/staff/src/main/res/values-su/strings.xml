@@ -4,7 +4,7 @@
     <string name="launcher_staff">Staf Mochi</string>
     <string name="staff_accounts_action_ban_title">Blokir akun</string>
     <string name="staff_accounts_action_suspend_title">Skors akun</string>
-    <string name="staff_accounts_action_unban_title">Cabut larangan</string>
+    <string name="staff_accounts_action_unban_title">Cabut blokir</string>
     <string name="staff_accounts_any_seller">Sadaya</string>
     <string name="staff_accounts_any_status">Sadaya</string>
     <string name="staff_accounts_ban">Blokir</string>
@@ -29,7 +29,7 @@
     <string name="staff_accounts_submitting">Ngirim…</string>
     <string name="staff_accounts_suspend">Skors</string>
     <string name="staff_accounts_suspended_toast">Akun diskors</string>
-    <string name="staff_accounts_unban">Cabut larangan</string>
+    <string name="staff_accounts_unban">Cabut blokir</string>
     <string name="staff_accounts_unbanned_toast">Akun teu diblokir</string>
     <string name="staff_accounts_unnamed">Tanpa ngaran</string>
     <string name="staff_accounts_unsuspend">Cabut skors</string>
@@ -54,7 +54,7 @@
     <string name="staff_audit_action_account_stripe_onboarded">Stripe parantos diaktipkeun</string>
     <string name="staff_audit_action_account_stripe_restricted">Stripe diwatesan</string>
     <string name="staff_audit_action_account_suspended">Diskors salaku penjual</string>
-    <string name="staff_audit_action_account_unbanned">Larangan dicabut</string>
+    <string name="staff_audit_action_account_unbanned">Blokir dicabut</string>
     <string name="staff_audit_action_account_unsuspended">Skors dicabut</string>
     <string name="staff_audit_action_auction_bid_placed">Bid disimpen</string>
     <string name="staff_audit_action_auction_created">Léléang dijieun</string>

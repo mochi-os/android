@@ -5,7 +5,7 @@
     <string name="launcher_staff">کارکنان Mochi</string>
     <string name="staff_accounts_action_ban_title">مسدود کردن حساب</string>
     <string name="staff_accounts_action_suspend_title">تعلیق حساب</string>
-    <string name="staff_accounts_action_unban_title">لغو ممنوعیت</string>
+    <string name="staff_accounts_action_unban_title">رفع مسدودی</string>
     <string name="staff_accounts_action_unsuspend_title">لغو تعلیق</string>
     <string name="staff_accounts_any_seller">همه</string>
     <string name="staff_accounts_any_status">همه</string>

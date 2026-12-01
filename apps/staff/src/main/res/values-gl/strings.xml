@@ -5,7 +5,7 @@
     <string name="launcher_staff">Persoal de Mochi</string>
     <string name="staff_accounts_action_ban_title">Vetar conta</string>
     <string name="staff_accounts_action_suspend_title">Suspender conta</string>
-    <string name="staff_accounts_action_unban_title">Levantar o bloqueo</string>
+    <string name="staff_accounts_action_unban_title">Levantar o veto</string>
     <string name="staff_accounts_action_unsuspend_title">Levantar a suspensión</string>
     <string name="staff_accounts_any_seller">Todos</string>
     <string name="staff_accounts_any_status">Todos</string>
@@ -32,11 +32,11 @@
     <string name="staff_accounts_submitting">Enviando…</string>
     <string name="staff_accounts_suspend">Suspender</string>
     <string name="staff_accounts_suspended_toast">Conta suspendida</string>
-    <string name="staff_accounts_unban">Desbloquear</string>
-    <string name="staff_accounts_unbanned_toast">Conta desbloqueada</string>
+    <string name="staff_accounts_unban">Levantar o veto</string>
+    <string name="staff_accounts_unbanned_toast">Veto da conta levantado</string>
     <string name="staff_accounts_unnamed">Sen nome</string>
     <string name="staff_accounts_unsuspend">Levantar suspensión</string>
-    <string name="staff_accounts_unsuspended_toast">Conta non suspendida</string>
+    <string name="staff_accounts_unsuspended_toast">Suspensión da conta levantada</string>
     <string name="staff_accounts_verification_level">L%1$s</string>
     <string name="staff_appeals_cancel">Cancelar</string>
     <string name="staff_appeals_decide">Decidir</string>
@@ -58,7 +58,7 @@
     <string name="staff_audit_action_account_stripe_onboarded">Stripe incorporado</string>
     <string name="staff_audit_action_account_stripe_restricted">Stripe restrinxido</string>
     <string name="staff_audit_action_account_suspended">Suspendido como vendedor</string>
-    <string name="staff_audit_action_account_unbanned">Desbloqueado</string>
+    <string name="staff_audit_action_account_unbanned">Veto levantado</string>
     <string name="staff_audit_action_account_unsuspended">Suspensión levantada</string>
     <string name="staff_audit_action_auction_bid_placed">Poxa realizada</string>
     <string name="staff_audit_action_auction_cancelled">Poxa cancelada</string>
@@ -107,7 +107,7 @@
     <string name="staff_audit_action_subscription_activated">Subscrición activada</string>
     <string name="staff_audit_action_subscription_active">Devolto a activo</string>
     <string name="staff_audit_action_subscription_cancel_scheduled">Cancelación programada</string>
-    <string name="staff_audit_action_subscription_cancelled">Cancelado</string>
+    <string name="staff_audit_action_subscription_cancelled">Cancelada</string>
     <string name="staff_audit_action_subscription_chargeback">Devolución recibida</string>
     <string name="staff_audit_action_subscription_chargeback_lost">Devolución confirmada</string>
     <string name="staff_audit_action_subscription_chargeback_won">Devolución desestimada</string>

@@ -4,7 +4,7 @@
     <string name="launcher_staff">Staf Mochi</string>
     <string name="staff_accounts_action_ban_title">Blokir akun</string>
     <string name="staff_accounts_action_suspend_title">Setop akun</string>
-    <string name="staff_accounts_action_unban_title">Mbukak larangan</string>
+    <string name="staff_accounts_action_unban_title">Mbukak blokir</string>
     <string name="staff_accounts_action_unsuspend_title">Mbukak setop</string>
     <string name="staff_accounts_any_seller">Kabèh</string>
     <string name="staff_accounts_any_status">Kabèh</string>
@@ -31,8 +31,8 @@
     <string name="staff_accounts_submitting">Ngirim…</string>
     <string name="staff_accounts_suspend">Setop</string>
     <string name="staff_accounts_suspended_toast">Akun disetop</string>
-    <string name="staff_accounts_unban">Buka ban</string>
-    <string name="staff_accounts_unbanned_toast">Akun dibukak manèh</string>
+    <string name="staff_accounts_unban">Buka blokir</string>
+    <string name="staff_accounts_unbanned_toast">Blokir akun wis dibukak</string>
     <string name="staff_accounts_unnamed">Tanpa jeneng</string>
     <string name="staff_accounts_unsuspend">Buka setop</string>
     <string name="staff_accounts_unsuspended_toast">Setop akun wis dibukak</string>
@@ -56,7 +56,7 @@
     <string name="staff_audit_action_account_stripe_onboarded">Stripe wis onboard</string>
     <string name="staff_audit_action_account_stripe_restricted">Stripe diwatesi</string>
     <string name="staff_audit_action_account_suspended">Disetop dadi sing dodol</string>
-    <string name="staff_audit_action_account_unbanned">Wis dibukak ban</string>
+    <string name="staff_audit_action_account_unbanned">Wis dibukak blokir</string>
     <string name="staff_audit_action_account_unsuspended">Wis dibukak setop</string>
     <string name="staff_audit_action_auction_bid_placed">Penawaran wis dipasang</string>
     <string name="staff_audit_action_auction_created">Lélang digawé</string>

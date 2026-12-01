@@ -59,7 +59,7 @@
     <string name="market_checkout_address_heading">Ugratma salgysy</string>
     <string name="market_checkout_address_line1">Salgy setiri 1</string>
     <string name="market_checkout_address_line2">Salgy setiri 2</string>
-    <string name="market_checkout_address_name">At</string>
+    <string name="market_checkout_address_name">Doly ady</string>
     <string name="market_checkout_address_postcode">Poçta indeksi</string>
     <string name="market_checkout_address_region">Sebit</string>
     <string name="market_checkout_delivery_download">Ýükläp almak</string>
@@ -553,7 +553,7 @@
     <string name="market_audit_account_stripe_onboarded">Stripe taýýarlandy</string>
     <string name="market_audit_account_stripe_restricted">Stripe çäklendirildi</string>
     <string name="market_audit_account_suspended">Satyjy hökmünde togtadyldy</string>
-    <string name="market_audit_account_unbanned">Bany aýryldy</string>
+    <string name="market_audit_account_unbanned">Gadaganlyk aýryldy</string>
     <string name="market_audit_account_unsuspended">Togtatma ýatyryldy</string>
     <string name="market_audit_auction_bid_placed">Teklip goýuldy</string>
     <string name="market_audit_auction_created">Auksion döredildi</string>

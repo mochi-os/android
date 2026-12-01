@@ -52,7 +52,7 @@
     <string name="market_checkout_address_heading">Leveringsadresse</string>
     <string name="market_checkout_address_line1">Adresselinje 1</string>
     <string name="market_checkout_address_line2">Adresselinje 2</string>
-    <string name="market_checkout_address_name">Navn</string>
+    <string name="market_checkout_address_name">Fulde navn</string>
     <string name="market_checkout_address_postcode">Postnummer</string>
     <string name="market_checkout_address_region">Region</string>
     <string name="market_checkout_delivery_download">Download</string>
@@ -553,7 +553,7 @@
     <string name="market_audit_account_stripe_onboarded">Stripe onboardet</string>
     <string name="market_audit_account_stripe_restricted">Stripe begrænset</string>
     <string name="market_audit_account_suspended">Suspenderet som sælger</string>
-    <string name="market_audit_account_unbanned">Ban ophævet</string>
+    <string name="market_audit_account_unbanned">Bortvisning ophævet</string>
     <string name="market_audit_account_unsuspended">Suspendering ophævet</string>
     <string name="market_audit_auction_bid_placed">Bud afgivet</string>
     <string name="market_audit_auction_created">Auktion oprettet</string>
@@ -593,7 +593,7 @@
     <string name="market_audit_review_revealed">Anmeldelse afsløret</string>
     <string name="market_audit_subscription_activated">Abonnement aktiveret</string>
     <string name="market_audit_subscription_cancel_scheduled">Annullering planlagt</string>
-    <string name="market_audit_subscription_cancelled">Annulleret</string>
+    <string name="market_audit_subscription_cancelled">Opsagt</string>
     <string name="market_audit_subscription_chargeback">Tilbageførsel modtaget</string>
     <string name="market_audit_subscription_chargeback_lost">Tilbageførsel taget til følge</string>
     <string name="market_audit_subscription_chargeback_won">Tilbageførsel afvist</string>

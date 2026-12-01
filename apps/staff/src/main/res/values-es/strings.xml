@@ -5,7 +5,7 @@
     <string name="launcher_staff">Personal de Mochi</string>
     <string name="staff_accounts_action_ban_title">Vetar cuenta</string>
     <string name="staff_accounts_action_suspend_title">Suspender cuenta</string>
-    <string name="staff_accounts_action_unban_title">Levantar el baneo</string>
+    <string name="staff_accounts_action_unban_title">Levantar el veto</string>
     <string name="staff_accounts_action_unsuspend_title">Levantar la suspensión</string>
     <string name="staff_accounts_any_seller">Todos</string>
     <string name="staff_accounts_any_status">Todos</string>
@@ -32,11 +32,11 @@
     <string name="staff_accounts_submitting">Enviando…</string>
     <string name="staff_accounts_suspend">Suspender</string>
     <string name="staff_accounts_suspended_toast">Cuenta suspendida</string>
-    <string name="staff_accounts_unban">Anular expulsión</string>
-    <string name="staff_accounts_unbanned_toast">Cuenta desvetada</string>
+    <string name="staff_accounts_unban">Anular veto</string>
+    <string name="staff_accounts_unbanned_toast">Veto de la cuenta anulado</string>
     <string name="staff_accounts_unnamed">Sin nombre</string>
     <string name="staff_accounts_unsuspend">Anular suspensión</string>
-    <string name="staff_accounts_unsuspended_toast">Cuenta reactivada</string>
+    <string name="staff_accounts_unsuspended_toast">Suspensión de la cuenta anulada</string>
     <string name="staff_accounts_verification_level">L%1$s</string>
     <string name="staff_appeals_cancel">Cancelar</string>
     <string name="staff_appeals_decide">Decidir</string>
@@ -47,7 +47,7 @@
     <string name="staff_appeals_dialog_title">Decidir recurso</string>
     <string name="staff_appeals_empty">No hay apelaciones pendientes</string>
     <string name="staff_appeals_notes_label">Notas</string>
-    <string name="staff_appeals_reason_label">Motivo de la apelación del vendedor</string>
+    <string name="staff_appeals_reason_label">Motivo de apelación del vendedor</string>
     <string name="staff_appeals_submit">Enviar</string>
     <string name="staff_appeals_submitting">Enviando…</string>
     <string name="staff_appeals_upheld_toast">Recurso estimado</string>
@@ -58,7 +58,7 @@
     <string name="staff_audit_action_account_stripe_onboarded">Stripe activado</string>
     <string name="staff_audit_action_account_stripe_restricted">Stripe restringido</string>
     <string name="staff_audit_action_account_suspended">Suspendido como vendedor</string>
-    <string name="staff_audit_action_account_unbanned">Expulsión anulada</string>
+    <string name="staff_audit_action_account_unbanned">Veto anulado</string>
     <string name="staff_audit_action_account_unsuspended">Suspensión anulada</string>
     <string name="staff_audit_action_auction_bid_placed">Puja realizada</string>
     <string name="staff_audit_action_auction_cancelled">Subasta cancelada</string>
@@ -107,7 +107,7 @@
     <string name="staff_audit_action_subscription_activated">Suscripción activada</string>
     <string name="staff_audit_action_subscription_active">Devuelto a activo</string>
     <string name="staff_audit_action_subscription_cancel_scheduled">Cancelación programada</string>
-    <string name="staff_audit_action_subscription_cancelled">Cancelado</string>
+    <string name="staff_audit_action_subscription_cancelled">Cancelada</string>
     <string name="staff_audit_action_subscription_chargeback">Contracargo recibido</string>
     <string name="staff_audit_action_subscription_chargeback_lost">Contracargo estimado</string>
     <string name="staff_audit_action_subscription_chargeback_won">Contracargo desestimado</string>
@@ -464,9 +464,9 @@
     <string name="staff_audit_via_seller">Reembolsado por el vendedor</string>
     <string name="staff_audit_via_instant">Compra inmediata</string>
     <string name="staff_config_field_dispute_window">Plazo de disputa</string>
-    <string name="staff_audit_action_order_refund_failed">El reembolso falló</string>
+    <string name="staff_audit_action_order_refund_failed">Reembolso fallido</string>
     <string name="staff_audit_action_payment_refunded">Pago reembolsado</string>
-    <string name="staff_audit_action_payment_refund_failed">El reembolso del pago falló</string>
+    <string name="staff_audit_action_payment_refund_failed">Falló el reembolso del pago</string>
     <string name="staff_audit_reason_payment_unavailable">Pago no disponible</string>
     <string name="staff_audit_reason_duplicate">Cuenta de Stripe vinculada a otra cuenta</string>
     <string name="staff_audit_via_staff">Reembolsado por el personal</string>
@@ -482,7 +482,7 @@
     <string name="staff_payments_not_refunded">No reembolsado</string>
     <string name="staff_payments_refund_title">¿Reembolsar este pago?</string>
     <string name="staff_payments_toast_refunded">Pago reembolsado</string>
-    <string name="staff_payments_toast_refund_failed">No se pudo reembolsar el pago</string>
+    <string name="staff_payments_toast_refund_failed">Error al reembolsar el pago</string>
     <string name="staff_disputes_withdrawn">Retirada por el comprador</string>
     <string name="staff_status_denied">Recurso rechazado</string>
     <string name="staff_status_upheld">Recurso aprobado</string>

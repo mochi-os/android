@@ -59,7 +59,7 @@
     <string name="market_checkout_address_heading">د لېږد پته</string>
     <string name="market_checkout_address_line1">د پته لومړی کرښه</string>
     <string name="market_checkout_address_line2">د پته دویمه کرښه</string>
-    <string name="market_checkout_address_name">نوم</string>
+    <string name="market_checkout_address_name">بشپړ نوم</string>
     <string name="market_checkout_address_postcode">پوسټ کوډ</string>
     <string name="market_checkout_address_region">سیمه</string>
     <string name="market_checkout_delivery_download">ډاونلوډ</string>

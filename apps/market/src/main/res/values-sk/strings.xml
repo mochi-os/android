@@ -52,7 +52,7 @@
     <string name="market_checkout_address_heading">Dodacia adresa</string>
     <string name="market_checkout_address_line1">Adresa, riadok 1</string>
     <string name="market_checkout_address_line2">Adresa, riadok 2</string>
-    <string name="market_checkout_address_name">Meno</string>
+    <string name="market_checkout_address_name">Celé meno</string>
     <string name="market_checkout_address_postcode">PSČ</string>
     <string name="market_checkout_address_region">Región</string>
     <string name="market_checkout_delivery_download">Stiahnutie</string>
@@ -296,7 +296,7 @@
     <string name="market_sidebar_subscribers">Odberatelia</string>
     <string name="market_sidebar_subscriptions">Predplatné</string>
     <string name="market_status_active">Aktívne</string>
-    <string name="market_status_cancelled">Zrušené</string>
+    <string name="market_status_cancelled">Zrušená</string>
     <string name="market_status_completed">Dokončené</string>
     <string name="market_status_delivered">Doručené</string>
     <string name="market_status_disputed">Sporné</string>
@@ -553,7 +553,7 @@
     <string name="market_audit_account_stripe_onboarded">Stripe nakonfigurovaný</string>
     <string name="market_audit_account_stripe_restricted">Stripe obmedzený</string>
     <string name="market_audit_account_suspended">Pozastavený ako predajca</string>
-    <string name="market_audit_account_unbanned">Zákaz odvolaný</string>
+    <string name="market_audit_account_unbanned">Odblokovaný</string>
     <string name="market_audit_account_unsuspended">Pozastavenie ukončené</string>
     <string name="market_audit_auction_bid_placed">Ponuka podaná</string>
     <string name="market_audit_auction_created">Aukcia vytvorená</string>

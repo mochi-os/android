@@ -105,9 +105,9 @@
     <string name="staff_audit_action_staff_team_removed">Starfsmaður fjarlægður</string>
     <string name="staff_audit_action_staff_team_role_changed">Hlutverk starfsmanns breytt</string>
     <string name="staff_audit_action_subscription_activated">Áskrift virkjuð</string>
-    <string name="staff_audit_action_subscription_active">Endurvirkjað</string>
+    <string name="staff_audit_action_subscription_active">Aftur virk</string>
     <string name="staff_audit_action_subscription_cancel_scheduled">Uppsögn áætluð</string>
-    <string name="staff_audit_action_subscription_cancelled">Hætt við</string>
+    <string name="staff_audit_action_subscription_cancelled">Sagt upp</string>
     <string name="staff_audit_action_subscription_chargeback">Endurkrafa móttekin</string>
     <string name="staff_audit_action_subscription_chargeback_lost">Endurkrafa staðfest</string>
     <string name="staff_audit_action_subscription_chargeback_won">Endurkröfu vísað frá</string>

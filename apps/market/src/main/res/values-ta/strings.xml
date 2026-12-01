@@ -59,7 +59,7 @@
     <string name="market_checkout_address_heading">அனுப்பும் முகவரி</string>
     <string name="market_checkout_address_line1">முகவரி வரி 1</string>
     <string name="market_checkout_address_line2">முகவரி வரி 2</string>
-    <string name="market_checkout_address_name">பெயர்</string>
+    <string name="market_checkout_address_name">முழுப் பெயர்</string>
     <string name="market_checkout_address_postcode">அஞ்சல் குறியீடு</string>
     <string name="market_checkout_address_region">பகுதி</string>
     <string name="market_checkout_delivery_download">பதிவிறக்கம்</string>

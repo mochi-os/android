@@ -59,7 +59,7 @@
     <string name="market_checkout_address_heading">ناونیشانی گەیاندن</string>
     <string name="market_checkout_address_line1">ناونیشان دێڕی ١</string>
     <string name="market_checkout_address_line2">ناونیشان دێڕی ٢</string>
-    <string name="market_checkout_address_name">ناو</string>
+    <string name="market_checkout_address_name">ناوی تەواو</string>
     <string name="market_checkout_address_postcode">کۆدی پۆستە</string>
     <string name="market_checkout_address_region">ناوچە</string>
     <string name="market_checkout_delivery_download">داگرتن</string>
@@ -553,7 +553,7 @@
     <string name="market_audit_account_stripe_onboarded">Stripe بەکارخرا</string>
     <string name="market_audit_account_stripe_restricted">Stripe سنووردارکراوە</string>
     <string name="market_audit_account_suspended">وەک فرۆشیار ڕاگیراوە</string>
-    <string name="market_audit_account_unbanned">قەدەغە لابرا</string>
+    <string name="market_audit_account_unbanned">بلۆک لابرا</string>
     <string name="market_audit_account_unsuspended">ڕاگرتن لابرا</string>
     <string name="market_audit_auction_bid_placed">نرخ دانرا</string>
     <string name="market_audit_auction_created">مەزایدە دروستکرا</string>

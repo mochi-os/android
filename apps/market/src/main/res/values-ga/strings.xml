@@ -62,7 +62,7 @@
     <string name="market_checkout_address_heading">Seoladh seolta</string>
     <string name="market_checkout_address_line1">Líne seolta 1</string>
     <string name="market_checkout_address_line2">Líne seolta 2</string>
-    <string name="market_checkout_address_name">Ainm</string>
+    <string name="market_checkout_address_name">Ainm iomlán</string>
     <string name="market_checkout_address_postcode">Cód poist</string>
     <string name="market_checkout_address_region">Réigiún</string>
     <string name="market_checkout_delivery_download">Íoslódáil</string>

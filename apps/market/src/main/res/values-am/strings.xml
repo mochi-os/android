@@ -75,7 +75,7 @@
     <string name="market_checkout_address_heading">የመላኪያ አድራሻ</string>
     <string name="market_checkout_address_line1">አድራሻ መስመር 1</string>
     <string name="market_checkout_address_line2">አድራሻ መስመር 2</string>
-    <string name="market_checkout_address_name">ስም</string>
+    <string name="market_checkout_address_name">ሙሉ ስም</string>
     <string name="market_checkout_address_postcode">ፖስታ ኮድ</string>
     <string name="market_checkout_address_region">ክልል</string>
     <string name="market_checkout_browser_unavailable">የክፍያ ገጽን ለመክፈት ብራውዘር የለም</string>

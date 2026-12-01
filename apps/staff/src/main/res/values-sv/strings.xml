@@ -5,7 +5,7 @@
     <string name="launcher_staff">Mochi-personal</string>
     <string name="staff_accounts_action_ban_title">Banna konto</string>
     <string name="staff_accounts_action_suspend_title">Stäng av konto</string>
-    <string name="staff_accounts_action_unban_title">Häv förbudet</string>
+    <string name="staff_accounts_action_unban_title">Häv bannlysningen</string>
     <string name="staff_accounts_action_unsuspend_title">Häv avstängningen</string>
     <string name="staff_accounts_any_seller">Alla</string>
     <string name="staff_accounts_any_status">Alla</string>
@@ -32,11 +32,11 @@
     <string name="staff_accounts_submitting">Skickar…</string>
     <string name="staff_accounts_suspend">Stäng av</string>
     <string name="staff_accounts_suspended_toast">Konto avstängt</string>
-    <string name="staff_accounts_unban">Häv förbud</string>
-    <string name="staff_accounts_unbanned_toast">Konto avbannat</string>
+    <string name="staff_accounts_unban">Häv bannlysning</string>
+    <string name="staff_accounts_unbanned_toast">Bannlysning av konto hävd</string>
     <string name="staff_accounts_unnamed">Namnlös</string>
     <string name="staff_accounts_unsuspend">Häv avstängning</string>
-    <string name="staff_accounts_unsuspended_toast">Konto återupptaget</string>
+    <string name="staff_accounts_unsuspended_toast">Avstängning av konto hävd</string>
     <string name="staff_accounts_verification_level">L%1$s</string>
     <string name="staff_appeals_cancel">Avbryt</string>
     <string name="staff_appeals_decide">Avgör</string>
@@ -58,7 +58,7 @@
     <string name="staff_audit_action_account_stripe_onboarded">Stripe-introduktion klar</string>
     <string name="staff_audit_action_account_stripe_restricted">Stripe begränsad</string>
     <string name="staff_audit_action_account_suspended">Avstängd som säljare</string>
-    <string name="staff_audit_action_account_unbanned">Förbud hävt</string>
+    <string name="staff_audit_action_account_unbanned">Bannlysning hävd</string>
     <string name="staff_audit_action_account_unsuspended">Avstängning hävd</string>
     <string name="staff_audit_action_auction_bid_placed">Bud lagt</string>
     <string name="staff_audit_action_auction_cancelled">Auktion avbruten</string>
@@ -107,7 +107,7 @@
     <string name="staff_audit_action_subscription_activated">Prenumeration aktiverad</string>
     <string name="staff_audit_action_subscription_active">Återställd till aktiv</string>
     <string name="staff_audit_action_subscription_cancel_scheduled">Avbokning schemalagd</string>
-    <string name="staff_audit_action_subscription_cancelled">Avbruten</string>
+    <string name="staff_audit_action_subscription_cancelled">Uppsagd</string>
     <string name="staff_audit_action_subscription_chargeback">Återkrav mottaget</string>
     <string name="staff_audit_action_subscription_chargeback_lost">Återkrav bifallet</string>
     <string name="staff_audit_action_subscription_chargeback_won">Återkrav avvisat</string>
@@ -418,7 +418,7 @@
     <string name="staff_status_completed">Slutförd</string>
     <string name="staff_status_disputed">Bestridd</string>
     <string name="staff_status_refunded">Återbetald</string>
-    <string name="staff_status_cancelled">Avbruten</string>
+    <string name="staff_status_cancelled">Annullerad</string>
     <string name="staff_status_inactive">Inaktiv</string>
     <string name="staff_status_unknown">Okänd</string>
     <string name="staff_audit_action_order_staff_read">Beställning läst av personal</string>

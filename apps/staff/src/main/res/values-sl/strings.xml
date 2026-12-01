@@ -107,7 +107,7 @@
     <string name="staff_audit_action_subscription_activated">Naročnina aktivirana</string>
     <string name="staff_audit_action_subscription_active">Vrnjeno v aktivno</string>
     <string name="staff_audit_action_subscription_cancel_scheduled">Preklic načrtovan</string>
-    <string name="staff_audit_action_subscription_cancelled">Preklicano</string>
+    <string name="staff_audit_action_subscription_cancelled">Preklicana</string>
     <string name="staff_audit_action_subscription_chargeback">Povratna bremenitev prejeta</string>
     <string name="staff_audit_action_subscription_chargeback_lost">Povratna bremenitev potrjena</string>
     <string name="staff_audit_action_subscription_chargeback_won">Povratna bremenitev zavrnjena</string>

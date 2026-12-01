@@ -5,7 +5,7 @@
     <string name="launcher_staff">Mochi-personale</string>
     <string name="staff_accounts_action_ban_title">Utesteng konto</string>
     <string name="staff_accounts_action_suspend_title">Suspender konto</string>
-    <string name="staff_accounts_action_unban_title">Opphev bann</string>
+    <string name="staff_accounts_action_unban_title">Opphev utestengelse</string>
     <string name="staff_accounts_action_unsuspend_title">Opphev suspensjon</string>
     <string name="staff_accounts_any_seller">Alle</string>
     <string name="staff_accounts_any_status">Alle</string>
@@ -107,7 +107,7 @@
     <string name="staff_audit_action_subscription_activated">Abonnement aktivert</string>
     <string name="staff_audit_action_subscription_active">Satt tilbake til aktiv</string>
     <string name="staff_audit_action_subscription_cancel_scheduled">Oppsigelse planlagt</string>
-    <string name="staff_audit_action_subscription_cancelled">Avbrutt</string>
+    <string name="staff_audit_action_subscription_cancelled">Sagt opp</string>
     <string name="staff_audit_action_subscription_chargeback">Tilbakeføring mottatt</string>
     <string name="staff_audit_action_subscription_chargeback_lost">Tilbakeføring opprettholdt</string>
     <string name="staff_audit_action_subscription_chargeback_won">Tilbakeføring avvist</string>
@@ -418,7 +418,7 @@
     <string name="staff_status_completed">Fullført</string>
     <string name="staff_status_disputed">Bestridt</string>
     <string name="staff_status_refunded">Refundert</string>
-    <string name="staff_status_cancelled">Avbrutt</string>
+    <string name="staff_status_cancelled">Kansellert</string>
     <string name="staff_status_inactive">Inaktiv</string>
     <string name="staff_status_unknown">Ukjent</string>
     <string name="staff_audit_action_order_staff_read">Bestilling lest av ansatte</string>

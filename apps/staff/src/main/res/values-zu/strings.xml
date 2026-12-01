@@ -4,7 +4,7 @@
     <string name="launcher_staff">Abasebenzi be-Mochi</string>
     <string name="staff_accounts_action_ban_title">Vimba i-akhawunti</string>
     <string name="staff_accounts_action_suspend_title">Nqunyanyisa i-akhawunti</string>
-    <string name="staff_accounts_action_unban_title">Susa ukuvalwa</string>
+    <string name="staff_accounts_action_unban_title">Susa ukuvinjelwa</string>
     <string name="staff_accounts_any_seller">Konke</string>
     <string name="staff_accounts_any_status">Konke</string>
     <string name="staff_accounts_ban">Vimba</string>
@@ -30,7 +30,7 @@
     <string name="staff_accounts_suspend">Nqunyanyisa</string>
     <string name="staff_accounts_suspended_toast">I-akhawunti inqunyanyisiwe</string>
     <string name="staff_accounts_unban">Susa ukuvinjelwa</string>
-    <string name="staff_accounts_unbanned_toast">I-akhawunti ikhululiwe</string>
+    <string name="staff_accounts_unbanned_toast">Ukuvinjelwa kwe-akhawunti kususiwe</string>
     <string name="staff_accounts_unnamed">Akunalo igama</string>
     <string name="staff_accounts_unsuspend">Susa ukunqunyanyiswa</string>
     <string name="staff_accounts_unsuspended_toast">Ukunqunyanyiswa kwe-akhawunti kususiwe</string>

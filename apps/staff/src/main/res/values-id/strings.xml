@@ -32,7 +32,7 @@
     <string name="staff_accounts_submitting">Mengirim…</string>
     <string name="staff_accounts_suspend">Tangguhkan</string>
     <string name="staff_accounts_suspended_toast">Akun ditangguhkan</string>
-    <string name="staff_accounts_unban">Cabut larangan</string>
+    <string name="staff_accounts_unban">Buka blokir</string>
     <string name="staff_accounts_unbanned_toast">Pemblokiran akun dibuka</string>
     <string name="staff_accounts_unnamed">Tanpa nama</string>
     <string name="staff_accounts_unsuspend">Cabut penangguhan</string>
@@ -58,7 +58,7 @@
     <string name="staff_audit_action_account_stripe_onboarded">Stripe terdaftar</string>
     <string name="staff_audit_action_account_stripe_restricted">Stripe dibatasi</string>
     <string name="staff_audit_action_account_suspended">Ditangguhkan sebagai penjual</string>
-    <string name="staff_audit_action_account_unbanned">Larangan dicabut</string>
+    <string name="staff_audit_action_account_unbanned">Blokir dibuka</string>
     <string name="staff_audit_action_account_unsuspended">Penangguhan dicabut</string>
     <string name="staff_audit_action_auction_bid_placed">Penawaran diajukan</string>
     <string name="staff_audit_action_auction_cancelled">Lelang dibatalkan</string>

@@ -186,7 +186,7 @@
     <string name="market_checkout_address_heading">Shipping address</string>
     <string name="market_checkout_address_line1">Address line 1</string>
     <string name="market_checkout_address_line2">Address line 2</string>
-    <string name="market_checkout_address_name">Name</string>
+    <string name="market_checkout_address_name">Full name</string>
     <string name="market_checkout_address_postcode">Postcode</string>
     <string name="market_checkout_address_region">Region</string>
     <string name="market_checkout_auction_unavailable">Only the winning bidder can pay for this auction, once it has ended.</string>

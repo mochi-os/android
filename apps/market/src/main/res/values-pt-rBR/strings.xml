@@ -81,7 +81,7 @@
     <string name="market_purchase_track">Rastrear pacote</string>
     <string name="market_purchases_empty">Nenhuma compra</string>
     <string name="market_refund_body">Informe o motivo do pedido de reembolso.</string>
-    <string name="market_refund_reason_unauthorised">Não permitido</string>
+    <string name="market_refund_reason_unauthorised">Pagamento não feito por mim</string>
     <string name="market_report_dialog_failed">Falha ao enviar relatório</string>
     <string name="market_report_dialog_submit">Enviar</string>
     <string name="market_report_dialog_success">Denúncia enviada</string>
@@ -179,7 +179,7 @@
     <string name="market_price_high_bid">Lance mais alto: %1$s</string>
     <string name="market_price_starting_bid">Lance inicial: %1$s</string>
     <string name="market_profile_no_reviews">Nenhuma avaliação ainda.</string>
-    <string name="market_purchase_dispute_chargeback_body">Seu banco abriu um estorno neste pedido. O Stripe está conduzindo a disputa com o vendedor; o resultado aparecerá aqui quando for decidido.</string>
+    <string name="market_purchase_dispute_chargeback_body">Seu banco abriu um chargeback neste pedido. A Stripe está cuidando da disputa com o vendedor; o resultado vai aparecer aqui quando for decidido.</string>
     <string name="market_reviews_awaiting_response">Aguardando resposta</string>
     <string name="market_reviews_empty_received_subtitle">Compradores e vendedores podem se avaliar após um pedido concluído.</string>
     <string name="market_sale_dispute_evidence_due">Provas até %1$s</string>
@@ -233,7 +233,7 @@
     <string name="market_audit_account_stripe_connected">Stripe conectado</string>
     <string name="market_audit_account_stripe_disconnected">Stripe desconectado</string>
     <string name="market_audit_account_unbanned">Desbanido</string>
-    <string name="market_audit_account_unsuspended">Reativado</string>
+    <string name="market_audit_account_unsuspended">Suspensão removida</string>
     <string name="market_audit_auction_bid_placed">Lance feito</string>
     <string name="market_audit_auction_ended_unsold">Leilão encerrado sem venda</string>
     <string name="market_audit_listing_appeal_submitted">Recurso enviado</string>
@@ -268,7 +268,7 @@
     <string name="market_fee_preview_payout_minimum">Seu pagamento (mínimo)</string>
     <string name="market_fee_preview_payout_period">Seu pagamento por período</string>
     <string name="market_listing_detail_opens">Os lances abrem %1$s</string>
-    <string name="market_refund_dialog_amount_invalid">Insira um valor entre %1$s e %2$s</string>
+    <string name="market_refund_dialog_amount_invalid">Digite um valor entre %1$s e %2$s</string>
     <string name="market_audit_actor_staff">Equipe</string>
     <plurals name="market_purchase_download">
         <item quantity="one">Baixe seu %1$s arquivo abaixo.</item>
@@ -277,9 +277,9 @@
     <string name="market_region_eea">Espaço Econômico Europeu</string>
     <string name="market_region_middle_east">Oriente Médio</string>
     <string name="market_audit_order_staff_read">Visto pela equipe</string>
-    <string name="market_bid_dialog_instant_body">Seu lance atinge o preço de compra imediata, então ele compra o item agora por %1$s. Depois você tem 96 horas para pagar.</string>
+    <string name="market_bid_dialog_instant_body">Seu lance atinge o preço de “Compre agora”, então ele compra o item agora por %1$s. Depois você tem 96 horas para pagar.</string>
     <string name="market_editor_asset_too_large">%1$s é grande demais. Um arquivo pode ter no máximo %2$s.</string>
-    <string name="market_purchase_dispute_withdraw_body">A disputa é encerrada para o vendedor, e o pedido volta para onde estava.</string>
+    <string name="market_purchase_dispute_withdraw_body">A disputa é encerrada para o vendedor, e o pedido volta ao estado anterior.</string>
     <string name="market_subscriptions_cancel_past_due_body">Isso cancelará sua assinatura agora. O pagamento da renovação falhou, então o acesso termina imediatamente.</string>
     <string name="market_audit_appeal_upheld">Recurso acolhido</string>
     <string name="market_audit_moderation_rejected">Recusado</string>
@@ -295,4 +295,9 @@
     <string name="market_audit_moderation_review">Em análise</string>
     <string name="market_report_reason_prohibited">Item proibido ou ilegal</string>
     <string name="market_report_reason_spam">Spam ou golpe</string>
+    <string name="market_listings_filter_status">Status</string>
+    <string name="market_editor_section_tags">Tags</string>
+    <string name="market_subscriptions_cancels_on">Cancela em %1$s</string>
+    <string name="market_subscriptions_action_update_payment">Atualizar forma de pagamento</string>
+    <string name="market_status_cancelled">Cancelado</string>
 </resources>

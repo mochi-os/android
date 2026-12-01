@@ -5,7 +5,7 @@
     <string name="launcher_staff">Mochi Stab</string>
     <string name="staff_accounts_action_ban_title">Utesteng konto</string>
     <string name="staff_accounts_action_suspend_title">Suspender konto</string>
-    <string name="staff_accounts_action_unban_title">Opphev bann</string>
+    <string name="staff_accounts_action_unban_title">Opphev utestenging</string>
     <string name="staff_accounts_action_unsuspend_title">Opphev suspensjon</string>
     <string name="staff_accounts_any_seller">Alle</string>
     <string name="staff_accounts_any_status">Alle</string>
@@ -32,8 +32,8 @@
     <string name="staff_accounts_submitting">Sender…</string>
     <string name="staff_accounts_suspend">Suspender</string>
     <string name="staff_accounts_suspended_toast">Konto suspendert</string>
-    <string name="staff_accounts_unban">Opphev bann</string>
-    <string name="staff_accounts_unbanned_toast">Utestenging oppheva</string>
+    <string name="staff_accounts_unban">Opphev utestenging</string>
+    <string name="staff_accounts_unbanned_toast">Utestenging av konto oppheva</string>
     <string name="staff_accounts_unnamed">Utan namn</string>
     <string name="staff_accounts_unsuspend">Opphev suspensjon</string>
     <string name="staff_accounts_unsuspended_toast">Suspensjon oppheva</string>
@@ -58,7 +58,7 @@
     <string name="staff_audit_action_account_stripe_onboarded">Stripe ferdig sett opp</string>
     <string name="staff_audit_action_account_stripe_restricted">Stripe avgrensa</string>
     <string name="staff_audit_action_account_suspended">Suspendert som seljar</string>
-    <string name="staff_audit_action_account_unbanned">Bann oppheva</string>
+    <string name="staff_audit_action_account_unbanned">Utestenging oppheva</string>
     <string name="staff_audit_action_account_unsuspended">Suspensjon oppheva</string>
     <string name="staff_audit_action_auction_bid_placed">Bod lagt inn</string>
     <string name="staff_audit_action_auction_cancelled">Auksjon avlyst</string>
@@ -107,7 +107,7 @@
     <string name="staff_audit_action_subscription_activated">Abonnement aktivert</string>
     <string name="staff_audit_action_subscription_active">Tilbakeført til aktiv</string>
     <string name="staff_audit_action_subscription_cancel_scheduled">Oppseiing planlagd</string>
-    <string name="staff_audit_action_subscription_cancelled">Avbroten</string>
+    <string name="staff_audit_action_subscription_cancelled">Sagd opp</string>
     <string name="staff_audit_action_subscription_chargeback">Tilbakeføring motteken</string>
     <string name="staff_audit_action_subscription_chargeback_lost">Tilbakeføring teken til fylgje</string>
     <string name="staff_audit_action_subscription_chargeback_won">Tilbakeføring avvist</string>

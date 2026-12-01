@@ -32,11 +32,11 @@
     <string name="staff_accounts_submitting">Invio in corso…</string>
     <string name="staff_accounts_suspend">Sospendi</string>
     <string name="staff_accounts_suspended_toast">Account sospeso</string>
-    <string name="staff_accounts_unban">Rimuovi ban</string>
-    <string name="staff_accounts_unbanned_toast">Account riammesso</string>
+    <string name="staff_accounts_unban">Revoca il ban</string>
+    <string name="staff_accounts_unbanned_toast">Ban dell\'account revocato</string>
     <string name="staff_accounts_unnamed">Senza nome</string>
-    <string name="staff_accounts_unsuspend">Riattiva</string>
-    <string name="staff_accounts_unsuspended_toast">Account riattivato</string>
+    <string name="staff_accounts_unsuspend">Revoca la sospensione</string>
+    <string name="staff_accounts_unsuspended_toast">Sospensione dell\'account revocata</string>
     <string name="staff_accounts_verification_level">L%1$s</string>
     <string name="staff_appeals_cancel">Annulla</string>
     <string name="staff_appeals_decide">Decidi</string>
@@ -58,8 +58,8 @@
     <string name="staff_audit_action_account_stripe_onboarded">Stripe attivato</string>
     <string name="staff_audit_action_account_stripe_restricted">Stripe limitato</string>
     <string name="staff_audit_action_account_suspended">Sospeso come venditore</string>
-    <string name="staff_audit_action_account_unbanned">Ban rimosso</string>
-    <string name="staff_audit_action_account_unsuspended">Riattivato</string>
+    <string name="staff_audit_action_account_unbanned">Ban revocato</string>
+    <string name="staff_audit_action_account_unsuspended">Sospensione revocata</string>
     <string name="staff_audit_action_auction_bid_placed">Offerta presentata</string>
     <string name="staff_audit_action_auction_cancelled">Asta annullata</string>
     <string name="staff_audit_action_auction_created">Asta creata</string>
@@ -107,7 +107,7 @@
     <string name="staff_audit_action_subscription_activated">Abbonamento attivato</string>
     <string name="staff_audit_action_subscription_active">Tornato attivo</string>
     <string name="staff_audit_action_subscription_cancel_scheduled">Annullamento programmato</string>
-    <string name="staff_audit_action_subscription_cancelled">Annullato</string>
+    <string name="staff_audit_action_subscription_cancelled">Disdetto</string>
     <string name="staff_audit_action_subscription_chargeback">Storno ricevuto</string>
     <string name="staff_audit_action_subscription_chargeback_lost">Storno accolto</string>
     <string name="staff_audit_action_subscription_chargeback_won">Storno respinto</string>

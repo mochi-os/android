@@ -5,7 +5,7 @@
     <string name="launcher_staff">Mochi İşçi Heyəti</string>
     <string name="staff_accounts_action_ban_title">Hesabı blokla</string>
     <string name="staff_accounts_action_suspend_title">Hesabı dayandır</string>
-    <string name="staff_accounts_action_unban_title">Qadağanı qaldır</string>
+    <string name="staff_accounts_action_unban_title">Bloku götür</string>
     <string name="staff_accounts_action_unsuspend_title">Dayandırmanı qaldır</string>
     <string name="staff_accounts_any_seller">Hamısı</string>
     <string name="staff_accounts_any_status">Hamısı</string>
@@ -32,7 +32,7 @@
     <string name="staff_accounts_submitting">Göndərilir…</string>
     <string name="staff_accounts_suspend">Dayandır</string>
     <string name="staff_accounts_suspended_toast">Hesab dayandırıldı</string>
-    <string name="staff_accounts_unban">Banı götür</string>
+    <string name="staff_accounts_unban">Blokdan çıxar</string>
     <string name="staff_accounts_unbanned_toast">Hesab blokdan çıxarıldı</string>
     <string name="staff_accounts_unnamed">Adsız</string>
     <string name="staff_accounts_unsuspend">Dayandırmanı götür</string>
@@ -58,7 +58,7 @@
     <string name="staff_audit_action_account_stripe_onboarded">Stripe qoşuldu</string>
     <string name="staff_audit_action_account_stripe_restricted">Stripe məhdudlaşdırıldı</string>
     <string name="staff_audit_action_account_suspended">Satıcı kimi dayandırıldı</string>
-    <string name="staff_audit_action_account_unbanned">Banı götürüldü</string>
+    <string name="staff_audit_action_account_unbanned">Blokdan çıxarıldı</string>
     <string name="staff_audit_action_account_unsuspended">Dayandırma götürüldü</string>
     <string name="staff_audit_action_auction_bid_placed">Təklif verildi</string>
     <string name="staff_audit_action_auction_cancelled">Hərrac ləğv edildi</string>

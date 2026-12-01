@@ -59,7 +59,7 @@
     <string name="market_checkout_address_heading">शिपिङ ठेगाना</string>
     <string name="market_checkout_address_line1">ठेगाना लाइन १</string>
     <string name="market_checkout_address_line2">ठेगाना लाइन २</string>
-    <string name="market_checkout_address_name">नाम</string>
+    <string name="market_checkout_address_name">पूरा नाम</string>
     <string name="market_checkout_address_postcode">पोस्टकोड</string>
     <string name="market_checkout_address_region">क्षेत्र</string>
     <string name="market_checkout_delivery_download">डाउनलोड</string>

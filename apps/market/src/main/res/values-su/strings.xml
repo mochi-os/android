@@ -59,7 +59,7 @@
     <string name="market_checkout_address_heading">Alamat pangiriman</string>
     <string name="market_checkout_address_line1">Alamat baris 1</string>
     <string name="market_checkout_address_line2">Alamat baris 2</string>
-    <string name="market_checkout_address_name">Ngaran</string>
+    <string name="market_checkout_address_name">Ngaran lengkep</string>
     <string name="market_checkout_address_postcode">Kode pos</string>
     <string name="market_checkout_address_region">Daérah</string>
     <string name="market_checkout_delivery_download">Unduhan</string>
@@ -553,7 +553,7 @@
     <string name="market_audit_account_stripe_onboarded">Stripe parantos diaktipkeun</string>
     <string name="market_audit_account_stripe_restricted">Stripe diwatesan</string>
     <string name="market_audit_account_suspended">Diskors salaku penjual</string>
-    <string name="market_audit_account_unbanned">Larangan dicabut</string>
+    <string name="market_audit_account_unbanned">Blokir dicabut</string>
     <string name="market_audit_account_unsuspended">Skors dicabut</string>
     <string name="market_audit_auction_bid_placed">Bid disimpen</string>
     <string name="market_audit_auction_created">Léléang dijieun</string>

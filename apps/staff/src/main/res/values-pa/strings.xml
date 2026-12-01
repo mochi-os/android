@@ -34,7 +34,7 @@
     <string name="staff_accounts_unbanned_toast">ਖਾਤੇ ਤੋਂ ਪਾਬੰਦੀ ਹਟਾਈ ਗਈ</string>
     <string name="staff_accounts_unnamed">ਬਿਨਾਂ ਨਾਮ</string>
     <string name="staff_accounts_unsuspend">ਮੁਅੱਤਲੀ ਹਟਾਓ</string>
-    <string name="staff_accounts_unsuspended_toast">ਖਾਤਾ ਬਹਾਲ ਕੀਤਾ ਗਿਆ</string>
+    <string name="staff_accounts_unsuspended_toast">ਖਾਤੇ ਦੀ ਮੁਅੱਤਲੀ ਹਟਾਈ ਗਈ</string>
     <string name="staff_accounts_verification_level">L%1$s</string>
     <string name="staff_appeals_cancel">ਰੱਦ ਕਰੋ</string>
     <string name="staff_appeals_decide">ਫੈਸਲਾ ਕਰੋ</string>
@@ -102,7 +102,7 @@
     <string name="staff_audit_action_subscription_activated">ਮੈਂਬਰਸ਼ਿਪ ਸਰਗਰਮ ਕੀਤੀ ਗਈ</string>
     <string name="staff_audit_action_subscription_active">ਸਰਗਰਮ \'ਤੇ ਵਾਪਸ ਆਇਆ</string>
     <string name="staff_audit_action_subscription_cancel_scheduled">ਰੱਦ ਕਰਨਾ ਅਨੁਸੂਚਿਤ</string>
-    <string name="staff_audit_action_subscription_cancelled">ਰੱਦ ਕੀਤਾ ਗਿਆ</string>
+    <string name="staff_audit_action_subscription_cancelled">ਰੱਦ ਕੀਤੀ ਗਈ</string>
     <string name="staff_audit_action_subscription_chargeback">ਚਾਰਜਬੈਕ ਪ੍ਰਾਪਤ</string>
     <string name="staff_audit_action_subscription_chargeback_lost">ਚਾਰਜਬੈਕ ਬਰਕਰਾਰ</string>
     <string name="staff_audit_action_subscription_chargeback_won">ਚਾਰਜਬੈਕ ਖਾਰਜ</string>

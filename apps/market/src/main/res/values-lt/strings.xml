@@ -52,7 +52,7 @@
     <string name="market_checkout_address_heading">Pristatymo adresas</string>
     <string name="market_checkout_address_line1">Adreso 1 eilutė</string>
     <string name="market_checkout_address_line2">Adreso 2 eilutė</string>
-    <string name="market_checkout_address_name">Vardas</string>
+    <string name="market_checkout_address_name">Vardas ir pavardė</string>
     <string name="market_checkout_address_postcode">Pašto kodas</string>
     <string name="market_checkout_address_region">Regionas</string>
     <string name="market_checkout_delivery_download">Atsisiuntimas</string>
@@ -296,7 +296,7 @@
     <string name="market_sidebar_subscribers">Prenumeratoriai</string>
     <string name="market_sidebar_subscriptions">Prenumeratos</string>
     <string name="market_status_active">Aktyvus</string>
-    <string name="market_status_cancelled">Atšaukta</string>
+    <string name="market_status_cancelled">Atšauktas</string>
     <string name="market_status_completed">Baigta</string>
     <string name="market_status_delivered">Pristatyta</string>
     <string name="market_status_disputed">Ginčijama</string>

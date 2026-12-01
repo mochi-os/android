@@ -64,7 +64,7 @@
     <string name="market_checkout_address_heading">Adireshin aikawa</string>
     <string name="market_checkout_address_line1">Layin adireshin 1</string>
     <string name="market_checkout_address_line2">Layin adireshin 2</string>
-    <string name="market_checkout_address_name">Suna</string>
+    <string name="market_checkout_address_name">Cikakken suna</string>
     <string name="market_checkout_address_postcode">Lambar gidan waya</string>
     <string name="market_checkout_address_region">Yanki</string>
     <string name="market_checkout_delivery_download">Saukewa</string>
@@ -553,7 +553,7 @@
     <string name="market_audit_account_stripe_onboarded">An shigar da Stripe</string>
     <string name="market_audit_account_stripe_restricted">An iyakance Stripe</string>
     <string name="market_audit_account_suspended">An dakatar a matsayin mai sayarwa</string>
-    <string name="market_audit_account_unbanned">An sake bayar da dama</string>
+    <string name="market_audit_account_unbanned">An ɗage hani</string>
     <string name="market_audit_account_unsuspended">An cire dakatarwa</string>
     <string name="market_audit_auction_bid_placed">An sanya bid</string>
     <string name="market_audit_auction_created">An ƙirƙiri auction</string>

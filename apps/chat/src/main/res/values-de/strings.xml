@@ -68,7 +68,7 @@
     <string name="chat_delete_confirm_body">Dadurch wird die Nachricht für alle gelöscht und kann nicht rückgängig gemacht werden.</string>
     <string name="chat_delete_own_only">Sie können nur Ihre eigenen Nachrichten löschen</string>
     <string name="chat_selection_title">%1$s ausgewählt</string>
-    <string name="chat_forward_subtitle">Wähle einen Chat oder Freund, um die ausgewählten Nachrichten weiterzuleiten</string>
+    <string name="chat_forward_subtitle">Wählen Sie einen Chat oder Freund, um die ausgewählten Nachrichten weiterzuleiten</string>
     <string name="chat_forward_chats">Chats</string>
     <string name="chat_forward_friends">Freunde</string>
     <string name="chat_policy_title">Eingehende Chats</string>
@@ -91,7 +91,7 @@
     <string name="chat_privacy_receipts">Lesebestätigungen senden</string>
     <string name="chat_privacy_typing">Anzeigen, wann ich tippe</string>
     <string name="chat_invitation">Einladung</string>
-    <string name="chat_invitation_message">Du bist zu dieser Konversation eingeladen</string>
+    <string name="chat_invitation_message">Sie sind zu dieser Konversation eingeladen</string>
     <string name="chat_invitation_accept">Annehmen</string>
     <string name="chat_invitation_decline_short">Ablehnen</string>
     <string name="chat_invitation_decline">Einladung ablehnen</string>
@@ -117,7 +117,7 @@
     <string name="chat_encryption_device">Dieses Gerät</string>
     <string name="chat_encryption_device_omemo">Dieses Gerät (OMEMO)</string>
     <string name="chat_encryption_device_omemo2">Dieses Gerät (OMEMO 2)</string>
-    <string name="chat_encryption_own">Deine anderen Geräte</string>
+    <string name="chat_encryption_own">Ihre anderen Geräte</string>
     <string name="chat_encryption_verified">Verifiziert</string>
     <string name="chat_encryption_distrusted">Nicht vertrauenswürdig</string>
     <string name="chat_encryption_unverified">Nicht verifiziert</string>
@@ -131,18 +131,18 @@
     <string name="chat_encryption_save_failed">Speichern fehlgeschlagen</string>
     <string name="chat_encryption_verify_waiting">Warten auf Annahme der Anfrage</string>
     <string name="chat_encryption_verify_failed">Die Verifizierung konnte nicht gestartet werden</string>
-    <string name="chat_encryption_key_title">Dein Wiederherstellungsschlüssel</string>
-    <string name="chat_encryption_key_keep">Bewahre diesen Schlüssel sicher auf. Er wird nur einmal angezeigt, und deine anderen Matrix-Clients fragen danach, um deine verschlüsselten Nachrichten zu lesen.</string>
-    <string name="chat_encryption_password_asked">Dein Matrix-Server fragt nach dem Passwort deines Kontos.</string>
+    <string name="chat_encryption_key_title">Ihr Wiederherstellungsschlüssel</string>
+    <string name="chat_encryption_key_keep">Bewahren Sie diesen Schlüssel sicher auf. Er wird nur einmal angezeigt, und Ihre anderen Matrix-Clients fragen danach, um Ihre verschlüsselten Nachrichten zu lesen.</string>
+    <string name="chat_encryption_password_asked">Ihr Matrix-Server fragt nach dem Passwort Ihres Kontos.</string>
     <string name="chat_encryption_password">Passwort</string>
     <string name="chat_encryption_password_refused">Das Passwort wurde nicht akzeptiert</string>
     <string name="chat_encryption_setup_failed">Die Wiederherstellung konnte nicht eingerichtet werden</string>
     <string name="chat_encryption_done">Fertig</string>
     <string name="chat_encryption_key">Wiederherstellungsschlüssel</string>
     <string name="chat_encryption_restore">Wiederherstellen</string>
-    <string name="chat_verification_own">Dein Gerät verifizieren</string>
-    <string name="chat_verification_compare">Prüfe, ob auf dem anderen Bildschirm dieselben Emoji erscheinen.</string>
-    <string name="chat_verification_requested_own">Eines deiner anderen Geräte möchte dieses verifizieren.</string>
+    <string name="chat_verification_own">Ihr Gerät verifizieren</string>
+    <string name="chat_verification_compare">Prüfen Sie, ob auf dem anderen Bildschirm dieselben Emoji erscheinen.</string>
+    <string name="chat_verification_requested_own">Eines Ihrer anderen Geräte möchte dieses verifizieren.</string>
     <string name="chat_verification_waiting">Warten auf das andere Gerät...</string>
     <string name="chat_verification_match">Sie stimmen überein</string>
     <string name="chat_verification_mismatch">Sie stimmen nicht überein</string>
@@ -156,7 +156,7 @@
     <string name="chat_receipt_delivered">Zugestellt</string>
     <string name="chat_receipt_read">Gelesen</string>
     <string name="chat_verification_title">%1$s verifizieren</string>
-    <string name="chat_verification_requested">%1$s möchte dich verifizieren.</string>
+    <string name="chat_verification_requested">%1$s möchte Sie verifizieren.</string>
     <string name="chat_typing_one">%1$s tippt...</string>
     <string name="chat_typing_many">%1$s tippen...</string>
     <plurals name="chat_thread_earlier_count">
@@ -181,7 +181,7 @@
         <item quantity="one">Zu %1$s neuen Nachricht springen</item>
         <item quantity="other">Zu %1$s neuen Nachrichten springen</item>
     </plurals>
-    <string name="chat_message_distrusted">Von einem Gerät gesendet, dem du nicht vertraust</string>
+    <string name="chat_message_distrusted">Von einem Gerät gesendet, dem Sie nicht vertrauen</string>
     <string name="chat_message_mismatched">Von einem Gerät gesendet, dessen Schlüssel nicht übereinstimmen</string>
     <string name="chat_list_select">Chat auswählen</string>
     <string name="chat_message_discard">Verwerfen</string>
