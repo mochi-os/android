@@ -93,4 +93,7 @@
     <string name="federation_failure">Última falla: %1$s</string>
     <string name="notifications_rss_existing">Añadir a suscripciones existentes</string>
     <string name="notifications_rss_delete_message">Esto eliminará este feed de forma permanente. Los lectores RSS que lo usen ya no podrán acceder a tus notificaciones.</string>
+    <string name="networks_recovery_unconfirmed">El directorio de identidades no confirmó esta clave, pero puede que la esté usando. Guárdala y crea otra más adelante si la cuenta sigue sin mostrar ninguna clave de recuperación.</string>
+    <string name="networks_restoring">Aún no se ha movido aquí</string>
+    <string name="networks_move_here">Mover aquí</string>
 </resources>

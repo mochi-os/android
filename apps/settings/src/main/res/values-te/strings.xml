@@ -684,4 +684,10 @@
     <string name="notifications_rss_deleted">ఫీడ్ తొలగించబడింది</string>
     <string name="notifications_rss_default_name">RSS ఫీడ్</string>
     <string name="networks_off">సర్వర్ నిర్వాహకుడు ఆఫ్ చేశారు</string>
+    <string name="networks_arriving">ఇక్కడికి తరలిస్తోంది</string>
+    <string name="networks_key_pending">సంతకం కీ (నిర్ధారించబడలేదు)</string>
+    <string name="networks_key_unconfirmed">రికవరీ కీ (నిర్ధారించబడలేదు)</string>
+    <string name="networks_recovery_unconfirmed">గుర్తింపు డైరెక్టరీ ఈ కీని నిర్ధారించలేదు, కానీ దాన్ని ఉపయోగిస్తూ ఉండవచ్చు. దాన్ని భద్రపరచుకోండి, ఖాతాలో ఇంకా ఏ రికవరీ కీ కనిపించకపోతే తర్వాత మరొకటి సృష్టించండి.</string>
+    <string name="networks_restoring">ఇంకా ఇక్కడికి తరలించబడలేదు</string>
+    <string name="networks_move_here">ఇక్కడికి తరలించండి</string>
 </resources>

@@ -702,4 +702,10 @@
     <string name="notifications_rss_deleted">Srautas ištrintas</string>
     <string name="notifications_rss_default_name">RSS srautas</string>
     <string name="networks_off">Išjungė serverio administratorius</string>
+    <string name="networks_arriving">Perkeliama čia</string>
+    <string name="networks_key_pending">Pasirašymo raktas (nepatvirtintas)</string>
+    <string name="networks_key_unconfirmed">Atkūrimo raktas (nepatvirtintas)</string>
+    <string name="networks_recovery_unconfirmed">Tapatybių katalogas šio rakto nepatvirtino, bet galbūt jį naudoja. Pasilikite jį ir vėliau sukurkite kitą, jei paskyra vis dar nerodo atkūrimo rakto.</string>
+    <string name="networks_restoring">Dar neperkelta čia</string>
+    <string name="networks_move_here">Perkelti čia</string>
 </resources>

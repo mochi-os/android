@@ -683,4 +683,10 @@
     <string name="notifications_rss_deleted">Feed chhaqtayatawa</string>
     <string name="notifications_rss_default_name">RSS feed</string>
     <string name="networks_off">Servidor administradorampiw desactivatawa</string>
+    <string name="networks_arriving">Akar saraski</string>
+    <string name="networks_key_pending">Firmañ llave (jan chiqanchata)</string>
+    <string name="networks_key_unconfirmed">Qhispiyaña llave (jan chiqanchata)</string>
+    <string name="networks_recovery_unconfirmed">Identidad directoriox janiw aka llave chiqanchkiti, ukampis apnaqaskaspawa. Imxam, ukat cuentax janiw qhispiyaña llave uñacht\'aykaniti ukhaxa, qhipat yaqha luram.</string>
+    <string name="networks_restoring">Janïr akar apatäkiti</string>
+    <string name="networks_move_here">Akar apanim</string>
 </resources>

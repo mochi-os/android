@@ -687,4 +687,10 @@
     <string name="notifications_rss_deleted">Canal suprimit</string>
     <string name="notifications_rss_default_name">Canal RSS</string>
     <string name="networks_off">Desactivat per l\'administrador del servidor</string>
+    <string name="networks_arriving">S\'està traslladant aquí</string>
+    <string name="networks_key_pending">Clau de signatura (no confirmada)</string>
+    <string name="networks_key_unconfirmed">Clau de recuperació (no confirmada)</string>
+    <string name="networks_recovery_unconfirmed">El directori d\'identitats no ha confirmat aquesta clau, però potser l\'està fent servir. Conserveu-la i creeu-ne una altra més endavant si el compte encara no mostra cap clau de recuperació.</string>
+    <string name="networks_restoring">Encara no s\'ha traslladat aquí</string>
+    <string name="networks_move_here">Trasllada aquí</string>
 </resources>

@@ -671,4 +671,10 @@
     <string name="notifications_rss_deleted">ລຶບຟີດແລ້ວ</string>
     <string name="notifications_rss_default_name">ຟີດ RSS</string>
     <string name="networks_off">ຖືກປິດໂດຍຜູ້ດູແລລະບົບເຊີບເວີ</string>
+    <string name="networks_arriving">ກຳລັງຍ້າຍມາທີ່ນີ້</string>
+    <string name="networks_key_pending">ກະແຈລົງລາຍເຊັນ (ຍັງບໍ່ຢືນຢັນ)</string>
+    <string name="networks_key_unconfirmed">ກະແຈກູ້ຄືນ (ຍັງບໍ່ຢືນຢັນ)</string>
+    <string name="networks_recovery_unconfirmed">ລາຍຊື່ຕົວຕົນບໍ່ໄດ້ຢືນຢັນກະແຈນີ້, ແຕ່ອາດກຳລັງໃຊ້ມັນຢູ່. ເກັບມັນໄວ້, ແລະສ້າງອັນອື່ນພາຍຫຼັງ ຖ້າບັນຊີຍັງບໍ່ສະແດງກະແຈກູ້ຄືນ.</string>
+    <string name="networks_restoring">ຍັງບໍ່ໄດ້ຍ້າຍມາທີ່ນີ້</string>
+    <string name="networks_move_here">ຍ້າຍມາທີ່ນີ້</string>
 </resources>

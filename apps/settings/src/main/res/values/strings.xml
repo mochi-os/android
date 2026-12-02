@@ -503,6 +503,9 @@
     <string name="networks_name_on">%1$s on %2$s</string>
     <string name="networks_network_for">%1$s for %2$s</string>
     <string name="networks_linked_accounts">Linked accounts</string>
+    <string name="networks_arriving">Moving here</string>
+    <string name="networks_restoring">Not moved here yet</string>
+    <string name="networks_move_here">Move here</string>
     <string name="networks_communities">Communities</string>
     <string name="networks_account_actions">Account actions</string>
     <string name="networks_account_created">Account created</string>
@@ -559,12 +562,15 @@
     <string name="networks_key_signing">Signing key</string>
     <string name="networks_key_rotation">Rotation key</string>
     <string name="networks_key_recovery">Recovery key</string>
+    <string name="networks_key_pending">Signing key (unconfirmed)</string>
+    <string name="networks_key_unconfirmed">Recovery key (unconfirmed)</string>
     <string name="networks_key_other">Key</string>
     <string name="networks_recovery">Recovery key</string>
     <string name="networks_recovery_title">Make a recovery key?</string>
     <string name="networks_recovery_message">A recovery key lets you move the account or undo what a compromised server did. It replaces any earlier one and is shown once.</string>
     <string name="networks_recovery_make">Make key</string>
     <string name="networks_recovery_hint">Shown once. Keep it somewhere safe: it is not stored here.</string>
+    <string name="networks_recovery_unconfirmed">The identity directory did not confirm this key, but may be using it. Keep it, and make another later if the account still shows no recovery key.</string>
     <string name="networks_recovery_failed">Could not make the recovery key</string>
     <string name="networks_password_title">Sign in from another app</string>
     <string name="networks_server">Server</string>

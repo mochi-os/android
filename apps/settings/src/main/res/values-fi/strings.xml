@@ -684,4 +684,10 @@
     <string name="notifications_rss_deleted">Syöte poistettu</string>
     <string name="notifications_rss_default_name">RSS-syöte</string>
     <string name="networks_off">Palvelimen ylläpitäjä on poistanut käytöstä</string>
+    <string name="networks_arriving">Siirtymässä tänne</string>
+    <string name="networks_key_pending">Allekirjoitusavain (vahvistamaton)</string>
+    <string name="networks_key_unconfirmed">Palautusavain (vahvistamaton)</string>
+    <string name="networks_recovery_unconfirmed">Identiteettihakemisto ei vahvistanut tätä avainta, mutta saattaa käyttää sitä. Säilytä se ja luo myöhemmin uusi, jos tilillä ei vieläkään näy palautusavainta.</string>
+    <string name="networks_restoring">Ei vielä siirretty tänne</string>
+    <string name="networks_move_here">Siirrä tänne</string>
 </resources>

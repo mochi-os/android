@@ -684,4 +684,10 @@
     <string name="notifications_rss_deleted">Емисията е изтрита</string>
     <string name="notifications_rss_default_name">RSS емисия</string>
     <string name="networks_off">Изключено от администратора на сървъра</string>
+    <string name="networks_arriving">Премества се тук</string>
+    <string name="networks_key_pending">Ключ за подписване (непотвърден)</string>
+    <string name="networks_key_unconfirmed">Ключ за възстановяване (непотвърден)</string>
+    <string name="networks_recovery_unconfirmed">Директорията на самоличностите не потвърди този ключ, но може да го използва. Запазете го и по-късно създайте друг, ако профилът все още показва, че няма ключ за възстановяване.</string>
+    <string name="networks_restoring">Все още не е преместен тук</string>
+    <string name="networks_move_here">Премести тук</string>
 </resources>

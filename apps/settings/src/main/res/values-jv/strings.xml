@@ -671,4 +671,10 @@
     <string name="notifications_rss_deleted">Feed dibusak</string>
     <string name="notifications_rss_default_name">Feed RSS</string>
     <string name="networks_off">Dipateni dening administrator server</string>
+    <string name="networks_arriving">Lagi pindhah mrene</string>
+    <string name="networks_key_pending">Kunci tandha tangan (durung dikonfirmasi)</string>
+    <string name="networks_key_unconfirmed">Kunci pemulihan (durung dikonfirmasi)</string>
+    <string name="networks_recovery_unconfirmed">Direktori identitas ora ngonfirmasi kunci iki, nanging bisa uga lagi nggunakaké. Simpen kunci iki, lan gawé liyané mengko yèn akun isih ora nuduhaké kunci pemulihan.</string>
+    <string name="networks_restoring">Durung dipindhah mrene</string>
+    <string name="networks_move_here">Pindhahaké mrene</string>
 </resources>

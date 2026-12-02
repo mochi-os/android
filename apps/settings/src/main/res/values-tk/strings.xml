@@ -684,4 +684,10 @@
     <string name="notifications_rss_deleted">Akym pozuldy</string>
     <string name="notifications_rss_default_name">RSS akymy</string>
     <string name="networks_off">Serweriň dolandyryjysy tarapyndan öçürildi</string>
+    <string name="networks_arriving">Şu ýere göçýär</string>
+    <string name="networks_key_pending">Gol açary (tassyklanmadyk)</string>
+    <string name="networks_key_unconfirmed">Dikeldiş açary (tassyklanmadyk)</string>
+    <string name="networks_recovery_unconfirmed">Şahsyýet katalogy bu açary tassyklamady, ýöne ony ulanýan bolmagy mümkin. Ony saklaň we hasapda henizem dikeldiş açary görkezilmese, soňra başgasyny dörediň.</string>
+    <string name="networks_restoring">Entek şu ýere geçirilmedi</string>
+    <string name="networks_move_here">Şu ýere geçir</string>
 </resources>

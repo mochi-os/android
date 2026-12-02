@@ -684,4 +684,10 @@
     <string name="notifications_rss_deleted">Feed slettet</string>
     <string name="notifications_rss_default_name">RSS-feed</string>
     <string name="networks_off">Slået fra af serveradministratoren</string>
+    <string name="networks_arriving">Flytter hertil</string>
+    <string name="networks_key_pending">Signeringsnøgle (ubekræftet)</string>
+    <string name="networks_key_unconfirmed">Gendannelsesnøgle (ubekræftet)</string>
+    <string name="networks_recovery_unconfirmed">Identitetskataloget bekræftede ikke denne nøgle, men bruger den måske. Gem den, og opret en anden senere, hvis kontoen stadig ikke viser nogen gendannelsesnøgle.</string>
+    <string name="networks_restoring">Endnu ikke flyttet hertil</string>
+    <string name="networks_move_here">Flyt hertil</string>
 </resources>

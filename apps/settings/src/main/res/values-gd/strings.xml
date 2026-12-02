@@ -710,4 +710,10 @@
     <string name="notifications_rss_deleted">Chaidh an inbhir a sguabadh às</string>
     <string name="notifications_rss_default_name">Sruth RSS</string>
     <string name="networks_off">Air a chur dheth le rianaire an fhrithealaiche</string>
+    <string name="networks_arriving">A\' gluasad an-seo</string>
+    <string name="networks_key_pending">Iuchair soidhnidh (gun dearbhadh)</string>
+    <string name="networks_key_unconfirmed">Iuchair aisig (gun dearbhadh)</string>
+    <string name="networks_recovery_unconfirmed">Cha do dhearbh an t-eòlaire dhearbh-aithne an iuchair seo, ach dh\'fhaoidte gu bheil e ga cleachdadh. Cùm i, agus cruthaich tè eile às dèidh làimh mur eil an cunntas fhathast a\' sealltainn iuchair aisig.</string>
+    <string name="networks_restoring">Cha deach a ghluasad an-seo fhathast</string>
+    <string name="networks_move_here">Gluais an-seo</string>
 </resources>

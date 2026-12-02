@@ -723,4 +723,10 @@
     <string name="notifications_rss_deleted">Tħassret il-feed</string>
     <string name="notifications_rss_default_name">Feed RSS</string>
     <string name="networks_off">Mitfi mill-amministratur tas-server</string>
+    <string name="networks_arriving">Qed jiġi ttrasferit hawn</string>
+    <string name="networks_key_pending">Ċavetta tal-iffirmar (mhux ikkonfermata)</string>
+    <string name="networks_key_unconfirmed">Ċavetta ta\' rkupru (mhux ikkonfermata)</string>
+    <string name="networks_recovery_unconfirmed">Id-direttorju tal-identitajiet ma kkonfermax din iċ-ċavetta, iżda jista\' jkun qed jużaha. Żommha, u agħmel oħra aktar tard jekk il-kont xorta ma juri l-ebda ċavetta ta\' rkupru.</string>
+    <string name="networks_restoring">Għadu ma ġiex ittrasferit hawn</string>
+    <string name="networks_move_here">Ittrasferixxi hawn</string>
 </resources>

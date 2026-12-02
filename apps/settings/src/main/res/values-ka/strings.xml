@@ -684,4 +684,10 @@
     <string name="notifications_rss_deleted">არხი წაიშალა</string>
     <string name="notifications_rss_default_name">RSS ფიდი</string>
     <string name="networks_off">გამორთულია სერვერის ადმინისტრატორის მიერ</string>
+    <string name="networks_arriving">აქ გადმოდის</string>
+    <string name="networks_key_pending">ხელმოწერის გასაღები (დაუდასტურებელი)</string>
+    <string name="networks_key_unconfirmed">აღდგენის გასაღები (დაუდასტურებელი)</string>
+    <string name="networks_recovery_unconfirmed">იდენტობების დირექტორიამ ეს გასაღები არ დაადასტურა, მაგრამ შესაძლოა იყენებდეს. შეინახეთ იგი და მოგვიანებით შექმენით სხვა, თუ ანგარიში კვლავ არ აჩვენებს აღდგენის გასაღებს.</string>
+    <string name="networks_restoring">ჯერ არ არის აქ გადმოტანილი</string>
+    <string name="networks_move_here">აქ გადმოტანა</string>
 </resources>

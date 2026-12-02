@@ -684,4 +684,10 @@
     <string name="notifications_rss_deleted">Voog kustutatud</string>
     <string name="notifications_rss_default_name">RSS-voog</string>
     <string name="networks_off">Serveri administraatori poolt välja lülitatud</string>
+    <string name="networks_arriving">Kolib siia</string>
+    <string name="networks_key_pending">Allkirjastamisvõti (kinnitamata)</string>
+    <string name="networks_key_unconfirmed">Taastevõti (kinnitamata)</string>
+    <string name="networks_recovery_unconfirmed">Identiteedikataloog ei kinnitanud seda võtit, kuid võib seda kasutada. Hoidke see alles ja looge hiljem uus, kui konto ei näita ikka veel taastevõtit.</string>
+    <string name="networks_restoring">Pole veel siia toodud</string>
+    <string name="networks_move_here">Too siia</string>
 </resources>

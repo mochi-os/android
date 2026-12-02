@@ -684,4 +684,10 @@
     <string name="notifications_rss_deleted">Hírcsatorna törölve</string>
     <string name="notifications_rss_default_name">RSS hírfolyam</string>
     <string name="networks_off">A kiszolgáló rendszergazdája kikapcsolta</string>
+    <string name="networks_arriving">Ideköltözik</string>
+    <string name="networks_key_pending">Aláíró kulcs (nem megerősített)</string>
+    <string name="networks_key_unconfirmed">Helyreállítási kulcs (nem megerősített)</string>
+    <string name="networks_recovery_unconfirmed">Az identitáskönyvtár nem erősítette meg ezt a kulcsot, de lehet, hogy használja. Őrizze meg, és később hozzon létre egy újat, ha a fiók továbbra sem mutat helyreállítási kulcsot.</string>
+    <string name="networks_restoring">Még nincs ide áthozva</string>
+    <string name="networks_move_here">Áthozás ide</string>
 </resources>

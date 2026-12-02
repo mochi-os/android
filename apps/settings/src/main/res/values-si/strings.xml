@@ -684,4 +684,10 @@
     <string name="notifications_rss_deleted">සංග්‍රහය මකන ලදී</string>
     <string name="notifications_rss_default_name">RSS සංග්‍රහය</string>
     <string name="networks_off">සේවාදායක පරිපාලක විසින් ක්‍රියාවිරහිත කර ඇත</string>
+    <string name="networks_arriving">මෙහි ගෙන එමින්</string>
+    <string name="networks_key_pending">අත්සන් යතුර (තහවුරු නොකළ)</string>
+    <string name="networks_key_unconfirmed">ප්‍රතිසාධන යතුර (තහවුරු නොකළ)</string>
+    <string name="networks_recovery_unconfirmed">අනන්‍යතා නාමාවලිය මෙම යතුර තහවුරු නොකළ නමුත් එය භාවිත කරමින් සිටිය හැක. එය තබාගෙන, ගිණුමේ තවමත් ප්‍රතිසාධන යතුරක් නොපෙන්වයි නම් පසුව තවත් එකක් සාදන්න.</string>
+    <string name="networks_restoring">තවම මෙහි ගෙන ආවේ නැත</string>
+    <string name="networks_move_here">මෙහි ගෙන එන්න</string>
 </resources>

@@ -674,4 +674,10 @@
     <string name="notifications_rss_deleted">訂閱源已經刪除咗</string>
     <string name="notifications_rss_default_name">RSS 訂閱源</string>
     <string name="networks_off">已經被伺服器管理員熄咗</string>
+    <string name="networks_arriving">搬緊過嚟呢度</string>
+    <string name="networks_key_pending">簽署金鑰（未確認）</string>
+    <string name="networks_key_unconfirmed">復原金鑰（未確認）</string>
+    <string name="networks_recovery_unconfirmed">身分目錄冇確認到呢條金鑰，但可能用緊佢。請保留呢條金鑰，如果帳戶之後仲係顯示冇復原金鑰，就再建立一條。</string>
+    <string name="networks_restoring">仲未搬過嚟呢度</string>
+    <string name="networks_move_here">搬過嚟呢度</string>
 </resources>

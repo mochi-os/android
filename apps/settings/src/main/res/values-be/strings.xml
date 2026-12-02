@@ -710,4 +710,10 @@
     <string name="notifications_rss_deleted">Стужка выдалена</string>
     <string name="notifications_rss_default_name">RSS-стужка</string>
     <string name="networks_off">Адключана адміністратарам сервера</string>
+    <string name="networks_arriving">Пераязджае сюды</string>
+    <string name="networks_key_pending">Ключ подпісу (не пацверджаны)</string>
+    <string name="networks_key_unconfirmed">Ключ аднаўлення (не пацверджаны)</string>
+    <string name="networks_recovery_unconfirmed">Каталог ідэнтычнасцей не пацвердзіў гэты ключ, але можа ім карыстацца. Захавайце яго і пазней стварыце іншы, калі ўліковы запіс усё яшчэ паказвае, што ключа аднаўлення няма.</string>
+    <string name="networks_restoring">Яшчэ не перанесены сюды</string>
+    <string name="networks_move_here">Перанесці сюды</string>
 </resources>

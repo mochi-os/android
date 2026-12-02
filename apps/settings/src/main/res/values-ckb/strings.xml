@@ -684,4 +684,10 @@
     <string name="notifications_rss_deleted">فید سڕایەوە</string>
     <string name="notifications_rss_default_name">فیدی RSS</string>
     <string name="networks_off">لەلایەن بەڕێوەبەری ڕاژەکارەوە کوژێنراوەتەوە</string>
+    <string name="networks_arriving">گواستنەوە بۆ ئێرە</string>
+    <string name="networks_key_pending">کلیلی واژۆکردن (پشتڕاستنەکراوە)</string>
+    <string name="networks_key_unconfirmed">کلیلی گەڕاندنەوە (پشتڕاستنەکراوە)</string>
+    <string name="networks_recovery_unconfirmed">دایرێکتۆری ناسنامەکان ئەم کلیلەی پشتڕاست نەکردەوە، بەڵام لەوانەیە بەکاری بهێنێت. بیپارێزە، و ئەگەر هەژمارەکە هێشتا هیچ کلیلی گەڕاندنەوە پیشان نادات، دواتر یەکێکی تر دروست بکە.</string>
+    <string name="networks_restoring">هێشتا نەگوازراوەتەوە بۆ ئێرە</string>
+    <string name="networks_move_here">بگوازەرەوە بۆ ئێرە</string>
 </resources>

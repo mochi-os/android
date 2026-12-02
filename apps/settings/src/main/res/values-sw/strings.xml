@@ -684,4 +684,10 @@
     <string name="notifications_rss_deleted">Mlisho umefutwa</string>
     <string name="notifications_rss_default_name">Mlisho wa RSS</string>
     <string name="networks_off">Imezimwa na msimamizi wa seva</string>
+    <string name="networks_arriving">Inahamia hapa</string>
+    <string name="networks_key_pending">Ufunguo wa kutia sahihi (haijathibitishwa)</string>
+    <string name="networks_key_unconfirmed">Ufunguo wa kurejesha (haijathibitishwa)</string>
+    <string name="networks_recovery_unconfirmed">Saraka ya utambulisho haikuthibitisha ufunguo huu, lakini huenda inautumia. Uhifadhi, na uunde mwingine baadaye ikiwa akaunti bado haionyeshi ufunguo wa kurejesha.</string>
+    <string name="networks_restoring">Bado haijahamishiwa hapa</string>
+    <string name="networks_move_here">Hamishia hapa</string>
 </resources>

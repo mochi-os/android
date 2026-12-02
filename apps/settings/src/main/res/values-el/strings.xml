@@ -684,4 +684,10 @@
     <string name="notifications_rss_deleted">Η ροή διαγράφηκε</string>
     <string name="notifications_rss_default_name">Ροή RSS</string>
     <string name="networks_off">Απενεργοποιήθηκε από τον διαχειριστή του διακομιστή</string>
+    <string name="networks_arriving">Μεταφέρεται εδώ</string>
+    <string name="networks_key_pending">Κλειδί υπογραφής (μη επιβεβαιωμένο)</string>
+    <string name="networks_key_unconfirmed">Κλειδί ανάκτησης (μη επιβεβαιωμένο)</string>
+    <string name="networks_recovery_unconfirmed">Ο κατάλογος ταυτοτήτων δεν επιβεβαίωσε αυτό το κλειδί, αλλά ίσως το χρησιμοποιεί. Κρατήστε το και δημιουργήστε άλλο αργότερα, αν ο λογαριασμός εξακολουθεί να μη δείχνει κλειδί ανάκτησης.</string>
+    <string name="networks_restoring">Δεν έχει μεταφερθεί ακόμη εδώ</string>
+    <string name="networks_move_here">Μεταφορά εδώ</string>
 </resources>

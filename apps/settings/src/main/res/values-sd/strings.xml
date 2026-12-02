@@ -684,4 +684,10 @@
     <string name="notifications_rss_deleted">فيڊ ختم ٿي وئي</string>
     <string name="notifications_rss_default_name">RSS فيڊ</string>
     <string name="networks_off">سرور منتظم پاران بند ڪيو ويو</string>
+    <string name="networks_arriving">هتي منتقل ٿي رهيو آهي</string>
+    <string name="networks_key_pending">صحيح جي ڪنجي (اڻ تصديق ٿيل)</string>
+    <string name="networks_key_unconfirmed">بحالي ڪنجي (اڻ تصديق ٿيل)</string>
+    <string name="networks_recovery_unconfirmed">سڃاڻپ ڊائريڪٽري هن ڪنجي جي تصديق نه ڪئي، پر ٿي سگهي ٿو ته ان کي استعمال ڪري رهي هجي. ان کي سنڀالي رکو، ۽ جيڪڏهن کاتي ۾ اڃا به ڪا بحالي ڪنجي نظر نه اچي ته پوءِ ٻي ٺاهيو.</string>
+    <string name="networks_restoring">اڃا هتي منتقل نه ٿيو آهي</string>
+    <string name="networks_move_here">هتي منتقل ڪريو</string>
 </resources>

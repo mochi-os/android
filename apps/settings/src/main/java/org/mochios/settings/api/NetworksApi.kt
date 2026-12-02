@@ -57,6 +57,17 @@ data class NetworkAccount(
     val labelers: List<String> = emptyList(),
     // A hosted fediverse or Bluesky account's home feed.
     val home: String = "",
+    // A restored Bluesky account, until it is moved here.
+    val restoring: NetworkRestoring? = null,
+)
+
+/**
+ * A restored Bluesky account not yet moved here: the handle it would take, on
+ * this server's domain. It moves when the user names its handle.
+ */
+data class NetworkRestoring(
+    val name: String = "",
+    val domain: String = "",
 )
 
 /**
@@ -159,9 +170,15 @@ data class AccountKey(
     val created: Long = 0,
 )
 
-/** A Bluesky recovery key; the private half is shown once and kept nowhere. */
+/**
+ * A Bluesky recovery key; the private half is shown once and kept nowhere.
+ * Not [confirmed] where the identity directory may have taken the key but
+ * neither its answer nor a second look arrived: the key may be in use, so the
+ * user keeps it all the same.
+ */
 data class RecoveryKey(
     @SerializedName("private") val secret: String = "",
+    val confirmed: Boolean = true,
 )
 
 data class MintedPassword(val password: String = "")
@@ -278,6 +295,11 @@ interface NetworksApi {
     @POST("settings/-/user/networks/account/remove")
     suspend fun remove(@Field("id") id: String): Response<Unit>
 
+    /**
+     * [handle] moves a restored Bluesky account here, onto that handle, on
+     * [domain], the domain the user was shown: the server refuses the move if
+     * the account would now go elsewhere.
+     */
     @FormUrlEncoded
     @POST("settings/-/user/networks/account/update")
     suspend fun update(
@@ -286,6 +308,8 @@ interface NetworksApi {
         @Field("profile") profile: Boolean? = null,
         @Field("automated") automated: Boolean? = null,
         @Field("labelers") labelers: String? = null,
+        @Field("handle") handle: String? = null,
+        @Field("domain") domain: String? = null,
     ): Response<NetworkAccount>
 
     /** The aliases as one JSON list; an empty list clears them. */

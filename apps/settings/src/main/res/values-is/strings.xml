@@ -684,4 +684,10 @@
     <string name="notifications_rss_deleted">Streymi eytt</string>
     <string name="notifications_rss_default_name">RSS-straumur</string>
     <string name="networks_off">Slökkt af kerfisstjóra netþjónsins</string>
+    <string name="networks_arriving">Flyst hingað</string>
+    <string name="networks_key_pending">Undirritunarlykill (óstaðfestur)</string>
+    <string name="networks_key_unconfirmed">Endurheimtarlykill (óstaðfestur)</string>
+    <string name="networks_recovery_unconfirmed">Auðkennaskráin staðfesti ekki þennan lykil, en gæti verið að nota hann. Geymdu hann og búðu til annan síðar ef aðgangurinn sýnir enn engan endurheimtarlykil.</string>
+    <string name="networks_restoring">Ekki enn fluttur hingað</string>
+    <string name="networks_move_here">Flytja hingað</string>
 </resources>

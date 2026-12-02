@@ -684,4 +684,10 @@
     <string name="notifications_rss_deleted">Lent silindi</string>
     <string name="notifications_rss_default_name">RSS lenti</string>
     <string name="networks_off">Server administratoru tərəfindən söndürülüb</string>
+    <string name="networks_arriving">Bura köçür</string>
+    <string name="networks_key_pending">İmza açarı (təsdiqlənməmiş)</string>
+    <string name="networks_key_unconfirmed">Bərpa açarı (təsdiqlənməmiş)</string>
+    <string name="networks_recovery_unconfirmed">Kimlik kataloqu bu açarı təsdiqləmədi, lakin ondan istifadə edə bilər. Onu saxlayın və hesab hələ də bərpa açarı göstərmirsə, sonra başqasını yaradın.</string>
+    <string name="networks_restoring">Hələ bura köçürülməyib</string>
+    <string name="networks_move_here">Bura köçür</string>
 </resources>

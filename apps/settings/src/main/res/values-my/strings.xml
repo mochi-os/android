@@ -671,4 +671,10 @@
     <string name="notifications_rss_deleted">ဖိဒ် ဖျက်ပြီးပါပြီ</string>
     <string name="notifications_rss_default_name">RSS ဖိဒ်</string>
     <string name="networks_off">ဆာဗာစီမံခန့်ခွဲသူက ပိတ်ထားသည်</string>
+    <string name="networks_arriving">ဤနေရာသို့ ပြောင်းရွှေ့နေသည်</string>
+    <string name="networks_key_pending">လက်မှတ်ထိုးသော့ (အတည်မပြုရသေး)</string>
+    <string name="networks_key_unconfirmed">ပြန်လည်ရယူရေးသော့ (အတည်မပြုရသေး)</string>
+    <string name="networks_recovery_unconfirmed">အထောက်အထား လမ်းညွှန်က ဤသော့ကို အတည်မပြုခဲ့သော်လည်း အသုံးပြုနေနိုင်ပါသည်။ ၎င်းကို သိမ်းထားပြီး အကောင့်တွင် ပြန်လည်ရယူရေးသော့ မပြသေးပါက နောက်မှ နောက်တစ်ခု ပြုလုပ်ပါ။</string>
+    <string name="networks_restoring">ဤနေရာသို့ မရွှေ့ရသေးပါ</string>
+    <string name="networks_move_here">ဤနေရာသို့ ရွှေ့ရန်</string>
 </resources>

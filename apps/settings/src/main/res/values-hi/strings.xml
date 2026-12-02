@@ -684,4 +684,10 @@
     <string name="notifications_rss_deleted">फीड हटाया गया</string>
     <string name="notifications_rss_default_name">RSS फ़ीड</string>
     <string name="networks_off">सर्वर व्यवस्थापक द्वारा बंद किया गया</string>
+    <string name="networks_arriving">यहाँ आ रहा है</string>
+    <string name="networks_key_pending">हस्ताक्षर कुंजी (अपुष्ट)</string>
+    <string name="networks_key_unconfirmed">रिकवरी कुंजी (अपुष्ट)</string>
+    <string name="networks_recovery_unconfirmed">पहचान डायरेक्टरी ने इस कुंजी की पुष्टि नहीं की, लेकिन शायद वह इसका उपयोग कर रही है। इसे सँभालकर रखें, और अगर खाते में अब भी कोई रिकवरी कुंजी नहीं दिखती, तो बाद में दूसरी बनाएँ।</string>
+    <string name="networks_restoring">अभी यहाँ नहीं लाया गया</string>
+    <string name="networks_move_here">यहाँ लाएँ</string>
 </resources>

@@ -684,4 +684,10 @@
     <string name="notifications_rss_deleted">Фийд устгагдсан</string>
     <string name="notifications_rss_default_name">RSS фид</string>
     <string name="networks_off">Серверийн админ идэвхгүй болгосон</string>
+    <string name="networks_arriving">Энд шилжиж байна</string>
+    <string name="networks_key_pending">Гарын үсгийн түлхүүр (баталгаажаагүй)</string>
+    <string name="networks_key_unconfirmed">Сэргээх түлхүүр (баталгаажаагүй)</string>
+    <string name="networks_recovery_unconfirmed">Таних тэмдгийн лавлах энэ түлхүүрийг баталгаажуулаагүй ч ашиглаж байж магадгүй. Үүнийг хадгалаад, бүртгэлд сэргээх түлхүүр одоо ч харагдахгүй байвал дараа нь өөрийг үүсгээрэй.</string>
+    <string name="networks_restoring">Энд хараахан шилжээгүй</string>
+    <string name="networks_move_here">Энд шилжүүлэх</string>
 </resources>

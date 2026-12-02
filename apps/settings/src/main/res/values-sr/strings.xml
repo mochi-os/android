@@ -697,4 +697,10 @@
     <string name="notifications_rss_deleted">Фид обрисан</string>
     <string name="notifications_rss_default_name">RSS фид</string>
     <string name="networks_off">Искључио администратор сервера</string>
+    <string name="networks_arriving">Премешта се овде</string>
+    <string name="networks_key_pending">Кључ за потписивање (непотврђен)</string>
+    <string name="networks_key_unconfirmed">Кључ за опоравак (непотврђен)</string>
+    <string name="networks_recovery_unconfirmed">Именик идентитета није потврдио овај кључ, али га можда користи. Сачувајте га и касније направите други ако налог и даље не приказује кључ за опоравак.</string>
+    <string name="networks_restoring">Још није премештено овде</string>
+    <string name="networks_move_here">Премести овде</string>
 </resources>

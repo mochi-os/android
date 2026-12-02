@@ -290,4 +290,8 @@
     <string name="notifications_rss_delete_message">Isso excluirá este feed permanentemente. Leitores de RSS que o utilizam não poderão mais acessar suas notificações.</string>
     <string name="notifications_rss_renamed">Feed renomeado</string>
     <string name="notifications_rss_deleted">Feed excluído</string>
+    <string name="networks_arriving">Mudando para cá</string>
+    <string name="networks_recovery_unconfirmed">O diretório de identidades não confirmou esta chave, mas pode estar usando-a. Guarde-a e crie outra mais tarde se a conta continuar sem mostrar nenhuma chave de recuperação.</string>
+    <string name="networks_restoring">Ainda não foi movida para cá</string>
+    <string name="networks_move_here">Mover para cá</string>
 </resources>

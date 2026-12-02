@@ -710,4 +710,10 @@
     <string name="notifications_rss_deleted">Стрічку видалено</string>
     <string name="notifications_rss_default_name">RSS-стрічка</string>
     <string name="networks_off">Вимкнено адміністратором сервера</string>
+    <string name="networks_arriving">Переноситься сюди</string>
+    <string name="networks_key_pending">Ключ підпису (не підтверджений)</string>
+    <string name="networks_key_unconfirmed">Ключ відновлення (не підтверджений)</string>
+    <string name="networks_recovery_unconfirmed">Каталог ідентичностей не підтвердив цей ключ, але, можливо, використовує його. Збережіть його і згодом створіть інший, якщо обліковий запис і далі не показує ключа відновлення.</string>
+    <string name="networks_restoring">Ще не перенесено сюди</string>
+    <string name="networks_move_here">Перенести сюди</string>
 </resources>

@@ -20,8 +20,14 @@ import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasAnyDescendant
+import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasProgressBarRangeInfo
 import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasText
@@ -32,6 +38,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTextReplacement
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -162,6 +169,149 @@ class NetworksDialogsTest {
 
     private fun common(id: Int): String = RuntimeEnvironment.getApplication().getString(id)
 
+    private fun shown(words: String) = rule.waitUntil(5000) { rule.onAllNodes(hasText(words)).fetchSemanticsNodes().isNotEmpty() }
+
+    /** A button of the dialog titled [title], for when one is open over another. */
+    private fun button(label: Int, title: Int) = rule.onNode(
+        hasText(text(label)) and hasClickAction() and hasAnyAncestor(isDialog() and hasAnyDescendant(hasText(text(title)))),
+    )
+
+    @Test
+    fun `a name typed with a hyphen is free in the chooser where the server says its underscored spelling is`() {
+        rule.setContent {
+            HandleChooser(
+                domains = listOf("a.example"),
+                suggestion = "alice-y",
+                title = "Choose a handle",
+                reserving = false,
+                check = { name, domain -> Result.success(Availability(available = true, name = name.replace('-', '_'), domain = domain)) },
+                onReserve = { _, _, _ -> },
+            )
+        }
+        shown(text(R.string.networks_available))
+        rule.onNodeWithText(text(R.string.networks_reserve)).assertIsEnabled()
+    }
+
+    @Test
+    fun `a restored account is moved here onto a free handle only once reserving it is confirmed`() {
+        val moved = mutableListOf<String>()
+        rule.setContent {
+            HandleDialog(
+                initial = "alice",
+                own = emptyList(),
+                domain = "a.example",
+                busy = false,
+                check = { name, domain ->
+                    val free = name == "alicia_y"
+                    Result.success(Availability(available = free, reason = if (free) "" else "taken", name = name, domain = domain))
+                },
+                onMove = { moved += it },
+                onDismiss = {},
+            )
+        }
+        val move = button(R.string.networks_move_here, R.string.networks_move_here)
+        // Titled as its button is, and opened on the handle it would take, checked as
+        // any other: taken, so not offered.
+        rule.onNode(hasText(text(R.string.networks_move_here)) and !hasClickAction()).assertExists()
+        rule.onNode(hasSetTextAction() and hasText("alice")).assertExists()
+        shown(text(R.string.networks_reason_taken))
+        move.assertIsNotEnabled()
+        // Asked about and reserved as the server keeps it, the hyphen an underscore.
+        rule.onNode(hasSetTextAction()).performTextReplacement(" Alicia-Y ")
+        shown(text(R.string.networks_available))
+        move.performClick()
+        rule.onNodeWithText(text(R.string.networks_reserve_message, "alicia_y@a.example")).assertExists()
+        // THE POINT: a handle is permanent, so nothing moves until the question is answered.
+        assertEquals(emptyList<String>(), moved)
+        button(R.string.networks_reserve, R.string.networks_reserve_title).performClick()
+        assertEquals(listOf("alicia_y"), moved)
+        rule.onNodeWithText(text(R.string.networks_reserve_title)).assertDoesNotExist()
+    }
+
+    @Test
+    fun `a restored account is moved here at once onto one of the user's own handles, the one it would take, typed or picked`() {
+        val moved = mutableListOf<String>()
+        var dismissed = 0
+        var busy by mutableStateOf(false)
+        rule.setContent {
+            HandleDialog(
+                initial = "alice",
+                own = listOf(
+                    Handle(domain = "a.example", name = "alice", kind = "handle"),
+                    Handle(domain = "a.example", name = "alice_x", kind = "handle"),
+                    Handle(domain = "a.example", name = "zoe", kind = "handle"),
+                ),
+                domain = "a.example",
+                busy = busy,
+                // Every name of their own is taken, by them.
+                check = { name, domain -> Result.success(Availability(available = false, reason = "taken", name = name, domain = domain)) },
+                onMove = { moved += it },
+                onDismiss = { dismissed++ },
+            )
+        }
+        val move = button(R.string.networks_move_here, R.string.networks_move_here)
+        // The one it would take is theirs already: moved at once, nothing asked.
+        shown(text(R.string.networks_available))
+        move.performClick()
+        assertEquals(listOf("alice"), moved)
+        rule.onNodeWithText(text(R.string.networks_reserve_title)).assertDoesNotExist()
+        // A hyphen typed is the underscore the server keeps.
+        rule.onNode(hasSetTextAction()).performTextReplacement("Alice-X")
+        shown(text(R.string.networks_available))
+        rule.mainClock.advanceTimeBy(1000)
+        rule.onNodeWithText(text(R.string.networks_reason_taken)).assertDoesNotExist()
+        move.performClick()
+        assertEquals(listOf("alice", "alice_x"), moved)
+        rule.onNodeWithText(text(R.string.networks_reserve_title)).assertDoesNotExist()
+
+        val chip = rule.onNode(hasText("zoe") and hasClickAction() and !hasSetTextAction())
+        chip.performScrollTo().performClick()
+        chip.assertIsSelected()
+        rule.onNode(hasSetTextAction() and hasText("zoe")).assertExists()
+        move.performClick()
+        assertEquals(listOf("alice", "alice_x", "zoe"), moved)
+
+        // While it goes, it cannot be sent again or left.
+        busy = true
+        rule.waitForIdle()
+        move.assertIsNotEnabled()
+        back()
+        assertEquals(0, dismissed)
+    }
+
+    @Test
+    fun `a recovery key the directory did not confirm is shown all the same, and said to be perhaps in use`() {
+        val account = NetworkAccount(id = "b1", type = "bluesky", hosted = true)
+        var state by mutableStateOf(KeysDialogState(account, keys = emptyList(), secret = "cafebabe", unconfirmed = true))
+        rule.setContent {
+            KeysDialog(state = state, busy = emptySet(), onReplace = {}, onRecovery = {}, onRetry = {}, onDismiss = {})
+        }
+        rule.onNodeWithText("cafebabe").assertExists()
+        rule.onNodeWithText(text(R.string.networks_recovery_unconfirmed)).assertExists()
+        state = state.copy(unconfirmed = false)
+        rule.waitForIdle()
+        rule.onNodeWithText("cafebabe").assertExists()
+        rule.onNodeWithText(text(R.string.networks_recovery_unconfirmed)).assertDoesNotExist()
+    }
+
+    @Test
+    fun `the keys dialog's buttons are reached below everything it can show`() {
+        val account = NetworkAccount(id = "b1", type = "bluesky", hosted = true)
+        val keys = listOf("signing", "rotation", "recovery", "pending", "unconfirmed").map { AccountKey(kind = it, algorithm = "p256") }
+        rule.setContent {
+            KeysDialog(
+                state = KeysDialogState(account, keys = keys, secret = "cafebabe", unconfirmed = true),
+                busy = emptySet(),
+                onReplace = {},
+                onRecovery = {},
+                onRetry = {},
+                onDismiss = {},
+            )
+        }
+        rule.onNodeWithText(text(R.string.networks_replace_keys)).performScrollTo().performClick()
+        rule.onNodeWithText(text(R.string.networks_replace_title)).assertExists()
+    }
+
     @Test
     fun `a list's entry is removed or added by saving the whole list`() {
         val saved = mutableListOf<List<String>>()
@@ -266,6 +416,8 @@ class NetworksDialogsTest {
             AccountKey(kind = "signing", algorithm = "p256"),
             AccountKey(kind = "rotation", algorithm = "p256"),
             AccountKey(kind = "recovery", algorithm = "p256"),
+            AccountKey(kind = "pending", algorithm = "p256"),
+            AccountKey(kind = "unconfirmed", algorithm = "p256"),
             AccountKey(kind = "future", algorithm = "ed25519"),
         )
         rule.setContent {
@@ -281,8 +433,10 @@ class NetworksDialogsTest {
         rule.onNodeWithText("${text(R.string.networks_key_signing)} · p256").assertExists()
         rule.onNodeWithText("${text(R.string.networks_key_rotation)} · p256").assertExists()
         rule.onNodeWithText("${text(R.string.networks_key_recovery)} · p256").assertExists()
+        rule.onNodeWithText("${text(R.string.networks_key_pending)} · p256").assertExists()
+        rule.onNodeWithText("${text(R.string.networks_key_unconfirmed)} · p256").assertExists()
         rule.onNodeWithText("${text(R.string.networks_key_other)} · ed25519").assertExists()
-        for (raw in listOf("signing", "rotation", "recovery", "future")) {
+        for (raw in listOf("signing", "rotation", "recovery", "pending", "unconfirmed", "future")) {
             rule.onNodeWithText("$raw · ", substring = true).assertDoesNotExist()
         }
     }

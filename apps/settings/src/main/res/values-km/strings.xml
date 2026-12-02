@@ -671,4 +671,10 @@
     <string name="notifications_rss_deleted">បានលុបព័ត៌មានបង្ហាញ</string>
     <string name="notifications_rss_default_name">មតិព័ត៌មាន RSS</string>
     <string name="networks_off">ត្រូវបានបិទដោយអ្នកគ្រប់គ្រងម៉ាស៊ីនមេ</string>
+    <string name="networks_arriving">កំពុងផ្លាស់មកទីនេះ</string>
+    <string name="networks_key_pending">កូនសោចុះហត្ថលេខា (មិនទាន់បញ្ជាក់)</string>
+    <string name="networks_key_unconfirmed">កូនសោស្តារ (មិនទាន់បញ្ជាក់)</string>
+    <string name="networks_recovery_unconfirmed">ថតអត្តសញ្ញាណមិនបានបញ្ជាក់កូនសោនេះទេ ប៉ុន្តែប្រហែលជាកំពុងប្រើវា។ សូមរក្សាវាទុក ហើយបង្កើតកូនសោផ្សេងទៀតនៅពេលក្រោយ ប្រសិនបើគណនីនៅតែមិនបង្ហាញកូនសោស្តារ។</string>
+    <string name="networks_restoring">មិនទាន់បានផ្លាស់ទីមកទីនេះទេ</string>
+    <string name="networks_move_here">ផ្លាស់ទីមកទីនេះ</string>
 </resources>

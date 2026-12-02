@@ -684,4 +684,10 @@
     <string name="notifications_rss_deleted">Tasma oʻchirildi</string>
     <string name="notifications_rss_default_name">RSS lentasi</string>
     <string name="networks_off">Server administratori tomonidan oʻchirib qoʻyilgan</string>
+    <string name="networks_arriving">Bu yerga ko\'chmoqda</string>
+    <string name="networks_key_pending">Imzo kaliti (tasdiqlanmagan)</string>
+    <string name="networks_key_unconfirmed">Tiklash kaliti (tasdiqlanmagan)</string>
+    <string name="networks_recovery_unconfirmed">Identifikatsiya katalogi bu kalitni tasdiqlamadi, lekin undan foydalanayotgan boʻlishi mumkin. Uni saqlab qoʻying va hisobda hali ham tiklash kaliti koʻrinmasa, keyinroq boshqasini yarating.</string>
+    <string name="networks_restoring">Hali bu yerga koʻchirilmagan</string>
+    <string name="networks_move_here">Bu yerga koʻchirish</string>
 </resources>

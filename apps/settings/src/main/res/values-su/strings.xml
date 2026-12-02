@@ -672,4 +672,10 @@
     <string name="notifications_rss_deleted">Feed dihapus</string>
     <string name="notifications_rss_default_name">Feed RSS</string>
     <string name="networks_off">Dipareuman ku administrator server</string>
+    <string name="networks_arriving">Nuju ngalih ka dieu</string>
+    <string name="networks_key_pending">Konci tandatangan (can dikonfirmasi)</string>
+    <string name="networks_key_unconfirmed">Konci pamulihan (can dikonfirmasi)</string>
+    <string name="networks_recovery_unconfirmed">Diréktori idéntitas henteu ngonfirmasi konci ieu, tapi meureun keur dipaké. Simpen konci ieu, sarta jieun nu séjén engké lamun akun masih teu némbongkeun konci pamulihan.</string>
+    <string name="networks_restoring">Can dipindahkeun ka dieu</string>
+    <string name="networks_move_here">Pindahkeun ka dieu</string>
 </resources>

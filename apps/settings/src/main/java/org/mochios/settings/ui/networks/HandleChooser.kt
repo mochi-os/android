@@ -108,7 +108,6 @@ internal fun HandleChooser(
     var picking by remember { mutableStateOf(false) }
     var confirming by remember { mutableStateOf(false) }
     val (result, checking) = rememberAvailability(name, domain, check)
-    val address = if (domain.isNotEmpty()) "$name@$domain" else name
 
     MochiCard(modifier = Modifier.fillMaxWidth()) {
         Column(
@@ -166,16 +165,28 @@ internal fun HandleChooser(
     }
 
     if (confirming) {
-        MochiAlertDialog(
-            onDismissRequest = { confirming = false },
-            title = stringResource(R.string.networks_reserve_title),
-            text = stringResource(R.string.networks_reserve_message, address),
-            confirmText = stringResource(R.string.networks_reserve),
-            onConfirm = {
+        ReserveDialog(
+            name = name,
+            domain = domain,
+            onReserve = {
                 confirming = false
                 onReserve(name, domain) { name = "" }
             },
-            dismissText = stringResource(MochiR.string.common_cancel),
+            onDismiss = { confirming = false },
         )
     }
+}
+
+/** The question before a handle is reserved, since a handle is permanent. */
+@Composable
+internal fun ReserveDialog(name: String, domain: String, onReserve: () -> Unit, onDismiss: () -> Unit) {
+    val address = if (domain.isNotEmpty()) "$name@$domain" else name
+    MochiAlertDialog(
+        onDismissRequest = onDismiss,
+        title = stringResource(R.string.networks_reserve_title),
+        text = stringResource(R.string.networks_reserve_message, address),
+        confirmText = stringResource(R.string.networks_reserve),
+        onConfirm = onReserve,
+        dismissText = stringResource(MochiR.string.common_cancel),
+    )
 }

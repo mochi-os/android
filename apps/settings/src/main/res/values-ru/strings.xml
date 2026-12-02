@@ -710,4 +710,10 @@
     <string name="notifications_rss_deleted">Лента удалена</string>
     <string name="notifications_rss_default_name">RSS-лента</string>
     <string name="networks_off">Отключено администратором сервера</string>
+    <string name="networks_arriving">Переносится сюда</string>
+    <string name="networks_key_pending">Ключ подписи (не подтверждён)</string>
+    <string name="networks_key_unconfirmed">Ключ восстановления (не подтверждён)</string>
+    <string name="networks_recovery_unconfirmed">Каталог идентификаторов не подтвердил этот ключ, но, возможно, использует его. Сохраните его и позже создайте другой, если в аккаунте по-прежнему нет ключа восстановления.</string>
+    <string name="networks_restoring">Ещё не перенесён сюда</string>
+    <string name="networks_move_here">Перенести сюда</string>
 </resources>

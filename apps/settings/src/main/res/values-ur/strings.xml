@@ -684,4 +684,10 @@
     <string name="notifications_rss_deleted">فیڈ حذف کر دی گئی</string>
     <string name="notifications_rss_default_name">RSS فیڈ</string>
     <string name="networks_off">سرور منتظم کی جانب سے بند کر دیا گیا</string>
+    <string name="networks_arriving">یہاں منتقل ہو رہا ہے</string>
+    <string name="networks_key_pending">دستخطی کلید (غیر مصدقہ)</string>
+    <string name="networks_key_unconfirmed">بازیابی کلید (غیر مصدقہ)</string>
+    <string name="networks_recovery_unconfirmed">شناخت کی ڈائریکٹری نے اس کلید کی تصدیق نہیں کی، لیکن ممکن ہے وہ اسے استعمال کر رہی ہو۔ اسے سنبھال کر رکھیں، اور اگر اکاؤنٹ میں اب بھی کوئی بازیابی کلید نظر نہ آئے تو بعد میں دوسری بنائیں۔</string>
+    <string name="networks_restoring">ابھی یہاں منتقل نہیں ہوا</string>
+    <string name="networks_move_here">یہاں منتقل کریں</string>
 </resources>

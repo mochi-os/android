@@ -684,4 +684,10 @@
     <string name="notifications_rss_deleted">फिड मेटाइयो</string>
     <string name="notifications_rss_default_name">RSS फिड</string>
     <string name="networks_off">सर्भर प्रशासकद्वारा बन्द गरिएको</string>
+    <string name="networks_arriving">यहाँ सर्दै</string>
+    <string name="networks_key_pending">हस्ताक्षर कुञ्जी (अपुष्ट)</string>
+    <string name="networks_key_unconfirmed">रिकभरी कुञ्जी (अपुष्ट)</string>
+    <string name="networks_recovery_unconfirmed">पहिचान निर्देशिकाले यो कुञ्जी पुष्टि गरेन, तर सायद यसलाई प्रयोग गर्दैछ। यसलाई सुरक्षित राख्नुहोस्, र खातामा अझै कुनै रिकभरी कुञ्जी देखिँदैन भने पछि अर्को बनाउनुहोस्।</string>
+    <string name="networks_restoring">अझै यहाँ सारिएको छैन</string>
+    <string name="networks_move_here">यहाँ सार्नुहोस्</string>
 </resources>

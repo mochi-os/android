@@ -145,6 +145,7 @@ fun NetworksScreen(
     var labelersFor by remember { mutableStateOf<NetworkAccount?>(null) }
     var homeFor by remember { mutableStateOf<NetworkAccount?>(null) }
     var movingFor by remember { mutableStateOf<NetworkAccount?>(null) }
+    var handleFor by remember { mutableStateOf<NetworkAccount?>(null) }
 
     Scaffold(
         snackbarHost = { SnackbarHost(snackbar) },
@@ -195,6 +196,7 @@ fun NetworksScreen(
                         onAliases = { aliasesFor = it },
                         onMove = { movingFor = it },
                         onLabelers = { labelersFor = it },
+                        onHandle = { handleFor = it },
                         onTest = viewModel::test,
                         onProfile = viewModel::toggleProfile,
                         onRemove = { removing = it },
@@ -274,6 +276,30 @@ fun NetworksScreen(
             onDismiss = { movingFor = null },
         )
     }
+    handleFor?.let { opened ->
+        // The account as the list now shows it: a move refused because the
+        // account now goes onto another domain refetches the list, and the
+        // next try goes where it shows. One gone or moved since closes the
+        // dialog.
+        val account = data?.accounts?.firstOrNull { it.id == opened.id && it.restoring != null }
+        if (account == null) {
+            LaunchedEffect(opened) { handleFor = null }
+            return@let
+        }
+        // The server names where the account moves: its recorded domain, or
+        // the server's own. None only on a server with no domain, which then
+        // asks with none rather than with a domain it would not move onto.
+        val domain = account.restoring?.domain.orEmpty()
+        HandleDialog(
+            initial = account.restoring?.name.orEmpty(),
+            own = offeredHandles(account, data?.accounts.orEmpty(), data?.handles?.handles.orEmpty(), domain),
+            domain = domain,
+            busy = "handle" in state.busy,
+            check = viewModel::available,
+            onMove = { name -> viewModel.handle(account, name, domain) { handleFor = null } },
+            onDismiss = { handleFor = null },
+        )
+    }
     keys?.let { open ->
         KeysDialog(
             state = open,
@@ -337,6 +363,7 @@ internal class AccountActions(
     val onAliases: (NetworkAccount) -> Unit = {},
     val onMove: (NetworkAccount) -> Unit = {},
     val onLabelers: (NetworkAccount) -> Unit = {},
+    val onHandle: (NetworkAccount) -> Unit = {},
     val onTest: (NetworkAccount) -> Unit = {},
     val onProfile: (NetworkAccount) -> Unit = {},
     val onRemove: (NetworkAccount) -> Unit = {},
@@ -362,6 +389,7 @@ internal fun NetworksContent(
 ) {
     val parents = parentHandles(data.handles.handles)
     val linked = linkedAccounts(data.accounts)
+    val arriving = arrivingAccounts(data)
     val communities = communityAccounts(data)
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
@@ -410,6 +438,12 @@ internal fun NetworksContent(
                 }
             }
             items(linked, key = { "account:${it.id}" }) { account ->
+                AccountCard(account = account, feeds = data.feeds, networks = data.networks, busy = account.id in busy, actions = actions)
+            }
+        }
+        if (arriving.isNotEmpty()) {
+            item("arriving") { SectionTitle(stringResource(R.string.networks_arriving)) }
+            items(arriving, key = { "account:${it.id}" }) { account ->
                 AccountCard(account = account, feeds = data.feeds, networks = data.networks, busy = account.id in busy, actions = actions)
             }
         }
@@ -644,6 +678,7 @@ private fun AccountMenu(account: NetworkAccount, removable: Boolean, actions: Ac
             if (account.moved.isEmpty()) entry(R.string.networks_move, Icons.Outlined.SwapHoriz, actions.onMove)
         }
         if (account.type == "bluesky") entry(R.string.networks_labelers, Icons.AutoMirrored.Outlined.Label, actions.onLabelers)
+        if (account.restoring != null) entry(R.string.networks_move_here, Icons.Outlined.SwapHoriz, actions.onHandle)
     } else {
         entry(R.string.networks_test, Icons.Outlined.Bolt, actions.onTest)
     }

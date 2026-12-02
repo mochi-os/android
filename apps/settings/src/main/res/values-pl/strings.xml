@@ -710,4 +710,10 @@
     <string name="notifications_rss_deleted">Kanał usunięty</string>
     <string name="notifications_rss_default_name">Kanał RSS</string>
     <string name="networks_off">Wyłączone przez administratora serwera</string>
+    <string name="networks_arriving">Przenoszone tutaj</string>
+    <string name="networks_key_pending">Klucz podpisu (niepotwierdzony)</string>
+    <string name="networks_key_unconfirmed">Klucz odzyskiwania (niepotwierdzony)</string>
+    <string name="networks_recovery_unconfirmed">Katalog tożsamości nie potwierdził tego klucza, ale może go używać. Zachowaj go i utwórz później inny, jeśli konto nadal nie pokazuje klucza odzyskiwania.</string>
+    <string name="networks_restoring">Jeszcze nie przeniesiono tutaj</string>
+    <string name="networks_move_here">Przenieś tutaj</string>
 </resources>

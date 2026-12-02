@@ -672,4 +672,10 @@
     <string name="notifications_rss_deleted">ลบฟีดแล้ว</string>
     <string name="notifications_rss_default_name">ฟีด RSS</string>
     <string name="networks_off">ถูกปิดใช้งานโดยผู้ดูแลระบบเซิร์ฟเวอร์</string>
+    <string name="networks_arriving">กำลังย้ายมาที่นี่</string>
+    <string name="networks_key_pending">คีย์ลงนาม (ยังไม่ยืนยัน)</string>
+    <string name="networks_key_unconfirmed">คีย์กู้คืน (ยังไม่ยืนยัน)</string>
+    <string name="networks_recovery_unconfirmed">ไดเรกทอรีข้อมูลประจำตัวไม่ได้ยืนยันคีย์นี้ แต่อาจกำลังใช้งานอยู่ เก็บคีย์นี้ไว้ และสร้างคีย์ใหม่ภายหลังหากบัญชียังคงไม่แสดงคีย์กู้คืน</string>
+    <string name="networks_restoring">ยังไม่ได้ย้ายมาที่นี่</string>
+    <string name="networks_move_here">ย้ายมาที่นี่</string>
 </resources>

@@ -684,4 +684,10 @@
     <string name="notifications_rss_deleted">Feed u fshi</string>
     <string name="notifications_rss_default_name">Prurje RSS</string>
     <string name="networks_off">Çaktivizuar nga administratori i serverit</string>
+    <string name="networks_arriving">Po zhvendoset këtu</string>
+    <string name="networks_key_pending">Çelësi i nënshkrimit (i pakonfirmuar)</string>
+    <string name="networks_key_unconfirmed">Çelësi i rikuperimit (i pakonfirmuar)</string>
+    <string name="networks_recovery_unconfirmed">Drejtoria e identiteteve nuk e konfirmoi këtë çelës, por mund ta jetë duke e përdorur. Ruajeni dhe krijoni një tjetër më vonë nëse llogaria ende nuk shfaq asnjë çelës rikuperimi.</string>
+    <string name="networks_restoring">Ende nuk është zhvendosur këtu</string>
+    <string name="networks_move_here">Zhvendos këtu</string>
 </resources>

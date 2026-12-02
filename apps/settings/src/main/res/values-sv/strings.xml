@@ -684,4 +684,10 @@
     <string name="notifications_rss_deleted">Flöde raderat</string>
     <string name="notifications_rss_default_name">RSS-flöde</string>
     <string name="networks_off">Avstängt av serveradministratören</string>
+    <string name="networks_arriving">Flyttar hit</string>
+    <string name="networks_key_pending">Signeringsnyckel (obekräftad)</string>
+    <string name="networks_key_unconfirmed">Återställningsnyckel (obekräftad)</string>
+    <string name="networks_recovery_unconfirmed">Identitetskatalogen bekräftade inte den här nyckeln, men kanske använder den. Behåll den och skapa en ny senare om kontot fortfarande inte visar någon återställningsnyckel.</string>
+    <string name="networks_restoring">Inte flyttat hit ännu</string>
+    <string name="networks_move_here">Flytta hit</string>
 </resources>

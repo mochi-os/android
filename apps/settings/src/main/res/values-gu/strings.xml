@@ -684,4 +684,10 @@
     <string name="notifications_rss_deleted">ફીડ કાઢી નાખ્યું</string>
     <string name="notifications_rss_default_name">RSS ફીડ</string>
     <string name="networks_off">સર્વર સંચાલક દ્વારા બંધ કરવામાં આવ્યું છે</string>
+    <string name="networks_arriving">અહીં ખસી રહ્યું છે</string>
+    <string name="networks_key_pending">સહી કી (અપુષ્ટ)</string>
+    <string name="networks_key_unconfirmed">રિકવરી કી (અપુષ્ટ)</string>
+    <string name="networks_recovery_unconfirmed">ઓળખ ડિરેક્ટરીએ આ કીની પુષ્ટિ કરી નથી, પરંતુ તે કદાચ તેનો ઉપયોગ કરી રહી છે. તેને સાચવી રાખો, અને જો ખાતું હજુ પણ કોઈ રિકવરી કી ન બતાવે તો પછીથી બીજી બનાવો.</string>
+    <string name="networks_restoring">હજી અહીં ખસેડ્યું નથી</string>
+    <string name="networks_move_here">અહીં ખસેડો</string>
 </resources>

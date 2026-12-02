@@ -683,4 +683,10 @@
     <string name="notifications_rss_deleted">Feed wischusqa</string>
     <string name="notifications_rss_default_name">RSS feed</string>
     <string name="networks_off">Servidorpa kamachiqninmi desactivarqan</string>
+    <string name="networks_arriving">Kayman astakuchkan</string>
+    <string name="networks_key_pending">Firmanapaq clave (mana takyachisqa)</string>
+    <string name="networks_key_unconfirmed">Kutichinapaq clave (mana takyachisqa)</string>
+    <string name="networks_recovery_unconfirmed">Identidad directorioqa manam kay claveta takyachirqanchu, ichaqa llamk\'achichkanmanmi. Waqaychay, hinaspa cuenta manaraq kutichinapaq clave rikuchiptinqa, qhipaman huktawan ruway.</string>
+    <string name="networks_restoring">Manaraq kayman astasqachu</string>
+    <string name="networks_move_here">Kayman astay</string>
 </resources>

@@ -697,4 +697,10 @@
     <string name="notifications_rss_deleted">Feed obrisan</string>
     <string name="notifications_rss_default_name">RSS kanal</string>
     <string name="networks_off">Isključio administrator servera</string>
+    <string name="networks_arriving">Premješta se ovdje</string>
+    <string name="networks_key_pending">Ključ za potpisivanje (nepotvrđen)</string>
+    <string name="networks_key_unconfirmed">Ključ za oporavak (nepotvrđen)</string>
+    <string name="networks_recovery_unconfirmed">Direktorij identiteta nije potvrdio ovaj ključ, ali ga možda koristi. Sačuvajte ga i kasnije napravite novi ako račun i dalje ne prikazuje ključ za oporavak.</string>
+    <string name="networks_restoring">Još nije premješteno ovdje</string>
+    <string name="networks_move_here">Premjesti ovdje</string>
 </resources>

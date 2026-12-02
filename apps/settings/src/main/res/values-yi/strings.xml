@@ -684,4 +684,10 @@
     <string name="notifications_rss_deleted">פֿיד אויסגעמעקט</string>
     <string name="notifications_rss_default_name">RSS פֿיד</string>
     <string name="networks_off">אויסגעשאַלטן דורך דעם סערווער־אַדמיניסטראַטאָר</string>
+    <string name="networks_arriving">ווערט אַריבערגעפֿירט אַהער</string>
+    <string name="networks_key_pending">חתימה־שליסל (ניט באַשטעטיקט)</string>
+    <string name="networks_key_unconfirmed">צוריקשטעל־שליסל (ניט באַשטעטיקט)</string>
+    <string name="networks_recovery_unconfirmed">דער אידענטיטעט־פֿאַרצייכעניש האָט נישט באַשטעטיקט דעם שליסל, אָבער ער ניצט אים אפֿשר. היט אים אָפּ, און שאַף שפּעטער אַן אַנדערן אויב דער חשבון ווײַזט נאָך אַלץ נישט קיין צוריקשטעל־שליסל.</string>
+    <string name="networks_restoring">נאָך נישט אַריבערגעפֿירט אַהער</string>
+    <string name="networks_move_here">אַריבערפֿירן אַהער</string>
 </resources>

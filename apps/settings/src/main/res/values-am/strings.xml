@@ -684,4 +684,10 @@
     <string name="notifications_rss_deleted">ፊድ ተሰርዟል</string>
     <string name="notifications_rss_default_name">RSS ፊድ</string>
     <string name="networks_off">በአገልጋይ አስተዳዳሪው ተሰናክሏል</string>
+    <string name="networks_arriving">ወደዚህ በመዛወር ላይ</string>
+    <string name="networks_key_pending">የመፈረሚያ ቁልፍ (ያልተረጋገጠ)</string>
+    <string name="networks_key_unconfirmed">የመልሶ ማግኛ ቁልፍ (ያልተረጋገጠ)</string>
+    <string name="networks_recovery_unconfirmed">የማንነት ማውጫው ይህን ቁልፍ አላረጋገጠም፣ ግን እየተጠቀመበት ሊሆን ይችላል። ያስቀምጡት፣ እና መለያው አሁንም ምንም የመልሶ ማግኛ ቁልፍ ካላሳየ በኋላ ሌላ ይፍጠሩ።</string>
+    <string name="networks_restoring">ገና ወደዚህ አልተዛወረም</string>
+    <string name="networks_move_here">ወደዚህ አዛውር</string>
 </resources>

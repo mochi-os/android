@@ -684,4 +684,10 @@
     <string name="notifications_rss_deleted">Jarioa ezabatuta</string>
     <string name="notifications_rss_default_name">RSS jarioa</string>
     <string name="networks_off">Zerbitzariaren administratzaileak desgaitua</string>
+    <string name="networks_arriving">Hona mugitzen</string>
+    <string name="networks_key_pending">Sinatzeko gakoa (berretsi gabea)</string>
+    <string name="networks_key_unconfirmed">Berreskuratze-gakoa (berretsi gabea)</string>
+    <string name="networks_recovery_unconfirmed">Identitate-direktorioak ez du gako hau berretsi, baina agian erabiltzen ari da. Gorde ezazu, eta sortu beste bat geroago kontuak oraindik berreskuratze-gakorik erakusten ez badu.</string>
+    <string name="networks_restoring">Oraindik ez da hona ekarri</string>
+    <string name="networks_move_here">Ekarri hona</string>
 </resources>

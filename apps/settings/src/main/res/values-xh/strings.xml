@@ -684,4 +684,10 @@
     <string name="notifications_rss_deleted">Ifidi icinyiwe</string>
     <string name="notifications_rss_default_name">Ifidi ye-RSS</string>
     <string name="networks_off">Icinywe ngumlawuli weseva</string>
+    <string name="networks_arriving">Iyafuduselwa apha</string>
+    <string name="networks_key_pending">Isitshixo sokutyikitya (akuqinisekiswanga)</string>
+    <string name="networks_key_unconfirmed">Isitshixo sokubuyisela (akuqinisekiswanga)</string>
+    <string name="networks_recovery_unconfirmed">Uluhlu lwezazisi aluzange lusiqinisekise esi sitshixo, kodwa lusenokuba lusisebenzisa. Sigcine, uze wenze esinye kamva ukuba iakhawunti isabonisa ukuba akukho sitshixo sokubuyisela.</string>
+    <string name="networks_restoring">Ayikafuduselwa apha</string>
+    <string name="networks_move_here">Hambisa apha</string>
 </resources>

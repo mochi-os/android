@@ -684,4 +684,10 @@
     <string name="notifications_rss_deleted">Таспа жойылды</string>
     <string name="notifications_rss_default_name">RSS арнасы</string>
     <string name="networks_off">Сервер әкімшісі өшірген</string>
+    <string name="networks_arriving">Осында көшуде</string>
+    <string name="networks_key_pending">Қолтаңба кілті (расталмаған)</string>
+    <string name="networks_key_unconfirmed">Қалпына келтіру кілті (расталмаған)</string>
+    <string name="networks_recovery_unconfirmed">Сәйкестендіру каталогы бұл кілтті растамады, бірақ оны пайдаланып жатуы мүмкін. Оны сақтап қойыңыз, ал егер тіркелгіде әлі де қалпына келтіру кілті көрсетілмесе, кейінірек басқасын жасаңыз.</string>
+    <string name="networks_restoring">Әлі осында көшірілмеген</string>
+    <string name="networks_move_here">Осында көшіру</string>
 </resources>

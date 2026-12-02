@@ -684,4 +684,10 @@
     <string name="notifications_rss_deleted">ಫೀಡ್ ಅಳಿಸಲಾಗಿದೆ</string>
     <string name="notifications_rss_default_name">RSS ಫೀಡ್</string>
     <string name="networks_off">ಸರ್ವರ್ ನಿರ್ವಾಹಕರು ಆಫ್ ಮಾಡಿದ್ದಾರೆ</string>
+    <string name="networks_arriving">ಇಲ್ಲಿಗೆ ಸ್ಥಳಾಂತರಗೊಳ್ಳುತ್ತಿದೆ</string>
+    <string name="networks_key_pending">ಸಹಿ ಕೀ (ದೃಢೀಕರಿಸದ)</string>
+    <string name="networks_key_unconfirmed">ರಿಕವರಿ ಕೀ (ದೃಢೀಕರಿಸದ)</string>
+    <string name="networks_recovery_unconfirmed">ಗುರುತಿನ ಡೈರೆಕ್ಟರಿ ಈ ಕೀಯನ್ನು ದೃಢೀಕರಿಸಲಿಲ್ಲ, ಆದರೆ ಅದನ್ನು ಬಳಸುತ್ತಿರಬಹುದು. ಅದನ್ನು ಇಟ್ಟುಕೊಳ್ಳಿ, ಮತ್ತು ಖಾತೆಯು ಇನ್ನೂ ಯಾವುದೇ ರಿಕವರಿ ಕೀ ತೋರಿಸದಿದ್ದರೆ ನಂತರ ಇನ್ನೊಂದನ್ನು ರಚಿಸಿ.</string>
+    <string name="networks_restoring">ಇನ್ನೂ ಇಲ್ಲಿಗೆ ಸರಿಸಲಾಗಿಲ್ಲ</string>
+    <string name="networks_move_here">ಇಲ್ಲಿಗೆ ಸರಿಸಿ</string>
 </resources>

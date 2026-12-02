@@ -672,4 +672,10 @@
     <string name="notifications_rss_deleted">A ti pa feed rẹ́</string>
     <string name="notifications_rss_default_name">Feed RSS</string>
     <string name="networks_off">Alábòójútó olùpèsè ti pa á</string>
+    <string name="networks_arriving">Ń kó wá síbí</string>
+    <string name="networks_key_pending">Kọ́kọ́rọ́ ìfọwọ́sí (kò tíì fìdí múlẹ̀)</string>
+    <string name="networks_key_unconfirmed">Kọ́kọ́rọ́ ìmúpadàbọ̀sípò (kò tíì fìdí múlẹ̀)</string>
+    <string name="networks_recovery_unconfirmed">Àkọsílẹ̀ ìdánimọ̀ kò fìdí kọ́kọ́rọ́ yìí múlẹ̀, ṣùgbọ́n ó lè máa lò ó. Pa á mọ́, kí o sì ṣẹ̀dá òmíràn lẹ́yìn náà bí àkọọ́lẹ̀ náà kò bá tíì fi kọ́kọ́rọ́ ìmúpadàbọ̀sípò kankan hàn.</string>
+    <string name="networks_restoring">A kò tíì gbé e wá síbí</string>
+    <string name="networks_move_here">Gbé wá síbí</string>
 </resources>

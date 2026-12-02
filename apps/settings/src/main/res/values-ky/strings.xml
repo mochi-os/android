@@ -684,4 +684,10 @@
     <string name="notifications_rss_deleted">Лента өчүрүлдү</string>
     <string name="notifications_rss_default_name">RSS тасмасы</string>
     <string name="networks_off">Сервер администратору тарабынан өчүрүлгөн</string>
+    <string name="networks_arriving">Бул жакка көчүүдө</string>
+    <string name="networks_key_pending">Кол тамга ачкычы (ырасталбаган)</string>
+    <string name="networks_key_unconfirmed">Калыбына келтирүү ачкычы (ырасталбаган)</string>
+    <string name="networks_recovery_unconfirmed">Инсандыкты тастыктоо каталогу бул ачкычты ырастаган жок, бирок аны колдонуп жатышы мүмкүн. Аны сактап коюңуз, эгер аккаунтта дагы эле калыбына келтирүү ачкычы көрүнбөсө, кийинчерээк башкасын түзүңүз.</string>
+    <string name="networks_restoring">Азырынча бул жерге көчүрүлө элек</string>
+    <string name="networks_move_here">Бул жерге көчүрүү</string>
 </resources>

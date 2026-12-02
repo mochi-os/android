@@ -701,4 +701,10 @@
     <string name="notifications_rss_deleted">Kanál smazán</string>
     <string name="notifications_rss_default_name">RSS kanál</string>
     <string name="networks_off">Vypnuto správcem serveru</string>
+    <string name="networks_arriving">Přesouvá se sem</string>
+    <string name="networks_key_pending">Podpisový klíč (nepotvrzený)</string>
+    <string name="networks_key_unconfirmed">Klíč pro obnovení (nepotvrzený)</string>
+    <string name="networks_recovery_unconfirmed">Adresář identit tento klíč nepotvrdil, ale možná ho používá. Uschovejte si ho a později vytvořte jiný, pokud účet stále neukazuje žádný klíč pro obnovení.</string>
+    <string name="networks_restoring">Zatím nepřesunuto sem</string>
+    <string name="networks_move_here">Přesunout sem</string>
 </resources>

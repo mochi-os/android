@@ -684,4 +684,10 @@
     <string name="notifications_rss_deleted">Feed verwijderd</string>
     <string name="notifications_rss_default_name">RSS-feed</string>
     <string name="networks_off">Uitgeschakeld door de serverbeheerder</string>
+    <string name="networks_arriving">Verhuist hierheen</string>
+    <string name="networks_key_pending">Ondertekeningssleutel (onbevestigd)</string>
+    <string name="networks_key_unconfirmed">Herstelsleutel (onbevestigd)</string>
+    <string name="networks_recovery_unconfirmed">De identiteitsdirectory heeft deze sleutel niet bevestigd, maar gebruikt hem mogelijk wel. Bewaar hem en maak later een andere aan als het account nog steeds geen herstelsleutel toont.</string>
+    <string name="networks_restoring">Nog niet hierheen verhuisd</string>
+    <string name="networks_move_here">Hierheen verhuizen</string>
 </resources>

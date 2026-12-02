@@ -686,4 +686,10 @@
     <string name="notifications_rss_deleted">Straum sletta</string>
     <string name="notifications_rss_default_name">RSS-straum</string>
     <string name="networks_off">Slått av av tenaradministratoren</string>
+    <string name="networks_arriving">Flyttar hit</string>
+    <string name="networks_key_pending">Signeringsnøkkel (ustadfesta)</string>
+    <string name="networks_key_unconfirmed">Gjenopprettingsnøkkel (ustadfesta)</string>
+    <string name="networks_recovery_unconfirmed">Identitetskatalogen stadfesta ikkje denne nøkkelen, men brukar han kanskje. Ta vare på han, og lag ein ny seinare dersom kontoen framleis ikkje viser nokon gjenopprettingsnøkkel.</string>
+    <string name="networks_restoring">Ikkje flytta hit enno</string>
+    <string name="networks_move_here">Flytt hit</string>
 </resources>

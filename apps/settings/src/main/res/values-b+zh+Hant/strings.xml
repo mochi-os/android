@@ -672,4 +672,10 @@
     <string name="notifications_rss_deleted">訂閱源已刪除</string>
     <string name="notifications_rss_default_name">RSS 訂閱源</string>
     <string name="networks_off">已被伺服器管理員關閉</string>
+    <string name="networks_arriving">正在遷移到這裡</string>
+    <string name="networks_key_pending">簽署金鑰（未確認）</string>
+    <string name="networks_key_unconfirmed">復原金鑰（未確認）</string>
+    <string name="networks_recovery_unconfirmed">身分目錄未確認此金鑰，但可能正在使用。請保留此金鑰；如果帳戶之後仍顯示無復原金鑰，請再建立一個。</string>
+    <string name="networks_restoring">尚未遷移到這裡</string>
+    <string name="networks_move_here">遷移到這裡</string>
 </resources>

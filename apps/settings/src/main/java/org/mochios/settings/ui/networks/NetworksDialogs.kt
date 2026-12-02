@@ -38,6 +38,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
@@ -46,6 +47,7 @@ import androidx.compose.ui.window.DialogProperties
 import org.mochios.android.i18n.LocalFormat
 import org.mochios.android.i18n.formatTimestamp
 import org.mochios.android.ui.components.CopyButton
+import org.mochios.android.ui.components.FilterChipRow
 import org.mochios.android.ui.components.InlineErrorState
 import org.mochios.android.ui.components.MochiAlertDialog
 import org.mochios.android.ui.components.MochiDropdownField
@@ -193,6 +195,89 @@ internal fun AddNameDialog(
         dismissText = stringResource(MochiR.string.common_cancel),
         dismissEnabled = !busy,
     )
+}
+
+/**
+ * Moving a restored Bluesky account here, from [initial], the handle it would
+ * take, onto one of [own], the user's handles it may be given, at once, or a
+ * free one, reserved for it once confirmed.
+ */
+@Composable
+internal fun HandleDialog(
+    initial: String,
+    own: List<Handle>,
+    domain: String,
+    busy: Boolean,
+    check: suspend (String, String) -> Result<Availability>,
+    onMove: (name: String) -> Unit,
+    onDismiss: () -> Unit,
+) {
+    var name by remember { mutableStateOf(initial) }
+    var confirming by remember { mutableStateOf(false) }
+    val typed = normaliseHandle(name)
+    val mine = own.any { it.name == typed }
+    // One of their own needs no check: it is taken, by them.
+    val (result, checking) = rememberAvailability(if (mine) "" else typed, domain, check)
+    MochiAlertDialog(
+        onDismissRequest = { if (!busy) onDismiss() },
+        title = stringResource(R.string.networks_move_here),
+        content = {
+            Column(
+                modifier = Modifier.verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                MochiTextField(
+                    value = name,
+                    onValueChange = { name = it.trim().lowercase() },
+                    label = { Text(stringResource(R.string.networks_handle)) },
+                    // Where the account moves onto.
+                    suffix = if (domain.isNotEmpty()) {
+                        { Text("@$domain") }
+                    } else {
+                        null
+                    },
+                    singleLine = true,
+                    keyboardOptions = KeyboardOptions(
+                        capitalization = KeyboardCapitalization.None,
+                        autoCorrectEnabled = false,
+                    ),
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                if (own.isNotEmpty()) {
+                    FilterChipRow(
+                        options = own.map { it.name to it.name },
+                        isSelected = { it == typed },
+                        onSelect = { name = it },
+                    )
+                }
+                Column(modifier = Modifier.heightIn(min = 20.dp)) {
+                    if (mine) {
+                        AvailabilityNote(result = Result.success(Availability(available = true)), checking = false)
+                    } else {
+                        AvailabilityNote(result = result, checking = checking && typed.isNotEmpty())
+                    }
+                }
+            }
+        },
+        confirmText = stringResource(R.string.networks_move_here),
+        onConfirm = { if (mine) onMove(typed) else confirming = true },
+        confirmEnabled = mine || (result.free() && !checking),
+        confirmLoading = busy,
+        dismissText = stringResource(MochiR.string.common_cancel),
+        dismissEnabled = !busy,
+    )
+
+    if (confirming) {
+        ReserveDialog(
+            name = typed,
+            domain = domain,
+            onReserve = {
+                confirming = false
+                onMove(typed)
+            },
+            onDismiss = { confirming = false },
+        )
+    }
 }
 
 /** The name an account's profile shows. */
@@ -450,6 +535,10 @@ internal fun keyKind(kind: String): String = stringResource(
         "signing" -> R.string.networks_key_signing
         "rotation" -> R.string.networks_key_rotation
         "recovery" -> R.string.networks_key_recovery
+        // A key the identity directory may have taken, held until a later read
+        // shows whether it did.
+        "pending" -> R.string.networks_key_pending
+        "unconfirmed" -> R.string.networks_key_unconfirmed
         else -> R.string.networks_key_other
     },
 )
@@ -486,7 +575,10 @@ internal fun KeysDialog(
             // The recovery key can take the account away: kept out of
             // screenshots, screen recordings and Recents while it shows.
             if (shown) SecureWindow()
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(
+                modifier = Modifier.verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
                 val listed = state.keys
                 val failure = state.failure
                 when {
@@ -510,6 +602,13 @@ internal fun KeysDialog(
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
+                    if (state.unconfirmed) {
+                        Text(
+                            stringResource(R.string.networks_recovery_unconfirmed),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.error,
+                        )
+                    }
                 }
                 if (account.type == "bluesky") {
                     MochiOutlinedButton(onClick = { recovering = true }, enabled = !working) {

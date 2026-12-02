@@ -684,4 +684,10 @@
     <string name="notifications_rss_deleted">فید حذف شد</string>
     <string name="notifications_rss_default_name">فید RSS</string>
     <string name="networks_off">توسط مدیر سرور غیرفعال شده است</string>
+    <string name="networks_arriving">در حال انتقال به اینجا</string>
+    <string name="networks_key_pending">کلید امضا (تأییدنشده)</string>
+    <string name="networks_key_unconfirmed">کلید بازیابی (تأییدنشده)</string>
+    <string name="networks_recovery_unconfirmed">فهرست هویت‌ها این کلید را تأیید نکرد، اما شاید از آن استفاده کند. آن را نگه دارید و اگر حساب هنوز هیچ کلید بازیابی‌ای نشان نمی‌دهد، بعداً کلید دیگری بسازید.</string>
+    <string name="networks_restoring">هنوز به اینجا منتقل نشده</string>
+    <string name="networks_move_here">انتقال به اینجا</string>
 </resources>

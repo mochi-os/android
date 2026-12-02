@@ -684,4 +684,10 @@
     <string name="notifications_rss_deleted">Ifidi isusiwe</string>
     <string name="notifications_rss_default_name">Ifidi ye-RSS</string>
     <string name="networks_off">Kuvalwe ngumlawuli weseva</string>
+    <string name="networks_arriving">Iyathuthelwa lapha</string>
+    <string name="networks_key_pending">Ukhiye wokusayina (akuqinisekisiwe)</string>
+    <string name="networks_key_unconfirmed">Ukhiye wokubuyisela (akuqinisekisiwe)</string>
+    <string name="networks_recovery_unconfirmed">Uhlu lobunikazi aluzange luqinisekise lo khiye, kodwa kungenzeka lusebenzisa wona. Wugcine, bese wenza omunye kamuva uma i-akhawunti isabonisa ukuthi akukho khiye wokubuyisela.</string>
+    <string name="networks_restoring">Ayikathuthelwa lapha</string>
+    <string name="networks_move_here">Hambisa lapha</string>
 </resources>

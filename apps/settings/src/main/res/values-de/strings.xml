@@ -684,4 +684,10 @@
     <string name="notifications_rss_deleted">Feed gelöscht</string>
     <string name="notifications_rss_default_name">RSS-Feed</string>
     <string name="networks_off">Vom Serveradministrator deaktiviert</string>
+    <string name="networks_arriving">Zieht hierher um</string>
+    <string name="networks_key_pending">Signaturschlüssel (unbestätigt)</string>
+    <string name="networks_key_unconfirmed">Wiederherstellungsschlüssel (unbestätigt)</string>
+    <string name="networks_recovery_unconfirmed">Das Identitätsverzeichnis hat diesen Schlüssel nicht bestätigt, verwendet ihn aber möglicherweise. Bewahren Sie ihn auf und erstellen Sie später einen neuen, wenn das Konto weiterhin keinen Wiederherstellungsschlüssel anzeigt.</string>
+    <string name="networks_restoring">Noch nicht hierher umgezogen</string>
+    <string name="networks_move_here">Hierher umziehen</string>
 </resources>

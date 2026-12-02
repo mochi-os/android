@@ -736,4 +736,10 @@
     <string name="notifications_rss_deleted">Ffrwd wedi\'i ddileu</string>
     <string name="notifications_rss_default_name">Porthwr RSS</string>
     <string name="networks_off">Wedi\'i ddiffodd gan weinyddwr y gweinydd</string>
+    <string name="networks_arriving">Yn symud yma</string>
+    <string name="networks_key_pending">Allwedd lofnodi (heb ei gadarnhau)</string>
+    <string name="networks_key_unconfirmed">Allwedd adfer (heb ei gadarnhau)</string>
+    <string name="networks_recovery_unconfirmed">Ni wnaeth y cyfeiriadur hunaniaethau gadarnhau\'r allwedd hon, ond efallai ei fod yn ei defnyddio. Cadwch hi, a gwnewch un arall yn nes ymlaen os nad yw\'r cyfrif yn dangos allwedd adfer o hyd.</string>
+    <string name="networks_restoring">Heb ei symud yma eto</string>
+    <string name="networks_move_here">Symud yma</string>
 </resources>

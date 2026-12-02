@@ -697,4 +697,10 @@
     <string name="notifications_rss_deleted">Flux șters</string>
     <string name="notifications_rss_default_name">Flux RSS</string>
     <string name="networks_off">Dezactivat de administratorul serverului</string>
+    <string name="networks_arriving">Se mută aici</string>
+    <string name="networks_key_pending">Cheie de semnare (neconfirmată)</string>
+    <string name="networks_key_unconfirmed">Cheie de recuperare (neconfirmată)</string>
+    <string name="networks_recovery_unconfirmed">Directorul de identități nu a confirmat această cheie, dar s-ar putea să o folosească. Păstrați-o și creați alta mai târziu dacă contul tot nu arată nicio cheie de recuperare.</string>
+    <string name="networks_restoring">Încă nu a fost mutat aici</string>
+    <string name="networks_move_here">Mută aici</string>
 </resources>

@@ -60,8 +60,9 @@ data class NetworksUiState(
 /**
  * The Keys dialog while it is open: its account, whether it opened on the
  * recovery key's question, the keys once read or why they could not be, and
- * the recovery key once made. The key is shown this once and kept nowhere
- * else, so it lives here, where turning the phone does not lose it.
+ * the recovery key once made, with whether the identity directory left it
+ * unconfirmed. The key is shown this once and kept nowhere else, so it lives
+ * here, where turning the phone does not lose it.
  */
 data class KeysDialogState(
     val account: NetworkAccount,
@@ -69,6 +70,7 @@ data class KeysDialogState(
     val keys: List<AccountKey>? = null,
     val failure: String? = null,
     val secret: String = "",
+    val unconfirmed: Boolean = false,
 )
 
 /**
@@ -302,6 +304,20 @@ class NetworksViewModel @Inject constructor(
             onSaved()
         }
 
+    /**
+     * Move a restored Bluesky account here onto the handle [name] on [domain],
+     * the domain the user was shown: one of the user's own handles, or a free
+     * one the server reserves for it. A refusal, as when the account would now
+     * go onto another domain, says the server's reason and leaves [onMoved]
+     * uncalled.
+     */
+    fun handle(account: NetworkAccount, name: String, domain: String, onMoved: () -> Unit) =
+        change("handle", R.string.networks_move_failed) {
+            api.update(account.id, handle = name, domain = domain.ifEmpty { null }).unwrapRaw()
+            say(R.string.networks_moved)
+            onMoved()
+        }
+
     /** Whether the account is linked from the profile page. */
     fun toggleProfile(account: NetworkAccount) = change(account.id, R.string.networks_profile_failed) {
         api.update(account.id, profile = !account.profile).unwrapRaw()
@@ -413,8 +429,8 @@ class NetworksViewModel @Inject constructor(
      */
     fun recovery(account: NetworkAccount) = stepUp.request { token ->
         change("recovery", R.string.networks_recovery_failed) {
-            val secret = api.recovery(account.id, token).unwrapRaw().secret
-            keysFor(account) { it.copy(secret = secret, offer = false) }
+            val made = api.recovery(account.id, token).unwrapRaw()
+            keysFor(account) { it.copy(secret = made.secret, unconfirmed = !made.confirmed, offer = false) }
             readKeys(account)
         }
     }

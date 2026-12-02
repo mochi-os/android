@@ -684,4 +684,10 @@
     <string name="notifications_rss_deleted">Feed hat jêbirin</string>
     <string name="notifications_rss_default_name">Feeda RSS</string>
     <string name="networks_off">Ji aliyê rêveberê pêşkêşkerê ve hatiye girtin</string>
+    <string name="networks_arriving">Tê vir</string>
+    <string name="networks_key_pending">Mifteya îmzekirinê (nepiştrastkirî)</string>
+    <string name="networks_key_unconfirmed">Mifteya vegerê (nepiştrastkirî)</string>
+    <string name="networks_recovery_unconfirmed">Rêbera nasnameyan ev mifte piştrast nekir, lê dibe ku wê bi kar tîne. Wê biparêze, û heke hesab hîn jî tu mifteya vegerê nîşan nade, paşê yeke din çêke.</string>
+    <string name="networks_restoring">Hêj nehatiye vir veguhestin</string>
+    <string name="networks_move_here">Veguhezîne vir</string>
 </resources>

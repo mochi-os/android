@@ -672,4 +672,10 @@
     <string name="notifications_rss_deleted">피드가 삭제되었어요</string>
     <string name="notifications_rss_default_name">RSS 피드</string>
     <string name="networks_off">서버 관리자가 비활성화함</string>
+    <string name="networks_arriving">이곳으로 옮기는 중</string>
+    <string name="networks_key_pending">서명 키 (확인되지 않음)</string>
+    <string name="networks_key_unconfirmed">복구 키 (확인되지 않음)</string>
+    <string name="networks_recovery_unconfirmed">ID 디렉터리가 이 키를 확인하지 않았지만 사용하고 있을 수 있어요. 키를 보관하고, 계정에 여전히 복구 키가 없다고 표시되면 나중에 새로 만드세요.</string>
+    <string name="networks_restoring">아직 여기로 옮기지 않음</string>
+    <string name="networks_move_here">여기로 옮기기</string>
 </resources>

@@ -684,4 +684,10 @@
     <string name="notifications_rss_deleted">ஃபீட் நீக்கப்பட்டது</string>
     <string name="notifications_rss_default_name">RSS ஃபீட்</string>
     <string name="networks_off">சேவையக நிர்வாகியால் முடக்கப்பட்டது</string>
+    <string name="networks_arriving">இங்கு மாற்றப்படுகிறது</string>
+    <string name="networks_key_pending">கையொப்ப விசை (உறுதிப்படுத்தப்படாதது)</string>
+    <string name="networks_key_unconfirmed">மீட்பு விசை (உறுதிப்படுத்தப்படாதது)</string>
+    <string name="networks_recovery_unconfirmed">அடையாள அடைவு இந்த விசையை உறுதிப்படுத்தவில்லை, ஆனால் அதைப் பயன்படுத்திக்கொண்டிருக்கலாம். அதை வைத்திருங்கள், கணக்கில் இன்னும் மீட்பு விசை எதுவும் காட்டப்படவில்லை என்றால் பின்னர் வேறொன்றை உருவாக்குங்கள்.</string>
+    <string name="networks_restoring">இன்னும் இங்கே நகர்த்தப்படவில்லை</string>
+    <string name="networks_move_here">இங்கே நகர்த்து</string>
 </resources>

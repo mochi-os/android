@@ -38,6 +38,7 @@ import org.mochios.settings.api.NetworkBlock
 import org.mochios.settings.api.NetworkFailure
 import org.mochios.settings.api.NetworkMute
 import org.mochios.settings.api.NetworkProvider
+import org.mochios.settings.api.NetworkRestoring
 import org.mochios.settings.api.NetworksData
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
@@ -340,6 +341,51 @@ class NetworksScreenTest {
         rule.onNodeWithText(text(R.string.networks_home)).assertDoesNotExist()
         rule.onNodeWithText(text(R.string.networks_remove)).performScrollTo().performClick()
         assertEquals(listOf("g1"), removed)
+    }
+
+    private val arriving = NetworkAccount(
+        id = "b1",
+        type = "bluesky",
+        hosted = true,
+        identifier = "alice.old.example",
+        recovery = true,
+        restoring = NetworkRestoring(name = "alice", domain = "a.example"),
+    )
+
+    @Test
+    fun `each restored Bluesky account says it is not moved here yet under Moving here, and its menu moves it`() {
+        val chosen = mutableListOf<String>()
+        val other = arriving.copy(id = "b2", identifier = "zed.old.example", restoring = NetworkRestoring(name = "zed", domain = "a.example"))
+        content(base.copy(accounts = listOf(hosted, arriving, other)), actions = AccountActions(onHandle = { chosen += it.id }))
+        // In a section of its own, not among the communities.
+        val title = rule.onNodeWithText(text(R.string.networks_arriving)).getBoundsInRoot()
+        val address = rule.onNodeWithText("alice.old.example").getBoundsInRoot()
+        assertTrue("title $title, address $address", address.top > title.bottom)
+        rule.onNodeWithText(text(R.string.networks_communities)).assertDoesNotExist()
+        // Every one, whatever handle it would take, until it is moved.
+        rule.onAllNodesWithText(text(R.string.networks_restoring)).assertCountEquals(2)
+        // The hosted account's menu is on its card; the ones moving here follow.
+        rule.onAllNodesWithContentDescription(text(R.string.networks_account_actions)).assertCountEquals(3)
+        rule.onAllNodesWithContentDescription(text(R.string.networks_account_actions))[1].performClick()
+        rule.onNodeWithText(text(R.string.networks_move_here)).performScrollTo().performClick()
+        assertEquals(listOf("b1"), chosen)
+    }
+
+    @Test
+    fun `a Bluesky account already here offers no move here`() {
+        val here = NetworkAccount(id = "b3", type = "bluesky", hosted = true, identifier = "alice.a.example", recovery = true)
+        content(base.copy(accounts = listOf(hosted, here)))
+        rule.onNodeWithText(text(R.string.networks_arriving)).assertDoesNotExist()
+        rule.onNodeWithText(text(R.string.networks_restoring)).assertDoesNotExist()
+        rule.onAllNodesWithContentDescription(text(R.string.networks_account_actions))[1].performClick()
+        rule.onNodeWithText(text(R.string.networks_labelers)).assertExists()
+        rule.onNodeWithText(text(R.string.networks_move_here)).assertDoesNotExist()
+    }
+
+    @Test
+    fun `with no Bluesky account moving here there is no section for one`() {
+        content(base)
+        rule.onNodeWithText(text(R.string.networks_arriving)).assertDoesNotExist()
     }
 
     @Test

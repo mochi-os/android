@@ -684,4 +684,10 @@
     <string name="notifications_rss_deleted">फीड मेटा गइल</string>
     <string name="notifications_rss_default_name">RSS फीड</string>
     <string name="networks_off">सर्वर एडमिनिस्ट्रेटर के ओर से बंद कइल गइल बा</string>
+    <string name="networks_arriving">इहाँ आ रहल बा</string>
+    <string name="networks_key_pending">हस्ताक्षर कुंजी (अपुष्ट)</string>
+    <string name="networks_key_unconfirmed">रिकवरी कुंजी (अपुष्ट)</string>
+    <string name="networks_recovery_unconfirmed">पहचान डायरेक्टरी एह कुंजी के पुष्टि ना कइलस, बाकिर शायद एकर इस्तेमाल करत होखे। एकरा सँभाल के रखीं, आ अगर खाता अबहियों कौनो रिकवरी कुंजी ना देखावे त बाद में दोसर बनाईं।</string>
+    <string name="networks_restoring">अबहीं इहाँ ना ले आवल गइल</string>
+    <string name="networks_move_here">इहाँ ले आईं</string>
 </resources>

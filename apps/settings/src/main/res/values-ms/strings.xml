@@ -672,4 +672,10 @@
     <string name="notifications_rss_deleted">Suapan dipadam</string>
     <string name="notifications_rss_default_name">Suapan RSS</string>
     <string name="networks_off">Dimatikan oleh pentadbir pelayan</string>
+    <string name="networks_arriving">Sedang berpindah ke sini</string>
+    <string name="networks_key_pending">Kunci tandatangan (belum disahkan)</string>
+    <string name="networks_key_unconfirmed">Kunci pemulihan (belum disahkan)</string>
+    <string name="networks_recovery_unconfirmed">Direktori identiti tidak mengesahkan kunci ini, tetapi mungkin sedang menggunakannya. Simpan kunci ini, dan buat yang lain kemudian jika akaun masih tidak menunjukkan kunci pemulihan.</string>
+    <string name="networks_restoring">Belum dipindahkan ke sini</string>
+    <string name="networks_move_here">Pindahkan ke sini</string>
 </resources>

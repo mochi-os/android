@@ -16,6 +16,7 @@ import org.mochios.settings.api.NetworkAccount
 import org.mochios.settings.api.NetworkFailure
 import org.mochios.settings.api.NetworkFeed
 import org.mochios.settings.api.NetworkProvider
+import org.mochios.settings.api.NetworkRestoring
 import org.mochios.settings.api.NetworksData
 import org.mochios.settings.api.OtherToken
 import org.mochios.settings.ui.sessions.recentFirst
@@ -29,6 +30,58 @@ class NetworksRulesTest {
         assertEquals("ab12", suggestHandle("12ab12"))
         assertEquals("", suggestHandle("Al"))
         assertEquals("abcdefghijklmnopqrst", suggestHandle("abcdefghijklmnopqrstuvwxyz"))
+    }
+
+    @Test
+    fun `a handle is compared as the server keeps it`() {
+        assertEquals("alice_news", normaliseHandle(" Alice-News "))
+    }
+
+    @Test
+    fun `the accounts moving here are listed apart from the communities, until one is on a handle's card`() {
+        val alice = Handle(domain = "a.example", name = "alice", kind = "handle", addresses = mapOf("bluesky" to "alice.a.example"))
+        val restoring = NetworkRestoring(name = "alice", domain = "a.example")
+        val zed = NetworkAccount(id = "1", type = "bluesky", hosted = true, identifier = "zed.old.example", restoring = restoring)
+        val bob = NetworkAccount(id = "2", type = "bluesky", hosted = true, identifier = "Bob.old.example", restoring = restoring)
+        val carded = NetworkAccount(id = "3", type = "bluesky", hosted = true, identifier = "alice.a.example", restoring = restoring)
+        val community = NetworkAccount(id = "4", type = "bluesky", hosted = true, kind = "group", identifier = "club.a.example")
+        val data = NetworksData(networks = listOf("bluesky"), handles = Handles(handles = listOf(alice)), accounts = listOf(zed, community, carded, bob))
+        assertEquals(listOf("2", "1"), arrivingAccounts(data).map { it.id })
+        assertEquals(listOf("4"), communityAccounts(data).map { it.id })
+    }
+
+    @Test
+    fun `an account moving here is offered the user's handles on its domain with no Bluesky account on them, in order`() {
+        fun held(name: String, domain: String = "a.example", kind: String = "handle", parent: String = "") =
+            Handle(domain = domain, name = name, kind = kind, parent = parent, addresses = mapOf("bluesky" to "${name.replace('_', '-')}.$domain"))
+        val moving = NetworkAccount(id = "b1", type = "bluesky", hosted = true, identifier = "alice.old.example", restoring = NetworkRestoring(name = "zoe", domain = "a.example"))
+        val other = NetworkAccount(id = "b2", type = "bluesky", hosted = true, identifier = "carol.old.example", restoring = NetworkRestoring(name = "Dave-x"))
+        val bob = NetworkAccount(id = "b3", type = "bluesky", hosted = true, identifier = "bob.a.example")
+        val handles = listOf(
+            held("zoe"),
+            held("sam10"),
+            held("sam2"),
+            held("alice_x", parent = "alice"),
+            // With an account on it, awaited by another, a community's, and another domain's.
+            held("bob"),
+            held("dave_x"),
+            held("club", kind = "community"),
+            held("eve", domain = "own.example"),
+        )
+        // The name it waits for itself is no other account's.
+        assertEquals(listOf("alice_x", "sam2", "sam10", "zoe"), offeredHandles(moving, listOf(moving, other, bob), handles, "a.example").map { it.name })
+    }
+
+    @Test
+    fun `an account moving back onto its own handle is offered it, though the handle names the account itself`() {
+        val alice = Handle(domain = "own.example", name = "alice", kind = "handle", addresses = mapOf("bluesky" to "alice.own.example"))
+        val moving = NetworkAccount(id = "b1", type = "bluesky", hosted = true, identifier = "alice.own.example", restoring = NetworkRestoring(name = "alice", domain = "own.example"))
+        val other = NetworkAccount(id = "b2", type = "bluesky", hosted = true, identifier = "alice.own.example")
+        assertEquals(listOf("alice"), offeredHandles(moving, listOf(moving), listOf(alice), "own.example").map { it.name })
+        // Another account on it still keeps it from being offered, whichever
+        // of the two the list names first.
+        assertEquals(emptyList<String>(), offeredHandles(moving, listOf(other, moving), listOf(alice), "own.example").map { it.name })
+        assertEquals(emptyList<String>(), offeredHandles(moving, listOf(moving, other), listOf(alice), "own.example").map { it.name })
     }
 
     @Test
@@ -147,6 +200,13 @@ class NetworksRulesTest {
         // a linked one is not the server's to switch off.
         assertEquals(AccountStatus.Off, accountStatus(base.copy(error = "refused"), feeds, listOf("bluesky")))
         assertEquals(AccountStatus.Failed("refused"), accountStatus(base.copy(hosted = false, error = "refused"), feeds, emptyList()))
+        // A restored one not yet moved here says so before anything else of it, whatever
+        // handle it would take; moved, it says what any other would.
+        val restoring = base.copy(type = "bluesky", error = "refused", restoring = NetworkRestoring(name = "alice", domain = "a.example"))
+        assertEquals(AccountStatus.Restoring, accountStatus(restoring, feeds, offered))
+        assertEquals(AccountStatus.Restoring, accountStatus(restoring.copy(restoring = NetworkRestoring(name = "zoe")), feeds, offered))
+        assertEquals(AccountStatus.Failed("refused"), accountStatus(restoring.copy(restoring = null), feeds, offered))
+        assertEquals(AccountStatus.Off, accountStatus(restoring, feeds, listOf("fediverse")))
     }
 
     @Test

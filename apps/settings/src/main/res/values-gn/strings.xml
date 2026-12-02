@@ -683,4 +683,10 @@
     <string name="notifications_rss_deleted">Oñembogue feed</string>
     <string name="notifications_rss_default_name">RSS feed</string>
     <string name="networks_off">Mohendaha sãmbyhyhára ombogue</string>
+    <string name="networks_arriving">Ou ko\'ápe</string>
+    <string name="networks_key_pending">Llave ñemboheraguapyrã (oñemoañete\'ỹva)</string>
+    <string name="networks_key_unconfirmed">Llave jeguerujeyrã (oñemoañete\'ỹva)</string>
+    <string name="networks_recovery_unconfirmed">Identidad ñembohasaha ndohechaukái añetehápe ko llave, ha katu ikatu oiporu. Eñongatu, ha ejapo ambue upéi pe cuenta ohechaukáiramo gueteri llave jeguerujeyrã.</string>
+    <string name="networks_restoring">Ndoñegueruíri gueteri ko\'ápe</string>
+    <string name="networks_move_here">Egueru ko\'ápe</string>
 </resources>

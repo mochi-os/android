@@ -684,4 +684,10 @@
     <string name="notifications_rss_deleted">Nadelete ang feed</string>
     <string name="notifications_rss_default_name">Feed ng RSS</string>
     <string name="networks_off">Naka-off ng administrator ng server</string>
+    <string name="networks_arriving">Lumilipat dito</string>
+    <string name="networks_key_pending">Key sa paglagda (hindi pa nakumpirma)</string>
+    <string name="networks_key_unconfirmed">Key sa pagbawi (hindi pa nakumpirma)</string>
+    <string name="networks_recovery_unconfirmed">Hindi kinumpirma ng direktoryo ng pagkakakilanlan ang key na ito, pero maaaring ginagamit nito ito. Itago ito, at gumawa ng isa pa mamaya kung wala pa ring ipinapakitang key sa pagbawi ang account.</string>
+    <string name="networks_restoring">Hindi pa nailipat dito</string>
+    <string name="networks_move_here">Ilipat dito</string>
 </resources>

@@ -697,4 +697,10 @@
     <string name="notifications_rss_deleted">Plūsma dzēsta</string>
     <string name="notifications_rss_default_name">RSS plūsma</string>
     <string name="networks_off">Izslēdzis servera administrators</string>
+    <string name="networks_arriving">Pārceļas šurp</string>
+    <string name="networks_key_pending">Parakstīšanas atslēga (neapstiprināta)</string>
+    <string name="networks_key_unconfirmed">Atkopšanas atslēga (neapstiprināta)</string>
+    <string name="networks_recovery_unconfirmed">Identitāšu katalogs neapstiprināja šo atslēgu, taču, iespējams, to izmanto. Saglabājiet to un vēlāk izveidojiet citu, ja konts joprojām nerāda atkopšanas atslēgu.</string>
+    <string name="networks_restoring">Vēl nav pārvietots šurp</string>
+    <string name="networks_move_here">Pārvietot šurp</string>
 </resources>

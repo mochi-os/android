@@ -684,4 +684,10 @@
     <string name="notifications_rss_deleted">ফিড মুছে ফেলা হয়েছে</string>
     <string name="notifications_rss_default_name">RSS ফিড</string>
     <string name="networks_off">সার্ভার প্রশাসক দ্বারা বন্ধ করা হয়েছে</string>
+    <string name="networks_arriving">এখানে সরে আসছে</string>
+    <string name="networks_key_pending">স্বাক্ষর কী (নিশ্চিত হয়নি)</string>
+    <string name="networks_key_unconfirmed">রিকভারি কী (নিশ্চিত হয়নি)</string>
+    <string name="networks_recovery_unconfirmed">পরিচয় ডিরেক্টরি এই কী নিশ্চিত করেনি, তবে হয়তো এটি ব্যবহার করছে। এটি রেখে দিন, এবং অ্যাকাউন্টে এখনও কোনো রিকভারি কী না দেখালে পরে আরেকটি তৈরি করুন।</string>
+    <string name="networks_restoring">এখনও এখানে সরানো হয়নি</string>
+    <string name="networks_move_here">এখানে সরান</string>
 </resources>

@@ -684,4 +684,10 @@
     <string name="notifications_rss_deleted">Akış silindi</string>
     <string name="notifications_rss_default_name">RSS akışı</string>
     <string name="networks_off">Sunucu yöneticisi tarafından kapatıldı</string>
+    <string name="networks_arriving">Buraya taşınıyor</string>
+    <string name="networks_key_pending">İmzalama anahtarı (onaylanmamış)</string>
+    <string name="networks_key_unconfirmed">Kurtarma anahtarı (onaylanmamış)</string>
+    <string name="networks_recovery_unconfirmed">Kimlik dizini bu anahtarı onaylamadı, ancak onu kullanıyor olabilir. Anahtarı saklayın ve hesap hâlâ hiçbir kurtarma anahtarı göstermiyorsa daha sonra başka bir tane oluşturun.</string>
+    <string name="networks_restoring">Henüz buraya taşınmadı</string>
+    <string name="networks_move_here">Buraya taşı</string>
 </resources>

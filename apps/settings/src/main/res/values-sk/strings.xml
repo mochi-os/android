@@ -702,4 +702,10 @@
     <string name="notifications_rss_deleted">Kanál zmazaný</string>
     <string name="notifications_rss_default_name">RSS kanál</string>
     <string name="networks_off">Vypol správca servera</string>
+    <string name="networks_arriving">Presúva sa sem</string>
+    <string name="networks_key_pending">Podpisový kľúč (nepotvrdený)</string>
+    <string name="networks_key_unconfirmed">Kľúč na obnovenie (nepotvrdený)</string>
+    <string name="networks_recovery_unconfirmed">Adresár identít tento kľúč nepotvrdil, ale možno ho používa. Uschovajte si ho a neskôr vytvorte iný, ak účet stále neukazuje žiadny kľúč na obnovenie.</string>
+    <string name="networks_restoring">Zatiaľ nepresunuté sem</string>
+    <string name="networks_move_here">Presunúť sem</string>
 </resources>

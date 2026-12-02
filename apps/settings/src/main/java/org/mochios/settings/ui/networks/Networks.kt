@@ -79,6 +79,12 @@ internal fun suggestHandle(name: String): String {
     return if (cleaned.length >= 3) cleaned else ""
 }
 
+/**
+ * A handle as the server keeps it: lower case, its separator an underscore
+ * where a network's address writes a hyphen.
+ */
+internal fun normaliseHandle(name: String): String = name.trim().lowercase().replace('-', '_')
+
 /** The handles the screen shows as cards: those that sit under no other. */
 internal fun parentHandles(handles: List<Handle>): List<Handle> =
     handles.filter { it.kind == "handle" && it.parent.isEmpty() }
@@ -114,11 +120,8 @@ internal fun handleNetworks(networks: List<String>, accounts: List<NetworkAccoun
 internal fun linkedAccounts(accounts: List<NetworkAccount>): List<NetworkAccount> =
     accounts.filter { !it.hosted }.sortedWith(compareBy(NaturalCompare) { it.identifier })
 
-/**
- * The hosted accounts no handle card shows: a forum's community, made on a
- * community name, which has no card of its own.
- */
-internal fun communityAccounts(data: NetworksData): List<NetworkAccount> {
+/** The hosted accounts no handle card shows, in order of address. */
+private fun uncarded(data: NetworksData): List<NetworkAccount> {
     val handles = data.handles.handles
     val shown = parentHandles(handles).flatMap { parent ->
         val rows = listOf(parent) + childHandles(handles, parent)
@@ -126,6 +129,36 @@ internal fun communityAccounts(data: NetworksData): List<NetworkAccount> {
         rows.flatMap { row -> networks.mapNotNull { hostedAccount(data.accounts, row, it) } }
     }.toSet()
     return data.accounts.filter { it.hosted && it !in shown }.sortedWith(compareBy(NaturalCompare) { it.identifier })
+}
+
+/**
+ * The communities among them: a forum's account, made on a community name,
+ * which has no card of its own.
+ */
+internal fun communityAccounts(data: NetworksData): List<NetworkAccount> = uncarded(data).filter { it.restoring == null }
+
+/** The restored Bluesky accounts not yet moved here, which no handle's card shows. */
+internal fun arrivingAccounts(data: NetworksData): List<NetworkAccount> = uncarded(data).filter { it.restoring != null }
+
+/**
+ * The user's own handles a restored Bluesky account may be moved here onto:
+ * those on its domain with no other Bluesky account on them, that no other
+ * restored account would take. The account itself may be the one on its own
+ * handle: restored with the address it had, which that handle names. Any
+ * other hosted Bluesky account on the handle keeps it, wherever each is
+ * listed.
+ */
+internal fun offeredHandles(
+    account: NetworkAccount,
+    accounts: List<NetworkAccount>,
+    handles: List<Handle>,
+    domain: String,
+): List<Handle> {
+    val others = accounts.filter { it.id != account.id }
+    val awaited = others.mapNotNull { it.restoring?.name }.map(::normaliseHandle)
+    return handles
+        .filter { it.kind == "handle" && it.domain == domain && it.name !in awaited && hostedAccount(others, it, "bluesky") == null }
+        .sortedWith(compareBy(NaturalCompare) { it.name })
 }
 
 /**
@@ -155,6 +188,7 @@ internal fun keyed(account: NetworkAccount): Boolean =
 
 /** What an account's row says of it, most pressing first, as the web's status column does. */
 internal sealed interface AccountStatus {
+    data object Restoring : AccountStatus
     data class Failure(val failure: NetworkFailure) : AccountStatus
     data class Failed(val message: String) : AccountStatus
     data class Moved(val to: String) : AccountStatus
@@ -174,6 +208,7 @@ internal fun accountStatus(account: NetworkAccount, feeds: List<NetworkFeed>, ne
         // A hosted account stays listed, so it can be removed, after the server
         // stops offering its network; nothing reaches it until it is offered again.
         account.hosted && account.type !in networks -> AccountStatus.Off
+        account.restoring != null -> AccountStatus.Restoring
         account.failure != null -> AccountStatus.Failure(account.failure)
         account.error.isNotEmpty() -> AccountStatus.Failed(account.error)
         account.moved.isNotEmpty() -> AccountStatus.Moved(account.moved)
@@ -203,6 +238,7 @@ internal fun failureText(failure: NetworkFailure): String {
 /** The status in words, and whether it is a problem the user should see as one. */
 @Composable
 internal fun statusText(status: AccountStatus): Pair<String, Boolean> = when (status) {
+    AccountStatus.Restoring -> stringResource(R.string.networks_restoring) to true
     is AccountStatus.Failure -> failureText(status.failure) to true
     is AccountStatus.Failed -> status.message to true
     is AccountStatus.Moved -> stringResource(R.string.networks_moved_to, status.to) to false

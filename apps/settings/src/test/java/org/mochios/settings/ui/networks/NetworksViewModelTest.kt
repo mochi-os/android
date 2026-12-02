@@ -83,6 +83,14 @@ class NetworksViewModelTest {
     @Volatile private var keysRefused = false
     @Volatile private var availableRefused = false
 
+    /**
+     * Whether the identity directory confirmed a recovery key, and whether an
+     * account's change is refused, with [updateReason] or with no reason.
+     */
+    @Volatile private var confirmed: Boolean? = null
+    @Volatile private var updateRefused = false
+    @Volatile private var updateReason = ""
+
     private fun refused(status: Int, error: String) =
         MockResponse().setResponseCode(status).setBody("""{"error": "$error"}""").setHeader("Content-Type", "application/json")
 
@@ -105,7 +113,7 @@ class NetworksViewModelTest {
                         if (keysRefused) refused(400, "No keys here") else json("""[{"kind": "signing", "algorithm": "p256", "created": 1}]""")
                     "settings/-/user/networks/account/keys/recovery" -> {
                         order += "recovery"
-                        json("""{"public": "did:key:z", "private": "deadbeef"}""")
+                        json("""{"public": "did:key:z", "private": "deadbeef"${confirmed?.let { ", \"confirmed\": $it" }.orEmpty()}}""")
                     }
                     "settings/-/user/networks/account/link" ->
                         if (body.contains("challenge=")) {
@@ -122,7 +130,11 @@ class NetworksViewModelTest {
                     }
                     "settings/-/user/networks/account/update" -> {
                         order += "update"
-                        json("""{"id": "b1", "label": "Work"}""")
+                        when {
+                            !updateRefused -> json("""{"id": "b1", "label": "Work"}""")
+                            updateReason.isNotEmpty() -> refused(400, updateReason)
+                            else -> json("{}").setResponseCode(400)
+                        }
                     }
                     "settings/-/user/networks/account/home" -> {
                         order += "home"
@@ -266,6 +278,59 @@ class NetworksViewModelTest {
         assertFalse(model.keysDialog.value!!.offer)
         model.closeKeys()
         assertNull(model.keysDialog.value)
+    }
+
+    @Test
+    fun `a recovery key the directory did not confirm is kept on show as unconfirmed, until one it confirms`() {
+        val model = model()
+        until { model.uiState.value.data != null }
+        val account = NetworkAccount(id = "b1", type = "bluesky", hosted = true)
+        model.openKeys(account)
+        fun make(answer: Boolean?) {
+            confirmed = answer
+            val made = sent("settings/-/user/networks/account/keys/recovery").size
+            model.recovery(account)
+            model.stepUp.onVerified("proof")
+            until { sent("settings/-/user/networks/account/keys/recovery").size > made && model.uiState.value.busy.isEmpty() }
+        }
+        make(false)
+        // THE POINT: the key may be in use, so it is shown all the same.
+        assertEquals("deadbeef", model.keysDialog.value!!.secret)
+        assertTrue(model.keysDialog.value!!.unconfirmed)
+        make(true)
+        assertFalse(model.keysDialog.value!!.unconfirmed)
+        // A server from before it says neither, and its key was confirmed.
+        make(null)
+        assertFalse(model.keysDialog.value!!.unconfirmed)
+    }
+
+    @Test
+    fun `a restored account is moved here onto the handle named, or refused in the server's words with the dialog left open`() {
+        val model = model()
+        until { model.uiState.value.data != null }
+        val said = CopyOnWriteArrayList<String>()
+        val collecting = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.Main).launchCollect(model, said)
+        val account = NetworkAccount(id = "b1", type = "bluesky", hosted = true)
+        var closed = 0
+        fun move(name: String): String {
+            val before = said.size
+            model.handle(account, name, "example.com") { closed++ }
+            until { said.size > before && model.uiState.value.busy.isEmpty() }
+            return said.last()
+        }
+        assertEquals(context.getString(R.string.networks_moved), move("alicia_y"))
+        // THE POINT: the move names the domain the user was shown, so the
+        // server can refuse it if the account would now go elsewhere.
+        assertEquals(listOf(mapOf("id" to "b1", "handle" to "alicia_y", "domain" to "example.com")), sent("settings/-/user/networks/account/update"))
+        assertEquals(1, closed)
+        updateRefused = true
+        updateReason = "That handle is no longer free"
+        assertEquals("That handle is no longer free", move("zoe"))
+        updateReason = ""
+        assertEquals(context.getString(R.string.networks_move_failed), move("zoe"))
+        // Refused, the dialog stays open.
+        assertEquals(1, closed)
+        collecting.cancel()
     }
 
     @Test

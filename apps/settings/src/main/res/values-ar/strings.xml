@@ -736,4 +736,10 @@
     <string name="notifications_rss_deleted">تم حذف التغذية</string>
     <string name="notifications_rss_default_name">موجز RSS</string>
     <string name="networks_off">أوقفه مسؤول الخادم</string>
+    <string name="networks_arriving">قيد الانتقال إلى هنا</string>
+    <string name="networks_key_pending">مفتاح التوقيع (غير مؤكد)</string>
+    <string name="networks_key_unconfirmed">مفتاح الاسترداد (غير مؤكد)</string>
+    <string name="networks_recovery_unconfirmed">لم يؤكد دليل الهويات هذا المفتاح، لكنه قد يكون يستخدمه. احتفظ به، وأنشئ مفتاحًا آخر لاحقًا إذا ظل الحساب لا يعرض مفتاح استرداد.</string>
+    <string name="networks_restoring">لم يُنقل إلى هنا بعد</string>
+    <string name="networks_move_here">انقل إلى هنا</string>
 </resources>

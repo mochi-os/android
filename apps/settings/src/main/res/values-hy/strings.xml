@@ -684,4 +684,10 @@
     <string name="notifications_rss_deleted">Հոսքը ջնջվեց</string>
     <string name="notifications_rss_default_name">RSS հոսք</string>
     <string name="networks_off">Անջատվել է սերվերի ադմինիստրատորի կողմից</string>
+    <string name="networks_arriving">Տեղափոխվում է այստեղ</string>
+    <string name="networks_key_pending">Ստորագրման բանալի (չհաստատված)</string>
+    <string name="networks_key_unconfirmed">Վերականգնման բանալի (չհաստատված)</string>
+    <string name="networks_recovery_unconfirmed">Ինքնությունների գրացուցակը չհաստատեց այս բանալին, բայց կարող է այն օգտագործել։ Պահեք այն և ավելի ուշ ստեղծեք մեկ ուրիշը, եթե հաշիվը դեռ ցույց չի տալիս վերականգնման բանալի։</string>
+    <string name="networks_restoring">Դեռ տեղափոխված չէ այստեղ</string>
+    <string name="networks_move_here">Տեղափոխել այստեղ</string>
 </resources>

@@ -684,4 +684,10 @@
     <string name="notifications_rss_deleted">Feed slettet</string>
     <string name="notifications_rss_default_name">RSS-strøm</string>
     <string name="networks_off">Slått av av serveradministratoren</string>
+    <string name="networks_arriving">Flytter hit</string>
+    <string name="networks_key_pending">Signeringsnøkkel (ubekreftet)</string>
+    <string name="networks_key_unconfirmed">Gjenopprettingsnøkkel (ubekreftet)</string>
+    <string name="networks_recovery_unconfirmed">Identitetskatalogen bekreftet ikke denne nøkkelen, men bruker den kanskje. Ta vare på den, og lag en ny senere hvis kontoen fortsatt ikke viser noen gjenopprettingsnøkkel.</string>
+    <string name="networks_restoring">Ikke flyttet hit ennå</string>
+    <string name="networks_move_here">Flytt hit</string>
 </resources>

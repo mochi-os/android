@@ -684,4 +684,10 @@
     <string name="notifications_rss_deleted">ਫੀਡ ਮਿਟਾਈ ਗਈ</string>
     <string name="notifications_rss_default_name">RSS ਫੀਡ</string>
     <string name="networks_off">ਸਰਵਰ ਪ੍ਰਸ਼ਾਸਕ ਵੱਲੋਂ ਬੰਦ ਕੀਤਾ ਗਿਆ</string>
+    <string name="networks_arriving">ਇੱਥੇ ਆ ਰਿਹਾ ਹੈ</string>
+    <string name="networks_key_pending">ਦਸਤਖਤ ਕੁੰਜੀ (ਅਪੁਸ਼ਟ)</string>
+    <string name="networks_key_unconfirmed">ਰਿਕਵਰੀ ਕੁੰਜੀ (ਅਪੁਸ਼ਟ)</string>
+    <string name="networks_recovery_unconfirmed">ਪਛਾਣ ਡਾਇਰੈਕਟਰੀ ਨੇ ਇਸ ਕੁੰਜੀ ਦੀ ਪੁਸ਼ਟੀ ਨਹੀਂ ਕੀਤੀ, ਪਰ ਸ਼ਾਇਦ ਇਸ ਦੀ ਵਰਤੋਂ ਕਰ ਰਹੀ ਹੈ। ਇਸ ਨੂੰ ਸੰਭਾਲ ਕੇ ਰੱਖੋ, ਅਤੇ ਜੇ ਖਾਤੇ ਵਿੱਚ ਅਜੇ ਵੀ ਕੋਈ ਰਿਕਵਰੀ ਕੁੰਜੀ ਨਹੀਂ ਦਿਖਦੀ ਤਾਂ ਬਾਅਦ ਵਿੱਚ ਹੋਰ ਬਣਾਓ।</string>
+    <string name="networks_restoring">ਅਜੇ ਇੱਥੇ ਨਹੀਂ ਲਿਆਂਦਾ ਗਿਆ</string>
+    <string name="networks_move_here">ਇੱਥੇ ਲਿਆਓ</string>
 </resources>

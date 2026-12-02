@@ -687,4 +687,10 @@
     <string name="notifications_rss_deleted">Feed eliminado</string>
     <string name="notifications_rss_default_name">Feed RSS</string>
     <string name="networks_off">Desativado pelo administrador do servidor</string>
+    <string name="networks_arriving">A mudar para aqui</string>
+    <string name="networks_key_pending">Chave de assinatura (não confirmada)</string>
+    <string name="networks_key_unconfirmed">Chave de recuperação (não confirmada)</string>
+    <string name="networks_recovery_unconfirmed">O diretório de identidades não confirmou esta chave, mas pode estar a usá-la. Guarde-a e crie outra mais tarde se a conta continuar a não mostrar nenhuma chave de recuperação.</string>
+    <string name="networks_restoring">Ainda não foi movida para aqui</string>
+    <string name="networks_move_here">Mover para aqui</string>
 </resources>

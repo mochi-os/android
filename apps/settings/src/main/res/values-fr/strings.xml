@@ -687,4 +687,10 @@
     <string name="notifications_rss_deleted">Flux supprimé</string>
     <string name="notifications_rss_default_name">Flux RSS</string>
     <string name="networks_off">Désactivé par l\'administrateur du serveur</string>
+    <string name="networks_arriving">Transfert vers ici</string>
+    <string name="networks_key_pending">Clé de signature (non confirmée)</string>
+    <string name="networks_key_unconfirmed">Clé de récupération (non confirmée)</string>
+    <string name="networks_recovery_unconfirmed">L\'annuaire d\'identités n\'a pas confirmé cette clé, mais l\'utilise peut-être. Conservez-la et créez-en une autre plus tard si le compte n\'affiche toujours aucune clé de récupération.</string>
+    <string name="networks_restoring">Pas encore transféré ici</string>
+    <string name="networks_move_here">Transférer ici</string>
 </resources>

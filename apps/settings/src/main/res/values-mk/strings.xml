@@ -684,4 +684,10 @@
     <string name="notifications_rss_deleted">Каналот е избришан</string>
     <string name="notifications_rss_default_name">RSS канал</string>
     <string name="networks_off">Исклучено од администраторот на серверот</string>
+    <string name="networks_arriving">Се преместува овде</string>
+    <string name="networks_key_pending">Клуч за потпишување (непотврден)</string>
+    <string name="networks_key_unconfirmed">Клуч за обновување (непотврден)</string>
+    <string name="networks_recovery_unconfirmed">Директориумот на идентитети не го потврди овој клуч, но можеби го користи. Зачувајте го и подоцна создајте друг ако профилот сè уште не прикажува клуч за обновување.</string>
+    <string name="networks_restoring">Сè уште не е преместено овде</string>
+    <string name="networks_move_here">Премести овде</string>
 </resources>

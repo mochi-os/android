@@ -684,4 +684,10 @@
     <string name="notifications_rss_deleted">फीड हटवले</string>
     <string name="notifications_rss_default_name">RSS फीड</string>
     <string name="networks_off">सर्व्हर प्रशासकाने बंद केले आहे</string>
+    <string name="networks_arriving">इथे हलवले जात आहे</string>
+    <string name="networks_key_pending">स्वाक्षरी की (अपुष्ट)</string>
+    <string name="networks_key_unconfirmed">रिकव्हरी की (अपुष्ट)</string>
+    <string name="networks_recovery_unconfirmed">ओळख निर्देशिकेने या कीची पुष्टी केली नाही, पण ती कदाचित ती वापरत असेल. ती जपून ठेवा, आणि खात्यात अजूनही कोणतीही रिकव्हरी की दिसत नसल्यास नंतर दुसरी तयार करा.</string>
+    <string name="networks_restoring">अद्याप येथे हलवलेले नाही</string>
+    <string name="networks_move_here">येथे हलवा</string>
 </resources>

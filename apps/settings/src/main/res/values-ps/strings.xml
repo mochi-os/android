@@ -684,4 +684,10 @@
     <string name="notifications_rss_deleted">فیډ وشلید</string>
     <string name="notifications_rss_default_name">RSS فیډ</string>
     <string name="networks_off">د سرور مدیر لخوا غیرفعال شوی</string>
+    <string name="networks_arriving">دلته راځي</string>
+    <string name="networks_key_pending">د لاسلیک کیلي (نه تایید شوې)</string>
+    <string name="networks_key_unconfirmed">د بیا رغونې کیلي (نه تایید شوې)</string>
+    <string name="networks_recovery_unconfirmed">د هویتونو لارښود دا کیلي تایید نه کړه، خو کېدای شي چې کاروي یې. ویې ساتئ، او که حساب لا هم د بیا رغونې هېڅ کیلي نه ښيي، وروسته بله جوړه کړئ.</string>
+    <string name="networks_restoring">لا دلته نه دی لېږدول شوی</string>
+    <string name="networks_move_here">دلته ولېږدوئ</string>
 </resources>

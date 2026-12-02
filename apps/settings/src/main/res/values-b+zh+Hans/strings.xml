@@ -672,4 +672,10 @@
     <string name="notifications_rss_deleted">已删除信息流</string>
     <string name="notifications_rss_default_name">RSS 订阅源</string>
     <string name="networks_off">已被服务器管理员关闭</string>
+    <string name="networks_arriving">正在迁移到这里</string>
+    <string name="networks_key_pending">签名密钥（未确认）</string>
+    <string name="networks_key_unconfirmed">恢复密钥（未确认）</string>
+    <string name="networks_recovery_unconfirmed">身份目录未确认此密钥，但可能正在使用它。请保留此密钥；如果账户之后仍显示无恢复密钥，请再创建一个。</string>
+    <string name="networks_restoring">尚未迁移到这里</string>
+    <string name="networks_move_here">迁移到这里</string>
 </resources>
