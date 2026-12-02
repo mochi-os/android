@@ -18,7 +18,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performSemanticsAction
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Rule
@@ -143,6 +149,34 @@ class CopierTest {
         value = "second"
         rule.waitForIdle()
         rule.onNodeWithContentDescription(copied).assertDoesNotExist()
+        rule.onNodeWithContentDescription(copy).assertExists()
+    }
+
+    @Test
+    @Config(sdk = [35])
+    fun `the copy button is a live region, so a screen reader hears the tick without a toast`() {
+        rule.setContent { CopyButton(value = "abc") }
+        rule.onNodeWithContentDescription(context.getString(R.string.common_copy))
+            .assert(SemanticsMatcher.expectValue(SemanticsProperties.LiveRegion, LiveRegionMode.Polite))
+    }
+
+    @Test
+    @Config(sdk = [35])
+    fun `a second copy of the same value keeps the tick its own two seconds`() {
+        rule.setContent { CopyButton(value = "abc") }
+        val copy = context.getString(R.string.common_copy)
+        val copied = context.getString(R.string.common_copied)
+        rule.onNodeWithContentDescription(copy).performClick()
+        rule.onNodeWithContentDescription(copied).assertExists()
+        rule.mainClock.autoAdvance = false
+        rule.mainClock.advanceTimeBy(1500)
+        rule.onNodeWithContentDescription(copied).performSemanticsAction(SemanticsActions.OnClick)
+        // The click's change reaches the composition, the clock still held.
+        rule.waitForIdle()
+        // Two and a half seconds after the first copy, one after the second
+        rule.mainClock.advanceTimeBy(1000)
+        rule.onNodeWithContentDescription(copied).assertExists()
+        rule.mainClock.advanceTimeBy(1500)
         rule.onNodeWithContentDescription(copy).assertExists()
     }
 }

@@ -14,12 +14,16 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 import org.mochios.android.R
@@ -39,12 +43,14 @@ fun CopyButton(
 ) {
     val copier = rememberCopier()
     // Keyed on the value: a new one has not been copied, so the check mark
-    // must not carry over to it.
+    // must not carry over to it. Counted, so each copy keeps it its own two
+    // seconds, a copy of the same value again included.
+    var copies by remember(value) { mutableIntStateOf(0) }
     var copied by remember(value) { mutableStateOf(false) }
 
     if (copied) {
         // Revert after a short feedback window.
-        LaunchedEffect(value, copied) {
+        LaunchedEffect(value, copies) {
             delay(2000)
             copied = false
         }
@@ -55,9 +61,13 @@ fun CopyButton(
     MochiIconButton(
         onClick = {
             copier.copy(value, label = label, sensitive = sensitive, quiet = true)
+            copies++
             copied = true
         },
-        modifier = modifier.size(28.dp),
+        // A live region, so a screen reader says the new name as it changes:
+        // with no toast (quiet), and no system overlay before Android 13,
+        // nothing else would.
+        modifier = modifier.size(28.dp).semantics { liveRegion = LiveRegionMode.Polite },
     ) {
         if (copied) {
             // Material 3 doesn't ship a semantic "success" colour; use the

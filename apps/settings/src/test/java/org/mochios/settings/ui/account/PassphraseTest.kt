@@ -72,4 +72,13 @@ class PassphraseTest {
         val value = TextFieldValue(typed, TextRange(typed.length))
         assertSame(value, Passphrase.spaced(value))
     }
+
+    @Test
+    fun `an IME's composing range is carried across what is replaced before it`() {
+        val value = TextFieldValue("ab\r\ncd\nef", selection = TextRange(9), composition = TextRange(7, 9))
+        val spaced = Passphrase.spaced(value)
+        assertEquals("ab cd ef", spaced.text)
+        assertEquals(TextRange(8), spaced.selection)
+        assertEquals(TextRange(6, 8), spaced.composition)
+    }
 }

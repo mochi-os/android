@@ -9,7 +9,12 @@ import android.app.Activity
 import android.content.ClipDescription
 import android.content.ClipboardManager
 import android.content.Context
+import android.text.InputType
 import android.view.WindowManager
+import android.view.inputmethod.EditorInfo
+import androidx.compose.ui.ExperimentalComposeUiApi
+import androidx.compose.ui.platform.InterceptPlatformTextInput
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
@@ -241,6 +246,8 @@ class DataSectionTest {
         field().performKeyInput { pressKey(Key.Tab) }
         rule.waitForIdle()
         field().assertIsNotFocused()
+        // On to what follows it: the button that makes a phrase
+        rule.onNodeWithContentDescription(text(R.string.account_data_generate)).assertIsFocused()
         assertEquals("Tab put no character in the phrase", "correct horse", value())
     }
 
@@ -254,6 +261,32 @@ class DataSectionTest {
         field().performKeyInput { withKeyDown(Key.ShiftLeft) { pressKey(Key.Tab) } }
         rule.waitForIdle()
         field().assertIsNotFocused()
+        // Back, not on to what follows it
+        rule.onNodeWithContentDescription(text(R.string.account_data_generate)).assertIsNotFocused()
         assertEquals("Shift+Tab put no character in the phrase", "correct horse", value())
+    }
+
+    @OptIn(ExperimentalComposeUiApi::class)
+    @Test
+    fun `the phrase is offered to no password manager, and the keyboard neither learns nor suggests it`() {
+        // A password field would have a password manager offer a saved
+        // password to seal the bundle with, and offer to save the phrase.
+        val info = EditorInfo()
+        rule.setContent {
+            InterceptPlatformTextInput(interceptor = { request, next ->
+                request.createInputConnection(info)
+                next.startInputMethod(request)
+            }) {
+                DataSection(export = Export.None, onExport = {}, onSave = {})
+            }
+        }
+        rule.onNodeWithText(text(R.string.account_data_download)).performClick()
+        field().assert(SemanticsMatcher.keyNotDefined(SemanticsProperties.ContentType))
+        field().performClick()
+        rule.waitForIdle()
+        assertEquals(InputType.TYPE_CLASS_TEXT, info.inputType and InputType.TYPE_MASK_CLASS)
+        assertEquals(InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD, info.inputType and InputType.TYPE_MASK_VARIATION)
+        assertTrue(info.inputType and InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS != 0)
+        assertTrue(info.imeOptions and EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING != 0)
     }
 }

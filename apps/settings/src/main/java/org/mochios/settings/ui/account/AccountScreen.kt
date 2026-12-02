@@ -57,6 +57,7 @@ import org.mochios.android.ui.components.MochiTextField
 import org.mochios.android.ui.components.SecureWindow
 import org.mochios.settings.ui.login.StepUpHost
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
@@ -81,6 +82,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.platform.InterceptPlatformTextInput
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import org.mochios.android.R as MochiR
 import org.mochios.android.ui.components.CompactTextField
@@ -192,6 +194,7 @@ fun AccountScreen(
  * the server builds it the button says so, and a bundle built and not yet
  * downloaded is saved straight from it.
  */
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 internal fun DataSection(
     export: Export,
@@ -256,35 +259,41 @@ internal fun DataSection(
                         // tab is a character the restore form cannot take, so
                         // it becomes a space, Enter is Done and Tab moves on,
                         // from a hardware keyboard as from the IME.
-                        MochiTextField(
-                            value = field,
-                            onValueChange = { field = Passphrase.spaced(it) },
-                            minLines = 2,
-                            textStyle = LocalTextStyle.current.copy(fontFamily = FontFamily.Monospace),
-                            label = { Text(stringResource(R.string.account_data_passphrase)) },
-                            // A password keyboard, so the IME neither learns the
-                            // phrase nor offers it back.
-                            keyboardOptions = KeyboardOptions(
-                                keyboardType = KeyboardType.Password,
-                                imeAction = ImeAction.Done,
-                                autoCorrectEnabled = false,
-                            ),
-                            modifier = Modifier.weight(1f).onPreviewKeyEvent { event ->
-                                when (event.key) {
-                                    Key.Enter, Key.NumPadEnter -> {
-                                        if (event.type == KeyEventType.KeyDown) keyboard?.hide()
-                                        true
-                                    }
-                                    Key.Tab -> {
-                                        if (event.type == KeyEventType.KeyDown) {
-                                            focus.moveFocus(if (event.isShiftPressed) FocusDirection.Previous else FocusDirection.Next)
+                        // Not a password field, which a password manager would
+                        // offer to fill with a saved password (sealing the
+                        // bundle with it) and to save the phrase from; but the
+                        // keyboard is asked, as for one, neither to learn the
+                        // phrase nor to suggest it.
+                        InterceptPlatformTextInput(interceptor = { request, next ->
+                            next.startInputMethod(Passphrase.unlearned(request))
+                        }) {
+                            MochiTextField(
+                                value = field,
+                                onValueChange = { field = Passphrase.spaced(it) },
+                                minLines = 2,
+                                textStyle = LocalTextStyle.current.copy(fontFamily = FontFamily.Monospace),
+                                label = { Text(stringResource(R.string.account_data_passphrase)) },
+                                keyboardOptions = KeyboardOptions(
+                                    keyboardType = KeyboardType.Ascii,
+                                    imeAction = ImeAction.Done,
+                                    autoCorrectEnabled = false,
+                                ),
+                                // Shift+Tab moves back by itself.
+                                modifier = Modifier.weight(1f).onPreviewKeyEvent { event ->
+                                    when {
+                                        event.key == Key.Enter || event.key == Key.NumPadEnter -> {
+                                            if (event.type == KeyEventType.KeyDown) keyboard?.hide()
+                                            true
                                         }
-                                        true
+                                        event.key == Key.Tab && !event.isShiftPressed -> {
+                                            if (event.type == KeyEventType.KeyDown) focus.moveFocus(FocusDirection.Next)
+                                            true
+                                        }
+                                        else -> false
                                     }
-                                    else -> false
-                                }
-                            },
-                        )
+                                },
+                            )
+                        }
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
                             MochiIconButton(onClick = {
                                 val generated = Passphrase.generate()
@@ -293,9 +302,8 @@ internal fun DataSection(
                                 Icon(Icons.Default.Refresh, contentDescription = stringResource(R.string.account_data_generate))
                             }
                             // The phrase the bundle is sealed with, trimmed as
-                            // the export trims it (the restore takes it as
-                            // given), copied as a secret kept out of the
-                            // clipboard's preview, as recovery codes are.
+                            // the export trims it, copied as a secret kept out
+                            // of the clipboard's preview, as recovery codes are.
                             if (passphrase.isNotBlank()) {
                                 CopyButton(value = passphrase.trim(), sensitive = true)
                             }

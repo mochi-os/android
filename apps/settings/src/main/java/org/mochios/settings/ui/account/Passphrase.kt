@@ -5,6 +5,11 @@
 
 package org.mochios.settings.ui.account
 
+import android.text.InputType
+import android.view.inputmethod.EditorInfo
+import android.view.inputmethod.InputConnection
+import androidx.compose.ui.ExperimentalComposeUiApi
+import androidx.compose.ui.platform.PlatformTextInputMethodRequest
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
 import java.security.SecureRandom
@@ -62,18 +67,18 @@ object Passphrase {
     fun long(passphrase: String): Boolean =
         passphrase.codePointCount(0, passphrase.length) >= MINIMUM
 
-    /**
-     * [value] with each line break, tab and CR LF pair made one space, and its
-     * selection carried across. The field wraps, but the restore form is one
-     * line: a line break (any of the characters drawn as one) or a tab cannot
-     * be typed into it, and a pasted line break becomes a space there too.
-     * Every other character stays as typed, as the restore takes it: a
-     * no-break space typed at both ends must match.
-     */
     // Tab, then the line breaks: LF, vertical tab, form feed, CR, next line,
     // line separator and paragraph separator. The web client's set is the same.
     private const val BREAKS = "\t\n\u000B\u000C\r\u0085\u2028\u2029"
 
+    /**
+     * [value] with each line break, tab and CR LF pair made one space, and its
+     * selection and composition carried across. The field wraps, but the
+     * restore form is one line, where neither can be typed: the phrase sealed
+     * is one that can be typed there. Every other character stays as typed, as
+     * the restore takes the phrase as given, but for its ends: a no-break
+     * space typed in the middle at both must match.
+     */
     fun spaced(value: TextFieldValue): TextFieldValue {
         val text = value.text
         val out = StringBuilder(text.length)
@@ -96,4 +101,22 @@ object Passphrase {
         fun map(range: TextRange) = TextRange(offsets[range.start], offsets[range.end])
         return TextFieldValue(out.toString(), map(value.selection), value.composition?.let(::map))
     }
+
+    /**
+     * [request] asking the keyboard, as a visible password's field does,
+     * neither to learn what is typed nor to suggest anything, for a field that
+     * is plain text, so that no password manager offers to fill it or to save
+     * what was typed.
+     */
+    @OptIn(ExperimentalComposeUiApi::class)
+    fun unlearned(request: PlatformTextInputMethodRequest): PlatformTextInputMethodRequest =
+        object : PlatformTextInputMethodRequest by request {
+            override fun createInputConnection(outAttributes: EditorInfo): InputConnection {
+                val connection = request.createInputConnection(outAttributes)
+                outAttributes.inputType = outAttributes.inputType and InputType.TYPE_MASK_VARIATION.inv() or
+                    InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
+                outAttributes.imeOptions = outAttributes.imeOptions or EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING
+                return connection
+            }
+        }
 }
