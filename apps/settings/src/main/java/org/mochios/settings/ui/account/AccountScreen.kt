@@ -83,6 +83,8 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.platform.InterceptPlatformTextInput
+import androidx.compose.ui.semantics.isSensitiveData
+import androidx.compose.ui.semantics.semantics
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import org.mochios.android.R as MochiR
 import org.mochios.android.ui.components.CompactTextField
@@ -263,7 +265,9 @@ internal fun DataSection(
                         // offer to fill with a saved password (sealing the
                         // bundle with it) and to save the phrase from; but the
                         // keyboard is asked, as for one, neither to learn the
-                        // phrase nor to suggest it.
+                        // phrase nor to suggest it, and the phrase is marked
+                        // sensitive, so no autofill request or accessibility
+                        // service but a screen reader is given it.
                         InterceptPlatformTextInput(interceptor = { request, next ->
                             next.startInputMethod(Passphrase.unlearned(request))
                         }) {
@@ -274,12 +278,12 @@ internal fun DataSection(
                                 textStyle = LocalTextStyle.current.copy(fontFamily = FontFamily.Monospace),
                                 label = { Text(stringResource(R.string.account_data_passphrase)) },
                                 keyboardOptions = KeyboardOptions(
-                                    keyboardType = KeyboardType.Ascii,
+                                    keyboardType = KeyboardType.Text,
                                     imeAction = ImeAction.Done,
                                     autoCorrectEnabled = false,
                                 ),
                                 // Shift+Tab moves back by itself.
-                                modifier = Modifier.weight(1f).onPreviewKeyEvent { event ->
+                                modifier = Modifier.weight(1f).semantics { isSensitiveData = true }.onPreviewKeyEvent { event ->
                                     when {
                                         event.key == Key.Enter || event.key == Key.NumPadEnter -> {
                                             if (event.type == KeyEventType.KeyDown) keyboard?.hide()
