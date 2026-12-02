@@ -30,4 +30,5 @@
     </plurals>
     <string name="calendars_rule_until">tot %1$s</string>
     <string name="calendars_truncated">Te veel afspraken om ze allemaal te tonen. Kies een korter bereik.</string>
+    <string name="calendars_move_refused">Deze reeks kan zo niet verplaatst worden. Wijzig de herhaling in de editor.</string>
 </resources>

@@ -316,4 +316,5 @@
     <string name="calendars_location_flight">Dilyn yr ehediad</string>
     <string name="calendars_preferences_week_numbers">Dangos rhifau wythnosau</string>
     <string name="calendars_poll_interrupted">Ni orffennodd y nôl diwethaf</string>
+    <string name="calendars_move_refused">Ni ellir symud y gyfres hon fel hyn. Newidiwch ei hailadrodd yn y golygydd.</string>
 </resources>

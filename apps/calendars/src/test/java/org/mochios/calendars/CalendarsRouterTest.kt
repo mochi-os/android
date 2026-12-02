@@ -97,25 +97,16 @@ class CalendarsRouterTest {
         assertEquals("calendars/events/new?start=0", CalendarsApp.newEvent())
     }
 
-    /**
-     * A moved occurrence opens at the occurrence its override replaces, which
-     * the listing names; a core that does not name it gives the override's own
-     * start, and the route says so, for the editor to find it by that.
-     */
+    /** A moved occurrence opens at the occurrence its override replaces, which the listing names. */
     @Test
     fun `an occurrence opens at the one its override replaces`() {
         val moved = Instance(event = "event-1", start = 1_790_172_000, recurring = true, exception = true, replaced = 1_790_067_600)
         assertEquals("calendars/events/edit/event-1?occurrence=1790067600", CalendarsApp.event(moved))
         assertEquals(
-            "calendars/events/edit/event-1?occurrence=1790172000&moved=1",
-            CalendarsApp.event(moved.copy(replaced = null)),
-        )
-        assertEquals(
             "calendars/events/edit/event-1?occurrence=1790067600",
             CalendarsApp.event(Instance(event = "event-1", start = 1_790_067_600, recurring = true)),
         )
         assertEquals("calendars/events/edit/event-1?occurrence=0", CalendarsApp.event(Instance(event = "event-1", start = 5)))
-        assertTrue(CalendarsApp.EVENT_EDIT.contains("&moved={moved}"))
     }
 
     /**
@@ -124,9 +115,9 @@ class CalendarsRouterTest {
      */
     @Test
     fun `an occurrence opens with the reading the listing gives it`() {
-        val skipped = Instance(event = "event-1", start = 1_710_052_200, recurring = true, reading = "20240310T023000")
+        val skipped = Instance(event = "event-1", start = 1_710_055_800, recurring = true, reading = "20240310T023000")
         assertEquals(
-            "calendars/events/edit/event-1?occurrence=1710052200&reading=20240310T023000",
+            "calendars/events/edit/event-1?occurrence=1710055800&reading=20240310T023000",
             CalendarsApp.event(skipped),
         )
         assertEquals(
@@ -134,6 +125,24 @@ class CalendarsRouterTest {
             CalendarsApp.event(skipped.copy(exception = true, replaced = 1_709_965_800)),
         )
         assertTrue(CalendarsApp.EVENT_EDIT.contains("&reading={reading}"))
+    }
+
+    /**
+     * An all-day occurrence opens with the date the listing gives it, which
+     * its start need not read on where the clocks skip that whole day; an
+     * override moved off its occurrence's date has its own date, not that
+     * one's.
+     */
+    @Test
+    fun `an all-day occurrence opens with the date the listing gives it`() {
+        // Kiritimati's 31 December 1994, whose midnight is the 1st's.
+        val day = Instance(event = "event-1", start = 788_868_000, allday = true, date = "1994-12-31", recurring = true)
+        assertEquals("calendars/events/edit/event-1?occurrence=788868000&date=1994-12-31", CalendarsApp.event(day))
+        assertEquals(
+            "calendars/events/edit/event-1?occurrence=788868000",
+            CalendarsApp.event(day.copy(start = 789_127_200, date = "1995-01-04", exception = true, replaced = 788_868_000)),
+        )
+        assertTrue(CalendarsApp.EVENT_EDIT.contains("&date={date}"))
     }
 
     /**

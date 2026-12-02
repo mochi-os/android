@@ -251,4 +251,5 @@
     <string name="calendars_location_flight">Lacak penerbangan</string>
     <string name="calendars_preferences_week_numbers">Tampilake nomer minggu</string>
     <string name="calendars_poll_interrupted">Panjupukan pungkasan ora rampung</string>
+    <string name="calendars_move_refused">Seri iki ora bisa dipindhah kaya ngono. Ganti baleniné ing editor.</string>
 </resources>

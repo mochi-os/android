@@ -260,4 +260,5 @@
     <string name="calendars_location_flight">Bi diddigin jirgi</string>
     <string name="calendars_preferences_week_numbers">Nuna lambobin mako</string>
     <string name="calendars_poll_interrupted">Ɗaukar na ƙarshe bai kammala ba</string>
+    <string name="calendars_move_refused">Ba za a iya matsar da wannan jerin haka ba. Canza maimaitawarsa a cikin edita.</string>
 </resources>

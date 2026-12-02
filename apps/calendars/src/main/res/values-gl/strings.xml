@@ -260,4 +260,5 @@
     <string name="calendars_location_flight">Seguir o voo</string>
     <string name="calendars_preferences_week_numbers">Mostrar os números de semana</string>
     <string name="calendars_poll_interrupted">A última descarga non rematou</string>
+    <string name="calendars_move_refused">Esta serie non se pode mover así. Cambia a súa repetición no editor.</string>
 </resources>

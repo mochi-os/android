@@ -12,6 +12,7 @@ import org.mochios.calendars.ui.editor.Scope
 import org.mochios.calendars.ui.editor.stated
 import java.time.Instant
 import java.time.LocalDate
+import java.time.LocalDateTime
 import java.time.LocalTime
 import java.time.ZoneId
 import java.time.ZoneOffset
@@ -45,16 +46,24 @@ fun resized(cut: Cut, hours: Float): Cut {
 }
 
 /**
+ * The clock reading [hours] from midnight on [day], to the minute; 24 is the
+ * next day's midnight. It may be one the clocks skip, such as 02:30 on New
+ * York's 10 March 2024, which no instant reads.
+ */
+fun reading(day: LocalDate, hours: Float): LocalDateTime {
+    val minutes = (hours * 60).roundToInt()
+    if (minutes >= 1440) return day.plusDays(1).atStartOfDay()
+    return day.atTime(LocalTime.ofSecondOfDay(minutes.coerceAtLeast(0) * 60L))
+}
+
+/**
  * The instant [hours] from midnight on [day] by the clock in [zone], to the
  * minute; 24 is the next day's midnight. A time the clocks skip or read twice
  * is placed where the server places it ([CalendarsMapping.placed]), as the
- * web client places a drop.
+ * web client places a drop: 02:30 on New York's 10 March 2024 at 03:30 in
+ * summer time. [second] is the second past that minute, a start's own kept.
  */
-fun at(day: LocalDate, hours: Float, zone: ZoneId): Long {
-    val minutes = (hours * 60).roundToInt()
-    if (minutes >= 1440) return CalendarsMapping.placed(day.plusDays(1).atStartOfDay(), zone)
-    return CalendarsMapping.placed(day.atTime(LocalTime.ofSecondOfDay(minutes.coerceAtLeast(0) * 60L)), zone)
-}
+fun at(day: LocalDate, hours: Float, zone: ZoneId, second: Int = 0): Long = CalendarsMapping.placed(reading(day, hours).withSecond(second), zone)
 
 /**
  * Where [seconds], an occurrence of a series or the series' own start, lands
@@ -65,12 +74,31 @@ fun at(day: LocalDate, hours: Float, zone: ZoneId): Long {
  * dropped. [seconds] and [from] read as [own] and [opened], the readings
  * the listing gives them where their zone skips the one their instants read
  * ([Instance.reading]), so a series written at 02:30 on a day the clocks
- * skip, drawn at 01:30, moves from 02:30.
+ * skip, drawn at 03:30, moves from 02:30; [to] reads as [dropped], the
+ * clock reading the drop was made at on [zone]'s clock, where it names [to],
+ * so one dropped on 02:30 that day moves to 02:30. A drop names a minute,
+ * and the occurrence keeps its seconds there, as the write keeps them: one
+ * at 09:00:30 dropped on 10:00 lands at 10:00:30, and every other an hour on.
+ * A [to] that is [from], as a resize gives, moves nothing.
  */
-fun slid(seconds: Long, from: Long, to: Long, zone: ZoneId, own: String? = null, opened: String? = null): Long {
-    if (seconds == from) return to
+fun slid(
+    seconds: Long,
+    from: Long,
+    to: Long,
+    zone: ZoneId,
+    own: String? = null,
+    opened: String? = null,
+    dropped: LocalDateTime? = null,
+): Long {
+    if (to == from) return seconds
     val clock = { at: Long, given: String? -> stated(given) ?: Instant.ofEpochSecond(at).atZone(zone).toLocalDateTime() }
-    return CalendarsMapping.placed(clock(seconds, own).plusMinutes(ChronoUnit.MINUTES.between(clock(from, opened), clock(to, null))), zone)
+    val start = clock(from, opened)
+    val seconded = { at: LocalDateTime -> at.withSecond(start.second).withNano(start.nano) }
+    val landed = dropped?.let(seconded)?.takeIf { CalendarsMapping.placed(it, zone) == to } ?: seconded(clock(to, null))
+    // The one dragged lands at [to] itself where that holds its seconds, which
+    // may be the second time a reading comes round, as the write puts it.
+    if (seconds == from) return if (clock(to, null).second == start.second) to else CalendarsMapping.placed(landed, zone)
+    return CalendarsMapping.placed(clock(seconds, own).plusSeconds(ChronoUnit.SECONDS.between(start, landed)), zone)
 }
 
 /**
@@ -103,6 +131,28 @@ fun dropped(
     if (resize) return instance.start to at(day, after.to, finishZone)
     val shift = at(target, after.from, startZone) - at(day, before.from, startZone)
     return instance.start + shift to instance.finish + shift
+}
+
+/**
+ * The clock reading on [zone]'s clock the occurrence's start lands at when
+ * its block on [day] goes from [before] to [after] on [target], as
+ * [dropped] moves it: its own start's reading moved as far as the block's
+ * top moved by the clock. A block dropped on 02:30 of New York's 10 March
+ * 2024, which the clocks skip, names 02:30, though the instant it lands on
+ * reads 03:30. Null for a [resize], which leaves the start where it is.
+ */
+fun lands(
+    instance: Instance,
+    day: LocalDate,
+    before: Cut,
+    target: LocalDate,
+    after: Cut,
+    zone: ZoneId,
+    resize: Boolean,
+): LocalDateTime? {
+    if (resize) return null
+    val own = Instant.ofEpochSecond(instance.start).atZone(zone).toLocalDateTime().withSecond(0).withNano(0)
+    return own.plusMinutes(ChronoUnit.MINUTES.between(reading(day, before.from), reading(target, after.from)))
 }
 
 /**
@@ -188,10 +238,10 @@ fun whole(form: EventForm, days: Long, length: Long, zone: ZoneId): EventForm {
 /**
  * A form made timed for an all-day bar dropped in the time grid: on the day
  * [days] after its own first day, from [hours] past midnight by the [user]'s
- * clock, lasting [length] seconds.
+ * clock, lasting [length] seconds, [second] seconds past its minute.
  */
-fun clocked(form: EventForm, days: Long, hours: Float, length: Long, user: ZoneId): EventForm {
+fun clocked(form: EventForm, days: Long, hours: Float, length: Long, user: ZoneId, second: Int = 0): EventForm {
     val first = Instant.ofEpochSecond(form.start).atZone(if (form.allday) ZoneOffset.UTC else user).toLocalDate()
-    val begins = at(first.plusDays(days), hours, user)
+    val begins = at(first.plusDays(days), hours, user, second)
     return form.copy(allday = false, start = begins, finish = begins + length)
 }

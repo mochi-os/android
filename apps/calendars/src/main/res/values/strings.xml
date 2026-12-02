@@ -115,6 +115,7 @@
     <string name="calendars_event_moved">Event moved</string>
     <string name="calendars_event_deleted">Event deleted</string>
     <string name="calendars_event_changed">This event changed somewhere else.</string>
+    <string name="calendars_move_refused">This series can\'t be moved that way. Change its repeat in the editor.</string>
     <string name="calendars_reload">Reload</string>
     <string name="calendars_event_created">Event created</string>
     <string name="calendars_event_saved">Event saved</string>

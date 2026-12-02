@@ -251,4 +251,5 @@
     <string name="calendars_location_flight">Lacak penerbangan</string>
     <string name="calendars_preferences_week_numbers">Tampilkan nomor minggu</string>
     <string name="calendars_poll_interrupted">Pengambilan terakhir tidak selesai</string>
+    <string name="calendars_move_refused">Rangkaian ini tidak dapat dipindahkan seperti itu. Ubah pengulangannya di editor.</string>
 </resources>

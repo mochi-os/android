@@ -288,4 +288,5 @@
     <string name="calendars_location_flight">Lean an turas-adhair</string>
     <string name="calendars_preferences_week_numbers">Seall àireamhan nan seachdainean</string>
     <string name="calendars_poll_interrupted">Cha deach an togail mu dheireadh a choileanadh</string>
+    <string name="calendars_move_refused">Chan urrainnear an t-sreath seo a ghluasad mar sin. Atharraich an ath-aithris aice san deasaiche.</string>
 </resources>

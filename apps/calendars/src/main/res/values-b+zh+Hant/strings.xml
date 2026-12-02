@@ -45,7 +45,7 @@
     <string name="calendars_delete_title">刪除%1$s？</string>
     <string name="calendars_delete_message">其中的活動會一併刪除。</string>
     <string name="calendars_remove">移除</string>
-    <string name="calendars_remove_title">從 Mochi 移除 %1$s?</string>
+    <string name="calendars_remove_title">從 Mochi 移除 %1$s？</string>
     <string name="calendars_remove_message">其中的活動仍會保留在原始行事曆中。</string>
     <string name="calendars_today">今天</string>
     <string name="calendars_previous">上一個</string>
@@ -171,7 +171,7 @@
         <item quantity="other">%1$s 個活動無法匯入</item>
     </plurals>
     <string name="calendars_event_colour_value">顏色值</string>
-    <string name="calendars_discard_title">捨棄草稿?</string>
+    <string name="calendars_discard_title">捨棄草稿？</string>
     <string name="calendars_discard_message">你的變更將會遺失。</string>
     <string name="calendars_discard">捨棄</string>
     <string name="calendars_event_deleted">已刪除活動</string>
@@ -251,4 +251,5 @@
     <string name="calendars_location_flight">追蹤航班</string>
     <string name="calendars_preferences_week_numbers">顯示週數</string>
     <string name="calendars_poll_interrupted">上次擷取未完成</string>
+    <string name="calendars_move_refused">無法這樣移動此系列。請在編輯器中變更其重複設定。</string>
 </resources>

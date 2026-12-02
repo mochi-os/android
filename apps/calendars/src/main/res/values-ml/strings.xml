@@ -260,4 +260,5 @@
     <string name="calendars_location_flight">ഫ്ലൈറ്റ് ട്രാക്ക് ചെയ്യുക</string>
     <string name="calendars_preferences_week_numbers">ആഴ്ച നമ്പറുകൾ കാണിക്കുക</string>
     <string name="calendars_poll_interrupted">അവസാനത്തെ ലഭ്യമാക്കൽ പൂർത്തിയായില്ല</string>
+    <string name="calendars_move_refused">ഈ പരമ്പര അങ്ങനെ നീക്കാൻ കഴിയില്ല. എഡിറ്ററിൽ അതിന്റെ ആവർത്തനം മാറ്റുക.</string>
 </resources>

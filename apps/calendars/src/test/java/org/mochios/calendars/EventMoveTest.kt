@@ -6,7 +6,6 @@
 package org.mochios.calendars
 
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -304,12 +303,6 @@ class EventMoveTest {
         assertEquals(THIRD, Instance(start = THIRD).occurrence)
         val moved = Instance(start = THIRD + 5 * 3600, exception = true, replaced = THIRD)
         assertEquals(THIRD, moved.occurrence)
-        assertFalse(moved.moved)
-        // A core that does not name it lists the override at its own start.
-        val older = moved.copy(replaced = null)
-        assertEquals(THIRD + 5 * 3600, older.occurrence)
-        assertTrue(older.moved)
-        assertFalse(Instance(start = THIRD).moved)
     }
 
     @Test

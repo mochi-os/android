@@ -6,10 +6,12 @@
 package org.mochios.android.sync
 
 import android.provider.CalendarContract.Events
+import org.mochios.android.util.Zones
 import org.mochios.android.util.descriptionText
 import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalDateTime
+import java.time.LocalTime
 import java.time.ZoneId
 import java.time.ZoneOffset
 import java.time.ZonedDateTime
@@ -281,15 +283,57 @@ object CalendarsMapping {
         val within = read(master, floating)
 
         val excluded = overrides.filter { it.deleted }.mapNotNull { it.values[Events.ORIGINAL_INSTANCE_TIME] as? Long }
-        val out = mutableListOf(component(master, kept, excluded, within, series))
+        // An occurrence is named at the series' time of day, as its start is written.
+        val opening = opening(master, kept)
+        val out = mutableListOf(component(master, kept, excluded, within, series, opening))
         for (override in overrides.filterNot { it.deleted }) {
             val original = override.values[Events.ORIGINAL_INSTANCE_TIME] as? Long ?: continue
             val before = previous.firstOrNull {
                 it.exception() && it.property("RECURRENCE-ID")?.let { property -> moment(property, within) } == original
             }
-            out.add(component(override, before, emptyList(), read(override, within), series))
+            out.add(component(override, before, emptyList(), read(override, within), series, opening))
         }
         return out
+    }
+
+    /** [row]'s start on the clock it is written on, which its series' occurrences are named by ([named]); null for one of whole days. */
+    private fun opening(row: EventRow, carried: EventComponent?): Pair<String, LocalTime>? {
+        if (number(row.values[Events.ALL_DAY]) == 1L) return null
+        val zone = (row.values[Events.EVENT_TIMEZONE] as? String)?.takeIf { it.isNotBlank() } ?: UTC
+        val id = zoneOf(zone)
+        val began = Math.floorDiv(number(row.values[Events.DTSTART]), 1000L)
+        // The start the series was read with, while it still names the row's:
+        // a reading the clocks skip, such as 02:30 on New York's 10 March
+        // 2024, as written rather than as the 03:30 its instant reads.
+        val written = carried?.property("DTSTART")?.let { property ->
+            reading(property)?.takeIf { Zones.same(zone(property, zone), zone) && placed(it, id) == began }
+        }
+        return zone to (written ?: LocalDateTime.ofInstant(Instant.ofEpochSecond(began), id)).toLocalTime().withNano(0)
+    }
+
+    /**
+     * A property naming the occurrence of a series at the epoch millisecond
+     * [moment], as [occurrence] writes it, but at the series' time of day
+     * where that reading names it on its day or the day either side, on
+     * [zone]'s clock when [opening], the zone the series' start is written in
+     * and its time of day there, is on it: an occurrence the clocks skip,
+     * such as the 10 March 2024 one of a series at 02:30 in New York, which
+     * the server places at 03:30 in summer time, is named `20240310T023000`,
+     * as the editor names it.
+     */
+    private fun named(name: String, moment: Long, zone: String, allday: Boolean, floating: Boolean, opening: Pair<String, LocalTime>?): EventProperty {
+        if (allday || opening == null || zone.isBlank() || zone == UTC || !Zones.same(zone, opening.first)) {
+            return occurrence(name, moment, zone, allday, floating)
+        }
+        val id = zoneOf(zone)
+        val seconds = Math.floorDiv(moment, 1000L)
+        val day = LocalDateTime.ofInstant(Instant.ofEpochSecond(seconds), id).toLocalDate()
+        val time = opening.second
+        return listOf(day, day.minusDays(1), day.plusDays(1))
+            .map { it.atTime(time) }
+            .firstOrNull { placed(it, id) == seconds }
+            ?.let { stamp(name, it, zone, floating) }
+            ?: occurrence(name, moment, zone, allday, floating)
     }
 
     /** The zone [row]'s floating times were read in, kept in [FLOATING]; [otherwise] when it keeps none. */
@@ -304,7 +348,9 @@ object CalendarsMapping {
      * times stay floating where [carried]'s were and the row is still in
      * [floating], the zone they were read in; [series] says the series' own start
      * floats, which an override's `RECURRENCE-ID` follows, and a new
-     * override's times.
+     * override's times. [opening] is the zone the series' start is written in
+     * and its time of day there, at which an occurrence it excludes or
+     * replaces is named ([named]).
      */
     private fun component(
         row: EventRow,
@@ -312,6 +358,7 @@ object CalendarsMapping {
         excluded: List<Long>,
         floating: String,
         series: Boolean,
+        opening: Pair<String, LocalTime>?,
     ): EventComponent {
         val values = row.values
         val allday = number(values[Events.ALL_DAY]) == 1L
@@ -338,28 +385,68 @@ object CalendarsMapping {
             properties.add(property("TRANSP", "TRANSPARENT"))
         }
 
-        properties.add(stamp("DTSTART", began, zone, allday, loose))
+        // A start the second time a reading the clocks read twice comes round
+        // is written in UTC ([exact]), which loses the zone it was in: no
+        // other form names that instant. A series' start keeps the zone the
+        // series repeats in.
+        val repeats = text(values[Events.RRULE]) != null || text(values[Events.RDATE]) != null
+        // A series' start written at a reading the clocks skip, such as 02:30
+        // on New York's 10 March 2024, keeps that reading while it still names
+        // the row's start, as its occurrences are named by it ([named]),
+        // rather than the 03:30 its instant reads.
+        val written = if (repeats && !allday) {
+            carried?.property("DTSTART")?.let { property ->
+                reading(property)?.takeIf { Zones.same(zone(property, zone), zone) && placed(it, zoneOf(zone)) == Math.floorDiv(began, 1000L) }
+            }
+        } else {
+            null
+        }
+        properties.add(
+            when {
+                written != null -> stamp("DTSTART", written, zone, loose)
+                repeats -> stamp("DTSTART", began, zone, allday, loose)
+                else -> exact("DTSTART", began, zone, allday, loose)
+            },
+        )
         val finish = values[Events.DTEND]
         val duration = text(values[Events.DURATION])
         when {
             finish != null -> {
                 val ends = (values[Events.EVENT_END_TIMEZONE] as? String) ?: zone
-                properties.add(stamp("DTEND", number(finish), ends, allday, loose && ends == floating))
+                val loosely = loose && ends == floating
+                // An end no reading names in its start's zone, a floating one
+                // included, goes as the event's length, which the server
+                // reads too and which leaves the event in that zone. In
+                // another zone than its start's it goes in UTC ([exact]),
+                // which loses that zone.
+                if (!allday && held(Math.floorDiv(number(finish), 1000L), ends) && (loosely || Zones.same(ends, zone))) {
+                    properties.add(property("DURATION", duration((number(finish) - began) / 1000)))
+                } else {
+                    properties.add(exact("DTEND", number(finish), ends, allday, loosely))
+                }
             }
             duration != null -> properties.add(property("DURATION", standard(duration)))
         }
 
         text(values[Events.RRULE])?.let { properties.add(property("RRULE", it)) }
-        for (value in split(values[Events.RDATE])) properties.add(stamp("RDATE", value, zone, allday, loose))
+        // The dates as the server holds them while the row still lists them
+        // as they were listed: a period, which the row holds by its start,
+        // keeps its end.
+        val held = carried?.all("RDATE").orEmpty()
+        if (held.isNotEmpty() && text(values[Events.RDATE]) == dates(held, allday, floating)) {
+            properties.addAll(held)
+        } else {
+            for (value in split(values[Events.RDATE])) properties.add(occurrence("RDATE", value, zone, allday, loose))
+        }
         val exdates = split(values[Events.EXDATE]) + excluded
-        for (value in exdates.distinct()) properties.add(stamp("EXDATE", value, zone, allday, loose))
+        for (value in exdates.distinct()) properties.add(named("EXDATE", value, zone, allday, loose, opening))
 
         val original = values[Events.ORIGINAL_INSTANCE_TIME] as? Long
         if (original != null) {
             val originally = number(values[Events.ORIGINAL_ALL_DAY]) == 1L
             properties.add(
-                if (series) stamp("RECURRENCE-ID", original, floating, originally, true)
-                else stamp("RECURRENCE-ID", original, zone, originally),
+                if (series) named("RECURRENCE-ID", original, floating, originally, true, opening)
+                else named("RECURRENCE-ID", original, zone, originally, false, opening),
             )
         }
 
@@ -438,20 +525,36 @@ object CalendarsMapping {
 
     /**
      * The epoch second [local] reads on [zone]'s clock, placed where the
-     * server places it (Go's `time.Date`) and the web client does
-     * (`timestampAt`): at the offset in force at [local] taken as UTC, unless
-     * the instant that gives lies across a clock change from it, when at the
-     * offset in force at that instant. A reading the clocks read twice then
-     * falls in winter time in London, 01:30 on 27 October 2024 being 01:30
-     * UTC, and in summer time in New York; one they skip falls an hour on in
-     * London and an hour back in New York, 02:30 on 10 March 2024 being 01:30
-     * in winter time.
+     * server places it (rrule's `Wall`) and the web client does
+     * (`timestampAt`). A reading the clocks skip is read with the offset in
+     * force before the gap, as RFC 5545 3.3.5 says and other calendars do,
+     * so it falls after the gap: New York's 02:30 on 10 March 2024 is 07:30
+     * UTC, 03:30 in summer time, and Havana's midnight on 10 March 2024 is
+     * 01:00 in summer time that day. A reading the clocks read twice is the
+     * first of the two, as RFC 5545 says too: New York's 01:30 on 3 November
+     * 2024 in summer time, 05:30 UTC, and London's 01:30 on 27 October 2024
+     * in summer time, 00:30 UTC.
      */
     fun placed(local: LocalDateTime, zone: ZoneId): Long {
-        val wall = local.toEpochSecond(ZoneOffset.UTC)
         val rules = zone.rules
-        val guess = rules.getOffset(Instant.ofEpochSecond(wall)).totalSeconds
-        return wall - rules.getOffset(Instant.ofEpochSecond(wall - guess)).totalSeconds
+        val wall = local.toEpochSecond(ZoneOffset.UTC)
+        val reading = local.withNano(0)
+        // At the offset in force about then, as Go's time.Date finds it.
+        val guess = wall - rules.getOffset(Instant.ofEpochSecond(wall)).totalSeconds
+        val found = wall - rules.getOffset(Instant.ofEpochSecond(guess)).totalSeconds
+        val reads = { at: Long -> LocalDateTime.ofEpochSecond(at, 0, rules.getOffset(Instant.ofEpochSecond(at))) == reading }
+        if (reads(found)) {
+            // Repeated, perhaps: the reading at the offset in force before
+            // the change that began the period found falls in, however far
+            // the clocks went back, when that is earlier and reads as it too.
+            // Kwajalein's went back 23 hours on 30 September 1969.
+            val change = rules.previousTransition(Instant.ofEpochSecond(found + 1)) ?: return found
+            val earlier = wall - change.offsetBefore.totalSeconds
+            return if (earlier < found && reads(earlier)) earlier else found
+        }
+        // Skipped: of the reading at the offset found and at the one in force
+        // at the instant it gives, the later is the one before the gap.
+        return maxOf(found, wall - rules.getOffset(Instant.ofEpochSecond(found)).totalSeconds)
     }
 
     /** Whether the property carries a date rather than a date-time. */
@@ -501,6 +604,50 @@ object CalendarsMapping {
     }
 
     /**
+     * A date or date-time property for an epoch millisecond, as [stamp]
+     * writes it, but in UTC where the clock reading it gives in [zone] names
+     * another instant: the second time a reading the clocks read twice comes
+     * round, which that reading names the first time ([placed]). London's
+     * second 01:30 on 27 October 2024 is `20241027T013000Z`. A date and a
+     * floating time are as [stamp] writes them.
+     */
+    fun exact(name: String, moment: Long, zone: String, allday: Boolean, floating: Boolean = false): EventProperty {
+        val seconds = Math.floorDiv(moment, 1000L)
+        if (!allday && !floating && zone.isNotBlank() && zone != UTC && held(seconds, zone)) {
+            return property(name, STAMP.format(Instant.ofEpochSecond(seconds).atZone(ZoneOffset.UTC)) + "Z")
+        }
+        return stamp(name, moment, zone, allday, floating)
+    }
+
+    /**
+     * A date property naming the occurrence of a series at an epoch
+     * millisecond, as [stamp] writes it, but in UTC where the clock reading
+     * it gives names another instant ([held]), in a floating series too: an
+     * occurrence no reading names was listed in UTC.
+     */
+    fun occurrence(name: String, moment: Long, zone: String, allday: Boolean, floating: Boolean = false): EventProperty =
+        exact(name, moment, zone, allday, floating && !held(Math.floorDiv(moment, 1000L), zone))
+
+    /**
+     * Whether the epoch second [seconds] is the second time a reading the
+     * clocks read twice comes round on [zone]'s clock, such as 01:30 UTC on
+     * London's 27 October 2024: its reading names the first ([placed]), so
+     * no reading on that clock names it, and it is held as an instant.
+     */
+    fun held(seconds: Long, zone: String): Boolean {
+        val id = zoneOf(zone)
+        return placed(LocalDateTime.ofInstant(Instant.ofEpochSecond(seconds), id), id) != seconds
+    }
+
+    /**
+     * A `DURATION` value for [seconds] of elapsed time, `PT3600S` for an
+     * hour, which the server counts exactly: how an end that no reading
+     * names ([held]) is written where it is in its start's zone, so the event
+     * stays in that zone, and for a floating event, whose times name none.
+     */
+    fun duration(seconds: Long): String = "PT${seconds.coerceAtLeast(0)}S"
+
+    /**
      * A date-time property for a clock [reading] in [zone], written as it
      * reads: with [zone]'s `TZID`, in UTC with no zone, or with [floating]
      * set floating. A reading the clocks skip, such as 02:30 on New York's
@@ -544,15 +691,19 @@ object CalendarsMapping {
      * The provider's comma-separated list of date-times for a run of `RDATE`
      * or `EXDATE` properties, each of which may itself carry several values.
      * Written in UTC, which every value parses to and which needs no zone
-     * prefix on the row; a floating value is read in [floating].
+     * prefix on the row; a floating value is read in [floating]. A period,
+     * `RDATE;VALUE=PERIOD`, which the provider cannot hold, is listed by its
+     * start, as the server reads it, and a value that will not read is left
+     * out rather than listed at 1970.
      */
     private fun dates(properties: List<EventProperty>, allday: Boolean, floating: String): String? {
         val out = mutableListOf<String>()
         for (property in properties) {
             for (value in property.value.split(",")) {
-                val single = property.copy(value = value.trim())
+                val single = property.copy(value = value.trim().substringBefore("/"))
                 if (single.value.isEmpty()) continue
-                out.add(listed(moment(single, floating), allday))
+                val at = moment(single, floating)
+                if (at != 0L) out.add(listed(at, allday))
             }
         }
         return out.takeIf { it.isNotEmpty() }?.joinToString(",")

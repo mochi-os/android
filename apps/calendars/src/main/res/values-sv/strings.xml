@@ -260,4 +260,5 @@
     <string name="calendars_location_flight">Följ flyget</string>
     <string name="calendars_preferences_week_numbers">Visa veckonummer</string>
     <string name="calendars_poll_interrupted">Den senaste hämtningen slutfördes inte</string>
+    <string name="calendars_move_refused">Den här serien kan inte flyttas så. Ändra dess upprepning i redigeraren.</string>
 </resources>

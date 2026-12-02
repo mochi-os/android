@@ -260,4 +260,5 @@
     <string name="calendars_location_flight">Balalii hordofi</string>
     <string name="calendars_preferences_week_numbers">Lakkoofsota torbee agarsiisi</string>
     <string name="calendars_poll_interrupted">Fudhachuun isa dhumaa hin xumuramne</string>
+    <string name="calendars_move_refused">Tarreen kun akkasitti socho\'uu hin danda\'u. Irra deebi\'uu isaa gulaalaa keessatti jijjiiri.</string>
 </resources>

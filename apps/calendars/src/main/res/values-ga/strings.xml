@@ -302,4 +302,5 @@
     <string name="calendars_location_flight">Lean an eitilt</string>
     <string name="calendars_preferences_week_numbers">Taispeáin uimhreacha seachtaine</string>
     <string name="calendars_poll_interrupted">Níor críochnaíodh an aisghabháil dheireanach</string>
+    <string name="calendars_move_refused">Ní féidir an tsraith seo a bhogadh mar sin. Athraigh a hathdhéanamh san eagarthóir.</string>
 </resources>

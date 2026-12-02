@@ -260,4 +260,5 @@
     <string name="calendars_location_flight">Ndiq fluturimin</string>
     <string name="calendars_preferences_week_numbers">Shfaq numrat e javëve</string>
     <string name="calendars_poll_interrupted">Marrja e fundit nuk përfundoi</string>
+    <string name="calendars_move_refused">Kjo seri nuk mund të zhvendoset kështu. Ndryshoni përsëritjen e saj në redaktues.</string>
 </resources>

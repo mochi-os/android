@@ -316,4 +316,5 @@
     <string name="calendars_location_flight">تتبّع الرحلة</string>
     <string name="calendars_preferences_week_numbers">إظهار أرقام الأسابيع</string>
     <string name="calendars_poll_interrupted">لم يكتمل آخر جلب</string>
+    <string name="calendars_move_refused">لا يمكن نقل هذه السلسلة بهذه الطريقة. غيّر تكرارها في المحرر.</string>
 </resources>

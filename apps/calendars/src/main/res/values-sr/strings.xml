@@ -274,4 +274,5 @@
     <string name="calendars_location_flight">Прати лет</string>
     <string name="calendars_preferences_week_numbers">Прикажи бројеве седмица</string>
     <string name="calendars_poll_interrupted">Последње преузимање није завршено</string>
+    <string name="calendars_move_refused">Ова серија не може тако да се премести. Промените њено понављање у уређивачу.</string>
 </resources>

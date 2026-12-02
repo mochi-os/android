@@ -260,4 +260,5 @@
     <string name="calendars_location_flight">Следи го летот</string>
     <string name="calendars_preferences_week_numbers">Прикажувај ги броевите на неделите</string>
     <string name="calendars_poll_interrupted">Последното преземање не заврши</string>
+    <string name="calendars_move_refused">Оваа серија не може да се премести така. Променете го нејзиното повторување во уредникот.</string>
 </resources>

@@ -260,4 +260,5 @@
     <string name="calendars_location_flight">بەدواداچوونی گەشتی ئاسمانی</string>
     <string name="calendars_preferences_week_numbers">ژمارەی هەفتەکان پیشان بدە</string>
     <string name="calendars_poll_interrupted">دوایین هێنان تەواو نەبوو</string>
+    <string name="calendars_move_refused">ئەم زنجیرەیە ناتوانرێت بەو شێوەیە بگوازرێتەوە. دووبارەکردنەوەکەی لە دەستکاریکەردا بگۆڕە.</string>
 </resources>

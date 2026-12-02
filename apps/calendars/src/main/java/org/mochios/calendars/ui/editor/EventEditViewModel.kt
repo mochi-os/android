@@ -28,6 +28,7 @@ import org.mochios.android.api.toMochiError
 import org.mochios.android.sync.CalendarsMapping
 import org.mochios.android.sync.EventComponent
 import org.mochios.android.util.NaturalCompare
+import org.mochios.android.util.Zones
 import org.mochios.android.util.descriptionText
 import org.mochios.calendars.model.Calendar
 import org.mochios.calendars.model.Event
@@ -128,6 +129,8 @@ data class EditorUiState(
     val failure: MochiError? = null,
     /** A save or delete was refused because the event changed elsewhere; Reload reads it again. */
     val changed: Boolean = false,
+    /** A save or copy of the series was refused: its repeat cannot carry the move ([Immovable]). */
+    val immovable: Boolean = false,
     /**
      * The form and calendar as the editor opened them, which an edit is
      * measured against: leaving with anything different asks first.
@@ -220,6 +223,15 @@ class EventEditViewModel @Inject constructor(
      */
     private val given: String? = handle.get<String>("reading")?.takeIf { it.isNotBlank() }
 
+    /**
+     * The date the listing gives the all-day occurrence opened, with the
+     * moment it lists it at, which it names ([named]): where the clocks skip
+     * a whole day, that moment does not read on its date. Null for none.
+     */
+    private val dated: Pair<Long, String>? = handle.get<String>("date")?.takeIf { it.isNotBlank() }?.let { date ->
+        (handle.get<String>("occurrence")?.toLongOrNull() ?: 0) to date
+    }
+
     init {
         val event = handle.get<String>("event")?.takeIf { it.isNotBlank() && it != "new" }
         val occurrence = handle.get<String>("occurrence")?.toLongOrNull() ?: 0
@@ -232,7 +244,6 @@ class EventEditViewModel @Inject constructor(
             else -> null
         }
         val source = handle.get<String>("source")
-        val moved = handle.get<String>("moved") == "1"
         val zones = handle.get<String>("zones").orEmpty().split(",")
         val instance = Instance(
             summary = handle.get<String>("summary").orEmpty(),
@@ -249,7 +260,7 @@ class EventEditViewModel @Inject constructor(
             copying = source == "occurrence",
         )
         opening = {
-            if (source == "occurrence") copy(instance) else load(event, occurrence, start, allday, instance.finish, moved)
+            if (source == "occurrence") copy(instance) else load(event, occurrence, start, allday, instance.finish)
         }
         opening()
     }
@@ -289,11 +300,9 @@ class EventEditViewModel @Inject constructor(
      * Opens the stored [event], or a new one at [start] when it names none:
      * over [finish] when a span was marked out on the grid, all day across
      * the days from [start] to [finish] when a run of days was picked, and
-     * for the default length otherwise. [moved] says the stored event's
-     * [occurrence] is an override's own start, which a core that does not
-     * name the occurrence it replaces lists it at.
+     * for the default length otherwise.
      */
-    private fun load(event: String?, occurrence: Long, start: Long, allday: Boolean?, finish: Long, moved: Boolean) {
+    private fun load(event: String?, occurrence: Long, start: Long, allday: Boolean?, finish: Long) {
         viewModelScope.launch {
             _uiState.value = _uiState.value.copy(isLoading = true, error = null, failure = null)
             val calendars = calendars() ?: return@launch
@@ -346,7 +355,7 @@ class EventEditViewModel @Inject constructor(
             try {
                 val loaded = repository.getEvent(event)
                 preferring.await()
-                fill(loaded, if (moved) original(loaded.components, occurrence, zone) else occurrence, calendars)
+                fill(loaded, occurrence, calendars)
             } catch (e: Exception) {
                 _uiState.value = _uiState.value.copy(isLoading = false, failure = e.toMochiError())
             }
@@ -441,8 +450,10 @@ class EventEditViewModel @Inject constructor(
         carried = loaded
         val master = loaded.master()
         // The tree names an all-day occurrence by its date, which reads as
-        // that day's UTC midnight; the server lists it at the user's own.
-        val occurrence = named(loaded.components, moment, zone)
+        // that day's UTC midnight; the server lists it at the user's own,
+        // which where the clocks skip that whole day does not read on that
+        // date, and gives the date beside it.
+        val occurrence = named(loaded.components, moment, zone, dated?.takeIf { it.first == moment }?.second)
         val override = loaded.overrides().firstOrNull { matches(it, occurrence, zone) }
         val shown = override ?: master ?: EventComponent("VEVENT")
         val starts = shown.property("DTSTART")
@@ -452,9 +463,15 @@ class EventEditViewModel @Inject constructor(
             ?: shown.value("DURATION").takeIf { it.isNotBlank() }?.let { CalendarsMapping.seconds(it) }
             ?: if (allday) 86_400L else 3_600L
         // An occurrence with no override of its own still shows its own times
-        // rather than the series', which is the one the master declares.
-        val begins = if (override == null && occurrence > 0) occurrence else declared
-        val ends = begins + length
+        // rather than the series', which is the one the master declares, at
+        // its reading in the series where the master is moved onto it.
+        val at = if (override == null && occurrence > 0) occurrence else declared
+        val reading = when {
+            allday -> Reading()
+            at == declared -> stored(shown, written(shown, zone), zone)
+            master != null -> opening(master, occurrence, zone, given)
+            else -> Reading()
+        }
         // An override replaces its occurrence whole: its reminders are its own,
         // and one with none has none.
         val alarms = alarms(shown)
@@ -471,17 +488,12 @@ class EventEditViewModel @Inject constructor(
             calendar = loaded.calendar,
             title = shown.value("SUMMARY"),
             allday = allday,
-            start = begins,
-            finish = ends,
+            start = at,
+            finish = at + length,
             // The ends as the event writes them, so one written at a time
             // the clocks skip opens, and saves, as it reads; an occurrence
             // the master is moved onto reads as the series writes it there.
-            reading = when {
-                allday -> Reading()
-                begins == declared -> stored(shown, written(shown, zone), zone)
-                master != null -> opening(master, occurrence, zone, given)
-                else -> Reading()
-            },
+            reading = reading,
             zone = written(shown, zone),
             floating = if (CalendarsMapping.floating(starts)) zone else "",
             location = shown.value("LOCATION"),
@@ -680,6 +692,11 @@ class EventEditViewModel @Inject constructor(
         _uiState.value = _uiState.value.copy(changed = false)
     }
 
+    /** The refusal of a move the series' repeat cannot carry has been said. */
+    fun warned() {
+        _uiState.value = _uiState.value.copy(immovable = false)
+    }
+
     /**
      * Asks for a copy of the open event. A recurring one asks first whether
      * the copy is of the one occurrence or the whole series.
@@ -709,7 +726,14 @@ class EventEditViewModel @Inject constructor(
                 val state = _uiState.value
                 val plain = carried?.components?.let { copied(it, state.occurrence, scope, zone, given) }
                 val edited = dirty(state)
-                val form = (if (edited) duplicate(form(state), scope, carried?.components.orEmpty(), zone, given) else plain) ?: return@withLock
+                // A copy of a series moved so its repeat cannot follow is
+                // refused, as a save of it would be, and none opens.
+                val form = try {
+                    (if (edited) duplicate(form(state), scope, carried?.components.orEmpty(), zone, given) else plain) ?: return@withLock
+                } catch (_: Immovable) {
+                    _uiState.value = _uiState.value.copy(immovable = true)
+                    return@withLock
+                }
                 val calendar = state.calendars.firstOrNull { it.id == state.calendar }?.id
                     ?: state.calendars.firstOrNull()?.id.orEmpty()
                 open(form, state.calendars, calendar, plain?.takeIf { edited }?.let { it to calendar })
@@ -760,8 +784,30 @@ class EventEditViewModel @Inject constructor(
                         )
                         return@withLock
                     }
+                    val before = carried
                     carried = saved
-                    _uiState.value = written(_uiState.value, state, scope, saved.etag, zone).copy(isSaving = false)
+                    // The rule as the save left it, whose weekdays, and week
+                    // start, a moved start may have moved ([components]),
+                    // where it is not the one the form held, custom settings
+                    // included. The series' start, and whether it repeats,
+                    // as it is read again ([fill]): a series saved not to
+                    // repeat is the one event at its own start, which the
+                    // save moved the form onto ([landing]), and the form of
+                    // one goes on at the occurrence it was opened on where
+                    // the save put that elsewhere ([placing]).
+                    val master = saved.master()
+                    val rule = master?.value("RRULE")?.takeIf { it.isNotBlank() && it != state.recurrence.rule }
+                    val first = master?.property("DTSTART")?.takeIf { !CalendarsMapping.date(it) }?.let { CalendarsMapping.moment(it, zone) / 1000 } ?: 0L
+                    val repeat = master?.let { own -> rule?.let { recurrence(it, written(own, zone).start, first) } }
+                    val series = master?.property("DTSTART")?.let { CalendarsMapping.moment(it, zone) / 1000 }
+                    val recurring = master?.property("RRULE") != null || master?.property("RDATE") != null
+                    val old = before?.master()
+                    val landed = when {
+                        !state.recurring || scope == Scope.ONE -> null
+                        !recurring -> landing(form(state), old, zone, given)
+                        else -> if (old != null && master != null) placing(form(state), old, master, zone, given) else null
+                    }
+                    _uiState.value = written(_uiState.value, state, scope, saved.etag, zone, repeat, series, recurring, landed).copy(isSaving = false)
                     after(closing)
                 } catch (_: EventChangedException) {
                     // The server's copy moved on since it was read: writing the
@@ -770,6 +816,11 @@ class EventEditViewModel @Inject constructor(
                     // save leaving made asks before the change is dropped.
                     refused = true
                     _uiState.value = _uiState.value.copy(isSaving = false, changed = true, discarding = closing)
+                } catch (_: Immovable) {
+                    // The series' repeat cannot carry the move: nothing is
+                    // written, and the editor stays open on the form as typed;
+                    // the save leaving made asks before the change is dropped.
+                    _uiState.value = _uiState.value.copy(isSaving = false, immovable = true, discarding = closing)
                 } catch (e: Exception) {
                     _uiState.value = _uiState.value.copy(isSaving = false, error = e.toMochiError())
                 }
@@ -791,7 +842,7 @@ class EventEditViewModel @Inject constructor(
         if (scope == Scope.ONE && state.recurring && state.occurrence > 0 && home != null && state.calendar != home) {
             return moveOccurrence(
                 create = { repository.createEvent(state.calendar, single(form(state), carried?.components.orEmpty(), zone)) },
-                exclude = { repository.excludeOccurrence(state.event, state.occurrence, user = zone) },
+                exclude = { repository.excludeOccurrence(state.event, state.occurrence, user = zone, given = given) },
                 delete = { created -> repository.deleteEvent(created.id, created.etag) },
             )
         }
@@ -827,7 +878,7 @@ class EventEditViewModel @Inject constructor(
                         whole
                     }
                     Scope.FOLLOWING -> repository.truncateEvent(event, state.occurrence, stored, zone)?.let { series(it) } ?: whole
-                    Scope.ONE -> series(repository.excludeOccurrence(event, state.occurrence, stored, zone))
+                    Scope.ONE -> series(repository.excludeOccurrence(event, state.occurrence, stored, zone, given))
                 }
                 if (stored != null) repository.deleted(back)
                 _uiState.value = _uiState.value.copy(isDeleting = false, deleted = true)
@@ -951,9 +1002,32 @@ internal fun dirty(state: EditorUiState, user: String): Boolean =
  * since stays. A save of the whole series that moved its start moves the
  * occurrence open with it; a save of this occurrence alone leaves it the
  * occurrence its series put there, which its override goes on naming
- * wherever it now starts.
+ * wherever it now starts. [recurrence] is the repeat as the save wrote it
+ * where that is not the one the form held, as when the series' start moved
+ * to another weekday and its rule's weekdays moved with it: the form takes
+ * it, unless its repeat was changed meanwhile, so the next save does not
+ * write the old weekdays back. [series] is the series' start as the save
+ * wrote it, which a move across a clock change puts where no move by
+ * seconds does, and [recurring] whether the event repeats once saved, as
+ * reading it again would give it: one the save made a series is open on its
+ * first occurrence, its start, and one that no longer repeats on no
+ * occurrence. [landed] is the form where the save put it elsewhere than the
+ * form had it: the one event a series saved not to repeat became, or the
+ * occurrence it was opened on where the save moved that otherwise, which it
+ * is then open on. The form takes its times unless they were changed
+ * meanwhile.
  */
-internal fun written(current: EditorUiState, saved: EditorUiState, scope: Scope, etag: String, user: String): EditorUiState {
+internal fun written(
+    current: EditorUiState,
+    saved: EditorUiState,
+    scope: Scope,
+    etag: String,
+    user: String,
+    recurrence: Recurrence? = null,
+    series: Long? = null,
+    recurring: Boolean = saved.recurring,
+    landed: EventForm? = null,
+): EditorUiState {
     val moved = saved.start - (saved.opened?.first?.start ?: saved.start)
     val shifted = when {
         !saved.recurring || saved.occurrence == 0L || scope == Scope.ONE -> current
@@ -962,8 +1036,36 @@ internal fun written(current: EditorUiState, saved: EditorUiState, scope: Scope,
             moment = saved.moment + moved,
             series = saved.series + moved,
         )
+    }.let { state ->
+        // An event the save made repeat is open on its first occurrence, its
+        // start, as the listing gives it, so a later save asks which it is
+        // for and Reload opens it there.
+        val first = series?.takeIf { recurring && !saved.recurring }
+        val open = recurring && saved.recurring
+        // As the listing gives the occurrence the form is open on once landed.
+        val onto = landed?.occurrence?.takeIf { open && it > 0 }
+        state.copy(
+            series = series ?: state.series,
+            recurring = recurring,
+            occurrence = first ?: onto ?: if (open) state.occurrence else 0,
+            moment = (first ?: onto)?.let { listing(it, saved.allday, user) } ?: if (open) state.moment else 0,
+        )
     }
-    return shifted.copy(etag = etag, opened = form(saved, user) to saved.calendar)
+    val times = { state: EditorUiState -> landed?.let { state.copy(start = it.start, finish = it.finish, reading = it.reading) } ?: state }
+    val untouched = current.start == saved.start && current.finish == saved.finish && current.reading == saved.reading
+    val placed = if (untouched) times(shifted) else shifted
+    // What the next change is measured against names the occurrence and
+    // series the form now does, at the times the save gave it.
+    val wrote = times(recurrence?.let { saved.copy(recurrence = it) } ?: saved).copy(occurrence = placed.occurrence, series = placed.series)
+    val kept = if (recurrence != null && current.recurrence == saved.recurrence) placed.copy(recurrence = recurrence) else placed
+    return kept.copy(etag = etag, opened = form(wrote, user) to saved.calendar)
+}
+
+/** The instant a listing gives the occurrence the tree names at [occurrence]: an all-day one's date at the [user]'s midnight ([named]). */
+private fun listing(occurrence: Long, allday: Boolean, user: String): Long {
+    if (!allday) return occurrence
+    val day = Instant.ofEpochSecond(occurrence).atZone(ZoneOffset.UTC).toLocalDate()
+    return CalendarsMapping.placed(day.atStartOfDay(), runCatching { ZoneId.of(user) }.getOrDefault(ZoneOffset.UTC))
 }
 
 /**
@@ -1063,8 +1165,13 @@ private fun reading(instant: Long, typed: LocalDateTime?, zone: ZoneId): LocalDa
  * all-day event a day, held at its UTC midnight, the last day moving with
  * it; for a timed one a reading in the start's zone, a blank one the
  * [user]'s, written as it reads and placed where the server places it
- * ([CalendarsMapping.placed]), the end moving as far on its own clock, as
- * the web editor moves it.
+ * ([CalendarsMapping.placed]), the end following it by the event's length
+ * in elapsed time, as the web editor moves it: across a clock change the
+ * end reads otherwise than the clock would move it, and it may land the
+ * second time a reading the clocks read twice comes round, an hour from
+ * London's first 01:30 on 27 October 2024 ending at its second, where it
+ * is held ([CalendarsMapping.held]). The reading the start already shows
+ * leaves it where it is, which may be such a second time.
  */
 internal fun started(state: EditorUiState, value: LocalDateTime, user: String): EditorUiState {
     if (state.allday) {
@@ -1073,12 +1180,13 @@ internal fun started(state: EditorUiState, value: LocalDateTime, user: String): 
     }
     val begins = shownIn(false, state.zone.start.ifBlank { user })
     val ends = shownIn(false, state.zone.finish.ifBlank { state.zone.start.ifBlank { user } })
-    val was = reading(state.start, state.reading.start, begins)
-    val closes = reading(state.finish, state.reading.finish, ends).plus(java.time.Duration.between(was, value))
+    if (value == reading(state.start, state.reading.start, begins)) return state
+    val start = CalendarsMapping.placed(value, begins)
+    val finish = start + (state.finish - state.start)
     return state.copy(
-        start = CalendarsMapping.placed(value, begins),
-        finish = CalendarsMapping.placed(closes, ends),
-        reading = Reading(value, closes),
+        start = start,
+        finish = finish,
+        reading = Reading(value, LocalDateTime.ofInstant(Instant.ofEpochSecond(finish), ends)),
     )
 }
 
@@ -1086,32 +1194,53 @@ internal fun started(state: EditorUiState, value: LocalDateTime, user: String): 
  * The state once the end is picked as [value], on its clock, as [started]
  * takes a start: a timed end is written as it reads and placed where the
  * server places it; an all-day end is the day after the last, at its UTC
- * midnight.
+ * midnight. The reading the end already shows leaves it where it is, which
+ * may be the second time a reading the clocks read twice comes round: an
+ * hour from London's first 01:30 on 27 October 2024 ends at its second.
  */
 internal fun finished(state: EditorUiState, value: LocalDateTime, user: String): EditorUiState {
     if (state.allday) return state.copy(finish = value.toLocalDate().atStartOfDay(ZoneOffset.UTC).toEpochSecond())
     val ends = shownIn(false, state.zone.finish.ifBlank { state.zone.start.ifBlank { user } })
+    if (value == reading(state.finish, state.reading.finish, ends)) return state
     return state.copy(finish = CalendarsMapping.placed(value, ends), reading = state.reading.copy(finish = value))
 }
 
 /**
  * The state once the ends' zones are [value]. A time typed is in its own
- * zone, so an end whose zone changes keeps its clock reading, a time the
+ * zone, so a start whose zone changes keeps its clock reading, a time the
  * clocks skip included, and its instant moves to where the server places
- * that reading in the new zone; an end that then falls before the start
+ * that reading in the new zone; one whose zone stays is left where it was,
+ * which may be the second time a reading comes round ([CalendarsMapping.held]).
+ * An event in one zone, before and after, keeps its length in elapsed time,
+ * its end following the start, which may land it such a second time. An
+ * event whose ends are in two zones keeps each end's reading in its own, an
+ * end whose zone stays where it was; an end that then falls before the start
  * moves on by whole days until it follows, which is where an eastbound
  * arrival lands anyway. A blank zone is the [user]'s.
  */
 internal fun zoned(state: EditorUiState, value: Zone, user: String): EditorUiState {
     // An all-day event's days are dates, held at their UTC midnights.
     if (state.allday) return state.copy(zone = value)
-    val opens = reading(state.start, state.reading.start, shownIn(false, state.zone.start.ifBlank { user }))
-    val closes = reading(state.finish, state.reading.finish, shownIn(false, state.zone.finish.ifBlank { state.zone.start.ifBlank { user } }))
-    val begins = CalendarsMapping.placed(opens, shownIn(false, value.start.ifBlank { user }))
+    val starting = shownIn(false, state.zone.start.ifBlank { user })
+    val finishing = shownIn(false, state.zone.finish.ifBlank { state.zone.start.ifBlank { user } })
+    val opens = reading(state.start, state.reading.start, starting)
+    val beginning = shownIn(false, value.start.ifBlank { user })
+    val begins = if (Zones.same(starting.id, beginning.id)) state.start else CalendarsMapping.placed(opens, beginning)
     val finishes = shownIn(false, value.finish.ifBlank { value.start.ifBlank { user } })
-    val ends = CalendarsMapping.placed(closes, finishes)
+    if (Zones.same(starting.id, finishing.id) && Zones.same(beginning.id, finishes.id)) {
+        val finish = begins + (state.finish - state.start)
+        return state.copy(
+            zone = value,
+            start = begins,
+            finish = finish,
+            reading = Reading(opens, LocalDateTime.ofInstant(Instant.ofEpochSecond(finish), finishes)),
+        )
+    }
+    val closes = reading(state.finish, state.reading.finish, finishing)
+    val ends = if (Zones.same(finishing.id, finishes.id)) state.finish else CalendarsMapping.placed(closes, finishes)
     // Whole days on, by the clock, until the end follows the start.
     val days = (following(begins, ends) - ends) / 86_400
+    if (days == 0L) return state.copy(zone = value, start = begins, finish = ends, reading = Reading(opens, closes))
     val later = closes.plusDays(days)
     return state.copy(
         zone = value,

@@ -367,17 +367,24 @@ class CalendarsRepository @Inject constructor(
      * and the exclusion applied to that copy. Given the event as the caller
      * [stored] it, the exclusion is written over that copy alone, and a 412
      * is the caller's to answer: the editor refuses rather than delete from
-     * an event that changed under it.
+     * an event that changed under it. [given] is the reading the listing
+     * gives the occurrence where its zone skips it, which names it.
      */
-    suspend fun excludeOccurrence(event: String, occurrence: Long, stored: Event? = null, user: String = CalendarsMapping.UTC): Event {
+    suspend fun excludeOccurrence(
+        event: String,
+        occurrence: Long,
+        stored: Event? = null,
+        user: String = CalendarsMapping.UTC,
+        given: String? = null,
+    ): Event {
         // A floating series' occurrence is named as the clock reads in the [user]'s zone.
-        if (stored != null) return updateEvent(event, stored.etag, null, excluded(stored.components, occurrence, user))
+        if (stored != null) return updateEvent(event, stored.etag, null, excluded(stored.components, occurrence, user, given))
         val current = getEvent(event)
         return try {
-            updateEvent(event, current.etag, null, excluded(current.components, occurrence, user))
+            updateEvent(event, current.etag, null, excluded(current.components, occurrence, user, given))
         } catch (_: EventChangedException) {
             val fresh = getEvent(event)
-            updateEvent(event, fresh.etag, null, excluded(fresh.components, occurrence, user))
+            updateEvent(event, fresh.etag, null, excluded(fresh.components, occurrence, user, given))
         }
     }
 

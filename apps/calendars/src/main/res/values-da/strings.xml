@@ -260,4 +260,5 @@
     <string name="calendars_location_flight">Følg flyet</string>
     <string name="calendars_preferences_week_numbers">Vis ugenumre</string>
     <string name="calendars_poll_interrupted">Den seneste hentning blev ikke fuldført</string>
+    <string name="calendars_move_refused">Denne serie kan ikke flyttes på den måde. Skift dens gentagelse i editoren.</string>
 </resources>

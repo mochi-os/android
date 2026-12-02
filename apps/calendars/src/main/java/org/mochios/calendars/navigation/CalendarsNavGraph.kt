@@ -74,7 +74,7 @@ object CalendarsApp {
         "&finish={finish}&allday={allday}&date={date}" +
         "&summary={summary}&location={location}&description={description}&zones={zones}" +
         "&calendar={calendar}"
-    const val EVENT_EDIT = "calendars/events/edit/{event}?occurrence={occurrence}&moved={moved}&reading={reading}"
+    const val EVENT_EDIT = "calendars/events/edit/{event}?occurrence={occurrence}&reading={reading}&date={date}"
 
     /** The flag it carries once the editor deleted something, which it offers to undo. */
     const val DELETED = "deleted"
@@ -158,23 +158,30 @@ object CalendarsApp {
     /**
      * An event's editor. [occurrence] is the occurrence the user opened, epoch
      * seconds, as the server lists it, which "This event" detaches; 0 for one
-     * that does not repeat. [moved] says it is an override's own start, which
-     * a core that does not name the occurrence an override replaces lists.
-     * [reading] is the reading the listing gives the occurrence where its
-     * zone skips it ([Instance.reading]), which the editor opens it at.
+     * that does not repeat. [reading] is the reading the listing gives the
+     * occurrence where its zone skips it ([Instance.reading]), which the
+     * editor opens it at, and [date] the date it gives an all-day one
+     * ([Instance.date]), which the editor names it by.
      */
-    fun event(event: String, occurrence: Long = 0, moved: Boolean = false, reading: String? = null): String =
-        "calendars/events/edit/$event?occurrence=$occurrence" + (if (moved) "&moved=1" else "") +
-            (reading?.takeIf { it.isNotBlank() }?.let { "&reading=${encoded(it)}" } ?: "")
+    fun event(event: String, occurrence: Long = 0, reading: String? = null, date: String? = null): String =
+        "calendars/events/edit/$event?occurrence=$occurrence" +
+            (reading?.takeIf { it.isNotBlank() }?.let { "&reading=${encoded(it)}" } ?: "") +
+            (date?.takeIf { it.isNotBlank() }?.let { "&date=${encoded(it)}" } ?: "")
 
     /**
      * The editor on the occurrence [instance] is: of a series, the occurrence
-     * of it an override replaces, wherever it was moved, and the reading the
-     * listing gives it, which an override's own start does not have.
+     * of it an override replaces, wherever it was moved, and the reading and
+     * the date the listing gives it, which an override's own start, or its
+     * own date where it was moved off the occurrence's, does not have.
      */
     fun event(instance: Instance): String =
         if (instance.recurring) {
-            event(instance.event, instance.occurrence, instance.moved, instance.reading.takeIf { !instance.exception })
+            event(
+                instance.event,
+                instance.occurrence,
+                instance.reading.takeIf { !instance.exception },
+                instance.date.takeIf { instance.allday && instance.occurrence == instance.start },
+            )
         } else {
             event(instance.event)
         }
@@ -387,11 +394,11 @@ fun NavGraphBuilder.calendarsNavGraph(
                 type = NavType.StringType
                 defaultValue = "0"
             },
-            navArgument("moved") {
+            navArgument("reading") {
                 type = NavType.StringType
                 defaultValue = ""
             },
-            navArgument("reading") {
+            navArgument("date") {
                 type = NavType.StringType
                 defaultValue = ""
             },

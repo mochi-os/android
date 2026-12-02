@@ -16,6 +16,7 @@ import org.mochios.calendars.ui.editor.EditorUiState
 import org.mochios.calendars.ui.editor.Ending
 import org.mochios.calendars.ui.editor.Frequency
 import org.mochios.calendars.ui.editor.Recurrence
+import org.mochios.calendars.ui.editor.chosen
 import org.mochios.calendars.ui.editor.customised
 import org.mochios.calendars.ui.editor.recurred
 import org.mochios.calendars.ui.editor.recurrence
@@ -65,6 +66,17 @@ class EditorStateTest {
         assertTrue(day.ordered)
         // Its End picked as the day before its Start holds the start itself.
         assertFalse(day.copy(finish = midnight(2)).ordered)
+    }
+
+    // ---- the time picker ----
+
+    @Test
+    fun `a time picked keeps the start's seconds`() {
+        assertEquals(
+            "THE POINT: 10:00:30, as the web's time field keeps it",
+            LocalDateTime.of(2026, 10, 2, 10, 0, 30),
+            chosen(LocalDateTime.of(2026, 10, 2, 9, 0, 30), 10, 0),
+        )
     }
 
     // ---- all day on and off ----
@@ -187,14 +199,29 @@ class EditorStateTest {
         assertEquals("FREQ=WEEKLY;INTERVAL=3;BYDAY=MO", changed.recurrence.rule())
     }
 
+    @Test
+    fun `an event whose start has seconds keeps its length when its start is picked again`() {
+        // 09:00:30 to 10:00:00 in New York, its start picked as 11:00.
+        val start = ZonedDateTime.of(2026, 10, 2, 9, 0, 30, 0, ZoneId.of(york)).toEpochSecond()
+        val moved = started(timed(start, at(2, 10)), LocalDateTime.of(2026, 10, 2, 11, 0), york)
+        assertEquals("THE POINT: 3570 seconds still", 3_570L, moved.finish - moved.start)
+    }
+
+    @Test
+    fun `the custom settings keep a weekly rule's week start as they are changed`() {
+        // Saturday and Sunday every other week, in weeks from Sunday.
+        val form = customised(timed(at(3, 9), at(3, 10)).copy(recurrence = recurrence("FREQ=WEEKLY;INTERVAL=2;BYDAY=SA,SU;WKST=SU")))
+        val changed = recurred(form, form.recurrence.copy(interval = 3), york)
+        assertEquals("THE POINT: weeks from Sunday still", "FREQ=WEEKLY;INTERVAL=3;BYDAY=SU,SA;WKST=SU", changed.recurrence.rule(york))
+    }
+
     // ---- a time the clocks skip or read twice ----
     //
-    // Each is placed where the server places it, Go's time.Date: New York's
-    // skipped hour on 10 March 2024 an hour back, in winter time; London's
-    // hour on 27 October 2024 that comes round twice in winter time; Havana's
-    // skipped midnight on 10 March 2024 an hour back, at 23:00 the evening
-    // before; and Amman's midnight on 30 October 2020, which comes round
-    // twice, the second time. The platform would put each the other way.
+    // Each is placed where the server places it, as RFC 5545 says: New
+    // York's skipped hour on 10 March 2024 after the gap, in summer time, and
+    // Havana's skipped midnight that day at 01:00; London's hour on 27
+    // October 2024 that comes round twice, and Amman's midnight on 30
+    // October 2020, which comes round twice, the first time, in summer time.
 
     private val london = "Europe/London"
 
@@ -216,9 +243,10 @@ class EditorStateTest {
         }
         val skipping = toggled(day(LocalDate.of(2024, 3, 10), york, 150 to 210), false, york)
         val twice = toggled(day(LocalDate.of(2024, 10, 27), london, 90 to 150), false, london)
+        // New York's 02:30 and 03:30 that day are one instant.
         assertEquals(
-            "THE POINT: 01:30 in New York's winter time, and London's 01:30 in winter time",
-            listOf(utc("2024-03-10T06:30:00Z"), utc("2024-03-10T07:30:00Z"), utc("2024-10-27T01:30:00Z"), utc("2024-10-27T02:30:00Z")),
+            "THE POINT: 03:30 in New York's summer time, and London's 01:30 in summer time",
+            listOf(utc("2024-03-10T07:30:00Z"), utc("2024-03-10T07:30:00Z"), utc("2024-10-27T00:30:00Z"), utc("2024-10-27T02:30:00Z")),
             listOf(skipping.start, skipping.finish, twice.start, twice.finish),
         )
     }
@@ -229,8 +257,8 @@ class EditorStateTest {
         // on 10 March 2024, and at 00:15 it is 01:00, which London's read
         // twice on 27 October 2024.
         assertEquals(
-            "THE POINT: 01:00 in New York's winter time, and London's 01:00 in winter time",
-            listOf(utc("2024-03-10T06:00:00Z"), utc("2024-10-27T01:00:00Z")),
+            "THE POINT: 03:00 in New York's summer time, and London's 01:00 in summer time",
+            listOf(utc("2024-03-10T07:00:00Z"), utc("2024-10-27T00:00:00Z")),
             listOf(
                 starting(ZonedDateTime.of(2024, 3, 10, 1, 15, 0, 0, ZoneId.of(york)), Hours()),
                 starting(ZonedDateTime.of(2024, 10, 27, 0, 15, 0, 0, ZoneId.of(london)), Hours()),
@@ -249,8 +277,8 @@ class EditorStateTest {
             )
         }
         assertEquals(
-            "THE POINT: an hour back in Havana, the second midnight in Amman",
-            listOf(utc("2024-03-10T04:00:00Z"), utc("2020-10-29T22:00:00Z")),
+            "THE POINT: an hour on in Havana, the first midnight in Amman",
+            listOf(utc("2024-03-10T05:00:00Z"), utc("2020-10-29T21:00:00Z")),
             listOf(listed(day(LocalDate.of(2024, 3, 10)), "America/Havana"), listed(day(LocalDate.of(2020, 10, 30)), "Asia/Amman")),
         )
     }
@@ -271,18 +299,73 @@ class EditorStateTest {
 
     @Test
     fun `a start picked at a time the clocks skip or read twice is held as typed and placed where the server places it`() {
-        // The end moves with it, as far on its clock.
+        // The end follows it by the hour the event lasts: from New York's
+        // 03:30 in summer time to 04:30, and from London's first 01:30 to
+        // its second, 01:30 UTC.
         val skipping = started(hour(LocalDate.of(2024, 3, 10), york), LocalDateTime.of(2024, 3, 10, 2, 30), york)
         val twice = started(hour(LocalDate.of(2024, 10, 27), london), LocalDateTime.of(2024, 10, 27, 1, 30), london)
         assertEquals(
-            "THE POINT: 02:30 as typed, at 01:30 in New York's winter time; London's 01:30 in winter time",
+            "THE POINT: 02:30 as typed, at 03:30 in New York's summer time; London's 01:30 in summer time; each an hour long",
             listOf(
-                utc("2024-03-10T06:30:00Z"), utc("2024-03-10T07:30:00Z"),
-                LocalDateTime.of(2024, 3, 10, 2, 30), LocalDateTime.of(2024, 3, 10, 3, 30),
-                utc("2024-10-27T01:30:00Z"), utc("2024-10-27T02:30:00Z"),
-                LocalDateTime.of(2024, 10, 27, 1, 30), LocalDateTime.of(2024, 10, 27, 2, 30),
+                utc("2024-03-10T07:30:00Z"), utc("2024-03-10T08:30:00Z"),
+                LocalDateTime.of(2024, 3, 10, 2, 30), LocalDateTime.of(2024, 3, 10, 4, 30),
+                utc("2024-10-27T00:30:00Z"), utc("2024-10-27T01:30:00Z"),
+                LocalDateTime.of(2024, 10, 27, 1, 30), LocalDateTime.of(2024, 10, 27, 1, 30),
             ),
             ends(skipping) + ends(twice),
+        )
+    }
+
+    @Test
+    fun `a start picked moves the end by the event's length in elapsed time, not by the clock`() {
+        // From London's first 01:30 on 27 October 2024, 00:30 UTC, to its
+        // second, 01:30 UTC, an hour. Started at 00:30 instead, 23:30 UTC on
+        // the 26th, it ends at the first 01:30, not at 00:30 by the clock,
+        // which would leave it no length.
+        val state = EditorUiState(start = utc("2024-10-27T00:30:00Z"), finish = utc("2024-10-27T01:30:00Z"), zone = Zone(london, london))
+        assertEquals(
+            "THE POINT: until the first 01:30, an hour on",
+            listOf(utc("2024-10-26T23:30:00Z"), utc("2024-10-27T00:30:00Z")),
+            started(state, LocalDateTime.of(2024, 10, 27, 0, 30), london).let { listOf(it.start, it.finish) },
+        )
+    }
+
+    @Test
+    fun `a start picked on an ordinary day moves the end with it`() {
+        // 10:00 to 11:30 in London on 1 July 2024, started at 14:15.
+        val opens = LocalDateTime.of(2024, 7, 1, 10, 0)
+        val state = EditorUiState(
+            start = opens.atZone(ZoneId.of(london)).toEpochSecond(),
+            finish = opens.plusMinutes(90).atZone(ZoneId.of(london)).toEpochSecond(),
+            zone = Zone(london, london),
+        )
+        val moved = started(state, LocalDateTime.of(2024, 7, 1, 14, 15), london)
+        assertEquals(
+            listOf<Any?>(utc("2024-07-01T13:15:00Z"), utc("2024-07-01T14:45:00Z"), LocalDateTime.of(2024, 7, 1, 15, 45)),
+            listOf(moved.start, moved.finish, moved.reading.finish),
+        )
+    }
+
+    @Test
+    fun `an end picked at the reading it already shows stays where it is, the second time that reading comes round too`() {
+        // London's 01:30 on 27 October 2024 comes round twice: an hour from
+        // the first, 00:30 UTC, ends at the second, 01:30 UTC, which reads
+        // 01:30 as the first does.
+        val first = EditorUiState(start = utc("2024-10-27T00:30:00Z"), finish = utc("2024-10-27T01:30:00Z"), zone = Zone(london, london))
+        assertEquals(
+            "THE POINT: still ending at the second 01:30, not the first",
+            utc("2024-10-27T01:30:00Z"),
+            finished(first, LocalDateTime.of(2024, 10, 27, 1, 30), london).finish,
+        )
+    }
+
+    @Test
+    fun `a start picked at the reading it already shows stays where it is, the second time that reading comes round too`() {
+        val second = EditorUiState(start = utc("2024-10-27T01:30:00Z"), finish = utc("2024-10-27T02:30:00Z"), zone = Zone(london, london))
+        assertEquals(
+            "THE POINT: still from the second 01:30, not the first",
+            listOf(utc("2024-10-27T01:30:00Z"), utc("2024-10-27T02:30:00Z")),
+            started(second, LocalDateTime.of(2024, 10, 27, 1, 30), london).let { listOf(it.start, it.finish) },
         )
     }
 
@@ -291,8 +374,8 @@ class EditorStateTest {
         val skipping = finished(hour(LocalDate.of(2024, 3, 10), york), LocalDateTime.of(2024, 3, 10, 2, 30), york)
         val twice = finished(hour(LocalDate.of(2024, 10, 27), london), LocalDateTime.of(2024, 10, 27, 1, 30), london)
         assertEquals(
-            "THE POINT: 02:30 as typed, at 01:30 in New York's winter time; London's 01:30 in winter time",
-            listOf(utc("2024-03-10T06:30:00Z"), LocalDateTime.of(2024, 3, 10, 2, 30), utc("2024-10-27T01:30:00Z"), LocalDateTime.of(2024, 10, 27, 1, 30)),
+            "THE POINT: 02:30 as typed, at 03:30 in New York's summer time; London's 01:30 in summer time",
+            listOf(utc("2024-03-10T07:30:00Z"), LocalDateTime.of(2024, 3, 10, 2, 30), utc("2024-10-27T00:30:00Z"), LocalDateTime.of(2024, 10, 27, 1, 30)),
             listOf(skipping.finish, skipping.reading.finish, twice.finish, twice.reading.finish),
         )
     }
@@ -311,9 +394,112 @@ class EditorStateTest {
         val skipping = zoned(at(LocalDateTime.of(2024, 3, 10, 2, 30), london), Zone(york, york), london)
         val twice = zoned(at(LocalDateTime.of(2024, 10, 27, 1, 30), york), Zone(london, london), london)
         assertEquals(
-            "THE POINT: 02:30 kept, at 01:30 in New York's winter time; London's 01:30 in winter time",
-            listOf(utc("2024-03-10T06:30:00Z"), LocalDateTime.of(2024, 3, 10, 2, 30), utc("2024-10-27T01:30:00Z"), LocalDateTime.of(2024, 10, 27, 1, 30)),
+            "THE POINT: 02:30 kept, at 03:30 in New York's summer time; London's 01:30 in summer time",
+            listOf(utc("2024-03-10T07:30:00Z"), LocalDateTime.of(2024, 3, 10, 2, 30), utc("2024-10-27T00:30:00Z"), LocalDateTime.of(2024, 10, 27, 1, 30)),
             listOf(skipping.start, skipping.reading.start, twice.start, twice.reading.start),
+        )
+    }
+
+    @Test
+    fun `an event moved to another zone keeps its length, its end the second time a reading comes round there too`() {
+        // London's first 01:30 on 27 October 2024 to its second, an hour,
+        // moved to Dublin, whose clocks go back with London's: from Dublin's
+        // first 01:30 to its second, not to its first.
+        val state = EditorUiState(start = utc("2024-10-27T00:30:00Z"), finish = utc("2024-10-27T01:30:00Z"), zone = Zone(london, london))
+        val dublin = "Europe/Dublin"
+        assertEquals(
+            "THE POINT: still an hour, until 01:30 UTC",
+            listOf(utc("2024-10-27T00:30:00Z"), utc("2024-10-27T01:30:00Z")),
+            zoned(state, Zone(dublin, dublin), london).let { listOf(it.start, it.finish) },
+        )
+    }
+
+    @Test
+    fun `a flight whose start moves to another zone keeps an arrival the second time its reading comes round`() {
+        // From 20:30 in New York on 26 October 2024 to the second 01:30 in
+        // London, 01:30 UTC; the departure moved to Toronto, at 20:30 there.
+        val state = EditorUiState(start = utc("2024-10-27T00:30:00Z"), finish = utc("2024-10-27T01:30:00Z"), zone = Zone(york, london))
+        val toronto = "America/Toronto"
+        assertEquals(
+            "THE POINT: arriving at 01:30 UTC still, not the first 01:30",
+            listOf(utc("2024-10-27T00:30:00Z"), utc("2024-10-27T01:30:00Z")),
+            zoned(state, Zone(toronto, london), london).let { listOf(it.start, it.finish) },
+        )
+    }
+
+    @Test
+    fun `an event whose end alone moves to another zone keeps a start the second time its reading comes round`() {
+        // From London's second 01:30 on 27 October 2024, 01:30 UTC, to 02:30
+        // there, set to end at 02:30 in New York.
+        val state = EditorUiState(start = utc("2024-10-27T01:30:00Z"), finish = utc("2024-10-27T02:30:00Z"), zone = Zone(london, london))
+        assertEquals(
+            "THE POINT: from 01:30 UTC still, not the first 01:30",
+            listOf(utc("2024-10-27T01:30:00Z"), utc("2024-10-27T06:30:00Z")),
+            zoned(state, Zone(london, york), london).let { listOf(it.start, it.finish) },
+        )
+    }
+
+    @Test
+    fun `a save that puts the occurrence open elsewhere opens on it as the listing gives it`() {
+        // A weekly all-day series in Havana, open on 2 March 2025, which the
+        // save put on the 9th, whose midnight the clocks skip: the listing
+        // gives it at 01:00 in summer time, 05:00 UTC.
+        val havana = "America/Havana"
+        val second = utc("2025-03-02T00:00:00Z")
+        val ninth = utc("2025-03-09T00:00:00Z")
+        val whole = EditorUiState(
+            event = "e1", allday = true, start = second, finish = second + 86_400, recurring = true,
+            occurrence = second, moment = utc("2025-03-02T05:00:00Z"), series = second,
+        )
+        val day = org.mochios.calendars.ui.editor.written(
+            whole, whole, org.mochios.calendars.ui.editor.Scope.ALL, "b", havana, series = second, recurring = true,
+            landed = org.mochios.calendars.ui.editor.form(whole, havana).copy(start = ninth, finish = ninth + 86_400, occurrence = ninth),
+        )
+        // A timed one is listed at its start.
+        val ten = utc("2025-03-09T14:00:00Z")
+        val timed = EditorUiState(
+            event = "e1", start = utc("2025-03-02T15:00:00Z"), finish = utc("2025-03-02T16:00:00Z"), recurring = true,
+            occurrence = utc("2025-03-02T15:00:00Z"), moment = utc("2025-03-02T15:00:00Z"), series = utc("2025-03-02T15:00:00Z"),
+        )
+        val hour = org.mochios.calendars.ui.editor.written(
+            timed, timed, org.mochios.calendars.ui.editor.Scope.ALL, "b", havana, series = timed.series, recurring = true,
+            landed = org.mochios.calendars.ui.editor.form(timed, havana).copy(start = ten, finish = ten + 3_600, occurrence = ten),
+        )
+        assertEquals(
+            "THE POINT: open on the 9th, listed at Havana's 01:00 that day",
+            listOf(ninth, ninth, utc("2025-03-09T05:00:00Z"), ten, ten, ten),
+            listOf(day.start, day.occurrence, day.moment, hour.start, hour.occurrence, hour.moment),
+        )
+    }
+
+    /** A one-time event at [start] in London open in the editor, as it opened. */
+    private fun once(start: Long): EditorUiState {
+        val state = EditorUiState(
+            event = "e1", occurrence = start, moment = start, calendar = "c1", title = "Night shift",
+            start = start, finish = start + 3_600, zone = Zone(london, london), series = start, recurring = false, isLoading = false,
+        )
+        return state.copy(opened = org.mochios.calendars.ui.editor.form(state, london) to "c1")
+    }
+
+    @Test
+    fun `an event a save makes repeat is open on its first occurrence, at the moment the listing gives it`() {
+        // A one-time event at 10:00 in London on 2 October 2026, made weekly
+        // in its first save, and in a save after its title's.
+        val all = org.mochios.calendars.ui.editor.Scope.ALL
+        val start = utc("2026-10-02T09:00:00Z")
+        val first = once(start).copy(recurrence = Recurrence(Frequency.WEEKLY))
+        val direct = org.mochios.calendars.ui.editor.written(first, first, all, "b", london, recurrence("FREQ=WEEKLY", london, start), start, true)
+        val titled = once(start).copy(title = "Night shift, late")
+        val saved = org.mochios.calendars.ui.editor.written(titled, titled, all, "b", london, null, start, false)
+        val weekly = saved.copy(recurrence = Recurrence(Frequency.WEEKLY))
+        val later = org.mochios.calendars.ui.editor.written(weekly, weekly, all, "c", london, recurrence("FREQ=WEEKLY", london, start), start, true)
+        // Then moved a day for all events: open on the moved occurrence.
+        val moved = direct.copy(start = start + 86_400, finish = start + 90_000)
+        val again = org.mochios.calendars.ui.editor.written(moved, moved, all, "c", london, null, start + 86_400, true)
+        assertEquals(
+            "THE POINT: its first occurrence and its moment either way, and the moved one's after, not 0 and then 1970",
+            listOf(start, start, start, start, start + 86_400, start + 86_400),
+            listOf(direct.occurrence, direct.moment, later.occurrence, later.moment, again.occurrence, again.moment),
         )
     }
 }

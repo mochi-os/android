@@ -16,16 +16,17 @@ import java.time.ZoneOffset
  * [start] and [finish] are epoch seconds. [date] is present on an all-day
  * occurrence only, as `YYYY-MM-DD`, and is what a view should place it by:
  * an all-day occurrence's [start] is the midnight of that date in the user's
- * own timezone, not in the viewer's. [exception] marks an occurrence the user
- * has detached from its series. [zone] is the zone each end was written in,
- * on a timed occurrence only. [alarm] says the occurrence's own event carries
- * a reminder; a changed occurrence answers for itself, and a core that
- * predates the field leaves it out. [status] is the event's `STATUS` as
- * written, blank when it has none. [colour] is the colour the occurrence is
- * drawn in: its event's own `COLOR` when it carries one, else its calendar's.
- * [replaced] is, on an exception, the start of the occurrence it replaces,
- * given as [start] is: an override is listed at its own start, which "This
- * event" may have moved. A core that predates the field leaves it out.
+ * own timezone, not in the viewer's, and where the clocks skip that midnight,
+ * as Havana's did on 9 March 2025, it falls after the gap, later that day.
+ * [exception] marks an occurrence the user has detached from its series.
+ * [zone] is the zone each end was written in, on a timed occurrence only.
+ * [alarm] says the occurrence's own event carries a reminder; a changed
+ * occurrence answers for itself, and a core that predates the field leaves it
+ * out. [status] is the event's `STATUS` as written, blank when it has none.
+ * [colour] is the colour the occurrence is drawn in: its event's own `COLOR`
+ * when it carries one, else its calendar's. [replaced] is, on an exception,
+ * the start of the occurrence it replaces, given as [start] is: an override
+ * is listed at its own start, which "This event" may have moved.
  */
 data class Instance(
     val event: String = "",
@@ -51,8 +52,8 @@ data class Instance(
      * On a timed occurrence written at a clock reading its zone skips, the
      * reading it is written at, `yyyyMMdd'T'HHmmss`, where [start] is where
      * the server places it: the 10 March 2024 occurrence of a New York series
-     * at 02:30 starts at 01:30 in winter time and reads 02:30. Null on every
-     * other occurrence, and from a core that predates it.
+     * at 02:30 starts at 03:30 in summer time and reads 02:30. Null on every
+     * other occurrence.
      */
     val reading: String? = null,
     /**
@@ -82,9 +83,7 @@ data class Instance(
     /**
      * The occurrence of its series this is, as the listing gives a start:
      * the one an override replaces, else its own [start]. The editor and a
-     * drag find its override by it; a core that does not name the occurrence
-     * an override replaces gives the override's own start, and [moved] says
-     * so.
+     * drag find its override by it.
      */
     val occurrence: Long get() = replaced ?: start
 
@@ -96,13 +95,6 @@ data class Instance(
      * its event.
      */
     val identity: Pair<String, Long> get() = (mark ?: event) to occurrence
-
-    /**
-     * An override listed by a core that does not name the occurrence it
-     * replaces: its [occurrence] is where it now falls, and where it was moved
-     * from is read from its event's tree.
-     */
-    val moved: Boolean get() = exception && replaced == null
 
     companion object {
         const val BIRTHDAY = "birthday-"
@@ -122,8 +114,7 @@ fun tint(own: String?, calendar: String?): String =
 /**
  * The IANA zone each end of a timed occurrence was written in, its `TZID`:
  * a flight can start in one and end in another. An end written in UTC names
- * `UTC`; blank means floating, or UTC from a core that predates naming it,
- * and is read in the user's own zone.
+ * `UTC`; blank means floating, and is read in the user's own zone.
  */
 data class Zone(
     val start: String = "",

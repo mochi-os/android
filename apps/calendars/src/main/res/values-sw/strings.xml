@@ -260,4 +260,5 @@
     <string name="calendars_location_flight">Fuatilia safari ya ndege</string>
     <string name="calendars_preferences_week_numbers">Onyesha namba za wiki</string>
     <string name="calendars_poll_interrupted">Upakuaji wa mwisho haukukamilika</string>
+    <string name="calendars_move_refused">Mfululizo huu hauwezi kuhamishwa hivyo. Badilisha kurudia kwake kwenye kihariri.</string>
 </resources>

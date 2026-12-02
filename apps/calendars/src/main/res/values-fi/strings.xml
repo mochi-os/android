@@ -260,4 +260,5 @@
     <string name="calendars_location_flight">Seuraa lentoa</string>
     <string name="calendars_preferences_week_numbers">Näytä viikkonumerot</string>
     <string name="calendars_poll_interrupted">Viimeisin haku jäi kesken</string>
+    <string name="calendars_move_refused">Tätä sarjaa ei voi siirtää noin. Muuta sen toistoa editorissa.</string>
 </resources>

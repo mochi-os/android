@@ -103,6 +103,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import java.time.Instant
 import java.time.LocalDate
+import java.time.LocalDateTime
 import java.time.temporal.ChronoUnit
 import kotlinx.coroutines.delay
 import org.mochios.android.i18n.LocalFormat
@@ -205,8 +206,12 @@ private sealed interface Drag {
 
 /** Where a lifted occurrence would land. */
 private sealed interface Landing {
-    /** A block on [day] at [cut], the occurrence running from [start] to [finish], epoch seconds. */
-    data class Timed(val day: LocalDate, val cut: Cut, val start: Long, val finish: Long) : Landing
+    /**
+     * A block on [day] at [cut], the occurrence running from [start] to
+     * [finish], epoch seconds, its start at the clock [reading] the drop
+     * names where the block's start moved ([lands]).
+     */
+    data class Timed(val day: LocalDate, val cut: Cut, val start: Long, val finish: Long, val reading: LocalDateTime? = null) : Landing
 
     /** A bar in the band from [first], [length] days long. */
     data class Whole(val first: LocalDate, val length: Long) : Landing
@@ -214,8 +219,13 @@ private sealed interface Landing {
 
 /** Where a drag in the day and week views put an occurrence, for [CalendarViewModel.move]. */
 sealed interface Moved {
-    /** Still timed, now from [start] to [finish], epoch seconds. */
-    data class Time(val start: Long, val finish: Long) : Moved
+    /**
+     * Still timed, now from [start] to [finish], epoch seconds, the start at
+     * the clock [reading] the drop was made at, in the zone the views draw
+     * the occurrence's start in, where it moved: it may be one the clocks
+     * skip, which [start] does not read.
+     */
+    data class Time(val start: Long, val finish: Long, val reading: LocalDateTime? = null) : Moved
 
     /** An all-day bar moved within the band, its first day now [first]. */
     data class Days(val first: LocalDate) : Moved
@@ -364,7 +374,7 @@ fun TimeGrid(
         val startZone = if (zones) zoneOf(regional(lift.instance.zone?.start), user) else user
         val finishZone = if (zones) zoneOf(regional(lift.instance.zone?.finish), user) else user
         val (start, finish) = dropped(lift.instance, lift.day, lift.cut, day, cut, startZone, finishZone, lift.resize)
-        return Landing.Timed(day, cut, start, finish)
+        return Landing.Timed(day, cut, start, finish, lands(lift.instance, lift.day, lift.cut, day, cut, startZone, lift.resize))
     }
 
     /** A new event's span while it is marked out, hours past midnight, never shorter than a quarter hour. */
@@ -443,7 +453,7 @@ fun TimeGrid(
                 is Landing.Timed -> when {
                     taken.band -> onMove(taken.instance, Moved.Timed(landed.day, landed.cut.from))
                     landed.start != taken.instance.start || landed.finish != taken.instance.finish ->
-                        onMove(taken.instance, Moved.Time(landed.start, landed.finish))
+                        onMove(taken.instance, Moved.Time(landed.start, landed.finish, landed.reading))
                 }
                 null -> {}
             }

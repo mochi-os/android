@@ -136,7 +136,6 @@ import androidx.compose.ui.text.style.TextAlign
 import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalDateTime
-import java.time.LocalTime
 import java.time.ZoneOffset
 import java.time.format.TextStyle
 import org.mochios.android.R as MochiR
@@ -202,6 +201,15 @@ fun EventEditScreen(
                 val chosen = snackbar.showSnackbar(changed, actionLabel = reload, duration = SnackbarDuration.Indefinite)
                 if (chosen == SnackbarResult.ActionPerformed) viewModel.reload()
             }
+        }
+    }
+    // A save or copy of the series its repeat cannot carry says so, and
+    // the editor stays open on what was typed.
+    val immovable = stringResource(R.string.calendars_move_refused)
+    LaunchedEffect(uiState.immovable) {
+        if (uiState.immovable) {
+            viewModel.warned()
+            scope.launch { snackbar.showSnackbar(immovable) }
         }
     }
     // Nothing more can be asked of the event while it saves or deletes, or
@@ -867,7 +875,7 @@ private fun MomentField(
             content = { TimePicker(state = state) },
             confirmText = stringResource(MochiR.string.common_save),
             onConfirm = {
-                onChange(local.toLocalDate().atTime(LocalTime.of(state.hour, state.minute)))
+                onChange(chosen(local, state.hour, state.minute))
                 timing = false
             },
             dismissText = stringResource(MochiR.string.common_cancel),
@@ -875,6 +883,14 @@ private fun MomentField(
         )
     }
 }
+
+/**
+ * [local] at the [hour] and [minute] the time picker gives, which has no
+ * seconds: [local]'s are kept, so a start read at 09:00:30 stays on its
+ * second, as the web's time field keeps it.
+ */
+internal fun chosen(local: LocalDateTime, hour: Int, minute: Int): LocalDateTime =
+    local.toLocalDate().atTime(hour, minute, local.second, local.nano)
 
 /**
  * The Start and End rows, each with the zone its end is typed in beneath it,

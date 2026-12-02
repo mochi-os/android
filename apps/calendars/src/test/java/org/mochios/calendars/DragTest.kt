@@ -21,6 +21,7 @@ import org.mochios.calendars.ui.calendar.whole
 import org.mochios.calendars.ui.editor.EventForm
 import org.mochios.calendars.ui.calendar.at
 import org.mochios.calendars.ui.calendar.dropped
+import org.mochios.calendars.ui.calendar.lands
 import org.mochios.calendars.ui.calendar.moved
 import org.mochios.calendars.ui.calendar.resized
 import org.mochios.calendars.ui.calendar.slid
@@ -95,13 +96,12 @@ class DragTest {
 
     // ---- a drop on a time the clocks skip or read twice ----
     //
-    // Each is placed where the server places it, Go's time.Date: New York's
-    // skipped 02:30 on 10 March 2024 an hour back, at 01:30 in winter time;
-    // London's 01:30 on 27 October 2024, which comes round twice, in winter
-    // time; Havana's skipped midnight on 10 March 2024 an hour back, at 23:00
-    // the evening before; and Amman's midnight on 30 October 2020, which
-    // comes round twice, the second time. The platform would put each the
-    // other way.
+    // Each is placed where the server places it, as RFC 5545 says: New
+    // York's skipped 02:30 on 10 March 2024 after the gap, at 03:30 in
+    // summer time, and Havana's skipped midnight that day at 01:00; London's
+    // 01:30 on 27 October 2024, which comes round twice, and Amman's
+    // midnight on 30 October 2020, which comes round twice, the first time,
+    // in summer time.
 
     private val HAVANA: ZoneId = ZoneId.of("America/Havana")
     private val AMMAN: ZoneId = ZoneId.of("Asia/Amman")
@@ -112,12 +112,12 @@ class DragTest {
     @Test
     fun `a drop on a time the clocks skip or read twice lands where the server places it`() {
         assertEquals(
-            "THE POINT: an hour back in New York, winter time in London, the midnights as the server reads them",
+            "THE POINT: an hour on in New York, summer time in London, the midnights as the server reads them",
             listOf(
-                utc("2024-03-10T06:30:00Z"),
-                utc("2024-10-27T01:30:00Z"),
-                utc("2024-03-10T04:00:00Z"),
-                utc("2020-10-29T22:00:00Z"),
+                utc("2024-03-10T07:30:00Z"),
+                utc("2024-10-27T00:30:00Z"),
+                utc("2024-03-10T05:00:00Z"),
+                utc("2020-10-29T21:00:00Z"),
             ),
             listOf(
                 at(LocalDate.of(2024, 3, 10), 2.5f, NEW_YORK),
@@ -135,8 +135,8 @@ class DragTest {
         val york = slid(clock(NEW_YORK, 2024, 3, 9, 2, 30), clock(NEW_YORK, 2024, 3, 9, 10), clock(NEW_YORK, 2024, 3, 10, 10), NEW_YORK)
         val london = slid(clock(LONDON, 2024, 10, 26, 1, 30), clock(LONDON, 2024, 10, 26, 10), clock(LONDON, 2024, 10, 27, 10), LONDON)
         assertEquals(
-            "THE POINT: 01:30 in New York's winter time, and London's 01:30 in winter time",
-            listOf(utc("2024-03-10T06:30:00Z"), utc("2024-10-27T01:30:00Z")),
+            "THE POINT: 03:30 in New York's summer time, and London's 01:30 in summer time",
+            listOf(utc("2024-03-10T07:30:00Z"), utc("2024-10-27T00:30:00Z")),
             listOf(york, london),
         )
     }
@@ -144,9 +144,52 @@ class DragTest {
     @Test
     fun `an end a chip carries a day onto a time the clocks skip or read twice lands where the server places it`() {
         assertEquals(
-            "THE POINT: 01:30 in New York's winter time, and London's 01:30 in winter time",
-            listOf(utc("2024-03-10T06:30:00Z"), utc("2024-10-27T01:30:00Z")),
+            "THE POINT: 03:30 in New York's summer time, and London's 01:30 in summer time",
+            listOf(utc("2024-03-10T07:30:00Z"), utc("2024-10-27T00:30:00Z")),
             listOf(stepped(clock(NEW_YORK, 2024, 3, 9, 2, 30), 1, NEW_YORK), stepped(clock(LONDON, 2024, 10, 26, 1, 30), 1, LONDON)),
+        )
+    }
+
+    @Test
+    fun `a block dropped on a time the clocks skip names the reading it was dropped on`() {
+        // A 09:00 block on Saturday 9 March 2024 dropped on 02:30 on Sunday
+        // the 10th, which New York's clocks skip: the instant reads 03:30.
+        val nine = clock(NEW_YORK, 2024, 3, 9, 9)
+        val shift = Instance(event = "e1", start = nine, finish = nine + 3_600)
+        assertEquals(
+            "THE POINT: 02:30 as dropped, not the 03:30 its instant reads",
+            listOf(java.time.LocalDateTime.of(2024, 3, 10, 2, 30), null),
+            listOf(
+                lands(shift, LocalDate.of(2024, 3, 9), Cut(9f, 10f), LocalDate.of(2024, 3, 10), Cut(2.5f, 3.5f), NEW_YORK, resize = false),
+                lands(shift, LocalDate.of(2024, 3, 9), Cut(9f, 10f), LocalDate.of(2024, 3, 9), Cut(9f, 11f), NEW_YORK, resize = true),
+            ),
+        )
+    }
+
+    @Test
+    fun `an occurrence a series drag carries onto the reading a drop names lands there on its own day`() {
+        // The 10th's 09:00 dropped on 02:30 that day: the 11th's 09:00 goes
+        // to 02:30 that day, not to the 03:30 the drop's instant reads.
+        val eleventh = slid(
+            clock(NEW_YORK, 2024, 3, 11, 9),
+            clock(NEW_YORK, 2024, 3, 10, 9),
+            utc("2024-03-10T07:30:00Z"),
+            NEW_YORK,
+            dropped = java.time.LocalDateTime.of(2024, 3, 10, 2, 30),
+        )
+        assertEquals("THE POINT: 02:30, not 03:30", clock(NEW_YORK, 2024, 3, 11, 2, 30), eleventh)
+    }
+
+    @Test
+    fun `an occurrence a resize leaves stays where it is, whatever reading the one resized is written at`() {
+        // The 10th's occurrence of a series at 02:30, listed at 03:30 in
+        // summer time, resized: the 11th's stays at 02:30.
+        val tenth = utc("2024-03-10T07:30:00Z")
+        val eleventh = clock(NEW_YORK, 2024, 3, 11, 2, 30)
+        assertEquals(
+            "THE POINT: where it was, not an hour on",
+            eleventh,
+            slid(eleventh, tenth, tenth, NEW_YORK, opened = "20240310T023000"),
         )
     }
 
@@ -354,5 +397,44 @@ class DragTest {
         assertEquals("until the save is answered", 2, preview.over(listOf(made)).size)
         preview.made = setOf("e3")
         assertEquals("THE POINT: drawn once, as the preview draws it", listOf(moved), preview.over(listOf(made)))
+    }
+
+    @Test
+    fun `a block at seconds past the minute dropped on a minute keeps its seconds, and the series with it`() {
+        // Mondays at 09:00:30 London; the 12th's dropped on 10:00: it and the
+        // 19th each an hour on, at 10:00:30, as the write puts them.
+        val twelfth = clock(LONDON, 2026, 1, 12, 9) + 30
+        val nineteenth = clock(LONDON, 2026, 1, 19, 9) + 30
+        val drop = clock(LONDON, 2026, 1, 12, 10)
+        assertEquals(
+            "THE POINT: 10:00:30 on the 12th and the 19th",
+            listOf(drop + 30, clock(LONDON, 2026, 1, 19, 10) + 30),
+            listOf(slid(twelfth, twelfth, drop, LONDON), slid(nineteenth, twelfth, drop, LONDON)),
+        )
+    }
+
+    @Test
+    fun `a bar dropped in the grid keeps a timed start's seconds where asked`() {
+        // A form at 09:00:30 on Monday 5 January 2026 dropped at 15:00 a day on.
+        val start = clock(LONDON, 2026, 1, 5, 9) + 30
+        val form = EventForm(start = start, finish = start + 3_600, zone = Zone("Europe/London", "Europe/London"))
+        assertEquals("THE POINT: 15:00:30", clock(LONDON, 2026, 1, 6, 15) + 30, clocked(form, 1, 15f, 3_600, LONDON, 30).start)
+    }
+
+    @Test
+    fun `a block at the second time an hour comes round dragged within it lands there, where it is written`() {
+        // An event at London's second 01:00 on 27 October 2024, 01:00 GMT,
+        // dragged half an hour on: the grid drops it at the second 01:30,
+        // 01:30 GMT, and it is drawn there, not at the first.
+        val held = java.time.Instant.parse("2024-10-27T01:00:00Z").epochSecond
+        val instance = Instance(event = "e1", start = held, finish = held + 3_600)
+        val day = LocalDate.of(2024, 10, 27)
+        val (start, _) = dropped(instance, day, Cut(1f, 2f), day, Cut(1.5f, 2.5f), LONDON, LONDON, false)
+        val reading = lands(instance, day, Cut(1f, 2f), day, Cut(1.5f, 2.5f), LONDON, false)
+        assertEquals(
+            "THE POINT: the second 01:30",
+            listOf(java.time.Instant.parse("2024-10-27T01:30:00Z").epochSecond, start),
+            listOf(start, slid(instance.start, instance.start, start, LONDON, null, null, reading)),
+        )
     }
 }

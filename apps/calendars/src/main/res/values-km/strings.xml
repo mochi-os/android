@@ -251,4 +251,5 @@
     <string name="calendars_location_flight">តាមដានជើងហោះហើរ</string>
     <string name="calendars_preferences_week_numbers">បង្ហាញលេខសប្តាហ៍</string>
     <string name="calendars_poll_interrupted">ការទាញយកចុងក្រោយមិនបានបញ្ចប់ទេ</string>
+    <string name="calendars_move_refused">មិនអាចផ្លាស់ទីស៊េរីនេះតាមរបៀបនោះបានទេ។ សូមប្ដូរការធ្វើម្តងទៀតរបស់វានៅក្នុងកម្មវិធីកែ។</string>
 </resources>

@@ -41,7 +41,8 @@ val WEEKDAYS = listOf("SU", "MO", "TU", "WE", "TH", "FR", "SA")
  * back as it is for as long as the settings are untouched, so a rule the
  * settings cannot express, such as the second Tuesday of every month,
  * survives a title change or a move; [expressible] says whether the settings
- * can say all of it.
+ * can say all of it. [week] is the weekday a weekly rule's weeks start on
+ * (`WKST`) where it names one, which the settings keep as they are edited.
  */
 data class Recurrence(
     val frequency: Frequency = Frequency.NEVER,
@@ -52,6 +53,7 @@ data class Recurrence(
     val count: Int = 10,
     val rule: String? = null,
     val expressible: Boolean = true,
+    val week: Int? = null,
 ) {
 
     /** Whether one of the plain choices says it all, with no interval, weekdays or end. */
@@ -82,6 +84,7 @@ data class Recurrence(
             Ending.COUNT -> parts.add("COUNT=${count.coerceAtLeast(1)}")
             Ending.NEVER -> Unit
         }
+        if (week != null && frequency == Frequency.WEEKLY) parts.add("WKST=" + WEEKDAYS[week])
         return parts.joinToString(";")
     }
 
@@ -141,17 +144,21 @@ fun recurrence(rule: String?, zone: String = CalendarsMapping.UTC, start: Long =
         count != null -> Ending.COUNT
         else -> Ending.NEVER
     }
+    // A weekly rule's week start, which the settings keep.
+    val week = parts["WKST"]?.trim()?.uppercase()?.let { WEEKDAYS.indexOf(it) }?.takeIf { it >= 0 }
     // The settings say all of a rule only when every part is one they hold,
-    // the weekdays are plain tokens on a weekly rule, and it ends one way.
+    // the weekdays are plain tokens on a weekly rule, its week start is one
+    // on a weekly rule, and it ends one way.
     val expressible = parts.keys.all { it in PLAIN } &&
         frequency != Frequency.NEVER &&
         (tokens.isEmpty() || (frequency == Frequency.WEEKLY && tokens.all { it in WEEKDAYS })) &&
+        (!parts.containsKey("WKST") || (frequency == Frequency.WEEKLY && week != null)) &&
         !(parts.containsKey("UNTIL") && parts.containsKey("COUNT"))
-    return Recurrence(frequency, interval, days, ending, until, count ?: 10, rule.trim(), expressible)
+    return Recurrence(frequency, interval, days, ending, until, count ?: 10, rule.trim(), expressible, week)
 }
 
 /** The parts the editor's settings can hold; anything else makes a rule one they cannot express. */
-private val PLAIN = setOf("FREQ", "INTERVAL", "BYDAY", "COUNT", "UNTIL")
+private val PLAIN = setOf("FREQ", "INTERVAL", "BYDAY", "COUNT", "UNTIL", "WKST")
 
 /**
  * An `UNTIL` value as the last day it lets in, read in [zone]: a date as

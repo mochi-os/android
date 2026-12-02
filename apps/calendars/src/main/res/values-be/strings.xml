@@ -288,4 +288,5 @@
     <string name="calendars_location_flight">Адсочваць рэйс</string>
     <string name="calendars_preferences_week_numbers">Паказваць нумары тыдняў</string>
     <string name="calendars_poll_interrupted">Апошняе атрыманне не завяршылася</string>
+    <string name="calendars_move_refused">Гэту серыю нельга перанесці такім чынам. Змяніце яе паўтор у рэдактары.</string>
 </resources>

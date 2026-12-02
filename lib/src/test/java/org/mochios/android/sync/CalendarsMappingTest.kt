@@ -459,12 +459,12 @@ class CalendarsMappingTest {
 
     @Test
     fun `a time the clocks read twice or skip reads where the server places it`() {
-        // The server's own readings, from Go's time.Date: London's 01:30 on
-        // 27 October 2024, which comes round twice, in winter time; its 01:30
+        // The server's own readings: London's 01:30 on 27 October 2024,
+        // which comes round twice, the first time, in summer time; its 01:30
         // on 30 March 2025, which the clocks skip, an hour on; New York's
         // 01:30 on 3 November 2024 in summer time, and its skipped 02:30 on
-        // 10 March 2024 an hour back, at 01:30 in winter time. A floating
-        // time is read the same way in the zone it is read in.
+        // 10 March 2024 an hour on, at 03:30 in summer time. A floating time
+        // is read the same way in the zone it is read in.
         val read = listOf(
             property("DTSTART", "20241027T013000", "TZID", LONDON),
             property("DTSTART", "20250330T013000", "TZID", LONDON),
@@ -472,9 +472,391 @@ class CalendarsMappingTest {
             property("DTSTART", "20240310T023000", "TZID", "America/New_York"),
         ).map { CalendarsMapping.moment(it) } + CalendarsMapping.moment(property("DTSTART", "20241027T013000"), LONDON)
         assertEquals(
-            "THE POINT: London's repeated hour in winter time and New York's skipped hour an hour back",
-            listOf(1_729_992_600_000L, 1_743_298_200_000L, 1_730_611_800_000L, 1_710_052_200_000L, 1_729_992_600_000L),
+            "THE POINT: London's repeated hour in summer time and New York's skipped hour an hour on",
+            listOf(1_729_989_000_000L, 1_743_298_200_000L, 1_730_611_800_000L, 1_710_055_800_000L, 1_729_989_000_000L),
             read,
         )
+    }
+
+    private fun utc(text: String): Long = java.time.Instant.parse(text).epochSecond
+
+    private fun placed(text: String, zone: String): Long =
+        CalendarsMapping.placed(java.time.LocalDateTime.parse(text), java.time.ZoneId.of(zone))
+
+    @Test
+    fun `a reading the clocks skip is placed after the gap, at the offset before it`() {
+        // RFC 5545 3.3.5, as the server and other calendars read it: New
+        // York's 02:30 and 02:00 on 10 March 2024 are 03:30 and 03:00 in
+        // summer time, not 01:30 and 01:00 in winter time.
+        assertEquals("THE POINT: 07:30 UTC, not 06:30", utc("2024-03-10T07:30:00Z"), placed("2024-03-10T02:30", YORK))
+        assertEquals("THE POINT: 07:00 UTC, not 06:00", utc("2024-03-10T07:00:00Z"), placed("2024-03-10T02:00", YORK))
+    }
+
+    @Test
+    fun `a midnight the clocks skip is placed after the gap, later that same day`() {
+        // Havana's clocks went from midnight to 01:00 on 10 March 2024: its
+        // midnight is 01:00 in summer time that day, not 23:00 the day before.
+        assertEquals("THE POINT: 05:00 UTC, not 04:00", utc("2024-03-10T05:00:00Z"), placed("2024-03-10T00:00", "America/Havana"))
+    }
+
+    @Test
+    fun `a reading the clocks read twice is placed at the first of the two, east and west of UTC`() {
+        // RFC 5545 3.3.5. Go's time.Date gives the first west of UTC and the
+        // second east of it.
+        assertEquals(
+            "THE POINT: London's, Berlin's and Sydney's the first time round, in summer time, as New York's and São Paulo's",
+            listOf(
+                utc("2024-10-27T00:30:00Z"),
+                utc("2024-10-27T00:30:00Z"),
+                utc("2024-04-06T15:30:00Z"),
+                utc("2024-11-03T05:30:00Z"),
+                utc("2018-02-18T01:30:00Z"),
+            ),
+            listOf(
+                placed("2024-10-27T01:30", LONDON),
+                placed("2024-10-27T02:30", "Europe/Berlin"),
+                placed("2024-04-07T02:30", "Australia/Sydney"),
+                placed("2024-11-03T01:30", YORK),
+                placed("2018-02-17T23:30", "America/Sao_Paulo"),
+            ),
+        )
+    }
+
+    @Test
+    fun `a reading the clocks read twice is placed at the first however far they went back`() {
+        // Kwajalein's clocks went from +11 to -12 on 30 September 1969, so
+        // that day's 13:00 came round twice, 23 hours apart.
+        assertEquals(
+            "THE POINT: the first, 02:00 UTC, not the second, 01:00 UTC the next day",
+            utc("1969-09-30T02:00:00Z"),
+            placed("1969-09-30T13:00", "Pacific/Kwajalein"),
+        )
+        // London's 01:00 on 27 October 2024, whose second time round is the
+        // very instant its clocks went back.
+        assertEquals("the first, 00:00 UTC", utc("2024-10-27T00:00:00Z"), placed("2024-10-27T01:00", LONDON))
+    }
+
+    @Test
+    fun `an ordinary reading is placed as it reads`() {
+        assertEquals(utc("2024-03-11T06:30:00Z"), placed("2024-03-11T02:30", YORK))
+        assertEquals(utc("2024-07-01T13:00:00Z"), placed("2024-07-01T14:00", LONDON))
+        // Either side of London's repeated hour on 27 October 2024.
+        assertEquals(utc("2024-10-27T02:30:00Z"), placed("2024-10-27T02:30", LONDON))
+        assertEquals(utc("2024-10-26T23:30:00Z"), placed("2024-10-27T00:30", LONDON))
+    }
+
+    /** A weekly series with an extra two hours on 6 October 2026 written as a period, [period]. */
+    private fun periodic(period: String) =
+        timed(rrule = "FREQ=WEEKLY", extra = listOf(property("RDATE", period, "VALUE", "PERIOD")))
+
+    @Test
+    fun `a period the series lists goes to the phone at its start`() {
+        val row = CalendarsMapping.rows(event(periodic("20261006T090000Z/PT2H")), 7).single()
+        assertEquals("THE POINT: its start, not 1970", "20261006T090000Z", row.values[Events.RDATE])
+    }
+
+    @Test
+    fun `a period the phone left alone goes back as the server holds it, its length kept`() {
+        val carried = periodic("20261006T090000Z/20261006T110000Z")
+        val row = CalendarsMapping.rows(event(carried), 7).single()
+        val renamed = EventRow(row.values + (Events.TITLE to "Stand-up, renamed"), row.reminders)
+        val back = CalendarsMapping.components(listOf(renamed), listOf(carried)).single()
+        assertEquals("Stand-up, renamed", back.value("SUMMARY"))
+        assertEquals(
+            "THE POINT: the period as it was",
+            listOf(property("RDATE", "20261006T090000Z/20261006T110000Z", "VALUE", "PERIOD")),
+            back.all("RDATE"),
+        )
+    }
+
+    @Test
+    fun `dates the phone changed go back as the phone lists them`() {
+        val carried = periodic("20261006T090000Z/PT2H")
+        val row = CalendarsMapping.rows(event(carried), 7).single()
+        val moved = EventRow(row.values + (Events.RDATE to "20261013T090000Z"), row.reminders)
+        val back = CalendarsMapping.components(listOf(moved), listOf(carried)).single()
+        assertEquals(listOf("20261013T100000"), back.all("RDATE").map { it.value })
+    }
+
+    @Test
+    fun `an instant the second time a reading comes round is written in UTC, and any other in its zone`() {
+        // London's 01:30 on 27 October 2024 comes round twice: 01:30 on its
+        // clock is the first, 00:30 UTC, so the second, 01:30 UTC, is written
+        // in UTC.
+        assertEquals(
+            "THE POINT: the second 01:30 in UTC, the first on London's clock",
+            listOf(
+                property("DTEND", "20241027T013000Z"),
+                property("DTEND", "20241027T013000", "TZID", LONDON),
+                property("DTEND", "20241027T023000", "TZID", LONDON),
+            ),
+            listOf(utc("2024-10-27T01:30:00Z"), utc("2024-10-27T00:30:00Z"), utc("2024-10-27T02:30:00Z")).map {
+                CalendarsMapping.exact("DTEND", it * 1000, LONDON, allday = false)
+            },
+        )
+    }
+
+    /**
+     * An event from London's first 01:30 on 27 October 2024, which the phone
+     * ends an hour later in [zone], the second time London's 01:30 and
+     * Paris's 02:30 come round, as it goes back: its start, its length and
+     * its end.
+     */
+    private fun ended(zone: String): List<EventProperty?> {
+        val carried = EventComponent(
+            name = "VEVENT",
+            properties = listOf(
+                property("UID", "uid-1@mochi"),
+                property("SUMMARY", "Night shift"),
+                property("DTSTART", "20241027T013000", "TZID", LONDON),
+                property("DTEND", "20241027T043000", "TZID", zone),
+            ),
+        )
+        val row = CalendarsMapping.rows(event(carried), 7).single()
+        val ended = EventRow(row.values + (Events.DTEND to utc("2024-10-27T01:30:00Z") * 1000), row.reminders)
+        val back = CalendarsMapping.components(listOf(ended), listOf(carried)).single()
+        return listOf(back.property("DTSTART"), back.property("DURATION"), back.property("DTEND"))
+    }
+
+    @Test
+    fun `an event the phone ends the second time a reading comes round goes back by its length, in its zone still`() {
+        assertEquals(
+            "THE POINT: an hour by its length, not until the first 01:30 nor in UTC",
+            listOf(property("DTSTART", "20241027T013000", "TZID", LONDON), property("DURATION", "PT3600S"), null),
+            ended(LONDON),
+        )
+    }
+
+    @Test
+    fun `an event the phone ends in another zone the second time a reading comes round goes back ending there, in UTC`() {
+        assertEquals(
+            "THE POINT: until 01:30 UTC, not Paris's first 02:30",
+            listOf(property("DTSTART", "20241027T013000", "TZID", LONDON), null, property("DTEND", "20241027T013000Z")),
+            ended("Europe/Paris"),
+        )
+    }
+
+    /** A series at 01:30 from 20 October 2024, in London or floating, with the second 01:30 on the 27th listed. */
+    private fun twice(zone: String?) = EventComponent(
+        name = "VEVENT",
+        properties = listOf(
+            property("UID", "uid-1@mochi"),
+            property("SUMMARY", "Night shift"),
+            if (zone == null) property("DTSTART", "20241020T013000") else property("DTSTART", "20241020T013000", "TZID", zone),
+            property("DURATION", "PT1H"),
+            property("RRULE", "FREQ=DAILY"),
+            property("RDATE", "20241027T013000Z"),
+        ),
+    )
+
+    /**
+     * The second 01:30 of [twice]'s series taken out on the phone, and then
+     * given its own title there: what excludes it, and what its override
+     * replaces.
+     */
+    private fun taken(zone: String?): List<EventProperty?> {
+        val carried = twice(zone)
+        val row = CalendarsMapping.rows(event(carried), 7, LONDON).single()
+        val second = utc("2024-10-27T01:30:00Z") * 1000
+        val override = row.values + mapOf(
+            Events.TITLE to "Handover",
+            Events.RRULE to null,
+            Events.RDATE to null,
+            Events.DURATION to null,
+            Events.DTSTART to second,
+            Events.DTEND to second + 3_600_000L,
+            Events.ORIGINAL_SYNC_ID to "event-1",
+            Events.ORIGINAL_INSTANCE_TIME to second,
+            Events.ORIGINAL_ALL_DAY to 0,
+        )
+        val gone = CalendarsMapping.components(listOf(row, EventRow(override, emptyList(), deleted = true)), listOf(carried), LONDON)
+        val kept = CalendarsMapping.components(listOf(row, EventRow(override, emptyList())), listOf(carried), LONDON)
+        return listOf(gone.single().property("EXDATE"), kept[1].property("RECURRENCE-ID"))
+    }
+
+    @Test
+    fun `an occurrence listed the second time a reading comes round goes out, or is replaced, by its instant`() {
+        assertEquals(
+            "THE POINT: 01:30 UTC, not the rule's first 01:30",
+            listOf(property("EXDATE", "20241027T013000Z"), property("RECURRENCE-ID", "20241027T013000Z")),
+            taken(LONDON),
+        )
+        assertEquals(
+            "THE POINT: in a floating series too",
+            listOf(property("EXDATE", "20241027T013000Z"), property("RECURRENCE-ID", "20241027T013000Z")),
+            taken(null),
+        )
+    }
+
+    @Test
+    fun `a date the phone lists the second time a reading comes round goes back as its instant`() {
+        val carried = twice(LONDON)
+        val row = CalendarsMapping.rows(event(carried), 7).single()
+        val listed = EventRow(row.values + (Events.RDATE to "20241027T013000Z,20241102T090000Z"), row.reminders)
+        val back = CalendarsMapping.components(listOf(listed), listOf(carried)).single()
+        assertEquals(
+            "THE POINT: 01:30 UTC, not the rule's first 01:30",
+            listOf(property("RDATE", "20241027T013000Z"), property("RDATE", "20241102T090000", "TZID", LONDON)),
+            back.all("RDATE"),
+        )
+    }
+
+    @Test
+    fun `a floating event the phone ends the second time a reading comes round goes back by its length`() {
+        // Floating, read in London, from its first 01:30 on 27 October 2024;
+        // the phone ends it an hour later, at the second, which no floating
+        // reading names.
+        val carried = EventComponent(
+            name = "VEVENT",
+            properties = listOf(
+                property("UID", "uid-1@mochi"),
+                property("SUMMARY", "Night shift"),
+                property("DTSTART", "20241027T013000"),
+                property("DTEND", "20241027T023000"),
+            ),
+        )
+        val row = CalendarsMapping.rows(event(carried), 7, LONDON).single()
+        val ended = EventRow(row.values + (Events.DTEND to utc("2024-10-27T01:30:00Z") * 1000), row.reminders)
+        val back = CalendarsMapping.components(listOf(ended), listOf(carried), LONDON).single()
+        assertEquals(
+            "THE POINT: an hour by its length, floating still",
+            listOf(property("DTSTART", "20241027T013000"), property("DURATION", "PT3600S"), null),
+            listOf(back.property("DTSTART"), back.property("DURATION"), back.property("DTEND")),
+        )
+    }
+
+    @Test
+    fun `an occurrence the clocks skip taken out or replaced on the phone is named by its series' reading`() {
+        // Daily at 02:30 New York from 1 March 2024; the 10th's, which the
+        // server places at 03:30 in summer time, 07:30 UTC. The editor names it
+        // 20240310T023000; sync writes it the same way.
+        val york = "America/New_York"
+        val carried = EventComponent(
+            name = "VEVENT",
+            properties = listOf(
+                property("UID", "uid-1@mochi"),
+                property("SUMMARY", "Night shift"),
+                property("DTSTART", "20240301T023000", "TZID", york),
+                property("DURATION", "PT1H"),
+                property("RRULE", "FREQ=DAILY"),
+            ),
+        )
+        val row = CalendarsMapping.rows(event(carried), 7, york).single()
+        val skipped = utc("2024-03-10T07:30:00Z") * 1000
+        val override = row.values + mapOf(
+            Events.TITLE to "Handover",
+            Events.RRULE to null,
+            Events.RDATE to null,
+            Events.DURATION to null,
+            Events.DTSTART to skipped,
+            Events.DTEND to skipped + 3_600_000L,
+            Events.ORIGINAL_SYNC_ID to "event-1",
+            Events.ORIGINAL_INSTANCE_TIME to skipped,
+            Events.ORIGINAL_ALL_DAY to 0,
+        )
+        val gone = CalendarsMapping.components(listOf(row, EventRow(override, emptyList(), deleted = true)), listOf(carried), york)
+        val kept = CalendarsMapping.components(listOf(row, EventRow(override, emptyList())), listOf(carried), york)
+        assertEquals(
+            "THE POINT: 02:30, the series' reading, as the editor names it, not 03:30",
+            listOf(property("EXDATE", "20240310T023000", "TZID", york), property("RECURRENCE-ID", "20240310T023000", "TZID", york)),
+            listOf(gone.single().property("EXDATE"), kept[1].property("RECURRENCE-ID")),
+        )
+    }
+
+    @Test
+    fun `a series starting at a reading the clocks skip names a later skipped occurrence by that reading`() {
+        // Daily at 02:30 New York from 10 March 2024, a reading the clocks
+        // skip, which the server places at 03:30, 07:30 UTC. A year on, 9
+        // March 2025's 02:30 is skipped too, placed at 07:30 UTC; the phone
+        // deletes it.
+        val york = "America/New_York"
+        val carried = EventComponent(
+            name = "VEVENT",
+            properties = listOf(
+                property("UID", "uid-1@mochi"),
+                property("SUMMARY", "Night shift"),
+                property("DTSTART", "20240310T023000", "TZID", york),
+                property("DURATION", "PT1H"),
+                property("RRULE", "FREQ=DAILY"),
+            ),
+        )
+        val row = CalendarsMapping.rows(event(carried), 7, york).single()
+        val skipped = utc("2025-03-09T07:30:00Z") * 1000
+        val deleted = row.values + mapOf(
+            Events.RRULE to null,
+            Events.RDATE to null,
+            Events.DTSTART to skipped,
+            Events.ORIGINAL_SYNC_ID to "event-1",
+            Events.ORIGINAL_INSTANCE_TIME to skipped,
+            Events.ORIGINAL_ALL_DAY to 0,
+        )
+        val tree = CalendarsMapping.components(listOf(row, EventRow(deleted, emptyList(), deleted = true)), listOf(carried), york)
+        assertEquals(
+            "THE POINT: the series' reading, 02:30, not the 03:30 its start's instant reads",
+            property("EXDATE", "20250309T023000", "TZID", york),
+            tree.single().property("EXDATE"),
+        )
+    }
+
+    @Test
+    fun `a series starting at a reading the clocks skip keeps that reading when the phone writes it back`() {
+        // Daily at 02:30 New York from 10 March 2024, which the clocks skip
+        // (placed at 03:30, 07:30 UTC), written back as any edit on the phone
+        // writes it: its occurrences are named at 02:30, and so is its start.
+        val york = "America/New_York"
+        val carried = EventComponent(
+            name = "VEVENT",
+            properties = listOf(
+                property("UID", "uid-1@mochi"),
+                property("SUMMARY", "Night shift"),
+                property("DTSTART", "20240310T023000", "TZID", york),
+                property("DURATION", "PT1H"),
+                property("RRULE", "FREQ=DAILY"),
+            ),
+        )
+        val row = CalendarsMapping.rows(event(carried), 7, york).single()
+        assertEquals(
+            "THE POINT: 02:30, as it was read, not 03:30",
+            property("DTSTART", "20240310T023000", "TZID", york),
+            CalendarsMapping.components(listOf(row), listOf(carried), york).single().property("DTSTART"),
+        )
+        // Moved on the phone to the next day, the instant names its reading.
+        val moved = row.values + mapOf(Events.DTSTART to utc("2024-03-11T06:30:00Z") * 1000)
+        assertEquals(
+            "one moved is written as its instant reads",
+            property("DTSTART", "20240311T023000", "TZID", york),
+            CalendarsMapping.components(listOf(EventRow(moved, emptyList())), listOf(carried), york).single().property("DTSTART"),
+        )
+    }
+
+    @Test
+    fun `an occurrence taken out on the phone at a time of its own is named by its instant`() {
+        // Daily at 09:00 London, listing 15:00 on 24 October 2024, which the
+        // phone deletes: the series' 09:00 names another occurrence.
+        val carried = EventComponent(
+            name = "VEVENT",
+            properties = listOf(
+                property("UID", "uid-1@mochi"),
+                property("SUMMARY", "Stand-up"),
+                property("DTSTART", "20241020T090000", "TZID", LONDON),
+                property("DURATION", "PT1H"),
+                property("RRULE", "FREQ=DAILY"),
+                property("RDATE", "20241024T150000", "TZID", LONDON),
+            ),
+        )
+        val row = CalendarsMapping.rows(event(carried), 7, LONDON).single()
+        val listed = utc("2024-10-24T14:00:00Z") * 1000
+        val override = row.values + mapOf(
+            Events.RRULE to null,
+            Events.RDATE to null,
+            Events.DURATION to null,
+            Events.DTSTART to listed,
+            Events.DTEND to listed + 3_600_000L,
+            Events.ORIGINAL_SYNC_ID to "event-1",
+            Events.ORIGINAL_INSTANCE_TIME to listed,
+            Events.ORIGINAL_ALL_DAY to 0,
+        )
+        val gone = CalendarsMapping.components(listOf(row, EventRow(override, emptyList(), deleted = true)), listOf(carried), LONDON)
+        assertEquals(property("EXDATE", "20241024T150000", "TZID", LONDON), gone.single().property("EXDATE"))
     }
 }

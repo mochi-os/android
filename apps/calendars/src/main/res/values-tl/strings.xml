@@ -260,4 +260,5 @@
     <string name="calendars_location_flight">Subaybayan ang flight</string>
     <string name="calendars_preferences_week_numbers">Ipakita ang mga numero ng linggo</string>
     <string name="calendars_poll_interrupted">Hindi natapos ang huling pagkuha</string>
+    <string name="calendars_move_refused">Hindi maililipat nang ganoon ang seryeng ito. Baguhin ang pag-ulit nito sa editor.</string>
 </resources>

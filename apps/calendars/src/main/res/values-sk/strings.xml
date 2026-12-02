@@ -284,4 +284,5 @@
     <string name="calendars_location_flight">Sledovať let</string>
     <string name="calendars_preferences_week_numbers">Zobrazovať čísla týždňov</string>
     <string name="calendars_poll_interrupted">Posledné načítanie sa nedokončilo</string>
+    <string name="calendars_move_refused">Túto sériu nemožno takto presunúť. Zmeňte jej opakovanie v editore.</string>
 </resources>

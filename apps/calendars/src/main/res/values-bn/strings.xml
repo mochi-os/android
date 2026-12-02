@@ -260,4 +260,5 @@
     <string name="calendars_location_flight">ফ্লাইট ট্র্যাক করুন</string>
     <string name="calendars_preferences_week_numbers">সপ্তাহের নম্বর দেখান</string>
     <string name="calendars_poll_interrupted">সর্বশেষ আনা শেষ হয়নি</string>
+    <string name="calendars_move_refused">এই সিরিজটি এভাবে সরানো যাবে না। সম্পাদকে এর পুনরাবৃত্তি পরিবর্তন করুন।</string>
 </resources>
