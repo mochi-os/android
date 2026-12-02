@@ -271,7 +271,7 @@
     <string name="market_refund_reason_not_as_described">ವಿವರಿಸಿದಂತೆ ಇಲ್ಲ</string>
     <string name="market_refund_reason_not_received">ಸಿಗಲಿಲ್ಲ</string>
     <string name="market_refund_reason_other">ಇತರ</string>
-    <string name="market_refund_reason_unauthorised">ಅನುಮತಿಸದ</string>
+    <string name="market_refund_reason_unauthorised">ಪಾವತಿಯನ್ನು ನಾನು ಮಾಡಿಲ್ಲ</string>
     <string name="market_refund_submit">ರಿಫಂಡ್ ರಿಕ್ವೆಸ್ಟ್ ಮಾಡಿ</string>
     <string name="market_refund_title">ರಿಫಂಡ್ ರಿಕ್ವೆಸ್ಟ್ ಮಾಡಿ</string>
     <string name="market_report_dialog_cancel">ರದ್ದುಮಾಡಿ</string>
@@ -340,6 +340,8 @@
     <string name="market_sidebar_subscriptions">ಸಬ್‌ಸ್ಕ್ರಿಪ್ಶನ್‌ಗಳು</string>
     <string name="market_status_active">ಸಕ್ರಿಯ</string>
     <string name="market_status_cancelled">ರದ್ದಾಗಿದೆ</string>
+    <string name="market_status_cancelled_auction">ರದ್ದಾಗಿದೆ</string>
+    <string name="market_status_cancelled_subscription">ರದ್ದಾಗಿದೆ</string>
     <string name="market_status_completed">ಪೂರ್ಣಗೊಂಡಿದೆ</string>
     <string name="market_status_delivered">ತಲುಪಿಸಲಾಗಿದೆ</string>
     <string name="market_status_disputed">ವಿವಾದಿತ</string>
@@ -624,7 +626,7 @@
     <string name="market_messages_report">ಈ ಸಂಭಾಷಣೆಯನ್ನು ರಿಪೋರ್ಟ್ ಮಾಡಿ</string>
     <string name="market_report_conversation_title">ಸಂಭಾಷಣೆಯನ್ನು ರಿಪೋರ್ಟ್ ಮಾಡಿ</string>
     <string name="market_audit_auction_cancelled">ಹರಾಜು ರದ್ದುಗೊಳಿಸಲಾಗಿದೆ</string>
-    <string name="market_dispute_status_open">ತೆರೆಯಿರಿ</string>
+    <string name="market_dispute_status_open">ತೆರೆದಿದೆ</string>
     <string name="market_dispute_status_responded">ಪ್ರತಿಕ್ರಿಯಿಸಲಾಗಿದೆ</string>
     <string name="market_dispute_status_resolved_buyer">ಪರಿಹರಿಸಲಾಗಿದೆ (ಖರೀದಿದಾರ)</string>
     <string name="market_dispute_status_resolved_seller">ಪರಿಹರಿಸಲಾಗಿದೆ (ಮಾರಾಟಗಾರ)</string>
@@ -700,7 +702,7 @@
     <string name="market_editor_asset_too_large">%1$s ತುಂಬಾ ದೊಡ್ಡದಾಗಿದೆ. ಒಂದು ಫೈಲ್ ಗರಿಷ್ಠ %2$s ಆಗಿರಬಹುದು.</string>
     <string name="market_purchase_dispute_withdraw">ವಿವಾದವನ್ನು ಹಿಂಪಡೆಯಿರಿ</string>
     <string name="market_purchase_dispute_withdraw_title">ವಿವಾದವನ್ನು ಹಿಂಪಡೆಯಬೇಕೆ?</string>
-    <string name="market_purchase_dispute_withdraw_body">ಮಾರಾಟಗಾರರಿಗೆ ವಿವಾದ ಮುಚ್ಚಲ್ಪಡುತ್ತದೆ, ಮತ್ತು ಆದೇಶವು ಹಿಂದಿನ ಸ್ಥಿತಿಗೆ ಮರಳುತ್ತದೆ.</string>
+    <string name="market_purchase_dispute_withdraw_body">ವಿವಾದವು ಮಾರಾಟಗಾರರ ಪರವಾಗಿ ಮುಚ್ಚುತ್ತದೆ, ಮತ್ತು ಆದೇಶವು ಹಿಂದಿನ ಸ್ಥಿತಿಗೆ ಮರಳುತ್ತದೆ.</string>
     <string name="market_purchase_dispute_withdrawn">ವಿವಾದವನ್ನು ಹಿಂಪಡೆಯಲಾಗಿದೆ</string>
     <string name="market_subscriptions_action_update_payment">ಪಾವತಿ ವಿಧಾನವನ್ನು ನವೀಕರಿಸಿ</string>
     <string name="market_subscriptions_cancel_past_due_body">ಇದು ನಿಮ್ಮ ಚಂದಾದಾರಿಕೆಯನ್ನು ಈಗಲೇ ರದ್ದುಗೊಳಿಸುತ್ತದೆ. ಅದರ ನವೀಕರಣ ಪಾವತಿ ವಿಫಲವಾಗಿದೆ, ಆದ್ದರಿಂದ ಪ್ರವೇಶ ತಕ್ಷಣವೇ ಕೊನೆಗೊಳ್ಳುತ್ತದೆ.</string>

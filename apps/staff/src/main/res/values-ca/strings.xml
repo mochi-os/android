@@ -221,7 +221,7 @@
     <string name="staff_disputes_reason_not_as_described">No coincideix amb la descripció</string>
     <string name="staff_disputes_reason_not_received">No rebut</string>
     <string name="staff_disputes_reason_other">Altres</string>
-    <string name="staff_disputes_reason_unauthorised">No autoritzat</string>
+    <string name="staff_disputes_reason_unauthorised">Pagament no fet per mi</string>
     <string name="staff_disputes_refund_amount_label">Quantitat del reembors (%1$s)</string>
     <string name="staff_disputes_refund_help">Deixa en blanc per a un reembors total de %1$s. Introdueix una quantitat menor per a un reembors parcial.</string>
     <string name="staff_disputes_refund_must_be_positive">L\'import del reemborsament ha de ser superior a zero</string>

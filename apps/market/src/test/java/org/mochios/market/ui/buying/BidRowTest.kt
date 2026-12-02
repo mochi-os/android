@@ -63,14 +63,14 @@ class BidRowTest {
     @Test
     fun `a bid on a cancelled auction is labelled Cancelled, not Lost`() {
         show(bid(BidStatus.LOST, AuctionStatus.CANCELLED))
-        rule.onNodeWithText(text(R.string.market_status_cancelled)).assertIsDisplayed()
+        rule.onNodeWithText(text(R.string.market_status_cancelled_auction)).assertIsDisplayed()
         rule.onAllNodesWithText(text(R.string.market_bids_tab_lost)).assertCountEquals(0)
     }
 
     @Test
     fun `an earlier bid on a cancelled auction is labelled Cancelled, not Outbid`() {
         show(bid(BidStatus.OUTBID, AuctionStatus.CANCELLED))
-        rule.onNodeWithText(text(R.string.market_status_cancelled)).assertIsDisplayed()
+        rule.onNodeWithText(text(R.string.market_status_cancelled_auction)).assertIsDisplayed()
         rule.onAllNodesWithText(text(R.string.market_bids_tab_outbid)).assertCountEquals(0)
     }
 
@@ -85,7 +85,7 @@ class BidRowTest {
         show(bid(BidStatus.OUTBID, AuctionStatus.ACTIVE))
         rule.onNodeWithText(text(R.string.market_bids_tab_outbid)).assertIsDisplayed()
         rule.onNodeWithText(endsIn(), substring = true).assertIsDisplayed()
-        rule.onAllNodesWithText(text(R.string.market_status_cancelled)).assertCountEquals(0)
+        rule.onAllNodesWithText(text(R.string.market_status_cancelled_auction)).assertCountEquals(0)
     }
 
     @Test

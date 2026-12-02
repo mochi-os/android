@@ -207,7 +207,7 @@
     <string name="staff_disputes_reason_not_as_described">ವಿವರಿಸಿದಂತೆ ಇಲ್ಲ</string>
     <string name="staff_disputes_reason_not_received">ಸಿಗಲಿಲ್ಲ</string>
     <string name="staff_disputes_reason_other">ಇತರ</string>
-    <string name="staff_disputes_reason_unauthorised">ಅನುಮತಿಸದ</string>
+    <string name="staff_disputes_reason_unauthorised">ಪಾವತಿಯನ್ನು ನಾನು ಮಾಡಿಲ್ಲ</string>
     <string name="staff_disputes_refund_must_be_positive">ರಿಫಂಡ್ ಮೊತ್ತ ಶೂನ್ಯಕ್ಕಿಂತ ಹೆಚ್ಚಿರಬೇಕು</string>
     <string name="staff_disputes_resolution_buyer">ಖರೀದಿದಾರರಿಗಾಗಿ ಪರಿಹರಿಸಿ</string>
     <string name="staff_disputes_resolution_label">ಪರಿಹಾರ</string>

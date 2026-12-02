@@ -227,7 +227,7 @@
     <string name="market_refund_reason_not_as_described">Ikkje som skildra</string>
     <string name="market_refund_reason_not_received">Ikkje motteke</string>
     <string name="market_refund_reason_other">Anna</string>
-    <string name="market_refund_reason_unauthorised">Ikkje autorisert</string>
+    <string name="market_refund_reason_unauthorised">Betalinga vart ikkje gjord av meg</string>
     <string name="market_refund_submit">Be om refusjon</string>
     <string name="market_refund_title">Be om refusjon</string>
     <string name="market_report_dialog_cancel">Avbryt</string>
@@ -290,6 +290,8 @@
     <string name="market_sidebar_subscriptions">Abonnement</string>
     <string name="market_status_active">Aktiv</string>
     <string name="market_status_cancelled">Avbroten</string>
+    <string name="market_status_cancelled_auction">Avlyst</string>
+    <string name="market_status_cancelled_subscription">Sagt opp</string>
     <string name="market_status_completed">Fullført</string>
     <string name="market_status_delivered">Levert</string>
     <string name="market_status_disputed">Bestridd</string>
@@ -595,7 +597,7 @@
     <string name="market_audit_review_revealed">Vurdering avslørt</string>
     <string name="market_audit_subscription_activated">Abonnement aktivert</string>
     <string name="market_audit_subscription_cancel_scheduled">Oppseiing planlagd</string>
-    <string name="market_audit_subscription_cancelled">Sagd opp</string>
+    <string name="market_audit_subscription_cancelled">Sagt opp</string>
     <string name="market_audit_subscription_chargeback">Tilbakeføring motteken</string>
     <string name="market_audit_subscription_chargeback_lost">Tilbakeføring teken til fylgje</string>
     <string name="market_audit_subscription_chargeback_won">Tilbakeføring avvist</string>
@@ -626,7 +628,7 @@
     <string name="market_messages_report">Rapporter denne samtalen</string>
     <string name="market_report_conversation_title">Rapporter samtale</string>
     <string name="market_audit_auction_cancelled">Auksjon avlyst</string>
-    <string name="market_dispute_status_open">Opne</string>
+    <string name="market_dispute_status_open">Open</string>
     <string name="market_dispute_status_responded">Svart</string>
     <string name="market_dispute_status_resolved_buyer">Løyst (kjøpar)</string>
     <string name="market_dispute_status_resolved_seller">Løyst (seljar)</string>
@@ -702,7 +704,7 @@
     <string name="market_editor_asset_too_large">Fila %1$s er for stor. Ei fil kan vera på maksimalt %2$s.</string>
     <string name="market_purchase_dispute_withdraw">Trekk tilbake tvist</string>
     <string name="market_purchase_dispute_withdraw_title">Trekkje tilbake tvisten?</string>
-    <string name="market_purchase_dispute_withdraw_body">Tvisten vert lukka for seljaren, og bestillinga går tilbake til slik ho var.</string>
+    <string name="market_purchase_dispute_withdraw_body">Tvisten vert avgjord i favør av seljaren, og bestillinga går tilbake til der ho var.</string>
     <string name="market_purchase_dispute_withdrawn">Tvist trekt tilbake</string>
     <string name="market_subscriptions_action_update_payment">Oppdater betalingsmåte</string>
     <string name="market_subscriptions_cancel_past_due_body">Dette seier opp abonnementet ditt no. Fornyingsbetalinga mislukkast, så tilgangen tek slutt med ein gong.</string>

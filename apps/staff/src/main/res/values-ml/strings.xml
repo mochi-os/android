@@ -207,7 +207,7 @@
     <string name="staff_disputes_reason_not_as_described">വിവരിച്ചതുപോലെയല്ല</string>
     <string name="staff_disputes_reason_not_received">ലഭിച്ചില്ല</string>
     <string name="staff_disputes_reason_other">മറ്റുള്ളവ</string>
-    <string name="staff_disputes_reason_unauthorised">അനുവദിച്ചിട്ടില്ല</string>
+    <string name="staff_disputes_reason_unauthorised">പേയ്മെന്റ് ഞാൻ നടത്തിയതല്ല</string>
     <string name="staff_disputes_refund_must_be_positive">റീഫണ്ട് തുക പൂജ്യത്തേക്കാൾ കൂടുതലായിരിക്കണം</string>
     <string name="staff_disputes_resolution_buyer">വാങ്ങുന്നയാൾക്കായി പരിഹരിക്കുക</string>
     <string name="staff_disputes_resolution_label">പരിഹാരം</string>

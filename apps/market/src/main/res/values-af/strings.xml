@@ -351,7 +351,7 @@
     <string name="market_refund_reason_not_as_described">Nie soos beskryf nie</string>
     <string name="market_refund_reason_not_received">Nie ontvang nie</string>
     <string name="market_refund_reason_other">Ander</string>
-    <string name="market_refund_reason_unauthorised">Nie toegelaat nie</string>
+    <string name="market_refund_reason_unauthorised">Betaling nie deur my gemaak nie</string>
     <string name="market_refund_submit">Versoek terugbetaling</string>
     <string name="market_refund_title">Versoek terugbetaling</string>
     <string name="market_report_dialog_cancel">Kanselleer</string>
@@ -439,6 +439,8 @@
     <string name="market_sidebar_subscriptions">Intekenings</string>
     <string name="market_status_active">Aktief</string>
     <string name="market_status_cancelled">Gekanselleer</string>
+    <string name="market_status_cancelled_auction">Gekanselleer</string>
+    <string name="market_status_cancelled_subscription">Gekanselleer</string>
     <string name="market_status_completed">Voltooi</string>
     <string name="market_status_delivered">Afgelewer</string>
     <string name="market_status_disputed">Betwis</string>
@@ -623,7 +625,7 @@
     <string name="market_messages_report">Rapporteer hierdie gesprek</string>
     <string name="market_report_conversation_title">Rapporteer gesprek</string>
     <string name="market_audit_auction_cancelled">Veiling gekanselleer</string>
-    <string name="market_dispute_status_open">Maak oop</string>
+    <string name="market_dispute_status_open">Oop</string>
     <string name="market_dispute_status_responded">Gereageer</string>
     <string name="market_dispute_status_resolved_buyer">Opgelos (koper)</string>
     <string name="market_dispute_status_resolved_seller">Opgelos (verkoper)</string>
@@ -699,7 +701,7 @@
     <string name="market_editor_asset_too_large">%1$s is te groot. \'n Lêer kan hoogstens %2$s wees.</string>
     <string name="market_purchase_dispute_withdraw">Trek geskil terug</string>
     <string name="market_purchase_dispute_withdraw_title">Trek geskil terug?</string>
-    <string name="market_purchase_dispute_withdraw_body">Die geskil word vir die verkoper gesluit, en die bestelling keer terug na waar dit was.</string>
+    <string name="market_purchase_dispute_withdraw_body">Die dispuut word ten gunste van die verkoper beslis, en die bestelling keer terug na waar dit was.</string>
     <string name="market_purchase_dispute_withdrawn">Geskil teruggetrek</string>
     <string name="market_subscriptions_action_update_payment">Werk betaalmetode by</string>
     <string name="market_subscriptions_cancel_past_due_body">Dit sal jou intekening nou kanselleer. Die hernuwingsbetaling het misluk, so toegang eindig dadelik.</string>

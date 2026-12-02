@@ -234,7 +234,7 @@
     <string name="market_refund_reason_not_as_described">Nezodpovedá popisu</string>
     <string name="market_refund_reason_not_received">Neprijaté</string>
     <string name="market_refund_reason_other">Iné</string>
-    <string name="market_refund_reason_unauthorised">Neoprávnené</string>
+    <string name="market_refund_reason_unauthorised">Platbu som nevykonal ja</string>
     <string name="market_refund_submit">Vyžiadať refundáciu</string>
     <string name="market_refund_title">Vyžiadať refundáciu</string>
     <string name="market_report_dialog_cancel">Zrušiť</string>
@@ -297,6 +297,8 @@
     <string name="market_sidebar_subscriptions">Predplatné</string>
     <string name="market_status_active">Aktívne</string>
     <string name="market_status_cancelled">Zrušená</string>
+    <string name="market_status_cancelled_auction">Zrušená</string>
+    <string name="market_status_cancelled_subscription">Zrušené</string>
     <string name="market_status_completed">Dokončené</string>
     <string name="market_status_delivered">Doručené</string>
     <string name="market_status_disputed">Sporné</string>
@@ -626,7 +628,7 @@
     <string name="market_messages_report">Nahlásiť túto konverzáciu</string>
     <string name="market_report_conversation_title">Nahlásiť konverzáciu</string>
     <string name="market_audit_auction_cancelled">Aukcia zrušená</string>
-    <string name="market_dispute_status_open">Otvoriť</string>
+    <string name="market_dispute_status_open">Otvorené</string>
     <string name="market_dispute_status_responded">Zodpovedané</string>
     <string name="market_dispute_status_resolved_buyer">Vyriešené (kupujúci)</string>
     <string name="market_dispute_status_resolved_seller">Vyriešené (predajca)</string>
@@ -707,7 +709,7 @@
     <string name="market_editor_asset_too_large">Súbor %1$s je príliš veľký. Súbor môže mať najviac %2$s.</string>
     <string name="market_purchase_dispute_withdraw">Stiahnuť spor</string>
     <string name="market_purchase_dispute_withdraw_title">Stiahnuť spor?</string>
-    <string name="market_purchase_dispute_withdraw_body">Spor sa pre predajcu uzavrie a objednávka sa vráti do predchádzajúceho stavu.</string>
+    <string name="market_purchase_dispute_withdraw_body">Spor sa rozhodne v prospech predajcu a objednávka sa vráti do predchádzajúceho stavu.</string>
     <string name="market_purchase_dispute_withdrawn">Spor stiahnutý</string>
     <string name="market_subscriptions_action_update_payment">Aktualizovať spôsob platby</string>
     <string name="market_subscriptions_cancel_past_due_body">Týmto sa vaše predplatné zruší okamžite. Platba za obnovenie zlyhala, takže prístup končí hneď.</string>

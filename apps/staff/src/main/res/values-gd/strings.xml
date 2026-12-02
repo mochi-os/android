@@ -213,7 +213,7 @@
     <string name="staff_disputes_reason_not_as_described">Chan ann mar a chaidh innse</string>
     <string name="staff_disputes_reason_not_received">Cha deach fhaighinn</string>
     <string name="staff_disputes_reason_other">Eile</string>
-    <string name="staff_disputes_reason_unauthorised">Gun chead</string>
+    <string name="staff_disputes_reason_unauthorised">Cha mhise a rinn am pàigheadh</string>
     <string name="staff_disputes_refund_must_be_positive">Feumaidh suim an ath-dhìolaidh a bhith nas motha na neoini</string>
     <string name="staff_disputes_resolution_buyer">Fuasgail airson a\' cheannaiche</string>
     <string name="staff_disputes_resolution_label">Fuasgladh</string>

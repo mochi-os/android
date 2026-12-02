@@ -234,7 +234,7 @@
     <string name="market_refund_reason_not_as_described">Neatitinka aprašymo</string>
     <string name="market_refund_reason_not_received">Negauta</string>
     <string name="market_refund_reason_other">Kita</string>
-    <string name="market_refund_reason_unauthorised">Neautorizuota</string>
+    <string name="market_refund_reason_unauthorised">Mokėjimo atlikau ne aš</string>
     <string name="market_refund_submit">Prašyti grąžinti</string>
     <string name="market_refund_title">Prašyti grąžinti</string>
     <string name="market_report_dialog_cancel">Atšaukti</string>
@@ -297,6 +297,8 @@
     <string name="market_sidebar_subscriptions">Prenumeratos</string>
     <string name="market_status_active">Aktyvus</string>
     <string name="market_status_cancelled">Atšauktas</string>
+    <string name="market_status_cancelled_auction">Atšauktas</string>
+    <string name="market_status_cancelled_subscription">Atšaukta</string>
     <string name="market_status_completed">Baigta</string>
     <string name="market_status_delivered">Pristatyta</string>
     <string name="market_status_disputed">Ginčijama</string>
@@ -626,7 +628,7 @@
     <string name="market_messages_report">Pranešti apie šį pokalbį</string>
     <string name="market_report_conversation_title">Pranešti apie pokalbį</string>
     <string name="market_audit_auction_cancelled">Aukcionas atšauktas</string>
-    <string name="market_dispute_status_open">Atidaryti</string>
+    <string name="market_dispute_status_open">Atvira</string>
     <string name="market_dispute_status_responded">Atsakyta</string>
     <string name="market_dispute_status_resolved_buyer">Išspręsta (pirkėjo naudai)</string>
     <string name="market_dispute_status_resolved_seller">Išspręsta (pardavėjo naudai)</string>
@@ -707,7 +709,7 @@
     <string name="market_editor_asset_too_large">Failas %1$s per didelis. Didžiausias leistinas failo dydis – %2$s.</string>
     <string name="market_purchase_dispute_withdraw">Atsiimti ginčą</string>
     <string name="market_purchase_dispute_withdraw_title">Atsiimti ginčą?</string>
-    <string name="market_purchase_dispute_withdraw_body">Ginčas pardavėjui uždaromas, o užsakymas grįžta į ankstesnę būseną.</string>
+    <string name="market_purchase_dispute_withdraw_body">Ginčas išsprendžiamas pardavėjo naudai, o užsakymas grįžta į ankstesnę būseną.</string>
     <string name="market_purchase_dispute_withdrawn">Ginčas atsiimtas</string>
     <string name="market_subscriptions_action_update_payment">Atnaujinti mokėjimo būdą</string>
     <string name="market_subscriptions_cancel_past_due_body">Tai dabar atšauks jūsų prenumeratą. Jos atnaujinimo mokėjimas nepavyko, todėl prieiga nutrūksta iškart.</string>

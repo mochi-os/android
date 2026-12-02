@@ -221,7 +221,7 @@
     <string name="staff_disputes_reason_not_as_described">Ní mar a tuairiscíodh</string>
     <string name="staff_disputes_reason_not_received">Gan fáil</string>
     <string name="staff_disputes_reason_other">Eile</string>
-    <string name="staff_disputes_reason_unauthorised">Gan údarú</string>
+    <string name="staff_disputes_reason_unauthorised">Ní mise a rinne an íocaíocht</string>
     <string name="staff_disputes_refund_amount_label">Méid aisíocaíochta (%1$s)</string>
     <string name="staff_disputes_refund_help">Fág folamh le haghaidh aisíocaíocht iomlán de %1$s. Cuir isteach méid níos lú le haghaidh aisíocaíocht pháirteach.</string>
     <string name="staff_disputes_refund_must_be_positive">Caithfidh méid na haisíocaíochta a bheith níos mó ná nialas</string>

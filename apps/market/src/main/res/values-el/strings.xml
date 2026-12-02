@@ -234,7 +234,7 @@
     <string name="market_refund_reason_not_as_described">Δεν είναι όπως περιγράφεται</string>
     <string name="market_refund_reason_not_received">Δεν παραλήφθηκε</string>
     <string name="market_refund_reason_other">Άλλο</string>
-    <string name="market_refund_reason_unauthorised">Μη εξουσιοδοτημένο</string>
+    <string name="market_refund_reason_unauthorised">Η πληρωμή δεν έγινε από εμένα</string>
     <string name="market_refund_submit">Αίτημα επιστροφής χρημάτων</string>
     <string name="market_refund_title">Αίτημα επιστροφής χρημάτων</string>
     <string name="market_report_dialog_cancel">Ακύρωση</string>
@@ -297,6 +297,8 @@
     <string name="market_sidebar_subscriptions">Συνδρομές</string>
     <string name="market_status_active">Ενεργό</string>
     <string name="market_status_cancelled">Ακυρώθηκε</string>
+    <string name="market_status_cancelled_auction">Ακυρώθηκε</string>
+    <string name="market_status_cancelled_subscription">Ακυρώθηκε</string>
     <string name="market_status_completed">Ολοκληρώθηκε</string>
     <string name="market_status_delivered">Παραδόθηκε</string>
     <string name="market_status_disputed">Αμφισβητήθηκε</string>
@@ -626,7 +628,7 @@
     <string name="market_messages_report">Αναφορά αυτής της συνομιλίας</string>
     <string name="market_report_conversation_title">Αναφορά συνομιλίας</string>
     <string name="market_audit_auction_cancelled">Η δημοπρασία ακυρώθηκε</string>
-    <string name="market_dispute_status_open">Άνοιγμα</string>
+    <string name="market_dispute_status_open">Ανοιχτό</string>
     <string name="market_dispute_status_responded">Απαντήθηκε</string>
     <string name="market_dispute_status_resolved_buyer">Επιλύθηκε (αγοραστής)</string>
     <string name="market_dispute_status_resolved_seller">Επιλύθηκε (πωλητής)</string>
@@ -702,7 +704,7 @@
     <string name="market_editor_asset_too_large">Το %1$s είναι πολύ μεγάλο. Ένα αρχείο μπορεί να είναι έως %2$s.</string>
     <string name="market_purchase_dispute_withdraw">Απόσυρση διαφοράς</string>
     <string name="market_purchase_dispute_withdraw_title">Απόσυρση διαφοράς;</string>
-    <string name="market_purchase_dispute_withdraw_body">Η διαφορά κλείνει για τον πωλητή και η παραγγελία επιστρέφει εκεί που ήταν.</string>
+    <string name="market_purchase_dispute_withdraw_body">Η αμφισβήτηση κλείνει υπέρ του πωλητή και η παραγγελία επιστρέφει στην προηγούμενη κατάστασή της.</string>
     <string name="market_purchase_dispute_withdrawn">Η διαφορά αποσύρθηκε</string>
     <string name="market_subscriptions_action_update_payment">Ενημέρωση τρόπου πληρωμής</string>
     <string name="market_subscriptions_cancel_past_due_body">Αυτό θα ακυρώσει τη συνδρομή σας τώρα. Η πληρωμή ανανέωσης απέτυχε, οπότε η πρόσβαση λήγει αμέσως.</string>

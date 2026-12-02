@@ -234,7 +234,7 @@
     <string name="market_refund_reason_not_as_described">Không đúng mô tả</string>
     <string name="market_refund_reason_not_received">Chưa nhận được</string>
     <string name="market_refund_reason_other">Khác</string>
-    <string name="market_refund_reason_unauthorised">Không được phép</string>
+    <string name="market_refund_reason_unauthorised">Thanh toán không phải do tôi thực hiện</string>
     <string name="market_refund_submit">Yêu cầu hoàn tiền</string>
     <string name="market_refund_title">Yêu cầu hoàn tiền</string>
     <string name="market_report_dialog_cancel">Hủy</string>
@@ -297,6 +297,8 @@
     <string name="market_sidebar_subscriptions">Các gói đăng ký</string>
     <string name="market_status_active">Đang hoạt động</string>
     <string name="market_status_cancelled">Đã hủy</string>
+    <string name="market_status_cancelled_auction">Đã hủy</string>
+    <string name="market_status_cancelled_subscription">Đã hủy</string>
     <string name="market_status_completed">Hoàn tất</string>
     <string name="market_status_delivered">Đã giao</string>
     <string name="market_status_disputed">Đang tranh chấp</string>
@@ -626,7 +628,7 @@
     <string name="market_messages_report">Báo cáo cuộc trò chuyện này</string>
     <string name="market_report_conversation_title">Báo cáo cuộc trò chuyện</string>
     <string name="market_audit_auction_cancelled">Phiên đấu giá đã hủy</string>
-    <string name="market_dispute_status_open">Mở</string>
+    <string name="market_dispute_status_open">Đang mở</string>
     <string name="market_dispute_status_responded">Đã phản hồi</string>
     <string name="market_dispute_status_resolved_buyer">Đã giải quyết (người mua)</string>
     <string name="market_dispute_status_resolved_seller">Đã giải quyết (người bán)</string>
@@ -697,7 +699,7 @@
     <string name="market_editor_asset_too_large">%1$s quá lớn. Mỗi tệp tối đa %2$s.</string>
     <string name="market_purchase_dispute_withdraw">Rút lại tranh chấp</string>
     <string name="market_purchase_dispute_withdraw_title">Rút lại tranh chấp?</string>
-    <string name="market_purchase_dispute_withdraw_body">Tranh chấp sẽ được đóng với người bán, và đơn hàng trở lại trạng thái trước đó.</string>
+    <string name="market_purchase_dispute_withdraw_body">Tranh chấp được giải quyết có lợi cho người bán và đơn hàng trở về trạng thái trước đó.</string>
     <string name="market_purchase_dispute_withdrawn">Đã rút lại tranh chấp</string>
     <string name="market_subscriptions_action_update_payment">Cập nhật phương thức thanh toán</string>
     <string name="market_subscriptions_cancel_past_due_body">Thao tác này sẽ hủy đăng ký của bạn ngay bây giờ. Khoản thanh toán gia hạn đã thất bại, nên quyền truy cập kết thúc ngay lập tức.</string>

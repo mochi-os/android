@@ -36,10 +36,6 @@
 
     <string name="staff_accounts_verification_level">N%1$s</string>
     <string name="staff_audit_action_auction_bid_placed">Oferta realizada</string>
-    <string name="staff_categories_delete_desc">¿Eliminar “%1$s”? Esta acción no se puede deshacer.</string>
-    <string name="staff_disputes_meta_chargeback_fee_kept">retenido por Stripe</string>
-    <string name="staff_disputes_meta_chargeback_fee_partial">%1$s reembolsado</string>
-    <string name="staff_disputes_meta_chargeback_fee_refunded">reembolsado</string>
     <string name="staff_team_added_by_label">Agregado por:</string>
     <string name="staff_team_dialog_search_placeholder">Buscá por nombre, huella o ID</string>
     <string name="staff_accounts_cancel">Cancelá</string>

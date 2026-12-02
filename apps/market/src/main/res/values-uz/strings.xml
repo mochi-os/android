@@ -271,7 +271,7 @@
     <string name="market_refund_reason_not_as_described">Tavsifga mos kelmaydi</string>
     <string name="market_refund_reason_not_received">Qabul qilinmadi</string>
     <string name="market_refund_reason_other">Boshqa</string>
-    <string name="market_refund_reason_unauthorised">Ruxsatsiz</string>
+    <string name="market_refund_reason_unauthorised">Toʻlovni men qilmaganman</string>
     <string name="market_refund_submit">Pulni qaytarishni soʻrash</string>
     <string name="market_refund_title">Pulni qaytarishni soʻrash</string>
     <string name="market_report_dialog_cancel">Bekor qilish</string>
@@ -340,6 +340,8 @@
     <string name="market_sidebar_subscriptions">Obunalar</string>
     <string name="market_status_active">Faol</string>
     <string name="market_status_cancelled">Bekor qilindi</string>
+    <string name="market_status_cancelled_auction">Bekor qilindi</string>
+    <string name="market_status_cancelled_subscription">Bekor qilindi</string>
     <string name="market_status_completed">Yakunlandi</string>
     <string name="market_status_delivered">Yetkazildi</string>
     <string name="market_status_disputed">Bahslashilgan</string>
@@ -624,7 +626,7 @@
     <string name="market_messages_report">Bu suhbat haqida xabar berish</string>
     <string name="market_report_conversation_title">Suhbat haqida xabar berish</string>
     <string name="market_audit_auction_cancelled">Auksion bekor qilindi</string>
-    <string name="market_dispute_status_open">Ochish</string>
+    <string name="market_dispute_status_open">Ochiq</string>
     <string name="market_dispute_status_responded">Javob berildi</string>
     <string name="market_dispute_status_resolved_buyer">Hal qilindi (xaridor)</string>
     <string name="market_dispute_status_resolved_seller">Hal qilindi (sotuvchi)</string>
@@ -700,7 +702,7 @@
     <string name="market_editor_asset_too_large">%1$s juda katta. Fayl hajmi koʻpi bilan %2$s boʻlishi mumkin.</string>
     <string name="market_purchase_dispute_withdraw">Nizoni qaytarib olish</string>
     <string name="market_purchase_dispute_withdraw_title">Nizo qaytarib olinsinmi?</string>
-    <string name="market_purchase_dispute_withdraw_body">Nizo sotuvchi uchun yopiladi va buyurtma avvalgi holatiga qaytadi.</string>
+    <string name="market_purchase_dispute_withdraw_body">Nizo sotuvchi foydasiga hal qilinadi va buyurtma avvalgi holatiga qaytadi.</string>
     <string name="market_purchase_dispute_withdrawn">Nizo qaytarib olindi</string>
     <string name="market_subscriptions_action_update_payment">Toʻlov usulini yangilash</string>
     <string name="market_subscriptions_cancel_past_due_body">Bu obunangizni hozir bekor qiladi. Uning yangilash toʻlovi amalga oshmadi, shuning uchun kirish huquqi darhol tugaydi.</string>

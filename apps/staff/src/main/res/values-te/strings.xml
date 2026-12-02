@@ -207,7 +207,7 @@
     <string name="staff_disputes_reason_not_as_described">వర్ణించినట్లు లేదు</string>
     <string name="staff_disputes_reason_not_received">అందలేదు</string>
     <string name="staff_disputes_reason_other">ఇతర</string>
-    <string name="staff_disputes_reason_unauthorised">అనుమతి లేదు</string>
+    <string name="staff_disputes_reason_unauthorised">చెల్లింపు నేను చేయలేదు</string>
     <string name="staff_disputes_refund_must_be_positive">రీఫండ్ మొత్తం సున్నా కంటే ఎక్కువగా ఉండాలి</string>
     <string name="staff_disputes_resolution_buyer">కొనుగోలుదారు కోసం పరిష్కరించండి</string>
     <string name="staff_disputes_resolution_label">పరిష్కారం</string>

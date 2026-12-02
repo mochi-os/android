@@ -205,7 +205,7 @@
     <string name="staff_disputes_reason_not_as_described">वर्णन के मुताबिक नइखे</string>
     <string name="staff_disputes_reason_not_received">नइखे मिलल</string>
     <string name="staff_disputes_reason_other">दोसर</string>
-    <string name="staff_disputes_reason_unauthorised">अनधिकृत</string>
+    <string name="staff_disputes_reason_unauthorised">भुगतान हम ना कइनी</string>
     <string name="staff_disputes_refund_must_be_positive">रिफंड राशि शून्य से अधिक होखे के चाहीं</string>
     <string name="staff_disputes_resolution_buyer">खरीदार खातिर सुलझाईं</string>
     <string name="staff_disputes_resolution_label">समाधान</string>

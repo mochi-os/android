@@ -135,8 +135,9 @@ class PurchaseDetailViewModel @Inject constructor(
     }
 
     /**
-     * Withdraw the buyer's own dispute: it closes for the seller and the order
-     * goes back where the dispute found it, so the order is read again.
+     * Withdraw the buyer's own dispute: it is resolved in the seller's favour
+     * and the order goes back where the dispute found it, so the order is read
+     * again.
      */
     fun withdrawDispute() {
         val dispute = _uiState.value.detail?.dispute ?: return

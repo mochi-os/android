@@ -234,7 +234,7 @@
     <string name="market_refund_reason_not_as_described">Чӣ хеле ки тавсиф шудааст нест</string>
     <string name="market_refund_reason_not_received">Қабул нашудааст</string>
     <string name="market_refund_reason_other">Дигар</string>
-    <string name="market_refund_reason_unauthorised">Иҷозат дода нашуд</string>
+    <string name="market_refund_reason_unauthorised">Пардохтро ман накардаам</string>
     <string name="market_refund_submit">Дархости бозгардонӣ</string>
     <string name="market_refund_title">Дархости бозгардонӣ</string>
     <string name="market_report_dialog_cancel">Бекор кардан</string>
@@ -297,6 +297,8 @@
     <string name="market_sidebar_subscriptions">Обунаҳо</string>
     <string name="market_status_active">Фаъол</string>
     <string name="market_status_cancelled">Бекор карда шуд</string>
+    <string name="market_status_cancelled_auction">Бекор карда шуд</string>
+    <string name="market_status_cancelled_subscription">Бекор карда шуд</string>
     <string name="market_status_completed">Анҷомшуда</string>
     <string name="market_status_delivered">Расонида шуд</string>
     <string name="market_status_disputed">Баҳсшуда</string>
@@ -624,7 +626,7 @@
     <string name="market_messages_report">Гузориш дар бораи ин сӯҳбат</string>
     <string name="market_report_conversation_title">Гузориш дар бораи сӯҳбат</string>
     <string name="market_audit_auction_cancelled">Музояда бекор карда шуд</string>
-    <string name="market_dispute_status_open">Кушодан</string>
+    <string name="market_dispute_status_open">Кушода</string>
     <string name="market_dispute_status_responded">Ҷавоб дода шуд</string>
     <string name="market_dispute_status_resolved_buyer">Ҳалшуда (харидор)</string>
     <string name="market_dispute_status_resolved_seller">Ҳалшуда (фурӯшанда)</string>
@@ -695,7 +697,7 @@
     <string name="market_editor_asset_too_large">%1$s хеле калон аст. Андозаи файл бояд на зиёда аз %2$s бошад.</string>
     <string name="market_purchase_dispute_withdraw">Бозпас гирифтани баҳс</string>
     <string name="market_purchase_dispute_withdraw_title">Баҳсро бозпас мегиред?</string>
-    <string name="market_purchase_dispute_withdraw_body">Баҳс барои фурӯшанда баста мешавад ва фармоиш ба ҳолати қаблиаш бармегардад.</string>
+    <string name="market_purchase_dispute_withdraw_body">Баҳс ба фоидаи фурӯшанда ҳал мешавад ва фармоиш ба ҳолати қаблӣ бармегардад.</string>
     <string name="market_purchase_dispute_withdrawn">Баҳс бозпас гирифта шуд</string>
     <string name="market_subscriptions_action_update_payment">Навсозии усули пардохт</string>
     <string name="market_subscriptions_cancel_past_due_body">Ин обунаи шуморо ҳозир бекор мекунад. Пардохти тамдиди он ноком шуд, бинобар ин дастрасӣ дарҳол қатъ мешавад.</string>

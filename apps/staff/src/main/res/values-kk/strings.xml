@@ -221,7 +221,7 @@
     <string name="staff_disputes_reason_not_as_described">Сипаттамаға сәйкес келмеді</string>
     <string name="staff_disputes_reason_not_received">Алынбады</string>
     <string name="staff_disputes_reason_other">Басқа</string>
-    <string name="staff_disputes_reason_unauthorised">Рұқсат етілмеген</string>
+    <string name="staff_disputes_reason_unauthorised">Төлемді мен жасаған жоқпын</string>
     <string name="staff_disputes_refund_amount_label">Қайтару сомасы (%1$s)</string>
     <string name="staff_disputes_refund_help">Толық %1$s қайтару үшін бос қалдырыңыз. Жартылай қайтару үшін кіші соманы енгізіңіз.</string>
     <string name="staff_disputes_refund_must_be_positive">Қайтару сомасы нөлден үлкен болуы керек</string>

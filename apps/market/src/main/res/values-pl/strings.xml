@@ -234,7 +234,7 @@
     <string name="market_refund_reason_not_as_described">Niezgodne z opisem</string>
     <string name="market_refund_reason_not_received">Nie otrzymano</string>
     <string name="market_refund_reason_other">Inne</string>
-    <string name="market_refund_reason_unauthorised">Nieuprawnione</string>
+    <string name="market_refund_reason_unauthorised">Płatność nie została dokonana przeze mnie</string>
     <string name="market_refund_submit">Poproś o zwrot</string>
     <string name="market_refund_title">Poproś o zwrot</string>
     <string name="market_report_dialog_cancel">Anuluj</string>
@@ -297,6 +297,8 @@
     <string name="market_sidebar_subscriptions">Subskrypcje</string>
     <string name="market_status_active">Aktywne</string>
     <string name="market_status_cancelled">Anulowane</string>
+    <string name="market_status_cancelled_auction">Anulowana</string>
+    <string name="market_status_cancelled_subscription">Anulowana</string>
     <string name="market_status_completed">Zakończone</string>
     <string name="market_status_delivered">Dostarczone</string>
     <string name="market_status_disputed">Sporne</string>
@@ -628,7 +630,7 @@
     <string name="market_messages_report">Zgłoś tę rozmowę</string>
     <string name="market_report_conversation_title">Zgłoś rozmowę</string>
     <string name="market_audit_auction_cancelled">Aukcja anulowana</string>
-    <string name="market_dispute_status_open">Otwórz</string>
+    <string name="market_dispute_status_open">Otwarte</string>
     <string name="market_dispute_status_responded">Odpowiedziano</string>
     <string name="market_dispute_status_resolved_buyer">Rozwiązane (kupujący)</string>
     <string name="market_dispute_status_resolved_seller">Rozwiązane (sprzedający)</string>
@@ -714,7 +716,7 @@
     <string name="market_editor_asset_too_large">%1$s jest za duży. Plik może mieć maksymalnie %2$s.</string>
     <string name="market_purchase_dispute_withdraw">Wycofaj spór</string>
     <string name="market_purchase_dispute_withdraw_title">Wycofać spór?</string>
-    <string name="market_purchase_dispute_withdraw_body">Spór zostanie zamknięty dla sprzedawcy, a zamówienie wróci do poprzedniego stanu.</string>
+    <string name="market_purchase_dispute_withdraw_body">Spór zostaje rozstrzygnięty na korzyść sprzedającego, a zamówienie wraca do poprzedniego stanu.</string>
     <string name="market_purchase_dispute_withdrawn">Spór wycofany</string>
     <string name="market_subscriptions_action_update_payment">Zaktualizuj metodę płatności</string>
     <string name="market_subscriptions_cancel_past_due_body">Spowoduje to natychmiastowe anulowanie subskrypcji. Płatność za odnowienie nie powiodła się, więc dostęp kończy się od razu.</string>

@@ -221,7 +221,7 @@
     <string name="staff_disputes_reason_not_as_described">Si kama ilivyoelezwa</string>
     <string name="staff_disputes_reason_not_received">Haijapokelewa</string>
     <string name="staff_disputes_reason_other">Nyingine</string>
-    <string name="staff_disputes_reason_unauthorised">Hairuhusiwi</string>
+    <string name="staff_disputes_reason_unauthorised">Malipo hayakufanywa na mimi</string>
     <string name="staff_disputes_refund_amount_label">Kiasi cha kurudisha (%1$s)</string>
     <string name="staff_disputes_refund_help">Acha tupu kwa marejesho kamili ya %1$s. Ingiza kiasi kidogo zaidi kwa marejesho sehemu.</string>
     <string name="staff_disputes_refund_must_be_positive">Kiasi cha marejesho lazima kiwe kubwa kuliko sifuri</string>

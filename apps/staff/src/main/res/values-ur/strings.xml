@@ -221,7 +221,7 @@
     <string name="staff_disputes_reason_not_as_described">بیان کے مطابق نہیں</string>
     <string name="staff_disputes_reason_not_received">موصول نہیں ہوا</string>
     <string name="staff_disputes_reason_other">دیگر</string>
-    <string name="staff_disputes_reason_unauthorised">غیر مجاز</string>
+    <string name="staff_disputes_reason_unauthorised">ادائیگی میں نے نہیں کی</string>
     <string name="staff_disputes_refund_amount_label">رقم کی واپسی (%1$s)</string>
     <string name="staff_disputes_refund_help">%1$s کی مکمل واپسی کے لیے خالی چھوڑیں۔ جزوی واپسی کے لیے کم رقم درج کریں۔</string>
     <string name="staff_disputes_refund_must_be_positive">ریفنڈ کی رقم صفر سے زیادہ ہونی چاہیے</string>

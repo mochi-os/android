@@ -38,7 +38,6 @@
     <string name="market_purchase_review_your_review">Uw review</string>
     <string name="market_refund_body">Geef een reden op voor uw terugbetalingsverzoek.</string>
     <string name="market_refund_reason_other">Andere</string>
-    <string name="market_refund_reason_unauthorised">Betaling niet door mij gedaan</string>
     <string name="market_report_dialog_submit">Indienen</string>
     <string name="market_report_dialog_success">Rapport ingediend</string>
     <string name="market_report_dialog_title">Advertentie rapporteren</string>

@@ -271,7 +271,7 @@
     <string name="market_refund_reason_not_as_described">Beýan edilişi ýaly däl</string>
     <string name="market_refund_reason_not_received">Alynmadyk</string>
     <string name="market_refund_reason_other">Beýleki</string>
-    <string name="market_refund_reason_unauthorised">Rugsatsyz</string>
+    <string name="market_refund_reason_unauthorised">Tölegi men etmedim</string>
     <string name="market_refund_submit">Yzyna gaýtaryş haýyşy</string>
     <string name="market_refund_title">Yzyna gaýtaryş haýyşy</string>
     <string name="market_report_dialog_cancel">Ýatyrmak</string>
@@ -340,6 +340,8 @@
     <string name="market_sidebar_subscriptions">Abunalar</string>
     <string name="market_status_active">Aktiw</string>
     <string name="market_status_cancelled">Ýatyryldy</string>
+    <string name="market_status_cancelled_auction">Ýatyryldy</string>
+    <string name="market_status_cancelled_subscription">Ýatyryldy</string>
     <string name="market_status_completed">Tamamlandy</string>
     <string name="market_status_delivered">Eltirildi</string>
     <string name="market_status_disputed">Jedelli</string>
@@ -624,7 +626,7 @@
     <string name="market_messages_report">Bu söhbete şikaýat et</string>
     <string name="market_report_conversation_title">Söhbete şikaýat et</string>
     <string name="market_audit_auction_cancelled">Auksion ýatyryldy</string>
-    <string name="market_dispute_status_open">Aç</string>
+    <string name="market_dispute_status_open">Açyk</string>
     <string name="market_dispute_status_responded">Jogap berdi</string>
     <string name="market_dispute_status_resolved_buyer">Çözüldi (alyjy)</string>
     <string name="market_dispute_status_resolved_seller">Çözüldi (satyjy)</string>
@@ -700,7 +702,7 @@
     <string name="market_editor_asset_too_large">%1$s gaty uly. Bir faýl iň köp %2$s bolup biler.</string>
     <string name="market_purchase_dispute_withdraw">Jedeli yzyna almak</string>
     <string name="market_purchase_dispute_withdraw_title">Jedeli yzyna almalymy?</string>
-    <string name="market_purchase_dispute_withdraw_body">Jedel satyjy üçin ýapylýar we sargyt öňki ýagdaýyna gaýdýar.</string>
+    <string name="market_purchase_dispute_withdraw_body">Jedel satyjynyň peýdasyna çözülýär we sargyt öňki ýagdaýyna gaýdýar.</string>
     <string name="market_purchase_dispute_withdrawn">Jedel yzyna alyndy</string>
     <string name="market_subscriptions_action_update_payment">Töleg usulyny täzelemek</string>
     <string name="market_subscriptions_cancel_past_due_body">Bu abunaňy häzir ýatyrar. Onuň täzeleme tölegi şowsuz boldy, şonuň üçin elýeterlilik derrew gutarýar.</string>

@@ -7,21 +7,5 @@
     <string name="staff_reports_action_taken_toast">Massnahme zur Meldung ergriffen</string>
     <string name="staff_reports_close">Schliessen</string>
     <string name="staff_reports_dialog_title_action">Massnahme zu Meldung ergreifen</string>
-    <string name="staff_accounts_submitting">Wird übermittelt…</string>
-    <string name="staff_appeals_reason_label">Begründung des Einspruchs des Verkäufers</string>
-    <string name="staff_appeals_submitting">Wird übermittelt…</string>
-    <string name="staff_audit_empty">Kein Verlauf vorhanden</string>
     <string name="staff_categories_delete_desc">«%1$s» löschen? Dies kann nicht rückgängig gemacht werden.</string>
-    <string name="staff_categories_dialog_creating">Wird erstellt…</string>
-    <string name="staff_disputes_meta_buyer_details">Daten des Käufers</string>
-    <string name="staff_disputes_meta_chargeback_fee_partial">%1$s zurückerstattet</string>
-    <string name="staff_disputes_meta_chargeback_fee_refunded">zurückerstattet</string>
-    <string name="staff_disputes_reason_unauthorised">Zahlung nicht von mir getätigt</string>
-    <string name="staff_disputes_refund_help">Leer lassen für eine vollständige Rückerstattung von %1$s. Geben Sie einen kleineren Betrag für eine teilweise Rückerstattung ein.</string>
-    <string name="staff_disputes_stripe_customer_initiated">Vom Kunden initiiert</string>
-    <string name="staff_disputes_stripe_duplicate">Doppelte Belastung</string>
-    <string name="staff_disputes_stripe_insufficient_funds">Unzureichende Mittel</string>
-    <string name="staff_disputes_stripe_unrecognized">Unbekannte Belastung</string>
-    <string name="staff_listings_seller_verified">Verifizierte Verkäuferin / verifizierter Verkäufer</string>
-    <string name="staff_listings_submitting">Wird übermittelt…</string>
-    <string name="staff_moderation_filter_clear">Filter löschen</string></resources>
+</resources>

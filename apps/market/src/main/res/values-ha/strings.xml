@@ -282,7 +282,7 @@
     <string name="market_refund_reason_not_as_described">Ba kamar yadda aka bayyana ba</string>
     <string name="market_refund_reason_not_received">Ba a karɓa ba</string>
     <string name="market_refund_reason_other">Sauran</string>
-    <string name="market_refund_reason_unauthorised">Ba a ba da izini ba</string>
+    <string name="market_refund_reason_unauthorised">Ba ni na yi biyan kuɗin ba</string>
     <string name="market_refund_submit">Buƙaci refund</string>
     <string name="market_refund_title">Buƙaci refund</string>
     <string name="market_report_dialog_cancel">Soke</string>
@@ -351,6 +351,8 @@
     <string name="market_sidebar_subscriptions">Rajistoci</string>
     <string name="market_status_active">Aiki</string>
     <string name="market_status_cancelled">An soke</string>
+    <string name="market_status_cancelled_auction">An soke</string>
+    <string name="market_status_cancelled_subscription">An soke</string>
     <string name="market_status_completed">An kammala</string>
     <string name="market_status_delivered">An kawo</string>
     <string name="market_status_disputed">An yi gardama</string>
@@ -624,7 +626,7 @@
     <string name="market_messages_report">Bayar da rahoton wannan tattaunawa</string>
     <string name="market_report_conversation_title">Bayar da rahoton tattaunawa</string>
     <string name="market_audit_auction_cancelled">An soke gwanjon</string>
-    <string name="market_dispute_status_open">Buɗe</string>
+    <string name="market_dispute_status_open">A buɗe</string>
     <string name="market_dispute_status_responded">An amsa</string>
     <string name="market_dispute_status_resolved_buyer">An warware (mai siye)</string>
     <string name="market_dispute_status_resolved_seller">An warware (mai sayarwa)</string>
@@ -700,7 +702,7 @@
     <string name="market_editor_asset_too_large">%1$s ya yi girma sosai. Iyakar girman fayil shine %2$s.</string>
     <string name="market_purchase_dispute_withdraw">Janye rikici</string>
     <string name="market_purchase_dispute_withdraw_title">Janye rikici?</string>
-    <string name="market_purchase_dispute_withdraw_body">Rikicin zai rufe ga mai sayarwa, kuma odar za ta koma yadda take a da.</string>
+    <string name="market_purchase_dispute_withdraw_body">An warware gardamar don amfanin mai sayarwa, kuma odar ta koma inda take a da.</string>
     <string name="market_purchase_dispute_withdrawn">An janye rikici</string>
     <string name="market_subscriptions_action_update_payment">Sabunta hanyar biyan kuɗi</string>
     <string name="market_subscriptions_cancel_past_due_body">Wannan zai soke biyan kuɗinka yanzu. Biyan sabuntawa ya kasa, don haka damar shiga ta ƙare nan take.</string>

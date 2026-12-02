@@ -271,7 +271,7 @@
     <string name="market_refund_reason_not_as_described">ဖော်ပြထားသည်နှင့် မတူ</string>
     <string name="market_refund_reason_not_received">မရရှိပါ</string>
     <string name="market_refund_reason_other">အခြား</string>
-    <string name="market_refund_reason_unauthorised">ခွင့်ပြုမထား</string>
+    <string name="market_refund_reason_unauthorised">ငွေပေးချေမှုကို ကျွန်ုပ် မပြုလုပ်ခဲ့ပါ</string>
     <string name="market_refund_submit">ပြန်အမ်း တောင်းခံ</string>
     <string name="market_refund_title">ပြန်အမ်း တောင်းခံ</string>
     <string name="market_report_dialog_cancel">မလုပ်တော့ပါ</string>
@@ -340,6 +340,8 @@
     <string name="market_sidebar_subscriptions">စာရင်းသွင်းမှုများ</string>
     <string name="market_status_active">လက်ရှိ</string>
     <string name="market_status_cancelled">ဖျက်သိမ်းပြီး</string>
+    <string name="market_status_cancelled_auction">ဖျက်သိမ်းပြီး</string>
+    <string name="market_status_cancelled_subscription">ဖျက်သိမ်းပြီး</string>
     <string name="market_status_completed">ပြီးစီးပြီး</string>
     <string name="market_status_delivered">ပို့ဆောင်ပြီး</string>
     <string name="market_status_disputed">အငြင်းပွားနေသည်</string>
@@ -624,7 +626,7 @@
     <string name="market_messages_report">ဤစကားဝိုင်းကို အစီရင်ခံ</string>
     <string name="market_report_conversation_title">စကားဝိုင်းကို အစီရင်ခံ</string>
     <string name="market_audit_auction_cancelled">လေလံ ပယ်ဖျက်ပြီးပါပြီ</string>
-    <string name="market_dispute_status_open">ဖွင့်ရန်</string>
+    <string name="market_dispute_status_open">ဖွင့်ထား</string>
     <string name="market_dispute_status_responded">တုံ့ပြန်ပြီး</string>
     <string name="market_dispute_status_resolved_buyer">ဖြေရှင်းပြီး (ဝယ်သူ)</string>
     <string name="market_dispute_status_resolved_seller">ဖြေရှင်းပြီး (ရောင်းသူ)</string>
@@ -695,7 +697,7 @@
     <string name="market_editor_asset_too_large">%1$s သည် အလွန်ကြီးပါသည်။ ဖိုင်တစ်ခုသည် အများဆုံး %2$s သာ ဖြစ်နိုင်ပါသည်။</string>
     <string name="market_purchase_dispute_withdraw">အငြင်းပွားမှုကို ရုပ်သိမ်းမည်</string>
     <string name="market_purchase_dispute_withdraw_title">အငြင်းပွားမှုကို ရုပ်သိမ်းမလား?</string>
-    <string name="market_purchase_dispute_withdraw_body">ရောင်းသူအတွက် အငြင်းပွားမှု ပိတ်သွားမည်ဖြစ်ပြီး အော်ဒါသည် ယခင်အခြေအနေသို့ ပြန်ရောက်ပါမည်။</string>
+    <string name="market_purchase_dispute_withdraw_body">အငြင်းပွားမှုကို ရောင်းသူဘက်က အနိုင်ရအောင် ဖြေရှင်းပြီး အော်ဒါသည် ယခင်အခြေအနေသို့ ပြန်သွားပါမည်။</string>
     <string name="market_purchase_dispute_withdrawn">အငြင်းပွားမှုကို ရုပ်သိမ်းပြီးပါပြီ</string>
     <string name="market_subscriptions_action_update_payment">ငွေပေးချေမှုနည်းလမ်း အပ်ဒိတ်လုပ်မည်</string>
     <string name="market_subscriptions_cancel_past_due_body">၎င်းသည် သင်၏ စာရင်းသွင်းမှုကို ယခု ပယ်ဖျက်ပါမည်။ သက်တမ်းတိုး ငွေပေးချေမှု မအောင်မြင်သဖြင့် ဝင်ရောက်ခွင့် ချက်ချင်း ရပ်ဆိုင်းပါမည်။</string>

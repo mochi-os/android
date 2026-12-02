@@ -351,7 +351,7 @@
     <string name="market_refund_reason_not_as_described">Не адпавядае апісанню</string>
     <string name="market_refund_reason_not_received">Не атрымана</string>
     <string name="market_refund_reason_other">Іншае</string>
-    <string name="market_refund_reason_unauthorised">Несанкцыянавана</string>
+    <string name="market_refund_reason_unauthorised">Плацёж зроблены не мной</string>
     <string name="market_refund_submit">Запатрабаваць вяртанне</string>
     <string name="market_refund_title">Запатрабаваць вяртанне</string>
     <string name="market_report_dialog_cancel">Адмена</string>
@@ -439,6 +439,8 @@
     <string name="market_sidebar_subscriptions">Падпіскі</string>
     <string name="market_status_active">Актыўны</string>
     <string name="market_status_cancelled">Адменены</string>
+    <string name="market_status_cancelled_auction">Адменены</string>
+    <string name="market_status_cancelled_subscription">Адменена</string>
     <string name="market_status_completed">Завершана</string>
     <string name="market_status_delivered">Дастаўлена</string>
     <string name="market_status_disputed">Аспрэчана</string>
@@ -627,7 +629,7 @@
     <string name="market_messages_report">Паскардзіцца на гэтую размову</string>
     <string name="market_report_conversation_title">Паскардзіцца на размову</string>
     <string name="market_audit_auction_cancelled">Аўкцыён адменены</string>
-    <string name="market_dispute_status_open">Адкрыць</string>
+    <string name="market_dispute_status_open">Адкрыта</string>
     <string name="market_dispute_status_responded">Адказана</string>
     <string name="market_dispute_status_resolved_buyer">Вырашана (пакупнік)</string>
     <string name="market_dispute_status_resolved_seller">Вырашана (прадавец)</string>
@@ -713,7 +715,7 @@
     <string name="market_editor_asset_too_large">%1$s занадта вялікі. Файл можа быць не больш за %2$s.</string>
     <string name="market_purchase_dispute_withdraw">Адклікаць спрэчку</string>
     <string name="market_purchase_dispute_withdraw_title">Адклікаць спрэчку?</string>
-    <string name="market_purchase_dispute_withdraw_body">Спрэчка закрываецца для прадаўца, а заказ вяртаецца ў папярэдні стан.</string>
+    <string name="market_purchase_dispute_withdraw_body">Спрэчка закрываецца на карысць прадаўца, і заказ вяртаецца ў папярэдні стан.</string>
     <string name="market_purchase_dispute_withdrawn">Спрэчка адклікана</string>
     <string name="market_subscriptions_action_update_payment">Абнавіць спосаб аплаты</string>
     <string name="market_subscriptions_cancel_past_due_body">Гэта адменіць вашу падпіску зараз. Аплата падаўжэння не атрымалася, таму доступ спыняецца адразу.</string>

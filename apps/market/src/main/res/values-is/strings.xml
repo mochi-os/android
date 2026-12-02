@@ -276,7 +276,7 @@
     <string name="market_refund_reason_not_as_described">Ekki eins og lýst</string>
     <string name="market_refund_reason_not_received">Ekki móttekið</string>
     <string name="market_refund_reason_other">Annað</string>
-    <string name="market_refund_reason_unauthorised">Óheimilt</string>
+    <string name="market_refund_reason_unauthorised">Ég framkvæmdi ekki greiðsluna</string>
     <string name="market_refund_submit">Biðja um endurgreiðslu</string>
     <string name="market_refund_title">Biðja um endurgreiðslu</string>
     <string name="market_report_dialog_cancel">Hætta við</string>
@@ -345,6 +345,8 @@
     <string name="market_sidebar_subscriptions">Áskriftir</string>
     <string name="market_status_active">Virkur</string>
     <string name="market_status_cancelled">Hætt við</string>
+    <string name="market_status_cancelled_auction">Aflýst</string>
+    <string name="market_status_cancelled_subscription">Sagt upp</string>
     <string name="market_status_completed">Lokið</string>
     <string name="market_status_delivered">Afhent</string>
     <string name="market_status_disputed">Í ágreiningi</string>
@@ -624,7 +626,7 @@
     <string name="market_messages_report">Tilkynna þetta samtal</string>
     <string name="market_report_conversation_title">Tilkynna samtal</string>
     <string name="market_audit_auction_cancelled">Uppboði aflýst</string>
-    <string name="market_dispute_status_open">Opna</string>
+    <string name="market_dispute_status_open">Opið</string>
     <string name="market_dispute_status_responded">Svarað</string>
     <string name="market_dispute_status_resolved_buyer">Leyst (kaupandi)</string>
     <string name="market_dispute_status_resolved_seller">Leyst (seljandi)</string>
@@ -700,7 +702,7 @@
     <string name="market_editor_asset_too_large">Skráin %1$s er of stór. Skrá má að hámarki vera %2$s.</string>
     <string name="market_purchase_dispute_withdraw">Draga deilu til baka</string>
     <string name="market_purchase_dispute_withdraw_title">Draga deilu til baka?</string>
-    <string name="market_purchase_dispute_withdraw_body">Deilunni er lokað gagnvart seljandanum og pöntunin fer aftur í fyrra horf.</string>
+    <string name="market_purchase_dispute_withdraw_body">Ágreiningsmálinu er lokað seljanda í hag og pöntunin fer aftur í fyrra horf.</string>
     <string name="market_purchase_dispute_withdrawn">Deila dregin til baka</string>
     <string name="market_subscriptions_action_update_payment">Uppfæra greiðslumáta</string>
     <string name="market_subscriptions_cancel_past_due_body">Þetta segir upp áskriftinni þinni núna. Endurnýjunargreiðslan mistókst, svo aðgangi lýkur strax.</string>

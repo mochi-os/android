@@ -234,7 +234,7 @@
     <string name="market_refund_reason_not_as_described">Ei vasta kirjeldusele</string>
     <string name="market_refund_reason_not_received">Pole kätte saadud</string>
     <string name="market_refund_reason_other">Muu</string>
-    <string name="market_refund_reason_unauthorised">Volitamata</string>
+    <string name="market_refund_reason_unauthorised">Makset ei teinud mina</string>
     <string name="market_refund_submit">Taotle tagasimakset</string>
     <string name="market_refund_title">Taotle tagasimakset</string>
     <string name="market_report_dialog_cancel">Tühista</string>
@@ -297,6 +297,8 @@
     <string name="market_sidebar_subscriptions">Tellimused</string>
     <string name="market_status_active">Aktiivne</string>
     <string name="market_status_cancelled">Tühistatud</string>
+    <string name="market_status_cancelled_auction">Tühistatud</string>
+    <string name="market_status_cancelled_subscription">Tühistatud</string>
     <string name="market_status_completed">Lõpetatud</string>
     <string name="market_status_delivered">Tarnitud</string>
     <string name="market_status_disputed">Vaidluses</string>
@@ -624,7 +626,7 @@
     <string name="market_messages_report">Raporteeri see vestlus</string>
     <string name="market_report_conversation_title">Raporteeri vestlus</string>
     <string name="market_audit_auction_cancelled">Oksjon tühistatud</string>
-    <string name="market_dispute_status_open">Ava</string>
+    <string name="market_dispute_status_open">Avatud</string>
     <string name="market_dispute_status_responded">Vastatud</string>
     <string name="market_dispute_status_resolved_buyer">Lahendatud (ostja)</string>
     <string name="market_dispute_status_resolved_seller">Lahendatud (müüja)</string>
@@ -700,7 +702,7 @@
     <string name="market_editor_asset_too_large">%1$s on liiga suur. Fail võib olla kuni %2$s.</string>
     <string name="market_purchase_dispute_withdraw">Võta vaidlus tagasi</string>
     <string name="market_purchase_dispute_withdraw_title">Võtta vaidlus tagasi?</string>
-    <string name="market_purchase_dispute_withdraw_body">Vaidlus suletakse müüja jaoks ja tellimus naaseb varasemasse olekusse.</string>
+    <string name="market_purchase_dispute_withdraw_body">Vaidlus suletakse müüja kasuks ja tellimus naaseb eelmisse olekusse.</string>
     <string name="market_purchase_dispute_withdrawn">Vaidlus tagasi võetud</string>
     <string name="market_subscriptions_action_update_payment">Uuenda makseviisi</string>
     <string name="market_subscriptions_cancel_past_due_body">See tühistab sinu tellimuse nüüd. Uuendamise makse ebaõnnestus, seega lõpeb juurdepääs kohe.</string>

@@ -351,7 +351,7 @@
     <string name="market_refund_reason_not_as_described">Сипаттамаға сәйкес келмеді</string>
     <string name="market_refund_reason_not_received">Алынбады</string>
     <string name="market_refund_reason_other">Басқа</string>
-    <string name="market_refund_reason_unauthorised">Рұқсат етілмеген</string>
+    <string name="market_refund_reason_unauthorised">Төлемді мен жасаған жоқпын</string>
     <string name="market_refund_submit">Қайтаруды сұрау</string>
     <string name="market_refund_title">Қайтаруды сұрау</string>
     <string name="market_report_dialog_cancel">Болдырмау</string>
@@ -439,6 +439,8 @@
     <string name="market_sidebar_subscriptions">Жазылымдар</string>
     <string name="market_status_active">Белсенді</string>
     <string name="market_status_cancelled">Болдырылмады</string>
+    <string name="market_status_cancelled_auction">Болдырылмады</string>
+    <string name="market_status_cancelled_subscription">Болдырылмады</string>
     <string name="market_status_completed">Аяқталды</string>
     <string name="market_status_delivered">Жеткізілді</string>
     <string name="market_status_disputed">Дауланды</string>
@@ -623,7 +625,7 @@
     <string name="market_messages_report">Бұл сөйлесуге шағымдану</string>
     <string name="market_report_conversation_title">Сөйлесуге шағымдану</string>
     <string name="market_audit_auction_cancelled">Аукцион болдырылмады</string>
-    <string name="market_dispute_status_open">Ашу</string>
+    <string name="market_dispute_status_open">Ашық</string>
     <string name="market_dispute_status_responded">Жауап берді</string>
     <string name="market_dispute_status_resolved_buyer">Шешілді (сатып алушы)</string>
     <string name="market_dispute_status_resolved_seller">Шешілді (сатушы)</string>
@@ -699,7 +701,7 @@
     <string name="market_editor_asset_too_large">%1$s тым үлкен. Файл көлемі ең көбі %2$s болуы мүмкін.</string>
     <string name="market_purchase_dispute_withdraw">Дауды кері қайтарып алу</string>
     <string name="market_purchase_dispute_withdraw_title">Дауды кері қайтарып алу керек пе?</string>
-    <string name="market_purchase_dispute_withdraw_body">Дау сатушы үшін жабылады, ал тапсырыс бұрынғы күйіне қайтады.</string>
+    <string name="market_purchase_dispute_withdraw_body">Дау сатушының пайдасына жабылады, ал тапсырыс бұрынғы күйіне оралады.</string>
     <string name="market_purchase_dispute_withdrawn">Дау кері қайтарып алынды</string>
     <string name="market_subscriptions_action_update_payment">Төлем әдісін жаңарту</string>
     <string name="market_subscriptions_cancel_past_due_body">Бұл жазылымыңызды қазір болдырмайды. Оны ұзарту төлемі сәтсіз болды, сондықтан қолжетімділік бірден тоқтайды.</string>

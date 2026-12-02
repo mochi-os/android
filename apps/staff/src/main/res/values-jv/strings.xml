@@ -208,7 +208,7 @@
     <string name="staff_disputes_reason_not_as_described">Ora kaya sing diterangaké</string>
     <string name="staff_disputes_reason_not_received">Ora ditampa</string>
     <string name="staff_disputes_reason_other">Liyané</string>
-    <string name="staff_disputes_reason_unauthorised">Ora dilanggané</string>
+    <string name="staff_disputes_reason_unauthorised">Pembayaran iki dudu aku sing nindakaké</string>
     <string name="staff_disputes_refund_must_be_positive">Jumlah refund kudu luwih saka nol</string>
     <string name="staff_disputes_resolution_buyer">Rampungaké kanggo pembeli</string>
     <string name="staff_disputes_resolution_label">Resolusi</string>

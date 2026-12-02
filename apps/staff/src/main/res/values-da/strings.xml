@@ -221,7 +221,7 @@
     <string name="staff_disputes_reason_not_as_described">Ikke som beskrevet</string>
     <string name="staff_disputes_reason_not_received">Ikke modtaget</string>
     <string name="staff_disputes_reason_other">Andet</string>
-    <string name="staff_disputes_reason_unauthorised">Ikke tilladt</string>
+    <string name="staff_disputes_reason_unauthorised">Betaling ikke foretaget af mig</string>
     <string name="staff_disputes_refund_amount_label">Refusionsbeløb (%1$s)</string>
     <string name="staff_disputes_refund_help">Efterlad tom for fuld refusion af %1$s. Indtast et mindre beløb for delvis refusion.</string>
     <string name="staff_disputes_refund_must_be_positive">Refunderingsbeløb skal være større end nul</string>

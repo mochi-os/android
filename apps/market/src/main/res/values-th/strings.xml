@@ -234,7 +234,7 @@
     <string name="market_refund_reason_not_as_described">ไม่ตรงตามคำอธิบาย</string>
     <string name="market_refund_reason_not_received">ยังไม่ได้รับ</string>
     <string name="market_refund_reason_other">อื่น ๆ</string>
-    <string name="market_refund_reason_unauthorised">ไม่ได้รับอนุญาต</string>
+    <string name="market_refund_reason_unauthorised">ฉันไม่ได้ชำระเงินนี้</string>
     <string name="market_refund_submit">ขอคืนเงิน</string>
     <string name="market_refund_title">ขอคืนเงิน</string>
     <string name="market_report_dialog_cancel">ยกเลิก</string>
@@ -297,6 +297,8 @@
     <string name="market_sidebar_subscriptions">การสมัครสมาชิก</string>
     <string name="market_status_active">ใช้งานอยู่</string>
     <string name="market_status_cancelled">ยกเลิกแล้ว</string>
+    <string name="market_status_cancelled_auction">ยกเลิกแล้ว</string>
+    <string name="market_status_cancelled_subscription">ยกเลิกแล้ว</string>
     <string name="market_status_completed">เสร็จสมบูรณ์</string>
     <string name="market_status_delivered">จัดส่งแล้ว</string>
     <string name="market_status_disputed">มีข้อพิพาท</string>
@@ -695,7 +697,7 @@
     <string name="market_editor_asset_too_large">%1$s มีขนาดใหญ่เกินไป ไฟล์มีขนาดได้สูงสุด %2$s</string>
     <string name="market_purchase_dispute_withdraw">ถอนข้อพิพาท</string>
     <string name="market_purchase_dispute_withdraw_title">ถอนข้อพิพาทหรือไม่?</string>
-    <string name="market_purchase_dispute_withdraw_body">ข้อพิพาทจะปิดลงสำหรับผู้ขาย และคำสั่งซื้อจะกลับไปเป็นสถานะเดิม</string>
+    <string name="market_purchase_dispute_withdraw_body">ข้อพิพาทจะได้รับการตัดสินให้ผู้ขายเป็นฝ่ายชนะ และคำสั่งซื้อจะกลับไปยังสถานะเดิม</string>
     <string name="market_purchase_dispute_withdrawn">ถอนข้อพิพาทแล้ว</string>
     <string name="market_subscriptions_action_update_payment">อัปเดตวิธีการชำระเงิน</string>
     <string name="market_subscriptions_cancel_past_due_body">การกระทำนี้จะยกเลิกการสมัครสมาชิกของคุณตอนนี้ การชำระเงินเพื่อต่ออายุล้มเหลว การเข้าถึงจึงสิ้นสุดลงทันที</string>

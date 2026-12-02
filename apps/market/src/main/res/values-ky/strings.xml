@@ -271,7 +271,7 @@
     <string name="market_refund_reason_not_as_described">Сүрөттөлгөндөй эмес</string>
     <string name="market_refund_reason_not_received">Алынган жок</string>
     <string name="market_refund_reason_other">Башка</string>
-    <string name="market_refund_reason_unauthorised">Уруксатсыз</string>
+    <string name="market_refund_reason_unauthorised">Төлөмдү мен жасаган жокмун</string>
     <string name="market_refund_submit">Кайтаруу суроо</string>
     <string name="market_refund_title">Кайтаруу суроо</string>
     <string name="market_report_dialog_cancel">Жокко чыгаруу</string>
@@ -340,6 +340,8 @@
     <string name="market_sidebar_subscriptions">Жазылуулар</string>
     <string name="market_status_active">Активдүү</string>
     <string name="market_status_cancelled">Жокко чыгарылды</string>
+    <string name="market_status_cancelled_auction">Жокко чыгарылды</string>
+    <string name="market_status_cancelled_subscription">Жокко чыгарылды</string>
     <string name="market_status_completed">Аяктады</string>
     <string name="market_status_delivered">Жеткирилди</string>
     <string name="market_status_disputed">Талашта</string>
@@ -624,7 +626,7 @@
     <string name="market_messages_report">Бул сүйлөшүү тууралуу билдирүү</string>
     <string name="market_report_conversation_title">Сүйлөшүү тууралуу билдирүү</string>
     <string name="market_audit_auction_cancelled">Аукцион жокко чыгарылды</string>
-    <string name="market_dispute_status_open">Ачуу</string>
+    <string name="market_dispute_status_open">Ачык</string>
     <string name="market_dispute_status_responded">Жооп берилди</string>
     <string name="market_dispute_status_resolved_buyer">Чечилди (сатып алуучу)</string>
     <string name="market_dispute_status_resolved_seller">Чечилди (сатуучу)</string>
@@ -700,7 +702,7 @@
     <string name="market_editor_asset_too_large">%1$s өтө чоң. Файлдын көлөмү эң көп %2$s болушу мүмкүн.</string>
     <string name="market_purchase_dispute_withdraw">Талашты кайра алуу</string>
     <string name="market_purchase_dispute_withdraw_title">Талашты кайра аласызбы?</string>
-    <string name="market_purchase_dispute_withdraw_body">Талаш сатуучу үчүн жабылат, ал эми буйрутма мурунку абалына кайтат.</string>
+    <string name="market_purchase_dispute_withdraw_body">Талаш сатуучунун пайдасына жабылат, ал эми буйрутма мурунку абалына кайтат.</string>
     <string name="market_purchase_dispute_withdrawn">Талаш кайра алынды</string>
     <string name="market_subscriptions_action_update_payment">Төлөм ыкмасын жаңыртуу</string>
     <string name="market_subscriptions_cancel_past_due_body">Бул жазылууңузду азыр жокко чыгарат. Аны узартуу төлөмү ишке ашпады, ошондуктан мүмкүнчүлүк дароо токтойт.</string>

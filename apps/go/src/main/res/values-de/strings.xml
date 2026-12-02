@@ -73,7 +73,7 @@
     <string name="go_board_a11y">%1$s×%1$s Go-Brett</string>
     <string name="go_board_a11y_turn_black">%1$s×%1$s Go-Brett, Sie sind am Zug mit einem schwarzen Stein</string>
     <string name="go_board_a11y_turn_white">%1$s×%1$s Go-Brett, Sie sind am Zug mit einem weißen Stein</string>
-    <string name="go_status_scoring">Auszählen — einigt euch auf das Ergebnis oder spielt weiter</string>
+    <string name="go_status_scoring">Auszählen — einigen Sie sich auf das Ergebnis oder spielen Sie weiter</string>
     <string name="go_score_proposed">Vorgeschlagene Punktzahl: Schwarz %1$s, Weiß %2$s</string>
     <string name="go_score_opponent_accepted">Ihr Gegner nimmt diese Punktzahl an: Schwarz %1$s, Weiß %2$s</string>
     <string name="go_score_waiting">Punktzahl angenommen — Warten auf %1$s</string>

@@ -351,7 +351,7 @@
     <string name="market_refund_reason_not_as_described">Тайлбартай нийцэхгүй</string>
     <string name="market_refund_reason_not_received">Хүлээж аваагүй</string>
     <string name="market_refund_reason_other">Бусад</string>
-    <string name="market_refund_reason_unauthorised">Эрхгүй</string>
+    <string name="market_refund_reason_unauthorised">Төлбөрийг би хийгээгүй</string>
     <string name="market_refund_submit">Буцаалт хүсэх</string>
     <string name="market_refund_title">Буцаалт хүсэх</string>
     <string name="market_report_dialog_cancel">Цуцлах</string>
@@ -439,6 +439,8 @@
     <string name="market_sidebar_subscriptions">Захиалгууд</string>
     <string name="market_status_active">Идэвхтэй</string>
     <string name="market_status_cancelled">Цуцалсан</string>
+    <string name="market_status_cancelled_auction">Цуцалсан</string>
+    <string name="market_status_cancelled_subscription">Цуцалсан</string>
     <string name="market_status_completed">Гүйцэтгэсэн</string>
     <string name="market_status_delivered">Хүргэгдсэн</string>
     <string name="market_status_disputed">Маргаан гарсан</string>
@@ -623,7 +625,7 @@
     <string name="market_messages_report">Энэ ярианы талаар гомдол гаргах</string>
     <string name="market_report_conversation_title">Ярианы талаар гомдол гаргах</string>
     <string name="market_audit_auction_cancelled">Дуудлага худалдаа цуцлагдсан</string>
-    <string name="market_dispute_status_open">Нээх</string>
+    <string name="market_dispute_status_open">Нээлттэй</string>
     <string name="market_dispute_status_responded">Хариулсан</string>
     <string name="market_dispute_status_resolved_buyer">Шийдвэрлэгдсэн (худалдан авагч)</string>
     <string name="market_dispute_status_resolved_seller">Шийдвэрлэгдсэн (худалдагч)</string>
@@ -699,7 +701,7 @@
     <string name="market_editor_asset_too_large">%1$s хэт том байна. Файл хамгийн ихдээ %2$s байж болно.</string>
     <string name="market_purchase_dispute_withdraw">Маргааныг буцаан татах</string>
     <string name="market_purchase_dispute_withdraw_title">Маргааныг буцаан татах уу?</string>
-    <string name="market_purchase_dispute_withdraw_body">Худалдагчийн хувьд маргаан хаагдаж, захиалга өмнөх төлөвтөө буцна.</string>
+    <string name="market_purchase_dispute_withdraw_body">Маргааныг худалдагчийн талд шийдвэрлэж, захиалга өмнөх төлөвтөө буцна.</string>
     <string name="market_purchase_dispute_withdrawn">Маргааныг буцаан татлаа</string>
     <string name="market_subscriptions_action_update_payment">Төлбөрийн аргыг шинэчлэх</string>
     <string name="market_subscriptions_cancel_past_due_body">Энэ нь таны захиалгыг одоо цуцална. Сунгалтын төлбөр амжилтгүй болсон тул нэвтрэх эрх шууд дуусна.</string>

@@ -207,7 +207,7 @@
     <string name="staff_disputes_reason_not_as_described">ဖော်ပြထားသည်နှင့် မတူ</string>
     <string name="staff_disputes_reason_not_received">မရရှိပါ</string>
     <string name="staff_disputes_reason_other">အခြား</string>
-    <string name="staff_disputes_reason_unauthorised">ခွင့်ပြုမထား</string>
+    <string name="staff_disputes_reason_unauthorised">ငွေပေးချေမှုကို ကျွန်ုပ် မပြုလုပ်ခဲ့ပါ</string>
     <string name="staff_disputes_refund_must_be_positive">ပြန်အမ်းပမာဏသည် သုညထက် ကြီးရမည်</string>
     <string name="staff_disputes_resolution_buyer">ဝယ်သူဘက်က ဖြေရှင်း</string>
     <string name="staff_disputes_resolution_label">ဖြေရှင်းချက်</string>

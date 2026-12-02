@@ -215,7 +215,7 @@
     <string name="staff_disputes_reason_not_as_described">Тайлбартай нийцэхгүй</string>
     <string name="staff_disputes_reason_not_received">Хүлээж аваагүй</string>
     <string name="staff_disputes_reason_other">Бусад</string>
-    <string name="staff_disputes_reason_unauthorised">Эрхгүй</string>
+    <string name="staff_disputes_reason_unauthorised">Төлбөрийг би хийгээгүй</string>
     <string name="staff_disputes_refund_must_be_positive">Буцаах дүн нь тэгээс их байх ёстой</string>
     <string name="staff_disputes_resolution_buyer">Худалдан авагчийн талд шийдвэрлэх</string>
     <string name="staff_disputes_resolution_label">Тогтоол</string>

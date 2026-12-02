@@ -2,6 +2,7 @@
 <resources>
 
     <string name="wikis_attachments_sort_size">Grösse</string>
+    <string name="wikis_attachments_upload_limits">Grosse Uploads können durch Ihre Server- oder Proxy-Konfiguration begrenzt sein.</string>
 
     <string name="wikis_access_subject_authenticated">Authentifizierte Benutzer</string>
 

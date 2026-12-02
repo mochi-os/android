@@ -17,10 +17,10 @@
     <string name="market_asset_download">下載</string>
     <string name="market_back">返回</string>
     <string name="market_bid_dialog_cancel">取消</string>
-    <string name="market_bid_dialog_ceiling_help">我們將自動把您的出價提高至保持領先所需的最小金額,最高至此上限。</string>
+    <string name="market_bid_dialog_ceiling_help">我們將自動把您的出價提高至保持領先所需的最小金額，最高至此上限。</string>
     <string name="market_bid_dialog_instant_win">購買已確認 — 完成付款</string>
     <string name="market_bid_dialog_invalid_ceiling">最高出價必須至少為您的出價金額</string>
-    <string name="market_bid_dialog_outbid">您的出價已提交,但立即被超越。另一位競標者設定了更高的上限。他們現在的出價為 %1$s。</string>
+    <string name="market_bid_dialog_outbid">您的出價已提交，但立即被超越。另一位競標者設定了更高的上限。他們現在的出價為 %1$s。</string>
     <string name="market_bid_dialog_submit">出價</string>
     <string name="market_bid_dialog_success">競標已下標</string>
     <string name="market_bid_dialog_title">出價</string>
@@ -234,7 +234,7 @@
     <string name="market_refund_reason_not_as_described">與描述不符</string>
     <string name="market_refund_reason_not_received">未收到</string>
     <string name="market_refund_reason_other">其他</string>
-    <string name="market_refund_reason_unauthorised">未獲授權</string>
+    <string name="market_refund_reason_unauthorised">此付款並非由我本人進行</string>
     <string name="market_refund_submit">請求退款</string>
     <string name="market_refund_title">請求退款</string>
     <string name="market_report_dialog_cancel">取消</string>
@@ -297,6 +297,8 @@
     <string name="market_sidebar_subscriptions">訂閱</string>
     <string name="market_status_active">啟用中</string>
     <string name="market_status_cancelled">已取消</string>
+    <string name="market_status_cancelled_auction">已取消</string>
+    <string name="market_status_cancelled_subscription">已取消</string>
     <string name="market_status_completed">已完成</string>
     <string name="market_status_delivered">已送達</string>
     <string name="market_status_disputed">已提出爭議</string>
@@ -335,7 +337,7 @@
     <string name="market_account_biography_counter">%1$s / %2$s</string>
     <string name="market_account_load_failed">無法載入帳戶</string>
     <string name="market_account_saved">變更已儲存</string>
-    <string name="market_account_status_restrictions">您的帳戶處於此狀態時,部分操作將受到限制,包括建立新刊登項目和完成訂單。</string>
+    <string name="market_account_status_restrictions">您的帳戶處於此狀態時，部分操作將受到限制，包括建立新刊登項目和完成訂單。</string>
     <string name="market_account_stripe_charges_disabled">收款已停用</string>
     <string name="market_account_stripe_charges_enabled">收款已啟用</string>
     <string name="market_account_stripe_payouts_disabled">撥款已停用</string>
@@ -351,7 +353,7 @@
     <string name="market_bid_dialog_submitting">正在出價</string>
     <string name="market_bid_ends_in">%1$s 後結束</string>
     <string name="market_bids_your_bid">您的出價:%1$s</string>
-    <string name="market_carousel_main">第 %1$s 張相片,共 %2$s 張</string>
+    <string name="market_carousel_main">第 %1$s 張相片，共 %2$s 張</string>
     <string name="market_carousel_thumbnail">縮圖 %1$s</string>
     <string name="market_checkout_browser_unavailable">沒有可開啟付款頁面的瀏覽器</string>
     <string name="market_checkout_pay_button">使用 Stripe 付款</string>
@@ -522,7 +524,7 @@
     <string name="market_seller_step_activate_title">啟用賣家帳戶</string>
     <string name="market_seller_step_stripe_desc">連結 Stripe 帳戶以接受買家付款</string>
     <string name="market_seller_step_stripe_title">連結 Stripe</string>
-    <string name="market_seller_stripe_more_info">Stripe 需要更多資訊後才能接受付款。請在您的 Stripe 控制台上完成各項要求,然後按一下檢查狀態。</string>
+    <string name="market_seller_stripe_more_info">Stripe 需要更多資訊後才能接受付款。請在您的 Stripe 控制台上完成各項要求，然後按一下檢查狀態。</string>
     <string name="market_seller_summary_account_status">帳戶狀態</string>
     <string name="market_seller_summary_fees">費用</string>
     <string name="market_seller_summary_payments">付款</string>
@@ -632,7 +634,7 @@
     <string name="market_editor_move_up">上移</string>
     <string name="market_review_count">(%1$s)</string>
     <string name="market_status_unknown">未知</string>
-    <string name="market_account_stripe_pending">Stripe 已連結,但 Stripe 需要更多資訊,您才能接受付款</string>
+    <string name="market_account_stripe_pending">Stripe 已連結，但 Stripe 需要更多資訊，您才能接受付款</string>
     <string name="market_editor_instant_below_start">立即購買價必須高於起標價。</string>
     <string name="market_editor_reserve_above_instant">底價不得超過立即購買價。</string>
     <string name="market_editor_reserve_below_start">底價必須高於起標價。</string>
@@ -695,7 +697,7 @@
     <string name="market_editor_asset_too_large">%1$s 太大。單一檔案最大為 %2$s。</string>
     <string name="market_purchase_dispute_withdraw">撤回爭議</string>
     <string name="market_purchase_dispute_withdraw_title">撤回爭議？</string>
-    <string name="market_purchase_dispute_withdraw_body">此爭議將對賣家關閉，訂單將恢復為先前的狀態。</string>
+    <string name="market_purchase_dispute_withdraw_body">此爭議將以有利於賣家的結果結案，訂單將恢復為先前的狀態。</string>
     <string name="market_purchase_dispute_withdrawn">爭議已撤回</string>
     <string name="market_subscriptions_action_update_payment">更新付款方式</string>
     <string name="market_subscriptions_cancel_past_due_body">這將立即取消您的訂閱。續訂付款失敗，因此存取權限會馬上終止。</string>

@@ -17,6 +17,7 @@
     <string name="people_contacts_accept">Akzeptieren</string>
     <string name="people_contacts_message">Nachricht</string>
     <string name="people_contact_city">Ort</string>
+    <string name="people_contact_street">Strasse</string>
     <string name="people_contact_type_other">Andere</string>
     <string name="people_invitations_received_count">Erhalten (%1$s)</string>
 </resources>

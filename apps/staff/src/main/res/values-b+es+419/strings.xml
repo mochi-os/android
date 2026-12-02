@@ -41,7 +41,6 @@
     <string name="staff_disputes_meta_evidence_due">Evidencia debida antes de</string>
     <string name="staff_disputes_meta_listing">Publicación</string>
     <string name="staff_disputes_reason_not_as_described">No coincide con la descripción</string>
-    <string name="staff_disputes_reason_unauthorised">Pago no realizado por mí</string>
     <string name="staff_disputes_refund_amount_label">Monto del reembolso (%1$s)</string>
     <string name="staff_disputes_refund_help">Dejá en blanco para un reembolso completo de %1$s. Ingresá un monto menor para un reembolso parcial.</string>
     <string name="staff_disputes_refund_must_be_positive">El monto del reembolso debe ser mayor que cero</string>

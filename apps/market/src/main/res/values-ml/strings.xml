@@ -271,7 +271,7 @@
     <string name="market_refund_reason_not_as_described">വിവരിച്ചതുപോലെയല്ല</string>
     <string name="market_refund_reason_not_received">ലഭിച്ചില്ല</string>
     <string name="market_refund_reason_other">മറ്റുള്ളവ</string>
-    <string name="market_refund_reason_unauthorised">അനുവദിച്ചിട്ടില്ല</string>
+    <string name="market_refund_reason_unauthorised">പേയ്മെന്റ് ഞാൻ നടത്തിയതല്ല</string>
     <string name="market_refund_submit">റീഫണ്ട് അഭ്യർത്ഥിക്കുക</string>
     <string name="market_refund_title">റീഫണ്ട് അഭ്യർത്ഥിക്കുക</string>
     <string name="market_report_dialog_cancel">റദ്ദാക്കുക</string>
@@ -340,6 +340,8 @@
     <string name="market_sidebar_subscriptions">സബ്സ്ക്രിപ്ഷനുകൾ</string>
     <string name="market_status_active">സജീവം</string>
     <string name="market_status_cancelled">റദ്ദാക്കി</string>
+    <string name="market_status_cancelled_auction">റദ്ദാക്കി</string>
+    <string name="market_status_cancelled_subscription">റദ്ദാക്കി</string>
     <string name="market_status_completed">പൂർത്തിയായി</string>
     <string name="market_status_delivered">ഡെലിവർ ചെയ്തു</string>
     <string name="market_status_disputed">തർക്കത്തിലുള്ളത്</string>
@@ -624,7 +626,7 @@
     <string name="market_messages_report">ഈ സംഭാഷണം റിപ്പോർട്ട് ചെയ്യുക</string>
     <string name="market_report_conversation_title">സംഭാഷണം റിപ്പോർട്ട് ചെയ്യുക</string>
     <string name="market_audit_auction_cancelled">ലേലം റദ്ദാക്കി</string>
-    <string name="market_dispute_status_open">തുറക്കുക</string>
+    <string name="market_dispute_status_open">തുറന്നത്</string>
     <string name="market_dispute_status_responded">പ്രതികരിച്ചു</string>
     <string name="market_dispute_status_resolved_buyer">പരിഹരിച്ചു (വാങ്ങുന്നയാൾ)</string>
     <string name="market_dispute_status_resolved_seller">പരിഹരിച്ചു (വിൽപ്പനക്കാരൻ)</string>
@@ -700,7 +702,7 @@
     <string name="market_editor_asset_too_large">%1$s വളരെ വലുതാണ്. ഒരു ഫയൽ പരമാവധി %2$s ആകാം.</string>
     <string name="market_purchase_dispute_withdraw">തർക്കം പിൻവലിക്കുക</string>
     <string name="market_purchase_dispute_withdraw_title">തർക്കം പിൻവലിക്കണോ?</string>
-    <string name="market_purchase_dispute_withdraw_body">വിൽപ്പനക്കാരന് തർക്കം അടയ്ക്കപ്പെടും, ഓർഡർ മുമ്പുണ്ടായിരുന്ന നിലയിലേക്ക് മടങ്ങും.</string>
+    <string name="market_purchase_dispute_withdraw_body">തർക്കം വിൽപ്പനക്കാരന് അനുകൂലമായി പരിഹരിക്കപ്പെടുന്നു, ഓർഡർ മുമ്പത്തെ അവസ്ഥയിലേക്ക് മടങ്ങുന്നു.</string>
     <string name="market_purchase_dispute_withdrawn">തർക്കം പിൻവലിച്ചു</string>
     <string name="market_subscriptions_action_update_payment">പേയ്മെന്റ് രീതി അപ്ഡേറ്റ് ചെയ്യുക</string>
     <string name="market_subscriptions_cancel_past_due_body">ഇത് നിങ്ങളുടെ സബ്സ്ക്രിപ്ഷൻ ഇപ്പോൾ റദ്ദാക്കും. അതിന്റെ പുതുക്കൽ പേയ്മെന്റ് പരാജയപ്പെട്ടു, അതിനാൽ ആക്സസ് ഉടനടി അവസാനിക്കും.</string>

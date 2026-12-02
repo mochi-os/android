@@ -271,7 +271,7 @@
     <string name="market_refund_reason_not_as_described">Ne wek hatî vegotin</string>
     <string name="market_refund_reason_not_received">Nehatiye stendin</string>
     <string name="market_refund_reason_other">Yên din</string>
-    <string name="market_refund_reason_unauthorised">Bê destûr</string>
+    <string name="market_refund_reason_unauthorised">Dayîn ne ji aliyê min ve hat kirin</string>
     <string name="market_refund_submit">Vegerandinê bixwaze</string>
     <string name="market_refund_title">Vegerandinê bixwaze</string>
     <string name="market_report_dialog_cancel">Betal bike</string>
@@ -340,6 +340,8 @@
     <string name="market_sidebar_subscriptions">Abonetî</string>
     <string name="market_status_active">Çalak</string>
     <string name="market_status_cancelled">Hat betalkirin</string>
+    <string name="market_status_cancelled_auction">Hat betalkirin</string>
+    <string name="market_status_cancelled_subscription">Hat betalkirin</string>
     <string name="market_status_completed">Temam</string>
     <string name="market_status_delivered">Hat şandin</string>
     <string name="market_status_disputed">Nakok</string>
@@ -624,7 +626,7 @@
     <string name="market_messages_report">Vê sohbetê rapor bike</string>
     <string name="market_report_conversation_title">Sohbetê rapor bike</string>
     <string name="market_audit_auction_cancelled">Mezad hat betalkirin</string>
-    <string name="market_dispute_status_open">Veke</string>
+    <string name="market_dispute_status_open">Vekirî</string>
     <string name="market_dispute_status_responded">Bersiv hate dayîn</string>
     <string name="market_dispute_status_resolved_buyer">Hatiye çareserkirin (kirîer)</string>
     <string name="market_dispute_status_resolved_seller">Hatiye çareserkirin (firoşkar)</string>
@@ -700,7 +702,7 @@
     <string name="market_editor_asset_too_large">%1$s pir mezin e. Pelek herî zêde dikare %2$s be.</string>
     <string name="market_purchase_dispute_withdraw">Pevçûnê vekişîne</string>
     <string name="market_purchase_dispute_withdraw_title">Pevçûnê vekişîne?</string>
-    <string name="market_purchase_dispute_withdraw_body">Pevçûn ji bo firoşkar tê girtin, û siparîş vedigere rewşa xwe ya berê.</string>
+    <string name="market_purchase_dispute_withdraw_body">Nakokî di berjewendiya firoşker de tê çareserkirin, û siparîş vedigere rewşa xwe ya berê.</string>
     <string name="market_purchase_dispute_withdrawn">Pevçûn hat vekişandin</string>
     <string name="market_subscriptions_action_update_payment">Rêbaza dayînê nû bike</string>
     <string name="market_subscriptions_cancel_past_due_body">Ev dê abonetiya te niha betal bike. Dayîna nûkirina wê têk çû, ji ber vê yekê gihîştin yekser diqede.</string>

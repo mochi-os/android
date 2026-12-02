@@ -271,7 +271,7 @@
     <string name="market_refund_reason_not_as_described">Mhux kif deskritt</string>
     <string name="market_refund_reason_not_received">Mhux riċevut</string>
     <string name="market_refund_reason_other">Oħra</string>
-    <string name="market_refund_reason_unauthorised">Mhux awtorizzat</string>
+    <string name="market_refund_reason_unauthorised">Il-ħlas ma sarx minni</string>
     <string name="market_refund_submit">Itlob rifużjoni</string>
     <string name="market_refund_title">Itlob rifużjoni</string>
     <string name="market_report_dialog_cancel">Ikkanċella</string>
@@ -340,6 +340,8 @@
     <string name="market_sidebar_subscriptions">Abbonamenti</string>
     <string name="market_status_active">Attiv</string>
     <string name="market_status_cancelled">Ikkanċellata</string>
+    <string name="market_status_cancelled_auction">Ikkanċellat</string>
+    <string name="market_status_cancelled_subscription">Ikkanċellat</string>
     <string name="market_status_completed">Lest</string>
     <string name="market_status_delivered">Mwassal</string>
     <string name="market_status_disputed">Tilwim</string>
@@ -630,7 +632,7 @@
     <string name="market_messages_report">Irraporta din il-konversazzjoni</string>
     <string name="market_report_conversation_title">Irraporta konversazzjoni</string>
     <string name="market_audit_auction_cancelled">Irkant ikkanċellat</string>
-    <string name="market_dispute_status_open">Iftaħ</string>
+    <string name="market_dispute_status_open">Miftuħ</string>
     <string name="market_dispute_status_responded">Wieġeb</string>
     <string name="market_dispute_status_resolved_buyer">Solvut (xerrej)</string>
     <string name="market_dispute_status_resolved_seller">Solvut (bejjiegħ)</string>
@@ -721,7 +723,7 @@
     <string name="market_editor_asset_too_large">Il-fajl %1$s huwa kbir wisq. Il-massimu għal fajl huwa %2$s.</string>
     <string name="market_purchase_dispute_withdraw">Irtira t-tilwima</string>
     <string name="market_purchase_dispute_withdraw_title">Tirtira t-tilwima?</string>
-    <string name="market_purchase_dispute_withdraw_body">It-tilwima tingħalaq għall-bejjiegħ, u l-ordni terġa\' lura għall-istat ta\' qabel.</string>
+    <string name="market_purchase_dispute_withdraw_body">It-tilwima tiġi solvuta favur il-bejjiegħ, u l-ordni terġa\' lura fejn kienet.</string>
     <string name="market_purchase_dispute_withdrawn">Tilwima rtirata</string>
     <string name="market_subscriptions_action_update_payment">Aġġorna l-metodu tal-ħlas</string>
     <string name="market_subscriptions_cancel_past_due_body">Dan se jikkanċella l-abbonament tiegħek issa. Il-ħlas tat-tiġdid tiegħu falla, għalhekk l-aċċess jintemm minnufih.</string>

@@ -14,5 +14,8 @@
     <string name="market_checkout_address_region">Region</string>
     <string name="market_editor_zone_days_placeholder">e.g. 3-5 working days</string>
     <string name="market_editor_zone_region">Region</string>
+    <string name="market_purchase_dispute_withdraw_body">The dispute is resolved in the seller\'s favour, and the order goes back to where it was.</string>
     <string name="market_status_cancelled">Cancelled</string>
+    <string name="market_status_cancelled_auction">Cancelled</string>
+    <string name="market_status_cancelled_subscription">Cancelled</string>
 </resources>

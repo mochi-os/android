@@ -234,7 +234,7 @@
     <string name="market_refund_reason_not_as_described">No coincideix amb la descripció</string>
     <string name="market_refund_reason_not_received">No rebut</string>
     <string name="market_refund_reason_other">Altres</string>
-    <string name="market_refund_reason_unauthorised">No autoritzat</string>
+    <string name="market_refund_reason_unauthorised">Pagament no fet per mi</string>
     <string name="market_refund_submit">Sol·licita el reemborsament</string>
     <string name="market_refund_title">Sol·licita el reemborsament</string>
     <string name="market_report_dialog_cancel">Cancel·la</string>
@@ -297,6 +297,8 @@
     <string name="market_sidebar_subscriptions">Subscripcions</string>
     <string name="market_status_active">Actiu</string>
     <string name="market_status_cancelled">Cancel·lada</string>
+    <string name="market_status_cancelled_auction">Cancel·lada</string>
+    <string name="market_status_cancelled_subscription">Cancel·lada</string>
     <string name="market_status_completed">Completat</string>
     <string name="market_status_delivered">Lliurat</string>
     <string name="market_status_disputed">Disputat</string>
@@ -624,7 +626,7 @@
     <string name="market_messages_report">Informa d\'aquesta conversa</string>
     <string name="market_report_conversation_title">Informa de la conversa</string>
     <string name="market_audit_auction_cancelled">Subhasta cancel·lada</string>
-    <string name="market_dispute_status_open">Obre</string>
+    <string name="market_dispute_status_open">Obert</string>
     <string name="market_dispute_status_responded">Respost</string>
     <string name="market_dispute_status_resolved_buyer">Resolt (comprador)</string>
     <string name="market_dispute_status_resolved_seller">Resolt (venedor)</string>
@@ -700,7 +702,7 @@
     <string name="market_editor_asset_too_large">%1$s és massa gran. Un fitxer pot ocupar com a màxim %2$s.</string>
     <string name="market_purchase_dispute_withdraw">Retira la disputa</string>
     <string name="market_purchase_dispute_withdraw_title">Vols retirar la disputa?</string>
-    <string name="market_purchase_dispute_withdraw_body">La disputa es tanca per al venedor i la comanda torna a l\'estat en què era.</string>
+    <string name="market_purchase_dispute_withdraw_body">La disputa es tanca a favor del venedor i la comanda torna a l\'estat on era.</string>
     <string name="market_purchase_dispute_withdrawn">Disputa retirada</string>
     <string name="market_subscriptions_action_update_payment">Actualitza el mètode de pagament</string>
     <string name="market_subscriptions_cancel_past_due_body">Això cancel·larà la teva subscripció ara. El pagament de renovació ha fallat, així que l\'accés s\'acaba immediatament.</string>

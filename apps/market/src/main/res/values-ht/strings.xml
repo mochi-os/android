@@ -282,7 +282,7 @@
     <string name="market_refund_reason_not_as_described">Pa jan sa dekri</string>
     <string name="market_refund_reason_not_received">Pa resevwa</string>
     <string name="market_refund_reason_other">Lòt</string>
-    <string name="market_refund_reason_unauthorised">Pa otorize</string>
+    <string name="market_refund_reason_unauthorised">Se pa mwen ki fè peman an</string>
     <string name="market_refund_submit">Mande ranbousman</string>
     <string name="market_refund_title">Mande ranbousman</string>
     <string name="market_report_dialog_cancel">Anile</string>
@@ -351,6 +351,8 @@
     <string name="market_sidebar_subscriptions">Abònman</string>
     <string name="market_status_active">Aktif</string>
     <string name="market_status_cancelled">Anile</string>
+    <string name="market_status_cancelled_auction">Anile</string>
+    <string name="market_status_cancelled_subscription">Anile</string>
     <string name="market_status_completed">Konplete</string>
     <string name="market_status_delivered">Livre</string>
     <string name="market_status_disputed">Konteste</string>
@@ -624,7 +626,7 @@
     <string name="market_messages_report">Rapòte konvèsasyon sa a</string>
     <string name="market_report_conversation_title">Rapòte konvèsasyon</string>
     <string name="market_audit_auction_cancelled">Vann piblik anile</string>
-    <string name="market_dispute_status_open">Louvri</string>
+    <string name="market_dispute_status_open">Ouvè</string>
     <string name="market_dispute_status_responded">Reponn</string>
     <string name="market_dispute_status_resolved_buyer">Rezoud (achtè)</string>
     <string name="market_dispute_status_resolved_seller">Rezoud (vandè)</string>
@@ -695,7 +697,7 @@
     <string name="market_editor_asset_too_large">%1$s twò gwo. Yon fichye pa ka depase %2$s.</string>
     <string name="market_purchase_dispute_withdraw">Retire dispit la</string>
     <string name="market_purchase_dispute_withdraw_title">Retire dispit la?</string>
-    <string name="market_purchase_dispute_withdraw_body">Dispit la fèmen pou vandè a, epi kòmand lan retounen jan li te ye a.</string>
+    <string name="market_purchase_dispute_withdraw_body">Diskisyon an fèmen an favè vandè a, epi kòmand lan retounen jan li te ye a.</string>
     <string name="market_purchase_dispute_withdrawn">Dispit retire</string>
     <string name="market_subscriptions_action_update_payment">Mete metòd peman an ajou</string>
     <string name="market_subscriptions_cancel_past_due_body">Sa pral anile abònman w lan kounye a. Peman renouvèlman li an echwe, kidonk aksè a fini touswit.</string>

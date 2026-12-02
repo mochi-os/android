@@ -234,7 +234,7 @@
     <string name="market_refund_reason_not_as_described">説明と異なる</string>
     <string name="market_refund_reason_not_received">未受領</string>
     <string name="market_refund_reason_other">その他</string>
-    <string name="market_refund_reason_unauthorised">未承認</string>
+    <string name="market_refund_reason_unauthorised">自分が行っていない支払い</string>
     <string name="market_refund_submit">返金をリクエスト</string>
     <string name="market_refund_title">返金をリクエスト</string>
     <string name="market_report_dialog_cancel">キャンセル</string>
@@ -297,6 +297,8 @@
     <string name="market_sidebar_subscriptions">サブスクリプション</string>
     <string name="market_status_active">アクティブ</string>
     <string name="market_status_cancelled">キャンセル済み</string>
+    <string name="market_status_cancelled_auction">キャンセル済み</string>
+    <string name="market_status_cancelled_subscription">解約済み</string>
     <string name="market_status_completed">完了</string>
     <string name="market_status_delivered">配達済み</string>
     <string name="market_status_disputed">係争中</string>
@@ -624,7 +626,7 @@
     <string name="market_messages_report">この会話を報告</string>
     <string name="market_report_conversation_title">会話を報告</string>
     <string name="market_audit_auction_cancelled">オークションがキャンセルされました</string>
-    <string name="market_dispute_status_open">開く</string>
+    <string name="market_dispute_status_open">オープン</string>
     <string name="market_dispute_status_responded">応答済み</string>
     <string name="market_dispute_status_resolved_buyer">解決済み（買い手）</string>
     <string name="market_dispute_status_resolved_seller">解決済み（売り手）</string>
@@ -695,7 +697,7 @@
     <string name="market_editor_asset_too_large">%1$s は大きすぎます。ファイルの上限は %2$s です。</string>
     <string name="market_purchase_dispute_withdraw">異議を取り下げる</string>
     <string name="market_purchase_dispute_withdraw_title">異議を取り下げますか?</string>
-    <string name="market_purchase_dispute_withdraw_body">販売者側の異議は終了し、注文は元の状態に戻ります。</string>
+    <string name="market_purchase_dispute_withdraw_body">異議申し立ては販売者に有利な形で解決され、注文は元の状態に戻ります。</string>
     <string name="market_purchase_dispute_withdrawn">異議を取り下げました</string>
     <string name="market_subscriptions_action_update_payment">支払い方法を更新</string>
     <string name="market_subscriptions_cancel_past_due_body">サブスクリプションを今すぐキャンセルします。更新の支払いに失敗したため、アクセスは直ちに終了します。</string>

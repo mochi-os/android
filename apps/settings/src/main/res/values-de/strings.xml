@@ -230,7 +230,7 @@
     <string name="account_recovery_regenerate">Codes neu generieren</string>
     <string name="account_recovery_regen_title">Wiederherstellungscodes neu generieren?</string>
     <string name="account_recovery_regen_message">Vorhandene Codes funktionieren sofort nicht mehr. Bewahren Sie die neuen sicher auf.</string>
-    <string name="account_recovery_codes_warning">Bewahren Sie diese Codes auf — jeder kann nur einmal verwendet werden. Sie werden nicht erneut angezeigt.</string>
+    <string name="account_recovery_codes_warning">Bewahren Sie diese Codes auf — jeder kann nur einmal verwendet werden. Die Codes werden nicht erneut angezeigt.</string>
     <string name="sessions_title">Sitzungen</string>
     <string name="sessions_empty">Keine aktiven Sitzungen.</string>
     <string name="sessions_revoke_message">Das Gerät, das diese Sitzung verwendet, wird abgemeldet.</string>
@@ -278,8 +278,8 @@
     <string name="system_users_revoke_all_title">Alle Sitzungen widerrufen?</string>
     <string name="system_users_revoke_all_message">Alle aktiven Sitzungen dieses Benutzers werden abgemeldet.</string>
     <plurals name="system_users_pagination_status">
-        <item quantity="one">Zeige %1$s–%2$s von %3$s Benutzer</item>
-        <item quantity="other">Zeige %1$s–%2$s von %3$s Benutzern</item>
+        <item quantity="one">%1$s–%2$s von %3$s Benutzer</item>
+        <item quantity="other">%1$s–%2$s von %3$s Benutzern</item>
     </plurals>
     <string name="account_title">Konto</string>
     <string name="account_section_identity">Identität</string>
@@ -464,7 +464,7 @@
     <string name="networks_released">Handle freigegeben</string>
     <string name="networks_release_failed">Handle konnte nicht freigegeben werden</string>
     <string name="networks_release_title">Dieses Handle freigeben?</string>
-    <string name="networks_release_message">\"%1$s\" und die Namen darunter werden freigegeben, sodass jeder sie nehmen kann. Ihre Konten, alles, was diese veröffentlicht haben, und ihre Follower werden entfernt.</string>
+    <string name="networks_release_message">\"%1$s\" und die Namen darunter werden freigegeben, sodass jeder sie nehmen kann. Die Konten darauf, alles, was diese veröffentlicht haben, und ihre Follower werden entfernt.</string>
     <string name="networks_name_on">%1$s auf %2$s</string>
     <string name="networks_network_for">%1$s für %2$s</string>
     <string name="networks_linked_accounts">Verknüpfte Konten</string>
@@ -566,8 +566,8 @@
     <string name="handles_empty_search">Keine Handles entsprechen Ihrer Suche</string>
     <string name="handles_search_placeholder">Handles suchen</string>
     <plurals name="handles_pagination_status">
-        <item quantity="one">Zeige %1$s–%2$s von %3$s Handle</item>
-        <item quantity="other">Zeige %1$s–%2$s von %3$s Handles</item>
+        <item quantity="one">%1$s–%2$s von %3$s Handle</item>
+        <item quantity="other">%1$s–%2$s von %3$s Handles</item>
     </plurals>
     <string name="handles_community">Gemeinschaft</string>
     <string name="handles_name_under">Name unter %1$s</string>

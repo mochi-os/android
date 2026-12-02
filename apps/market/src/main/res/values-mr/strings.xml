@@ -271,7 +271,7 @@
     <string name="market_refund_reason_not_as_described">वर्णनाप्रमाणे नाही</string>
     <string name="market_refund_reason_not_received">मिळाले नाही</string>
     <string name="market_refund_reason_other">इतर</string>
-    <string name="market_refund_reason_unauthorised">अनधिकृत</string>
+    <string name="market_refund_reason_unauthorised">पेमेंट मी केलेले नाही</string>
     <string name="market_refund_submit">रिफंडची विनंती करा</string>
     <string name="market_refund_title">रिफंडची विनंती करा</string>
     <string name="market_report_dialog_cancel">रद्द करा</string>
@@ -340,6 +340,8 @@
     <string name="market_sidebar_subscriptions">सबस्क्रिप्शन्स</string>
     <string name="market_status_active">सक्रिय</string>
     <string name="market_status_cancelled">रद्द केले</string>
+    <string name="market_status_cancelled_auction">रद्द केले</string>
+    <string name="market_status_cancelled_subscription">रद्द केले</string>
     <string name="market_status_completed">पूर्ण केले</string>
     <string name="market_status_delivered">वितरित</string>
     <string name="market_status_disputed">विवादित</string>
@@ -624,7 +626,7 @@
     <string name="market_messages_report">हे संभाषण रिपोर्ट करा</string>
     <string name="market_report_conversation_title">संभाषण रिपोर्ट करा</string>
     <string name="market_audit_auction_cancelled">लिलाव रद्द केला</string>
-    <string name="market_dispute_status_open">उघडा</string>
+    <string name="market_dispute_status_open">उघडे</string>
     <string name="market_dispute_status_responded">प्रतिसाद दिला</string>
     <string name="market_dispute_status_resolved_buyer">निराकरण केले (खरेदीदार)</string>
     <string name="market_dispute_status_resolved_seller">निकाली काढले (विक्रेता)</string>
@@ -700,7 +702,7 @@
     <string name="market_editor_asset_too_large">%1$s खूप मोठी आहे. एक फाइल जास्तीत जास्त %2$s असू शकते.</string>
     <string name="market_purchase_dispute_withdraw">वाद मागे घ्या</string>
     <string name="market_purchase_dispute_withdraw_title">वाद मागे घ्यायचा?</string>
-    <string name="market_purchase_dispute_withdraw_body">विक्रेत्यासाठी वाद बंद होईल आणि ऑर्डर पूर्वीच्या स्थितीत परत जाईल.</string>
+    <string name="market_purchase_dispute_withdraw_body">विवाद विक्रेत्याच्या बाजूने निकाली निघतो आणि ऑर्डर पूर्वीच्या स्थितीत परत जाते.</string>
     <string name="market_purchase_dispute_withdrawn">वाद मागे घेतला</string>
     <string name="market_subscriptions_action_update_payment">पेमेंट पद्धत अपडेट करा</string>
     <string name="market_subscriptions_cancel_past_due_body">हे तुमची सदस्यता आत्ताच रद्द करेल. तिचे नूतनीकरण पेमेंट अयशस्वी झाले, म्हणून प्रवेश लगेच संपेल.</string>

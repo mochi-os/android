@@ -221,7 +221,7 @@
     <string name="staff_disputes_reason_not_as_described">বর্ণিত হিসেবে নয়</string>
     <string name="staff_disputes_reason_not_received">প্রাপ্ত হয়নি</string>
     <string name="staff_disputes_reason_other">অন্যান্য</string>
-    <string name="staff_disputes_reason_unauthorised">অনুমোদিত নয়</string>
+    <string name="staff_disputes_reason_unauthorised">পেমেন্টটি আমি করিনি</string>
     <string name="staff_disputes_refund_amount_label">ফেরতের পরিমাণ (%1$s)</string>
     <string name="staff_disputes_refund_help">%1$s এর পূর্ণ ফেরতের জন্য খালি রাখুন। আংশিক ফেরতের জন্য ছোট পরিমাণ দিন।</string>
     <string name="staff_disputes_refund_must_be_positive">রিফান্ডের পরিমাণ অবশ্যই শূন্যের চেয়ে বেশি হতে হবে</string>

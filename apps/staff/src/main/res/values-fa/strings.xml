@@ -221,7 +221,7 @@
     <string name="staff_disputes_reason_not_as_described">مطابق توصیف نیست</string>
     <string name="staff_disputes_reason_not_received">دریافت نشده</string>
     <string name="staff_disputes_reason_other">سایر</string>
-    <string name="staff_disputes_reason_unauthorised">غیرمجاز</string>
+    <string name="staff_disputes_reason_unauthorised">این پرداخت را من انجام نداده‌ام</string>
     <string name="staff_disputes_refund_amount_label">مبلغ بازپرداخت (%1$s)</string>
     <string name="staff_disputes_refund_help">برای بازپرداخت کامل %1$s خالی بگذارید. مبلغ کمتر برای بازپرداخت جزئی وارد کنید.</string>
     <string name="staff_disputes_refund_must_be_positive">مبلغ بازپرداخت باید بیشتر از صفر باشد</string>

@@ -234,7 +234,7 @@
     <string name="market_refund_reason_not_as_described">Inte som beskrivet</string>
     <string name="market_refund_reason_not_received">Ej mottagen</string>
     <string name="market_refund_reason_other">Övrigt</string>
-    <string name="market_refund_reason_unauthorised">Obehörig</string>
+    <string name="market_refund_reason_unauthorised">Betalningen gjordes inte av mig</string>
     <string name="market_refund_submit">Begär återbetalning</string>
     <string name="market_refund_title">Begär återbetalning</string>
     <string name="market_report_dialog_cancel">Avbryt</string>
@@ -297,6 +297,8 @@
     <string name="market_sidebar_subscriptions">Prenumerationer</string>
     <string name="market_status_active">Aktiv</string>
     <string name="market_status_cancelled">Annullerad</string>
+    <string name="market_status_cancelled_auction">Avbruten</string>
+    <string name="market_status_cancelled_subscription">Uppsagd</string>
     <string name="market_status_completed">Slutförd</string>
     <string name="market_status_delivered">Levererad</string>
     <string name="market_status_disputed">Bestridd</string>
@@ -624,7 +626,7 @@
     <string name="market_messages_report">Rapportera denna konversation</string>
     <string name="market_report_conversation_title">Rapportera konversation</string>
     <string name="market_audit_auction_cancelled">Auktion avbruten</string>
-    <string name="market_dispute_status_open">Öppna</string>
+    <string name="market_dispute_status_open">Öppen</string>
     <string name="market_dispute_status_responded">Svarat</string>
     <string name="market_dispute_status_resolved_buyer">Löst (köpare)</string>
     <string name="market_dispute_status_resolved_seller">Löst (säljare)</string>
@@ -700,7 +702,7 @@
     <string name="market_editor_asset_too_large">%1$s är för stor. En fil får vara högst %2$s.</string>
     <string name="market_purchase_dispute_withdraw">Återkalla tvist</string>
     <string name="market_purchase_dispute_withdraw_title">Återkalla tvisten?</string>
-    <string name="market_purchase_dispute_withdraw_body">Tvisten stängs för säljaren och beställningen återgår till hur den var.</string>
+    <string name="market_purchase_dispute_withdraw_body">Tvisten avgörs till säljarens fördel och beställningen återgår till där den var.</string>
     <string name="market_purchase_dispute_withdrawn">Tvisten återkallad</string>
     <string name="market_subscriptions_action_update_payment">Uppdatera betalningsmetod</string>
     <string name="market_subscriptions_cancel_past_due_body">Detta avslutar din prenumeration nu. Förnyelsebetalningen misslyckades, så åtkomsten upphör direkt.</string>

@@ -13,8 +13,6 @@
     <string name="market_appeal_dialog_reason_label">為什麼要申訴?</string>
     <string name="market_appeal_dialog_submitting">正在提交…</string>
     <string name="market_appeal_dialog_title">申訴移除</string>
-    <string name="market_bid_dialog_ceiling_help">我哋會自動將您嘅出價提高至保持領先所需嘅最低金額,最高至此上限。</string>
-    <string name="market_bid_dialog_outbid">您嘅出價已提交,但即時被超越。另一位競標者設定咗更高嘅上限。佢哋目前嘅出價為 %1$s。</string>
     <string name="market_bid_dialog_current_high">目前最高出價: %1$s</string>
     <string name="market_bid_dialog_failed">無法出價</string>
     <string name="market_bid_dialog_submitting">出價中</string>
@@ -63,7 +61,6 @@
     <string name="market_listings_load_failed">無法載入你的商品</string>
     <string name="market_listings_new">新增商品</string>
     <string name="market_listings_search_placeholder">搜尋你的商品</string>
-    <string name="market_messages_inbox_empty_subtitle">當你向賣家發送訊息 (或買家向你發送訊息) 時,對話將出現在這裡。</string>
     <string name="market_messages_send">發送</string>
     <string name="market_price_from">由 %1$s 起</string>
     <string name="market_price_high_bid">最高出價: %1$s</string>
@@ -134,8 +131,7 @@
     <string name="market_listing_detail_report">舉報刊登</string>
     <string name="market_purchase_dispute_chargeback_body">您的銀行對此訂單提出了拒付。Stripe 正與賣家處理爭議；結果出爐後會顯示於此。</string>
     <string name="market_purchase_dispute_resolution">職員裁決</string>
-    <string name="market_purchase_review_hidden">在賣家評價您之前或 14 日後才會公開。</string>
-    <string name="market_refund_reason_unauthorised">此付款並非由我本人進行</string>
+    <string name="market_purchase_review_hidden">在賣家評價您之後或 14 日後才會公開。</string>
     <string name="market_report_dialog_failed">提交舉報失敗</string>
     <string name="market_report_dialog_success">舉報已提交</string>
     <string name="market_report_dialog_title">舉報刊登</string>

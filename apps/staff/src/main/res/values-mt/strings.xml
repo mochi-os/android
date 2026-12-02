@@ -210,7 +210,7 @@
     <string name="staff_disputes_reason_not_as_described">Mhux kif deskritt</string>
     <string name="staff_disputes_reason_not_received">Mhux riċevut</string>
     <string name="staff_disputes_reason_other">Oħra</string>
-    <string name="staff_disputes_reason_unauthorised">Mhux awtorizzat</string>
+    <string name="staff_disputes_reason_unauthorised">Il-ħlas ma sarx minni</string>
     <string name="staff_disputes_refund_must_be_positive">L-ammont tar-rifużjoni jrid ikun akbar minn żero</string>
     <string name="staff_disputes_resolution_buyer">Solvi għax-xerrej</string>
     <string name="staff_disputes_resolution_label">Riżoluzzjoni</string>

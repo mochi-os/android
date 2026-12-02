@@ -221,7 +221,7 @@
     <string name="staff_disputes_reason_not_as_described">Non conforme à la description</string>
     <string name="staff_disputes_reason_not_received">Non reçu</string>
     <string name="staff_disputes_reason_other">Autre</string>
-    <string name="staff_disputes_reason_unauthorised">Non autorisé</string>
+    <string name="staff_disputes_reason_unauthorised">Paiement non effectué par moi</string>
     <string name="staff_disputes_refund_amount_label">Montant du remboursement (%1$s)</string>
     <string name="staff_disputes_refund_help">Laissez vide pour un remboursement intégral de %1$s. Saisissez un montant inférieur pour un remboursement partiel.</string>
     <string name="staff_disputes_refund_must_be_positive">Le montant du remboursement doit être supérieur à zéro</string>

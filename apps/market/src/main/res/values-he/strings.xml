@@ -234,7 +234,7 @@
     <string name="market_refund_reason_not_as_described">לא כפי שתואר</string>
     <string name="market_refund_reason_not_received">לא התקבל</string>
     <string name="market_refund_reason_other">אחר</string>
-    <string name="market_refund_reason_unauthorised">לא מורשה</string>
+    <string name="market_refund_reason_unauthorised">התשלום לא בוצע על ידי</string>
     <string name="market_refund_submit">בקש החזר</string>
     <string name="market_refund_title">בקש החזר</string>
     <string name="market_report_dialog_cancel">ביטול</string>
@@ -297,6 +297,8 @@
     <string name="market_sidebar_subscriptions">מנויים</string>
     <string name="market_status_active">פעיל</string>
     <string name="market_status_cancelled">בוטלה</string>
+    <string name="market_status_cancelled_auction">בוטלה</string>
+    <string name="market_status_cancelled_subscription">בוטל</string>
     <string name="market_status_completed">הושלם</string>
     <string name="market_status_delivered">נמסר</string>
     <string name="market_status_disputed">במחלוקת</string>
@@ -626,7 +628,7 @@
     <string name="market_messages_report">דווח על השיחה הזו</string>
     <string name="market_report_conversation_title">דווח על שיחה</string>
     <string name="market_audit_auction_cancelled">המכירה הפומבית בוטלה</string>
-    <string name="market_dispute_status_open">פתיחה</string>
+    <string name="market_dispute_status_open">פתוח</string>
     <string name="market_dispute_status_responded">הושב</string>
     <string name="market_dispute_status_resolved_buyer">נפתר (קונה)</string>
     <string name="market_dispute_status_resolved_seller">נפתר (מוכר)</string>
@@ -707,7 +709,7 @@
     <string name="market_editor_asset_too_large">%1$s גדול מדי. גודל קובץ יכול להיות עד %2$s.</string>
     <string name="market_purchase_dispute_withdraw">בטל את המחלוקת</string>
     <string name="market_purchase_dispute_withdraw_title">לבטל את המחלוקת?</string>
-    <string name="market_purchase_dispute_withdraw_body">המחלוקת נסגרת מול המוכר, וההזמנה חוזרת למצבה הקודם.</string>
+    <string name="market_purchase_dispute_withdraw_body">המחלוקת נסגרת לטובת המוכר, וההזמנה חוזרת למצבה הקודם.</string>
     <string name="market_purchase_dispute_withdrawn">המחלוקת בוטלה</string>
     <string name="market_subscriptions_action_update_payment">עדכן אמצעי תשלום</string>
     <string name="market_subscriptions_cancel_past_due_body">פעולה זו תבטל את המנוי שלך עכשיו. תשלום החידוש נכשל, ולכן הגישה מסתיימת מיד.</string>

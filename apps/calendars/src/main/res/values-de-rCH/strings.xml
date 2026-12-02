@@ -3,4 +3,5 @@
     <string name="calendars_view">Anzeigen</string>
     <string name="calendars_event_location">Standort</string>
     <string name="calendars_permission_deny">Ablehnen</string>
+    <string name="calendars_poll_large">Der Kalender ist zu gross</string>
 </resources>

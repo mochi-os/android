@@ -205,7 +205,7 @@
     <string name="staff_disputes_reason_not_as_described">Mana willarisqa hinachu</string>
     <string name="staff_disputes_reason_not_received">Mana chaskisqa</string>
     <string name="staff_disputes_reason_other">Huk</string>
-    <string name="staff_disputes_reason_unauthorised">Mana saqisqa</string>
+    <string name="staff_disputes_reason_unauthorised">Pagotaqa manam ñuqachu ruwarqani</string>
     <string name="staff_disputes_refund_must_be_positive">Qullqi kutichiy chaninqa ceromanta aswan kanan</string>
     <string name="staff_disputes_resolution_buyer">Rantiqpaq allichay</string>
     <string name="staff_disputes_resolution_label">Resolución</string>

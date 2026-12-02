@@ -234,7 +234,7 @@
     <string name="market_refund_reason_not_as_described">Si kama ilivyoelezwa</string>
     <string name="market_refund_reason_not_received">Haijapokelewa</string>
     <string name="market_refund_reason_other">Nyingine</string>
-    <string name="market_refund_reason_unauthorised">Hairuhusiwi</string>
+    <string name="market_refund_reason_unauthorised">Malipo hayakufanywa na mimi</string>
     <string name="market_refund_submit">Omba marejesho</string>
     <string name="market_refund_title">Omba marejesho</string>
     <string name="market_report_dialog_cancel">Ghairi</string>
@@ -297,6 +297,8 @@
     <string name="market_sidebar_subscriptions">Usajili</string>
     <string name="market_status_active">Inayotumika</string>
     <string name="market_status_cancelled">Imeghairiwa</string>
+    <string name="market_status_cancelled_auction">Imeghairiwa</string>
+    <string name="market_status_cancelled_subscription">Imeghairiwa</string>
     <string name="market_status_completed">Imekamilika</string>
     <string name="market_status_delivered">Imewasilishwa</string>
     <string name="market_status_disputed">Umepingwa</string>
@@ -624,7 +626,7 @@
     <string name="market_messages_report">Ripoti mazungumzo haya</string>
     <string name="market_report_conversation_title">Ripoti mazungumzo</string>
     <string name="market_audit_auction_cancelled">Mnada umeghairiwa</string>
-    <string name="market_dispute_status_open">Fungua</string>
+    <string name="market_dispute_status_open">Wazi</string>
     <string name="market_dispute_status_responded">Imejibiwa</string>
     <string name="market_dispute_status_resolved_buyer">Imesuluhishwa (mnunuzi)</string>
     <string name="market_dispute_status_resolved_seller">Imesuluhishwa (muuzaji)</string>
@@ -700,7 +702,7 @@
     <string name="market_editor_asset_too_large">%1$s ni kubwa mno. Faili inaweza kuwa hadi %2$s pekee.</string>
     <string name="market_purchase_dispute_withdraw">Ondoa mzozo</string>
     <string name="market_purchase_dispute_withdraw_title">Ondoa mzozo?</string>
-    <string name="market_purchase_dispute_withdraw_body">Mzozo unafungwa kwa muuzaji, na agizo linarudi lilivyokuwa.</string>
+    <string name="market_purchase_dispute_withdraw_body">Mgogoro unatatuliwa kwa manufaa ya muuzaji, na agizo linarudi lilipokuwa.</string>
     <string name="market_purchase_dispute_withdrawn">Mzozo umeondolewa</string>
     <string name="market_subscriptions_action_update_payment">Sasisha njia ya malipo</string>
     <string name="market_subscriptions_cancel_past_due_body">Hii itakata usajili wako sasa. Malipo yake ya kusasisha yameshindwa, kwa hivyo ufikiaji unaisha mara moja.</string>

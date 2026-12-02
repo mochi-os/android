@@ -234,7 +234,7 @@
     <string name="market_refund_reason_not_as_described">Tidak sesuai deskripsi</string>
     <string name="market_refund_reason_not_received">Tidak diterima</string>
     <string name="market_refund_reason_other">Lainnya</string>
-    <string name="market_refund_reason_unauthorised">Tidak diizinkan</string>
+    <string name="market_refund_reason_unauthorised">Bukan saya yang melakukan pembayaran</string>
     <string name="market_refund_submit">Minta pengembalian dana</string>
     <string name="market_refund_title">Minta pengembalian dana</string>
     <string name="market_report_dialog_cancel">Batal</string>
@@ -297,6 +297,8 @@
     <string name="market_sidebar_subscriptions">Langganan</string>
     <string name="market_status_active">Aktif</string>
     <string name="market_status_cancelled">Dibatalkan</string>
+    <string name="market_status_cancelled_auction">Dibatalkan</string>
+    <string name="market_status_cancelled_subscription">Dibatalkan</string>
     <string name="market_status_completed">Selesai</string>
     <string name="market_status_delivered">Terkirim</string>
     <string name="market_status_disputed">Disengketakan</string>
@@ -624,7 +626,7 @@
     <string name="market_messages_report">Laporkan percakapan ini</string>
     <string name="market_report_conversation_title">Laporkan percakapan</string>
     <string name="market_audit_auction_cancelled">Lelang dibatalkan</string>
-    <string name="market_dispute_status_open">Buka</string>
+    <string name="market_dispute_status_open">Terbuka</string>
     <string name="market_dispute_status_responded">Telah ditanggapi</string>
     <string name="market_dispute_status_resolved_buyer">Diselesaikan (pembeli)</string>
     <string name="market_dispute_status_resolved_seller">Diselesaikan (penjual)</string>
@@ -695,7 +697,7 @@
     <string name="market_editor_asset_too_large">%1$s terlalu besar. Ukuran berkas maksimal %2$s.</string>
     <string name="market_purchase_dispute_withdraw">Tarik sengketa</string>
     <string name="market_purchase_dispute_withdraw_title">Tarik sengketa?</string>
-    <string name="market_purchase_dispute_withdraw_body">Sengketa ditutup untuk penjual, dan pesanan kembali ke status sebelumnya.</string>
+    <string name="market_purchase_dispute_withdraw_body">Sengketa diselesaikan dengan memenangkan penjual, dan pesanan kembali ke status sebelumnya.</string>
     <string name="market_purchase_dispute_withdrawn">Sengketa ditarik</string>
     <string name="market_subscriptions_action_update_payment">Perbarui metode pembayaran</string>
     <string name="market_subscriptions_cancel_past_due_body">Ini akan membatalkan langganan Anda sekarang. Pembayaran perpanjangannya gagal, jadi akses langsung berakhir.</string>

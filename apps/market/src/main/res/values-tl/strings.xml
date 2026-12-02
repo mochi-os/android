@@ -271,7 +271,7 @@
     <string name="market_refund_reason_not_as_described">Hindi gaya ng inilarawan</string>
     <string name="market_refund_reason_not_received">Hindi natanggap</string>
     <string name="market_refund_reason_other">Iba pa</string>
-    <string name="market_refund_reason_unauthorised">Hindi pinahihintulutan</string>
+    <string name="market_refund_reason_unauthorised">Hindi ako ang nagbayad</string>
     <string name="market_refund_submit">Humingi ng refund</string>
     <string name="market_refund_title">Humingi ng refund</string>
     <string name="market_report_dialog_cancel">Kanselahin</string>
@@ -340,6 +340,8 @@
     <string name="market_sidebar_subscriptions">Mga subscription</string>
     <string name="market_status_active">Aktibo</string>
     <string name="market_status_cancelled">Kinansela</string>
+    <string name="market_status_cancelled_auction">Kinansela</string>
+    <string name="market_status_cancelled_subscription">Kinansela</string>
     <string name="market_status_completed">Natapos</string>
     <string name="market_status_delivered">Naihatid</string>
     <string name="market_status_disputed">Na-dispute</string>
@@ -624,7 +626,7 @@
     <string name="market_messages_report">I-report ang pag-uusap na ito</string>
     <string name="market_report_conversation_title">I-report ang pag-uusap</string>
     <string name="market_audit_auction_cancelled">Kanselado ang auction</string>
-    <string name="market_dispute_status_open">Buksan</string>
+    <string name="market_dispute_status_open">Bukas</string>
     <string name="market_dispute_status_responded">Tumugon</string>
     <string name="market_dispute_status_resolved_buyer">Naayos (mamimili)</string>
     <string name="market_dispute_status_resolved_seller">Naayos (nagbebenta)</string>
@@ -700,7 +702,7 @@
     <string name="market_editor_asset_too_large">Masyadong malaki ang %1$s. Hanggang %2$s lang ang maaaring laki ng isang file.</string>
     <string name="market_purchase_dispute_withdraw">Bawiin ang dispute</string>
     <string name="market_purchase_dispute_withdraw_title">Bawiin ang dispute?</string>
-    <string name="market_purchase_dispute_withdraw_body">Isasara ang dispute para sa nagbebenta, at babalik ang order sa dati nitong kalagayan.</string>
+    <string name="market_purchase_dispute_withdraw_body">Malulutas ang dispute pabor sa nagbebenta, at babalik ang order sa dati nitong kalagayan.</string>
     <string name="market_purchase_dispute_withdrawn">Binawi ang dispute</string>
     <string name="market_subscriptions_action_update_payment">I-update ang paraan ng pagbabayad</string>
     <string name="market_subscriptions_cancel_past_due_body">Kakanselahin nito ang iyong subscription ngayon. Nabigo ang pagbabayad para sa renewal nito, kaya agad na matatapos ang access.</string>

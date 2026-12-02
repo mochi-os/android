@@ -351,7 +351,7 @@
     <string name="market_refund_reason_not_as_described">Ez bezala deskribatutakoa</string>
     <string name="market_refund_reason_not_received">Jaso gabea</string>
     <string name="market_refund_reason_other">Bestelakoa</string>
-    <string name="market_refund_reason_unauthorised">Baimenik gabe</string>
+    <string name="market_refund_reason_unauthorised">Ordainketa ez dut nik egin</string>
     <string name="market_refund_submit">Eskatu itzulketa</string>
     <string name="market_refund_title">Eskatu itzulketa</string>
     <string name="market_report_dialog_cancel">Utzi</string>
@@ -439,6 +439,8 @@
     <string name="market_sidebar_subscriptions">Harpidetzak</string>
     <string name="market_status_active">Aktiboa</string>
     <string name="market_status_cancelled">Bertan behera utzia</string>
+    <string name="market_status_cancelled_auction">Bertan behera utzia</string>
+    <string name="market_status_cancelled_subscription">Bertan behera utzia</string>
     <string name="market_status_completed">Osatua</string>
     <string name="market_status_delivered">Bidalita</string>
     <string name="market_status_disputed">Eztabaidatua</string>
@@ -623,7 +625,7 @@
     <string name="market_messages_report">Salatu elkarrizketa hau</string>
     <string name="market_report_conversation_title">Salatu elkarrizketa</string>
     <string name="market_audit_auction_cancelled">Enkantea bertan behera utzi da</string>
-    <string name="market_dispute_status_open">Ireki</string>
+    <string name="market_dispute_status_open">Irekita</string>
     <string name="market_dispute_status_responded">Erantzunda</string>
     <string name="market_dispute_status_resolved_buyer">Ebatzita (eroslea)</string>
     <string name="market_dispute_status_resolved_seller">Ebatzita (saltzailea)</string>
@@ -699,7 +701,7 @@
     <string name="market_editor_asset_too_large">%1$s handiegia da. Fitxategien gehienezko tamaina %2$s da.</string>
     <string name="market_purchase_dispute_withdraw">Erretiratu gatazka</string>
     <string name="market_purchase_dispute_withdraw_title">Gatazka erretiratu?</string>
-    <string name="market_purchase_dispute_withdraw_body">Gatazka itxi egiten da saltzailearentzat, eta eskaera lehen zegoen egoerara itzultzen da.</string>
+    <string name="market_purchase_dispute_withdraw_body">Eztabaida saltzailearen alde ixten da, eta eskaera lehengo egoerara itzultzen da.</string>
     <string name="market_purchase_dispute_withdrawn">Gatazka erretiratuta</string>
     <string name="market_subscriptions_action_update_payment">Eguneratu ordainketa-metodoa</string>
     <string name="market_subscriptions_cancel_past_due_body">Honek zure harpidetza bertan behera utziko du orain. Berritze-ordainketak huts egin du; beraz, sarbidea berehala amaitzen da.</string>

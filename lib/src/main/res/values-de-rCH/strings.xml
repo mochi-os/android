@@ -30,7 +30,7 @@
     <string name="notifications_empty">Keine Mitteilungen</string>
     <string name="notifications_clear_all">Alle löschen</string>
     <string name="notifications_clear_all_title">Alle Mitteilungen löschen?</string>
-    <string name="notifications_clear_all_message">Damit werden alle Mitteilungen entfernt. Sie können nicht wiederhergestellt werden.</string>
+    <string name="notifications_clear_all_message">Damit werden alle Mitteilungen entfernt. Diese können nicht wiederhergestellt werden.</string>
     <string name="settings_appearance">Darstellung</string>
     <string name="settings_radius_large">Gross</string>
     <string name="settings_font">Schrift</string>
@@ -48,4 +48,5 @@
     <string name="common_refresh">Neu laden</string>
     <string name="common_continue">Weiter</string>
     <string name="field_type_number">Nummer</string>
+    <string name="color_picker_white">Weiss</string>
 </resources>

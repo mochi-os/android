@@ -279,7 +279,7 @@
     <string name="market_audit_order_staff_read">Visto pela equipe</string>
     <string name="market_bid_dialog_instant_body">Seu lance atinge o preço de “Compre agora”, então ele compra o item agora por %1$s. Depois você tem 96 horas para pagar.</string>
     <string name="market_editor_asset_too_large">%1$s é grande demais. Um arquivo pode ter no máximo %2$s.</string>
-    <string name="market_purchase_dispute_withdraw_body">A disputa é encerrada para o vendedor, e o pedido volta ao estado anterior.</string>
+    <string name="market_purchase_dispute_withdraw_body">A disputa é decidida a favor do vendedor, e o pedido volta ao estado anterior.</string>
     <string name="market_subscriptions_cancel_past_due_body">Isso cancelará sua assinatura agora. O pagamento da renovação falhou, então o acesso termina imediatamente.</string>
     <string name="market_audit_appeal_upheld">Recurso acolhido</string>
     <string name="market_audit_moderation_rejected">Recusado</string>

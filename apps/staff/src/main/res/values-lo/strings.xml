@@ -207,7 +207,7 @@
     <string name="staff_disputes_reason_not_as_described">ບໍ່ຄືກັບທີ່ອະທິບາຍ</string>
     <string name="staff_disputes_reason_not_received">ບໍ່ໄດ້ຮັບ</string>
     <string name="staff_disputes_reason_other">ອື່ນໆ</string>
-    <string name="staff_disputes_reason_unauthorised">ບໍ່ໄດ້ຮັບອະນຸຍາດ</string>
+    <string name="staff_disputes_reason_unauthorised">ຂ້ອຍບໍ່ໄດ້ເປັນຜູ້ຊຳລະເງິນນີ້</string>
     <string name="staff_disputes_refund_must_be_positive">ຈຳນວນຄືນເງິນຕ້ອງຫຼາຍກວ່າສູນ</string>
     <string name="staff_disputes_resolution_buyer">ແກ້ໄຂສຳລັບຜູ້ຊື້</string>
     <string name="staff_disputes_resolution_label">ການແກ້ໄຂ</string>

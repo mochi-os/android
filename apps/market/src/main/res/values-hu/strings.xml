@@ -234,7 +234,7 @@
     <string name="market_refund_reason_not_as_described">Nem a leírásnak megfelelő</string>
     <string name="market_refund_reason_not_received">Nem érkezett meg</string>
     <string name="market_refund_reason_other">Egyéb</string>
-    <string name="market_refund_reason_unauthorised">Nem engedélyezett</string>
+    <string name="market_refund_reason_unauthorised">A fizetést nem én végeztem</string>
     <string name="market_refund_submit">Visszatérítés kérése</string>
     <string name="market_refund_title">Visszatérítés kérése</string>
     <string name="market_report_dialog_cancel">Mégse</string>
@@ -297,6 +297,8 @@
     <string name="market_sidebar_subscriptions">Előfizetések</string>
     <string name="market_status_active">Aktív</string>
     <string name="market_status_cancelled">Törölve</string>
+    <string name="market_status_cancelled_auction">Megszakítva</string>
+    <string name="market_status_cancelled_subscription">Lemondva</string>
     <string name="market_status_completed">Teljesítve</string>
     <string name="market_status_delivered">Kézbesítve</string>
     <string name="market_status_disputed">Vitatott</string>
@@ -626,7 +628,7 @@
     <string name="market_messages_report">Ennek a beszélgetésnek a bejelentése</string>
     <string name="market_report_conversation_title">Beszélgetés bejelentése</string>
     <string name="market_audit_auction_cancelled">Aukció megszakítva</string>
-    <string name="market_dispute_status_open">Megnyitás</string>
+    <string name="market_dispute_status_open">Nyitott</string>
     <string name="market_dispute_status_responded">Válaszolt</string>
     <string name="market_dispute_status_resolved_buyer">Megoldva (vásárló)</string>
     <string name="market_dispute_status_resolved_seller">Megoldva (eladó)</string>
@@ -702,7 +704,7 @@
     <string name="market_editor_asset_too_large">%1$s túl nagy. Egy fájl legfeljebb %2$s méretű lehet.</string>
     <string name="market_purchase_dispute_withdraw">Vita visszavonása</string>
     <string name="market_purchase_dispute_withdraw_title">Vita visszavonása?</string>
-    <string name="market_purchase_dispute_withdraw_body">A vita lezárul az eladó számára, és a rendelés visszakerül korábbi állapotába.</string>
+    <string name="market_purchase_dispute_withdraw_body">A vita az eladó javára lezárul, és a rendelés visszakerül korábbi állapotába.</string>
     <string name="market_purchase_dispute_withdrawn">Vita visszavonva</string>
     <string name="market_subscriptions_action_update_payment">Fizetési mód frissítése</string>
     <string name="market_subscriptions_cancel_past_due_body">Ez most lemondja az előfizetést. A megújítási fizetés sikertelen volt, ezért a hozzáférés azonnal megszűnik.</string>

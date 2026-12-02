@@ -351,7 +351,7 @@
     <string name="market_refund_reason_not_as_described">Ddim fel y disgrifiwyd</string>
     <string name="market_refund_reason_not_received">Heb dderbyn</string>
     <string name="market_refund_reason_other">Arall</string>
-    <string name="market_refund_reason_unauthorised">Heb awdurdod</string>
+    <string name="market_refund_reason_unauthorised">Nid fi wnaeth y taliad</string>
     <string name="market_refund_submit">Gofyn am ad-daliad</string>
     <string name="market_refund_title">Gofyn am ad-daliad</string>
     <string name="market_report_dialog_cancel">Canslo</string>
@@ -439,6 +439,8 @@
     <string name="market_sidebar_subscriptions">Tanysgrifiadau</string>
     <string name="market_status_active">Gweithredol</string>
     <string name="market_status_cancelled">Wedi\'i ganslo</string>
+    <string name="market_status_cancelled_auction">Wedi\'i ganslo</string>
+    <string name="market_status_cancelled_subscription">Wedi\'i ganslo</string>
     <string name="market_status_completed">Wedi cwblhau</string>
     <string name="market_status_delivered">Wedi\'i ddanfon</string>
     <string name="market_status_disputed">Anghydfod</string>
@@ -631,7 +633,7 @@
     <string name="market_messages_report">Riportio\'r sgwrs hon</string>
     <string name="market_report_conversation_title">Riportio sgwrs</string>
     <string name="market_audit_auction_cancelled">Arwerthiant wedi\'i ganslo</string>
-    <string name="market_dispute_status_open">Agor</string>
+    <string name="market_dispute_status_open">Ar agor</string>
     <string name="market_dispute_status_responded">Wedi ymateb</string>
     <string name="market_dispute_status_resolved_buyer">Wedi\'i datrys (prynwr)</string>
     <string name="market_dispute_status_resolved_seller">Wedi\'i datrys (gwerthwr)</string>
@@ -727,7 +729,7 @@
     <string name="market_editor_asset_too_large">Mae %1$s yn rhy fawr. Gall ffeil fod yn %2$s ar y mwyaf.</string>
     <string name="market_purchase_dispute_withdraw">Tynnu\'r anghydfod yn ôl</string>
     <string name="market_purchase_dispute_withdraw_title">Tynnu\'r anghydfod yn ôl?</string>
-    <string name="market_purchase_dispute_withdraw_body">Mae\'r anghydfod yn cau i\'r gwerthwr, ac mae\'r archeb yn mynd yn ôl i\'r man lle\'r oedd hi.</string>
+    <string name="market_purchase_dispute_withdraw_body">Mae\'r anghydfod yn cau o blaid y gwerthwr, ac mae\'r archeb yn mynd yn ôl i\'r man lle\'r oedd.</string>
     <string name="market_purchase_dispute_withdrawn">Anghydfod wedi\'i dynnu\'n ôl</string>
     <string name="market_subscriptions_action_update_payment">Diweddaru\'r dull talu</string>
     <string name="market_subscriptions_cancel_past_due_body">Bydd hyn yn canslo eich tanysgrifiad nawr. Methodd y taliad adnewyddu, felly daw mynediad i ben ar unwaith.</string>

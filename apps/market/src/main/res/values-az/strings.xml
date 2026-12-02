@@ -351,7 +351,7 @@
     <string name="market_refund_reason_not_as_described">Təsvir edildiyi kimi deyil</string>
     <string name="market_refund_reason_not_received">Alınmadı</string>
     <string name="market_refund_reason_other">Digər</string>
-    <string name="market_refund_reason_unauthorised">İcazəsiz</string>
+    <string name="market_refund_reason_unauthorised">Ödənişi mən etməmişəm</string>
     <string name="market_refund_submit">Geri qaytarma tələb et</string>
     <string name="market_refund_title">Geri qaytarma tələb et</string>
     <string name="market_report_dialog_cancel">Ləğv et</string>
@@ -439,6 +439,8 @@
     <string name="market_sidebar_subscriptions">Abunələr</string>
     <string name="market_status_active">Aktiv</string>
     <string name="market_status_cancelled">Ləğv edildi</string>
+    <string name="market_status_cancelled_auction">Ləğv edildi</string>
+    <string name="market_status_cancelled_subscription">Ləğv edildi</string>
     <string name="market_status_completed">Tamamlandı</string>
     <string name="market_status_delivered">Çatdırıldı</string>
     <string name="market_status_disputed">Mübahisə altında</string>
@@ -623,7 +625,7 @@
     <string name="market_messages_report">Bu söhbəti şikayət et</string>
     <string name="market_report_conversation_title">Söhbəti şikayət et</string>
     <string name="market_audit_auction_cancelled">Hərrac ləğv edildi</string>
-    <string name="market_dispute_status_open">Aç</string>
+    <string name="market_dispute_status_open">Açıq</string>
     <string name="market_dispute_status_responded">Cavablandırıldı</string>
     <string name="market_dispute_status_resolved_buyer">Həll edildi (alıcı)</string>
     <string name="market_dispute_status_resolved_seller">Həll edildi (satıcı)</string>
@@ -699,7 +701,7 @@
     <string name="market_editor_asset_too_large">%1$s çox böyükdür. Fayl ən çoxu %2$s ola bilər.</string>
     <string name="market_purchase_dispute_withdraw">Mübahisəni geri götür</string>
     <string name="market_purchase_dispute_withdraw_title">Mübahisə geri götürülsün?</string>
-    <string name="market_purchase_dispute_withdraw_body">Mübahisə satıcı üçün bağlanır və sifariş əvvəlki vəziyyətinə qayıdır.</string>
+    <string name="market_purchase_dispute_withdraw_body">Mübahisə satıcının xeyrinə həll olunur və sifariş əvvəlki vəziyyətinə qayıdır.</string>
     <string name="market_purchase_dispute_withdrawn">Mübahisə geri götürüldü</string>
     <string name="market_subscriptions_action_update_payment">Ödəniş üsulunu yenilə</string>
     <string name="market_subscriptions_cancel_past_due_body">Bu, abunəliyinizi indi ləğv edəcək. Yenilənmə ödənişi alınmadı, ona görə də giriş dərhal bitir.</string>

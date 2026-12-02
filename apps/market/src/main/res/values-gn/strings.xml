@@ -265,7 +265,7 @@
     <string name="market_refund_reason_not_as_described">Ndaha\'éi he\'i haguéicha</string>
     <string name="market_refund_reason_not_received">Noñemog̃uahẽi</string>
     <string name="market_refund_reason_other">Ambue</string>
-    <string name="market_refund_reason_unauthorised">Noñemoneĩriva</string>
+    <string name="market_refund_reason_unauthorised">Jehepyme\'ẽ ndajapói che</string>
     <string name="market_refund_submit">Ejerure viru ñembojevy</string>
     <string name="market_refund_title">Ejerure viru ñembojevy</string>
     <string name="market_report_dialog_cancel">Heja</string>
@@ -334,6 +334,8 @@
     <string name="market_sidebar_subscriptions">Suscripciónkuéra</string>
     <string name="market_status_active">Oikóva</string>
     <string name="market_status_cancelled">Oñehéja</string>
+    <string name="market_status_cancelled_auction">Oñehéja</string>
+    <string name="market_status_cancelled_subscription">Oñehéja</string>
     <string name="market_status_completed">Oñembohu\'ãma</string>
     <string name="market_status_delivered">Oñog̃uahẽma</string>
     <string name="market_status_disputed">Oĩva joavýpe</string>
@@ -624,7 +626,7 @@
     <string name="market_messages_report">Ereporta ko ñomongeta</string>
     <string name="market_report_conversation_title">Ereporta ñomongeta</string>
     <string name="market_audit_auction_cancelled">Subasta ojeheja</string>
-    <string name="market_dispute_status_open">Eipe\'a</string>
+    <string name="market_dispute_status_open">Ojepe\'áva</string>
     <string name="market_dispute_status_responded">Oñembohováima</string>
     <string name="market_dispute_status_resolved_buyer">Oñemyesakãma (ojoguáva)</string>
     <string name="market_dispute_status_resolved_seller">Oñemyesakãma (ñemuhára)</string>
@@ -695,7 +697,7 @@
     <string name="market_editor_asset_too_large">%1$s tuichaiterei. Peteĩ archivo ikatu oguereko %2$s peve.</string>
     <string name="market_purchase_dispute_withdraw">Eguenohẽ joavy</string>
     <string name="market_purchase_dispute_withdraw_title">¿Eguenohẽ joavy?</string>
-    <string name="market_purchase_dispute_withdraw_body">Joavy oñemboty ñemuhárape g̃uarã, ha pedido ojevy oĩha raẽháme.</string>
+    <string name="market_purchase_dispute_withdraw_body">Joavy oñemyesakã ñemuhára oganahápe, ha pedido ojevy oĩhaguépe.</string>
     <string name="market_purchase_dispute_withdrawn">Joavy oñeguenohẽma</string>
     <string name="market_subscriptions_action_update_payment">Embohekopyahu jehepyme\'ẽ rape</string>
     <string name="market_subscriptions_cancel_past_due_body">Kóva ombotýta nde suscripción ko\'ág̃aite. Jehepyme\'ẽ ombopyahu hag̃ua ndaikatúi, upévare jeike opa pya\'eterei.</string>

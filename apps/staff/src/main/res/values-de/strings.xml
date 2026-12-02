@@ -21,7 +21,7 @@
     <string name="staff_accounts_reason_label">Grund</string>
     <string name="staff_accounts_reason_optional_label">Grund (optional)</string>
     <string name="staff_accounts_search_clear">Suche leeren</string>
-    <string name="staff_accounts_search_cut">Weitere Personen passen: Grenze die Suche ein</string>
+    <string name="staff_accounts_search_cut">Weitere Personen passen: Grenzen Sie die Suche ein</string>
     <string name="staff_accounts_search_placeholder">Suchen</string>
     <string name="staff_accounts_seller_buyers">Nur Käufer</string>
     <string name="staff_accounts_seller_chip">Verkäufer</string>
@@ -47,7 +47,7 @@
     <string name="staff_appeals_dialog_title">Über Einspruch entscheiden</string>
     <string name="staff_appeals_empty">Keine ausstehenden Einsprüche</string>
     <string name="staff_appeals_notes_label">Notizen</string>
-    <string name="staff_appeals_reason_label">Einspruchsgrund des Verkäufers</string>
+    <string name="staff_appeals_reason_label">Begründung des Einspruchs des Verkäufers</string>
     <string name="staff_appeals_submit">Absenden</string>
     <string name="staff_appeals_submitting">Wird gesendet…</string>
     <string name="staff_appeals_upheld_toast">Einspruch stattgegeben</string>
@@ -193,7 +193,7 @@
     <string name="staff_dashboard_tab_listings">Angebote</string>
     <string name="staff_dashboard_tab_moderation">Moderation</string>
     <string name="staff_dashboard_tab_orders">Bestellungen</string>
-    <string name="staff_dashboard_tab_signups">Anmeldungen</string>
+    <string name="staff_dashboard_tab_signups">Registrierungen</string>
     <string name="staff_disputes_any_status">Alle Status</string>
     <string name="staff_disputes_cancel">Abbrechen</string>
     <string name="staff_disputes_close">Schließen</string>
@@ -202,7 +202,7 @@
     <string name="staff_disputes_dialog_title_view">Streitfall ansehen</string>
     <string name="staff_disputes_empty">Keine Streitfälle</string>
     <string name="staff_disputes_filter_status_label">Status</string>
-    <string name="staff_disputes_meta_buyer_details">Käuferdetails</string>
+    <string name="staff_disputes_meta_buyer_details">Daten des Käufers</string>
     <string name="staff_disputes_meta_chargeback_fee">Rückbuchungsgebühr</string>
     <string name="staff_disputes_meta_chargeback_fee_kept">von Stripe einbehalten</string>
     <string name="staff_disputes_meta_chargeback_fee_partial">%1$s erstattet</string>
@@ -221,7 +221,7 @@
     <string name="staff_disputes_reason_not_as_described">Nicht wie beschrieben</string>
     <string name="staff_disputes_reason_not_received">Nicht erhalten</string>
     <string name="staff_disputes_reason_other">Sonstige</string>
-    <string name="staff_disputes_reason_unauthorised">Nicht zugelassen</string>
+    <string name="staff_disputes_reason_unauthorised">Zahlung nicht von mir getätigt</string>
     <string name="staff_disputes_refund_amount_label">Erstattungsbetrag (%1$s)</string>
     <string name="staff_disputes_refund_help">Leer lassen für eine vollständige Erstattung von %1$s. Geben Sie einen kleineren Betrag für eine Teilerstattung ein.</string>
     <string name="staff_disputes_refund_must_be_positive">Erstattungsbetrag muss größer als null sein</string>
@@ -239,17 +239,17 @@
     <string name="staff_disputes_stripe_bank_cannot_process">Bank konnte nicht verarbeiten</string>
     <string name="staff_disputes_stripe_check_returned">Scheck zurückgegeben</string>
     <string name="staff_disputes_stripe_credit_not_processed">Gutschrift nicht verarbeitet</string>
-    <string name="staff_disputes_stripe_customer_initiated">Vom Kunden veranlasst</string>
+    <string name="staff_disputes_stripe_customer_initiated">Vom Kunden initiiert</string>
     <string name="staff_disputes_stripe_debit_not_authorized">Lastschrift nicht autorisiert</string>
-    <string name="staff_disputes_stripe_duplicate">Doppelte Abbuchung</string>
+    <string name="staff_disputes_stripe_duplicate">Doppelte Belastung</string>
     <string name="staff_disputes_stripe_fraudulent">Betrügerisch</string>
     <string name="staff_disputes_stripe_general">Allgemein</string>
     <string name="staff_disputes_stripe_incorrect_account_details">Falsche Kontodaten</string>
-    <string name="staff_disputes_stripe_insufficient_funds">Unzureichende Deckung</string>
+    <string name="staff_disputes_stripe_insufficient_funds">Unzureichende Mittel</string>
     <string name="staff_disputes_stripe_product_not_received">Produkt nicht erhalten</string>
     <string name="staff_disputes_stripe_product_unacceptable">Produkt nicht akzeptabel</string>
     <string name="staff_disputes_stripe_subscription_canceled">Abonnement gekündigt</string>
-    <string name="staff_disputes_stripe_unrecognized">Unbekannte Abbuchung</string>
+    <string name="staff_disputes_stripe_unrecognized">Unbekannte Belastung</string>
     <string name="staff_disputes_view">Anzeigen</string>
     <string name="staff_filter_label_moderation">Moderation</string>
     <string name="staff_filter_label_seller">Verkäufer</string>

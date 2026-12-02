@@ -271,7 +271,7 @@
     <string name="market_refund_reason_not_as_described">មិនដូចការពិពណ៌នា</string>
     <string name="market_refund_reason_not_received">មិនបានទទួល</string>
     <string name="market_refund_reason_other">ផ្សេងទៀត</string>
-    <string name="market_refund_reason_unauthorised">មិនបានអនុញ្ញាត</string>
+    <string name="market_refund_reason_unauthorised">ការទូទាត់មិនមែនធ្វើដោយខ្ញុំទេ</string>
     <string name="market_refund_submit">ស្នើសុំការសងវិញ</string>
     <string name="market_refund_title">ស្នើសុំការសងវិញ</string>
     <string name="market_report_dialog_cancel">បោះបង់</string>
@@ -340,6 +340,8 @@
     <string name="market_sidebar_subscriptions">ការជាវ</string>
     <string name="market_status_active">សកម្ម</string>
     <string name="market_status_cancelled">បានលុបចោល</string>
+    <string name="market_status_cancelled_auction">បានលុបចោល</string>
+    <string name="market_status_cancelled_subscription">បានលុបចោល</string>
     <string name="market_status_completed">បានបញ្ចប់</string>
     <string name="market_status_delivered">បានដឹកជញ្ជូន</string>
     <string name="market_status_disputed">មានវិវាទ</string>
@@ -695,7 +697,7 @@
     <string name="market_editor_asset_too_large">%1$s ធំពេក។ ឯកសារមួយអាចមានទំហំអតិបរមា %2$s។</string>
     <string name="market_purchase_dispute_withdraw">ដកវិវាទវិញ</string>
     <string name="market_purchase_dispute_withdraw_title">ដកវិវាទវិញ?</string>
-    <string name="market_purchase_dispute_withdraw_body">វិវាទនឹងត្រូវបិទសម្រាប់អ្នកលក់ ហើយការបញ្ជាទិញនឹងត្រឡប់ទៅស្ថានភាពដើមវិញ។</string>
+    <string name="market_purchase_dispute_withdraw_body">វិវាទត្រូវបានដោះស្រាយដោយអ្នកលក់ជាអ្នកឈ្នះ ហើយការបញ្ជាទិញត្រឡប់ទៅស្ថានភាពដើមវិញ។</string>
     <string name="market_purchase_dispute_withdrawn">បានដកវិវាទវិញ</string>
     <string name="market_subscriptions_action_update_payment">ធ្វើបច្ចុប្បន្នភាពវិធីទូទាត់</string>
     <string name="market_subscriptions_cancel_past_due_body">នេះនឹងបោះបង់ការជាវរបស់អ្នកឥឡូវនេះ។ ការទូទាត់បន្តការជាវបានបរាជ័យ ដូច្នេះសិទ្ធិចូលប្រើនឹងបញ្ចប់ភ្លាមៗ។</string>

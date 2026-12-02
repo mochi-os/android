@@ -211,7 +211,7 @@
     <string name="staff_disputes_reason_not_as_described">Чӣ хеле ки тавсиф шудааст нест</string>
     <string name="staff_disputes_reason_not_received">Қабул нашудааст</string>
     <string name="staff_disputes_reason_other">Дигар</string>
-    <string name="staff_disputes_reason_unauthorised">Иҷозат дода нашуд</string>
+    <string name="staff_disputes_reason_unauthorised">Пардохтро ман накардаам</string>
     <string name="staff_disputes_refund_must_be_positive">Маблағи бозгардонӣ бояд аз сифр зиёдтар бошад</string>
     <string name="staff_disputes_resolution_buyer">Ҳал кардан барои харидор</string>
     <string name="staff_disputes_resolution_label">Қарор</string>

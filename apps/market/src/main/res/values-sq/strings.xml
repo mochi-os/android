@@ -271,7 +271,7 @@
     <string name="market_refund_reason_not_as_described">Jo siç përshkruhet</string>
     <string name="market_refund_reason_not_received">I pamarrë</string>
     <string name="market_refund_reason_other">Tjetër</string>
-    <string name="market_refund_reason_unauthorised">I paautorizuar</string>
+    <string name="market_refund_reason_unauthorised">Pagesa nuk është bërë nga unë</string>
     <string name="market_refund_submit">Kërko rimbursim</string>
     <string name="market_refund_title">Kërko rimbursim</string>
     <string name="market_report_dialog_cancel">Anulo</string>
@@ -340,6 +340,8 @@
     <string name="market_sidebar_subscriptions">Abonimet</string>
     <string name="market_status_active">Aktiv</string>
     <string name="market_status_cancelled">E anuluar</string>
+    <string name="market_status_cancelled_auction">I anuluar</string>
+    <string name="market_status_cancelled_subscription">I anuluar</string>
     <string name="market_status_completed">I përfunduar</string>
     <string name="market_status_delivered">I dorëzuar</string>
     <string name="market_status_disputed">I kontestuar</string>
@@ -624,7 +626,7 @@
     <string name="market_messages_report">Raporto këtë bisedë</string>
     <string name="market_report_conversation_title">Raporto bisedën</string>
     <string name="market_audit_auction_cancelled">Ankandi u anulua</string>
-    <string name="market_dispute_status_open">Hap</string>
+    <string name="market_dispute_status_open">Hapur</string>
     <string name="market_dispute_status_responded">I përgjigjur</string>
     <string name="market_dispute_status_resolved_buyer">I zgjidhur (blerës)</string>
     <string name="market_dispute_status_resolved_seller">I zgjidhur (shitës)</string>
@@ -700,7 +702,7 @@
     <string name="market_editor_asset_too_large">%1$s është shumë i madh. Një skedar mund të jetë maksimumi %2$s.</string>
     <string name="market_purchase_dispute_withdraw">Tërhiq mosmarrëveshjen</string>
     <string name="market_purchase_dispute_withdraw_title">Të tërhiqet mosmarrëveshja?</string>
-    <string name="market_purchase_dispute_withdraw_body">Mosmarrëveshja mbyllet për shitësin dhe porosia kthehet aty ku ishte.</string>
+    <string name="market_purchase_dispute_withdraw_body">Mosmarrëveshja zgjidhet në favor të shitësit dhe porosia kthehet aty ku ishte.</string>
     <string name="market_purchase_dispute_withdrawn">Mosmarrëveshja u tërhoq</string>
     <string name="market_subscriptions_action_update_payment">Përditëso mënyrën e pagesës</string>
     <string name="market_subscriptions_cancel_past_due_body">Kjo do të anulojë abonimin tënd tani. Pagesa e rinovimit dështoi, kështu që aksesi përfundon menjëherë.</string>

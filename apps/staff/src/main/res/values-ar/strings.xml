@@ -221,7 +221,7 @@
     <string name="staff_disputes_reason_not_as_described">ليس كما هو موصوف</string>
     <string name="staff_disputes_reason_not_received">لم يتم الاستلام</string>
     <string name="staff_disputes_reason_other">أخرى</string>
-    <string name="staff_disputes_reason_unauthorised">غير مصرح</string>
+    <string name="staff_disputes_reason_unauthorised">لم أقم بهذا الدفع</string>
     <string name="staff_disputes_refund_amount_label">مبلغ الاسترداد (%1$s)</string>
     <string name="staff_disputes_refund_help">اتركه فارغًا لاسترداد كامل بمقدار %1$s. أدخل مبلغًا أصغر لاسترداد جزئي.</string>
     <string name="staff_disputes_refund_must_be_positive">يجب أن يكون مبلغ الاسترداد أكبر من صفر</string>

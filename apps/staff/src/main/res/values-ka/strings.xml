@@ -215,7 +215,7 @@
     <string name="staff_disputes_reason_not_as_described">არ შეესაბამება აღწერას</string>
     <string name="staff_disputes_reason_not_received">არ არის მიღებული</string>
     <string name="staff_disputes_reason_other">სხვა</string>
-    <string name="staff_disputes_reason_unauthorised">არაავტორიზებული</string>
+    <string name="staff_disputes_reason_unauthorised">გადახდა მე არ განმიხორციელებია</string>
     <string name="staff_disputes_refund_must_be_positive">დაბრუნების ოდენობა ნულზე მეტი უნდა იყოს</string>
     <string name="staff_disputes_resolution_buyer">მყიდველის სასარგებლოდ გადაწყვეტა</string>
     <string name="staff_disputes_resolution_label">გადაწყვეტა</string>

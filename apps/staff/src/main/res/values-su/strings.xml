@@ -206,7 +206,7 @@
     <string name="staff_disputes_reason_not_as_described">Teu sapertos digambarkeun</string>
     <string name="staff_disputes_reason_not_received">Teu katampi</string>
     <string name="staff_disputes_reason_other">Séjén</string>
-    <string name="staff_disputes_reason_unauthorised">Teu diidinan</string>
+    <string name="staff_disputes_reason_unauthorised">Pamayaran sanés ku abdi</string>
     <string name="staff_disputes_refund_must_be_positive">Jumlah réfund kudu leuwih ti nol</string>
     <string name="staff_disputes_resolution_buyer">Rengsékeun pikeun pameuli</string>
     <string name="staff_disputes_resolution_label">Resolusi</string>

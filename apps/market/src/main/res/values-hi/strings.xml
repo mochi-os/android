@@ -234,7 +234,7 @@
     <string name="market_refund_reason_not_as_described">वर्णन के अनुसार नहीं</string>
     <string name="market_refund_reason_not_received">प्राप्त नहीं हुआ</string>
     <string name="market_refund_reason_other">अन्य</string>
-    <string name="market_refund_reason_unauthorised">अनधिकृत</string>
+    <string name="market_refund_reason_unauthorised">भुगतान मैंने नहीं किया</string>
     <string name="market_refund_submit">रिफ़ंड का अनुरोध करें</string>
     <string name="market_refund_title">रिफ़ंड का अनुरोध करें</string>
     <string name="market_report_dialog_cancel">रद्द करें</string>
@@ -297,6 +297,8 @@
     <string name="market_sidebar_subscriptions">सब्सक्रिप्शन</string>
     <string name="market_status_active">सक्रिय</string>
     <string name="market_status_cancelled">रद्द किया गया</string>
+    <string name="market_status_cancelled_auction">रद्द की गई</string>
+    <string name="market_status_cancelled_subscription">रद्द किया गया</string>
     <string name="market_status_completed">पूर्ण</string>
     <string name="market_status_delivered">वितरित</string>
     <string name="market_status_disputed">विवादित</string>
@@ -624,7 +626,7 @@
     <string name="market_messages_report">इस बातचीत को रिपोर्ट करें</string>
     <string name="market_report_conversation_title">बातचीत रिपोर्ट करें</string>
     <string name="market_audit_auction_cancelled">नीलामी रद्द कर दी गई</string>
-    <string name="market_dispute_status_open">खोलें</string>
+    <string name="market_dispute_status_open">खुला</string>
     <string name="market_dispute_status_responded">जवाब दिया गया</string>
     <string name="market_dispute_status_resolved_buyer">हल किया गया (खरीदार)</string>
     <string name="market_dispute_status_resolved_seller">हल किया गया (विक्रेता)</string>
@@ -700,7 +702,7 @@
     <string name="market_editor_asset_too_large">%1$s बहुत बड़ी है। कोई फ़ाइल अधिकतम %2$s की हो सकती है।</string>
     <string name="market_purchase_dispute_withdraw">विवाद वापस लें</string>
     <string name="market_purchase_dispute_withdraw_title">विवाद वापस लें?</string>
-    <string name="market_purchase_dispute_withdraw_body">विक्रेता के लिए विवाद बंद हो जाएगा, और ऑर्डर अपनी पिछली स्थिति में लौट आएगा।</string>
+    <string name="market_purchase_dispute_withdraw_body">विवाद विक्रेता के पक्ष में बंद हो जाता है, और ऑर्डर पहले जैसी स्थिति में लौट जाता है।</string>
     <string name="market_purchase_dispute_withdrawn">विवाद वापस लिया गया</string>
     <string name="market_subscriptions_action_update_payment">भुगतान का तरीका अपडेट करें</string>
     <string name="market_subscriptions_cancel_past_due_body">इससे आपकी सदस्यता अभी रद्द हो जाएगी। इसका नवीनीकरण भुगतान विफल रहा, इसलिए पहुँच तुरंत समाप्त हो जाएगी।</string>

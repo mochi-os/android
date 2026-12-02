@@ -13,9 +13,9 @@
     <string name="words_new_game_no_friends_title">尚無朋友</string>
     <string name="words_new_game_add_friends">新增好友</string>
     <string name="words_detail_status_your_move">輪到您</string>
-    <string name="words_detail_status_you_win">您贏了!</string>
+    <string name="words_detail_status_you_win">您贏了！</string>
     <string name="words_detail_status_game_over">遊戲結束</string>
-    <string name="words_detail_status_opponent_resigned">對手認輸 — 您獲勝!</string>
+    <string name="words_detail_status_opponent_resigned">對手認輸 — 您獲勝！</string>
     <string name="words_detail_status_you_resigned">您已認輸</string>
     <string name="words_detail_label_you">您</string>
     <string name="words_detail_action_shuffle">重新排列字架</string>
@@ -31,8 +31,8 @@
     <string name="words_detail_cancel">取消</string>
     <string name="words_detail_exchange">換牌</string>
     <string name="words_detail_blank_title">選擇字母</string>
-    <string name="words_detail_resign_title">認輸?</string>
-    <string name="words_detail_resign_message">確定要認輸嗎?</string>
+    <string name="words_detail_resign_title">認輸？</string>
+    <string name="words_detail_resign_message">確定要認輸嗎？</string>
 
     <string name="words_channel_name">字詞通知</string>
     <string name="words_channel_description">關於回合、交換和棋局結果的通知。</string>
@@ -85,10 +85,10 @@
     <string name="words_board_premium_name_double_word">雙倍詞分</string>
     <string name="words_board_premium_name_triple_letter">三倍字分</string>
     <string name="words_board_premium_name_double_letter">雙倍字分</string>
-    <string name="words_board_premium_name_start">起始格,雙倍詞分</string>
+    <string name="words_board_premium_name_start">起始格，雙倍詞分</string>
     <string name="words_board_square_empty">空格 %1$s%2$s</string>
     <string name="words_board_square_empty_premium">空格 %1$s%2$s,%3$s</string>
     <string name="words_board_square_tile">%2$s%3$s 處的 %1$s</string>
-    <string name="words_board_square_pending">%2$s%3$s 處的 %1$s,點擊移除</string>
-    <string name="words_board_square_pending_premium">%2$s%3$s 處的 %1$s,%4$s,點擊移除</string>
+    <string name="words_board_square_pending">%2$s%3$s 處的 %1$s，點擊移除</string>
+    <string name="words_board_square_pending_premium">%2$s%3$s 處的 %1$s，%4$s，點擊移除</string>
 </resources>

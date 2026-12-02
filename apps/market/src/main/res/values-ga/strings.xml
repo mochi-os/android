@@ -274,7 +274,7 @@
     <string name="market_refund_reason_not_as_described">Ní mar a tuairiscíodh</string>
     <string name="market_refund_reason_not_received">Gan fáil</string>
     <string name="market_refund_reason_other">Eile</string>
-    <string name="market_refund_reason_unauthorised">Gan údarú</string>
+    <string name="market_refund_reason_unauthorised">Ní mise a rinne an íocaíocht</string>
     <string name="market_refund_submit">Iarr aisíocaíocht</string>
     <string name="market_refund_title">Iarr aisíocaíocht</string>
     <string name="market_report_dialog_cancel">Cealaigh</string>
@@ -343,6 +343,8 @@
     <string name="market_sidebar_subscriptions">Síntiúis</string>
     <string name="market_status_active">Gníomhach</string>
     <string name="market_status_cancelled">Cealaithe</string>
+    <string name="market_status_cancelled_auction">Cealaithe</string>
+    <string name="market_status_cancelled_subscription">Cealaithe</string>
     <string name="market_status_completed">Críochnaithe</string>
     <string name="market_status_delivered">Seachadta</string>
     <string name="market_status_disputed">Faoi aighneas</string>
@@ -630,7 +632,7 @@
     <string name="market_messages_report">Tuairiscigh an comhrá seo</string>
     <string name="market_report_conversation_title">Tuairiscigh comhrá</string>
     <string name="market_audit_auction_cancelled">Ceant cealaithe</string>
-    <string name="market_dispute_status_open">Oscail</string>
+    <string name="market_dispute_status_open">Oscailte</string>
     <string name="market_dispute_status_responded">Freagartha</string>
     <string name="market_dispute_status_resolved_buyer">Réitithe (ceannaitheoir)</string>
     <string name="market_dispute_status_resolved_seller">Réitithe (díoltóir)</string>
@@ -721,7 +723,7 @@
     <string name="market_editor_asset_too_large">Tá %1$s rómhór. Is é %2$s an t-uasmhéid do chomhad.</string>
     <string name="market_purchase_dispute_withdraw">Tarraing siar an díospóid</string>
     <string name="market_purchase_dispute_withdraw_title">Tarraing siar an díospóid?</string>
-    <string name="market_purchase_dispute_withdraw_body">Dúntar an díospóid don díoltóir, agus filleann an t-ordú ar an staid ina raibh sé.</string>
+    <string name="market_purchase_dispute_withdraw_body">Dúntar an díospóid ar son an díoltóra, agus filleann an t-ordú ar an staid a bhí air.</string>
     <string name="market_purchase_dispute_withdrawn">Díospóid tarraingthe siar</string>
     <string name="market_subscriptions_action_update_payment">Nuashonraigh an modh íocaíochta</string>
     <string name="market_subscriptions_cancel_past_due_body">Cuirfidh sé seo do shíntiús ar ceal anois. Theip ar íocaíocht na hathnuachana, mar sin críochnaíonn an rochtain láithreach.</string>

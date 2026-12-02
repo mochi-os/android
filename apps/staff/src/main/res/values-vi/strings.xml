@@ -221,7 +221,7 @@
     <string name="staff_disputes_reason_not_as_described">Không đúng mô tả</string>
     <string name="staff_disputes_reason_not_received">Chưa nhận được</string>
     <string name="staff_disputes_reason_other">Khác</string>
-    <string name="staff_disputes_reason_unauthorised">Không được phép</string>
+    <string name="staff_disputes_reason_unauthorised">Thanh toán không phải do tôi thực hiện</string>
     <string name="staff_disputes_refund_amount_label">Số tiền hoàn (%1$s)</string>
     <string name="staff_disputes_refund_help">Để trống để hoàn toàn bộ %1$s. Nhập số nhỏ hơn để hoàn một phần.</string>
     <string name="staff_disputes_refund_must_be_positive">Số tiền hoàn phải lớn hơn không</string>

@@ -3,9 +3,12 @@
     <string name="market_chargeback_reason_check_returned">Check returned</string>
     <string name="market_chargeback_reason_subscription_canceled">Subscription canceled</string>
     <string name="market_status_cancelled">Canceled</string>
+    <string name="market_status_cancelled_auction">Canceled</string>
+    <string name="market_status_cancelled_subscription">Canceled</string>
     <string name="market_checkout_address_postcode">ZIP code</string>
     <string name="market_checkout_address_region">State</string>
     <string name="market_editor_zone_days_placeholder">e.g. 3-5 business days</string>
     <string name="market_audit_subscription_cancelled">Canceled</string>
     <string name="market_audit_auction_cancelled">Auction canceled</string>
+    <string name="market_purchase_dispute_withdraw_body">The dispute is resolved in the seller\'s favor, and the order goes back to where it was.</string>
 </resources>

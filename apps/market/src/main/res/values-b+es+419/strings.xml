@@ -42,7 +42,6 @@
     <string name="market_purchase_track">Rastrear paquete</string>
     <string name="market_purchases_order_label">Pedido #%1$s</string>
     <string name="market_refund_reason_not_as_described">No coincide con la descripción</string>
-    <string name="market_refund_reason_unauthorised">Pago no realizado por mí</string>
     <string name="market_report_dialog_failed">Error al enviar el reporte</string>
     <string name="market_report_dialog_success">Reporte enviado</string>
     <string name="market_report_dialog_title">Reportar anuncio</string>

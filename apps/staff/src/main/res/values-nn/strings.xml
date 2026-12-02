@@ -107,7 +107,7 @@
     <string name="staff_audit_action_subscription_activated">Abonnement aktivert</string>
     <string name="staff_audit_action_subscription_active">Tilbakeført til aktiv</string>
     <string name="staff_audit_action_subscription_cancel_scheduled">Oppseiing planlagd</string>
-    <string name="staff_audit_action_subscription_cancelled">Sagd opp</string>
+    <string name="staff_audit_action_subscription_cancelled">Sagt opp</string>
     <string name="staff_audit_action_subscription_chargeback">Tilbakeføring motteken</string>
     <string name="staff_audit_action_subscription_chargeback_lost">Tilbakeføring teken til fylgje</string>
     <string name="staff_audit_action_subscription_chargeback_won">Tilbakeføring avvist</string>
@@ -221,7 +221,7 @@
     <string name="staff_disputes_reason_not_as_described">Ikkje som skildra</string>
     <string name="staff_disputes_reason_not_received">Ikkje motteke</string>
     <string name="staff_disputes_reason_other">Anna</string>
-    <string name="staff_disputes_reason_unauthorised">Ikkje autorisert</string>
+    <string name="staff_disputes_reason_unauthorised">Betalinga vart ikkje gjord av meg</string>
     <string name="staff_disputes_refund_amount_label">Refusjonssum (%1$s)</string>
     <string name="staff_disputes_refund_help">Lat ho vere tom for full refusjon av %1$s. Skriv inn ein mindre sum for delvis refusjon.</string>
     <string name="staff_disputes_refund_must_be_positive">Refusjonsbeløp må vera større enn null</string>

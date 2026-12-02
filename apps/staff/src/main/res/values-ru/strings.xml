@@ -221,7 +221,7 @@
     <string name="staff_disputes_reason_not_as_described">Не соответствует описанию</string>
     <string name="staff_disputes_reason_not_received">Не получено</string>
     <string name="staff_disputes_reason_other">Другое</string>
-    <string name="staff_disputes_reason_unauthorised">Не авторизовано</string>
+    <string name="staff_disputes_reason_unauthorised">Платёж совершён не мной</string>
     <string name="staff_disputes_refund_amount_label">Сумма возврата (%1$s)</string>
     <string name="staff_disputes_refund_help">Оставьте пустым для полного возврата %1$s. Введите меньшую сумму для частичного возврата.</string>
     <string name="staff_disputes_refund_must_be_positive">Сумма возврата должна быть больше нуля</string>

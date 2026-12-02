@@ -234,7 +234,7 @@
     <string name="market_refund_reason_not_as_described">Non come descritto</string>
     <string name="market_refund_reason_not_received">Non ricevuto</string>
     <string name="market_refund_reason_other">Altro</string>
-    <string name="market_refund_reason_unauthorised">Non autorizzato</string>
+    <string name="market_refund_reason_unauthorised">Pagamento non effettuato da me</string>
     <string name="market_refund_submit">Richiedi rimborso</string>
     <string name="market_refund_title">Richiedi rimborso</string>
     <string name="market_report_dialog_cancel">Annulla</string>
@@ -297,6 +297,8 @@
     <string name="market_sidebar_subscriptions">Abbonamenti</string>
     <string name="market_status_active">Attivo</string>
     <string name="market_status_cancelled">Annullato</string>
+    <string name="market_status_cancelled_auction">Annullata</string>
+    <string name="market_status_cancelled_subscription">Disdetto</string>
     <string name="market_status_completed">Completato</string>
     <string name="market_status_delivered">Consegnato</string>
     <string name="market_status_disputed">Contestato</string>
@@ -624,7 +626,7 @@
     <string name="market_messages_report">Segnala questa conversazione</string>
     <string name="market_report_conversation_title">Segnala conversazione</string>
     <string name="market_audit_auction_cancelled">Asta annullata</string>
-    <string name="market_dispute_status_open">Apri</string>
+    <string name="market_dispute_status_open">Aperto</string>
     <string name="market_dispute_status_responded">Risposto</string>
     <string name="market_dispute_status_resolved_buyer">Risolto (acquirente)</string>
     <string name="market_dispute_status_resolved_seller">Risolto (venditore)</string>
@@ -700,7 +702,7 @@
     <string name="market_editor_asset_too_large">%1$s è troppo grande. Un file può essere al massimo di %2$s.</string>
     <string name="market_purchase_dispute_withdraw">Ritira contestazione</string>
     <string name="market_purchase_dispute_withdraw_title">Ritirare la contestazione?</string>
-    <string name="market_purchase_dispute_withdraw_body">La contestazione si chiude per il venditore e l\'ordine torna allo stato precedente.</string>
+    <string name="market_purchase_dispute_withdraw_body">La contestazione si chiude a favore del venditore e l\'ordine torna allo stato precedente.</string>
     <string name="market_purchase_dispute_withdrawn">Contestazione ritirata</string>
     <string name="market_subscriptions_action_update_payment">Aggiorna metodo di pagamento</string>
     <string name="market_subscriptions_cancel_past_due_body">Questo annullerà subito il tuo abbonamento. Il pagamento del rinnovo non è riuscito, quindi l\'accesso termina immediatamente.</string>

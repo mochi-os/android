@@ -221,7 +221,7 @@
     <string name="staff_disputes_reason_not_as_described">לא כפי שתואר</string>
     <string name="staff_disputes_reason_not_received">לא התקבל</string>
     <string name="staff_disputes_reason_other">אחר</string>
-    <string name="staff_disputes_reason_unauthorised">לא מורשה</string>
+    <string name="staff_disputes_reason_unauthorised">התשלום לא בוצע על ידי</string>
     <string name="staff_disputes_refund_amount_label">סכום החזר (%1$s)</string>
     <string name="staff_disputes_refund_help">השאר ריק להחזר מלא של %1$s. הזן סכום קטן יותר להחזר חלקי.</string>
     <string name="staff_disputes_refund_must_be_positive">סכום ההחזר חייב להיות גדול מאפס</string>

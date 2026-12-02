@@ -234,7 +234,7 @@
     <string name="market_refund_reason_not_as_described">Не отговаря на описанието</string>
     <string name="market_refund_reason_not_received">Не е получен</string>
     <string name="market_refund_reason_other">Друго</string>
-    <string name="market_refund_reason_unauthorised">Неоторизирано</string>
+    <string name="market_refund_reason_unauthorised">Плащането не е извършено от мен</string>
     <string name="market_refund_submit">Поискай възстановяване</string>
     <string name="market_refund_title">Поискай възстановяване</string>
     <string name="market_report_dialog_cancel">Отказ</string>
@@ -297,6 +297,8 @@
     <string name="market_sidebar_subscriptions">Абонаменти</string>
     <string name="market_status_active">Активно</string>
     <string name="market_status_cancelled">Отменена</string>
+    <string name="market_status_cancelled_auction">Отменен</string>
+    <string name="market_status_cancelled_subscription">Отменен</string>
     <string name="market_status_completed">Завършено</string>
     <string name="market_status_delivered">Доставено</string>
     <string name="market_status_disputed">Оспорено</string>
@@ -626,7 +628,7 @@
     <string name="market_messages_report">Докладвай този разговор</string>
     <string name="market_report_conversation_title">Докладвай разговора</string>
     <string name="market_audit_auction_cancelled">Търгът е отменен</string>
-    <string name="market_dispute_status_open">Отвори</string>
+    <string name="market_dispute_status_open">Отворен</string>
     <string name="market_dispute_status_responded">Отговорено</string>
     <string name="market_dispute_status_resolved_buyer">Разрешен (купувач)</string>
     <string name="market_dispute_status_resolved_seller">Разрешен (продавач)</string>
@@ -702,7 +704,7 @@
     <string name="market_editor_asset_too_large">Файлът %1$s е твърде голям. Максималният размер на файл е %2$s.</string>
     <string name="market_purchase_dispute_withdraw">Оттегли спора</string>
     <string name="market_purchase_dispute_withdraw_title">Оттегляне на спора?</string>
-    <string name="market_purchase_dispute_withdraw_body">Спорът се закрива за продавача, а поръчката се връща в предишното си състояние.</string>
+    <string name="market_purchase_dispute_withdraw_body">Спорът се закрива в полза на продавача и поръчката се връща в предишното си състояние.</string>
     <string name="market_purchase_dispute_withdrawn">Спорът е оттеглен</string>
     <string name="market_subscriptions_action_update_payment">Обнови начина на плащане</string>
     <string name="market_subscriptions_cancel_past_due_body">Това ще отмени абонамента ви сега. Плащането за подновяването се провали, затова достъпът спира веднага.</string>

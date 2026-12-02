@@ -271,7 +271,7 @@
     <string name="market_refund_reason_not_as_described">वर्णन के मुताबिक नइखे</string>
     <string name="market_refund_reason_not_received">नइखे मिलल</string>
     <string name="market_refund_reason_other">दोसर</string>
-    <string name="market_refund_reason_unauthorised">अनधिकृत</string>
+    <string name="market_refund_reason_unauthorised">भुगतान हम ना कइनी</string>
     <string name="market_refund_submit">रिफंड अनुरोध करीं</string>
     <string name="market_refund_title">रिफंड अनुरोध करीं</string>
     <string name="market_report_dialog_cancel">रद्द करीं</string>
@@ -340,6 +340,8 @@
     <string name="market_sidebar_subscriptions">सदस्यता सब</string>
     <string name="market_status_active">सक्रिय</string>
     <string name="market_status_cancelled">रद्द कइल गइल</string>
+    <string name="market_status_cancelled_auction">रद्द कइल गइल</string>
+    <string name="market_status_cancelled_subscription">रद्द कइल गइल</string>
     <string name="market_status_completed">पूरा कइल गइल</string>
     <string name="market_status_delivered">वितरित</string>
     <string name="market_status_disputed">विवादित</string>
@@ -626,7 +628,7 @@
     <string name="market_messages_report">ए बातचीत के रिपोर्ट करीं</string>
     <string name="market_report_conversation_title">बातचीत रिपोर्ट करीं</string>
     <string name="market_audit_auction_cancelled">नीलामी रद्द कइल गइल</string>
-    <string name="market_dispute_status_open">खोलीं</string>
+    <string name="market_dispute_status_open">खुलल</string>
     <string name="market_dispute_status_responded">जवाब दिहल</string>
     <string name="market_dispute_status_resolved_buyer">सुलझल (खरीदार)</string>
     <string name="market_dispute_status_resolved_seller">सुलझल (बिक्रेता)</string>
@@ -702,7 +704,7 @@
     <string name="market_editor_asset_too_large">%1$s बहुत बड़ बा। एगो फाइल ज्यादा से ज्यादा %2$s के हो सकेला।</string>
     <string name="market_purchase_dispute_withdraw">विवाद वापस लीं</string>
     <string name="market_purchase_dispute_withdraw_title">विवाद वापस लीं?</string>
-    <string name="market_purchase_dispute_withdraw_body">बेचेवाला खातिर विवाद बंद हो जाई, आ ऑर्डर पहिले वाला स्थिति में लौट जाई।</string>
+    <string name="market_purchase_dispute_withdraw_body">विवाद बिक्रेता के पक्ष में सुलझ जाला, आ ऑर्डर पहिले जइसन हालत में लउट जाला।</string>
     <string name="market_purchase_dispute_withdrawn">विवाद वापस ले लिहल गइल</string>
     <string name="market_subscriptions_action_update_payment">भुगतान के तरीका अपडेट करीं</string>
     <string name="market_subscriptions_cancel_past_due_body">ई रउरा सदस्यता अबहीं रद्द कर दी। एकर नवीनीकरण भुगतान फेल हो गइल, एह से पहुँच तुरंते खतम हो जाई।</string>

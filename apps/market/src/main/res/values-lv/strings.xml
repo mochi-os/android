@@ -234,7 +234,7 @@
     <string name="market_refund_reason_not_as_described">Neatbilst aprakstam</string>
     <string name="market_refund_reason_not_received">Nav saņemts</string>
     <string name="market_refund_reason_other">Cits</string>
-    <string name="market_refund_reason_unauthorised">Nesankcionēts</string>
+    <string name="market_refund_reason_unauthorised">Maksājumu neveicu es</string>
     <string name="market_refund_submit">Pieprasīt atmaksu</string>
     <string name="market_refund_title">Pieprasīt atmaksu</string>
     <string name="market_report_dialog_cancel">Atcelt</string>
@@ -297,6 +297,8 @@
     <string name="market_sidebar_subscriptions">Abonementi</string>
     <string name="market_status_active">Aktīvs</string>
     <string name="market_status_cancelled">Atcelts</string>
+    <string name="market_status_cancelled_auction">Atcelta</string>
+    <string name="market_status_cancelled_subscription">Atcelts</string>
     <string name="market_status_completed">Pabeigts</string>
     <string name="market_status_delivered">Piegādāts</string>
     <string name="market_status_disputed">Strīdīgs</string>
@@ -626,7 +628,7 @@
     <string name="market_messages_report">Ziņot par šo sarunu</string>
     <string name="market_report_conversation_title">Ziņot par sarunu</string>
     <string name="market_audit_auction_cancelled">Izsole atcelta</string>
-    <string name="market_dispute_status_open">Atvērt</string>
+    <string name="market_dispute_status_open">Atvērts</string>
     <string name="market_dispute_status_responded">Atbildēts</string>
     <string name="market_dispute_status_resolved_buyer">Atrisināts (pircējs)</string>
     <string name="market_dispute_status_resolved_seller">Atrisināts (pārdevējs)</string>
@@ -707,7 +709,7 @@
     <string name="market_editor_asset_too_large">Fails %1$s ir pārāk liels. Faila maksimālais izmērs ir %2$s.</string>
     <string name="market_purchase_dispute_withdraw">Atsaukt strīdu</string>
     <string name="market_purchase_dispute_withdraw_title">Atsaukt strīdu?</string>
-    <string name="market_purchase_dispute_withdraw_body">Strīds pārdevējam tiek slēgts, un pasūtījums atgriežas iepriekšējā stāvoklī.</string>
+    <string name="market_purchase_dispute_withdraw_body">Strīds tiek atrisināts par labu pārdevējam, un pasūtījums atgriežas iepriekšējā stāvoklī.</string>
     <string name="market_purchase_dispute_withdrawn">Strīds atsaukts</string>
     <string name="market_subscriptions_action_update_payment">Atjaunināt maksājuma veidu</string>
     <string name="market_subscriptions_cancel_past_due_body">Tas tagad atcels jūsu abonementu. Tā atjaunošanas maksājums neizdevās, tāpēc piekļuve beidzas nekavējoties.</string>

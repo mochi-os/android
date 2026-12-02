@@ -234,7 +234,7 @@
     <string name="market_refund_reason_not_as_described">Ei kuvauksen mukainen</string>
     <string name="market_refund_reason_not_received">Ei vastaanotettu</string>
     <string name="market_refund_reason_other">Muu</string>
-    <string name="market_refund_reason_unauthorised">Ei sallittu</string>
+    <string name="market_refund_reason_unauthorised">En tehnyt tätä maksua</string>
     <string name="market_refund_submit">Pyydä hyvitystä</string>
     <string name="market_refund_title">Pyydä hyvitystä</string>
     <string name="market_report_dialog_cancel">Peruuta</string>
@@ -297,6 +297,8 @@
     <string name="market_sidebar_subscriptions">Tilaukset</string>
     <string name="market_status_active">Aktiivinen</string>
     <string name="market_status_cancelled">Peruutettu</string>
+    <string name="market_status_cancelled_auction">Peruutettu</string>
+    <string name="market_status_cancelled_subscription">Peruutettu</string>
     <string name="market_status_completed">Valmis</string>
     <string name="market_status_delivered">Toimitettu</string>
     <string name="market_status_disputed">Riitautettu</string>
@@ -624,7 +626,7 @@
     <string name="market_messages_report">Ilmoita tästä keskustelusta</string>
     <string name="market_report_conversation_title">Ilmoita keskustelusta</string>
     <string name="market_audit_auction_cancelled">Huutokauppa peruttu</string>
-    <string name="market_dispute_status_open">Avaa</string>
+    <string name="market_dispute_status_open">Avoin</string>
     <string name="market_dispute_status_responded">Vastattu</string>
     <string name="market_dispute_status_resolved_buyer">Ratkaistu (ostaja)</string>
     <string name="market_dispute_status_resolved_seller">Ratkaistu (myyjä)</string>
@@ -700,7 +702,7 @@
     <string name="market_editor_asset_too_large">%1$s on liian suuri. Tiedoston enimmäiskoko on %2$s.</string>
     <string name="market_purchase_dispute_withdraw">Vedä riita takaisin</string>
     <string name="market_purchase_dispute_withdraw_title">Vedetäänkö riita takaisin?</string>
-    <string name="market_purchase_dispute_withdraw_body">Riita suljetaan myyjän osalta, ja tilaus palaa aiempaan tilaansa.</string>
+    <string name="market_purchase_dispute_withdraw_body">Riita suljetaan myyjän hyväksi, ja tilaus palaa aiempaan tilaansa.</string>
     <string name="market_purchase_dispute_withdrawn">Riita vedetty takaisin</string>
     <string name="market_subscriptions_action_update_payment">Päivitä maksutapa</string>
     <string name="market_subscriptions_cancel_past_due_body">Tämä peruuttaa tilauksesi nyt. Uusimismaksu epäonnistui, joten pääsy päättyy heti.</string>

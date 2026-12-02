@@ -234,7 +234,7 @@
     <string name="market_refund_reason_not_as_described">Ne kot opisano</string>
     <string name="market_refund_reason_not_received">Ni prejeto</string>
     <string name="market_refund_reason_other">Drugo</string>
-    <string name="market_refund_reason_unauthorised">Brez dovoljenja</string>
+    <string name="market_refund_reason_unauthorised">Plačila nisem izvedel jaz</string>
     <string name="market_refund_submit">Zahtevaj vračilo</string>
     <string name="market_refund_title">Zahtevaj vračilo</string>
     <string name="market_report_dialog_cancel">Prekliči</string>
@@ -297,6 +297,8 @@
     <string name="market_sidebar_subscriptions">Naročnine</string>
     <string name="market_status_active">Aktivno</string>
     <string name="market_status_cancelled">Preklicano</string>
+    <string name="market_status_cancelled_auction">Preklicana</string>
+    <string name="market_status_cancelled_subscription">Preklicana</string>
     <string name="market_status_completed">Zaključeno</string>
     <string name="market_status_delivered">Dostavljeno</string>
     <string name="market_status_disputed">Sporno</string>
@@ -628,7 +630,7 @@
     <string name="market_messages_report">Prijavi ta pogovor</string>
     <string name="market_report_conversation_title">Prijavi pogovor</string>
     <string name="market_audit_auction_cancelled">Dražba preklicana</string>
-    <string name="market_dispute_status_open">Odpri</string>
+    <string name="market_dispute_status_open">Odprto</string>
     <string name="market_dispute_status_responded">Odgovorjeno</string>
     <string name="market_dispute_status_resolved_buyer">Razrešeno (kupec)</string>
     <string name="market_dispute_status_resolved_seller">Razrešeno (prodajalec)</string>
@@ -714,7 +716,7 @@
     <string name="market_editor_asset_too_large">Datoteka %1$s je prevelika. Datoteka je lahko velika največ %2$s.</string>
     <string name="market_purchase_dispute_withdraw">Umakni spor</string>
     <string name="market_purchase_dispute_withdraw_title">Umakniti spor?</string>
-    <string name="market_purchase_dispute_withdraw_body">Spor se za prodajalca zapre, naročilo pa se vrne v prejšnje stanje.</string>
+    <string name="market_purchase_dispute_withdraw_body">Spor se razreši v korist prodajalca, naročilo pa se vrne v prejšnje stanje.</string>
     <string name="market_purchase_dispute_withdrawn">Spor umaknjen</string>
     <string name="market_subscriptions_action_update_payment">Posodobi način plačila</string>
     <string name="market_subscriptions_cancel_past_due_body">S tem boste takoj preklicali svojo naročnino. Plačilo za podaljšanje ni uspelo, zato dostop takoj preneha.</string>

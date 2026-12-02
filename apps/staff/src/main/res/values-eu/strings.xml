@@ -221,7 +221,7 @@
     <string name="staff_disputes_reason_not_as_described">Ez bezala deskribatutakoa</string>
     <string name="staff_disputes_reason_not_received">Jaso gabea</string>
     <string name="staff_disputes_reason_other">Bestelakoa</string>
-    <string name="staff_disputes_reason_unauthorised">Baimenik gabe</string>
+    <string name="staff_disputes_reason_unauthorised">Ordainketa ez dut nik egin</string>
     <string name="staff_disputes_refund_amount_label">Itzulketa zenbatekoa (%1$s)</string>
     <string name="staff_disputes_refund_help">Hutsik utzi %1$s itzulketa osorako. Zenbateko txikiagoa idatzi itzulketa partziala egiteko.</string>
     <string name="staff_disputes_refund_must_be_positive">Itzulketaren zenbatekoa zerotik handiagoa izan behar da</string>

@@ -221,7 +221,7 @@
     <string name="staff_disputes_reason_not_as_described">Niet zoals beschreven</string>
     <string name="staff_disputes_reason_not_received">Niet ontvangen</string>
     <string name="staff_disputes_reason_other">Overig</string>
-    <string name="staff_disputes_reason_unauthorised">Niet toegestaan</string>
+    <string name="staff_disputes_reason_unauthorised">Betaling niet door mij gedaan</string>
     <string name="staff_disputes_refund_amount_label">Terugbetalingsbedrag (%1$s)</string>
     <string name="staff_disputes_refund_help">Laat leeg voor een volledige terugbetaling van %1$s. Voer een lager bedrag in voor een gedeeltelijke terugbetaling.</string>
     <string name="staff_disputes_refund_must_be_positive">Terugbetalingsbedrag moet groter zijn dan nul</string>

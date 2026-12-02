@@ -234,7 +234,7 @@
     <string name="market_refund_reason_not_as_described">Açıklanan gibi değil</string>
     <string name="market_refund_reason_not_received">Alınmadı</string>
     <string name="market_refund_reason_other">Diğer</string>
-    <string name="market_refund_reason_unauthorised">Yetkisiz</string>
+    <string name="market_refund_reason_unauthorised">Ödeme benim tarafımdan yapılmadı</string>
     <string name="market_refund_submit">İade talep et</string>
     <string name="market_refund_title">İade talep et</string>
     <string name="market_report_dialog_cancel">İptal</string>
@@ -297,6 +297,8 @@
     <string name="market_sidebar_subscriptions">Abonelikler</string>
     <string name="market_status_active">Etkin</string>
     <string name="market_status_cancelled">İptal edildi</string>
+    <string name="market_status_cancelled_auction">İptal edildi</string>
+    <string name="market_status_cancelled_subscription">İptal edildi</string>
     <string name="market_status_completed">Tamamlandı</string>
     <string name="market_status_delivered">Teslim edildi</string>
     <string name="market_status_disputed">İtiraz edildi</string>
@@ -624,7 +626,7 @@
     <string name="market_messages_report">Bu yazışmayı bildir</string>
     <string name="market_report_conversation_title">Yazışmayı bildir</string>
     <string name="market_audit_auction_cancelled">Açık artırma iptal edildi</string>
-    <string name="market_dispute_status_open">Aç</string>
+    <string name="market_dispute_status_open">Açık</string>
     <string name="market_dispute_status_responded">Yanıtlandı</string>
     <string name="market_dispute_status_resolved_buyer">Çözümlendi (alıcı)</string>
     <string name="market_dispute_status_resolved_seller">Çözümlendi (satıcı)</string>
@@ -700,7 +702,7 @@
     <string name="market_editor_asset_too_large">%1$s çok büyük. Bir dosya en fazla %2$s olabilir.</string>
     <string name="market_purchase_dispute_withdraw">Anlaşmazlığı geri çek</string>
     <string name="market_purchase_dispute_withdraw_title">Anlaşmazlık geri çekilsin mi?</string>
-    <string name="market_purchase_dispute_withdraw_body">Anlaşmazlık satıcı için kapanır ve sipariş önceki durumuna döner.</string>
+    <string name="market_purchase_dispute_withdraw_body">Anlaşmazlık satıcı lehine çözülür ve sipariş önceki durumuna döner.</string>
     <string name="market_purchase_dispute_withdrawn">Anlaşmazlık geri çekildi</string>
     <string name="market_subscriptions_action_update_payment">Ödeme yöntemini güncelle</string>
     <string name="market_subscriptions_cancel_past_due_body">Bu işlem aboneliğini şimdi iptal edecek. Yenileme ödemesi başarısız olduğu için erişim hemen sona erer.</string>

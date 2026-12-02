@@ -221,7 +221,7 @@
     <string name="staff_disputes_reason_not_as_described">Δεν είναι όπως περιγράφεται</string>
     <string name="staff_disputes_reason_not_received">Δεν παραλήφθηκε</string>
     <string name="staff_disputes_reason_other">Άλλο</string>
-    <string name="staff_disputes_reason_unauthorised">Μη εξουσιοδοτημένο</string>
+    <string name="staff_disputes_reason_unauthorised">Η πληρωμή δεν έγινε από εμένα</string>
     <string name="staff_disputes_refund_amount_label">Ποσό επιστροφής (%1$s)</string>
     <string name="staff_disputes_refund_help">Αφήστε κενό για πλήρη επιστροφή %1$s. Εισαγάγετε μικρότερο ποσό για μερική επιστροφή.</string>
     <string name="staff_disputes_refund_must_be_positive">Το ποσό επιστροφής πρέπει να είναι μεγαλύτερο από μηδέν</string>

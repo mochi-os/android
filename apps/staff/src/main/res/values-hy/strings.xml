@@ -221,7 +221,7 @@
     <string name="staff_disputes_reason_not_as_described">Ոչ նկարագրվածի պես</string>
     <string name="staff_disputes_reason_not_received">Չի ստացվել</string>
     <string name="staff_disputes_reason_other">Այլ</string>
-    <string name="staff_disputes_reason_unauthorised">Չլիազորված</string>
+    <string name="staff_disputes_reason_unauthorised">Վճարումն ինձ կողմից չի կատարվել</string>
     <string name="staff_disputes_refund_amount_label">Վերադարձի գումար (%1$s)</string>
     <string name="staff_disputes_refund_help">Թողեք դատարկ՝ %1$s-ի ամբողջական վերադարձի համար։ Մուտքագրեք ավելի փոքր գումար՝ մասնակի վերադարձի համար։</string>
     <string name="staff_disputes_refund_must_be_positive">Վերադարձի գումարը պետք է զրոյից մեծ լինի</string>

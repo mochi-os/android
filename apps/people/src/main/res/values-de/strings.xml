@@ -130,7 +130,7 @@
     <string name="people_books_rename">Umbenennen</string>
     <string name="people_contacts_sort_name">Name</string>
     <string name="people_contacts_sort_recent">Kürzlich hinzugefügt</string>
-    <string name="people_contacts_try_different_search">Probiere einen anderen Suchbegriff</string>
+    <string name="people_contacts_try_different_search">Versuchen Sie einen anderen Suchbegriff</string>
     <string name="people_contacts_unfriend">Freund entfernen</string>
     <string name="people_add_contact_search_placeholder">Zum Suchen tippen</string>
     <string name="people_add_contact_search_start">Beginnen Sie zu tippen, um nach Benutzern zu suchen</string>

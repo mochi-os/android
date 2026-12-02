@@ -963,7 +963,10 @@ class MarketRepository @Inject constructor(
         }
     }
 
-    /** Withdraw the buyer's own dispute [id]: it closes for the seller and the order is restored. */
+    /**
+     * Withdraw the buyer's own dispute [id]: it is resolved in the seller's
+     * favour and the order is restored.
+     */
     suspend fun withdrawDispute(id: String): Dispute {
         return try {
             api.withdrawDispute(id).unwrap()

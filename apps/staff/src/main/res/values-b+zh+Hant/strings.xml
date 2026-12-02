@@ -221,7 +221,7 @@
     <string name="staff_disputes_reason_not_as_described">與描述不符</string>
     <string name="staff_disputes_reason_not_received">未收到</string>
     <string name="staff_disputes_reason_other">其他</string>
-    <string name="staff_disputes_reason_unauthorised">未獲授權</string>
+    <string name="staff_disputes_reason_unauthorised">此付款並非由我本人進行</string>
     <string name="staff_disputes_refund_amount_label">退款金額(%1$s)</string>
     <string name="staff_disputes_refund_help">留空表示全額退款 %1$s。輸入較小金額表示部分退款。</string>
     <string name="staff_disputes_refund_must_be_positive">退款金額必須大於零</string>

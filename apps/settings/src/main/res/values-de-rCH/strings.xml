@@ -4,4 +4,6 @@
     <string name="account_close_action">Konto schliessen</string>
     <string name="account_close_confirm_title">Konto schliessen?</string>
     <string name="notifications_rss_default">Standardmässig benachrichtigen</string>
+    <string name="reports_category_violation">Regelverstoss</string>
+    <string name="reports_dismiss">Schliessen</string>
 </resources>

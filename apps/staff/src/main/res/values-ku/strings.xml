@@ -206,7 +206,7 @@
     <string name="staff_disputes_reason_not_as_described">Ne wek hatî vegotin</string>
     <string name="staff_disputes_reason_not_received">Nehatiye stendin</string>
     <string name="staff_disputes_reason_other">Yên din</string>
-    <string name="staff_disputes_reason_unauthorised">Bê destûr</string>
+    <string name="staff_disputes_reason_unauthorised">Dayîn ne ji aliyê min ve hat kirin</string>
     <string name="staff_disputes_refund_must_be_positive">Mîqdara vegerandinê divê ji sifirê mezintir be</string>
     <string name="staff_disputes_resolution_buyer">Ji bo kirîer çareser bike</string>
     <string name="staff_disputes_resolution_label">Çareserî</string>

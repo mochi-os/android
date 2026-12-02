@@ -271,7 +271,7 @@
     <string name="market_refund_reason_not_as_described">Mana willarisqa hinachu</string>
     <string name="market_refund_reason_not_received">Mana chaskisqa</string>
     <string name="market_refund_reason_other">Huk</string>
-    <string name="market_refund_reason_unauthorised">Mana saqisqa</string>
+    <string name="market_refund_reason_unauthorised">Pagotaqa manam ñuqachu ruwarqani</string>
     <string name="market_refund_submit">Qullqi kutichiyta mañakuy</string>
     <string name="market_refund_title">Qullqi kutichiyta mañakuy</string>
     <string name="market_report_dialog_cancel">Mana ruway</string>
@@ -340,6 +340,8 @@
     <string name="market_sidebar_subscriptions">Suscripcionkuna</string>
     <string name="market_status_active">Kawsachkan</string>
     <string name="market_status_cancelled">Chinkachisqa</string>
+    <string name="market_status_cancelled_auction">Chinkachisqa</string>
+    <string name="market_status_cancelled_subscription">Chinkachisqa</string>
     <string name="market_status_completed">Tukusqa</string>
     <string name="market_status_delivered">Apachisqa</string>
     <string name="market_status_disputed">Disputasqa</string>
@@ -624,7 +626,7 @@
     <string name="market_messages_report">Kay rimanakuyta reportay</string>
     <string name="market_report_conversation_title">Rimanakuyta reportay</string>
     <string name="market_audit_auction_cancelled">Subasta chinkachisqa</string>
-    <string name="market_dispute_status_open">Kichay</string>
+    <string name="market_dispute_status_open">Kichasqa</string>
     <string name="market_dispute_status_responded">Kutichisqa</string>
     <string name="market_dispute_status_resolved_buyer">Allichasqa (rantiq)</string>
     <string name="market_dispute_status_resolved_seller">Allichasqa (qhatuq)</string>
@@ -695,7 +697,7 @@
     <string name="market_editor_asset_too_large">%1$s ancha hatunmi. Huk archivoqa %2$s-kamallam kanman.</string>
     <string name="market_purchase_dispute_withdraw">Disputata kutichiy</string>
     <string name="market_purchase_dispute_withdraw_title">Disputata kutichinkichu?</string>
-    <string name="market_purchase_dispute_withdraw_body">Disputaqa qhatuqpaq wichqakun, pedidotaq ñawpaq kasqanman kutin.</string>
+    <string name="market_purchase_dispute_withdraw_body">Disputaqa qhatuqpa allinninpaq allichakun, pedidotaq ñawpaq kasqanman kutin.</string>
     <string name="market_purchase_dispute_withdrawn">Disputa kutichisqa</string>
     <string name="market_subscriptions_action_update_payment">Pago métodota musuqyachiy</string>
     <string name="market_subscriptions_cancel_past_due_body">Kayqa suscripcionniykita kunallan chinkachinqa. Musuqyachinapaq pagoqa mana atikurqanchu, chaymi yaykuyniyki chayllam tukukun.</string>

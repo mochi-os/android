@@ -271,7 +271,7 @@
     <string name="market_refund_reason_not_as_described">لکه څنګه چې تشریح شوي نه دي</string>
     <string name="market_refund_reason_not_received">نه دي ترلاسه شوي</string>
     <string name="market_refund_reason_other">نور</string>
-    <string name="market_refund_reason_unauthorised">غیر مجاز</string>
+    <string name="market_refund_reason_unauthorised">تادیه ما نه ده کړې</string>
     <string name="market_refund_submit">د بیرته ورکړې غوښتنه</string>
     <string name="market_refund_title">د بیرته ورکړې غوښتنه</string>
     <string name="market_report_dialog_cancel">لغوه کول</string>
@@ -340,6 +340,8 @@
     <string name="market_sidebar_subscriptions">ګډونونه</string>
     <string name="market_status_active">فعال</string>
     <string name="market_status_cancelled">لغوه شو</string>
+    <string name="market_status_cancelled_auction">لغوه شو</string>
+    <string name="market_status_cancelled_subscription">لغوه شو</string>
     <string name="market_status_completed">بشپړ شو</string>
     <string name="market_status_delivered">ورسول شو</string>
     <string name="market_status_disputed">شخړه شو</string>
@@ -624,7 +626,7 @@
     <string name="market_messages_report">د دې خبرو اترو راپور</string>
     <string name="market_report_conversation_title">د خبرو اترو راپور</string>
     <string name="market_audit_auction_cancelled">لیلام لغوه شو</string>
-    <string name="market_dispute_status_open">پرانیستل</string>
+    <string name="market_dispute_status_open">خلاص</string>
     <string name="market_dispute_status_responded">ځواب ورکړل شو</string>
     <string name="market_dispute_status_resolved_buyer">حل شوی (پیرودونکی)</string>
     <string name="market_dispute_status_resolved_seller">حل شوی (پلورونکی)</string>
@@ -700,7 +702,7 @@
     <string name="market_editor_asset_too_large">%1$s ډېر لوی دی. یو فایل تر ټولو ډېر %2$s کېدای شي.</string>
     <string name="market_purchase_dispute_withdraw">شخړه بیرته واخلئ</string>
     <string name="market_purchase_dispute_withdraw_title">شخړه بیرته واخلئ؟</string>
-    <string name="market_purchase_dispute_withdraw_body">شخړه د پلورونکي لپاره بندېږي، او فرمایش خپل پخواني حالت ته بېرته ځي.</string>
+    <string name="market_purchase_dispute_withdraw_body">شخړه د خرڅوونکي په ګټه حل کېږي، او فرمایش خپل پخواني حالت ته راګرځي.</string>
     <string name="market_purchase_dispute_withdrawn">شخړه بیرته واخیستل شوه</string>
     <string name="market_subscriptions_action_update_payment">د تادیې طریقه تازه کړئ</string>
     <string name="market_subscriptions_cancel_past_due_body">دا به همدا اوس ستاسو ګډون لغوه کړي. د نوي کولو تادیه یې ناکامه شوه، نو لاسرسی سمدستي پای ته رسېږي.</string>

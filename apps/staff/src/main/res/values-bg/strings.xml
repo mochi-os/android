@@ -221,7 +221,7 @@
     <string name="staff_disputes_reason_not_as_described">Не отговаря на описанието</string>
     <string name="staff_disputes_reason_not_received">Не е получен</string>
     <string name="staff_disputes_reason_other">Друго</string>
-    <string name="staff_disputes_reason_unauthorised">Неоторизирано</string>
+    <string name="staff_disputes_reason_unauthorised">Плащането не е извършено от мен</string>
     <string name="staff_disputes_refund_amount_label">Сума за възстановяване (%1$s)</string>
     <string name="staff_disputes_refund_help">Оставете празно за пълно възстановяване на %1$s. Въведете по-малка сума за частично възстановяване.</string>
     <string name="staff_disputes_refund_must_be_positive">Сумата за възстановяване трябва да е по-голяма от нула</string>

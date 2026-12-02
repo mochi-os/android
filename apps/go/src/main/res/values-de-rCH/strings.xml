@@ -4,6 +4,10 @@
     <string name="go_captures_white_sr">Weiss Gefangene</string>
     <string name="go_color_white">Weiss</string>
     <string name="go_new_game_board_size_label">Brettgrösse</string>
+    <string name="go_new_game_komi_hint">Punkte, die Weiss zur Kompensation gutgeschrieben werden, weil Schwarz zuerst zieht</string>
+    <string name="go_board_a11y_turn_white">%1$s×%1$s Go-Brett, Sie sind am Zug mit einem weissen Stein</string>
+    <string name="go_score_proposed">Vorgeschlagene Punktzahl: Schwarz %1$s, Weiss %2$s</string>
+    <string name="go_score_opponent_accepted">Ihr Gegner nimmt diese Punktzahl an: Schwarz %1$s, Weiss %2$s</string>
 
 
 </resources>

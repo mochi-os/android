@@ -206,7 +206,7 @@
     <string name="staff_disputes_reason_not_as_described">Ba kamar yadda aka bayyana ba</string>
     <string name="staff_disputes_reason_not_received">Ba a karɓa ba</string>
     <string name="staff_disputes_reason_other">Sauran</string>
-    <string name="staff_disputes_reason_unauthorised">Ba a ba da izini ba</string>
+    <string name="staff_disputes_reason_unauthorised">Ba ni na yi biyan kuɗin ba</string>
     <string name="staff_disputes_refund_must_be_positive">Adadin refund dole ya zama fiye da sifili</string>
     <string name="staff_disputes_resolution_buyer">Warware don mai siye</string>
     <string name="staff_disputes_resolution_label">Warwarewa</string>

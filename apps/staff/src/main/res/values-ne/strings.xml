@@ -207,7 +207,7 @@
     <string name="staff_disputes_reason_not_as_described">वर्णन गरिए अनुसार होइन</string>
     <string name="staff_disputes_reason_not_received">प्राप्त भएको छैन</string>
     <string name="staff_disputes_reason_other">अन्य</string>
-    <string name="staff_disputes_reason_unauthorised">अनधिकृत</string>
+    <string name="staff_disputes_reason_unauthorised">भुक्तानी मैले गरेको होइन</string>
     <string name="staff_disputes_refund_must_be_positive">फिर्ता रकम शून्य भन्दा बढी हुनुपर्छ</string>
     <string name="staff_disputes_resolution_buyer">क्रेताको पक्षमा समाधान गर्नुहोस्</string>
     <string name="staff_disputes_resolution_label">समाधान</string>

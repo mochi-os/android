@@ -234,7 +234,7 @@
     <string name="market_refund_reason_not_as_described">Nije kao opisano</string>
     <string name="market_refund_reason_not_received">Nije primljeno</string>
     <string name="market_refund_reason_other">Drugo</string>
-    <string name="market_refund_reason_unauthorised">Neovlašteno</string>
+    <string name="market_refund_reason_unauthorised">Plaćanje nisam izvršio ja</string>
     <string name="market_refund_submit">Zatraži povrat</string>
     <string name="market_refund_title">Zatraži povrat</string>
     <string name="market_report_dialog_cancel">Otkaži</string>
@@ -297,6 +297,8 @@
     <string name="market_sidebar_subscriptions">Pretplate</string>
     <string name="market_status_active">Aktivno</string>
     <string name="market_status_cancelled">Otkazano</string>
+    <string name="market_status_cancelled_auction">Otkazano</string>
+    <string name="market_status_cancelled_subscription">Otkazano</string>
     <string name="market_status_completed">Završeno</string>
     <string name="market_status_delivered">Isporučeno</string>
     <string name="market_status_disputed">Sporno</string>
@@ -626,7 +628,7 @@
     <string name="market_messages_report">Prijavi ovaj razgovor</string>
     <string name="market_report_conversation_title">Prijavi razgovor</string>
     <string name="market_audit_auction_cancelled">Aukcija je otkazana</string>
-    <string name="market_dispute_status_open">Otvori</string>
+    <string name="market_dispute_status_open">Otvoren</string>
     <string name="market_dispute_status_responded">Odgovoreno</string>
     <string name="market_dispute_status_resolved_buyer">Riješeno (kupac)</string>
     <string name="market_dispute_status_resolved_seller">Riješeno (prodavač)</string>
@@ -707,7 +709,7 @@
     <string name="market_editor_asset_too_large">Datoteka %1$s je prevelika. Datoteka može imati najviše %2$s.</string>
     <string name="market_purchase_dispute_withdraw">Povuci spor</string>
     <string name="market_purchase_dispute_withdraw_title">Povući spor?</string>
-    <string name="market_purchase_dispute_withdraw_body">Spor se zatvara za prodavca, a narudžba se vraća u stanje u kojem je bila.</string>
+    <string name="market_purchase_dispute_withdraw_body">Spor se zatvara u korist prodavača, a narudžba se vraća u prethodno stanje.</string>
     <string name="market_purchase_dispute_withdrawn">Spor povučen</string>
     <string name="market_subscriptions_action_update_payment">Ažuriraj način plaćanja</string>
     <string name="market_subscriptions_cancel_past_due_body">Ovo će sada otkazati vašu pretplatu. Plaćanje za obnovu nije uspjelo, pa pristup prestaje odmah.</string>

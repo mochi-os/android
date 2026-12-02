@@ -234,7 +234,7 @@
     <string name="market_refund_reason_not_as_described">설명과 다름</string>
     <string name="market_refund_reason_not_received">받지 못함</string>
     <string name="market_refund_reason_other">기타</string>
-    <string name="market_refund_reason_unauthorised">권한 없음</string>
+    <string name="market_refund_reason_unauthorised">본인이 하지 않은 결제</string>
     <string name="market_refund_submit">환불 요청</string>
     <string name="market_refund_title">환불 요청</string>
     <string name="market_report_dialog_cancel">취소</string>
@@ -297,6 +297,8 @@
     <string name="market_sidebar_subscriptions">구독</string>
     <string name="market_status_active">활성</string>
     <string name="market_status_cancelled">취소됨</string>
+    <string name="market_status_cancelled_auction">취소됨</string>
+    <string name="market_status_cancelled_subscription">해지됨</string>
     <string name="market_status_completed">완료됨</string>
     <string name="market_status_delivered">배달됨</string>
     <string name="market_status_disputed">분쟁 중</string>
@@ -624,7 +626,7 @@
     <string name="market_messages_report">이 대화 신고</string>
     <string name="market_report_conversation_title">대화 신고</string>
     <string name="market_audit_auction_cancelled">경매 취소됨</string>
-    <string name="market_dispute_status_open">열기</string>
+    <string name="market_dispute_status_open">열림</string>
     <string name="market_dispute_status_responded">응답함</string>
     <string name="market_dispute_status_resolved_buyer">해결됨 (구매자)</string>
     <string name="market_dispute_status_resolved_seller">해결됨 (판매자)</string>
@@ -695,7 +697,7 @@
     <string name="market_editor_asset_too_large">%1$s 파일이 너무 큽니다. 파일은 최대 %2$s까지 가능합니다.</string>
     <string name="market_purchase_dispute_withdraw">분쟁 철회</string>
     <string name="market_purchase_dispute_withdraw_title">분쟁을 철회할까요?</string>
-    <string name="market_purchase_dispute_withdraw_body">판매자에 대한 분쟁이 종료되고 주문은 이전 상태로 돌아갑니다.</string>
+    <string name="market_purchase_dispute_withdraw_body">분쟁이 판매자에게 유리하게 해결되고 주문은 이전 상태로 돌아갑니다.</string>
     <string name="market_purchase_dispute_withdrawn">분쟁 철회됨</string>
     <string name="market_subscriptions_action_update_payment">결제 수단 업데이트</string>
     <string name="market_subscriptions_cancel_past_due_body">구독이 지금 바로 취소됩니다. 갱신 결제에 실패했으므로 액세스 권한이 즉시 종료됩니다.</string>

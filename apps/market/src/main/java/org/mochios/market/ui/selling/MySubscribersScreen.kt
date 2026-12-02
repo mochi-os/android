@@ -43,6 +43,7 @@ import org.mochios.market.ui.components.MarketListPrice
 import org.mochios.market.ui.components.MarketListRow
 import org.mochios.market.ui.components.MarketListSpacing
 import org.mochios.market.ui.components.MarketStatusBadge
+import org.mochios.market.ui.components.StatusSubject
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -118,7 +119,7 @@ internal fun SubscriberRow(subscription: Subscription, onClickBuyer: () -> Unit)
         subtitle = subscription.title,
         badges = {
             subscription.status?.let { status ->
-                MarketStatusBadge(status = status.name.lowercase())
+                MarketStatusBadge(status = status.name.lowercase(), subject = StatusSubject.Subscription)
             }
             if (ending != null) {
                 Text(

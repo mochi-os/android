@@ -271,7 +271,7 @@
     <string name="market_refund_reason_not_as_described">Teu sapertos digambarkeun</string>
     <string name="market_refund_reason_not_received">Teu katampi</string>
     <string name="market_refund_reason_other">Séjén</string>
-    <string name="market_refund_reason_unauthorised">Teu diidinan</string>
+    <string name="market_refund_reason_unauthorised">Pamayaran sanés ku abdi</string>
     <string name="market_refund_submit">Pundut réfund</string>
     <string name="market_refund_title">Pundut réfund</string>
     <string name="market_report_dialog_cancel">Batalkeun</string>
@@ -340,6 +340,8 @@
     <string name="market_sidebar_subscriptions">Langganan</string>
     <string name="market_status_active">Aktif</string>
     <string name="market_status_cancelled">Dibatalkeun</string>
+    <string name="market_status_cancelled_auction">Dibatalkeun</string>
+    <string name="market_status_cancelled_subscription">Dibatalkeun</string>
     <string name="market_status_completed">Réngsé</string>
     <string name="market_status_delivered">Dianteurkeun</string>
     <string name="market_status_disputed">Disengketakeun</string>
@@ -624,7 +626,7 @@
     <string name="market_messages_report">Laporkeun obrolan ieu</string>
     <string name="market_report_conversation_title">Laporkeun obrolan</string>
     <string name="market_audit_auction_cancelled">Lélang dibatalkeun</string>
-    <string name="market_dispute_status_open">Buka</string>
+    <string name="market_dispute_status_open">Kabuka</string>
     <string name="market_dispute_status_responded">Dijawab</string>
     <string name="market_dispute_status_resolved_buyer">Direngsékeun (pameuli)</string>
     <string name="market_dispute_status_resolved_seller">Direngsékeun (penjual)</string>
@@ -695,7 +697,7 @@
     <string name="market_editor_asset_too_large">%1$s kagedéan. Hiji file paling ageung %2$s.</string>
     <string name="market_purchase_dispute_withdraw">Tarik sengketa</string>
     <string name="market_purchase_dispute_withdraw_title">Tarik sengketa?</string>
-    <string name="market_purchase_dispute_withdraw_body">Sengketa ditutup pikeun padagang, sarta pesenan balik deui ka kaayaan saméméhna.</string>
+    <string name="market_purchase_dispute_withdraw_body">Sengketa direngsékeun kalayan meunangkeun penjual, sareng pesenan balik deui ka kaayaan saméméhna.</string>
     <string name="market_purchase_dispute_withdrawn">Sengketa ditarik</string>
     <string name="market_subscriptions_action_update_payment">Anyarkeun métode pembayaran</string>
     <string name="market_subscriptions_cancel_past_due_body">Ieu bakal ngabatalkeun langganan anjeun ayeuna. Pembayaran pembaruanana gagal, janten aksés langsung réngsé.</string>

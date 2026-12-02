@@ -221,7 +221,7 @@
     <string name="staff_disputes_reason_not_as_described">Nem a leírásnak megfelelő</string>
     <string name="staff_disputes_reason_not_received">Nem érkezett meg</string>
     <string name="staff_disputes_reason_other">Egyéb</string>
-    <string name="staff_disputes_reason_unauthorised">Nem engedélyezett</string>
+    <string name="staff_disputes_reason_unauthorised">A fizetést nem én végeztem</string>
     <string name="staff_disputes_refund_amount_label">Visszatérítés összege (%1$s)</string>
     <string name="staff_disputes_refund_help">Hagyja üresen a teljes %1$s visszatérítéséhez. Részleges visszatérítéshez adjon meg kisebb összeget.</string>
     <string name="staff_disputes_refund_must_be_positive">A visszatérítés összegének nagyobbnak kell lennie nullánál</string>

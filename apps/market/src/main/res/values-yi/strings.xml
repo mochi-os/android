@@ -271,7 +271,7 @@
     <string name="market_refund_reason_not_as_described">ניט ווי באַשריבן</string>
     <string name="market_refund_reason_not_received">ניט באַקומען</string>
     <string name="market_refund_reason_other">אַנדער</string>
-    <string name="market_refund_reason_unauthorised">נישט אויטאָריזירט</string>
+    <string name="market_refund_reason_unauthorised">די באַצאָלונג איז נישט געמאַכט געוואָרן פֿון מיר</string>
     <string name="market_refund_submit">פֿאָדער אומקער</string>
     <string name="market_refund_title">פֿאָדער אומקער</string>
     <string name="market_report_dialog_cancel">אָפּזאָגן</string>
@@ -340,6 +340,8 @@
     <string name="market_sidebar_subscriptions">אַבאָנעמענטן</string>
     <string name="market_status_active">אַקטיוו</string>
     <string name="market_status_cancelled">אָפּגעזאָגט</string>
+    <string name="market_status_cancelled_auction">אָפּגעזאָגט</string>
+    <string name="market_status_cancelled_subscription">אָפּגעזאָגט</string>
     <string name="market_status_completed">פֿאַרענדיקט</string>
     <string name="market_status_delivered">צוגעשטעלט</string>
     <string name="market_status_disputed">אין סיכסוך</string>
@@ -624,7 +626,7 @@
     <string name="market_messages_report">באַריכט דעם שמועס</string>
     <string name="market_report_conversation_title">באַריכט שמועס</string>
     <string name="market_audit_auction_cancelled">אויקציע אָפּגעזאָגט</string>
-    <string name="market_dispute_status_open">עפֿענען</string>
+    <string name="market_dispute_status_open">אָפֿן</string>
     <string name="market_dispute_status_responded">געענטפֿערט</string>
     <string name="market_dispute_status_resolved_buyer">אויפֿגעלייזט (קויפֿער)</string>
     <string name="market_dispute_status_resolved_seller">אויפֿגעלייזט (פֿאַרקויפֿער)</string>
@@ -700,7 +702,7 @@
     <string name="market_editor_asset_too_large">%1$s איז צו גרויס. אַ טעקע קען זײַן מאַקסימום %2$s.</string>
     <string name="market_purchase_dispute_withdraw">צוריקציִען די מחלוקה</string>
     <string name="market_purchase_dispute_withdraw_title">צוריקציִען די מחלוקה?</string>
-    <string name="market_purchase_dispute_withdraw_body">די מחלוקה ווערט פֿאַרמאַכט פֿאַרן פֿאַרקויפֿער, און די באַשטעלונג קערט זיך אום צו איר פֿריִערדיקן מצב.</string>
+    <string name="market_purchase_dispute_withdraw_body">דער סיכסוך ווערט אויפֿגעלייזט לטובֿת דעם פֿאַרקויפֿער, און די באַשטעלונג קערט זיך אום וווּ זי איז געווען.</string>
     <string name="market_purchase_dispute_withdrawn">מחלוקה צוריקגעצויגן</string>
     <string name="market_subscriptions_action_update_payment">דערהײַנטיקן דעם באַצאָלונג־אופֿן</string>
     <string name="market_subscriptions_cancel_past_due_body">דאָס וועט איצט אַנולירן אײַער אַבאָנעמענט. די באַנײַונג־באַצאָלונג איז ניט געלונגען, דערפֿאַר ענדיקט זיך דער צוטריט גלײַך.</string>

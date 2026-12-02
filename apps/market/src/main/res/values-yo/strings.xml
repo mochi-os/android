@@ -278,7 +278,7 @@
     <string name="market_refund_reason_not_as_described">Kò bíi bí a ti ṣàpèjúwe</string>
     <string name="market_refund_reason_not_received">Kò gba</string>
     <string name="market_refund_reason_other">Mìíràn</string>
-    <string name="market_refund_reason_unauthorised">Aláìláyè</string>
+    <string name="market_refund_reason_unauthorised">Kì í ṣe èmi ni mo ṣe ìsanwó náà</string>
     <string name="market_refund_submit">Béèrè padà</string>
     <string name="market_refund_title">Béèrè padà</string>
     <string name="market_report_dialog_cancel">Fagilé</string>
@@ -347,6 +347,8 @@
     <string name="market_sidebar_subscriptions">Àwọn ìforúkọsílẹ̀</string>
     <string name="market_status_active">Ó ń ṣiṣẹ́</string>
     <string name="market_status_cancelled">Tí a fagilé</string>
+    <string name="market_status_cancelled_auction">Tí a fagilé</string>
+    <string name="market_status_cancelled_subscription">Tí a fagilé</string>
     <string name="market_status_completed">Tí a parí</string>
     <string name="market_status_delivered">A fi ránṣẹ́</string>
     <string name="market_status_disputed">Tí a fa àríyànjiyàn</string>
@@ -624,7 +626,7 @@
     <string name="market_messages_report">Ròyìn ìjíròrò yìí</string>
     <string name="market_report_conversation_title">Ròyìn ìjíròrò</string>
     <string name="market_audit_auction_cancelled">A ti fagilé ìtajà-ìdíje</string>
-    <string name="market_dispute_status_open">Ṣí i</string>
+    <string name="market_dispute_status_open">Ṣíṣí</string>
     <string name="market_dispute_status_responded">Ti dáhùn</string>
     <string name="market_dispute_status_resolved_buyer">Ti yanjú (olùrà)</string>
     <string name="market_dispute_status_resolved_seller">Ti yanjú (olùtà)</string>
@@ -695,7 +697,7 @@
     <string name="market_editor_asset_too_large">%1$s ti tóbi jù. Fáìlì kan lè jẹ́ %2$s ní ìwọ̀n tó pọ̀ jùlọ.</string>
     <string name="market_purchase_dispute_withdraw">Fa àríyànjiyàn sẹ́yìn</string>
     <string name="market_purchase_dispute_withdraw_title">Fa àríyànjiyàn sẹ́yìn?</string>
-    <string name="market_purchase_dispute_withdraw_body">Àríyànjiyàn náà yóò parí fún olùtà, àṣẹ náà yóò sì padà sí bí ó ṣe wà tẹ́lẹ̀.</string>
+    <string name="market_purchase_dispute_withdraw_body">Àríyànjiyàn náà ti yanjú ní ojúrere olùtà, ìbéèrè ọjà náà sì padà sí bí ó ti wà tẹ́lẹ̀.</string>
     <string name="market_purchase_dispute_withdrawn">A ti fa àríyànjiyàn sẹ́yìn</string>
     <string name="market_subscriptions_action_update_payment">Ṣe àtúnṣe ọ̀nà ìsanwó</string>
     <string name="market_subscriptions_cancel_past_due_body">Èyí yóò pa ìforúkọsílẹ̀ rẹ báyìí. Ìsanwó ìsọdọ̀tun rẹ̀ kùnà, nítorí náà wíwọlé yóò parí lẹ́sẹ̀kẹsẹ̀.</string>

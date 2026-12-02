@@ -221,7 +221,7 @@
     <string name="staff_disputes_reason_not_as_described">Ekki eins og lýst</string>
     <string name="staff_disputes_reason_not_received">Ekki móttekið</string>
     <string name="staff_disputes_reason_other">Annað</string>
-    <string name="staff_disputes_reason_unauthorised">Óheimilt</string>
+    <string name="staff_disputes_reason_unauthorised">Ég framkvæmdi ekki greiðsluna</string>
     <string name="staff_disputes_refund_amount_label">Endurgreiðsluupphæð (%1$s)</string>
     <string name="staff_disputes_refund_help">Skildu eftir tómt fyrir fulla endurgreiðslu á %1$s. Sláðu inn lægri upphæð fyrir hluta endurgreiðslu.</string>
     <string name="staff_disputes_refund_must_be_positive">Endurgreiðsluupphæð verður að vera stærri en núll</string>

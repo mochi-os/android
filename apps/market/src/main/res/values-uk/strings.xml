@@ -234,7 +234,7 @@
     <string name="market_refund_reason_not_as_described">Не відповідає опису</string>
     <string name="market_refund_reason_not_received">Не отримано</string>
     <string name="market_refund_reason_other">Інше</string>
-    <string name="market_refund_reason_unauthorised">Не авторизовано</string>
+    <string name="market_refund_reason_unauthorised">Платіж здійснив не я</string>
     <string name="market_refund_submit">Запитати повернення коштів</string>
     <string name="market_refund_title">Запитати повернення коштів</string>
     <string name="market_report_dialog_cancel">Скасувати</string>
@@ -297,6 +297,8 @@
     <string name="market_sidebar_subscriptions">Підписки</string>
     <string name="market_status_active">Активний</string>
     <string name="market_status_cancelled">Скасовано</string>
+    <string name="market_status_cancelled_auction">Скасовано</string>
+    <string name="market_status_cancelled_subscription">Скасовано</string>
     <string name="market_status_completed">Завершено</string>
     <string name="market_status_delivered">Доставлено</string>
     <string name="market_status_disputed">Оскаржено</string>
@@ -628,7 +630,7 @@
     <string name="market_messages_report">Поскаржитися на цю розмову</string>
     <string name="market_report_conversation_title">Поскаржитися на розмову</string>
     <string name="market_audit_auction_cancelled">Аукціон скасовано</string>
-    <string name="market_dispute_status_open">Відкрити</string>
+    <string name="market_dispute_status_open">Відкрито</string>
     <string name="market_dispute_status_responded">Відповіли</string>
     <string name="market_dispute_status_resolved_buyer">Вирішено (покупець)</string>
     <string name="market_dispute_status_resolved_seller">Вирішено (продавець)</string>
@@ -714,7 +716,7 @@
     <string name="market_editor_asset_too_large">Файл %1$s завеликий. Максимальний розмір файлу — %2$s.</string>
     <string name="market_purchase_dispute_withdraw">Відкликати спір</string>
     <string name="market_purchase_dispute_withdraw_title">Відкликати спір?</string>
-    <string name="market_purchase_dispute_withdraw_body">Спір буде закрито для продавця, а замовлення повернеться до попереднього стану.</string>
+    <string name="market_purchase_dispute_withdraw_body">Спір вирішується на користь продавця, а замовлення повертається до попереднього стану.</string>
     <string name="market_purchase_dispute_withdrawn">Спір відкликано</string>
     <string name="market_subscriptions_action_update_payment">Оновити спосіб оплати</string>
     <string name="market_subscriptions_cancel_past_due_body">Це негайно скасує вашу підписку. Оплата продовження не вдалася, тому доступ припиниться одразу.</string>

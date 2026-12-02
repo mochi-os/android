@@ -271,7 +271,7 @@
     <string name="market_refund_reason_not_as_described">විස්තර කළ පරිදි නොවේ</string>
     <string name="market_refund_reason_not_received">ලැබී නැත</string>
     <string name="market_refund_reason_other">වෙනත්</string>
-    <string name="market_refund_reason_unauthorised">අනවසරයි</string>
+    <string name="market_refund_reason_unauthorised">ගෙවීම මා විසින් කර නැත</string>
     <string name="market_refund_submit">මුදල් ආපසු ගෙවීම ඉල්ලන්න</string>
     <string name="market_refund_title">මුදල් ආපසු ගෙවීම ඉල්ලන්න</string>
     <string name="market_report_dialog_cancel">අවලංගු කරන්න</string>
@@ -340,6 +340,8 @@
     <string name="market_sidebar_subscriptions">දායකත්ව</string>
     <string name="market_status_active">සක්‍රීය</string>
     <string name="market_status_cancelled">අවලංගු කරන ලදී</string>
+    <string name="market_status_cancelled_auction">අවලංගු කරන ලදී</string>
+    <string name="market_status_cancelled_subscription">අවලංගු කරන ලදී</string>
     <string name="market_status_completed">සම්පූර්ණයි</string>
     <string name="market_status_delivered">ලබා දුන්</string>
     <string name="market_status_disputed">ආරවුල්කාරී</string>
@@ -624,7 +626,7 @@
     <string name="market_messages_report">මෙම සංවාදය වාර්තා කරන්න</string>
     <string name="market_report_conversation_title">සංවාදය වාර්තා කරන්න</string>
     <string name="market_audit_auction_cancelled">වෙන්දේසිය අවලංගු කරන ලදී</string>
-    <string name="market_dispute_status_open">විවෘත කරන්න</string>
+    <string name="market_dispute_status_open">විවෘතයි</string>
     <string name="market_dispute_status_responded">ප්‍රතිචාර දැක්වූ</string>
     <string name="market_dispute_status_resolved_buyer">විසඳා ඇත (ගැනුම්කරු)</string>
     <string name="market_dispute_status_resolved_seller">විසඳන ලදී (විකුණුම්කරු)</string>
@@ -700,7 +702,7 @@
     <string name="market_editor_asset_too_large">%1$s ඉතා විශාලයි. ගොනුවක් උපරිම %2$s විය හැක.</string>
     <string name="market_purchase_dispute_withdraw">ආරවුල ඉවත් කර ගන්න</string>
     <string name="market_purchase_dispute_withdraw_title">ආරවුල ඉවත් කර ගන්නද?</string>
-    <string name="market_purchase_dispute_withdraw_body">විකුණුම්කරු සඳහා ආරවුල වැසෙන අතර, ඇණවුම පෙර තිබූ තත්ත්වයට ආපසු යයි.</string>
+    <string name="market_purchase_dispute_withdraw_body">ආරවුල විකුණුම්කරුට වාසිදායක ලෙස විසඳෙන අතර, ඇණවුම පෙර තිබූ තත්ත්වයට නැවත යයි.</string>
     <string name="market_purchase_dispute_withdrawn">ආරවුල ඉවත් කර ගන්නා ලදී</string>
     <string name="market_subscriptions_action_update_payment">ගෙවීම් ක්‍රමය යාවත්කාලීන කරන්න</string>
     <string name="market_subscriptions_cancel_past_due_body">මෙය ඔබේ දායකත්වය දැන්ම අවලංගු කරයි. එහි අලුත් කිරීමේ ගෙවීම අසාර්ථක වූ බැවින්, ප්‍රවේශය වහාම අවසන් වේ.</string>

@@ -17,10 +17,10 @@
     <string name="market_asset_download">下载</string>
     <string name="market_back">返回</string>
     <string name="market_bid_dialog_cancel">取消</string>
-    <string name="market_bid_dialog_ceiling_help">我们将自动将您的出价提高至保持领先所需的最小金额,最高至此上限。</string>
-    <string name="market_bid_dialog_instant_win">购买已确认,请完成支付</string>
+    <string name="market_bid_dialog_ceiling_help">我们将自动将您的出价提高至保持领先所需的最小金额，最高至此上限。</string>
+    <string name="market_bid_dialog_instant_win">购买已确认，请完成支付</string>
     <string name="market_bid_dialog_invalid_ceiling">最高出价必须不低于你的出价金额</string>
-    <string name="market_bid_dialog_outbid">您的出价已提交,但立即被超越。另一位竞拍者设置了更高的上限。他们现在的出价为 %1$s。</string>
+    <string name="market_bid_dialog_outbid">您的出价已提交，但立即被超越。另一位竞拍者设置了更高的上限。他们现在的出价为 %1$s。</string>
     <string name="market_bid_dialog_submit">出价</string>
     <string name="market_bid_dialog_success">出价已提交</string>
     <string name="market_bid_dialog_title">出价</string>
@@ -209,7 +209,7 @@
     <string name="market_purchase_request_refund">申请退款</string>
     <string name="market_purchase_review_body">评价</string>
     <string name="market_purchase_review_failed">提交评价失败</string>
-    <string name="market_purchase_review_hidden">在卖家评价你之前或 14 天后才会显示。</string>
+    <string name="market_purchase_review_hidden">在卖家评价你之后或 14 天后才会显示。</string>
     <string name="market_purchase_review_rating">评分</string>
     <string name="market_purchase_review_section">发表评价</string>
     <string name="market_purchase_review_submit">提交评价</string>
@@ -234,7 +234,7 @@
     <string name="market_refund_reason_not_as_described">与描述不符</string>
     <string name="market_refund_reason_not_received">未收到</string>
     <string name="market_refund_reason_other">其他</string>
-    <string name="market_refund_reason_unauthorised">未授权</string>
+    <string name="market_refund_reason_unauthorised">此付款并非由我本人进行</string>
     <string name="market_refund_submit">申请退款</string>
     <string name="market_refund_title">申请退款</string>
     <string name="market_report_dialog_cancel">取消</string>
@@ -297,6 +297,8 @@
     <string name="market_sidebar_subscriptions">订阅</string>
     <string name="market_status_active">活跃</string>
     <string name="market_status_cancelled">已取消</string>
+    <string name="market_status_cancelled_auction">已取消</string>
+    <string name="market_status_cancelled_subscription">已取消</string>
     <string name="market_status_completed">已完成</string>
     <string name="market_status_delivered">已送达</string>
     <string name="market_status_disputed">有争议</string>
@@ -335,7 +337,7 @@
     <string name="market_account_biography_counter">%1$s / %2$s</string>
     <string name="market_account_load_failed">无法加载账户</string>
     <string name="market_account_saved">更改已保存</string>
-    <string name="market_account_status_restrictions">当账户处于此状态时,某些操作将受到限制,包括创建新的商品和完成订单。</string>
+    <string name="market_account_status_restrictions">当账户处于此状态时，某些操作将受到限制，包括创建新的商品和完成订单。</string>
     <string name="market_account_stripe_charges_disabled">已停用收款</string>
     <string name="market_account_stripe_charges_enabled">已启用收款</string>
     <string name="market_account_stripe_payouts_disabled">已停用提现</string>
@@ -351,7 +353,7 @@
     <string name="market_bid_dialog_submitting">正在出价</string>
     <string name="market_bid_ends_in">%1$s后结束</string>
     <string name="market_bids_your_bid">您的出价:%1$s</string>
-    <string name="market_carousel_main">第 %1$s 张照片,共 %2$s 张</string>
+    <string name="market_carousel_main">第 %1$s 张照片，共 %2$s 张</string>
     <string name="market_carousel_thumbnail">缩略图 %1$s</string>
     <string name="market_checkout_browser_unavailable">没有可用的浏览器打开支付页面</string>
     <string name="market_checkout_pay_button">使用 Stripe 支付</string>
@@ -421,7 +423,7 @@
     <string name="market_listings_new">新商品</string>
     <string name="market_listings_search_placeholder">搜索您的商品</string>
     <string name="market_messages_compose_placeholder">撰写消息</string>
-    <string name="market_messages_inbox_empty_subtitle">当您向卖家发送消息(或买家向您发送消息)时,会话将显示在此处。</string>
+    <string name="market_messages_inbox_empty_subtitle">当您向卖家发送消息（或买家向您发送消息）时，会话将显示在此处。</string>
     <string name="market_messages_inbox_empty_title">暂无会话</string>
     <string name="market_messages_thread_title">会话</string>
     <string name="market_price_from">起价 %1$s</string>
@@ -435,7 +437,7 @@
     <string name="market_profile_joined">加入于 %1$s</string>
     <string name="market_profile_no_reviews">暂无评价。</string>
     <string name="market_purchase_dispute_chargeback">拒付：%1$s</string>
-    <string name="market_purchase_dispute_chargeback_body">您的银行对此订单发起了拒付。Stripe 正在与卖家处理该争议;结果裁定后将显示在此处。</string>
+    <string name="market_purchase_dispute_chargeback_body">您的银行对此订单发起了拒付。Stripe 正在与卖家处理该争议；结果裁定后将显示在此处。</string>
     <string name="market_purchase_review_from">来自 %1$s 的评价</string>
     <string name="market_purchases_refunded_partial">已退款 −%1$s</string>
     <string name="market_purchases_won_for">以 %1$s 中标</string>
@@ -446,7 +448,7 @@
     <string name="market_report_reason_counterfeit">假冒或失窃</string>
     <string name="market_report_reason_prohibited">违禁或非法物品</string>
     <string name="market_reviews_awaiting_response">等待回复</string>
-    <string name="market_reviews_empty_received_subtitle">订单完成后,买家和卖家可以互相评价。</string>
+    <string name="market_reviews_empty_received_subtitle">订单完成后，买家和卖家可以互相评价。</string>
     <string name="market_reviews_empty_sent_subtitle">打开已完成的订单以发表评价。</string>
     <string name="market_reviews_empty_sent_title">你尚未发表任何评价</string>
     <string name="market_reviews_response_label">回复</string>
@@ -522,7 +524,7 @@
     <string name="market_seller_step_activate_title">激活卖家账户</string>
     <string name="market_seller_step_stripe_desc">关联 Stripe 账户以接受买家付款</string>
     <string name="market_seller_step_stripe_title">连接 Stripe</string>
-    <string name="market_seller_stripe_more_info">Stripe 需要更多信息后才能接受付款。请在您的 Stripe 控制台上完成各项要求,然后点击检查状态。</string>
+    <string name="market_seller_stripe_more_info">Stripe 需要更多信息后才能接受付款。请在您的 Stripe 控制台上完成各项要求，然后点击检查状态。</string>
     <string name="market_seller_summary_account_status">账户状态</string>
     <string name="market_seller_summary_fees">费用</string>
     <string name="market_seller_summary_payments">支付</string>
@@ -604,8 +606,8 @@
     <string name="market_audit_subscription_resumed">已继续</string>
     <string name="market_listings_remove_confirm">移除</string>
     <string name="market_listings_remove_listing">移除商品</string>
-    <string name="market_listings_remove_message">商品将对买家隐藏。此操作无法撤消,但您可以稍后将其作为新草稿重新发布。</string>
-    <string name="market_listings_remove_message_auction">这将取消拍卖。商品将对买家隐藏;您可以稍后将其作为新的草稿重新发布。</string>
+    <string name="market_listings_remove_message">商品将对买家隐藏。此操作无法撤消，但您可以稍后将其作为新草稿重新发布。</string>
+    <string name="market_listings_remove_message_auction">这将取消拍卖。商品将对买家隐藏；您可以稍后将其作为新的草稿重新发布。</string>
     <string name="market_listings_remove_title">移除此商品?</string>
     <string name="market_audit_actor_staff">工作人员</string>
     <plurals name="market_listings_remove_message_bidders">
@@ -632,7 +634,7 @@
     <string name="market_editor_move_up">上移</string>
     <string name="market_review_count">(%1$s)</string>
     <string name="market_status_unknown">未知</string>
-    <string name="market_account_stripe_pending">Stripe 已关联,但 Stripe 需要更多信息,然后您才能接受付款</string>
+    <string name="market_account_stripe_pending">Stripe 已关联，但 Stripe 需要更多信息，然后您才能接受付款</string>
     <string name="market_editor_instant_below_start">一口价必须高于起拍价。</string>
     <string name="market_editor_reserve_above_instant">保留价不得超过一口价。</string>
     <string name="market_editor_reserve_below_start">保留价必须高于起拍价。</string>
@@ -695,7 +697,7 @@
     <string name="market_editor_asset_too_large">%1$s 太大。单个文件最大为 %2$s。</string>
     <string name="market_purchase_dispute_withdraw">撤回争议</string>
     <string name="market_purchase_dispute_withdraw_title">撤回争议？</string>
-    <string name="market_purchase_dispute_withdraw_body">该争议将对卖家关闭，订单将恢复到之前的状态。</string>
+    <string name="market_purchase_dispute_withdraw_body">该争议将以有利于卖家的结果结案，订单将恢复到之前的状态。</string>
     <string name="market_purchase_dispute_withdrawn">争议已撤回</string>
     <string name="market_subscriptions_action_update_payment">更新支付方式</string>
     <string name="market_subscriptions_cancel_past_due_body">这将立即取消您的订阅。续订支付失败，因此访问权限会马上终止。</string>

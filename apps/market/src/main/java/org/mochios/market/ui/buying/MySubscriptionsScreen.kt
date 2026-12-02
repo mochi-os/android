@@ -62,6 +62,7 @@ import org.mochios.market.ui.components.MarketListPrice
 import org.mochios.market.ui.components.MarketListRow
 import org.mochios.market.ui.components.MarketListSpacing
 import org.mochios.market.ui.components.MarketStatusBadge
+import org.mochios.market.ui.components.StatusSubject
 
 @Composable
 fun MySubscriptionsScreen(
@@ -208,7 +209,12 @@ private fun SubscriptionRow(
             format.formatTimestamp(sub.created)
         },
         preview = cancelNote,
-        badges = { MarketStatusBadge(status = sub.status?.name?.lowercase() ?: "") },
+        badges = {
+            MarketStatusBadge(
+                status = sub.status?.name?.lowercase() ?: "",
+                subject = StatusSubject.Subscription,
+            )
+        },
         trailing = {
             MarketListPrice(text = formatPrice(sub.amount, currency))
             MarketListNote(text = intervalText)

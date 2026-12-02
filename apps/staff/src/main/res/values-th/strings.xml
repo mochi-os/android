@@ -221,7 +221,7 @@
     <string name="staff_disputes_reason_not_as_described">ไม่ตรงตามคำอธิบาย</string>
     <string name="staff_disputes_reason_not_received">ยังไม่ได้รับ</string>
     <string name="staff_disputes_reason_other">อื่น ๆ</string>
-    <string name="staff_disputes_reason_unauthorised">ไม่ได้รับอนุญาต</string>
+    <string name="staff_disputes_reason_unauthorised">ฉันไม่ได้ชำระเงินนี้</string>
     <string name="staff_disputes_refund_amount_label">จำนวนเงินคืน (%1$s)</string>
     <string name="staff_disputes_refund_help">เว้นว่างเพื่อคืนเงินเต็มจำนวน %1$s ป้อนจำนวนน้อยกว่าเพื่อคืนเงินบางส่วน</string>
     <string name="staff_disputes_refund_must_be_positive">ยอดคืนเงินต้องมากกว่าศูนย์</string>

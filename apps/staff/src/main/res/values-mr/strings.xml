@@ -207,7 +207,7 @@
     <string name="staff_disputes_reason_not_as_described">वर्णनाप्रमाणे नाही</string>
     <string name="staff_disputes_reason_not_received">मिळाले नाही</string>
     <string name="staff_disputes_reason_other">इतर</string>
-    <string name="staff_disputes_reason_unauthorised">अनधिकृत</string>
+    <string name="staff_disputes_reason_unauthorised">पेमेंट मी केलेले नाही</string>
     <string name="staff_disputes_refund_must_be_positive">रिफंडची रक्कम शून्यापेक्षा जास्त असावी</string>
     <string name="staff_disputes_resolution_buyer">खरेदीदारासाठी निराकरण करा</string>
     <string name="staff_disputes_resolution_label">निराकरण</string>

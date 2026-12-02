@@ -206,7 +206,7 @@
     <string name="staff_disputes_reason_not_as_described">Akufani noko kuchaziweyo</string>
     <string name="staff_disputes_reason_not_received">Akufunyenwanga</string>
     <string name="staff_disputes_reason_other">Okunye</string>
-    <string name="staff_disputes_reason_unauthorised">Akuvunyelwanga</string>
+    <string name="staff_disputes_reason_unauthorised">Intlawulo ayenziwanga ndim</string>
     <string name="staff_disputes_refund_must_be_positive">Imali yembuyekezo kufuneka ibe ngaphezulu kwesiqingatha</string>
     <string name="staff_disputes_resolution_buyer">Sombululela umthengi</string>
     <string name="staff_disputes_resolution_label">Isisombululo</string>

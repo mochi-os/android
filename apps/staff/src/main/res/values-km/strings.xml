@@ -207,7 +207,7 @@
     <string name="staff_disputes_reason_not_as_described">មិនដូចការពិពណ៌នា</string>
     <string name="staff_disputes_reason_not_received">មិនបានទទួល</string>
     <string name="staff_disputes_reason_other">ផ្សេងទៀត</string>
-    <string name="staff_disputes_reason_unauthorised">មិនបានអនុញ្ញាត</string>
+    <string name="staff_disputes_reason_unauthorised">ការទូទាត់មិនមែនធ្វើដោយខ្ញុំទេ</string>
     <string name="staff_disputes_refund_must_be_positive">ចំនួនទឹកប្រាក់សងវិញត្រូវតែធំជាងសូន្យ</string>
     <string name="staff_disputes_resolution_buyer">ដោះស្រាយសម្រាប់អ្នកទិញ</string>
     <string name="staff_disputes_resolution_label">ដំណោះស្រាយ</string>

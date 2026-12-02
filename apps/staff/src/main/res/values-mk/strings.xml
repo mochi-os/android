@@ -221,7 +221,7 @@
     <string name="staff_disputes_reason_not_as_described">Не како што е опишано</string>
     <string name="staff_disputes_reason_not_received">Не е примено</string>
     <string name="staff_disputes_reason_other">Друго</string>
-    <string name="staff_disputes_reason_unauthorised">Неовластено</string>
+    <string name="staff_disputes_reason_unauthorised">Плаќањето не го направив јас</string>
     <string name="staff_disputes_refund_amount_label">Износ за поврат (%1$s)</string>
     <string name="staff_disputes_refund_help">Оставете празно за целосен поврат на %1$s. Внесете помал износ за делумен поврат.</string>
     <string name="staff_disputes_refund_must_be_positive">Износот на поврат мора да биде поголем од нула</string>

@@ -271,7 +271,7 @@
     <string name="market_refund_reason_not_as_described">Chan ann mar a chaidh innse</string>
     <string name="market_refund_reason_not_received">Cha deach fhaighinn</string>
     <string name="market_refund_reason_other">Eile</string>
-    <string name="market_refund_reason_unauthorised">Gun chead</string>
+    <string name="market_refund_reason_unauthorised">Cha mhise a rinn am pàigheadh</string>
     <string name="market_refund_submit">Iarr ath-dhìoladh</string>
     <string name="market_refund_title">Iarr ath-dhìoladh</string>
     <string name="market_report_dialog_cancel">Sguir dheth</string>
@@ -340,6 +340,8 @@
     <string name="market_sidebar_subscriptions">Fo-sgrìobhaidhean</string>
     <string name="market_status_active">Gnìomhach</string>
     <string name="market_status_cancelled">Air a chur dheth</string>
+    <string name="market_status_cancelled_auction">Air a chur dheth</string>
+    <string name="market_status_cancelled_subscription">Air a chur dheth</string>
     <string name="market_status_completed">Crìochnaichte</string>
     <string name="market_status_delivered">Air a lìbhrigeadh</string>
     <string name="market_status_disputed">Air a chonnspaid</string>
@@ -628,7 +630,7 @@
     <string name="market_messages_report">Aithris air a\' chòmhradh seo</string>
     <string name="market_report_conversation_title">Aithris air a\' chòmhradh</string>
     <string name="market_audit_auction_cancelled">Reic-tairgse air a chur dheth</string>
-    <string name="market_dispute_status_open">Fosgail</string>
+    <string name="market_dispute_status_open">Fosgailte</string>
     <string name="market_dispute_status_responded">Air freagairt</string>
     <string name="market_dispute_status_resolved_buyer">Air fhuasgladh (ceannaiche)</string>
     <string name="market_dispute_status_resolved_seller">Air fhuasgladh (reiceadair)</string>
@@ -714,7 +716,7 @@
     <string name="market_editor_asset_too_large">Tha %1$s ro mhòr. Faodaidh faidhle a bhith %2$s air a\' char as motha.</string>
     <string name="market_purchase_dispute_withdraw">Tarraing air ais a\' chonnspaid</string>
     <string name="market_purchase_dispute_withdraw_title">Tarraing air ais a\' chonnspaid?</string>
-    <string name="market_purchase_dispute_withdraw_body">Thèid a\' chonnspaid a dhùnadh dhan reiceadair, agus thèid an t-òrdugh air ais mar a bha e.</string>
+    <string name="market_purchase_dispute_withdraw_body">Thèid a\' chonnspaid fhuasgladh às leth an reiceadair, agus thèid an t-òrdugh air ais mar a bha e.</string>
     <string name="market_purchase_dispute_withdrawn">Chaidh a\' chonnspaid a tharraing air ais</string>
     <string name="market_subscriptions_action_update_payment">Ùraich an dòigh pàighidh</string>
     <string name="market_subscriptions_cancel_past_due_body">Cuiridh seo às dhan fho-sgrìobhadh agad a-nis. Dh\'fhàillig pàigheadh an ath-nuadhachaidh, mar sin thig an t-inntrigeadh gu crìoch sa bhad.</string>

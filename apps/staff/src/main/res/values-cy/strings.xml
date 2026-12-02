@@ -221,7 +221,7 @@
     <string name="staff_disputes_reason_not_as_described">Ddim fel y disgrifiwyd</string>
     <string name="staff_disputes_reason_not_received">Heb dderbyn</string>
     <string name="staff_disputes_reason_other">Arall</string>
-    <string name="staff_disputes_reason_unauthorised">Heb awdurdod</string>
+    <string name="staff_disputes_reason_unauthorised">Nid fi wnaeth y taliad</string>
     <string name="staff_disputes_refund_amount_label">Swm yr ad-daliad (%1$s)</string>
     <string name="staff_disputes_refund_help">Gadewch yn wag ar gyfer ad-daliad llawn o %1$s. Rhowch swm llai ar gyfer ad-daliad rhannol.</string>
     <string name="staff_disputes_refund_must_be_positive">Rhaid i swm yr ad-daliad fod yn fwy na sero</string>

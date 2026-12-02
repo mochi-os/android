@@ -221,7 +221,7 @@
     <string name="staff_disputes_reason_not_as_described">Ikke som beskrevet</string>
     <string name="staff_disputes_reason_not_received">Ikke mottatt</string>
     <string name="staff_disputes_reason_other">Annet</string>
-    <string name="staff_disputes_reason_unauthorised">Ikke tillatt</string>
+    <string name="staff_disputes_reason_unauthorised">Betalingen ble ikke gjort av meg</string>
     <string name="staff_disputes_refund_amount_label">Refusjonsbeløp (%1$s)</string>
     <string name="staff_disputes_refund_help">La være tom for full refusjon av %1$s. Skriv inn et mindre beløp for delvis refusjon.</string>
     <string name="staff_disputes_refund_must_be_positive">Refusjonsbeløpet må være større enn null</string>

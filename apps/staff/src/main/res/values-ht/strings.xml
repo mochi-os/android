@@ -210,7 +210,7 @@
     <string name="staff_disputes_reason_not_as_described">Pa jan sa dekri</string>
     <string name="staff_disputes_reason_not_received">Pa resevwa</string>
     <string name="staff_disputes_reason_other">Lòt</string>
-    <string name="staff_disputes_reason_unauthorised">Pa otorize</string>
+    <string name="staff_disputes_reason_unauthorised">Se pa mwen ki fè peman an</string>
     <string name="staff_disputes_refund_must_be_positive">Montan ranbousman dwe pi gwo pase zewo</string>
     <string name="staff_disputes_resolution_buyer">Rezoud pou achtè</string>
     <string name="staff_disputes_resolution_label">Rezolisyon</string>

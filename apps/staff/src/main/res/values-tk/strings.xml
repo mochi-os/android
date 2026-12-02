@@ -207,7 +207,7 @@
     <string name="staff_disputes_reason_not_as_described">Beýan edilişi ýaly däl</string>
     <string name="staff_disputes_reason_not_received">Alynmadyk</string>
     <string name="staff_disputes_reason_other">Beýleki</string>
-    <string name="staff_disputes_reason_unauthorised">Rugsatsyz</string>
+    <string name="staff_disputes_reason_unauthorised">Tölegi men etmedim</string>
     <string name="staff_disputes_refund_must_be_positive">Yzyna gaýtaryş mukdary nuldan köp bolmaly</string>
     <string name="staff_disputes_resolution_buyer">Alyjy üçin çöz</string>
     <string name="staff_disputes_resolution_label">Çözgüt</string>

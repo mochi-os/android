@@ -234,7 +234,7 @@
     <string name="market_refund_reason_not_as_described">مطابق توصیف نیست</string>
     <string name="market_refund_reason_not_received">دریافت نشده</string>
     <string name="market_refund_reason_other">سایر</string>
-    <string name="market_refund_reason_unauthorised">غیرمجاز</string>
+    <string name="market_refund_reason_unauthorised">این پرداخت را من انجام نداده‌ام</string>
     <string name="market_refund_submit">درخواست بازپرداخت</string>
     <string name="market_refund_title">درخواست بازپرداخت</string>
     <string name="market_report_dialog_cancel">لغو</string>
@@ -297,6 +297,8 @@
     <string name="market_sidebar_subscriptions">اشتراک‌ها</string>
     <string name="market_status_active">فعال</string>
     <string name="market_status_cancelled">لغو شد</string>
+    <string name="market_status_cancelled_auction">لغو شد</string>
+    <string name="market_status_cancelled_subscription">لغو شد</string>
     <string name="market_status_completed">تکمیل شد</string>
     <string name="market_status_delivered">تحویل شد</string>
     <string name="market_status_disputed">مورد اختلاف</string>
@@ -624,7 +626,7 @@
     <string name="market_messages_report">این گفت‌وگو را گزارش کنید</string>
     <string name="market_report_conversation_title">گزارش گفت‌وگو</string>
     <string name="market_audit_auction_cancelled">حراج لغو شد</string>
-    <string name="market_dispute_status_open">باز کردن</string>
+    <string name="market_dispute_status_open">باز</string>
     <string name="market_dispute_status_responded">پاسخ داده شد</string>
     <string name="market_dispute_status_resolved_buyer">رفع شد (خریدار)</string>
     <string name="market_dispute_status_resolved_seller">رفع شد (فروشنده)</string>
@@ -700,7 +702,7 @@
     <string name="market_editor_asset_too_large">%1$s خیلی بزرگ است. حجم هر فایل حداکثر می‌تواند %2$s باشد.</string>
     <string name="market_purchase_dispute_withdraw">پس گرفتن اختلاف</string>
     <string name="market_purchase_dispute_withdraw_title">اختلاف پس گرفته شود؟</string>
-    <string name="market_purchase_dispute_withdraw_body">اختلاف برای فروشنده بسته می‌شود و سفارش به وضعیت قبلی خود بازمی‌گردد.</string>
+    <string name="market_purchase_dispute_withdraw_body">اختلاف به نفع فروشنده بسته می‌شود و سفارش به وضعیت قبلی خود بازمی‌گردد.</string>
     <string name="market_purchase_dispute_withdrawn">اختلاف پس گرفته شد</string>
     <string name="market_subscriptions_action_update_payment">به‌روزرسانی روش پرداخت</string>
     <string name="market_subscriptions_cancel_past_due_body">این کار اشتراک شما را اکنون لغو می‌کند. پرداخت تمدید ناموفق بود، بنابراین دسترسی بلافاصله پایان می‌یابد.</string>

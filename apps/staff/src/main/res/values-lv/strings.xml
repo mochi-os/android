@@ -221,7 +221,7 @@
     <string name="staff_disputes_reason_not_as_described">Neatbilst aprakstam</string>
     <string name="staff_disputes_reason_not_received">Nav saņemts</string>
     <string name="staff_disputes_reason_other">Cits</string>
-    <string name="staff_disputes_reason_unauthorised">Nesankcionēts</string>
+    <string name="staff_disputes_reason_unauthorised">Maksājumu neveicu es</string>
     <string name="staff_disputes_refund_amount_label">Atmaksas summa (%1$s)</string>
     <string name="staff_disputes_refund_help">Atstājiet tukšu pilnai %1$s atmaksai. Ievadiet mazāku summu daļējai atmaksai.</string>
     <string name="staff_disputes_refund_must_be_positive">Atmaksas summai jābūt lielākai par nulli</string>

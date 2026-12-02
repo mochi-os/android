@@ -351,7 +351,7 @@
     <string name="market_refund_reason_not_as_described">እንደተገለጸው አይደለም</string>
     <string name="market_refund_reason_not_received">አልተቀበለም</string>
     <string name="market_refund_reason_other">ሌላ</string>
-    <string name="market_refund_reason_unauthorised">ያልተፈቀደ</string>
+    <string name="market_refund_reason_unauthorised">ክፍያው በእኔ አልተፈጸመም</string>
     <string name="market_refund_submit">ተመላሽ ገንዘብ ጠይቅ</string>
     <string name="market_refund_title">ተመላሽ ገንዘብ ጠይቅ</string>
     <string name="market_report_dialog_cancel">ይቅር</string>
@@ -439,6 +439,8 @@
     <string name="market_sidebar_subscriptions">ምዝገባዎች</string>
     <string name="market_status_active">ንቁ</string>
     <string name="market_status_cancelled">ተሰርዟል</string>
+    <string name="market_status_cancelled_auction">ተሰርዟል</string>
+    <string name="market_status_cancelled_subscription">ተሰርዟል</string>
     <string name="market_status_completed">ተጠናቅቋል</string>
     <string name="market_status_delivered">ተደርሷል</string>
     <string name="market_status_disputed">ተከራክሯል</string>
@@ -623,7 +625,7 @@
     <string name="market_messages_report">ይህን ውይይት ሪፖርት አድርግ</string>
     <string name="market_report_conversation_title">ውይይቱን ሪፖርት አድርግ</string>
     <string name="market_audit_auction_cancelled">ጨረታ ተሰርዟል</string>
-    <string name="market_dispute_status_open">ክፈት</string>
+    <string name="market_dispute_status_open">ክፍት</string>
     <string name="market_dispute_status_responded">ምላሽ ተሰጥቷል</string>
     <string name="market_dispute_status_resolved_buyer">ተፈትቷል (ገዢ)</string>
     <string name="market_dispute_status_resolved_seller">ተፈትቷል (ሻጭ)</string>
@@ -699,7 +701,7 @@
     <string name="market_editor_asset_too_large">%1$s በጣም ትልቅ ነው። አንድ ፋይል ቢበዛ %2$s ሊሆን ይችላል።</string>
     <string name="market_purchase_dispute_withdraw">ክርክር አንሳ</string>
     <string name="market_purchase_dispute_withdraw_title">ክርክሩ ይነሳ?</string>
-    <string name="market_purchase_dispute_withdraw_body">ክርክሩ ለሻጩ ይዘጋል፣ ትዕዛዙም ወደ ነበረበት ሁኔታ ይመለሳል።</string>
+    <string name="market_purchase_dispute_withdraw_body">ክርክሩ ሻጩን በሚደግፍ ሁኔታ ይፈታል፣ ትዕዛዙም ወደነበረበት ሁኔታ ይመለሳል።</string>
     <string name="market_purchase_dispute_withdrawn">ክርክሩ ተነስቷል</string>
     <string name="market_subscriptions_action_update_payment">የክፍያ ዘዴ አዘምን</string>
     <string name="market_subscriptions_cancel_past_due_body">ይህ ምዝገባዎን አሁን ይሰርዛል። የእድሳት ክፍያው አልተሳካም፣ ስለዚህ መዳረሻ ወዲያውኑ ያበቃል።</string>

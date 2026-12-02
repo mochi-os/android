@@ -207,7 +207,7 @@
     <string name="staff_disputes_reason_not_as_described">વર્ણન મુજબ નથી</string>
     <string name="staff_disputes_reason_not_received">પ્રાપ્ત થયું નથી</string>
     <string name="staff_disputes_reason_other">અન્ય</string>
-    <string name="staff_disputes_reason_unauthorised">અનધિકૃત</string>
+    <string name="staff_disputes_reason_unauthorised">ચુકવણી મેં કરી નથી</string>
     <string name="staff_disputes_refund_must_be_positive">રિફંડ રકમ શૂન્યથી વધુ હોવી જોઈએ</string>
     <string name="staff_disputes_resolution_buyer">ખરીદનાર માટે ઉકેલો</string>
     <string name="staff_disputes_resolution_label">ઉકેલ</string>

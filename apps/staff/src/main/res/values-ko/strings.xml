@@ -221,7 +221,7 @@
     <string name="staff_disputes_reason_not_as_described">설명과 다름</string>
     <string name="staff_disputes_reason_not_received">받지 못함</string>
     <string name="staff_disputes_reason_other">기타</string>
-    <string name="staff_disputes_reason_unauthorised">권한 없음</string>
+    <string name="staff_disputes_reason_unauthorised">본인이 하지 않은 결제</string>
     <string name="staff_disputes_refund_amount_label">환불 금액 (%1$s)</string>
     <string name="staff_disputes_refund_help">%1$s 전액 환불은 비워두고, 부분 환불은 더 적은 금액을 입력하세요.</string>
     <string name="staff_disputes_refund_must_be_positive">환불 금액은 0보다 커야 해요</string>

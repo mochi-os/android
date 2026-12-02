@@ -271,7 +271,7 @@
     <string name="market_refund_reason_not_as_described">بيان مطابق نه</string>
     <string name="market_refund_reason_not_received">وصول نه ٿيو</string>
     <string name="market_refund_reason_other">ٻيو</string>
-    <string name="market_refund_reason_unauthorised">غير مجاز</string>
+    <string name="market_refund_reason_unauthorised">ادائگي مون نه ڪئي</string>
     <string name="market_refund_submit">واپسي جي درخواست ڪريو</string>
     <string name="market_refund_title">واپسي جي درخواست ڪريو</string>
     <string name="market_report_dialog_cancel">منسوخ ڪريو</string>
@@ -340,6 +340,8 @@
     <string name="market_sidebar_subscriptions">سبسڪرپشن</string>
     <string name="market_status_active">فعال</string>
     <string name="market_status_cancelled">منسوخ ٿيل</string>
+    <string name="market_status_cancelled_auction">منسوخ ٿيل</string>
+    <string name="market_status_cancelled_subscription">منسوخ ٿيل</string>
     <string name="market_status_completed">مڪمل</string>
     <string name="market_status_delivered">پهچايو ويو</string>
     <string name="market_status_disputed">تڪرار ٿيل</string>
@@ -624,7 +626,7 @@
     <string name="market_messages_report">هن ڳالهه ٻولهه کي رپورٽ ڪريو</string>
     <string name="market_report_conversation_title">ڳالهه ٻولهه رپورٽ ڪريو</string>
     <string name="market_audit_auction_cancelled">نيلامي منسوخ ڪئي وئي</string>
-    <string name="market_dispute_status_open">کوليو</string>
+    <string name="market_dispute_status_open">کھليل</string>
     <string name="market_dispute_status_responded">جواب ڏنل</string>
     <string name="market_dispute_status_resolved_buyer">حل ٿيو (خريد ڪندڙ)</string>
     <string name="market_dispute_status_resolved_seller">حل ٿيو (وڪرو ڪندڙ)</string>
@@ -700,7 +702,7 @@
     <string name="market_editor_asset_too_large">%1$s تمام وڏي آهي. هڪ فائل وڌ ۾ وڌ %2$s ٿي سگهي ٿي.</string>
     <string name="market_purchase_dispute_withdraw">تڪرار واپس وٺو</string>
     <string name="market_purchase_dispute_withdraw_title">تڪرار واپس وٺو؟</string>
-    <string name="market_purchase_dispute_withdraw_body">تڪرار وڪرو ڪندڙ لاءِ بند ٿي ويندو، ۽ آرڊر پنهنجي اڳوڻي حالت ۾ واپس ويندو.</string>
+    <string name="market_purchase_dispute_withdraw_body">تڪرار وڪرو ڪندڙ جي حق ۾ حل ٿي ويندو، ۽ آرڊر پنهنجي اڳوڻي حالت ۾ واپس هليو ويندو.</string>
     <string name="market_purchase_dispute_withdrawn">تڪرار واپس ورتو ويو</string>
     <string name="market_subscriptions_action_update_payment">ادائيگي جو طريقو تازه ڪريو</string>
     <string name="market_subscriptions_cancel_past_due_body">هي توهان جي سبسڪرپشن هاڻي ئي منسوخ ڪندو. ان جي تجديد واري ادائيگي ناڪام ٿي، تنهن ڪري رسائي فوراً ختم ٿي ويندي.</string>

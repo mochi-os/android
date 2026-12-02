@@ -271,7 +271,7 @@
     <string name="wikis_access_set_failed">Aktualisierung des Zugriffs fehlgeschlagen</string>
     <string name="wikis_replicas_col_subscribed">Abonniert: %1$s</string>
     <string name="wikis_replicas_col_synced">Zuletzt synchronisiert: %1$s</string>
-    <string name="wikis_replicas_remove_confirm_message">Dies stoppt das Senden von Aktualisierungen an „%1$s\". Sie können erneut replizieren, wenn sie möchten.</string>
+    <string name="wikis_replicas_remove_confirm_message">Dies stoppt das Senden von Aktualisierungen an „%1$s\". Das andere Wiki kann bei Bedarf erneut replizieren.</string>
     <string name="wikis_replicas_removed_success">Replik entfernt</string>
     <string name="wikis_access_change_level">Zugriffsebene</string>
     <string name="wikis_access_subject_anyone">Jeder</string>

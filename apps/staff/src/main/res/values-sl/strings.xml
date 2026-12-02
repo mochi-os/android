@@ -221,7 +221,7 @@
     <string name="staff_disputes_reason_not_as_described">Ne kot opisano</string>
     <string name="staff_disputes_reason_not_received">Ni prejeto</string>
     <string name="staff_disputes_reason_other">Drugo</string>
-    <string name="staff_disputes_reason_unauthorised">Brez dovoljenja</string>
+    <string name="staff_disputes_reason_unauthorised">Plačila nisem izvedel jaz</string>
     <string name="staff_disputes_refund_amount_label">Znesek povračila (%1$s)</string>
     <string name="staff_disputes_refund_help">Pustite prazno za celotno povračilo %1$s. Vnesite manjši znesek za delno povračilo.</string>
     <string name="staff_disputes_refund_must_be_positive">Znesek vračila mora biti večji od nič</string>

@@ -271,7 +271,7 @@
     <string name="market_refund_reason_not_as_described">وەک وەسفکراو نییە</string>
     <string name="market_refund_reason_not_received">وەرنەگیراوە</string>
     <string name="market_refund_reason_other">هیتر</string>
-    <string name="market_refund_reason_unauthorised">ڕێگەپێنەدراو</string>
+    <string name="market_refund_reason_unauthorised">پارەدانەکە من نەمکردووە</string>
     <string name="market_refund_submit">داواکاری گەڕاندنەوەی پارە</string>
     <string name="market_refund_title">داواکاری گەڕاندنەوەی پارە</string>
     <string name="market_report_dialog_cancel">هەڵوەشاندنەوە</string>
@@ -340,6 +340,8 @@
     <string name="market_sidebar_subscriptions">بەشدارییەکان</string>
     <string name="market_status_active">چالاک</string>
     <string name="market_status_cancelled">هەڵوەشێنرایەوە</string>
+    <string name="market_status_cancelled_auction">هەڵوەشێنرایەوە</string>
+    <string name="market_status_cancelled_subscription">هەڵوەشێنرایەوە</string>
     <string name="market_status_completed">تەواوبوو</string>
     <string name="market_status_delivered">گەیشت</string>
     <string name="market_status_disputed">ناکۆکی هەیە</string>
@@ -624,7 +626,7 @@
     <string name="market_messages_report">ڕاپۆرتکردنی ئەم گفتوگۆیە</string>
     <string name="market_report_conversation_title">ڕاپۆرتکردنی گفتوگۆ</string>
     <string name="market_audit_auction_cancelled">مەزاد هەڵوەشایەوە</string>
-    <string name="market_dispute_status_open">کردنەوە</string>
+    <string name="market_dispute_status_open">کراوە</string>
     <string name="market_dispute_status_responded">وەڵام درایەوە</string>
     <string name="market_dispute_status_resolved_buyer">چارەسەرکرا (کڕیار)</string>
     <string name="market_dispute_status_resolved_seller">چارەسەرکرا (فرۆشیار)</string>
@@ -700,7 +702,7 @@
     <string name="market_editor_asset_too_large">%1$s زۆر گەورەیە. پەڕگەیەک دەتوانێت لانیزۆر %2$s بێت.</string>
     <string name="market_purchase_dispute_withdraw">کشاندنەوەی کێشە</string>
     <string name="market_purchase_dispute_withdraw_title">کێشەکە دەکشێنیتەوە؟</string>
-    <string name="market_purchase_dispute_withdraw_body">کێشەکە بۆ فرۆشیار دادەخرێت، و داواکارییەکە دەگەڕێتەوە بۆ دۆخی پێشووی.</string>
+    <string name="market_purchase_dispute_withdraw_body">ناکۆکییەکە بە قازانجی فرۆشیار چارەسەر دەکرێت، و داواکارییەکە دەگەڕێتەوە بۆ دۆخی پێشووی.</string>
     <string name="market_purchase_dispute_withdrawn">کێشەکە کشێندرایەوە</string>
     <string name="market_subscriptions_action_update_payment">نوێکردنەوەی شێوازی پارەدان</string>
     <string name="market_subscriptions_cancel_past_due_body">ئەمە ئێستا بەشدارییەکەت هەڵدەوەشێنێتەوە. پارەدانی نوێکردنەوەکەی شکستی هێنا، بۆیە دەستڕاگەیشتن دەستبەجێ کۆتایی دێت.</string>

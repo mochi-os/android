@@ -234,7 +234,7 @@
     <string name="market_refund_reason_not_as_described">Nicht wie beschrieben</string>
     <string name="market_refund_reason_not_received">Nicht erhalten</string>
     <string name="market_refund_reason_other">Sonstige</string>
-    <string name="market_refund_reason_unauthorised">Nicht zugelassen</string>
+    <string name="market_refund_reason_unauthorised">Zahlung nicht von mir getätigt</string>
     <string name="market_refund_submit">Erstattung anfordern</string>
     <string name="market_refund_title">Erstattung anfordern</string>
     <string name="market_report_dialog_cancel">Abbrechen</string>
@@ -297,6 +297,8 @@
     <string name="market_sidebar_subscriptions">Abonnements</string>
     <string name="market_status_active">Aktiv</string>
     <string name="market_status_cancelled">Storniert</string>
+    <string name="market_status_cancelled_auction">Abgebrochen</string>
+    <string name="market_status_cancelled_subscription">Gekündigt</string>
     <string name="market_status_completed">Abgeschlossen</string>
     <string name="market_status_delivered">Geliefert</string>
     <string name="market_status_disputed">Strittig</string>
@@ -477,7 +479,7 @@
     <string name="market_profile_joined">Beigetreten %1$s</string>
     <string name="market_profile_no_reviews">Noch keine Bewertungen.</string>
     <string name="market_purchase_dispute_chargeback">Rückbuchung: %1$s</string>
-    <string name="market_purchase_dispute_chargeback_body">Ihre Bank hat für diese Bestellung eine Rückbuchung veranlasst. Stripe bearbeitet die Streitigkeit mit dem Verkäufer; das Ergebnis erscheint hier, sobald entschieden wurde.</string>
+    <string name="market_purchase_dispute_chargeback_body">Ihre Bank hat für diese Bestellung eine Rückbuchung eingeleitet. Stripe bearbeitet den Streitfall mit dem Verkäufer; das Ergebnis erscheint hier, sobald es feststeht.</string>
     <string name="market_purchase_review_from">Bewertung von %1$s</string>
 
     <string name="market_account_address_title">Standard-Lieferadresse</string>
@@ -626,7 +628,7 @@
     <string name="market_messages_report">Dieses Gespräch melden</string>
     <string name="market_report_conversation_title">Gespräch melden</string>
     <string name="market_audit_auction_cancelled">Auktion abgebrochen</string>
-    <string name="market_dispute_status_open">Öffnen</string>
+    <string name="market_dispute_status_open">Offen</string>
     <string name="market_dispute_status_responded">Beantwortet</string>
     <string name="market_dispute_status_resolved_buyer">Gelöst (Käufer)</string>
     <string name="market_dispute_status_resolved_seller">Gelöst (Verkäufer)</string>
@@ -702,7 +704,7 @@
     <string name="market_editor_asset_too_large">%1$s ist zu groß. Eine Datei darf höchstens %2$s groß sein.</string>
     <string name="market_purchase_dispute_withdraw">Streitfall zurückziehen</string>
     <string name="market_purchase_dispute_withdraw_title">Streitfall zurückziehen?</string>
-    <string name="market_purchase_dispute_withdraw_body">Der Streitfall wird für den Verkäufer geschlossen, und die Bestellung kehrt in ihren vorherigen Zustand zurück.</string>
+    <string name="market_purchase_dispute_withdraw_body">Der Streitfall wird zugunsten des Verkäufers geschlossen, und die Bestellung kehrt in ihren vorherigen Zustand zurück.</string>
     <string name="market_purchase_dispute_withdrawn">Streitfall zurückgezogen</string>
     <string name="market_subscriptions_action_update_payment">Zahlungsmethode aktualisieren</string>
     <string name="market_subscriptions_cancel_past_due_body">Dadurch wird Ihr Abonnement jetzt gekündigt. Die Verlängerungszahlung ist fehlgeschlagen, daher endet der Zugriff sofort.</string>

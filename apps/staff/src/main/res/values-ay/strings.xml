@@ -204,7 +204,7 @@
     <string name="staff_disputes_reason_not_as_described">Qhanañchawimpi janiw kikipäkiti</string>
     <string name="staff_disputes_reason_not_received">Jan katuqata</string>
     <string name="staff_disputes_reason_other">Yaqha</string>
-    <string name="staff_disputes_reason_unauthorised">Janiw iyawsatäkiti</string>
+    <string name="staff_disputes_reason_unauthorised">Pago janiw nayamp luratäkiti</string>
     <string name="staff_disputes_refund_must_be_positive">Kutt\'ayañ qullqix cerot jilïñapawa</string>
     <string name="staff_disputes_resolution_buyer">Alasiritak askichaña</string>
     <string name="staff_disputes_resolution_label">Resolución</string>

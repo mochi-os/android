@@ -234,7 +234,7 @@
     <string name="market_refund_reason_not_as_described">Ikke som beskrevet</string>
     <string name="market_refund_reason_not_received">Ikke modtaget</string>
     <string name="market_refund_reason_other">Andet</string>
-    <string name="market_refund_reason_unauthorised">Ikke tilladt</string>
+    <string name="market_refund_reason_unauthorised">Betaling ikke foretaget af mig</string>
     <string name="market_refund_submit">Anmod om refundering</string>
     <string name="market_refund_title">Anmod om refundering</string>
     <string name="market_report_dialog_cancel">Annuller</string>
@@ -297,6 +297,8 @@
     <string name="market_sidebar_subscriptions">Abonnementer</string>
     <string name="market_status_active">Aktiv</string>
     <string name="market_status_cancelled">Annulleret</string>
+    <string name="market_status_cancelled_auction">Annulleret</string>
+    <string name="market_status_cancelled_subscription">Opsagt</string>
     <string name="market_status_completed">Gennemført</string>
     <string name="market_status_delivered">Leveret</string>
     <string name="market_status_disputed">Bestridt</string>
@@ -624,7 +626,7 @@
     <string name="market_messages_report">Rapportér denne samtale</string>
     <string name="market_report_conversation_title">Rapportér samtale</string>
     <string name="market_audit_auction_cancelled">Auktion annulleret</string>
-    <string name="market_dispute_status_open">Åbn</string>
+    <string name="market_dispute_status_open">Åben</string>
     <string name="market_dispute_status_responded">Besvaret</string>
     <string name="market_dispute_status_resolved_buyer">Løst (køber)</string>
     <string name="market_dispute_status_resolved_seller">Løst (sælger)</string>
@@ -700,7 +702,7 @@
     <string name="market_editor_asset_too_large">%1$s er for stor. En fil må højst være %2$s.</string>
     <string name="market_purchase_dispute_withdraw">Træk tvist tilbage</string>
     <string name="market_purchase_dispute_withdraw_title">Træk tvisten tilbage?</string>
-    <string name="market_purchase_dispute_withdraw_body">Tvisten lukkes for sælgeren, og ordren vender tilbage til, hvor den var.</string>
+    <string name="market_purchase_dispute_withdraw_body">Tvisten afgøres til fordel for sælgeren, og ordren vender tilbage til, hvor den var.</string>
     <string name="market_purchase_dispute_withdrawn">Tvist trukket tilbage</string>
     <string name="market_subscriptions_action_update_payment">Opdater betalingsmetode</string>
     <string name="market_subscriptions_cancel_past_due_body">Dette vil opsige dit abonnement nu. Fornyelsesbetalingen mislykkedes, så adgangen ophører med det samme.</string>

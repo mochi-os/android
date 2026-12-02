@@ -221,7 +221,7 @@
     <string name="staff_disputes_reason_not_as_described">वर्णन के अनुसार नहीं</string>
     <string name="staff_disputes_reason_not_received">प्राप्त नहीं हुआ</string>
     <string name="staff_disputes_reason_other">अन्य</string>
-    <string name="staff_disputes_reason_unauthorised">अनधिकृत</string>
+    <string name="staff_disputes_reason_unauthorised">भुगतान मैंने नहीं किया</string>
     <string name="staff_disputes_refund_amount_label">रिफ़ंड राशि (%1$s)</string>
     <string name="staff_disputes_refund_help">%1$s की पूर्ण रिफ़ंड के लिए खाली छोड़ें। आंशिक रिफ़ंड के लिए छोटी राशि दर्ज करें।</string>
     <string name="staff_disputes_refund_must_be_positive">रिफ़ंड राशि शून्य से अधिक होनी चाहिए</string>

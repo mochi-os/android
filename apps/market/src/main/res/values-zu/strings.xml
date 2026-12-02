@@ -271,7 +271,7 @@
     <string name="market_refund_reason_not_as_described">Akufani nokuchaziwe</string>
     <string name="market_refund_reason_not_received">Akutholakelanga</string>
     <string name="market_refund_reason_other">Okunye</string>
-    <string name="market_refund_reason_unauthorised">Akuvunyelwe</string>
+    <string name="market_refund_reason_unauthorised">Inkokhelo ayenziwanga yimi</string>
     <string name="market_refund_submit">Cela imbuyiselo</string>
     <string name="market_refund_title">Cela imbuyiselo</string>
     <string name="market_report_dialog_cancel">Khansela</string>
@@ -340,6 +340,8 @@
     <string name="market_sidebar_subscriptions">Ukubhalisa</string>
     <string name="market_status_active">Iyasebenza</string>
     <string name="market_status_cancelled">Kukhanselwe</string>
+    <string name="market_status_cancelled_auction">Kukhanselwe</string>
+    <string name="market_status_cancelled_subscription">Kukhanselwe</string>
     <string name="market_status_completed">Kuqediwe</string>
     <string name="market_status_delivered">Ilethile</string>
     <string name="market_status_disputed">Kuphikisiwe</string>
@@ -624,7 +626,7 @@
     <string name="market_messages_report">Bika le ngxoxo</string>
     <string name="market_report_conversation_title">Bika ingxoxo</string>
     <string name="market_audit_auction_cancelled">Indali ikhanseliwe</string>
-    <string name="market_dispute_status_open">Vula</string>
+    <string name="market_dispute_status_open">Kuvuliwe</string>
     <string name="market_dispute_status_responded">Kuphenduliwe</string>
     <string name="market_dispute_status_resolved_buyer">Kuxazululiwe (umthengi)</string>
     <string name="market_dispute_status_resolved_seller">Kuxazululiwe (umthengisi)</string>
@@ -700,7 +702,7 @@
     <string name="market_editor_asset_too_large">I-%1$s inkulu kakhulu. Ifayela lingaba ngu-%2$s ubukhulu obuphezulu.</string>
     <string name="market_purchase_dispute_withdraw">Hoxisa ingxabano</string>
     <string name="market_purchase_dispute_withdraw_title">Hoxisa ingxabano?</string>
-    <string name="market_purchase_dispute_withdraw_body">Ingxabano iyavalwa kumthengisi, futhi i-oda libuyela esimweni ebelikuso ngaphambilini.</string>
+    <string name="market_purchase_dispute_withdraw_body">Impikiswano ixazululwa ivune umthengisi, futhi i-oda libuyela lapho belikhona.</string>
     <string name="market_purchase_dispute_withdrawn">Ingxabano ihoxisiwe</string>
     <string name="market_subscriptions_action_update_payment">Buyekeza indlela yokukhokha</string>
     <string name="market_subscriptions_cancel_past_due_body">Lokhu kuzokhansela ukubhalisela kwakho manje. Inkokhelo yokuvuselela ihlulekile, ngakho ukufinyelela kuphela ngokushesha.</string>

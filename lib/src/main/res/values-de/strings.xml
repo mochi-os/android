@@ -229,7 +229,7 @@
     <string name="about_check_network_error">Update-Server nicht erreichbar</string>
     <string name="about_check_download_failed">Download fehlgeschlagen</string>
     <string name="notifications_clear_all_title">Alle Benachrichtigungen löschen?</string>
-    <string name="notifications_clear_all_message">Dadurch werden alle Benachrichtigungen entfernt. Sie können nicht wiederhergestellt werden.</string>
+    <string name="notifications_clear_all_message">Dadurch werden alle Benachrichtigungen entfernt. Diese können nicht wiederhergestellt werden.</string>
     <string name="settings_value_auto">Automatisch</string>
     <string name="settings_value_theme">Design-Standard</string>
     <string name="settings_radius">Eckenradius</string>

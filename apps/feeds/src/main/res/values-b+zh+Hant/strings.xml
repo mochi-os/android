@@ -57,7 +57,7 @@
     <string name="feeds_source_type_rss">RSS</string>
     <string name="feeds_source_type_feed_posts">Mochi 資訊流</string>
     <string name="feeds_source_type_feed_memories">回憶</string>
-    <string name="feeds_remove_source">移除來源?</string>
+    <string name="feeds_remove_source">移除來源？</string>
     <string name="feeds_suggested_credibility_accept">接受</string>
     <string name="feeds_rss_url_copied">已複製 RSS URL 至剪貼簿</string>
     <string name="feeds_ai_account_default">預設帳戶</string>
@@ -97,8 +97,8 @@
     <string name="feeds_view_post">檢視貼文</string>
     <string name="feeds_open_in_browser">在瀏覽器中開啟</string>
     <string name="feeds_unable_to_load">無法載入頁面</string>
-    <string name="feeds_delete_post_confirm">確定要刪除此貼文嗎?此操作無法復原。</string>
-    <string name="feeds_delete_comment_confirm">確定要刪除此留言嗎?</string>
+    <string name="feeds_delete_post_confirm">確定要刪除此貼文嗎？此操作無法復原。</string>
+    <string name="feeds_delete_comment_confirm">確定要刪除此留言嗎？</string>
     <string name="feeds_anonymous">匿名</string>
     <string name="feeds_replying_to_author">正在回覆 %1$s</string>
     <string name="feeds_attach_file">附加檔案</string>
@@ -114,7 +114,7 @@
     <string name="feeds_remove_source_confirm">這將停止從「%1$s」匯入內容。</string>
     <string name="feeds_remove_also_delete_posts">同時刪除從此來源匯入的貼文</string>
     <string name="feeds_suggested_credibility_title">建議可信度</string>
-    <string name="feeds_suggested_credibility_body">Mochi 建議可信度為 %1$s。是否接受?</string>
+    <string name="feeds_suggested_credibility_body">Mochi 建議可信度為 %1$s。是否接受？</string>
     <string name="feeds_suggested_credibility_keep">保留目前設定</string>
     <string name="feeds_ai_processing_mode">AI 處理模式</string>
     <string name="feeds_ai_account">AI 帳號</string>
@@ -148,7 +148,7 @@
     <string name="feeds_access_segment_group">群組</string>
     <string name="feeds_access_segment_other">其他</string>
     <string name="feeds_access_select_group">選擇群組</string>
-    <string name="feeds_access_selected">已選取:%1$s</string>
+    <string name="feeds_access_selected">已選取：%1$s</string>
     <string name="feeds_access_subject_anyone">任何人</string>
     <string name="feeds_access_subject_authenticated">已驗證使用者</string>
     <string name="feeds_markdown_supported">支援 Markdown</string>
@@ -184,7 +184,7 @@
     <string name="feeds_rss_mode_posts">貼文</string>
     <string name="feeds_source_last_checked">上次檢查 %1$s</string>
     <string name="feeds_settings_unsubscribe_section">退訂資訊流</string>
-    <string name="feeds_source_transform_hint">翻譯成英文,並以項目符號顯示。</string>
+    <string name="feeds_source_transform_hint">翻譯成英文，並以項目符號顯示。</string>
     <string name="feeds_source_url_hint_feed">資訊流實體 ID 或指紋</string>
     <string name="feeds_source_credibility_label">可信度</string>
     <plurals name="feeds_source_interval_hours">
@@ -348,7 +348,7 @@
     <string name="feeds_also_post_to">同時發布到</string>
     <string name="feeds_source_unfollowed">未追蹤</string>
     <string name="feeds_source_follow_again">重新追蹤</string>
-    <string name="feeds_filtered_by_tag">依標籤篩選:</string>
+    <string name="feeds_filtered_by_tag">依標籤篩選：</string>
     <string name="feeds_setup">設定</string>
     <string name="feeds_search_example">依名稱、ID、指紋、網址或 %1$s 搜尋</string>
     <string name="feeds_member_remove_message">該成員在此資訊流中的回應將被刪除。</string>

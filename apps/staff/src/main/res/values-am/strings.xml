@@ -209,7 +209,7 @@
     <string name="staff_disputes_reason_not_as_described">እንደተገለጸው አይደለም</string>
     <string name="staff_disputes_reason_not_received">አልተቀበለም</string>
     <string name="staff_disputes_reason_other">ሌላ</string>
-    <string name="staff_disputes_reason_unauthorised">ያልተፈቀደ</string>
+    <string name="staff_disputes_reason_unauthorised">ክፍያው በእኔ አልተፈጸመም</string>
     <string name="staff_disputes_refund_must_be_positive">የተመላሽ ገንዘብ መጠን ከዜሮ መብለጥ አለበት</string>
     <string name="staff_disputes_resolution_buyer">ለገዢ ፍታ</string>
     <string name="staff_disputes_resolution_label">መፍትሄ</string>

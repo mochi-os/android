@@ -234,7 +234,7 @@
     <string name="market_refund_reason_not_as_described">Nu corespunde descrierii</string>
     <string name="market_refund_reason_not_received">Neprimit</string>
     <string name="market_refund_reason_other">Altele</string>
-    <string name="market_refund_reason_unauthorised">Neautorizat</string>
+    <string name="market_refund_reason_unauthorised">Plata nu a fost făcută de mine</string>
     <string name="market_refund_submit">Solicită rambursare</string>
     <string name="market_refund_title">Solicită rambursare</string>
     <string name="market_report_dialog_cancel">Anulează</string>
@@ -297,6 +297,8 @@
     <string name="market_sidebar_subscriptions">Abonamente</string>
     <string name="market_status_active">Activ</string>
     <string name="market_status_cancelled">Anulată</string>
+    <string name="market_status_cancelled_auction">Anulată</string>
+    <string name="market_status_cancelled_subscription">Anulat</string>
     <string name="market_status_completed">Finalizat</string>
     <string name="market_status_delivered">Livrat</string>
     <string name="market_status_disputed">Disputat</string>
@@ -626,7 +628,7 @@
     <string name="market_messages_report">Raportează această conversație</string>
     <string name="market_report_conversation_title">Raportează conversația</string>
     <string name="market_audit_auction_cancelled">Licitație anulată</string>
-    <string name="market_dispute_status_open">Deschide</string>
+    <string name="market_dispute_status_open">Deschis</string>
     <string name="market_dispute_status_responded">S-a răspuns</string>
     <string name="market_dispute_status_resolved_buyer">Rezolvat (cumpărător)</string>
     <string name="market_dispute_status_resolved_seller">Rezolvat (vânzător)</string>
@@ -707,7 +709,7 @@
     <string name="market_editor_asset_too_large">%1$s este prea mare. Un fișier poate avea cel mult %2$s.</string>
     <string name="market_purchase_dispute_withdraw">Retrage disputa</string>
     <string name="market_purchase_dispute_withdraw_title">Retragi disputa?</string>
-    <string name="market_purchase_dispute_withdraw_body">Disputa se închide pentru vânzător, iar comanda revine la starea anterioară.</string>
+    <string name="market_purchase_dispute_withdraw_body">Disputa se soluționează în favoarea vânzătorului, iar comanda revine la starea anterioară.</string>
     <string name="market_purchase_dispute_withdrawn">Dispută retrasă</string>
     <string name="market_subscriptions_action_update_payment">Actualizează metoda de plată</string>
     <string name="market_subscriptions_cancel_past_due_body">Aceasta va anula abonamentul tău acum. Plata de reînnoire a eșuat, așa că accesul se încheie imediat.</string>

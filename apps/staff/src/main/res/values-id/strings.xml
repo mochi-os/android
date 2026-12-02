@@ -221,7 +221,7 @@
     <string name="staff_disputes_reason_not_as_described">Tidak sesuai deskripsi</string>
     <string name="staff_disputes_reason_not_received">Tidak diterima</string>
     <string name="staff_disputes_reason_other">Lainnya</string>
-    <string name="staff_disputes_reason_unauthorised">Tidak diizinkan</string>
+    <string name="staff_disputes_reason_unauthorised">Bukan saya yang melakukan pembayaran</string>
     <string name="staff_disputes_refund_amount_label">Jumlah pengembalian (%1$s)</string>
     <string name="staff_disputes_refund_help">Biarkan kosong untuk pengembalian penuh %1$s. Masukkan jumlah lebih kecil untuk pengembalian sebagian.</string>
     <string name="staff_disputes_refund_must_be_positive">Jumlah pengembalian dana harus lebih besar dari nol</string>

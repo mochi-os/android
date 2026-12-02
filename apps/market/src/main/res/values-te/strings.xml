@@ -271,7 +271,7 @@
     <string name="market_refund_reason_not_as_described">వర్ణించినట్లు లేదు</string>
     <string name="market_refund_reason_not_received">అందలేదు</string>
     <string name="market_refund_reason_other">ఇతర</string>
-    <string name="market_refund_reason_unauthorised">అనుమతి లేదు</string>
+    <string name="market_refund_reason_unauthorised">చెల్లింపు నేను చేయలేదు</string>
     <string name="market_refund_submit">రీఫండ్‌ను రిక్వెస్ట్ చేయండి</string>
     <string name="market_refund_title">రీఫండ్‌ను రిక్వెస్ట్ చేయండి</string>
     <string name="market_report_dialog_cancel">రద్దు చేయండి</string>
@@ -340,6 +340,8 @@
     <string name="market_sidebar_subscriptions">చందాలు</string>
     <string name="market_status_active">క్రియాశీలం</string>
     <string name="market_status_cancelled">రద్దు చేయబడింది</string>
+    <string name="market_status_cancelled_auction">రద్దు చేయబడింది</string>
+    <string name="market_status_cancelled_subscription">రద్దు చేయబడింది</string>
     <string name="market_status_completed">పూర్తయింది</string>
     <string name="market_status_delivered">డెలివరీ చేయబడింది</string>
     <string name="market_status_disputed">వివాదం</string>
@@ -624,7 +626,7 @@
     <string name="market_messages_report">ఈ సంభాషణను రిపోర్ట్ చేయండి</string>
     <string name="market_report_conversation_title">సంభాషణను రిపోర్ట్ చేయండి</string>
     <string name="market_audit_auction_cancelled">వేలం రద్దు చేయబడింది</string>
-    <string name="market_dispute_status_open">తెరువు</string>
+    <string name="market_dispute_status_open">తెరిచి ఉంది</string>
     <string name="market_dispute_status_responded">ప్రతిస్పందించారు</string>
     <string name="market_dispute_status_resolved_buyer">పరిష్కరించబడింది (కొనుగోలుదారు)</string>
     <string name="market_dispute_status_resolved_seller">పరిష్కరించబడింది (విక్రేత)</string>
@@ -700,7 +702,7 @@
     <string name="market_editor_asset_too_large">%1$s చాలా పెద్దది. ఒక ఫైల్ గరిష్టంగా %2$s ఉండవచ్చు.</string>
     <string name="market_purchase_dispute_withdraw">వివాదాన్ని ఉపసంహరించండి</string>
     <string name="market_purchase_dispute_withdraw_title">వివాదాన్ని ఉపసంహరించాలా?</string>
-    <string name="market_purchase_dispute_withdraw_body">విక్రేత కోసం వివాదం మూసివేయబడుతుంది, మరియు ఆర్డర్ మునుపటి స్థితికి తిరిగి వెళ్తుంది.</string>
+    <string name="market_purchase_dispute_withdraw_body">వివాదం విక్రేతకు అనుకూలంగా పరిష్కరించబడుతుంది, ఆర్డర్ మునుపటి స్థితికి తిరిగి వెళ్తుంది.</string>
     <string name="market_purchase_dispute_withdrawn">వివాదం ఉపసంహరించబడింది</string>
     <string name="market_subscriptions_action_update_payment">పేమెంట్ పద్ధతిని అప్‌డేట్ చేయండి</string>
     <string name="market_subscriptions_cancel_past_due_body">ఇది మీ చందాను ఇప్పుడే రద్దు చేస్తుంది. దాని పునరుద్ధరణ పేమెంట్ విఫలమైంది, కాబట్టి యాక్సెస్ వెంటనే ముగుస్తుంది.</string>

@@ -482,7 +482,7 @@
     <string name="market_purchase_dispute_response">Seller\'s response</string>
     <string name="market_purchase_dispute_title">Refund request</string>
     <string name="market_purchase_dispute_withdraw">Withdraw dispute</string>
-    <string name="market_purchase_dispute_withdraw_body">The dispute closes for the seller, and the order goes back to where it was.</string>
+    <string name="market_purchase_dispute_withdraw_body">The dispute is resolved in the seller\'s favour, and the order goes back to where it was.</string>
     <string name="market_purchase_dispute_withdraw_title">Withdraw dispute?</string>
     <string name="market_purchase_dispute_withdrawn">Dispute withdrawn</string>
     <string name="market_purchase_download_section">Your purchase is ready</string>
@@ -662,6 +662,8 @@
     <string name="market_sidebar_subscriptions">Subscriptions</string>
     <string name="market_status_active">Active</string>
     <string name="market_status_cancelled">Cancelled</string>
+    <string name="market_status_cancelled_auction">Cancelled</string>
+    <string name="market_status_cancelled_subscription">Cancelled</string>
     <string name="market_status_completed">Completed</string>
     <string name="market_status_delivered">Delivered</string>
     <string name="market_status_disputed">Disputed</string>
