@@ -67,16 +67,25 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.focus.FocusDirection
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.isShiftPressed
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import org.mochios.android.R as MochiR
 import org.mochios.android.ui.components.CompactTextField
 import org.mochios.settings.R
 import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.ui.text.input.VisualTransformation
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -214,18 +223,25 @@ internal fun DataSection(
     }
 
     if (showDialog) {
-        var passphrase by remember { mutableStateOf("") }
-        // A generated phrase is shown in the clear: it is the one string the
-        // user must copy down before the bundle becomes unrecoverable.
-        var revealed by remember { mutableStateOf(false) }
+        var field by remember { mutableStateOf(TextFieldValue("")) }
+        val passphrase = field.text
         MochiAlertDialog(
             onDismissRequest = { showDialog = false },
             title = stringResource(R.string.account_data_dialog_title),
             content = {
-                // Kept out of screenshots, recordings and Recents while the
-                // phrase is in the clear.
-                if (revealed) SecureWindow()
-                Column {
+                // The dialog's own window: the screen's focus and keyboard
+                // are not the ones the field is in.
+                val keyboard = LocalSoftwareKeyboardController.current
+                val focus = LocalFocusManager.current
+                // The phrase is shown in the clear, as the web shows it: it is
+                // the one string the user must get right and keep, and a typo
+                // they cannot see seals the bundle with a phrase they do not
+                // know. So the window stays out of screenshots, recordings and
+                // Recents while the dialog is open.
+                SecureWindow()
+                // Scrolls where a large font or a short window leaves the
+                // wrapped phrase no room.
+                Column(Modifier.verticalScroll(rememberScrollState())) {
                     Text(
                         text = stringResource(R.string.account_data_dialog_body),
                         style = MaterialTheme.typography.bodySmall,
@@ -236,29 +252,52 @@ internal fun DataSection(
                         // A ten-word phrase does not fit one line on a phone,
                         // and it is the one string the user must copy down, so
                         // it wraps rather than scrolling its tail out of view.
-                        // Wrapping is all the lines are for: a line break would
-                        // be one more character to type back at restore, so
-                        // Enter is Done and a pasted break becomes a space.
+                        // Wrapping is all the lines are for: a line break or
+                        // tab is a character the restore form cannot take, so
+                        // it becomes a space, Enter is Done and Tab moves on,
+                        // from a hardware keyboard as from the IME.
                         MochiTextField(
-                            value = passphrase,
-                            onValueChange = { passphrase = it.replace(Regex("\r\n|[\r\n]"), " "); revealed = false },
+                            value = field,
+                            onValueChange = { field = Passphrase.spaced(it) },
                             minLines = 2,
                             textStyle = LocalTextStyle.current.copy(fontFamily = FontFamily.Monospace),
                             label = { Text(stringResource(R.string.account_data_passphrase)) },
-                            // Masked while typed, and on a password keyboard so
-                            // the IME does not learn it or offer it back.
-                            visualTransformation = if (revealed) VisualTransformation.None else PasswordVisualTransformation(),
-                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = ImeAction.Done),
-                            modifier = Modifier.weight(1f),
+                            // A password keyboard, so the IME neither learns the
+                            // phrase nor offers it back.
+                            keyboardOptions = KeyboardOptions(
+                                keyboardType = KeyboardType.Password,
+                                imeAction = ImeAction.Done,
+                                autoCorrectEnabled = false,
+                            ),
+                            modifier = Modifier.weight(1f).onPreviewKeyEvent { event ->
+                                when (event.key) {
+                                    Key.Enter, Key.NumPadEnter -> {
+                                        if (event.type == KeyEventType.KeyDown) keyboard?.hide()
+                                        true
+                                    }
+                                    Key.Tab -> {
+                                        if (event.type == KeyEventType.KeyDown) {
+                                            focus.moveFocus(if (event.isShiftPressed) FocusDirection.Previous else FocusDirection.Next)
+                                        }
+                                        true
+                                    }
+                                    else -> false
+                                }
+                            },
                         )
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                            MochiIconButton(onClick = { passphrase = Passphrase.generate(); revealed = true }) {
+                            MochiIconButton(onClick = {
+                                val generated = Passphrase.generate()
+                                field = TextFieldValue(generated, TextRange(generated.length))
+                            }) {
                                 Icon(Icons.Default.Refresh, contentDescription = stringResource(R.string.account_data_generate))
                             }
-                            // Copied as a secret, kept out of the clipboard's
-                            // preview, as recovery codes are.
-                            if (passphrase.isNotEmpty()) {
-                                CopyButton(value = passphrase, sensitive = true)
+                            // The phrase the bundle is sealed with, trimmed as
+                            // the export trims it (the restore takes it as
+                            // given), copied as a secret kept out of the
+                            // clipboard's preview, as recovery codes are.
+                            if (passphrase.isNotBlank()) {
+                                CopyButton(value = passphrase.trim(), sensitive = true)
                             }
                         }
                     }

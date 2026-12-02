@@ -13,6 +13,10 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import org.junit.Assert.assertEquals
@@ -20,6 +24,7 @@ import org.junit.Assert.assertNull
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.mochios.android.R
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
@@ -121,5 +126,23 @@ class CopierTest {
         rule.runOnIdle { copier.copy("abc", message = "New RSS URL copied", always = true) }
         rule.waitForIdle()
         assertEquals("New RSS URL copied", ShadowToast.getTextOfLatestToast())
+    }
+
+    @Test
+    @Config(sdk = [35])
+    fun `the copy button confirms a copy to a screen reader, and only for the value it copied`() {
+        var value by mutableStateOf("first")
+        rule.setContent { CopyButton(value = value) }
+        val copy = context.getString(R.string.common_copy)
+        val copied = context.getString(R.string.common_copied)
+        rule.onNodeWithContentDescription(copy).performClick()
+        rule.waitForIdle()
+        assertEquals("first", clipboard())
+        rule.onNodeWithContentDescription(copied).assertExists()
+        // A regenerated secret has not been copied: the tick must not carry over to it.
+        value = "second"
+        rule.waitForIdle()
+        rule.onNodeWithContentDescription(copied).assertDoesNotExist()
+        rule.onNodeWithContentDescription(copy).assertExists()
     }
 }

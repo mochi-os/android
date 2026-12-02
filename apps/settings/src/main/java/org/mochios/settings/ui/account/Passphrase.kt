@@ -5,12 +5,14 @@
 
 package org.mochios.settings.ui.account
 
+import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.text.input.TextFieldValue
 import java.security.SecureRandom
 
 /**
  * Passphrases for the data export. The bundle carries the account's private
  * keys and is attacked offline, so entropy is what matters: ten words from
- * this list (the web client's list, so a phrase reads the same on either)
+ * this list (the web client's word list; the web joins them with hyphens)
  * is about 80 bits. The server refuses anything shorter than [MINIMUM] code
  * points.
  */
@@ -59,4 +61,39 @@ object Passphrase {
      *  as the server counts it. */
     fun long(passphrase: String): Boolean =
         passphrase.codePointCount(0, passphrase.length) >= MINIMUM
+
+    /**
+     * [value] with each line break, tab and CR LF pair made one space, and its
+     * selection carried across. The field wraps, but the restore form is one
+     * line: a line break (any of the characters drawn as one) or a tab cannot
+     * be typed into it, and a pasted line break becomes a space there too.
+     * Every other character stays as typed, as the restore takes it: a
+     * no-break space typed at both ends must match.
+     */
+    // Tab, then the line breaks: LF, vertical tab, form feed, CR, next line,
+    // line separator and paragraph separator. The web client's set is the same.
+    private const val BREAKS = "\t\n\u000B\u000C\r\u0085\u2028\u2029"
+
+    fun spaced(value: TextFieldValue): TextFieldValue {
+        val text = value.text
+        val out = StringBuilder(text.length)
+        // Where each offset of the old text lands in the new.
+        val offsets = IntArray(text.length + 1)
+        var i = 0
+        while (i < text.length) {
+            offsets[i] = out.length
+            if (text[i] == '\r' && i + 1 < text.length && text[i + 1] == '\n') {
+                offsets[i + 1] = out.length
+                out.append(' ')
+                i += 2
+                continue
+            }
+            out.append(if (text[i] in BREAKS) ' ' else text[i])
+            i++
+        }
+        offsets[text.length] = out.length
+        if (out.contentEquals(text)) return value
+        fun map(range: TextRange) = TextRange(offsets[range.start], offsets[range.end])
+        return TextFieldValue(out.toString(), map(value.selection), value.composition?.let(::map))
+    }
 }

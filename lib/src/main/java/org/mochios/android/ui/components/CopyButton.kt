@@ -38,11 +38,12 @@ fun CopyButton(
     sensitive: Boolean = false,
 ) {
     val copier = rememberCopier()
-    var copied by remember { mutableStateOf(false) }
+    // Keyed on the value: a new one has not been copied, so the check mark
+    // must not carry over to it.
+    var copied by remember(value) { mutableStateOf(false) }
 
     if (copied) {
-        // Revert after a short feedback window. The key on `value` resets the
-        // timer if the caller re-renders with a new value mid-feedback.
+        // Revert after a short feedback window.
         LaunchedEffect(value, copied) {
             delay(2000)
             copied = false
@@ -62,9 +63,11 @@ fun CopyButton(
             // Material 3 doesn't ship a semantic "success" colour; use the
             // primary tint so the feedback reads as "something good happened"
             // against any theme without hard-coding green.
+            // Named for what happened, so a screen reader hears the copy
+            // confirmed: the button tells no one else (quiet).
             Icon(
                 imageVector = Icons.Default.Check,
-                contentDescription = label,
+                contentDescription = stringResource(R.string.common_copied),
                 tint = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.size(16.dp),
             )
