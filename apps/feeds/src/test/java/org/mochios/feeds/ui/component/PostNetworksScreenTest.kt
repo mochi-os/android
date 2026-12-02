@@ -78,7 +78,7 @@ class PostNetworksScreenTest {
     val rule = createComposeRule()
 
     @Test
-    fun `a post says who boosted it, who wrote it elsewhere, and that it is pinned and for followers`() {
+    fun `a post says who boosted it and that it is pinned and for followers, and names no author`() {
         val post = Post(
             pinned = 10,
             visibility = "followers",
@@ -89,10 +89,20 @@ class PostNetworksScreenTest {
         )
         rule.setContent { PostHeadline(post) }
         rule.onNodeWithText("Boosted by @bob@there.example").assertIsDisplayed()
-        rule.onNodeWithText("Alice").assertIsDisplayed()
-        rule.onNodeWithText("@alice@there.example").assertIsDisplayed()
         rule.onNodeWithText("Pinned").assertIsDisplayed()
         rule.onNodeWithText("Followers only").assertIsDisplayed()
+        // A feed's posts are the feed's: the card names no author.
+        rule.onAllNodesWithText("Alice").assertCountEquals(0)
+        rule.onAllNodesWithText("@alice@there.example").assertCountEquals(0)
+    }
+
+    @Test
+    fun `a post from another network with nothing else to say shows no headline`() {
+        val post = Post(
+            data = PostData(person = PostPerson(name = "Alice", address = "@alice@there.example")),
+        )
+        rule.setContent { PostHeadline(post) }
+        rule.onAllNodesWithText("Alice").assertCountEquals(0)
     }
 
     // A hosted account's copy is the post on the user's own server, and its

@@ -66,7 +66,6 @@ import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import org.mochios.android.i18n.LocalFormat
 import org.mochios.android.i18n.formatTimestamp
-import org.mochios.android.ui.components.EntityAvatar
 import org.mochios.android.ui.components.QuoteCard as LibQuoteCard
 import org.mochios.android.ui.components.MochiButton
 import org.mochios.android.ui.components.MochiDropdownMenuItem
@@ -88,16 +87,15 @@ internal fun hasBadges(post: Post): Boolean =
     post.pinned > 0 || post.visibility == "followers" || post.visibility == "unlisted"
 
 /**
- * What a post says of itself above its text: who boosted it here, the person
- * on another network who wrote it, that it is pinned, and that it is not
- * public.
+ * What a post says of itself above its text: who boosted it here, that it is
+ * pinned, and that it is not public. A feed's posts are the feed's, so the
+ * card names no author, whichever network a post came from.
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun PostHeadline(post: Post, modifier: Modifier = Modifier) {
-    val person = post.data?.person
     val boost = post.data?.boost
-    if (person == null && boost == null && !hasBadges(post)) return
+    if (boost == null && !hasBadges(post)) return
     val context = LocalContext.current
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(4.dp)) {
         boost?.let { booster ->
@@ -121,38 +119,6 @@ internal fun PostHeadline(post: Post, modifier: Modifier = Modifier) {
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
-            }
-        }
-        person?.let { author ->
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                EntityAvatar(
-                    name = author.label,
-                    remote = author.avatar.takeIf { isWebUrl(it) },
-                    seed = author.id.ifEmpty { author.address },
-                    size = 28.dp,
-                )
-                Spacer(modifier = Modifier.width(8.dp))
-                Column(modifier = Modifier.weight(1f, fill = false)) {
-                    Text(
-                        text = author.label,
-                        style = MaterialTheme.typography.labelLarge,
-                        fontWeight = FontWeight.SemiBold,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.then(
-                            if (isWebUrl(author.page)) Modifier.clickable { openWeb(context, author.page) } else Modifier,
-                        ),
-                    )
-                    if (author.address.isNotEmpty() && author.address != author.label) {
-                        Text(
-                            text = author.address,
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    }
-                }
             }
         }
         if (hasBadges(post)) {
