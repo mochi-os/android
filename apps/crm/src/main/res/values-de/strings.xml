@@ -116,7 +116,7 @@
     <string name="crm_views_sort_created">Erstellt</string>
     <string name="crm_views_sort_updated">Aktualisiert</string>
     <string name="crm_views_sort_rank">Rang</string>
-    <string name="crm_not_found">Projekt nicht gefunden</string>
+    <string name="crm_not_found">CRM nicht gefunden</string>
     <string name="crm_more">Mehr</string>
     <string name="crm_comment_send">Senden</string>
 

@@ -17,7 +17,7 @@
     <string name="go_delete_confirm">删除</string>
     <string name="go_delete_message">此对局将从您的列表中移除。此操作不可撤销。</string>
     <string name="go_delete_title">删除对局？</string>
-    <string name="go_detail_title_with_size">%1$s (%2$s×%2$s)</string>
+    <string name="go_detail_title_with_size">%1$s（%2$s×%2$s）</string>
     <string name="go_draw_accept">接受</string>
     <string name="go_draw_decline">拒绝</string>
     <string name="go_draw_offered_received">%1$s 提议和棋</string>
@@ -42,22 +42,22 @@
     <string name="go_pass_confirm">跳过</string>
     <string name="go_pass_end_confirm">结束游戏</string>
     <string name="go_pass_end_message">%1$s 也已停一手。确认将结束对局并计算棋盘得分。</string>
-    <string name="go_pass_end_title">结束游戏?</string>
-    <string name="go_pass_message">跳过你的回合,让给对手。</string>
-    <string name="go_pass_title">跳过本回合?</string>
+    <string name="go_pass_end_title">结束游戏？</string>
+    <string name="go_pass_message">跳过你的回合，让给对手。</string>
+    <string name="go_pass_title">跳过本回合？</string>
     <string name="go_resign_confirm">认输</string>
-    <string name="go_resign_message">确定要认输吗?%1$s 将赢得比赛。</string>
-    <string name="go_resign_title">认输?</string>
+    <string name="go_resign_message">确定要认输吗？%1$s 将赢得比赛。</string>
+    <string name="go_resign_title">认输？</string>
     <string name="go_sidebar_completed">已完成</string>
     <string name="go_sidebar_new_game">新游戏</string>
     <string name="go_status_draw_text">和棋</string>
     <string name="go_status_game_over">游戏结束</string>
     <string name="go_status_opponent_move">轮到 %1$s</string>
     <string name="go_status_opponent_wins">%1$s 获胜</string>
-    <string name="go_status_resigned_opponent">%1$s 已认输 — 您获胜!</string>
+    <string name="go_status_resigned_opponent">%1$s 已认输 — 您获胜！</string>
     <string name="go_status_resigned_self">您已认输 — %1$s 获胜</string>
-    <string name="go_status_score">%1$s 获胜 — 黑:%2$s 白:%3$s</string>
-    <string name="go_status_you_win">您获胜了!</string>
+    <string name="go_status_score">%1$s 获胜 — 黑：%2$s 白：%3$s</string>
+    <string name="go_status_you_win">您获胜了！</string>
     <string name="go_status_your_move">轮到您</string>
 
     <string name="go_channel_name">围棋通知</string>
@@ -66,7 +66,7 @@
     <string name="go_sidebar_active">进行中的游戏</string>
     <string name="go_empty_active">暂无进行中的棋局。</string>
     <string name="go_new_game_title">新围棋棋局</string>
-    <string name="go_new_game_no_friends">您需要先添加朋友,然后才能开始棋局。</string>
+    <string name="go_new_game_no_friends">您需要先添加朋友，然后才能开始棋局。</string>
     <string name="go_new_game_board_size_value">%1$s×%2$s</string>
     <string name="go_new_game_komi_hint">为补偿黑棋先行而加到白棋分数上的点数</string>
 

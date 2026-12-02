@@ -204,8 +204,8 @@
     <string name="people_contacts_menu_unfriend">解除好友關係</string>
     <string name="people_profile_directory_listing">喺目錄列出</string>
     <string name="people_contact_keep">保留</string>
-    <string name="people_invitations_received_count">已收到 (%1$s)</string>
-    <string name="people_invitations_sent_count">已發送 (%1$s)</string>
+    <string name="people_invitations_received_count">已收到（%1$s）</string>
+    <string name="people_invitations_sent_count">已發送（%1$s）</string>
     <string name="people_contact_discard">捨棄變更</string>
     <string name="people_person_unavailable">暫時睇唔到呢個人</string>
 </resources>

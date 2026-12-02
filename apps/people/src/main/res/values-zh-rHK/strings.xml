@@ -18,8 +18,8 @@
     <string name="people_invitations_empty_hint">新邀請會顯示於此</string>
     <string name="people_invitations_toast_cancelled">已取消發給 %1$s 的邀請</string>
     <string name="people_invitations_toast_policy">已更新邀請政策</string>
-    <string name="people_invite_settings_notify_description">邀請會顯示於邀請清單中,並會向你發送通知(預設)。</string>
-    <string name="people_invite_settings_silent_description">邀請會顯示於邀請清單中,但不會發送通知。</string>
+    <string name="people_invite_settings_notify_description">邀請會顯示於邀請清單中，並會向你發送通知（預設）。</string>
+    <string name="people_invite_settings_silent_description">邀請會顯示於邀請清單中，但不會發送通知。</string>
     <string name="people_invite_settings_reject_description">來自陌生人的邀請會被捨棄。雙向邀請仍可建立聯繫。</string>
     <string name="people_invite_settings_accept_description">所有邀請均會在未經你批准的情況下被接受。</string>
     <string name="people_group_name_required">必須輸入名稱</string>
@@ -31,7 +31,7 @@
     <string name="people_profile_upload">上載</string>
     <string name="people_profile_change_banner">更改橫額</string>
     <string name="people_profile_no_banner">尚未設定橫額</string>
-    <string name="people_profile_accent_invalid">請輸入有效的十六進位色彩(例如 #a78bfa)</string>
+    <string name="people_profile_accent_invalid">請輸入有效的十六進位色彩（例如 #a78bfa）</string>
     <string name="people_person_banner_alt">%1$s 的橫額</string>
 
     <string name="people_contacts_message">訊息</string>

@@ -32,7 +32,7 @@
     <string name="words_detail_recall">收回</string>
     <string name="words_detail_submit">提交</string>
     <string name="words_detail_exchange">換字母</string>
-    <string name="words_detail_exchange_count">換字母 (%1$s)</string>
+    <string name="words_detail_exchange_count">換字母（%1$s）</string>
     <string name="words_detail_blank_title">選擇一個字母</string>
     <string name="words_detail_resign_title">確定認輸？</string>
     <string name="words_detail_resign_message">你確定要認輸？</string>

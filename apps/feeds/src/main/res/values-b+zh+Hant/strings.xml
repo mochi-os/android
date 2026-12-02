@@ -340,7 +340,7 @@
         <item quantity="other">已新增 %s 個來源</item>
     </plurals>
     <plurals name="feeds_source_added_posts">
-        <item quantity="other">來源已新增(已匯入 %s 則貼文)</item>
+        <item quantity="other">來源已新增（已匯入 %s 則貼文）</item>
     </plurals>
     <plurals name="feeds_boosted_times">
         <item quantity="other">已被轉發 %s 次</item>

@@ -416,7 +416,7 @@
     </plurals>
     <plurals name="feeds_follows_added">
         <item quantity="one">пока добавлена %s</item>
-        <item quantity="few">пока добавлено %s</item>
+        <item quantity="few">пока добавлены %s</item>
         <item quantity="many">пока добавлено %s</item>
         <item quantity="other">пока добавлено %s</item>
     </plurals>

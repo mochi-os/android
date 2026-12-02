@@ -716,7 +716,7 @@
     <string name="market_editor_asset_too_large">Tha %1$s ro mhòr. Faodaidh faidhle a bhith %2$s air a\' char as motha.</string>
     <string name="market_purchase_dispute_withdraw">Tarraing air ais a\' chonnspaid</string>
     <string name="market_purchase_dispute_withdraw_title">Tarraing air ais a\' chonnspaid?</string>
-    <string name="market_purchase_dispute_withdraw_body">Thèid a\' chonnspaid fhuasgladh às leth an reiceadair, agus thèid an t-òrdugh air ais mar a bha e.</string>
+    <string name="market_purchase_dispute_withdraw_body">Buannaichidh an reiceadair a\' chonnspaid, agus thèid an t-òrdugh air ais mar a bha e.</string>
     <string name="market_purchase_dispute_withdrawn">Chaidh a\' chonnspaid a tharraing air ais</string>
     <string name="market_subscriptions_action_update_payment">Ùraich an dòigh pàighidh</string>
     <string name="market_subscriptions_cancel_past_due_body">Cuiridh seo às dhan fho-sgrìobhadh agad a-nis. Dh\'fhàillig pàigheadh an ath-nuadhachaidh, mar sin thig an t-inntrigeadh gu crìoch sa bhad.</string>

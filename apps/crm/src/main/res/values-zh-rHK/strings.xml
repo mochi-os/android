@@ -18,10 +18,10 @@
     <string name="crm_views_sort_by">排序方式</string>
 
     <string name="crm_list_empty">尚未有 CRM</string>
-    <string name="crm_views_filter">篩選(已儲存,尚未套用)</string>
+    <string name="crm_views_filter">篩選（已儲存，尚未套用）</string>
     <string name="crm_people_empty">尚未有人擁有存取權</string>
-    <string name="crm_settings_delete_confirm_message">確定要刪除此 CRM 嗎?所有物件、留言及設定將會永久移除。</string>
-    <string name="crm_settings_unsubscribe_message">確定要退訂此 CRM 嗎?</string>
+    <string name="crm_settings_delete_confirm_message">確定要刪除此 CRM 嗎？所有物件、留言及設定將會永久移除。</string>
+    <string name="crm_settings_unsubscribe_message">確定要退訂此 CRM 嗎？</string>
     <string name="crm_parent_none">沒有上層項目</string>
     <string name="crm_links_empty">沒有連結</string>
     <string name="crm_links_section_blocked_by">被阻擋於</string>
@@ -30,7 +30,6 @@
     <string name="crm_links_no_matches">沒有符合的物件</string>
     <string name="crm_activity_empty">沒有活動</string>
     <string name="crm_attachment_empty">沒有附件</string>
-    <string name="crm_tree_root_level">（根層級）</string>
     <string name="crm_tree_empty">沒有物件</string>
     <string name="crm_board_no_columns">此檢視未設定任何欄</string>
     <string name="crm_board_no_options">欄位欄未設定任何選項</string>
@@ -38,14 +37,10 @@
     <string name="crm_board_nested_count">+%1$s 個巢狀</string>
     <string name="crm_move_to_column">移至欄</string>
     <string name="crm_move_after">於 %1$s 之後</string>
-    <string name="crm_design_replace_title">取代設計？</string>
     <string name="crm_design_replace_message">這將以 %1$s 取代目前的設計。所有現有類別、欄位、選項及檢視將會被刪除。現有物件不會被刪除，但可能不再於檢視中顯示。</string>
     <string name="crm_classes_empty">未定義任何類別</string>
-    <string name="crm_class_label">類別：%1$s</string>
     <string name="crm_class_title_field_description">用作此類別物件顯示標題的欄位。</string>
-    <string name="crm_class_title_field_default">預設（可讀）</string>
     <string name="crm_class_delete_message">確定要刪除類別「%1$s」嗎？所有欄位及其選項亦會一併刪除。</string>
-    <string name="crm_field_label">欄位：%1$s</string>
     <string name="crm_field_flags">旗標</string>
     <string name="crm_field_show_on_card">在卡片上顯示</string>
     <string name="crm_field_position_header">標題</string>
@@ -53,7 +48,6 @@
     <string name="crm_field_min_length">最短長度</string>
     <string name="crm_field_max_length">最長長度</string>
     <string name="crm_field_pattern">格式（正則表達式）</string>
-    <string name="crm_field_rows">列數（文字區高度）</string>
     <string name="crm_field_no_options">未定義任何選項</string>
     <string name="crm_field_delete_message">確定要刪除欄位「%1$s」嗎？所有選項及數值將會遺失。</string>
     <string name="crm_views_empty">未定義任何檢視</string>
@@ -61,7 +55,6 @@
     <string name="crm_views_columns_field">欄位（直欄）</string>
     <string name="crm_views_rows_field">欄位（橫列／泳道）</string>
     <string name="crm_views_filter_classes">篩選至類別</string>
-    <string name="crm_design_preview_label">預覽：</string>
     <string name="crm_design_preview_no_class">此檢視沒有類別</string>
     <string name="crm_design_preview_pick_columns">請選擇直欄欄位</string>
     <string name="crm_design_preview_no_options">直欄欄位沒有選項</string>
@@ -72,7 +65,7 @@
     <string name="crm_filter_clear_all">清除全部</string>
     <string name="crm_settings_section_identity">身份</string>
     <string name="crm_settings_access_updated">存取權限已更新</string>
-    <string name="crm_access_selected">已選擇:%1$s</string>
+    <string name="crm_access_selected">已選擇：%1$s</string>
     <string name="crm_access_subject_authenticated">已驗證用戶</string>
     <string name="crm_access_authenticated_desc">任何已登入的用戶</string>
     <string name="crm_access_anyone_desc">包括匿名用戶</string>

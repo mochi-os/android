@@ -234,7 +234,7 @@
     <string name="market_refund_reason_not_as_described">Neodpovídá popisu</string>
     <string name="market_refund_reason_not_received">Nepřijato</string>
     <string name="market_refund_reason_other">Ostatní</string>
-    <string name="market_refund_reason_unauthorised">Platbu jsem neprovedl(a)</string>
+    <string name="market_refund_reason_unauthorised">Platba nebyla provedena mnou</string>
     <string name="market_refund_submit">Požádat o refundaci</string>
     <string name="market_refund_title">Požádat o refundaci</string>
     <string name="market_report_dialog_cancel">Zrušit</string>

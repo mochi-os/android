@@ -3,30 +3,8 @@
 
     <string name="feeds_sort_hot">Heiss</string>
 
-    <string name="feeds_sort_new">Neu</string>
-    <string name="feeds_suggested_credibility_accept">Akzeptieren</string>
-    <string name="feeds_post_action">Beitrag</string>
-    <string name="feeds_clear">Löschen</string>
 
-    <string name="feeds_location_at">bei %1$s</string>
-    <string name="feeds_unable_to_load">Seite konnte nicht geladen werden</string>
-    <string name="feeds_delete_feed_confirm">Dadurch werden der Feed und alle seine Beiträge dauerhaft gelöscht. Dies kann nicht rückgängig gemacht werden.</string>
-    <string name="feeds_source_poll">Abrufen</string>
-    <string name="feeds_suggested_credibility_body">Mochi schlägt eine Glaubwürdigkeit von %1$s vor. Übernehmen?</string>
-    <string name="feeds_suggested_credibility_keep">Aktuellen Wert behalten</string>
-    <string name="feeds_ai_mode_tag_deduplicate">Markieren + Duplikate entfernen</string>
-    <string name="feeds_ai_prompt_rank">Reihung / Bewertung</string>
-    <string name="feeds_ai_prompt_credibility">Glaubwürdigkeitsbewertung</string>
-    <string name="feeds_post_select_feed">Bitte wählen Sie einen Feed</string>
-    <string name="feeds_post_empty_content">Bitte geben Sie einen Text ein oder hängen Sie eine Datei an</string>
-    <string name="feeds_settings_access_revoked">Zugriff entzogen</string>
 
-    <string name="feeds_saved_remove">Aus Gespeicherten entfernen</string>
-    <string name="feeds_saved_clear_all">Alle löschen</string>
-    <string name="feeds_access_segment_other">Andere</string>
-    <string name="feeds_access_subject_authenticated">Authentifizierte Benutzer</string>
-    <string name="feeds_markdown_supported">Markdown wird unterstützt</string>
-    <string name="feeds_permission_deny">Ablehnen</string>
     <string name="feeds_access_anyone_desc">Einschliesslich anonymer Benutzer</string>
     <string name="feeds_banner_dismiss">Banner schliessen</string>
 </resources>

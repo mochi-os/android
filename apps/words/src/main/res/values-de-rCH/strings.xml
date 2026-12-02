@@ -1,24 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="words_channel_name">Words-Benachrichtigungen</string>
-    <string name="words_channel_description">Benachrichtigungen über Words-Züge, Buchstabentausch und Spielergebnisse.</string>
-    <string name="words_sidebar_empty">Noch keine Spiele.</string>
-    <string name="words_new_game_choose_opponents">Gegnerinnen und Gegner auswählen</string>
-    <string name="words_new_game_no_friends_title">Noch keine Freundinnen und Freunde</string>
-    <string name="words_new_game_no_friends_subtitle">Fügen Sie in der App «Personen» Freundinnen und Freunde hinzu, um zu spielen.</string>
-    <string name="words_new_game_add_friends">Freundinnen und Freunde hinzufügen</string>
-    <string name="words_detail_title">Spiel</string>
-    <string name="words_detail_status_opponent_resigned">Gegnerin oder Gegner hat aufgegeben – Sie gewinnen!</string>
-    <string name="words_detail_player_fallback">Spielende %1$s</string>
-    <string name="words_detail_action_shuffle">Ablage mischen</string>
-    <string name="words_detail_action_cancel_exchange">Tausch abbrechen</string>
-    <string name="words_detail_action_more">Spielaktionen</string>
-    <string name="words_detail_recall">Zurücknehmen</string>
-    <string name="words_detail_submit">Bestätigen</string>
-    <string name="words_detail_chat_you_played">Sie haben %1$s gelegt</string>
-    <string name="words_detail_chat_player_played">%1$s hat %2$s gelegt</string>
 
-    <string name="words_detail_delete_title">Partie löschen?</string>
     <string name="words_move_error_out_of_bounds">Platzierung ausserhalb des Spielfelds</string>
     <string name="words_move_error_not_connected">Steine müssen an vorhandene Steine auf dem Brett anschliessen</string>
 </resources>

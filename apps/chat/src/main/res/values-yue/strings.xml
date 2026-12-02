@@ -4,7 +4,7 @@
     <string name="chat_settings_save">儲存</string>
     <string name="chat_members_you">你</string>
     <string name="chat_list_search">搜尋</string>
-    <string name="chat_message_edited">(已編輯)</string>
+    <string name="chat_message_edited">（已編輯）</string>
     <string name="chat_message_send">傳送</string>
     <string name="chat_settings_remove_member">移除</string>
     <string name="chat_settings_members">成員</string>
@@ -25,13 +25,13 @@
     <string name="chat_new_name">群組名稱</string>
     <string name="chat_new_search_placeholder">搜尋使用者</string>
     <string name="chat_new_no_friends">搵人傾偈</string>
-    <string name="chat_new_existing_with">你已經同以下嘅人有對話:</string>
+    <string name="chat_new_existing_with">你已經同以下嘅人有對話：</string>
     <string name="chat_new_open">打開</string>
     <string name="chat_new_remove_person">移除 %1$s</string>
     <string name="chat_new_start">開始傾偈</string>
     <string name="chat_new_start_group">開始群組對話</string>
     <string name="chat_messages_loading">正在載入訊息⋯</string>
-    <string name="chat_messages_empty">未有訊息 — 打個招呼啦!</string>
+    <string name="chat_messages_empty">未有訊息 — 打個招呼啦！</string>
     <string name="chat_messages_load_more">載入舊訊息</string>
     <string name="chat_attachment_label">檔案</string>
     <string name="chat_settings_title">傾偈設定</string>
@@ -42,10 +42,10 @@
     <string name="chat_settings_add_member_all_added">你所有朋友都已經喺呢個對話度。</string>
     <string name="chat_settings_add_member_no_match">試下第個搜尋字詞</string>
     <string name="chat_settings_remove_member_title">移除成員</string>
-    <string name="chat_settings_remove_member_message">要將 %1$s 由呢個對話移除?</string>
+    <string name="chat_settings_remove_member_message">要將 %1$s 由呢個對話移除？</string>
     <string name="chat_settings_leave">離開對話</string>
     <string name="chat_settings_leave_title">離開對話</string>
-    <string name="chat_settings_leave_message">確定要離開呢個對話?其他成員將唔會再睇到你嘅訊息。</string>
+    <string name="chat_settings_leave_message">確定要離開呢個對話？其他成員將唔會再睇到你嘅訊息。</string>
     <string name="chat_settings_leave_and_delete">離開並喺本機刪除</string>
     <string name="chat_settings_delete">喺本機刪除</string>
     <string name="chat_settings_delete_title">刪除對話</string>
@@ -55,7 +55,7 @@
     <string name="chat_message_select">選取</string>
     <string name="chat_reply_attachment">附件</string>
     <string name="chat_replying_to">回覆緊 %1$s</string>
-    <string name="chat_delete_confirm_title">刪除訊息?</string>
+    <string name="chat_delete_confirm_title">刪除訊息？</string>
     <string name="chat_delete_confirm_body">咁樣會將呢條訊息向所有人刪除，而且無法復原。</string>
     <string name="chat_delete_own_only">你只可以刪除自己嘅訊息</string>
     <string name="chat_selection_title">已選取 %1$s 條</string>
@@ -111,7 +111,7 @@
     <string name="chat_presence_online">喺線</string>
     <string name="chat_presence_away">走開咗</string>
     <string name="chat_presence_busy">忙緊</string>
-    <string name="chat_last_seen">上次喺線:%1$s</string>
+    <string name="chat_last_seen">上次喺線：%1$s</string>
     <string name="chat_typing_one">%1$s 打緊字...</string>
     <string name="chat_typing_many">%1$s 打緊字...</string>
     <string name="chat_receipt_sent">已傳送</string>
@@ -131,8 +131,8 @@
     <string name="chat_encryption_setup">設定復原</string>
     <string name="chat_encryption_recover">輸入復原金鑰</string>
     <string name="chat_encryption_device">呢部裝置</string>
-    <string name="chat_encryption_device_omemo">呢部裝置 (OMEMO)</string>
-    <string name="chat_encryption_device_omemo2">呢部裝置 (OMEMO 2)</string>
+    <string name="chat_encryption_device_omemo">呢部裝置（OMEMO）</string>
+    <string name="chat_encryption_device_omemo2">呢部裝置（OMEMO 2）</string>
     <string name="chat_encryption_own">你其他嘅裝置</string>
     <string name="chat_encryption_verified">已驗證</string>
     <string name="chat_encryption_distrusted">唔信任</string>
@@ -148,7 +148,7 @@
     <string name="chat_encryption_verify_waiting">等緊對方接受</string>
     <string name="chat_encryption_verify_failed">開始唔到驗證</string>
     <string name="chat_encryption_key_title">你嘅復原金鑰</string>
-    <string name="chat_encryption_key_keep">請好好保管呢條金鑰。佢只會顯示一次,你其他嘅 Matrix 用戶端要用佢先睇到你嘅加密訊息。</string>
+    <string name="chat_encryption_key_keep">請好好保管呢條金鑰。佢只會顯示一次，你其他嘅 Matrix 用戶端要用佢先睇到你嘅加密訊息。</string>
     <string name="chat_encryption_password_asked">你嘅 Matrix 伺服器要你輸入帳戶密碼。</string>
     <string name="chat_encryption_password">密碼</string>
     <string name="chat_encryption_password_refused">密碼唔啱</string>
@@ -164,7 +164,7 @@
     <string name="chat_verification_waiting">等緊另一部裝置...</string>
     <string name="chat_verification_match">一樣</string>
     <string name="chat_verification_mismatch">唔一樣</string>
-    <string name="chat_verification_mismatched">表情符號唔一樣,所以取消咗驗證</string>
+    <string name="chat_verification_mismatched">表情符號唔一樣，所以取消咗驗證</string>
     <string name="chat_verification_cancelled">驗證取消咗</string>
     <string name="chat_verification_failed">驗證做唔落去</string>
     <plurals name="chat_thread_earlier_count">

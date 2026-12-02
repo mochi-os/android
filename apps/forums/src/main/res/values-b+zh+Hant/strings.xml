@@ -178,7 +178,7 @@
     <string name="forums_access_tab_other">其他</string>
     <string name="forums_access_authenticated_desc">任何已登入的使用者</string>
     <string name="forums_access_anyone_desc">包括匿名使用者</string>
-    <string name="forums_access_selected">已選取:%1$s</string>
+    <string name="forums_access_selected">已選取：%1$s</string>
     <string name="forums_clear">清除</string>
     <string name="forums_ai_account_label">帳戶</string>
     <string name="forums_ai_prompt_default">預設</string>
@@ -239,8 +239,8 @@
     <string name="forums_settings_name_clear_cd">清除名稱</string>
     <string name="forums_settings_unsubscribe_section">退訂論壇</string>
     <string name="forums_find_found_by_url">透過網址找到</string>
-    <string name="forums_moderation_pending_posts">待處理貼文 (%1$s)</string>
-    <string name="forums_moderation_pending_comments">待處理留言 (%1$s)</string>
+    <string name="forums_moderation_pending_posts">待處理貼文（%1$s）</string>
+    <string name="forums_moderation_pending_comments">待處理留言（%1$s）</string>
     <string name="forums_moderation_on_image">關於圖片：%1$s</string>
     <string name="forums_sort_ai">AI</string>
     <string name="forums_reject_post_access">您沒有在此論壇發文的權限</string>
@@ -257,7 +257,7 @@
     <string name="forums_reject_post_server">無法在論壇伺服器上儲存貼文</string>
     <string name="forums_reject_comment_server">留言無法儲存至論壇伺服器</string>
     <string name="forums_moderation_rejected">已拒絕</string>
-    <string name="forums_post_edited">%1$s (已編輯)</string>
+    <string name="forums_post_edited">%1$s（已編輯）</string>
     <string name="forums_moderation_action_remove">已移除</string>
     <string name="forums_moderation_action_restore">已還原</string>
     <string name="forums_moderation_action_approve">已核准</string>

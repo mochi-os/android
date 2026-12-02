@@ -2,39 +2,6 @@
 <resources>
 
 
-    <string name="projects_request_status_open">Öffnen</string>
-    <string name="projects_comment_clear_reply">Antwort entfernen</string>
-    <string name="projects_find_search_hint">Nach Projekten suchen, die Sie abonnieren möchten</string>
-    <string name="projects_create_object_parent_none">(keine)</string>
-    <string name="projects_people_empty">Noch niemand hat Zugriff</string>
-    <string name="projects_settings_unsubscribe_message">Möchten Sie dieses Projekt wirklich nicht mehr abonnieren?</string>
-    <string name="projects_links_add">Verknüpfung hinzufügen</string>
-    <string name="projects_links_section_blocked_by">Blockiert durch</string>
-    <string name="projects_links_type_blocked_by">Blockiert durch</string>
-    <string name="projects_links_remove">Verknüpfung entfernen</string>
-    <string name="projects_request_empty">Keine Merge-Requests</string>
-    <string name="projects_request_new">Neuer Merge-Request</string>
-    <string name="projects_request_cannot_merge">Zusammenführung nicht möglich</string>
-    <string name="projects_request_create_title">Merge Request erstellen</string>
-    <string name="projects_request_field_target">Ziel-Branch</string>
-    <string name="projects_diff_split">Geteilt</string>
-    <string name="projects_tree_move_to_parent">Zu übergeordnetem Element verschieben</string>
-    <string name="projects_board_no_columns">Für diese Ansicht sind keine Spalten konfiguriert</string>
-    <string name="projects_board_no_options">Für das Spaltenfeld sind keine Optionen konfiguriert</string>
-    <string name="projects_design_replace_message">Dadurch wird das aktuelle Design durch %1$s ersetzt. Alle bestehenden Klassen, Felder, Optionen und Ansichten werden gelöscht. Bestehende Objekte werden nicht gelöscht, erscheinen aber möglicherweise nicht mehr in den Ansichten.</string>
-    <string name="projects_class_merge_requests_description">Merge Requests für Objekte dieser Klasse erlauben.</string>
-    <string name="projects_field_flags">Kennzeichen</string>
-    <string name="projects_field_position_header">Kopfzeile</string>
-    <string name="projects_field_rows">Zeilen (Höhe des Textbereichs)</string>
-    <string name="projects_views_empty_subtitle">Erstellen Sie eine Tafel- oder Listenansicht, um Objekte zu gruppieren</string>
-    <string name="projects_views_type_board">Tafel</string>
-    <string name="projects_views_border_field">Rahmenfarbenfeld</string>
-    <string name="projects_design_preview_no_options">Keine Optionen im Spaltenfeld</string>
 
-    <string name="projects_filter_clear_all">Alle löschen</string>
-    <string name="projects_filter_other">Andere</string>
-    <string name="projects_settings_access_revoked">Zugriff entzogen</string>
-    <string name="projects_access_subject_authenticated">Authentifizierte Benutzer</string>
-    <string name="projects_access_tab_other">Andere</string>
     <string name="projects_access_anyone_desc">Einschliesslich anonymer Benutzer</string>
 </resources>

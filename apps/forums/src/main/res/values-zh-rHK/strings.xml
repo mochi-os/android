@@ -3,7 +3,7 @@
 
     <string name="forums_ai_account_default">預設賬戶</string>
     <string name="forums_moderation_require_new_users">新用戶需要批准</string>
-    <string name="forums_moderation_new_user_days">新用戶閾值:</string>
+    <string name="forums_moderation_new_user_days">新用戶閾值：</string>
     <string name="forums_post_default_author">用戶</string>
 
     <string name="forums_sort_new">新增</string>
@@ -61,7 +61,7 @@
     <string name="forums_access_subject_authenticated">已驗證用戶</string>
     <string name="forums_access_authenticated_desc">任何已登入的用戶</string>
     <string name="forums_access_anyone_desc">包括匿名用戶</string>
-    <string name="forums_access_selected">已選擇:%1$s</string>
+    <string name="forums_access_selected">已選擇：%1$s</string>
     <string name="forums_ai_account_label">賬戶</string>
     <string name="forums_moderation_restriction_state_banned">已封禁</string>
     <string name="forums_moderation_unit_days">日</string>

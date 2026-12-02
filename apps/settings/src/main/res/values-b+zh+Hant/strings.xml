@@ -10,12 +10,12 @@
     <string name="settings_home_interests">興趣</string>
     <string name="account_section_passkeys">通行密鑰</string>
     <string name="account_passkey_register">新增通行密鑰</string>
-    <string name="account_passkey_delete_title">刪除通行密鑰?</string>
+    <string name="account_passkey_delete_title">刪除通行密鑰？</string>
     <string name="account_section_totp">驗證器應用程式</string>
     <string name="account_totp_setup">設定驗證器</string>
     <string name="account_totp_setup_title">設定驗證器</string>
     <string name="account_totp_verify">驗證</string>
-    <string name="account_totp_disable_title">停用驗證器?</string>
+    <string name="account_totp_disable_title">停用驗證器？</string>
     <string name="account_section_recovery">復原代碼</string>
     <string name="account_recovery_codes_title">復原代碼</string>
     <string name="sessions_unknown_agent">未知裝置</string>
@@ -41,7 +41,7 @@
     <string name="route_edit_title">編輯路由</string>
     <string name="route_save">儲存</string>
     <string name="route_delete">刪除路由</string>
-    <string name="route_delete_title">刪除路由?</string>
+    <string name="route_delete_title">刪除路由？</string>
     <string name="route_path">路徑</string>
     <string name="route_method">方法</string>
     <string name="route_picker_value">%1$s：%2$s</string>
@@ -103,7 +103,7 @@
     <string name="accounts_settings">設定</string>
     <string name="accounts_verify">驗證</string>
     <string name="accounts_remove">移除</string>
-    <string name="accounts_remove_title">移除帳戶?</string>
+    <string name="accounts_remove_title">移除帳戶？</string>
     <string name="system_documents_title">文件</string>
     <string name="system_documents_tab_rules">伺服器規則</string>
     <string name="system_documents_tab_terms">條款與細則</string>
@@ -127,7 +127,7 @@
     <string name="system_settings_state_disabled">已停用</string>
     <string name="system_settings_state_allowed">已允許</string>
     <string name="system_settings_state_required">必填</string>
-    <string name="system_settings_empty">(空)</string>
+    <string name="system_settings_empty">（空）</string>
     <string name="system_settings_configured">已設定</string>
     <string name="system_settings_save">儲存</string>
     <string name="system_settings_clear">清除</string>
@@ -136,7 +136,7 @@
     <string name="system_settings_read_failed">讀取檔案失敗</string>
     <string name="system_settings_reset">重設</string>
     <string name="system_settings_reset_to_default">重設為預設值</string>
-    <string name="system_settings_reset_title">重設為預設值?</string>
+    <string name="system_settings_reset_title">重設為預設值？</string>
     <string name="system_setting_apps_install_user">允許使用者安裝應用程式</string>
     <string name="system_setting_auth_email">使用電子郵件代碼登入</string>
     <string name="system_setting_auth_passkey">使用通行密鑰登入</string>
@@ -182,7 +182,7 @@
     <string name="system_users_suspend">停權使用者</string>
     <string name="system_users_remove_suspension">解除停權</string>
     <string name="system_users_delete">刪除使用者</string>
-    <string name="system_users_delete_title">刪除使用者?</string>
+    <string name="system_users_delete_title">刪除使用者？</string>
     <string name="system_users_manage_sessions">管理工作階段</string>
     <string name="system_users_sessions_empty">此使用者沒有作用中的工作階段。</string>
     <string name="system_users_revoke">撤銷</string>
@@ -292,14 +292,14 @@
     <string name="domain_delegation_add_title">新增委派</string>
     <string name="domain_delegation_delete">刪除委派</string>
     <string name="domain_delegation_delete_message">%1$s 將不再管理此網域的路由。</string>
-    <string name="domain_delegation_delete_title">刪除委派?</string>
+    <string name="domain_delegation_delete_title">刪除委派？</string>
     <string name="domain_delegation_path">路徑</string>
     <string name="domain_delegation_user">使用者</string>
     <string name="domain_delegations">委派</string>
     <string name="domain_delegations_empty">未設定任何委派。</string>
     <string name="domain_delete">刪除網域</string>
     <string name="domain_delete_message">這會永久刪除\"%1$s\"及其所有路由。</string>
-    <string name="domain_delete_title">刪除網域?</string>
+    <string name="domain_delete_title">刪除網域？</string>
     <string name="domain_dns_hint">建立 TXT 記錄：</string>
     <string name="domain_empty_admin">未設定任何網域。</string>
     <string name="domain_empty_user">您沒有任何網域的存取權。</string>
@@ -590,7 +590,7 @@
     <string name="system_status_rooms_unreachable">無法使用 · 其名稱未指向此伺服器</string>
     <string name="system_status_matrix_keys">Matrix 伺服器金鑰</string>
     <string name="system_status_replace">取代</string>
-    <string name="system_status_key_title">要替換 %1$s 的 Matrix 伺服器金鑰嗎?</string>
+    <string name="system_status_key_title">要替換 %1$s 的 Matrix 伺服器金鑰嗎？</string>
     <string name="system_status_key_message">其他伺服器會取得新金鑰。舊金鑰簽過的內容仍然有效。</string>
     <string name="system_status_key_replaced">已替換伺服器金鑰</string>
     <string name="system_status_key_failed">無法替換伺服器金鑰</string>
@@ -629,7 +629,7 @@
     <string name="reports_block_title">封鎖 %1$s？</string>
     <string name="reports_block_person_message">此人傳送的任何內容都不會送達此伺服器上的任何人，且此人不再追蹤這裡的任何人。</string>
     <string name="reports_block_server_message">來自 %1$s 的任何內容都不會送達此伺服器上的任何人，這裡也沒有人傳送內容給它。</string>
-    <string name="reports_suspend_title">停權使用者?</string>
+    <string name="reports_suspend_title">停權使用者？</string>
     <string name="reports_suspend_message">「%1$s」將被登出，在解除停權前無法再次登入。</string>
     <string name="reports_suspend">停權</string>
     <string name="reports_failed">無法處理此檢舉</string>
@@ -666,7 +666,7 @@
     <string name="notifications_rss_default">預設通知</string>
     <string name="notifications_rss_edit">編輯訂閱</string>
     <string name="notifications_rss_delete">刪除訂閱源</string>
-    <string name="notifications_rss_delete_title">刪除訂閱源?</string>
+    <string name="notifications_rss_delete_title">刪除訂閱源？</string>
     <string name="notifications_rss_delete_message">此操作將永久刪除這個訂閱源。使用該訂閱源的任何 RSS 閱讀器都將無法再存取你的通知。</string>
     <string name="notifications_rss_renamed">訂閱源已重新命名</string>
     <string name="notifications_rss_deleted">訂閱源已刪除</string>

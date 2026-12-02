@@ -4,49 +4,13 @@
     <string name="common_close">Schliessen</string>
     <string name="about_close">Schliessen</string>
 
-    <string name="access_level_comment">Kommentar</string>
-    <string name="auth_error_suspended_title">Konto suspendiert</string>
 
-    <string name="auth_continue">Weiter</string>
-    <string name="auth_check_email">Bitte überprüfen Sie Ihre E-Mails auf einen Bestätigungscode</string>
-    <string name="auth_verification_code">Bestätigungscode</string>
     <string name="auth_mfa_subtitle">Schliessen Sie die verbleibenden Bestätigungsschritte ab</string>
-    <string name="auth_privacy_public_description">Im Benutzerverzeichnis aufgeführt, damit andere Sie finden können.</string>
-    <string name="auth_link_terms">Bedingungen</string>
-    <string name="auth_error_suspended_body">Ihr Konto wurde gesperrt. Wenden Sie sich an die Serveradministration, falls Sie dies für einen Fehler halten.</string>
-    <string name="entity_avatar_alt">Avatar von %1$s</string>
-    <string name="format_time_months_short">%1$sMt</string>
-    <string name="reaction_dislike">Gefällt mir nicht</string>
-    <string name="reaction_disagree">Ablehnen</string>
-    <string name="push_service_channel">Mochi Push</string>
-    <string name="push_service_channel_description">Hält Mochi verbunden, um Mitteilungen zu empfangen</string>
-    <string name="push_service_title">Mochi wartet auf Mitteilungen</string>
-    <string name="reauth_signin_text">Mitteilungen sind pausiert, bis Sie sich wieder anmelden</string>
-    <string name="oem_hint_body">Mochi muss im Hintergrund laufen, um Mitteilungen zuzustellen. Bitte erlauben Sie dies im nächsten Bildschirm, sonst kann Ihr Telefon Mitteilungen pausieren, wenn der Bildschirm aus ist.</string>
-    <string name="oem_hint_samsung_note">Prüfen Sie bei Samsung-Telefonen auch Einstellungen → Gerätewartung → Schlafende Apps und entfernen Sie Mochi, falls aufgelistet.</string>
-    <string name="about_label">Über</string>
-    <string name="about_check_updates">Nach Aktualisierungen suchen</string>
-    <string name="about_check_network_error">Aktualisierungsserver nicht erreichbar</string>
-    <string name="notifications_empty">Keine Mitteilungen</string>
-    <string name="notifications_clear_all">Alle löschen</string>
-    <string name="notifications_clear_all_title">Alle Mitteilungen löschen?</string>
-    <string name="notifications_clear_all_message">Damit werden alle Mitteilungen entfernt. Diese können nicht wiederhergestellt werden.</string>
-    <string name="settings_appearance">Darstellung</string>
     <string name="settings_radius_large">Gross</string>
-    <string name="settings_font">Schrift</string>
     <string name="settings_font_size">Schriftgrösse</string>
     <string name="settings_font_size_large">Gross</string>
-    <string name="settings_font_size_extra_large">Sehr gross</string>
-    <string name="settings_reset_to_defaults">Auf Standard zurücksetzen</string>
-    <string name="settings_reset_confirm_title">Einstellungen zurücksetzen?</string>
-    <string name="settings_display_reset">Auf Standard zurücksetzen</string>
-    <string name="settings_display_reset_confirm_title">Darstellung zurücksetzen?</string>
-    <string name="settings_display_reset_confirm_message">Dadurch werden die Anzeigeeinstellungen auf die Standardwerte zurückgesetzt.</string>
+    <string name="settings_font_size_extra_large">Extra gross</string>
 
     <string name="reactivation_sign_out">Schliessen fortsetzen und abmelden</string>
-    <string name="reaction_remove">Löschen</string>
-    <string name="common_refresh">Neu laden</string>
-    <string name="common_continue">Weiter</string>
-    <string name="field_type_number">Nummer</string>
     <string name="color_picker_white">Weiss</string>
 </resources>

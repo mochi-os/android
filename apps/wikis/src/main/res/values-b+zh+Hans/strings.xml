@@ -25,7 +25,7 @@
     <string name="wikis_page_action_unsubscribe">退订</string>
     <string name="wikis_title">维基</string>
     <string name="wikis_empty_title">创建您的第一个 Wiki</string>
-    <string name="wikis_empty_subtitle">搜索 wiki 以订阅,或创建一个以发布你自己的文档。</string>
+    <string name="wikis_empty_subtitle">搜索 wiki 以订阅，或创建一个以发布你自己的文档。</string>
     <string name="wikis_create_button">创建 Wiki</string>
     <string name="wikis_recommended_section">推荐的 Wiki</string>
     <string name="wikis_subscribe_button">订阅</string>
@@ -55,11 +55,11 @@
     <string name="wikis_comment_clear_reply">取消回复</string>
     <string name="wikis_comment_action_delete">删除</string>
     <string name="wikis_comment_action_cancel">取消</string>
-    <string name="wikis_comment_edited">(已编辑)</string>
+    <string name="wikis_comment_edited">（已编辑）</string>
     <string name="wikis_comment_delete_confirm_title">删除评论</string>
-    <string name="wikis_comment_delete_confirm_message">确定要删除此评论吗?这将同时删除所有回复。此操作无法撤销。</string>
+    <string name="wikis_comment_delete_confirm_message">确定要删除此评论吗？这将同时删除所有回复。此操作无法撤销。</string>
     <string name="wikis_comment_form_attach">附加文件</string>
-    <string name="wikis_comment_expand">(展开)</string>
+    <string name="wikis_comment_expand">（展开）</string>
     <string name="wikis_editor_title_new">新页面</string>
     <string name="wikis_editor_preview">预览</string>
     <string name="wikis_editor_preview_untitled">未命名</string>
@@ -75,7 +75,7 @@
     <string name="wikis_editor_slug_hint">my-page-name</string>
     <string name="wikis_editor_slug_help">这将是页面的路径。请使用小写字母、数字和连字符。</string>
     <string name="wikis_editor_content_label">内容</string>
-    <string name="wikis_editor_summary_label">编辑摘要(可选)</string>
+    <string name="wikis_editor_summary_label">编辑摘要（可选）</string>
     <string name="wikis_editor_summary_hint">简要描述你的更改</string>
     <string name="wikis_editor_title_required">标题为必填项</string>
     <string name="wikis_editor_slug_required">页面 URL 为必填项</string>
@@ -84,7 +84,7 @@
     <string name="wikis_editor_save_failed">保存页面失败</string>
     <string name="wikis_editor_create_failed">创建页面失败</string>
     <string name="wikis_insert_dialog_title">插入附件</string>
-    <string name="wikis_insert_dialog_subtitle">选择附件插入到页面中,或上传新文件。</string>
+    <string name="wikis_insert_dialog_subtitle">选择附件插入到页面中，或上传新文件。</string>
     <string name="wikis_insert_dialog_upload_new">上传新文件</string>
     <string name="wikis_insert_dialog_error">上传文件失败</string>
     <string name="wikis_delete_page_title">删除页面</string>
@@ -122,7 +122,7 @@
     <string name="wikis_redirect_created_success">已创建重定向</string>
     <string name="wikis_redirect_create_failed">创建重定向失败</string>
     <string name="wikis_redirect_delete_failed">删除重定向失败</string>
-    <string name="wikis_redirect_delete_confirm_title">删除重定向吗?</string>
+    <string name="wikis_redirect_delete_confirm_title">删除重定向吗？</string>
     <string name="wikis_tags_title">所有标签</string>
     <string name="wikis_tags_empty_title">未找到标签</string>
     <string name="wikis_tags_empty_description">添加标签以对 Wiki 页面进行分组。</string>
@@ -187,7 +187,7 @@
     <string name="wikis_settings_home_save_failed">保存设置失败</string>
     <string name="wikis_settings_section_delete">删除 Wiki</string>
     <string name="wikis_settings_delete_action">删除 Wiki</string>
-    <string name="wikis_settings_delete_confirm_title">你确定要继续吗?</string>
+    <string name="wikis_settings_delete_confirm_title">你确定要继续吗？</string>
     <string name="wikis_settings_delete_confirm_message">此操作无法撤销。这将永久删除该 Wiki 及其所有内容。</string>
     <string name="wikis_settings_delete_success">Wiki 已删除</string>
     <string name="wikis_settings_delete_failed">删除 wiki 失败</string>
@@ -210,9 +210,9 @@
     <string name="wikis_access_search_failed">搜索用户失败</string>
     <string name="wikis_replica_unknown">未知</string>
     <string name="wikis_replicas_empty_title">暂无副本</string>
-    <string name="wikis_replicas_empty_message">当其他 Wiki 复制此 Wiki 时,它们将显示在此处。</string>
+    <string name="wikis_replicas_empty_message">当其他 Wiki 复制此 Wiki 时，它们将显示在此处。</string>
     <string name="wikis_replicas_never_synced">从不</string>
-    <string name="wikis_replicas_remove_confirm_title">移除副本?</string>
+    <string name="wikis_replicas_remove_confirm_title">移除副本？</string>
     <string name="wikis_replicas_remove_confirm_action">移除</string>
     <string name="wikis_replicas_remove_failed">移除副本失败</string>
 
@@ -227,7 +227,7 @@
     <string name="wikis_pageview_clipboard_label_rss">Wiki RSS URL</string>
     <string name="wikis_open_sidebar">打开侧边栏</string>
     <string name="wikis_search_placeholder">搜索 wiki</string>
-    <string name="wikis_unsubscribe_confirm_message">确定要退订 %1$s 吗?</string>
+    <string name="wikis_unsubscribe_confirm_message">确定要退订 %1$s 吗？</string>
     <string name="wikis_clipboard_label_rss">Wiki RSS URL</string>
     <string name="wikis_find_search_placeholder">按名称、ID、指纹或 URL 搜索</string>
     <string name="wikis_subscribe_502_retry">不使用建议的服务器重试…</string>
@@ -238,14 +238,14 @@
     <string name="wikis_comment_form_remove_attachment">移除附件</string>
     <string name="wikis_editor_content_placeholder">在此使用 Markdown 编写内容</string>
     <string name="wikis_insert_dialog_empty">尚无附件。上传文件以开始。</string>
-    <string name="wikis_delete_page_message">您即将删除页面\"%1$s\"(%2$s)。此操作可通过从历史记录恢复来撤销。</string>
+    <string name="wikis_delete_page_message">您即将删除页面\"%1$s\"（%2$s）。此操作可通过从历史记录恢复来撤销。</string>
     <string name="wikis_delete_page_success">页面已删除</string>
     <string name="wikis_revert_page_title">还原页面</string>
     <string name="wikis_revert_page_message">您即将将 %1$s 还原到版本 %2$s。这将使用版本 %2$s 的内容创建新修订。</string>
     <string name="wikis_revert_page_success">已还原到版本 %1$s</string>
     <string name="wikis_rename_page_renaming">正在重命名…</string>
     <string name="wikis_rename_page_success">页面已重命名</string>
-    <string name="wikis_history_viewing">正在查看 %1$s 的历史记录,当前版本 %2$s</string>
+    <string name="wikis_history_viewing">正在查看 %1$s 的历史记录，当前版本 %2$s</string>
     <string name="wikis_revision_version_badge">版本 %1$s</string>
     <string name="wikis_search_pages_placeholder">按标题或内容搜索页面</string>
     <string name="wikis_search_no_results">未找到\"%1$s\"的页面。请尝试其他搜索词。</string>
@@ -255,21 +255,21 @@
     <string name="wikis_tags_subtitle">按标签浏览页面。点击标签以查看带有该标签的所有页面。</string>
     <string name="wikis_tag_pages_title_template">标记为\"%1$s\"的页面</string>
     <string name="wikis_tag_manager_add_action">添加标签</string>
-    <string name="wikis_tag_manager_remove_confirm_title">移除标签?</string>
-    <string name="wikis_tag_manager_remove_confirm_message">从此页面移除标签\"%1$s\"吗?</string>
+    <string name="wikis_tag_manager_remove_confirm_title">移除标签？</string>
+    <string name="wikis_tag_manager_remove_confirm_message">从此页面移除标签\"%1$s\"吗？</string>
     <string name="wikis_tag_manager_added">标签\"%1$s\"已添加</string>
     <string name="wikis_tag_manager_removed">标签\"%1$s\"已移除</string>
     <string name="wikis_tag_dialog_title">添加标签</string>
     <string name="wikis_tag_dialog_empty">标签不能为空</string>
     <string name="wikis_attachments_search_placeholder">搜索附件</string>
-    <string name="wikis_attachments_delete_confirm_message">删除\"%1$s\"?此操作无法撤销。</string>
+    <string name="wikis_attachments_delete_confirm_message">删除\"%1$s\"？此操作无法撤销。</string>
     <string name="wikis_attachments_empty_description">点击上传以向此页面添加文件。</string>
     <string name="wikis_settings_name_save_cd">保存名称</string>
     <string name="wikis_settings_name_cancel_cd">取消编辑</string>
     <string name="wikis_access_level_label">权限</string>
     <string name="wikis_access_set_failed">更新访问权限失败</string>
-    <string name="wikis_replicas_col_subscribed">订阅:%1$s</string>
-    <string name="wikis_replicas_col_synced">上次同步:%1$s</string>
+    <string name="wikis_replicas_col_subscribed">订阅：%1$s</string>
+    <string name="wikis_replicas_col_synced">上次同步：%1$s</string>
     <string name="wikis_replicas_remove_confirm_message">这将停止向\"%1$s\"发送更新。他们可以根据需要再次复制。</string>
     <string name="wikis_replicas_removed_success">副本已移除</string>
     <string name="wikis_access_change_level">更改访问级别</string>
@@ -309,8 +309,8 @@
         <item quantity="other">%s 个页面带有此标签</item>
     </plurals>
     <plurals name="wikis_search_results_count">
-        <item quantity="one">找到 %1$s 个结果,查询「%2$s」</item>
-        <item quantity="other">找到 %1$s 个结果,查询「%2$s」</item>
+        <item quantity="one">找到 %1$s 个结果，查询「%2$s」</item>
+        <item quantity="other">找到 %1$s 个结果，查询「%2$s」</item>
     </plurals>
     <string name="wikis_attachments_caption_save_failed">无法保存说明文字</string>
     <string name="wikis_attachments_upload_types">支持的文件：图片、PDF、DOC、DOCX、TXT 和 MD。</string>

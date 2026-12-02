@@ -4,9 +4,6 @@
     <string name="wikis_attachments_sort_size">Grösse</string>
     <string name="wikis_attachments_upload_limits">Grosse Uploads können durch Ihre Server- oder Proxy-Konfiguration begrenzt sein.</string>
 
-    <string name="wikis_access_subject_authenticated">Authentifizierte Benutzer</string>
 
-    <string name="wikis_access_tab_other">Andere</string>
-    <string name="wikis_access_authenticated_desc">Alle angemeldeten Benutzer</string>
     <string name="wikis_access_anyone_desc">Einschliesslich anonymer Benutzer</string>
 </resources>

@@ -49,7 +49,7 @@
     <string name="auth_email_code">電郵驗證碼</string>
     <string name="auth_link_rules">守則</string>
     <string name="common_copy">複製</string>
-    <string name="comment_edited">(已編輯)</string>
+    <string name="comment_edited">（已編輯）</string>
     <string name="access_revoke">撤銷</string>
     <string name="lightbox_position">%1$s / %2$s</string>
     <string name="settings_language">語言</string>
@@ -63,7 +63,7 @@
     <string name="error_authentication_required">需要身份驗證</string>
     <string name="error_access_denied">拒絕存取</string>
     <string name="error_not_found">搵唔到</string>
-    <string name="error_server">伺服器錯誤 (%1$s)。請稍後再試。</string>
+    <string name="error_server">伺服器錯誤（%1$s）。請稍後再試。</string>
     <string name="error_unexpected">發生咗未預期嘅錯誤</string>
     <string name="error_enter_server_url">請輸入伺服器網址</string>
     <string name="error_enter_email">請輸入你嘅電郵</string>
@@ -181,7 +181,7 @@
     <string name="notifications_empty">冇通知</string>
     <string name="notifications_empty_unread">全部睇晒喇</string>
     <string name="notifications_tab_unread">未讀</string>
-    <string name="notifications_tab_unread_count">未讀 (%1$s)</string>
+    <string name="notifications_tab_unread_count">未讀（%1$s）</string>
     <string name="notifications_tab_all">全部</string>
     <string name="notifications_mark_all_read">全部標示為已讀</string>
     <string name="notifications_clear_all">全部清除</string>

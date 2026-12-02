@@ -234,7 +234,7 @@
     <string name="market_refund_reason_not_as_described">Nije kao opisano</string>
     <string name="market_refund_reason_not_received">Nije primljeno</string>
     <string name="market_refund_reason_other">Drugo</string>
-    <string name="market_refund_reason_unauthorised">Plaćanje nisam izvršio ja</string>
+    <string name="market_refund_reason_unauthorised">Plaćanje nije izvršeno s moje strane</string>
     <string name="market_refund_submit">Zatraži povrat</string>
     <string name="market_refund_title">Zatraži povrat</string>
     <string name="market_report_dialog_cancel">Otkaži</string>

@@ -63,9 +63,9 @@
     <string name="market_report_reason_other">其他</string>
     <string name="market_sale_carrier_other">其他</string>
     <string name="market_sale_chargeback_fee">拒付費用</string>
-    <string name="market_sale_chargeback_fee_kept">(由Stripe保留)</string>
-    <string name="market_sale_chargeback_fee_partial">(%1$s已退款)</string>
-    <string name="market_sale_chargeback_fee_refunded">(已退款)</string>
+    <string name="market_sale_chargeback_fee_kept">（由Stripe保留）</string>
+    <string name="market_sale_chargeback_fee_partial">（%1$s已退款）</string>
+    <string name="market_sale_chargeback_fee_refunded">（已退款）</string>
     <string name="market_bids_tab_active">啟用中</string>
     <string name="market_listings_filter_active">啟用中</string>
     <string name="market_status_active">啟用中</string>
@@ -154,7 +154,7 @@
     <string name="market_appeal_dialog_title">申訴移除</string>
     <string name="market_asset_download">下載</string>
     <string name="market_bid_dialog_amount_label">你嘅出價</string>
-    <string name="market_bid_dialog_current_high">目前最高出價:%1$s</string>
+    <string name="market_bid_dialog_current_high">目前最高出價：%1$s</string>
     <string name="market_bid_dialog_failed">無法出價</string>
     <string name="market_bid_dialog_invalid_amount">請輸入高於目前出價嘅金額</string>
     <string name="market_bid_dialog_no_bids_yet">尚未有人出價 — 起拍價 %1$s</string>
@@ -215,7 +215,7 @@
     <string name="market_dispute_dialog_title">回應爭議</string>
     <string name="market_editor_asset_add">新增檔案</string>
     <string name="market_editor_asset_delete">移除資產</string>
-    <string name="market_editor_asset_delete_confirm_title">刪除資源?</string>
+    <string name="market_editor_asset_delete_confirm_title">刪除資源？</string>
     <string name="market_editor_asset_external">外部網址</string>
     <string name="market_editor_asset_external_add">新增外部連結</string>
     <string name="market_editor_asset_external_filename">檔案名稱</string>
@@ -243,7 +243,7 @@
     <string name="market_editor_photos_empty">尚未有相片</string>
     <string name="market_editor_pickup">本地自取</string>
     <string name="market_editor_price">價錢</string>
-    <string name="market_editor_price_below_min">低於 Stripe 最低金額 (%1$s)</string>
+    <string name="market_editor_price_below_min">低於 Stripe 最低金額（%1$s）</string>
     <string name="market_editor_pricing_auction">拍賣</string>
     <string name="market_editor_pricing_fixed">固定價格</string>
     <string name="market_editor_pricing_pwyw">隨意付</string>
@@ -259,7 +259,7 @@
     <string name="market_editor_section_shipping_zones">運送區域</string>
     <string name="market_editor_stripe_banner_description">連接 Stripe 帳戶以接收呢個刊登嘅款項。</string>
     <string name="market_editor_stripe_banner_title">完成 Stripe 設定</string>
-    <string name="market_editor_tags_field">標籤(以逗號分隔)</string>
+    <string name="market_editor_tags_field">標籤（以逗號分隔）</string>
     <string name="market_editor_title_edit">編輯刊登</string>
     <string name="market_editor_title_new">新刊登</string>
     <string name="market_editor_title_required">加相或者檔案之前，請先輸入標題</string>
@@ -269,7 +269,7 @@
     <string name="market_editor_zone_days_placeholder">例如 3-5 個工作天</string>
     <string name="market_editor_zone_delete">移除區域</string>
     <string name="market_editor_zone_edit">編輯區域</string>
-    <string name="market_editor_zone_notes">備註(可選)</string>
+    <string name="market_editor_zone_notes">備註（可選）</string>
     <string name="market_editor_zone_price">郵費</string>
     <string name="market_editor_zone_region">區域</string>
     <string name="market_editor_zone_save">儲存區域</string>
@@ -338,9 +338,9 @@
     <string name="market_onboarding_body">啟用你嘅帳戶就可以開始買賣。</string>
     <string name="market_onboarding_title">歡迎使用 Market</string>
     <string name="market_open_sidebar">開啟選單</string>
-    <string name="market_price_high_bid">最高出價:%1$s</string>
-    <string name="market_price_instant_buy">即時購買:%1$s</string>
-    <string name="market_price_starting_bid">起標價:%1$s</string>
+    <string name="market_price_high_bid">最高出價：%1$s</string>
+    <string name="market_price_instant_buy">即時購買：%1$s</string>
+    <string name="market_price_starting_bid">起標價：%1$s</string>
     <string name="market_profile_biography">關於</string>
     <string name="market_profile_load_failed">無法載入個人檔案</string>
     <string name="market_profile_joined">於 %1$s 加入</string>
@@ -384,10 +384,10 @@
     <string name="market_refund_reason_damaged">已損壞</string>
     <string name="market_refund_reason_not_as_described">與描述不符</string>
     <string name="market_refund_reason_not_received">未收到</string>
-    <string name="market_refund_reason_unauthorised">此付款並非由我本人進行</string>
+    <string name="market_refund_reason_unauthorised">唔係我本人付嘅款</string>
     <string name="market_refund_submit">請求退款</string>
     <string name="market_refund_title">請求退款</string>
-    <string name="market_report_dialog_details_label">詳情(可選)</string>
+    <string name="market_report_dialog_details_label">詳情（可選）</string>
     <string name="market_report_dialog_failed">無法提交舉報</string>
     <string name="market_report_dialog_submitting">提交緊</string>
     <string name="market_report_dialog_success">舉報已提交</string>
@@ -411,7 +411,7 @@
     <string name="market_sale_carrier_label">物流公司</string>
     <string name="market_sale_dispute_evidence_due">證據須於 %1$s 之前提交</string>
     <string name="market_sale_dispute_respond">回覆</string>
-    <string name="market_sale_dispute_stripe_reason">Stripe 拒付原因:%1$s</string>
+    <string name="market_sale_dispute_stripe_reason">Stripe 拒付原因：%1$s</string>
     <string name="market_sale_load_failed">載入訂單失敗</string>
     <string name="market_sale_message_buyer">傳訊息畀買家</string>
     <string name="market_sale_refund_action">發出退款</string>
@@ -472,7 +472,7 @@
     <string name="market_subscribers_interval_year">/ 年</string>
     <string name="market_subscribers_load_failed">載入訂閱者失敗</string>
     <string name="market_subscribers_title">我嘅訂閱者</string>
-    <string name="market_subscription_detail_next_billing">下次扣款日期:%1$s</string>
+    <string name="market_subscription_detail_next_billing">下次扣款日期：%1$s</string>
     <string name="market_subscriptions_action_pause">暫停</string>
     <string name="market_subscriptions_action_reactivate">重新啟用</string>
     <string name="market_subscriptions_action_resume">恢復</string>
@@ -507,10 +507,10 @@
     <string name="market_seller_become_heading">成為賣家</string>
     <string name="market_seller_become_title">成為賣家</string>
     <string name="market_seller_check_status">檢查狀態</string>
-    <string name="market_seller_checking">檢查中...</string>
+    <string name="market_seller_checking">檢查中…</string>
     <string name="market_seller_connect_stripe">連結 Stripe</string>
-    <string name="market_seller_connecting">載入中...</string>
-    <string name="market_seller_fee_loading">載入費用詳情中...</string>
+    <string name="market_seller_connecting">載入中…</string>
+    <string name="market_seller_fee_loading">載入費用詳情中…</string>
     <string name="market_seller_fee_value">每筆交易 %1$s%%</string>
     <string name="market_seller_manage_stripe">管理 Stripe</string>
     <string name="market_seller_open_dashboard">開啟 Stripe 控制台</string>
@@ -673,7 +673,7 @@
         <item quantity="other">喺下面下載你嘅 %1$s 個檔案。</item>
     </plurals>
     <plurals name="market_rating_reviews">
-        <item quantity="other">(%1$s 評論)</item>
+        <item quantity="other">（%1$s 評論）</item>
     </plurals>
     <string name="market_region_africa">非洲</string>
     <string name="market_region_asia">亞洲</string>
@@ -728,7 +728,7 @@
     <string name="market_audit_via_seller">賣家已退款</string>
     <string name="market_audit_via_staff">工作人員已退款</string>
     <string name="market_audit_via_stripe">喺 Stripe 退款</string>
-    <string name="market_audit_moderation">審核: %1$s</string>
+    <string name="market_audit_moderation">審核：%1$s</string>
     <string name="market_audit_moderation_review">審核緊</string>
     <string name="market_audit_report_warn">已經警告咗賣家</string>
     <string name="market_chargeback_reason_noncompliant">唔合規</string>

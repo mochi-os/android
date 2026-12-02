@@ -43,12 +43,12 @@
     <string name="chat_new_start">开始聊天</string>
     <string name="chat_new_start_group">开始群聊</string>
     <string name="chat_messages_loading">正在加载消息…</string>
-    <string name="chat_messages_empty">暂无消息 — 打个招呼吧!</string>
+    <string name="chat_messages_empty">暂无消息 — 打个招呼吧！</string>
     <string name="chat_messages_load_more">加载更早的消息</string>
     <string name="chat_attachment_label">文件</string>
     <string name="chat_settings_rename">重命名聊天</string>
-    <string name="chat_settings_remove_member_message">要将 %1$s 从此聊天中移除吗?</string>
-    <string name="chat_settings_leave_message">要退出此聊天吗?其他成员将无法再看到您的消息。</string>
+    <string name="chat_settings_remove_member_message">要将 %1$s 从此聊天中移除吗？</string>
+    <string name="chat_settings_leave_message">要退出此聊天吗？其他成员将无法再看到您的消息。</string>
     <string name="chat_settings_leave_and_delete">退出并在本地删除</string>
     <string name="chat_settings_delete">在本地删除</string>
     <string name="chat_settings_delete_message">此操作仅会从此设备删除该聊天及其消息。</string>
@@ -64,8 +64,8 @@
     <string name="chat_message_select">选择</string>
     <string name="chat_reply_attachment">附件</string>
     <string name="chat_replying_to">正在回复 %1$s</string>
-    <string name="chat_delete_confirm_title">删除消息?</string>
-    <string name="chat_delete_confirm_body">此操作将为所有人删除该消息,且无法撤销。</string>
+    <string name="chat_delete_confirm_title">删除消息？</string>
+    <string name="chat_delete_confirm_body">此操作将为所有人删除该消息，且无法撤销。</string>
     <string name="chat_delete_own_only">您只能删除自己发送的消息</string>
     <string name="chat_selection_title">已选择 %1$s 条</string>
     <string name="chat_forward_subtitle">选择一个聊天或好友以转发所选消息</string>
@@ -84,7 +84,7 @@
     <string name="chat_search_next">下一个匹配项</string>
     <string name="chat_search_prev">上一个匹配项</string>
     <string name="chat_settings_id">聊天 ID</string>
-    <string name="chat_message_edited">(已编辑)</string>
+    <string name="chat_message_edited">（已编辑）</string>
     <string name="chat_new_fallback_name">聊天</string>
     <string name="chat_privacy_title">隐私</string>
     <string name="chat_privacy_presence">显示我的在线状态</string>
@@ -115,8 +115,8 @@
     <string name="chat_encryption_setup">设置恢复</string>
     <string name="chat_encryption_recover">输入恢复密钥</string>
     <string name="chat_encryption_device">此设备</string>
-    <string name="chat_encryption_device_omemo">此设备 (OMEMO)</string>
-    <string name="chat_encryption_device_omemo2">此设备 (OMEMO 2)</string>
+    <string name="chat_encryption_device_omemo">此设备（OMEMO）</string>
+    <string name="chat_encryption_device_omemo2">此设备（OMEMO 2）</string>
     <string name="chat_encryption_own">您的其他设备</string>
     <string name="chat_encryption_verified">已验证</string>
     <string name="chat_encryption_distrusted">不受信任</string>

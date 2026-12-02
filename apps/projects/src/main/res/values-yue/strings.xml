@@ -40,7 +40,7 @@
     <string name="projects_field_position_body">內容</string>
     <string name="projects_sort_field">排序方式</string>
     <string name="projects_settings_tab_access">存取權</string>
-    <string name="projects_object_tab_comments">留言 (%1$s)</string>
+    <string name="projects_object_tab_comments">留言（%1$s）</string>
     <string name="projects_comment_empty">重未有留言</string>
     <string name="projects_comment_attach">附加檔案</string>
     <string name="projects_comment_remove_attachment">移除附件</string>
@@ -94,7 +94,7 @@
     <string name="projects_find_search_placeholder">搜尋項目或貼上網址</string>
     <string name="projects_find_search_hint">搜尋想訂閱嘅項目</string>
     <string name="projects_watched">已關注</string>
-    <string name="projects_create_object_parent_none">(無)</string>
+    <string name="projects_create_object_parent_none">（無）</string>
     <string name="projects_add_child">新增子項</string>
     <string name="projects_option_icon">圖示</string>
     <string name="projects_views_filter">篩選（已儲存，但未套用）</string>
@@ -105,7 +105,7 @@
     <string name="projects_settings_unsubscribe_message">你確定要退訂呢個項目？</string>
     <string name="projects_object_unwatch">取消關注</string>
     <string name="projects_object_tab_properties">屬性</string>
-    <string name="projects_object_tab_requests">合併請求 (%1$s)</string>
+    <string name="projects_object_tab_requests">合併請求（%1$s）</string>
     <string name="projects_object_delete_title">刪除物件</string>
     <string name="projects_parent_none">無上層項目</string>
     <string name="projects_links_empty">冇連結</string>
@@ -220,7 +220,7 @@
     <string name="projects_field_min_length">最短長度</string>
     <string name="projects_field_max_length">最長長度</string>
     <string name="projects_field_pattern">格式（正則表達式）</string>
-    <string name="projects_field_rows">行數 (文字方塊高度)</string>
+    <string name="projects_field_rows">行數（文字方塊高度）</string>
     <string name="projects_field_options">選項</string>
     <string name="projects_field_add_option">新增選項</string>
     <string name="projects_field_no_options">未有設定選項</string>
@@ -243,7 +243,7 @@
     <string name="projects_views_type_board">睇板</string>
     <string name="projects_views_type_list">清單</string>
     <string name="projects_views_columns_field">欄位（直欄）</string>
-    <string name="projects_views_rows_field">欄位 (橫列)</string>
+    <string name="projects_views_rows_field">欄位（橫列）</string>
     <string name="projects_views_border_field">邊框顏色欄位</string>
     <string name="projects_views_filter_classes">篩選類別</string>
     <string name="projects_views_sort_rank">排名</string>
@@ -292,7 +292,7 @@
     <string name="projects_activity_linked">加咗一條連結</string>
     <string name="projects_activity_class">改咗類別</string>
     <string name="projects_attachment_delete_confirm_message">此附件將被永久刪除。</string>
-    <string name="projects_attachment_delete_confirm_title">刪除附件?</string>
+    <string name="projects_attachment_delete_confirm_title">刪除附件？</string>
     <string name="projects_settings_unsubscribe_section">退訂項目</string>
     <string name="projects_sort_filter_title">排序與篩選</string>
     <string name="projects_create_prefix_hint">用於可讀的 ID，例如 %1$s-1、%1$s-2</string>

@@ -19,13 +19,13 @@
     <string name="people_invitations_toast_policy">邀请策略已更新</string>
     <string name="people_invite_settings">邀请设置</string>
     <string name="people_invite_settings_notify_me">通知我</string>
-    <string name="people_invite_settings_notify_description">邀请会出现在邀请列表中,并向你发送通知(默认)。</string>
+    <string name="people_invite_settings_notify_description">邀请会出现在邀请列表中，并向你发送通知（默认）。</string>
     <string name="people_invite_settings_store_silently">静默存储</string>
-    <string name="people_invite_settings_silent_description">邀请会出现在邀请列表中,但不发送通知。</string>
+    <string name="people_invite_settings_silent_description">邀请会出现在邀请列表中，但不发送通知。</string>
     <string name="people_invite_settings_reject_all">全部拒绝</string>
     <string name="people_invite_settings_reject_description">来自陌生人的邀请将被丢弃。互相邀请仍可建立连接。</string>
     <string name="people_invite_settings_accept_automatically">自动接受</string>
-    <string name="people_invite_settings_accept_description">所有邀请将自动接受,无需你的批准。</string>
+    <string name="people_invite_settings_accept_description">所有邀请将自动接受，无需你的批准。</string>
     <string name="people_groups_create">创建群组</string>
     <string name="people_groups_not_found">群组未找到</string>
     <string name="people_group_name">群组名称</string>
@@ -204,8 +204,8 @@
     <string name="people_profile_settings">设置</string>
     <string name="people_contacts_invitation_sent">邀请已发送</string>
     <string name="people_contact_keep">保留</string>
-    <string name="people_invitations_received_count">已收到 (%1$s)</string>
-    <string name="people_invitations_sent_count">已发送 (%1$s)</string>
+    <string name="people_invitations_received_count">已收到（%1$s）</string>
+    <string name="people_invitations_sent_count">已发送（%1$s）</string>
     <string name="people_contact_discard">放弃更改</string>
     <string name="people_person_unavailable">无法显示此人</string>
 </resources>

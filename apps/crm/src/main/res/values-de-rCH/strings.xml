@@ -2,30 +2,7 @@
 <resources>
 
 
-    <string name="crm_comment_clear_reply">Antwort entfernen</string>
 
-    <string name="crm_list_find">CRM finden</string>
-    <string name="crm_list_no_matching">Kein passendes CRM</string>
-    <string name="crm_find_title">CRM finden</string>
-    <string name="crm_find_search_hint">Nach CRM zum Abonnieren suchen</string>
-    <string name="crm_links_add">Verknüpfung hinzufügen</string>
-    <string name="crm_links_section_duplicated_by">Dupliziert von</string>
-    <string name="crm_links_remove">Verknüpfung entfernen</string>
-    <string name="crm_tree_move_to_parent">Zum übergeordneten Element verschieben</string>
-    <string name="crm_field_position_header">Kopfzeile</string>
-    <string name="crm_field_max_length">Maximallänge</string>
-    <string name="crm_field_rows">Zeilen (Höhe des Textbereichs)</string>
-    <string name="crm_views_border_field">Feld für Rahmenfarbe</string>
-    <string name="crm_views_filter_classes">Nach Klassen filtern</string>
-    <string name="crm_design_preview_no_view">Keine Ansicht zur Vorschau</string>
-    <string name="crm_design_preview_pick_columns">Wählen Sie ein Spaltenfeld</string>
-    <string name="crm_not_found">CRM nicht gefunden</string>
 
-    <string name="crm_filter_clear_all">Alle löschen</string>
-    <string name="crm_filter_other">Andere</string>
-    <string name="crm_settings_access_revoked">Zugriff entzogen</string>
-    <string name="crm_access_tab_other">Andere</string>
     <string name="crm_access_anyone_desc">Einschliesslich anonymer Benutzer</string>
-    <string name="crm_field_flags">Kennzeichen</string>
-    <string name="crm_views_type_board">Tafel</string>
 </resources>

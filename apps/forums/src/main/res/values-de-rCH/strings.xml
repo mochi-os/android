@@ -3,43 +3,8 @@
 
     <string name="forums_sort_hot">Heiss</string>
     <string name="forums_banner_dismiss">Banner schliessen</string>
-    <string name="forums_moderation_report_dismiss">Schliessen</string>
 
-    <string name="forums_sort_new">Neu</string>
-    <string name="forums_report_reason_other">Andere</string>
 
-    <string name="notification_channel_forums">Foren-Benachrichtigungen</string>
-    <string name="forums_find_search_hint">Nach Foren suchen, die Sie abonnieren möchten</string>
-    <string name="forums_post_body_field">Text</string>
-    <string name="forums_post_create_action">Veröffentlichen</string>
-    <string name="forums_access_empty">Noch keine Regeln – Standardwerte gelten</string>
-    <string name="forums_ai_mode_off">Aus</string>
-    <string name="forums_ai_mode_tag">Schlagwort</string>
-    <string name="forums_moderation_reports_resolved">Erledigt</string>
-    <string name="forums_moderation_report_resolved_by">Erledigt von %1$s — %2$s</string>
-    <string name="forums_moderation_log_empty">Noch keine Moderationsaktivität</string>
-    <string name="forums_moderation_restriction_expires">Läuft ab am %1$s</string>
-    <string name="forums_moderation_restriction_permanent">Dauerhaft</string>
-    <string name="forums_moderation_section_premoderation">Vormoderation</string>
-    <string name="forums_moderation_require_posts">Freigabe für neue Beiträge erforderlich</string>
-    <string name="forums_moderation_require_comments">Freigabe für neue Kommentare erforderlich</string>
-    <string name="forums_moderation_require_new_users">Freigabe für neue Benutzer erforderlich</string>
-    <string name="forums_moderation_new_user_days">Schwelle für neue Benutzer:</string>
-    <string name="forums_moderation_comment_limit">Kommentarlimit</string>
-    <string name="forums_moderation_limit_window">Zeitfenster</string>
-    <string name="forums_report_submit">Meldung einreichen</string>
-    <string name="forums_report_reason_misinformation">Falschinformation</string>
-    <string name="forums_report_reason_offtopic">Themenfremd</string>
-    <string name="forums_comment_clear_reply">Antwort entfernen</string>
-    <string name="forums_settings_delete_message">Dadurch werden das Forum und alle seine Beiträge dauerhaft gelöscht. Dies kann nicht rückgängig gemacht werden.</string>
 
-    <string name="forums_saved_remove">Aus Gespeicherten entfernen</string>
-    <string name="forums_saved_clear_all">Alle löschen</string>
-    <string name="forums_markdown_supported">Markdown wird unterstützt</string>
-    <string name="forums_access_subject_authenticated">Authentifizierte Benutzer</string>
-    <string name="forums_access_tab_other">Andere</string>
     <string name="forums_access_anyone_desc">Einschliesslich anonymer Benutzer</string>
-    <string name="forums_clear">Löschen</string>
-    <string name="forums_settings_access_revoked">Zugriff entzogen</string>
-    <string name="forums_moderation_restriction_state_shadowban">Shadowban</string>
 </resources>

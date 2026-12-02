@@ -292,8 +292,8 @@
     <string name="staff_disputes_reason_damaged">已損壞</string>
     <string name="staff_disputes_reason_not_as_described">與描述不符</string>
     <string name="staff_disputes_reason_not_received">未收到</string>
-    <string name="staff_disputes_reason_unauthorised">此付款並非由我本人進行</string>
-    <string name="staff_disputes_refund_amount_label">退款金額 (%1$s)</string>
+    <string name="staff_disputes_reason_unauthorised">唔係我本人付嘅款</string>
+    <string name="staff_disputes_refund_amount_label">退款金額（%1$s）</string>
     <string name="staff_disputes_refund_help">留空即全額退款 %1$s。輸入較細嘅金額作部分退款。</string>
     <string name="staff_disputes_refund_must_be_positive">退款金額必須大過零</string>
     <string name="staff_disputes_resolution_buyer">判俾買家</string>

@@ -19,7 +19,7 @@
     <string name="staff_accounts_history_title">账户历史</string>
     <string name="staff_accounts_notes_label">备注</string>
     <string name="staff_accounts_reason_label">原因</string>
-    <string name="staff_accounts_reason_optional_label">原因(可选)</string>
+    <string name="staff_accounts_reason_optional_label">原因（可选）</string>
     <string name="staff_accounts_search_clear">清除搜索</string>
     <string name="staff_accounts_search_cut">还有更多匹配的人：请缩小搜索范围</string>
     <string name="staff_accounts_search_placeholder">搜索</string>
@@ -125,7 +125,7 @@
     <string name="staff_categories_col_types">类型</string>
     <string name="staff_categories_create">创建</string>
     <string name="staff_categories_delete_confirm">删除</string>
-    <string name="staff_categories_delete_desc">删除「%1$s」?此操作无法撤销。</string>
+    <string name="staff_categories_delete_desc">删除「%1$s」？此操作无法撤销。</string>
     <string name="staff_categories_delete_title">删除分类</string>
     <string name="staff_categories_dialog_active">活跃</string>
     <string name="staff_categories_dialog_create_title">创建分类</string>
@@ -197,7 +197,7 @@
     <string name="staff_disputes_any_status">所有状态</string>
     <string name="staff_disputes_cancel">取消</string>
     <string name="staff_disputes_close">关闭</string>
-    <string name="staff_disputes_dialog_title_chargeback">拒付:%1$s</string>
+    <string name="staff_disputes_dialog_title_chargeback">拒付：%1$s</string>
     <string name="staff_disputes_dialog_title_review">审查纠纷</string>
     <string name="staff_disputes_dialog_title_view">查看争议</string>
     <string name="staff_disputes_empty">无争议</string>
@@ -222,7 +222,7 @@
     <string name="staff_disputes_reason_not_received">未收到</string>
     <string name="staff_disputes_reason_other">其他</string>
     <string name="staff_disputes_reason_unauthorised">此付款并非由我本人进行</string>
-    <string name="staff_disputes_refund_amount_label">退款金额(%1$s)</string>
+    <string name="staff_disputes_refund_amount_label">退款金额（%1$s）</string>
     <string name="staff_disputes_refund_help">留空表示全额退款 %1$s。输入较小金额表示部分退款。</string>
     <string name="staff_disputes_refund_must_be_positive">退款金额必须大于零</string>
     <string name="staff_disputes_resolution_buyer">判给买家</string>
@@ -233,8 +233,8 @@
     <string name="staff_disputes_resolving">处理中…</string>
     <string name="staff_disputes_review">审核</string>
     <string name="staff_disputes_status_open">未解决</string>
-    <string name="staff_disputes_status_resolved_buyer">已解决(买家)</string>
-    <string name="staff_disputes_status_resolved_seller">已解决(卖家)</string>
+    <string name="staff_disputes_status_resolved_buyer">已解决（买家）</string>
+    <string name="staff_disputes_status_resolved_seller">已解决（卖家）</string>
     <string name="staff_disputes_status_responded">已回复</string>
     <string name="staff_disputes_stripe_bank_cannot_process">银行无法处理</string>
     <string name="staff_disputes_stripe_check_returned">支票退回</string>
@@ -337,7 +337,7 @@
     <string name="staff_reviews_remove_confirm">移除</string>
     <string name="staff_reviews_remove_desc_full">%1$s → %2$s 关于 %3$s</string>
     <string name="staff_reviews_remove_desc_short">%1$s → %2$s</string>
-    <string name="staff_reviews_remove_title">移除评价?</string>
+    <string name="staff_reviews_remove_title">移除评价？</string>
     <string name="staff_reviews_role_buyer">买家</string>
     <string name="staff_reviews_role_seller">卖家</string>
     <string name="staff_reviews_toast_removed">评价已移除</string>
@@ -375,8 +375,8 @@
     <string name="staff_status_published">已发布</string>
     <string name="staff_status_rejected">已拒绝</string>
     <string name="staff_status_removed">已移除</string>
-    <string name="staff_status_resolved_buyer">已解决(买家)</string>
-    <string name="staff_status_resolved_seller">已解决(卖家)</string>
+    <string name="staff_status_resolved_buyer">已解决（买家）</string>
+    <string name="staff_status_resolved_seller">已解决（卖家）</string>
     <string name="staff_status_responded">已回复</string>
     <string name="staff_status_review">待审核</string>
     <string name="staff_status_sold">已售出</string>
@@ -396,7 +396,7 @@
     <string name="staff_team_dialog_search_placeholder">按名称、指纹或 ID 搜索</string>
     <string name="staff_team_empty">无团队成员</string>
     <string name="staff_team_remove_confirm">移除</string>
-    <string name="staff_team_remove_desc">将此成员从员工团队中移除?</string>
+    <string name="staff_team_remove_desc">将此成员从员工团队中移除？</string>
     <string name="staff_team_remove_title">移除团队成员</string>
     <string name="staff_team_role_admin">管理员</string>
     <string name="staff_team_role_moderator">审核员</string>

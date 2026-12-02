@@ -7,8 +7,8 @@
     <string name="words_sidebar_new_game">新遊戲</string>
     <string name="words_new_game_title">新遊戲</string>
     <string name="words_new_game_language">語言</string>
-    <string name="words_new_game_language_uk">英語 (英國)</string>
-    <string name="words_new_game_language_us">英語 (美國)</string>
+    <string name="words_new_game_language_uk">英語（英國）</string>
+    <string name="words_new_game_language_us">英語（美國）</string>
     <string name="words_new_game_start">開始遊戲</string>
     <string name="words_new_game_no_friends_title">尚無朋友</string>
     <string name="words_new_game_add_friends">新增好友</string>
@@ -39,7 +39,7 @@
     <string name="words_sidebar_active">進行中的遊戲</string>
     <string name="words_sidebar_empty">暫無棋局。</string>
     <string name="words_new_game_choose_opponents">選擇對手</string>
-    <string name="words_new_game_opponents_hint">(1-3)</string>
+    <string name="words_new_game_opponents_hint">（1-3）</string>
     <string name="words_new_game_no_friends_subtitle">在聯絡人應用程式中新增朋友以開始遊戲。</string>
     <string name="words_detail_title">棋局</string>
     <string name="words_detail_status_opponent_move">%1$s 的回合</string>
@@ -47,7 +47,7 @@
     <string name="words_detail_player_fallback">玩家 %1$s</string>
     <string name="words_detail_action_open_chat">開啟聊天</string>
     <string name="words_detail_action_more">棋局操作</string>
-    <string name="words_detail_exchange_count">交換 (%1$s)</string>
+    <string name="words_detail_exchange_count">交換（%1$s）</string>
     <string name="words_detail_chat_you_played">您下了 %1$s</string>
     <string name="words_detail_chat_player_played">%1$s 下了 %2$s</string>
 
@@ -87,7 +87,7 @@
     <string name="words_board_premium_name_double_letter">雙倍字分</string>
     <string name="words_board_premium_name_start">起始格，雙倍詞分</string>
     <string name="words_board_square_empty">空格 %1$s%2$s</string>
-    <string name="words_board_square_empty_premium">空格 %1$s%2$s,%3$s</string>
+    <string name="words_board_square_empty_premium">空格 %1$s%2$s，%3$s</string>
     <string name="words_board_square_tile">%2$s%3$s 處的 %1$s</string>
     <string name="words_board_square_pending">%2$s%3$s 處的 %1$s，點擊移除</string>
     <string name="words_board_square_pending_premium">%2$s%3$s 處的 %1$s，%4$s，點擊移除</string>

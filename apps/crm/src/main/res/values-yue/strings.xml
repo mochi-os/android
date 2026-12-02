@@ -89,7 +89,7 @@
     <string name="crm_find_search_placeholder">搜尋 CRM 或貼上網址</string>
     <string name="crm_find_search_hint">搜尋想訂閱嘅 CRM</string>
     <string name="crm_watched">已關注</string>
-    <string name="crm_create_object_parent_none">(無)</string>
+    <string name="crm_create_object_parent_none">（無）</string>
     <string name="crm_option_icon">圖示</string>
     <string name="crm_views_filter">篩選（已儲存，但尚未套用）</string>
     <string name="crm_people_empty">暫時未有人有存取權</string>
@@ -137,7 +137,7 @@
     <string name="crm_attachment_empty">冇附件</string>
     <string name="crm_attachment_add">新增附件</string>
     <string name="crm_attachment_default_name">附件</string>
-    <string name="crm_attachment_delete_confirm_title">刪除附件?</string>
+    <string name="crm_attachment_delete_confirm_title">刪除附件？</string>
     <string name="crm_attachment_delete_confirm_message">此附件將被永久刪除。</string>
     <string name="crm_tree_move">移動</string>
     <string name="crm_tree_move_to_parent">移到上層</string>

@@ -23,7 +23,7 @@
     <string name="common_discard_title">捨棄變更？</string>
     <string name="common_discard">捨棄</string>
     <string name="common_filter">篩選</string>
-    <string name="common_filter_chip">%1$s:%2$s</string>
+    <string name="common_filter_chip">%1$s：%2$s</string>
     <string name="common_filter_remove">移除篩選</string>
     <string name="common_confirm">確認</string>
     <string name="common_save">儲存</string>
@@ -45,7 +45,7 @@
     <string name="provider_unifiedpush">推播通知</string>
     <string name="provider_url">外部網址</string>
     <string name="provider_web">Mochi 網頁版</string>
-    <string name="comment_edited">(已編輯)</string>
+    <string name="comment_edited">（已編輯）</string>
     <string name="comment_reply">回覆</string>
     <string name="person_picker_search">搜尋使用者</string>
     <string name="place_picker_no_results">找不到地點</string>
@@ -72,7 +72,7 @@
     <string name="notifications_empty">無通知</string>
     <string name="notifications_empty_unread">全部已讀完</string>
     <string name="notifications_tab_unread">未讀</string>
-    <string name="notifications_tab_unread_count">未讀 (%1$s)</string>
+    <string name="notifications_tab_unread_count">未讀（%1$s）</string>
     <string name="notifications_tab_all">全部</string>
     <string name="notifications_mark_all_read">全部標為已讀</string>
     <string name="notifications_clear_all">全部清除</string>
@@ -139,7 +139,7 @@
     <string name="error_network">無法連線。請檢查您的網際網路連線後再試一次。</string>
     <string name="error_authentication_required">需要驗證</string>
     <string name="error_not_found">找不到</string>
-    <string name="error_server">伺服器錯誤 (%1$s)。請稍後再試。</string>
+    <string name="error_server">伺服器錯誤（%1$s）。請稍後再試。</string>
     <string name="error_unexpected">發生未預期的錯誤</string>
     <string name="error_enter_server_url">請輸入伺服器網址</string>
     <string name="error_enter_email">請輸入您的電子郵件</string>

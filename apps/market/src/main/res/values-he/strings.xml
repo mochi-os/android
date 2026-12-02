@@ -234,7 +234,7 @@
     <string name="market_refund_reason_not_as_described">לא כפי שתואר</string>
     <string name="market_refund_reason_not_received">לא התקבל</string>
     <string name="market_refund_reason_other">אחר</string>
-    <string name="market_refund_reason_unauthorised">התשלום לא בוצע על ידי</string>
+    <string name="market_refund_reason_unauthorised">לא אני ביצעתי את התשלום</string>
     <string name="market_refund_submit">בקש החזר</string>
     <string name="market_refund_title">בקש החזר</string>
     <string name="market_report_dialog_cancel">ביטול</string>

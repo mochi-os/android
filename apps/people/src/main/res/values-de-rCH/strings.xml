@@ -5,19 +5,6 @@
     <string name="people_common_close">Schliessen</string>
     <string name="people_welcome_dismiss">Schliessen</string>
 
-    <string name="notification_channel_people">Benachrichtigungen für Personen</string>
-    <string name="people_friends_searching">Wird gesucht…</string>
-    <string name="people_invite_settings_accept_description">Alle Einladungen werden ohne Ihre Bestätigung angenommen.</string>
-    <string name="people_group_members_count">Anzahl Mitglieder</string>
-    <string name="people_profile_accent">Akzentfarbe</string>
-    <string name="people_profile_browser_icon">Browsersymbol</string>
-    <string name="people_profile_clear">Löschen</string>
-    <string name="people_person_state_friend">Befreundet</string>
 
-    <string name="people_contacts_accept">Akzeptieren</string>
-    <string name="people_contacts_message">Nachricht</string>
-    <string name="people_contact_city">Ort</string>
     <string name="people_contact_street">Strasse</string>
-    <string name="people_contact_type_other">Andere</string>
-    <string name="people_invitations_received_count">Erhalten (%1$s)</string>
 </resources>

@@ -6,12 +6,10 @@
     <string name="person_picker_search">搜尋用戶</string>
 
     <string name="common_saving">正在儲存…</string>
-    <string name="common_filter_chip">%1$s：%2$s</string>
     <string name="auth_email_code">電郵驗證碼</string>
 
     <string name="error_network">無法連線。請檢查網絡連線，然後再試一次。</string>
     <string name="error_authentication_required">需要驗證身份</string>
-    <string name="error_server">伺服器錯誤（%1$s）。請稍後再試。</string>
     <string name="error_enter_email">請輸入您的電郵</string>
     <string name="auth_server_url">伺服器網址</string>
     <string name="auth_email">電郵</string>

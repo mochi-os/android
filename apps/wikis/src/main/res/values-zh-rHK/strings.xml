@@ -10,6 +10,6 @@
     <string name="wikis_rss_revoked">已撤銷 RSS 存取權</string>
     <string name="wikis_access_authenticated_desc">任何已登入的用戶</string>
     <string name="wikis_access_anyone_desc">包括匿名用戶</string>
-    <string name="wikis_access_selected">已選擇:%1$s</string>
+    <string name="wikis_access_selected">已選擇：%1$s</string>
     <string name="wikis_access_search_failed">搜尋用戶失敗</string>
 </resources>
