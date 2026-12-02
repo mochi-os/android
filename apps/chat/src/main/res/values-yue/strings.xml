@@ -120,6 +120,8 @@
     <string name="chat_seen_by">%1$s 睇咗</string>
     <string name="chat_message_encrypted">加密訊息</string>
     <string name="chat_message_earlier">呢個帳戶加入 Mochi 之前嘅訊息已經加密，喺度睇唔到</string>
+    <string name="chat_message_gap">有啲訊息收唔到</string>
+    <string name="chat_message_gap_named">有啲由 %1$s 發出嘅訊息收唔到</string>
     <string name="chat_message_excluded">只係為其他裝置加密</string>
     <string name="chat_message_changed">發送者嘅加密密鑰改咗</string>
     <string name="chat_thread_title">討論串</string>

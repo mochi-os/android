@@ -190,4 +190,6 @@
         <item quantity="one">Հաղորդագրությունը թույլատրվածից %1$s նիշով երկար է</item>
         <item quantity="other">Հաղորդագրությունը թույլատրվածից %1$s նիշով երկար է</item>
     </plurals>
+    <string name="chat_message_gap">Որոշ հաղորդագրություններ հնարավոր չեղավ ստանալ</string>
+    <string name="chat_message_gap_named">%1$s-ի որոշ հաղորդագրություններ հնարավոր չեղավ ստանալ</string>
 </resources>

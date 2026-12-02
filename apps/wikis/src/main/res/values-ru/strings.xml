@@ -344,4 +344,5 @@
         <item quantity="many">Показаны первые %1$s комментариев.</item>
         <item quantity="other">Показаны первые %1$s комментария.</item>
     </plurals>
+    <string name="wikis_settings_source_deleted">Исходная вики удалена.</string>
 </resources>

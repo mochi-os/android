@@ -324,4 +324,5 @@
         <item quantity="one">Näytetään ensimmäinen %1$s kommentti.</item>
         <item quantity="other">Näytetään ensimmäiset %1$s kommenttia.</item>
     </plurals>
+    <string name="wikis_settings_source_deleted">Lähdewiki on poistettu.</string>
 </resources>

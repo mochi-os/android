@@ -191,4 +191,6 @@
         <item quantity="one">Bericht is %1$s teken te lang</item>
         <item quantity="other">Bericht is %1$s tekens te lang</item>
     </plurals>
+    <string name="chat_message_gap">Sommige berichten konden niet worden ontvangen</string>
+    <string name="chat_message_gap_named">Sommige berichten van %1$s konden niet worden ontvangen</string>
 </resources>

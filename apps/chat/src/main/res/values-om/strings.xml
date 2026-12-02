@@ -191,4 +191,6 @@
         <item quantity="one">Ergaan qubee %1$s dabalataan dheeraa dha</item>
         <item quantity="other">Ergaan qubee %1$s dabalataan dheeraa dha</item>
     </plurals>
+    <string name="chat_message_gap">Ergaawwan tokko tokko fudhatamuu hin dandeenye</string>
+    <string name="chat_message_gap_named">Ergaawwan %1$s irraa dhufan tokko tokko fudhatamuu hin dandeenye</string>
 </resources>

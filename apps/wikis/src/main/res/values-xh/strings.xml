@@ -324,4 +324,5 @@
         <item quantity="one">Kubonisa uluvo %1$s lokuqala.</item>
         <item quantity="other">Kubonisa izimvo %1$s zokuqala.</item>
     </plurals>
+    <string name="wikis_settings_source_deleted">Iwiki yomthombo icinyiwe.</string>
 </resources>

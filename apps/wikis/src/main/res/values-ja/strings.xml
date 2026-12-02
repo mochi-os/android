@@ -321,4 +321,5 @@
     <plurals name="wikis_comments_truncated">
         <item quantity="other">最初の %1$s 件のコメントを表示しています。</item>
     </plurals>
+    <string name="wikis_settings_source_deleted">元の wiki は削除されました。</string>
 </resources>

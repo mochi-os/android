@@ -188,4 +188,6 @@
     <plurals name="chat_message_too_long">
         <item quantity="other">Tin nhắn dài quá %1$s ký tự</item>
     </plurals>
+    <string name="chat_message_gap">Không thể nhận một số tin nhắn</string>
+    <string name="chat_message_gap_named">Không thể nhận một số tin nhắn từ %1$s</string>
 </resources>

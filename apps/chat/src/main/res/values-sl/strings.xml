@@ -199,4 +199,6 @@
         <item quantity="few">Sporočilo je predolgo za %1$s znake</item>
         <item quantity="other">Sporočilo je predolgo za %1$s znakov</item>
     </plurals>
+    <string name="chat_message_gap">Nekaterih sporočil ni bilo mogoče prejeti</string>
+    <string name="chat_message_gap_named">Nekaterih sporočil od %1$s ni bilo mogoče prejeti</string>
 </resources>

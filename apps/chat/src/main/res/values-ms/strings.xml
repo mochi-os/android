@@ -186,4 +186,6 @@
     <plurals name="chat_message_too_long">
         <item quantity="other">Mesej terlalu panjang sebanyak %1$s aksara</item>
     </plurals>
+    <string name="chat_message_gap">Sesetengah mesej tidak dapat diterima</string>
+    <string name="chat_message_gap_named">Sesetengah mesej daripada %1$s tidak dapat diterima</string>
 </resources>

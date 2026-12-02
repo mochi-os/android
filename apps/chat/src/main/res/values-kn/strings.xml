@@ -190,4 +190,6 @@
         <item quantity="one">ಸಂದೇಶವು ಮಿತಿಗಿಂತ %1$s ಅಕ್ಷರ ಉದ್ದವಾಗಿದೆ</item>
         <item quantity="other">ಸಂದೇಶವು ಮಿತಿಗಿಂತ %1$s ಅಕ್ಷರಗಳಷ್ಟು ಉದ್ದವಾಗಿದೆ</item>
     </plurals>
+    <string name="chat_message_gap">ಕೆಲವು ಸಂದೇಶಗಳನ್ನು ಸ್ವೀಕರಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ</string>
+    <string name="chat_message_gap_named">%1$s ಅವರಿಂದ ಬಂದ ಕೆಲವು ಸಂದೇಶಗಳನ್ನು ಸ್ವೀಕರಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ</string>
 </resources>

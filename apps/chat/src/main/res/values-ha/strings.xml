@@ -190,4 +190,6 @@
         <item quantity="one">Saƙon ya wuce iyaka da harafi %1$s</item>
         <item quantity="other">Saƙon ya wuce iyaka da haruffa %1$s</item>
     </plurals>
+    <string name="chat_message_gap">Ba a iya karɓar wasu saƙonni ba</string>
+    <string name="chat_message_gap_named">Ba a iya karɓar wasu saƙonni daga %1$s ba</string>
 </resources>

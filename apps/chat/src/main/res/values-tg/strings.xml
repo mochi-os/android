@@ -189,4 +189,6 @@
     <plurals name="chat_message_too_long">
         <item quantity="other">Паём %1$s аломат аз ҳад дароз аст</item>
     </plurals>
+    <string name="chat_message_gap">Баъзе паёмҳоро қабул кардан ғайриимкон буд</string>
+    <string name="chat_message_gap_named">Баъзе паёмҳои %1$s-ро қабул кардан ғайриимкон буд</string>
 </resources>

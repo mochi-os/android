@@ -191,4 +191,6 @@
         <item quantity="one">Mesazhi është %1$s karakter më i gjatë</item>
         <item quantity="other">Mesazhi është %1$s karaktere më i gjatë</item>
     </plurals>
+    <string name="chat_message_gap">Disa mesazhe nuk mund të merreshin</string>
+    <string name="chat_message_gap_named">Disa mesazhe nga %1$s nuk mund të merreshin</string>
 </resources>

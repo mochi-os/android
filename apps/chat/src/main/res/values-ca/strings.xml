@@ -190,4 +190,6 @@
         <item quantity="one">El missatge té %1$s caràcter de més</item>
         <item quantity="other">El missatge té %1$s caràcters de més</item>
     </plurals>
+    <string name="chat_message_gap">No s\'han pogut rebre alguns missatges</string>
+    <string name="chat_message_gap_named">No s\'han pogut rebre alguns missatges de %1$s</string>
 </resources>

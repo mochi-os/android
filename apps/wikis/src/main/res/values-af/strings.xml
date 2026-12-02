@@ -324,4 +324,5 @@
         <item quantity="one">Wys die eerste %1$s opmerking.</item>
         <item quantity="other">Wys die eerste %1$s opmerkings.</item>
     </plurals>
+    <string name="wikis_settings_source_deleted">Die bronwiki is uitgevee.</string>
 </resources>

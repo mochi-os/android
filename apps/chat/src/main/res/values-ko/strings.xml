@@ -186,4 +186,6 @@
     <plurals name="chat_message_too_long">
         <item quantity="other">메시지가 %1$s자 초과되었습니다</item>
     </plurals>
+    <string name="chat_message_gap">일부 메시지를 받지 못했습니다</string>
+    <string name="chat_message_gap_named">%1$s 님의 일부 메시지를 받지 못했습니다</string>
 </resources>

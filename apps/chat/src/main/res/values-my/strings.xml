@@ -186,4 +186,6 @@
     <plurals name="chat_message_too_long">
         <item quantity="other">မက်ဆေ့ချ်သည် စာလုံး %1$s လုံး ပိုရှည်နေသည်</item>
     </plurals>
+    <string name="chat_message_gap">မက်ဆေ့ဂျ်အချို့ကို လက်ခံ၍မရခဲ့ပါ</string>
+    <string name="chat_message_gap_named">%1$s ထံမှ မက်ဆေ့ဂျ်အချို့ကို လက်ခံ၍မရခဲ့ပါ</string>
 </resources>

@@ -321,4 +321,5 @@
         <item quantity="one">Amosando o primeiro %1$s comentario.</item>
         <item quantity="other">Amosando os primeiros %1$s comentarios.</item>
     </plurals>
+    <string name="wikis_settings_source_deleted">Eliminouse o wiki de orixe.</string>
 </resources>

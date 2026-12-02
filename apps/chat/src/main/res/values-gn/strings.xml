@@ -188,4 +188,6 @@
     <plurals name="chat_message_too_long">
         <item quantity="other">Marandu ipukueterei %1$s tai rupi</item>
     </plurals>
+    <string name="chat_message_gap">Oĩ ñe\'ẽmondo ndaikatúiva\'ekue ojehupyty</string>
+    <string name="chat_message_gap_named">Oĩ %1$s ñe\'ẽmondo ndaikatúiva\'ekue ojehupyty</string>
 </resources>

@@ -191,4 +191,6 @@
         <item quantity="one">సందేశం %1$s అక్షరం ఎక్కువగా ఉంది</item>
         <item quantity="other">సందేశం %1$s అక్షరాలు ఎక్కువగా ఉంది</item>
     </plurals>
+    <string name="chat_message_gap">కొన్ని సందేశాలను స్వీకరించలేకపోయాము</string>
+    <string name="chat_message_gap_named">%1$s నుండి కొన్ని సందేశాలను స్వీకరించలేకపోయాము</string>
 </resources>

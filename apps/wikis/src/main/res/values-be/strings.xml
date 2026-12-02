@@ -341,4 +341,5 @@
         <item quantity="many">Паказваюцца першыя %1$s каментарыяў.</item>
         <item quantity="other">Паказваюцца першыя %1$s каментарыя.</item>
     </plurals>
+    <string name="wikis_settings_source_deleted">Зыходная вікі выдалена.</string>
 </resources>

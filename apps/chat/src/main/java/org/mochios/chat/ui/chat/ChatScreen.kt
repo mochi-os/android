@@ -171,6 +171,7 @@ import org.mochios.android.util.attachmentAddress
 import org.mochios.android.util.segment
 import org.mochios.chat.R
 import org.mochios.chat.model.ChatDetail
+import org.mochios.chat.model.ChatGap
 import org.mochios.chat.model.ChatMessage
 import org.mochios.chat.model.ChatStatus
 import org.mochios.chat.model.ReceiptState
@@ -451,8 +452,8 @@ private fun ChatContent(
     var showLeaveDialog by remember { mutableStateOf(false) }
     var showDeleteDialog by remember { mutableStateOf(false) }
     val messageZone = LocalFormat.current.timeZone
-    val grouped = remember(uiState.messages, messageZone) {
-        groupMessagesByDate(uiState.messages, messageZone)
+    val grouped = remember(uiState.messages, uiState.gaps, messageZone) {
+        groupMessagesByDate(uiState.messages, messageZone, uiState.gaps)
     }
 
     LaunchedEffect(uiState.chatDeleted) {
@@ -845,6 +846,11 @@ private fun ChatContent(
                                 is MessageListEntry.EarlierHistory -> {
                                     item(key = entry.message.id) {
                                         EarlierHistoryLine()
+                                    }
+                                }
+                                is MessageListEntry.Gap -> {
+                                    item(key = "gap-${entry.gap.member}-${entry.gap.created}") {
+                                        GapLine(entry.gap.name)
                                     }
                                 }
                                 is MessageListEntry.MessageItem -> {
@@ -1929,6 +1935,9 @@ internal sealed class MessageListEntry {
 
     /** A run of history from before the account was added to Mochi, shown as one line where it starts. */
     data class EarlierHistory(val message: ChatMessage) : MessageListEntry()
+
+    /** Where messages a member sent could not be received, after the messages that had come when it was found. */
+    data class Gap(val gap: ChatGap) : MessageListEntry()
 }
 
 /**
@@ -2057,36 +2066,70 @@ private fun ForwardSectionHeader(text: String) {
 }
 
 /**
- * Split [messages] into day buckets with a header at each boundary. [zone] must
- * be the zone the header is rendered in (LocalFormat's, which defaults to UTC),
+ * Split [messages] into day buckets with a header at each boundary, each of
+ * [gaps] after the messages that had come when it was found. [zone] must be
+ * the zone the header is rendered in (LocalFormat's, which defaults to UTC),
  * not the device's.
  */
 internal fun groupMessagesByDate(
     messages: List<ChatMessage>,
     zone: java.util.TimeZone,
+    gaps: List<ChatGap> = emptyList(),
 ): List<MessageListEntry> {
-    val tz = zone
     val out = mutableListOf<MessageListEntry>()
     var lastKey: String? = null
+    fun dated(created: Long) {
+        val cal = java.util.Calendar.getInstance(zone).apply { timeInMillis = created * 1000L }
+        val key = "${cal.get(java.util.Calendar.YEAR)}-" +
+            "${cal.get(java.util.Calendar.MONTH) + 1}-" +
+            "${cal.get(java.util.Calendar.DAY_OF_MONTH)}"
+        if (key != lastKey) {
+            out += MessageListEntry.DateHeader(key, created)
+            lastKey = key
+        }
+    }
+    val waiting = gaps.sortedBy { gap -> gap.created }
+    var next = 0
     var previous: ChatMessage? = null
     for (msg in messages) {
+        while (next < waiting.size && waiting[next].created < msg.created) {
+            dated(waiting[next].created)
+            out += MessageListEntry.Gap(waiting[next++])
+        }
         // A run of history from before the account was added stands as its
         // first message alone.
         val earlier = isEarlierHistory(msg)
         val continued = earlier && previous?.let(::isEarlierHistory) == true
         previous = msg
         if (continued) continue
-        val cal = java.util.Calendar.getInstance(tz).apply { timeInMillis = msg.created * 1000L }
-        val key = "${cal.get(java.util.Calendar.YEAR)}-" +
-            "${cal.get(java.util.Calendar.MONTH) + 1}-" +
-            "${cal.get(java.util.Calendar.DAY_OF_MONTH)}"
-        if (key != lastKey) {
-            out += MessageListEntry.DateHeader(key, msg.created)
-            lastKey = key
-        }
+        dated(msg.created)
         out += if (earlier) MessageListEntry.EarlierHistory(msg) else MessageListEntry.MessageItem(msg)
     }
+    for (gap in waiting.drop(next)) {
+        dated(gap.created)
+        out += MessageListEntry.Gap(gap)
+    }
     return out
+}
+
+/**
+ * Where messages a member sent could not be received: lost on the way and not
+ * to be had from them again. [name] is empty once the member has left.
+ */
+@Composable
+private fun GapLine(name: String) {
+    Text(
+        text = if (name.isNotEmpty()) {
+            stringResource(R.string.chat_message_gap_named, name)
+        } else {
+            stringResource(R.string.chat_message_gap)
+        },
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
+        style = MaterialTheme.typography.labelSmall,
+        fontStyle = FontStyle.Italic,
+        textAlign = TextAlign.Center,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
 }
 
 /** Where a run of history from before the account was added to Mochi would start. */

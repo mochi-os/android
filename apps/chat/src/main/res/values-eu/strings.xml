@@ -190,4 +190,6 @@
         <item quantity="one">Mezuak %1$s karaktere gehiegi ditu</item>
         <item quantity="other">Mezuak %1$s karaktere gehiegi ditu</item>
     </plurals>
+    <string name="chat_message_gap">Ezin izan dira mezu batzuk jaso</string>
+    <string name="chat_message_gap_named">Ezin izan dira %1$s(r)en mezu batzuk jaso</string>
 </resources>

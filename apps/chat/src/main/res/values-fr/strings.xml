@@ -190,4 +190,6 @@
         <item quantity="one">Le message dépasse la limite de %1$s caractère</item>
         <item quantity="other">Le message dépasse la limite de %1$s caractères</item>
     </plurals>
+    <string name="chat_message_gap">Certains messages n\'ont pas pu être reçus</string>
+    <string name="chat_message_gap_named">Certains messages de %1$s n\'ont pas pu être reçus</string>
 </resources>

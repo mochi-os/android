@@ -324,4 +324,5 @@
         <item quantity="one">Шарҳи якуми %1$s нишон дода мешавад.</item>
         <item quantity="other">Шарҳҳои якуми %1$s нишон дода мешаванд.</item>
     </plurals>
+    <string name="wikis_settings_source_deleted">Викии манбаъ нест карда шуд.</string>
 </resources>

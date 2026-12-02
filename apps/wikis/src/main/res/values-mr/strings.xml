@@ -324,4 +324,5 @@
         <item quantity="one">पहिली %1$s टिप्पणी दाखवत आहे.</item>
         <item quantity="other">पहिल्या %1$s टिप्पण्या दाखवत आहे.</item>
     </plurals>
+    <string name="wikis_settings_source_deleted">स्रोत विकी हटवली गेली आहे.</string>
 </resources>

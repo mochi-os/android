@@ -324,4 +324,5 @@
         <item quantity="one">لومړی %1$s تبصره ښودل کیږي.</item>
         <item quantity="other">لومړۍ %1$s تبصرې ښودل کیږي.</item>
     </plurals>
+    <string name="wikis_settings_source_deleted">سرچینه ویکي ړنګ شوی.</string>
 </resources>

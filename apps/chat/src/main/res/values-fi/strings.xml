@@ -190,4 +190,6 @@
         <item quantity="one">Viesti on %1$s merkin liian pitkä</item>
         <item quantity="other">Viesti on %1$s merkkiä liian pitkä</item>
     </plurals>
+    <string name="chat_message_gap">Joitakin viestejä ei voitu vastaanottaa</string>
+    <string name="chat_message_gap_named">Joitakin viestejä käyttäjältä %1$s ei voitu vastaanottaa</string>
 </resources>

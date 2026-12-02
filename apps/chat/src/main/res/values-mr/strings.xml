@@ -190,4 +190,6 @@
         <item quantity="one">संदेश %1$s वर्णाने जास्त लांब आहे</item>
         <item quantity="other">संदेश %1$s वर्णांनी जास्त लांब आहे</item>
     </plurals>
+    <string name="chat_message_gap">काही मेसेज मिळू शकले नाहीत</string>
+    <string name="chat_message_gap_named">%1$s यांचे काही मेसेज मिळू शकले नाहीत</string>
 </resources>

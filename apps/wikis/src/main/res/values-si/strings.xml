@@ -324,4 +324,5 @@
         <item quantity="one">පළමු %1$s අදහස පෙන්වයි.</item>
         <item quantity="other">පළමු %1$s අදහස් පෙන්වයි.</item>
     </plurals>
+    <string name="wikis_settings_source_deleted">මූලාශ්‍ර විකිය මකා ඇත.</string>
 </resources>

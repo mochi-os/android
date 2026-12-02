@@ -190,4 +190,6 @@
         <item quantity="one">Die Nachricht ist %1$s Zeichen zu lang</item>
         <item quantity="other">Die Nachricht ist %1$s Zeichen zu lang</item>
     </plurals>
+    <string name="chat_message_gap">Einige Nachrichten konnten nicht empfangen werden</string>
+    <string name="chat_message_gap_named">Einige Nachrichten von %1$s konnten nicht empfangen werden</string>
 </resources>

@@ -344,4 +344,5 @@
         <item quantity="many">Rodomi pirmi %1$s komentarai.</item>
         <item quantity="other">Rodomi pirmi %1$s komentarų.</item>
     </plurals>
+    <string name="wikis_settings_source_deleted">Šaltinio vikis ištrintas.</string>
 </resources>

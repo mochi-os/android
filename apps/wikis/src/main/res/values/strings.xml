@@ -356,6 +356,7 @@
     <string name="wikis_settings_section_subscription">Subscription</string>
     <string name="wikis_settings_field_source">Source</string>
     <string name="wikis_settings_action_sync">Sync now</string>
+    <string name="wikis_settings_source_deleted">The source wiki has been deleted.</string>
     <string name="wikis_settings_sync_success">Wiki synced</string>
     <string name="wikis_settings_sync_failed">Failed to sync wiki</string>
 

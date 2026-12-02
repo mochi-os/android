@@ -354,4 +354,5 @@
         <item quantity="many">Qed jintwerew l-ewwel %1$s kumment.</item>
         <item quantity="other">Qed jintwerew l-ewwel %1$s kumment.</item>
     </plurals>
+    <string name="wikis_settings_source_deleted">Il-wiki tas-sors tħassret.</string>
 </resources>

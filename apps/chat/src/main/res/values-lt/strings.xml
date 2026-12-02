@@ -194,4 +194,6 @@
         <item quantity="few">Žinutė %1$s simboliais per ilga</item>
         <item quantity="other">Žinutė %1$s simbolių per ilga</item>
     </plurals>
+    <string name="chat_message_gap">Kai kurių žinučių nepavyko gauti</string>
+    <string name="chat_message_gap_named">Kai kurių žinučių iš %1$s nepavyko gauti</string>
 </resources>

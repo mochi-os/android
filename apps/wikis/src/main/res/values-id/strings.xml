@@ -322,4 +322,5 @@
     <plurals name="wikis_comments_truncated">
         <item quantity="other">Menampilkan %1$s komentar pertama.</item>
     </plurals>
+    <string name="wikis_settings_source_deleted">Wiki sumber telah dihapus.</string>
 </resources>

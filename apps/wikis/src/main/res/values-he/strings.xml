@@ -344,4 +344,5 @@
         <item quantity="many">מוצגות %1$s התגובות הראשונות.</item>
         <item quantity="other">מוצגות %1$s התגובות הראשונות.</item>
     </plurals>
+    <string name="wikis_settings_source_deleted">ויקי המקור נמחק.</string>
 </resources>

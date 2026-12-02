@@ -190,4 +190,6 @@
         <item quantity="one">Το μήνυμα υπερβαίνει το όριο κατά %1$s χαρακτήρα</item>
         <item quantity="other">Το μήνυμα υπερβαίνει το όριο κατά %1$s χαρακτήρες</item>
     </plurals>
+    <string name="chat_message_gap">Ορισμένα μηνύματα δεν ήταν δυνατό να ληφθούν</string>
+    <string name="chat_message_gap_named">Ορισμένα μηνύματα από %1$s δεν ήταν δυνατό να ληφθούν</string>
 </resources>

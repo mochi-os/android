@@ -190,4 +190,6 @@
         <item quantity="one">സന്ദേശം %1$s പ്രതീകം അധികമാണ്</item>
         <item quantity="other">സന്ദേശം %1$s പ്രതീകങ്ങൾ അധികമാണ്</item>
     </plurals>
+    <string name="chat_message_gap">ചില സന്ദേശങ്ങൾ സ്വീകരിക്കാൻ കഴിഞ്ഞില്ല</string>
+    <string name="chat_message_gap_named">%1$s അയച്ച ചില സന്ദേശങ്ങൾ സ്വീകരിക്കാൻ കഴിഞ്ഞില്ല</string>
 </resources>

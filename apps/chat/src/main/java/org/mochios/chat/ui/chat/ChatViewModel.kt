@@ -49,6 +49,7 @@ import org.mochios.chat.data.PinnedChatsStore
 import org.mochios.chat.data.UnreadChatsStore
 import org.mochios.chat.model.Chat
 import org.mochios.chat.model.ChatDetail
+import org.mochios.chat.model.ChatGap
 import org.mochios.chat.model.ChatMessage
 import org.mochios.chat.model.ChatPresence
 import org.mochios.chat.model.ChatQuote
@@ -116,6 +117,8 @@ data class ChatUiState(
     val chatDeleted: Boolean = false,
     /** Each member's delivered and displayed watermarks, from the newest page and the receipts since. */
     val receipts: List<ChatReceipt> = emptyList(),
+    /** Where messages members sent could not be received, from the pages read and the frames since. */
+    val gaps: List<ChatGap> = emptyList(),
     /** The other member's presence in a one-to-one conversation, once asked. */
     val presence: ChatPresence? = null,
     /** The names of the members typing now. */
@@ -363,6 +366,7 @@ class ChatViewModel @Inject constructor(
                     more = msgs.more,
                     cursor = msgs.cursor,
                     receipts = msgs.receipts,
+                    gaps = joinGaps(emptyList(), msgs.gaps),
                     isLoading = false
                 )
                 // Kept as the one to reopen only once it has loaded: an id from a
@@ -459,6 +463,7 @@ class ChatViewModel @Inject constructor(
                         more = if (stitched) state.more else msgs.more,
                         cursor = if (stitched) state.cursor else msgs.cursor,
                         receipts = msgs.receipts,
+                        gaps = joinGaps(state.gaps, msgs.gaps),
                         error = null,
                     )
                 }
@@ -508,6 +513,7 @@ class ChatViewModel @Inject constructor(
                     messages = merged,
                     more = older.more,
                     cursor = older.cursor,
+                    gaps = joinGaps(_uiState.value.gaps, older.gaps),
                     isLoadingMore = false
                 )
             } catch (e: Exception) {
@@ -1224,6 +1230,7 @@ class ChatViewModel @Inject constructor(
             ev == "receipt" -> {
                 received(event.member.orEmpty(), event.delivered ?: 0, event.displayed ?: 0)
             }
+            ev == "gap" -> gapped(event)
             ev == null && event.body != null -> arrived(event)
         }
     }
@@ -1252,6 +1259,17 @@ class ChatViewModel @Inject constructor(
         val added = if (message.thread.isEmpty()) post(message) else answer(message, frameThread(event.root))
         // The user's own message was never unread.
         if (added && message.member != _uiState.value.identity) markReadSoon()
+    }
+
+    /**
+     * Messages a member sent that could not be received, found now: shown
+     * where they were found, once however often the frame comes. A frame
+     * without the member or the time names no place to show it, and
+     * [joinGaps] leaves it out.
+     */
+    private fun gapped(event: WebSocketEvent) {
+        val gap = ChatGap(event.member.orEmpty(), event.name.orEmpty(), event.created ?: 0)
+        _uiState.update { state -> state.copy(gaps = joinGaps(state.gaps, listOf(gap))) }
     }
 
     /** [message] on the main timeline, unless it is there already: our own send's echo is. */
@@ -1638,6 +1656,17 @@ internal fun List<ChatMessage>.adding(message: ChatMessage, more: Boolean): List
     val index = indexOfFirst { held -> order.compare(held, message) > 0 }
     return if (index < 0) this + message else toMutableList().apply { add(index, message) }
 }
+
+/**
+ * The gaps [held] and [found] together, in the order they were found, each
+ * once: a page and the live frame both report one found while the chat was
+ * open. One without a member or a time names no place to show it.
+ */
+internal fun joinGaps(held: List<ChatGap>, found: List<ChatGap>): List<ChatGap> =
+    (held + found)
+        .filter { gap -> gap.member.isNotEmpty() && gap.created > 0 }
+        .distinctBy { gap -> gap.member to gap.created }
+        .sortedBy { gap -> gap.created }
 
 /** [transform] applied to message [id]; the same list where it is not held. */
 internal fun List<ChatMessage>.patched(id: String, transform: (ChatMessage) -> ChatMessage): List<ChatMessage> {

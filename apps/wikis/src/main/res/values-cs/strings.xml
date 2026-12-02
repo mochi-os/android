@@ -337,4 +337,5 @@
         <item quantity="many">Zobrazuje se prvních %1$s komentářů.</item>
         <item quantity="other">Zobrazuje se prvních %1$s komentářů.</item>
     </plurals>
+    <string name="wikis_settings_source_deleted">Zdrojová wiki byla smazána.</string>
 </resources>

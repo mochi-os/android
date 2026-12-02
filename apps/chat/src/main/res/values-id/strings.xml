@@ -186,4 +186,6 @@
     <plurals name="chat_message_too_long">
         <item quantity="other">Pesan kelebihan %1$s karakter</item>
     </plurals>
+    <string name="chat_message_gap">Beberapa pesan tidak dapat diterima</string>
+    <string name="chat_message_gap_named">Beberapa pesan dari %1$s tidak dapat diterima</string>
 </resources>

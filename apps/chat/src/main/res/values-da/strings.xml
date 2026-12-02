@@ -190,4 +190,6 @@
         <item quantity="one">Beskeden er %1$s tegn for lang</item>
         <item quantity="other">Beskeden er %1$s tegn for lang</item>
     </plurals>
+    <string name="chat_message_gap">Nogle beskeder kunne ikke modtages</string>
+    <string name="chat_message_gap_named">Nogle beskeder fra %1$s kunne ikke modtages</string>
 </resources>

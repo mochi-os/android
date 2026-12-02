@@ -190,4 +190,6 @@
         <item quantity="one">Mesaj limitdən %1$s simvol uzundur</item>
         <item quantity="other">Mesaj limitdən %1$s simvol uzundur</item>
     </plurals>
+    <string name="chat_message_gap">Bəzi mesajlar qəbul edilə bilmədi</string>
+    <string name="chat_message_gap_named">%1$s tərəfindən göndərilən bəzi mesajlar qəbul edilə bilmədi</string>
 </resources>

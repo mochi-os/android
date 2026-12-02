@@ -191,4 +191,6 @@
         <item quantity="one">Umlayezo ude kakhulu ngohlamvu olungu-%1$s</item>
         <item quantity="other">Umlayezo ude kakhulu ngezinhlamvu ezingu-%1$s</item>
     </plurals>
+    <string name="chat_message_gap">Eminye imilayezo ayikwazanga ukutholwa</string>
+    <string name="chat_message_gap_named">Eminye imilayezo evela ku-%1$s ayikwazanga ukutholwa</string>
 </resources>

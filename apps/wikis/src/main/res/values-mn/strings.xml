@@ -324,4 +324,5 @@
         <item quantity="one">Эхний %1$s сэтгэгдлийг харуулж байна.</item>
         <item quantity="other">Эхний %1$s сэтгэгдлийг харуулж байна.</item>
     </plurals>
+    <string name="wikis_settings_source_deleted">Эх wiki устгагдсан.</string>
 </resources>

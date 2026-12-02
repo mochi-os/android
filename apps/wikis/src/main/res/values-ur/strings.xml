@@ -321,4 +321,5 @@
         <item quantity="one">پہلا %1$s تبصرہ دکھایا جا رہا ہے۔</item>
         <item quantity="other">پہلے %1$s تبصرے دکھائے جا رہے ہیں۔</item>
     </plurals>
+    <string name="wikis_settings_source_deleted">ماخذ ویکی حذف کر دیا گیا ہے۔</string>
 </resources>

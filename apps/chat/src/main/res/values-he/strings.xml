@@ -194,4 +194,6 @@
         <item quantity="two">ההודעה חורגת מהמגבלה ב-%1$s תווים</item>
         <item quantity="other">ההודעה חורגת מהמגבלה ב-%1$s תווים</item>
     </plurals>
+    <string name="chat_message_gap">לא ניתן היה לקבל חלק מההודעות</string>
+    <string name="chat_message_gap_named">לא ניתן היה לקבל חלק מההודעות של %1$s</string>
 </resources>

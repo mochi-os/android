@@ -190,4 +190,6 @@
         <item quantity="one">Съобщението е с %1$s знак по-дълго от позволеното</item>
         <item quantity="other">Съобщението е с %1$s знака по-дълго от позволеното</item>
     </plurals>
+    <string name="chat_message_gap">Някои съобщения не можаха да бъдат получени</string>
+    <string name="chat_message_gap_named">Някои съобщения от %1$s не можаха да бъдат получени</string>
 </resources>

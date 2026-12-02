@@ -324,4 +324,5 @@
         <item quantity="one">Birinchi %1$s izoh ko\'rsatilmoqda.</item>
         <item quantity="other">Birinchi %1$s izoh ko\'rsatilmoqda.</item>
     </plurals>
+    <string name="wikis_settings_source_deleted">Manba wiki o‘chirilgan.</string>
 </resources>

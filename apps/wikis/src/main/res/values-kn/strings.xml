@@ -324,4 +324,5 @@
         <item quantity="one">ಮೊದಲ %1$s ಕಾಮೆಂಟ್ ತೋರಿಸಲಾಗುತ್ತಿದೆ.</item>
         <item quantity="other">ಮೊದಲ %1$s ಕಾಮೆಂಟ್‌ಗಳನ್ನು ತೋರಿಸಲಾಗುತ್ತಿದೆ.</item>
     </plurals>
+    <string name="wikis_settings_source_deleted">ಮೂಲ ವಿಕಿಯನ್ನು ಅಳಿಸಲಾಗಿದೆ.</string>
 </resources>

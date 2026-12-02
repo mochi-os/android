@@ -324,4 +324,5 @@
         <item quantity="one">ნაჩვენებია პირველი %1$s კომენტარი.</item>
         <item quantity="other">ნაჩვენებია პირველი %1$s კომენტარი.</item>
     </plurals>
+    <string name="wikis_settings_source_deleted">წყარო ვიკი წაიშალა.</string>
 </resources>

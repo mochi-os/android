@@ -321,4 +321,5 @@
     <plurals name="wikis_comments_truncated">
         <item quantity="other">Đang hiển thị %1$s bình luận đầu tiên.</item>
     </plurals>
+    <string name="wikis_settings_source_deleted">Wiki nguồn đã bị xóa.</string>
 </resources>

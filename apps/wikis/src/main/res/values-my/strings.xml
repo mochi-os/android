@@ -314,4 +314,5 @@
     <plurals name="wikis_comments_truncated">
         <item quantity="other">ပထမ %1$s မှတ်ချက်ကို ပြသနေသည်။</item>
     </plurals>
+    <string name="wikis_settings_source_deleted">မူရင်း wiki ကို ဖျက်ပြီးပါပြီ။</string>
 </resources>

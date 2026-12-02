@@ -324,4 +324,5 @@
         <item quantity="one">نمایش %1$s دیدگاه نخست.</item>
         <item quantity="other">نمایش %1$s دیدگاه نخست.</item>
     </plurals>
+    <string name="wikis_settings_source_deleted">ویکی منبع حذف شده است.</string>
 </resources>

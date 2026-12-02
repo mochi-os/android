@@ -11,6 +11,9 @@ data class WikiInfo(
     val home: String = "",
     val fingerprint: String? = null,
     val source: String? = null,
+    /** 1 on a copy whose source wiki has been deleted: its pages stay to read
+     *  and there is nothing left to sync from. */
+    val gone: Int = 0,
     /** Pages the wiki holds, and when one of them last changed. Both are 0 on
      *  a response that doesn't carry them, which the card reads as "say nothing
      *  about the time". */

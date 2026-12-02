@@ -190,4 +190,6 @@
         <item quantity="one">Az üzenet %1$s karakterrel hosszabb a megengedettnél</item>
         <item quantity="other">Az üzenet %1$s karakterrel hosszabb a megengedettnél</item>
     </plurals>
+    <string name="chat_message_gap">Néhány üzenetet nem sikerült fogadni</string>
+    <string name="chat_message_gap_named">%1$s néhány üzenetét nem sikerült fogadni</string>
 </resources>

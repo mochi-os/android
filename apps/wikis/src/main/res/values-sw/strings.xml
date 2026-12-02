@@ -321,4 +321,5 @@
         <item quantity="one">Inaonyesha maoni %1$s ya kwanza.</item>
         <item quantity="other">Inaonyesha maoni %1$s ya kwanza.</item>
     </plurals>
+    <string name="wikis_settings_source_deleted">Wiki chanzo imefutwa.</string>
 </resources>

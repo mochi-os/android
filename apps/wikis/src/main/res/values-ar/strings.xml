@@ -364,4 +364,5 @@
         <item quantity="many">عرض أول %1$s تعليقًا.</item>
         <item quantity="other">عرض أول %1$s تعليق.</item>
     </plurals>
+    <string name="wikis_settings_source_deleted">تم حذف الـ wiki المصدر.</string>
 </resources>

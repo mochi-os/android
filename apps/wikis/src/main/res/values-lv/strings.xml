@@ -334,4 +334,5 @@
         <item quantity="one">Tiek rādīts pirmais %1$s komentārs.</item>
         <item quantity="other">Tiek rādīti pirmie %1$s komentāri.</item>
     </plurals>
+    <string name="wikis_settings_source_deleted">Avota wiki ir izdzēsts.</string>
 </resources>

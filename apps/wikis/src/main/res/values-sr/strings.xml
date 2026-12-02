@@ -334,4 +334,5 @@
         <item quantity="few">Приказују се прва %1$s коментара.</item>
         <item quantity="other">Приказује се првих %1$s коментара.</item>
     </plurals>
+    <string name="wikis_settings_source_deleted">Изворни вики је обрисан.</string>
 </resources>

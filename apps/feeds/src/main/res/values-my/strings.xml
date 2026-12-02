@@ -214,7 +214,7 @@
         <item quantity="other">မှတ်ချက် %1$s ခု ထပ်ကြည့်ရန်</item>
     </plurals>
     <plurals name="feeds_memory_years_ago_today">
-        <item quantity="other">ယနေ့ %1$s နှစ်အကြာ</item>
+        <item quantity="other">လွန်ခဲ့သော %1$s နှစ်က ယနေ့</item>
     </plurals>
     <string name="feeds_block">ပိတ်ဆို့မည်</string>
     <string name="feeds_removed_from_feed">သင်ကို ဤဖိဒ်မှ ဖယ်ရှားလိုက်ပါပြီ</string>

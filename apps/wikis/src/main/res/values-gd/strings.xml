@@ -344,4 +344,5 @@
         <item quantity="few">A\' sealltainn a\' chiad %1$s beachdan.</item>
         <item quantity="other">A\' sealltainn a\' chiad %1$s beachd.</item>
     </plurals>
+    <string name="wikis_settings_source_deleted">Chaidh an uicipeid tùsail a sguabadh às.</string>
 </resources>

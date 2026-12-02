@@ -190,4 +190,6 @@
         <item quantity="one">შეტყობინება ლიმიტს %1$s სიმბოლოთი აღემატება</item>
         <item quantity="other">შეტყობინება ლიმიტს %1$s სიმბოლოთი აღემატება</item>
     </plurals>
+    <string name="chat_message_gap">ზოგიერთი შეტყობინების მიღება ვერ მოხერხდა</string>
+    <string name="chat_message_gap_named">%1$s-ისგან ზოგიერთი შეტყობინების მიღება ვერ მოხერხდა</string>
 </resources>

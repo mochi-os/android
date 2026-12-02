@@ -65,6 +65,17 @@ data class ChatReceipt(
     val displayed: Long = 0,
 )
 
+/**
+ * Where messages a member sent could not be received: lost on the way and not
+ * to be had from them again, found at [created]. [name] is empty once the
+ * member has left.
+ */
+data class ChatGap(
+    val member: String = "",
+    val name: String = "",
+    val created: Long = 0,
+)
+
 /** Whether another member is online, as they share it, and when they were last seen. */
 data class ChatPresence(
     val member: String = "",

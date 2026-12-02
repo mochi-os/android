@@ -324,4 +324,5 @@
         <item quantity="one">Показва се първият %1$s коментар.</item>
         <item quantity="other">Показват се първите %1$s коментара.</item>
     </plurals>
+    <string name="wikis_settings_source_deleted">Изходното уики е изтрито.</string>
 </resources>

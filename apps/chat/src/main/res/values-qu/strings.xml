@@ -189,4 +189,6 @@
     <plurals name="chat_message_too_long">
         <item quantity="other">Willakuyqa %1$s qillqawan nisyu sunim</item>
     </plurals>
+    <string name="chat_message_gap">Wakin willakuykunataqa mana chaskiyta atikurqanchu</string>
+    <string name="chat_message_gap_named">%1$spa wakin willakuyninkunataqa mana chaskiyta atikurqanchu</string>
 </resources>

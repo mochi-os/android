@@ -206,4 +206,6 @@
         <item quantity="many">الرسالة أطول من الحد بمقدار %1$s حرفًا</item>
         <item quantity="other">الرسالة أطول من الحد بمقدار %1$s حرف</item>
     </plurals>
+    <string name="chat_message_gap">تعذّر استلام بعض الرسائل</string>
+    <string name="chat_message_gap_named">تعذّر استلام بعض الرسائل من %1$s</string>
 </resources>

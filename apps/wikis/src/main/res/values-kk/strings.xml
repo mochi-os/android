@@ -324,4 +324,5 @@
         <item quantity="one">Алғашқы %1$s пікір көрсетілуде.</item>
         <item quantity="other">Алғашқы %1$s пікір көрсетілуде.</item>
     </plurals>
+    <string name="wikis_settings_source_deleted">Бастапқы wiki жойылды.</string>
 </resources>

@@ -220,7 +220,7 @@
         <item quantity="other">Yaadota %1$s dabalataa ilaali</item>
     </plurals>
     <plurals name="feeds_memory_years_ago_today">
-        <item quantity="one">har %1$s dura har’a</item>
+        <item quantity="one">waggaa %1$s dura har’a</item>
         <item quantity="other">waggaa %1$s dura har’a</item>
     </plurals>
     <string name="feeds_block">Ugguri</string>

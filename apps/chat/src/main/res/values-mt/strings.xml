@@ -203,4 +203,6 @@
         <item quantity="many">Il-messaġġ għandu %1$s-il karattru żejjed</item>
         <item quantity="other">Il-messaġġ għandu %1$s karattru żejjed</item>
     </plurals>
+    <string name="chat_message_gap">Xi messaġġi ma setgħux jiġu riċevuti</string>
+    <string name="chat_message_gap_named">Xi messaġġi minn %1$s ma setgħux jiġu riċevuti</string>
 </resources>

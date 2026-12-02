@@ -186,4 +186,6 @@
     <plurals name="chat_message_too_long">
         <item quantity="other">Mesaj la gen %1$s karaktè twòp</item>
     </plurals>
+    <string name="chat_message_gap">Gen kèk mesaj ki pa t ka resevwa</string>
+    <string name="chat_message_gap_named">Gen kèk mesaj %1$s ki pa t ka resevwa</string>
 </resources>

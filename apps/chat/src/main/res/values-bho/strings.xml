@@ -190,4 +190,6 @@
         <item quantity="one">संदेस सीमा से %1$s अक्षर लंबा बा</item>
         <item quantity="other">संदेस सीमा से %1$s अक्षर लंबा बा</item>
     </plurals>
+    <string name="chat_message_gap">कुछ संदेश ना मिल पावल</string>
+    <string name="chat_message_gap_named">%1$s के कुछ संदेश ना मिल पावल</string>
 </resources>

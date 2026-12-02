@@ -191,4 +191,6 @@
         <item quantity="one">सन्देश %1$s वर्णले बढी लामो छ</item>
         <item quantity="other">सन्देश %1$s वर्णले बढी लामो छ</item>
     </plurals>
+    <string name="chat_message_gap">केही सन्देशहरू प्राप्त गर्न सकिएन</string>
+    <string name="chat_message_gap_named">%1$s का केही सन्देशहरू प्राप्त गर्न सकिएन</string>
 </resources>

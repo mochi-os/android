@@ -199,4 +199,6 @@
         <item quantity="many">Повідомлення довше допустимого на %1$s символів</item>
         <item quantity="other">Повідомлення довше допустимого на %1$s символу</item>
     </plurals>
+    <string name="chat_message_gap">Деякі повідомлення не вдалося отримати</string>
+    <string name="chat_message_gap_named">Деякі повідомлення від %1$s не вдалося отримати</string>
 </resources>

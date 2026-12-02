@@ -344,4 +344,5 @@
         <item quantity="many">Wyświetlanych jest pierwszych %1$s komentarzy.</item>
         <item quantity="other">Wyświetlanych jest pierwszych %1$s komentarzy.</item>
     </plurals>
+    <string name="wikis_settings_source_deleted">Źródłowe wiki zostało usunięte.</string>
 </resources>

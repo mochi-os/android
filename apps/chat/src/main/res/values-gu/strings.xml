@@ -190,4 +190,6 @@
         <item quantity="one">સંદેશ મર્યાદા કરતાં %1$s અક્ષર લાંબો છે</item>
         <item quantity="other">સંદેશ મર્યાદા કરતાં %1$s અક્ષરો લાંબો છે</item>
     </plurals>
+    <string name="chat_message_gap">કેટલાક સંદેશા પ્રાપ્ત થઈ શક્યા નથી</string>
+    <string name="chat_message_gap_named">%1$s ના કેટલાક સંદેશા પ્રાપ્ત થઈ શક્યા નથી</string>
 </resources>

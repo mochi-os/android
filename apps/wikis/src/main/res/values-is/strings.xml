@@ -324,4 +324,5 @@
         <item quantity="one">Sýnir fyrstu %1$s athugasemd.</item>
         <item quantity="other">Sýnir fyrstu %1$s athugasemdir.</item>
     </plurals>
+    <string name="wikis_settings_source_deleted">Upprunawiki hefur verið eytt.</string>
 </resources>

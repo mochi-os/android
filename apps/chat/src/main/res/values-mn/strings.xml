@@ -190,4 +190,6 @@
         <item quantity="one">Мессеж %1$s тэмдэгтээр хэт урт байна</item>
         <item quantity="other">Мессеж %1$s тэмдэгтээр хэт урт байна</item>
     </plurals>
+    <string name="chat_message_gap">Зарим мессежийг хүлээн авч чадсангүй</string>
+    <string name="chat_message_gap_named">%1$s-ийн зарим мессежийг хүлээн авч чадсангүй</string>
 </resources>

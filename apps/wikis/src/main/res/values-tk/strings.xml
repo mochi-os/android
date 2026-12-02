@@ -324,4 +324,5 @@
         <item quantity="one">Ilkinji %1$s teswir görkezilýär.</item>
         <item quantity="other">Ilkinji %1$s teswir görkezilýär.</item>
     </plurals>
+    <string name="wikis_settings_source_deleted">Çeşme wiki pozuldy.</string>
 </resources>

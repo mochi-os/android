@@ -324,4 +324,5 @@
         <item quantity="one">ווײַזט דעם ערשטן %1$s קאָמענטאַר.</item>
         <item quantity="other">ווײַזט די ערשטע %1$s קאָמענטאַרן.</item>
     </plurals>
+    <string name="wikis_settings_source_deleted">דער מקור־וויקי איז אויסגעמעקט געוואָרן.</string>
 </resources>

@@ -321,4 +321,5 @@
     <plurals name="wikis_comments_truncated">
         <item quantity="other">กำลังแสดงความคิดเห็น %1$s รายการแรก</item>
     </plurals>
+    <string name="wikis_settings_source_deleted">วิกิต้นทางถูกลบแล้ว</string>
 </resources>

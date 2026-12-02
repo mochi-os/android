@@ -190,4 +190,6 @@
         <item quantity="one">বার্তাটি সীমার চেয়ে %1$s অক্ষর বেশি দীর্ঘ</item>
         <item quantity="other">বার্তাটি সীমার চেয়ে %1$s অক্ষর বেশি দীর্ঘ</item>
     </plurals>
+    <string name="chat_message_gap">কিছু বার্তা পাওয়া যায়নি</string>
+    <string name="chat_message_gap_named">%1$s-এর কিছু বার্তা পাওয়া যায়নি</string>
 </resources>

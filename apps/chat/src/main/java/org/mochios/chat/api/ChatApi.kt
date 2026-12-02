@@ -11,6 +11,7 @@ import org.mochios.android.api.Slow
 import org.mochios.android.api.ApiResponse
 import org.mochios.chat.model.Chat
 import org.mochios.chat.model.ChatAccount
+import org.mochios.chat.model.ChatGap
 import org.mochios.chat.model.ChatMember
 import org.mochios.chat.model.ChatMessage
 import org.mochios.chat.model.ChatPreferences
@@ -54,6 +55,8 @@ data class MessageListResponse(
     val cursor: String? = null,
     /** Each member's delivered and displayed watermarks. */
     val receipts: List<ChatReceipt> = emptyList(),
+    /** Where messages members sent could not be received, found in the times this page covers. */
+    val gaps: List<ChatGap> = emptyList(),
 )
 
 data class SendMessageResponse(

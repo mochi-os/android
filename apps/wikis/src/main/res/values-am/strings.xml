@@ -324,4 +324,5 @@
         <item quantity="one">የመጀመሪያውን %1$s አስተያየት በማሳየት ላይ።</item>
         <item quantity="other">የመጀመሪያዎቹን %1$s አስተያየቶች በማሳየት ላይ።</item>
     </plurals>
+    <string name="wikis_settings_source_deleted">የምንጩ ዊኪ ተሰርዟል።</string>
 </resources>

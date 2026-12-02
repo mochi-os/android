@@ -198,4 +198,6 @@
         <item quantity="many">Паведамленне даўжэйшае за ліміт на %1$s сімвалаў</item>
         <item quantity="other">Паведамленне даўжэйшае за ліміт на %1$s сімвала</item>
     </plurals>
+    <string name="chat_message_gap">Некаторыя паведамленні не ўдалося атрымаць</string>
+    <string name="chat_message_gap_named">Некаторыя паведамленні ад %1$s не ўдалося атрымаць</string>
 </resources>

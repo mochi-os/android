@@ -324,4 +324,5 @@
         <item quantity="one">پهرين %1$s تبصرو ڏيکاريو پيو وڃي.</item>
         <item quantity="other">پهريان %1$s تبصرا ڏيکاريا پيا وڃن.</item>
     </plurals>
+    <string name="wikis_settings_source_deleted">ماخذ وڪي ختم ڪئي وئي آهي.</string>
 </resources>

@@ -190,4 +190,6 @@
         <item quantity="one">Билдирүү %1$s белгиге ашып кетти</item>
         <item quantity="other">Билдирүү %1$s белгиге ашып кетти</item>
     </plurals>
+    <string name="chat_message_gap">Айрым билдирүүлөрдү алуу мүмкүн болгон жок</string>
+    <string name="chat_message_gap_named">%1$s жөнөткөн айрым билдирүүлөрдү алуу мүмкүн болгон жок</string>
 </resources>

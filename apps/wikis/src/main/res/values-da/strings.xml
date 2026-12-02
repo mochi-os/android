@@ -324,4 +324,5 @@
         <item quantity="one">Viser den første %1$s kommentar.</item>
         <item quantity="other">Viser de første %1$s kommentarer.</item>
     </plurals>
+    <string name="wikis_settings_source_deleted">Kildewikien er blevet slettet.</string>
 </resources>

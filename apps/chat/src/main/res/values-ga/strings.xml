@@ -202,4 +202,6 @@
         <item quantity="many">Tá an teachtaireacht %1$s carachtar rófhada</item>
         <item quantity="other">Tá an teachtaireacht %1$s carachtar rófhada</item>
     </plurals>
+    <string name="chat_message_gap">Níorbh fhéidir roinnt teachtaireachtaí a fháil</string>
+    <string name="chat_message_gap_named">Níorbh fhéidir roinnt teachtaireachtaí ó %1$s a fháil</string>
 </resources>

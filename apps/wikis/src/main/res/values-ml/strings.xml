@@ -324,4 +324,5 @@
         <item quantity="one">ആദ്യത്തെ %1$s അഭിപ്രായം കാണിക്കുന്നു.</item>
         <item quantity="other">ആദ്യത്തെ %1$s അഭിപ്രായങ്ങൾ കാണിക്കുന്നു.</item>
     </plurals>
+    <string name="wikis_settings_source_deleted">ഉറവിട വിക്കി ഇല്ലാതാക്കി.</string>
 </resources>

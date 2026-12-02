@@ -190,4 +190,6 @@
         <item quantity="one">Peyam %1$s tîp ji sînorê dirêjtir e</item>
         <item quantity="other">Peyam %1$s tîp ji sînorê dirêjtir e</item>
     </plurals>
+    <string name="chat_message_gap">Hin peyam nehatin wergirtin</string>
+    <string name="chat_message_gap_named">Hin peyamên %1$s nehatin wergirtin</string>
 </resources>

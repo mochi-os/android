@@ -190,4 +190,6 @@
         <item quantity="one">Sõnum on %1$s märgi võrra liiga pikk</item>
         <item quantity="other">Sõnum on %1$s märgi võrra liiga pikk</item>
     </plurals>
+    <string name="chat_message_gap">Mõnda sõnumit ei õnnestunud vastu võtta</string>
+    <string name="chat_message_gap_named">Mõnda sõnumit kasutajalt %1$s ei õnnestunud vastu võtta</string>
 </resources>

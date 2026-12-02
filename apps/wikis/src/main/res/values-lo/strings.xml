@@ -314,4 +314,5 @@
     <plurals name="wikis_comments_truncated">
         <item quantity="other">ກຳລັງສະແດງ %1$s ຄຳເຫັນທຳອິດ.</item>
     </plurals>
+    <string name="wikis_settings_source_deleted">ວິກິຕົ້ນທາງຖືກລຶບແລ້ວ.</string>
 </resources>

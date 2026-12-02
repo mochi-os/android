@@ -334,4 +334,5 @@
         <item quantity="few">Prikazuju se prva %1$s komentara.</item>
         <item quantity="other">Prikazuje se prvih %1$s komentara.</item>
     </plurals>
+    <string name="wikis_settings_source_deleted">Izvorni wiki je izbrisan.</string>
 </resources>

@@ -190,4 +190,6 @@
         <item quantity="one">Die boodskap is %1$s karakter te lank</item>
         <item quantity="other">Die boodskap is %1$s karakters te lank</item>
     </plurals>
+    <string name="chat_message_gap">Sommige boodskappe kon nie ontvang word nie</string>
+    <string name="chat_message_gap_named">Sommige boodskappe van %1$s kon nie ontvang word nie</string>
 </resources>

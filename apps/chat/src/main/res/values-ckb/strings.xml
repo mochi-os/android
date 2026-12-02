@@ -190,4 +190,6 @@
         <item quantity="one">نامەکە %1$s پیت لە سنوور درێژترە</item>
         <item quantity="other">نامەکە %1$s پیت لە سنوور درێژترە</item>
     </plurals>
+    <string name="chat_message_gap">هەندێک پەیام وەرنەگیران</string>
+    <string name="chat_message_gap_named">هەندێک پەیامی %1$s وەرنەگیران</string>
 </resources>

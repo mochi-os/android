@@ -190,4 +190,6 @@
         <item quantity="one">መልዕክቱ ከገደቡ በ%1$s ቁምፊ ይረዝማል</item>
         <item quantity="other">መልዕክቱ ከገደቡ በ%1$s ቁምፊዎች ይረዝማል</item>
     </plurals>
+    <string name="chat_message_gap">አንዳንድ መልዕክቶች ሊደርሱ አልቻሉም</string>
+    <string name="chat_message_gap_named">ከ%1$s የተላኩ አንዳንድ መልዕክቶች ሊደርሱ አልቻሉም</string>
 </resources>

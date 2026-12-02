@@ -194,4 +194,6 @@
         <item quantity="one">Ziņa ir par %1$s rakstzīmi par garu</item>
         <item quantity="other">Ziņa ir par %1$s rakstzīmēm par garu</item>
     </plurals>
+    <string name="chat_message_gap">Dažus ziņojumus neizdevās saņemt</string>
+    <string name="chat_message_gap_named">Dažus ziņojumus no %1$s neizdevās saņemt</string>
 </resources>

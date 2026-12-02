@@ -324,4 +324,5 @@
         <item quantity="one">Ipinapakita ang unang %1$s komento.</item>
         <item quantity="other">Ipinapakita ang unang %1$s komento.</item>
     </plurals>
+    <string name="wikis_settings_source_deleted">Nabura na ang pinagmulang wiki.</string>
 </resources>

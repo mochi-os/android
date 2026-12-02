@@ -321,4 +321,5 @@
     <plurals name="wikis_comments_truncated">
         <item quantity="other">正在顯示前 %1$s 則留言。</item>
     </plurals>
+    <string name="wikis_settings_source_deleted">來源 Wiki 已被刪除。</string>
 </resources>

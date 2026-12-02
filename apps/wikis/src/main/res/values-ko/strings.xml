@@ -321,4 +321,5 @@
     <plurals name="wikis_comments_truncated">
         <item quantity="other">처음 %1$s 개의 댓글을 표시하고 있습니다.</item>
     </plurals>
+    <string name="wikis_settings_source_deleted">원본 위키가 삭제되었어요.</string>
 </resources>

@@ -190,4 +190,6 @@
         <item quantity="one">Пораката е подолга за %1$s знак</item>
         <item quantity="other">Пораката е подолга за %1$s знаци</item>
     </plurals>
+    <string name="chat_message_gap">Некои пораки не можеа да се примат</string>
+    <string name="chat_message_gap_named">Некои пораки од %1$s не можеа да се примат</string>
 </resources>

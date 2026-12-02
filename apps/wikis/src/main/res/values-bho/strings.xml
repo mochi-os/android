@@ -324,4 +324,5 @@
         <item quantity="one">पहिल %1$s टिप्पणी देखावल जा रहल बा।</item>
         <item quantity="other">पहिल %1$s टिप्पणी देखावल जा रहल बाड़ी सन।</item>
     </plurals>
+    <string name="wikis_settings_source_deleted">स्रोत विकी मिटा दिहल गइल बा।</string>
 </resources>

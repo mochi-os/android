@@ -188,4 +188,6 @@
     <plurals name="chat_message_too_long">
         <item quantity="other">Yatiyawix %1$s qillqanakampi sinti jach\'awa</item>
     </plurals>
+    <string name="chat_message_gap">Yaqhip mensajenakax janiw katuqañjamäkänti</string>
+    <string name="chat_message_gap_named">%1$s ukan yaqhip mensajenakapax janiw katuqañjamäkänti</string>
 </resources>

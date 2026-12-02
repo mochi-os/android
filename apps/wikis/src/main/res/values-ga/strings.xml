@@ -354,4 +354,5 @@
         <item quantity="many">Ag taispeáint an chéad %1$s nóta tráchta.</item>
         <item quantity="other">Ag taispeáint an chéad %1$s nóta tráchta.</item>
     </plurals>
+    <string name="wikis_settings_source_deleted">Scriosadh an vicí foinse.</string>
 </resources>

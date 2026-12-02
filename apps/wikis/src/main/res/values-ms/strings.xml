@@ -318,4 +318,5 @@
     <plurals name="wikis_comments_truncated">
         <item quantity="other">Memaparkan %1$s komen pertama.</item>
     </plurals>
+    <string name="wikis_settings_source_deleted">Wiki sumber telah dipadam.</string>
 </resources>

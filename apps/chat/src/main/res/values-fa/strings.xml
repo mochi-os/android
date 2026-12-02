@@ -190,4 +190,6 @@
         <item quantity="one">پیام %1$s نویسه از حد مجاز طولانی‌تر است</item>
         <item quantity="other">پیام %1$s نویسه از حد مجاز طولانی‌تر است</item>
     </plurals>
+    <string name="chat_message_gap">برخی پیام‌ها دریافت نشدند</string>
+    <string name="chat_message_gap_named">برخی پیام‌های %1$s دریافت نشدند</string>
 </resources>

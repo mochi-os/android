@@ -186,4 +186,6 @@
     <plurals name="chat_message_too_long">
         <item quantity="other">Pesen kedawan %1$s karakter</item>
     </plurals>
+    <string name="chat_message_gap">Sawetara pesen ora bisa ditampa</string>
+    <string name="chat_message_gap_named">Sawetara pesen saka %1$s ora bisa ditampa</string>
 </resources>

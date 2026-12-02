@@ -324,4 +324,5 @@
         <item quantity="one">પ્રથમ %1$s ટિપ્પણી બતાવી રહ્યા છીએ.</item>
         <item quantity="other">પ્રથમ %1$s ટિપ્પણીઓ બતાવી રહ્યા છીએ.</item>
     </plurals>
+    <string name="wikis_settings_source_deleted">સ્રોત વિકિ કાઢી નાખવામાં આવી છે.</string>
 </resources>

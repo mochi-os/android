@@ -194,4 +194,6 @@
         <item quantity="few">Zpráva je o %1$s znaky příliš dlouhá</item>
         <item quantity="other">Zpráva je o %1$s znaků příliš dlouhá</item>
     </plurals>
+    <string name="chat_message_gap">Některé zprávy nebylo možné přijmout</string>
+    <string name="chat_message_gap_named">Některé zprávy od %1$s nebylo možné přijmout</string>
 </resources>

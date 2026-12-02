@@ -207,4 +207,6 @@
         <item quantity="many">Mae\'r neges %1$s nod yn rhy hir</item>
         <item quantity="other">Mae\'r neges %1$s nod yn rhy hir</item>
     </plurals>
+    <string name="chat_message_gap">Nid oedd modd derbyn rhai negeseuon</string>
+    <string name="chat_message_gap_named">Nid oedd modd derbyn rhai negeseuon gan %1$s</string>
 </resources>

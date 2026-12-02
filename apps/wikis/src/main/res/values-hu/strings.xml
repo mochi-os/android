@@ -324,4 +324,5 @@
         <item quantity="one">Az első %1$s hozzászólás látható.</item>
         <item quantity="other">Az első %1$s hozzászólás látható.</item>
     </plurals>
+    <string name="wikis_settings_source_deleted">A forráswikit törölték.</string>
 </resources>

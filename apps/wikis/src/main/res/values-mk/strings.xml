@@ -321,4 +321,5 @@
         <item quantity="one">Се прикажува првиот %1$s коментар.</item>
         <item quantity="other">Се прикажуваат првите %1$s коментари.</item>
     </plurals>
+    <string name="wikis_settings_source_deleted">Изворната wiki е избришана.</string>
 </resources>

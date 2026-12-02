@@ -191,4 +191,6 @@
         <item quantity="one">Habar %1$s nyşan artyk uzyn</item>
         <item quantity="other">Habar %1$s nyşan artyk uzyn</item>
     </plurals>
+    <string name="chat_message_gap">Käbir habarlary kabul edip bolmady</string>
+    <string name="chat_message_gap_named">%1$s iberen käbir habarlary kabul edip bolmady</string>
 </resources>

@@ -198,4 +198,6 @@
         <item quantity="few">Tha an teachdaireachd %1$s caractaran ro fhada</item>
         <item quantity="other">Tha an teachdaireachd %1$s caractar ro fhada</item>
     </plurals>
+    <string name="chat_message_gap">Cha b\' urrainn dhuinn cuid de na teachdaireachdan fhaighinn</string>
+    <string name="chat_message_gap_named">Cha b\' urrainn dhuinn cuid de na teachdaireachdan o %1$s fhaighinn</string>
 </resources>

@@ -191,4 +191,6 @@
         <item quantity="one">ਸੁਨੇਹਾ %1$s ਅੱਖਰ ਜ਼ਿਆਦਾ ਲੰਮਾ ਹੈ</item>
         <item quantity="other">ਸੁਨੇਹਾ %1$s ਅੱਖਰ ਜ਼ਿਆਦਾ ਲੰਮਾ ਹੈ</item>
     </plurals>
+    <string name="chat_message_gap">ਕੁਝ ਸੁਨੇਹੇ ਪ੍ਰਾਪਤ ਨਹੀਂ ਹੋ ਸਕੇ</string>
+    <string name="chat_message_gap_named">%1$s ਦੇ ਕੁਝ ਸੁਨੇਹੇ ਪ੍ਰਾਪਤ ਨਹੀਂ ਹੋ ਸਕੇ</string>
 </resources>

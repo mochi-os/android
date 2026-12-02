@@ -344,4 +344,5 @@
         <item quantity="many">Показано перші %1$s коментарів.</item>
         <item quantity="other">Показано перші %1$s коментаря.</item>
     </plurals>
+    <string name="wikis_settings_source_deleted">Вихідну вікі видалено.</string>
 </resources>

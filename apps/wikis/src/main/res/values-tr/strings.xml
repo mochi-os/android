@@ -324,4 +324,5 @@
         <item quantity="one">İlk %1$s yorum gösteriliyor.</item>
         <item quantity="other">İlk %1$s yorum gösteriliyor.</item>
     </plurals>
+    <string name="wikis_settings_source_deleted">Kaynak wiki silindi.</string>
 </resources>

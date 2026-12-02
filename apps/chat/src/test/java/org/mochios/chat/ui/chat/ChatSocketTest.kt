@@ -118,7 +118,7 @@ class ChatSocketTest {
                                  "answers": [{"id": "r1", "chat": "c1", "member": "b1", "name": "Bea", "body": "First reply", "created": 150, "thread": "m2"}],
                                  "attachments": [{"id": "f1", "name": "a.png", "size": 3, "type": "image/png"}],
                                  "reactions": {"love": 2}, "reaction": "love"}
-                            ], "more": false}""",
+                            ], "more": false, "gaps": [{"member": "b1", "name": "Bea", "created": 150}]}""",
                         )
                     }
                     path == "/chat/c1/-/read" -> {
@@ -237,6 +237,29 @@ class ChatSocketTest {
         assertEquals("Quoted", added.quote?.text)
         assertEquals("absent and 0 are both unencrypted", 0, added.encrypted)
         assertEquals("the echo kept the held row", "f1", model.message("m2")?.attachments?.single()?.id)
+        assertEquals("no fetch", fetched, timeline.get())
+    }
+
+    @Test
+    fun `a gap from the page and from the socket is held once each, in time order`() {
+        val model = open()
+        val fetched = timeline.get()
+        assertEquals("the page's", listOf("b1" to 150L), model.uiState.value.gaps.map { gap -> gap.member to gap.created })
+        send("""{"event": "gap", "member": "c1", "name": "Cy", "created": 250}""")
+        until { model.uiState.value.gaps.size == 2 }
+        // The same gap again, and frames naming no member or no time: none is added.
+        send("""{"event": "gap", "member": "c1", "name": "Cy", "created": 250}""")
+        send("""{"event": "gap", "member": "", "name": "Cy", "created": 260}""")
+        send("""{"event": "gap", "member": "d1", "name": "Di"}""")
+        send("""{"event": "gap", "member": "a1", "name": "Al", "created": 120}""")
+        until { model.uiState.value.gaps.size == 3 }
+        settle()
+        assertEquals(
+            listOf("a1" to 120L, "b1" to 150L, "c1" to 250L),
+            model.uiState.value.gaps.map { gap -> gap.member to gap.created },
+        )
+        assertEquals("Cy", model.uiState.value.gaps.last().name)
+        assertTrue("no message row", model.uiState.value.messages.none { message -> message.member == "c1" })
         assertEquals("no fetch", fetched, timeline.get())
     }
 

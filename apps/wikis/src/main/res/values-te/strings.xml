@@ -324,4 +324,5 @@
         <item quantity="one">మొదటి %1$s వ్యాఖ్య చూపబడుతోంది.</item>
         <item quantity="other">మొదటి %1$s వ్యాఖ్యలు చూపబడుతున్నాయి.</item>
     </plurals>
+    <string name="wikis_settings_source_deleted">మూల wiki తొలగించబడింది.</string>
 </resources>

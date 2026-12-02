@@ -72,4 +72,5 @@
     </plurals>
     <string name="wikis_attachments_upload_limits">Las cargas grandes pueden estar limitadas por la configuración de tu servidor o proxy.</string>
     <string name="wikis_rss_copied_new">Nueva URL de RSS copiada al portapapeles</string>
+    <string name="wikis_settings_source_deleted">La wiki fuente se eliminó.</string>
 </resources>

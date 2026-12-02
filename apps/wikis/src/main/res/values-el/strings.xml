@@ -324,4 +324,5 @@
         <item quantity="one">Εμφανίζεται το πρώτο %1$s σχόλιο.</item>
         <item quantity="other">Εμφανίζονται τα πρώτα %1$s σχόλια.</item>
     </plurals>
+    <string name="wikis_settings_source_deleted">Το wiki προέλευσης διαγράφηκε.</string>
 </resources>

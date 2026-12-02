@@ -190,4 +190,6 @@
         <item quantity="one">संदेश सीमा से %1$s वर्ण लंबा है</item>
         <item quantity="other">संदेश सीमा से %1$s वर्ण लंबा है</item>
     </plurals>
+    <string name="chat_message_gap">कुछ संदेश प्राप्त नहीं हो सके</string>
+    <string name="chat_message_gap_named">%1$s के कुछ संदेश प्राप्त नहीं हो सके</string>
 </resources>

@@ -314,4 +314,5 @@
     <plurals name="wikis_comments_truncated">
         <item quantity="other">កំពុងបង្ហាញមតិយោបល់ %1$s ដំបូង។</item>
     </plurals>
+    <string name="wikis_settings_source_deleted">វិគីប្រភពត្រូវបានលុប។</string>
 </resources>

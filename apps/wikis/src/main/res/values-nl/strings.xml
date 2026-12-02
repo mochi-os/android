@@ -324,4 +324,5 @@
         <item quantity="one">De eerste %1$s reactie wordt getoond.</item>
         <item quantity="other">De eerste %1$s reacties worden getoond.</item>
     </plurals>
+    <string name="wikis_settings_source_deleted">De bronwiki is verwijderd.</string>
 </resources>

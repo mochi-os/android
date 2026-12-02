@@ -323,4 +323,5 @@
         <item quantity="one">Némbongkeun %1$s koméntar munggaran.</item>
         <item quantity="other">Némbongkeun %1$s koméntar munggaran.</item>
     </plurals>
+    <string name="wikis_settings_source_deleted">Wiki sumber geus dihapus.</string>
 </resources>

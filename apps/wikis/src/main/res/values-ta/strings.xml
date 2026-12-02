@@ -324,4 +324,5 @@
         <item quantity="one">முதல் %1$s கருத்து காட்டப்படுகிறது.</item>
         <item quantity="other">முதல் %1$s கருத்துகள் காட்டப்படுகின்றன.</item>
     </plurals>
+    <string name="wikis_settings_source_deleted">மூல wiki நீக்கப்பட்டது.</string>
 </resources>

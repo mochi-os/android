@@ -195,4 +195,6 @@
         <item quantity="few">Порука је предугачка за %1$s знака</item>
         <item quantity="other">Порука је предугачка за %1$s знакова</item>
     </plurals>
+    <string name="chat_message_gap">Неке поруке није било могуће примити</string>
+    <string name="chat_message_gap_named">Неке поруке од %1$s није било могуће примити</string>
 </resources>

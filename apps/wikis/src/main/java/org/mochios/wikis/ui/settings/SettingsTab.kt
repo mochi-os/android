@@ -125,6 +125,7 @@ fun SettingsTab(
         if (!source.isNullOrBlank()) {
             SubscriptionSection(
                 source = source,
+                gone = wikiInfo?.gone == 1,
                 isSyncing = state.isSyncing,
                 onSync = { viewModel.sync() },
             )
@@ -260,17 +261,23 @@ private fun IdentitySection(
 @Composable
 private fun SubscriptionSection(
     source: String,
+    gone: Boolean,
     isSyncing: Boolean,
     onSync: () -> Unit,
 ) {
+    // A copy whose source was deleted keeps its pages to read; the source
+    // would answer no sync, so none is offered.
     Section(
         title = stringResource(R.string.wikis_settings_section_subscription),
-        action = {
-            MochiOutlinedButton(
-                onClick = onSync,
-                enabled = !isSyncing,
-            ) {
-                Text(stringResource(R.string.wikis_settings_action_sync))
+        description = if (gone) stringResource(R.string.wikis_settings_source_deleted) else null,
+        action = if (gone) null else {
+            {
+                MochiOutlinedButton(
+                    onClick = onSync,
+                    enabled = !isSyncing,
+                ) {
+                    Text(stringResource(R.string.wikis_settings_action_sync))
+                }
             }
         },
     ) {

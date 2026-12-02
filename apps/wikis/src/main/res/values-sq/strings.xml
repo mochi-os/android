@@ -321,4 +321,5 @@
         <item quantity="one">Po shfaqet %1$s komenti i parë.</item>
         <item quantity="other">Po shfaqen %1$s komentet e para.</item>
     </plurals>
+    <string name="wikis_settings_source_deleted">Wiki-u burim është fshirë.</string>
 </resources>

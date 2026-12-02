@@ -157,6 +157,8 @@
     <string name="chat_seen_by">Seen by %1$s</string>
     <string name="chat_message_encrypted">Encrypted message</string>
     <string name="chat_message_earlier">Messages from before this account was added to Mochi are encrypted and can\'t be read here</string>
+    <string name="chat_message_gap">Some messages could not be received</string>
+    <string name="chat_message_gap_named">Some messages from %1$s could not be received</string>
     <string name="chat_message_excluded">Encrypted for other devices only</string>
     <string name="chat_message_changed">The sender\'s encryption key changed</string>
 

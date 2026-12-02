@@ -324,4 +324,5 @@
         <item quantity="one">Visar den första %1$s kommentaren.</item>
         <item quantity="other">Visar de första %1$s kommentarerna.</item>
     </plurals>
+    <string name="wikis_settings_source_deleted">Källwikin har raderats.</string>
 </resources>

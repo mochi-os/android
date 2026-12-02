@@ -194,4 +194,6 @@
         <item quantity="few">Poruka je predugačka za %1$s znaka</item>
         <item quantity="other">Poruka je predugačka za %1$s znakova</item>
     </plurals>
+    <string name="chat_message_gap">Neke poruke nije bilo moguće primiti</string>
+    <string name="chat_message_gap_named">Neke poruke od %1$s nije bilo moguće primiti</string>
 </resources>

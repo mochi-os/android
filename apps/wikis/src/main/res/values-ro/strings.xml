@@ -334,4 +334,5 @@
         <item quantity="few">Se afișează primele %1$s comentarii.</item>
         <item quantity="other">Se afișează primele %1$s de comentarii.</item>
     </plurals>
+    <string name="wikis_settings_source_deleted">Wiki-ul sursă a fost șters.</string>
 </resources>

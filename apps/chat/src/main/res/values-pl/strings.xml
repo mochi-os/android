@@ -199,4 +199,6 @@
         <item quantity="many">Wiadomość jest za długa o %1$s znaków</item>
         <item quantity="other">Wiadomość jest za długa o %1$s znaku</item>
     </plurals>
+    <string name="chat_message_gap">Nie udało się odebrać niektórych wiadomości</string>
+    <string name="chat_message_gap_named">Nie udało się odebrać niektórych wiadomości od %1$s</string>
 </resources>

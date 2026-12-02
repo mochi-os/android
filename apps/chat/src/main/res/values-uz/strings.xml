@@ -192,4 +192,6 @@
         <item quantity="one">Xabar %1$s belgiga uzun</item>
         <item quantity="other">Xabar %1$s belgiga uzun</item>
     </plurals>
+    <string name="chat_message_gap">Ayrim xabarlarni qabul qilib bo\'lmadi</string>
+    <string name="chat_message_gap_named">%1$s yuborgan ayrim xabarlarni qabul qilib bo\'lmadi</string>
 </resources>

@@ -321,4 +321,5 @@
         <item quantity="one">Lehen %1$s iruzkina erakusten.</item>
         <item quantity="other">Lehen %1$s iruzkinak erakusten.</item>
     </plurals>
+    <string name="wikis_settings_source_deleted">Jatorrizko wiki-a ezabatu egin da.</string>
 </resources>

@@ -186,4 +186,6 @@
     <plurals name="chat_message_too_long">
         <item quantity="other">消息超出 %1$s 个字符</item>
     </plurals>
+    <string name="chat_message_gap">部分消息无法接收</string>
+    <string name="chat_message_gap_named">来自 %1$s 的部分消息无法接收</string>
 </resources>

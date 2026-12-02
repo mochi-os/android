@@ -186,4 +186,6 @@
     <plurals name="chat_message_too_long">
         <item quantity="other">សារវែងលើស %1$s តួអក្សរ</item>
     </plurals>
+    <string name="chat_message_gap">សារមួយចំនួនមិនអាចទទួលបានទេ</string>
+    <string name="chat_message_gap_named">សារមួយចំនួនពី %1$s មិនអាចទទួលបានទេ</string>
 </resources>

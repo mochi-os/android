@@ -186,4 +186,6 @@
     <plurals name="chat_message_too_long">
         <item quantity="other">ຂໍ້ຄວາມຍາວເກີນ %1$s ຕົວອັກສອນ</item>
     </plurals>
+    <string name="chat_message_gap">ບໍ່ສາມາດຮັບຂໍ້ຄວາມບາງອັນໄດ້</string>
+    <string name="chat_message_gap_named">ບໍ່ສາມາດຮັບຂໍ້ຄວາມບາງອັນຈາກ %1$s ໄດ້</string>
 </resources>

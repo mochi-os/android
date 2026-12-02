@@ -190,4 +190,6 @@
         <item quantity="one">Skilaboðin eru %1$s staf of löng</item>
         <item quantity="other">Skilaboðin eru %1$s stöfum of löng</item>
     </plurals>
+    <string name="chat_message_gap">Ekki tókst að taka á móti sumum skilaboðum</string>
+    <string name="chat_message_gap_named">Ekki tókst að taka á móti sumum skilaboðum frá %1$s</string>
 </resources>

@@ -324,4 +324,5 @@
         <item quantity="one">Kuvatakse esimene %1$s kommentaar.</item>
         <item quantity="other">Kuvatakse esimesed %1$s kommentaari.</item>
     </plurals>
+    <string name="wikis_settings_source_deleted">Lähteviki on kustutatud.</string>
 </resources>

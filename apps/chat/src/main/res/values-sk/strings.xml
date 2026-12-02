@@ -195,4 +195,6 @@
         <item quantity="few">Správa je o %1$s znaky dlhšia</item>
         <item quantity="other">Správa je o %1$s znakov dlhšia</item>
     </plurals>
+    <string name="chat_message_gap">Niektoré správy sa nepodarilo prijať</string>
+    <string name="chat_message_gap_named">Niektoré správy od %1$s sa nepodarilo prijať</string>
 </resources>

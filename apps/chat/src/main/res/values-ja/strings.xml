@@ -186,4 +186,6 @@
     <plurals name="chat_message_too_long">
         <item quantity="other">メッセージが%1$s文字超過しています</item>
     </plurals>
+    <string name="chat_message_gap">一部のメッセージを受信できませんでした</string>
+    <string name="chat_message_gap_named">%1$s からの一部のメッセージを受信できませんでした</string>
 </resources>
