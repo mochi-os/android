@@ -5,7 +5,9 @@
 
 package org.mochios.android.ui.components
 
+import coil3.Extras
 import coil3.annotation.ExperimentalCoilApi
+import coil3.getExtra
 import coil3.network.CacheStrategy
 import coil3.network.NetworkHeaders
 import coil3.network.NetworkRequest
@@ -16,6 +18,7 @@ import okhttp3.Protocol
 import okhttp3.Request
 import okhttp3.Response
 import java.io.IOException
+import java.util.concurrent.ConcurrentHashMap
 
 /**
  * How the image loader treats what it holds on disk. Coil's default serves a
@@ -28,6 +31,10 @@ import java.io.IOException
  * and a 304 keeps the held bytes. An answer that names no lifetime is served
  * from the cache as before - attachment and variant addresses never change
  * their bytes.
+ *
+ * A load marked [HELD] asks for the held copy alone, to draw it at once
+ * whatever its age ([HeldImage]); one past its lifetime is noted [overdue], so
+ * the load that asks the server follows it.
  */
 @OptIn(ExperimentalCoilApi::class)
 class RevalidatingCacheStrategy(
@@ -39,17 +46,34 @@ class RevalidatingCacheStrategy(
         networkRequest: NetworkRequest,
         options: Options,
     ): CacheStrategy.ReadResult {
-        // Offline, the loader asks for the held copy alone; there is no server
-        // to ask again.
-        if (control(networkRequest.headers).cached) return CacheStrategy.ReadResult(cacheResponse)
+        val key = options.diskCacheKey ?: networkRequest.url
         val control = control(cacheResponse.headers)
         val lifetime = control.lifetime
+        // A copy its server has since refused (see write) is never current.
+        val refused = cacheResponse.code !in 200..299
         val fresh = when {
+            refused -> false
             control.revalidate -> false
             lifetime == null -> true
             else -> now() - cacheResponse.responseMillis < lifetime * 1000
         }
+        // Offline, or to draw it before the server is asked, the loader asks
+        // for the held copy alone; there is no server to ask again. A refused
+        // copy, served, fails the load. A copy served offline is taken as the
+        // current one, as before.
+        if (control(networkRequest.headers).cached) {
+            when {
+                refused -> Unit
+                !options.getExtra(HELD) -> overdue -= key
+                !fresh -> overdue += key
+            }
+            return CacheStrategy.ReadResult(cacheResponse)
+        }
         if (fresh) return CacheStrategy.ReadResult(cacheResponse)
+        // A refused copy is asked after afresh, without its validators: a
+        // failing server's stand-in 304 ([StaleIfError]) must not make it
+        // current again.
+        if (refused) return CacheStrategy.ReadResult(networkRequest)
         val headers = networkRequest.headers.newBuilder()
         cacheResponse.headers["ETag"]?.let { headers.set("If-None-Match", it) }
         cacheResponse.headers["Last-Modified"]?.let { headers.set("If-Modified-Since", it) }
@@ -62,6 +86,7 @@ class RevalidatingCacheStrategy(
         networkResponse: NetworkResponse,
         options: Options,
     ): CacheStrategy.WriteResult {
+        val key = options.diskCacheKey ?: networkRequest.url
         if (networkResponse.code == NOT_MODIFIED && cacheResponse != null) {
             // The held bytes stand: the held response, whose body reads them
             // from the cache, is written back with the new answer's headers
@@ -70,6 +95,7 @@ class RevalidatingCacheStrategy(
             // cache an empty image.
             val headers = cacheResponse.headers.newBuilder()
             for ((name, values) in networkResponse.headers.asMap()) headers.set(name, values)
+            overdue -= key
             return CacheStrategy.WriteResult(
                 cacheResponse.copy(
                     requestMillis = networkResponse.requestMillis,
@@ -80,13 +106,18 @@ class RevalidatingCacheStrategy(
         }
         // The loader writes an answer to the cache before it looks at its
         // status: kept, a refusal or a failure would stand in for the image
-        // until it was evicted. The held copy is written back as it was, still
-        // stale, so the next load asks again; refusing the write instead would
-        // leave the loader's open hold on the entry in place, and no later
-        // answer could be stored over it.
+        // until it was evicted. The held copy is written back, still stale, so
+        // the next load asks again; refusing the write instead would leave the
+        // loader's open hold on the entry in place, and no later answer could
+        // be stored over it. A refusal saying the image is gone or no longer
+        // the user's to see marks it refused: it is not drawn before the
+        // server is asked, nor offline.
         if (networkResponse.code !in 200..299) {
-            return if (cacheResponse != null) CacheStrategy.WriteResult(cacheResponse) else CacheStrategy.WriteResult.DISABLED
+            if (cacheResponse == null) return CacheStrategy.WriteResult.DISABLED
+            if (networkResponse.code in REFUSALS) return CacheStrategy.WriteResult(cacheResponse.copy(code = networkResponse.code))
+            return CacheStrategy.WriteResult(cacheResponse)
         }
+        overdue -= key
         return CacheStrategy.WriteResult(networkResponse)
     }
 
@@ -110,8 +141,23 @@ class RevalidatingCacheStrategy(
         return Control(lifetime, revalidate, cached)
     }
 
-    private companion object {
-        const val NOT_MODIFIED = 304
+    companion object {
+        /** Set on a load that asks for the held copy alone, to draw it before the server is asked. */
+        val HELD = Extras.Key(default = false)
+
+        private const val NOT_MODIFIED = 304
+
+        /** Answers saying the image is gone or no longer the user's to see. */
+        private val REFUSALS = setOf(403, 404, 410)
+
+        private val overdue: MutableSet<String> = ConcurrentHashMap.newKeySet()
+
+        /**
+         * Whether the copy held under the disk cache [key] was drawn past its
+         * lifetime by a [HELD] load, and its server has not answered for it
+         * since.
+         */
+        fun overdue(key: String?): Boolean = key != null && key in overdue
     }
 }
 

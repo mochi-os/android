@@ -71,7 +71,10 @@ fun MochiImage(
     // Recreating the painter under a new key is what makes Coil fetch again;
     // recomposing the same model would replay the remembered failure.
     var retry by remember(model) { mutableIntStateOf(0) }
-    val loaded = state is AsyncImagePainter.State.Success
+    // An image is drawn: the loaded one, or the held copy while its server is
+    // asked about it. No placeholder or error image is set, so no other state
+    // carries one.
+    val loaded = state.painter != null
     BoxWithConstraints(
         modifier = modifier.then(
             if (onClick != null && loaded) Modifier.clickable { onClick() } else Modifier
@@ -98,16 +101,20 @@ fun MochiImage(
             }
         } else {
             key(retry) {
+                // The held copy is drawn at once, before its server is asked.
+                val held = rememberHeldImage(source)
                 AsyncImage(
-                    model = source,
+                    model = held.request(),
                     contentDescription = contentDescription,
                     contentScale = contentScale,
                     alignment = alignment,
-                    onState = { next ->
-                        if (next is AsyncImagePainter.State.Error && fallback != null && source != fallback) {
-                            source = fallback
-                        } else {
-                            state = next
+                    onState = { update ->
+                        held.settle(update)?.let { next ->
+                            if (next is AsyncImagePainter.State.Error && fallback != null && source != fallback) {
+                                source = fallback
+                            } else {
+                                state = next
+                            }
                         }
                     },
                     modifier = Modifier.fillMaxSize(),

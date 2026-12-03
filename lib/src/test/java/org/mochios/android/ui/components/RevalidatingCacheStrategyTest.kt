@@ -5,6 +5,7 @@
 
 package org.mochios.android.ui.components
 
+import coil3.Extras
 import coil3.ImageLoader
 import coil3.disk.DiskCache
 import coil3.fetch.SourceFetchResult
@@ -26,6 +27,7 @@ import okhttp3.mockwebserver.SocketPolicy
 import okio.Path.Companion.toOkioPath
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -90,12 +92,22 @@ class RevalidatingCacheStrategyTest {
     }
 
     // Coil refuses a network fetch on the main thread, which the test's is.
-    private fun fetch(path: String, online: Boolean = true): String = runBlocking(Dispatchers.IO) { load(path, online) }
+    private fun fetch(path: String, online: Boolean = true, held: Boolean = false): String =
+        runBlocking(Dispatchers.IO) { load(path, online, held) }
 
-    private suspend fun load(path: String, online: Boolean = true): String {
+    private suspend fun load(path: String, online: Boolean = true, held: Boolean = false): String {
         // Offline the loader may not use the network, and asks for the held
-        // copy alone.
-        val options = if (online) Options(context) else Options(context, networkCachePolicy = CachePolicy.DISABLED)
+        // copy alone; so does a load drawing the held copy before the server
+        // is asked, marked held.
+        val options = when {
+            held -> Options(
+                context,
+                networkCachePolicy = CachePolicy.DISABLED,
+                extras = Extras.Builder().set(RevalidatingCacheStrategy.HELD, true).build(),
+            )
+            online -> Options(context)
+            else -> Options(context, networkCachePolicy = CachePolicy.DISABLED)
+        }
         val fetcher = factory.create(server.url(path).toString().toUri(), options, loader)!!
         val result = fetcher.fetch() as SourceFetchResult
         // Closed as a decoder closes it: an open source holds its cache entry,
@@ -184,19 +196,56 @@ class RevalidatingCacheStrategyTest {
         assertEquals("asked once for all of them", 2, seen.size)
     }
 
+    // The person removed their avatar, or it is no longer the user's to see.
     @Test
-    fun `a refusal fails the load but does not replace the held image`() {
+    fun `a refused image is not drawn again until the server serves it`() {
         answers += answer("first", "\"a\"")
         assertEquals("first", fetch("/people/p/-/avatar"))
 
         offset = 400_000
         answers += MockResponse().setResponseCode(404)
         assertTrue(runCatching { fetch("/people/p/-/avatar") }.isFailure)
+        assertEquals(2, seen.size)
+
+        offset = 0
+        assertTrue("not drawn before the server is asked", runCatching { fetch("/people/p/-/avatar", held = true) }.isFailure)
+        assertTrue("nor offline", runCatching { fetch("/people/p/-/avatar", online = false) }.isFailure)
+        assertEquals("neither asks", 2, seen.size)
+
+        // Never current, however the clock has moved since it was held.
+        offset = -400_000
+        answers += MockResponse().setResponseCode(404)
+        assertTrue(runCatching { fetch("/people/p/-/avatar") }.isFailure)
+        assertEquals(3, seen.size)
+        offset = 0
+
+        // Asked afresh, without the validator, every time: a failing server's
+        // stand-in 304 would have made the refused copy current again.
+        answers += MockResponse().setResponseCode(502)
+        assertTrue(runCatching { fetch("/people/p/-/avatar") }.isFailure)
+        assertEquals("/people/p/-/avatar -", seen.last())
+        assertTrue(runCatching { fetch("/people/p/-/avatar", held = true) }.isFailure)
+
+        answers += answer("again", "\"b\"")
+        assertEquals("an image served again is drawn", "again", fetch("/people/p/-/avatar"))
+        assertEquals("/people/p/-/avatar -", seen.last())
+        assertEquals("again", fetch("/people/p/-/avatar", held = true))
+    }
+
+    // A rate limit or a lapsed credential says nothing of the image.
+    @Test
+    fun `a failure that is no refusal leaves the held image drawable`() {
+        answers += answer("first", "\"a\"")
+        assertEquals("first", fetch("/people/p/-/avatar"))
 
         offset = 400_000
+        answers += MockResponse().setResponseCode(429)
+        assertTrue(runCatching { fetch("/people/p/-/avatar") }.isFailure)
+        assertEquals("first", fetch("/people/p/-/avatar", held = true))
+
         answers += MockResponse().setResponseCode(304).addHeader("ETag", "\"a\"")
-        assertEquals("the held image survives the refusal", "first", fetch("/people/p/-/avatar"))
-        assertEquals("/people/p/-/avatar \"a\"", seen.last())
+        assertEquals("first", fetch("/people/p/-/avatar"))
+        assertEquals("asked with the validator", "/people/p/-/avatar \"a\"", seen.last())
     }
 
     @Test
@@ -204,9 +253,50 @@ class RevalidatingCacheStrategyTest {
         answers += answer("first", "\"a\"")
         assertEquals("first", fetch("/people/p/-/avatar"))
         offset = 400_000
+        assertEquals("first", fetch("/people/p/-/avatar", held = true))
+        assertTrue(RevalidatingCacheStrategy.overdue(address("/people/p/-/avatar")))
         assertEquals("first", fetch("/people/p/-/avatar", online = false))
         assertEquals(1, seen.size)
+        assertFalse("offline the copy served is the current one", RevalidatingCacheStrategy.overdue(address("/people/p/-/avatar")))
     }
+
+    // The first screen of a cold start: the held avatar is drawn while the
+    // server is asked whether it stands.
+    @Test
+    fun `a held load draws a stale copy at once and notes it overdue until the server answers`() {
+        answers += answer("first", "\"a\"")
+        assertEquals("first", fetch("/people/p/-/avatar"))
+        val key = address("/people/p/-/avatar")
+        assertFalse(RevalidatingCacheStrategy.overdue(key))
+
+        offset = 100_000
+        assertEquals("first", fetch("/people/p/-/avatar", held = true))
+        assertFalse("within its lifetime the copy is current", RevalidatingCacheStrategy.overdue(key))
+
+        offset = 400_000
+        assertEquals("first", fetch("/people/p/-/avatar", held = true))
+        assertEquals("drawn without asking", 1, seen.size)
+        assertTrue(RevalidatingCacheStrategy.overdue(key))
+
+        answers += MockResponse().setResponseCode(304).addHeader("ETag", "\"a\"")
+        assertEquals("first", fetch("/people/p/-/avatar"))
+        assertEquals("/people/p/-/avatar \"a\"", seen.last())
+        assertFalse("the server's answer makes it current", RevalidatingCacheStrategy.overdue(key))
+
+        offset = 400_000
+        assertEquals("first", fetch("/people/p/-/avatar", held = true))
+        answers += answer("second", "\"b\"")
+        assertEquals("second", fetch("/people/p/-/avatar"))
+        assertFalse("a new image is current too", RevalidatingCacheStrategy.overdue(key))
+    }
+
+    @Test
+    fun `a held load with nothing held fails without asking`() {
+        assertTrue(runCatching { fetch("/people/p/-/avatar", held = true) }.isFailure)
+        assertEquals(0, seen.size)
+    }
+
+    private fun address(path: String): String = server.url(path).toString()
 
     @Test
     fun `an answer that names no lifetime is served from the cache as before`() {

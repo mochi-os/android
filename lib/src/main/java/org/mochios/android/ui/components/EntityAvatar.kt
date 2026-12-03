@@ -23,7 +23,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -31,7 +30,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
-import coil3.request.ImageRequest
+import coil3.compose.AsyncImagePainter
 import coil3.request.crossfade
 import org.mochios.android.R
 import org.mochios.android.api.OwnedAddress
@@ -91,15 +90,13 @@ fun EntityAvatar(
 
     val useImage = image != null && !loadFailed
     if (useImage) {
-        val context = LocalContext.current
+        // The held copy is drawn at once, before its server is asked.
+        val held = rememberHeldImage(image)
         AsyncImage(
-            model = ImageRequest.Builder(context)
-                .data(image)
-                .crossfade(true)
-                .build(),
+            model = held.request { crossfade(true) },
             contentDescription = stringResource(R.string.entity_avatar_alt, name),
             contentScale = ContentScale.Crop,
-            onError = { loadFailed = true },
+            onState = { state -> if (held.settle(state) is AsyncImagePainter.State.Error) loadFailed = true },
             modifier = outer,
         )
     } else {
