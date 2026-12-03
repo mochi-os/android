@@ -193,7 +193,6 @@
     <string name="people_sync_permission_blocked">Akses kontak dinonaktifkan untuk aplikasi ini. Anda dapat mengaktifkannya di bagian Izin pada pengaturan aplikasi.</string>
     <string name="people_contact_network">Jaringan</string>
     <string name="people_contact_xmpp">Kontak XMPP</string>
-    <string name="people_person_forums">Forum</string>
     <string name="people_contact_network_other">Lainnya</string>
     <string name="people_contacts_menu_unfriend">Akhiri pertemanan</string>
     <string name="people_profile_directory_listing">Tercantum di direktori</string>

@@ -317,7 +317,6 @@ fun NavGraphBuilder.peopleNavGraph(
             onMessage = { personId, _ ->
                 onOpenLink(chatLink(personId))
             },
-            onOpenLink = onOpenLink,
         )
     }
 }

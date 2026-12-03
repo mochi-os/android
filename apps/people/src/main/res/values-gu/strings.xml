@@ -194,7 +194,6 @@
     <string name="people_sync_permission_blocked">આ ઍપ માટે સંપર્કો ઍક્સેસ બંધ છે. તમે તેને ઍપના સેટિંગ્સમાં પરવાનગીઓ હેઠળ ચાલુ કરી શકો છો.</string>
     <string name="people_contact_network">નેટવર્ક</string>
     <string name="people_contact_xmpp">XMPP સંપર્ક</string>
-    <string name="people_person_forums">ફોરમ્સ</string>
     <string name="people_contact_network_other">અન્ય</string>
     <string name="people_contacts_menu_unfriend">મિત્રતા સમાપ્ત કરો</string>
     <string name="people_profile_directory_listing">નિર્દેશિકામાં સૂચિબદ્ધ</string>

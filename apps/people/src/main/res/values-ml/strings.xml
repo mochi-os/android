@@ -194,7 +194,6 @@
     <string name="people_sync_permission_blocked">ഈ ആപ്പിനുള്ള കോൺടാക്റ്റുകളുടെ ആക്‌സസ് ഓഫാണ്. ആപ്പിന്റെ ക്രമീകരണങ്ങളിലെ അനുമതികൾ എന്നതിന് കീഴിൽ നിങ്ങൾക്ക് അത് ഓണാക്കാം.</string>
     <string name="people_contact_network">നെറ്റ്‌വർക്ക്</string>
     <string name="people_contact_xmpp">XMPP കോൺടാക്റ്റ്</string>
-    <string name="people_person_forums">ഫോറങ്ങൾ</string>
     <string name="people_contact_network_other">മറ്റുള്ളവ</string>
     <string name="people_contacts_menu_unfriend">സൗഹൃദം അവസാനിപ്പിക്കുക</string>
     <string name="people_profile_directory_listing">ഡയറക്ടറിയിൽ കാണിക്കുക</string>

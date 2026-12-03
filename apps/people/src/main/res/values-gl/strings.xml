@@ -194,7 +194,6 @@
     <string name="people_sync_permission_blocked">O acceso aos contactos está desactivado para esta aplicación. Podes activalo en Permisos, na configuración da aplicación.</string>
     <string name="people_contact_network">Rede</string>
     <string name="people_contact_xmpp">Contacto de XMPP</string>
-    <string name="people_person_forums">Foros</string>
     <string name="people_contact_network_other">Outra</string>
     <string name="people_contacts_menu_unfriend">Deixar de ser amigos</string>
     <string name="people_profile_directory_listing">Aparecer no directorio</string>

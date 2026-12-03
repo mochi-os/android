@@ -195,7 +195,6 @@
     <string name="people_sync_permission_blocked">Приступ контактима је искључен за ову апликацију. Можете да га укључите у одељку Дозволе у подешавањима апликације.</string>
     <string name="people_contact_network">Мрежа</string>
     <string name="people_contact_xmpp">XMPP контакт</string>
-    <string name="people_person_forums">Форуми</string>
     <string name="people_contact_network_other">Друга</string>
     <string name="people_contacts_menu_unfriend">Уклони из пријатеља</string>
     <string name="people_profile_directory_listing">Приказ у именику</string>

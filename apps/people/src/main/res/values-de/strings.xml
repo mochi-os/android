@@ -194,7 +194,6 @@
     <string name="people_sync_permission_blocked">Der Zugriff auf Kontakte ist für diese App deaktiviert. Sie können ihn in den Einstellungen der App unter „Berechtigungen“ aktivieren.</string>
     <string name="people_contact_network">Netzwerk</string>
     <string name="people_contact_xmpp">XMPP-Kontakt</string>
-    <string name="people_person_forums">Foren</string>
     <string name="people_contact_network_other">Anderes</string>
     <string name="people_contacts_menu_unfriend">Freundschaft beenden</string>
     <string name="people_profile_directory_listing">Eintrag im Verzeichnis</string>

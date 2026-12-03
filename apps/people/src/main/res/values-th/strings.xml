@@ -193,7 +193,6 @@
     <string name="people_sync_permission_blocked">สิทธิ์เข้าถึงรายชื่อติดต่อของแอปนี้ปิดอยู่ คุณเปิดได้ในส่วนสิทธิ์ในการตั้งค่าของแอป</string>
     <string name="people_contact_network">เครือข่าย</string>
     <string name="people_contact_xmpp">ผู้ติดต่อ XMPP</string>
-    <string name="people_person_forums">ฟอรัม</string>
     <string name="people_contact_network_other">อื่น ๆ</string>
     <string name="people_contacts_menu_unfriend">เลิกเป็นเพื่อน</string>
     <string name="people_profile_directory_listing">แสดงในไดเรกทอรี</string>

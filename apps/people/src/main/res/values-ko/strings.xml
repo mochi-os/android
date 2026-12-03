@@ -193,7 +193,6 @@
     <string name="people_sync_permission_blocked">이 앱의 연락처 액세스가 꺼져 있습니다. 앱 설정의 권한에서 켤 수 있습니다.</string>
     <string name="people_contact_network">네트워크</string>
     <string name="people_contact_xmpp">XMPP 연락처</string>
-    <string name="people_person_forums">포럼</string>
     <string name="people_contact_network_other">기타</string>
     <string name="people_contacts_menu_unfriend">친구 끊기</string>
     <string name="people_profile_directory_listing">디렉터리에 표시</string>

@@ -194,7 +194,6 @@
     <string name="people_sync_permission_blocked">Adgang til kontakter er slået fra for denne app. Du kan slå den til under Tilladelser i appens indstillinger.</string>
     <string name="people_contact_network">Netværk</string>
     <string name="people_contact_xmpp">XMPP-kontakt</string>
-    <string name="people_person_forums">Fora</string>
     <string name="people_contact_network_other">Andet</string>
     <string name="people_contacts_menu_unfriend">Fjern som ven</string>
     <string name="people_profile_directory_listing">Synlig i kataloget</string>

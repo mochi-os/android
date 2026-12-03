@@ -194,7 +194,6 @@
     <string name="people_sync_permission_blocked">د دې اپلیکیشن لپاره اړیکو ته لاسرسی بند دی. تاسو کولی شئ دا د اپلیکیشن په تنظیماتو کې د اجازو لاندې چالان کړئ.</string>
     <string name="people_contact_network">شبکه</string>
     <string name="people_contact_xmpp">د XMPP اړیکه</string>
-    <string name="people_person_forums">فورمونه</string>
     <string name="people_contact_network_other">نور</string>
     <string name="people_contacts_menu_unfriend">ملګرتیا پای ته ورسوئ</string>
     <string name="people_profile_directory_listing">په لارښود کې ښودل</string>

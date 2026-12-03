@@ -194,7 +194,6 @@
     <string name="people_sync_permission_blocked">Kontaktuetarako sarbidea desaktibatuta dago aplikazio honetan. Aplikazioaren ezarpenetako Baimenak atalean aktiba dezakezu.</string>
     <string name="people_contact_network">Sarea</string>
     <string name="people_contact_xmpp">XMPP kontaktua</string>
-    <string name="people_person_forums">Foroak</string>
     <string name="people_contact_network_other">Bestelakoa</string>
     <string name="people_contacts_menu_unfriend">Kendu lagunetatik</string>
     <string name="people_profile_directory_listing">Direktorioan agertzea</string>

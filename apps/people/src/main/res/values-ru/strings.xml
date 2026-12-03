@@ -196,7 +196,6 @@
     <string name="people_sync_permission_blocked">Доступ к контактам для этого приложения отключён. Его можно включить в разделе «Разрешения» в настройках приложения.</string>
     <string name="people_contact_network">Сеть</string>
     <string name="people_contact_xmpp">Контакт XMPP</string>
-    <string name="people_person_forums">Форумы</string>
     <string name="people_contact_network_other">Другая</string>
     <string name="people_contacts_menu_unfriend">Удалить из друзей</string>
     <string name="people_profile_directory_listing">Отображение в каталоге</string>

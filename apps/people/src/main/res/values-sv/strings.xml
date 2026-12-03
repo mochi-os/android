@@ -194,7 +194,6 @@
     <string name="people_sync_permission_blocked">Kontaktåtkomst är avstängd för den här appen. Du kan aktivera den under Behörigheter i appens inställningar.</string>
     <string name="people_contact_network">Nätverk</string>
     <string name="people_contact_xmpp">XMPP-kontakt</string>
-    <string name="people_person_forums">Forum</string>
     <string name="people_contact_network_other">Övrigt</string>
     <string name="people_contacts_menu_unfriend">Avsluta vänskap</string>
     <string name="people_profile_directory_listing">Synlig i katalogen</string>

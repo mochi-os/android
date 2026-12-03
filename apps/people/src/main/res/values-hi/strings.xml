@@ -194,7 +194,6 @@
     <string name="people_sync_permission_blocked">इस ऐप के लिए संपर्क एक्सेस बंद है। आप इसे ऐप की सेटिंग्स में अनुमतियाँ के अंतर्गत चालू कर सकते हैं।</string>
     <string name="people_contact_network">नेटवर्क</string>
     <string name="people_contact_xmpp">XMPP संपर्क</string>
-    <string name="people_person_forums">फ़ोरम्स</string>
     <string name="people_contact_network_other">अन्य</string>
     <string name="people_contacts_menu_unfriend">मित्रता समाप्त करें</string>
     <string name="people_profile_directory_listing">निर्देशिका में सूचीबद्ध</string>

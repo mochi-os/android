@@ -193,7 +193,6 @@
     <string name="people_sync_permission_blocked">ဤအက်ပ်အတွက် အဆက်အသွယ်များ ဝင်ရောက်ခွင့်ကို ပိတ်ထားသည်။ အက်ပ်၏ ဆက်တင်များရှိ ခွင့်ပြုချက်များ အောက်တွင် ၎င်းကို ဖွင့်နိုင်သည်။</string>
     <string name="people_contact_network">ကွန်ရက်</string>
     <string name="people_contact_xmpp">XMPP အဆက်အသွယ်</string>
-    <string name="people_person_forums">ဖိုရမ်များ</string>
     <string name="people_contact_network_other">အခြား</string>
     <string name="people_contacts_menu_unfriend">သူငယ်ချင်းဖြုတ်မည်</string>
     <string name="people_profile_directory_listing">လမ်းညွှန်တွင် ဖော်ပြခြင်း</string>

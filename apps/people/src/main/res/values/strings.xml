@@ -221,7 +221,6 @@
     <string name="people_person_state_self">You</string>
     <string name="people_person_state_invited">Invited</string>
     <string name="people_person_state_contact">In contacts</string>
-    <string name="people_person_forums">Forums</string>
     <string name="people_person_message">Message</string>
     <string name="people_person_accept">Accept</string>
     <string name="people_person_decline">Decline</string>

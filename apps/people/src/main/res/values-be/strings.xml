@@ -196,7 +196,6 @@
     <string name="people_sync_permission_blocked">Доступ да кантактаў для гэтай праграмы выключаны. Вы можаце ўключыць яго ў раздзеле «Дазволы» ў наладах праграмы.</string>
     <string name="people_contact_network">Сетка</string>
     <string name="people_contact_xmpp">Кантакт XMPP</string>
-    <string name="people_person_forums">Форумы</string>
     <string name="people_contact_network_other">Іншая</string>
     <string name="people_contacts_menu_unfriend">Выдаліць з сяброў</string>
     <string name="people_profile_directory_listing">Паказ у каталогу</string>

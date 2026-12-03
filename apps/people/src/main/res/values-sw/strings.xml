@@ -194,7 +194,6 @@
     <string name="people_sync_permission_blocked">Ufikiaji wa anwani umezimwa kwa programu hii. Unaweza kuuwasha chini ya Ruhusa katika mipangilio ya programu.</string>
     <string name="people_contact_network">Mtandao</string>
     <string name="people_contact_xmpp">Mwasiliani wa XMPP</string>
-    <string name="people_person_forums">Majukwaa</string>
     <string name="people_contact_network_other">Nyingine</string>
     <string name="people_contacts_menu_unfriend">Ondoa urafiki</string>
     <string name="people_profile_directory_listing">Kuorodheshwa kwenye saraka</string>

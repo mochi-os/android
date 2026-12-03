@@ -194,7 +194,6 @@
     <string name="people_sync_permission_blocked">Naka-off ang access sa mga contact para sa app na ito. Maaari mo itong i-on sa ilalim ng Mga Pahintulot sa mga setting ng app.</string>
     <string name="people_contact_network">Network</string>
     <string name="people_contact_xmpp">Contact sa XMPP</string>
-    <string name="people_person_forums">Mga forum</string>
     <string name="people_contact_network_other">Iba pa</string>
     <string name="people_contacts_menu_unfriend">Tanggalin sa mga kaibigan</string>
     <string name="people_profile_directory_listing">Nakalista sa direktoryo</string>

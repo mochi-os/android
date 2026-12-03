@@ -194,7 +194,6 @@
     <string name="people_sync_permission_blocked">এই অ্যাপের জন্য পরিচিতি অ্যাক্সেস বন্ধ করা আছে। আপনি অ্যাপের সেটিংসে অনুমতি বিভাগে এটি চালু করতে পারেন।</string>
     <string name="people_contact_network">নেটওয়ার্ক</string>
     <string name="people_contact_xmpp">XMPP পরিচিতি</string>
-    <string name="people_person_forums">ফোরামসমূহ</string>
     <string name="people_contact_network_other">অন্যান্য</string>
     <string name="people_contacts_menu_unfriend">বন্ধুত্ব শেষ করুন</string>
     <string name="people_profile_directory_listing">ডিরেক্টরিতে তালিকাভুক্তি</string>

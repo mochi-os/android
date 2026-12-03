@@ -196,7 +196,6 @@
     <string name="people_sync_permission_blocked">Dostęp do kontaktów jest wyłączony dla tej aplikacji. Możesz go włączyć w sekcji Uprawnienia w ustawieniach aplikacji.</string>
     <string name="people_contact_network">Sieć</string>
     <string name="people_contact_xmpp">Kontakt XMPP</string>
-    <string name="people_person_forums">Fora</string>
     <string name="people_contact_network_other">Inna</string>
     <string name="people_contacts_menu_unfriend">Zakończ znajomość</string>
     <string name="people_profile_directory_listing">Widoczność w katalogu</string>

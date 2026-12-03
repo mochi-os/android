@@ -194,7 +194,6 @@
     <string name="people_sync_permission_blocked">Дастрасӣ ба тамосҳо барои ин барнома хомӯш аст. Шумо метавонед онро дар бахши Иҷозатҳо дар танзимоти барнома фаъол кунед.</string>
     <string name="people_contact_network">Шабака</string>
     <string name="people_contact_xmpp">Тамоси XMPP</string>
-    <string name="people_person_forums">Форумҳо</string>
     <string name="people_contact_network_other">Дигар</string>
     <string name="people_contacts_menu_unfriend">Хотима додани дӯстӣ</string>
     <string name="people_profile_directory_listing">Намоиш дар феҳрист</string>

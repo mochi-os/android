@@ -194,7 +194,6 @@
     <string name="people_sync_permission_blocked">Bu programma üçin kontaktlara giriş öçürilen. Ony programmanyň sazlamalaryndaky Rugsatlar bölüminde açyp bilersiňiz.</string>
     <string name="people_contact_network">Tor</string>
     <string name="people_contact_xmpp">XMPP kontakty</string>
-    <string name="people_person_forums">Forumlar</string>
     <string name="people_contact_network_other">Beýleki</string>
     <string name="people_contacts_menu_unfriend">Dostlukdan aýyr</string>
     <string name="people_profile_directory_listing">Katalogda görkezilmek</string>

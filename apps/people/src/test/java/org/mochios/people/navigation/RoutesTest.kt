@@ -5,7 +5,6 @@
 
 package org.mochios.people.navigation
 
-import android.net.Uri
 import android.os.Bundle
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.ComposeNavigator
@@ -15,9 +14,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.mochios.people.model.Contact
 import org.mochios.people.model.ContactMessage
-import org.mochios.people.model.ProfileHistory
 import org.mochios.people.ui.contacts.messageLink
-import org.mochios.people.ui.person.forumLink
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
@@ -75,9 +72,6 @@ class RoutesTest {
             pair.substringBefore('=') to URLDecoder.decode(pair.substringAfter('='), Charsets.UTF_8.name())
         }
 
-    /** The path parts of [link] as the app's router reads them: split at `/`, each part decoded once. */
-    private fun parts(link: String): List<String> = link.substringBefore('?').split('/').map { Uri.decode(it) }
-
     @Test
     fun `Message on a relayed person's page cannot add an account or address to the chat link`() {
         val link = chatLink("x&account=A&address=B")
@@ -91,15 +85,6 @@ class RoutesTest {
         assertEquals(mapOf("friend" to AWKWARD), query(messageLink(friend)!!))
         val other = Contact(id = "c2", name = AWKWARD, message = ContactMessage(address = AWKWARD, account = AWKWARD))
         assertEquals(mapOf("account" to AWKWARD, "address" to AWKWARD, "name" to AWKWARD), query(messageLink(other)!!))
-    }
-
-    @Test
-    fun `a forum post on a profile opens under its own forum and post, and adds no query`() {
-        val link = forumLink(ProfileHistory(kind = "post", post = AWKWARD, forum = "f1", fingerprint = AWKWARD))
-        assertEquals(listOf("forums", AWKWARD, AWKWARD), parts(link))
-        val server = forumLink(ProfileHistory(kind = "post", post = "p?server=evil.example", forum = "f1"))
-        assertEquals(emptyMap<String, String>(), query(server))
-        assertEquals(listOf("forums", "f1", "p?server=evil.example"), parts(server))
     }
 
     private companion object {

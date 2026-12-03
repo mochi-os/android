@@ -15,13 +15,11 @@ import org.mochios.android.sync.ContactProperty
 import org.mochios.people.model.Contact
 import org.mochios.people.model.ContactMessage
 import org.mochios.people.model.FriendInvite
-import org.mochios.people.model.ProfileHistory
 import org.mochios.people.model.XmppContact
 import org.mochios.people.sync.syncUpdate
 import org.mochios.people.ui.invitations.inviteAvatar
 import org.mochios.people.ui.invitations.receivedDetail
 import org.mochios.people.ui.invitations.sentDetail
-import org.mochios.people.ui.person.forumLink
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
@@ -161,11 +159,5 @@ class NetworksFormTest {
         assertTrue("IMPP" in managed)
         assertTrue("EMAIL" in managed)
         assertFalse("SOCIALPROFILE" in managed)
-    }
-
-    @Test
-    fun `a forum post or comment opens under its forum`() {
-        assertEquals("forums/fffffffff/p9", forumLink(ProfileHistory(kind = "comment", post = "p9", forum = "f1", fingerprint = "fffffffff")))
-        assertEquals("forums/f1/p8", forumLink(ProfileHistory(kind = "post", post = "p8", forum = "f1")))
     }
 }

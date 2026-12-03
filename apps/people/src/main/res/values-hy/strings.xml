@@ -194,7 +194,6 @@
     <string name="people_sync_permission_blocked">Այս հավելվածի համար կոնտակտների հասանելիությունն անջատված է։ Կարող եք այն միացնել հավելվածի կարգավորումների Թույլտվություններ բաժնում։</string>
     <string name="people_contact_network">Ցանց</string>
     <string name="people_contact_xmpp">XMPP կոնտակտ</string>
-    <string name="people_person_forums">Ֆորումներ</string>
     <string name="people_contact_network_other">Այլ</string>
     <string name="people_contacts_menu_unfriend">Հեռացնել ընկերներից</string>
     <string name="people_profile_directory_listing">Ցուցադրում տեղեկագրքում</string>

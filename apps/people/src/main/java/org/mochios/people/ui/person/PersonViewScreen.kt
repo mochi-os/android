@@ -57,8 +57,6 @@ import org.mochios.android.R as MochiR
 fun PersonViewScreen(
     onBack: () -> Unit,
     onMessage: (personId: String, personName: String) -> Unit,
-    /** Opens a link in the app: a forum post from the person's history. */
-    onOpenLink: (String) -> Unit = {},
     viewModel: PersonViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsState()
@@ -113,7 +111,6 @@ fun PersonViewScreen(
                     onAccept = viewModel::acceptInvite,
                     onDecline = viewModel::declineInvite,
                     onMessage = viewModel::message,
-                    onOpenLink = onOpenLink,
                     modifier = Modifier.padding(padding),
                 )
             }
@@ -132,7 +129,6 @@ internal fun PersonBody(
     onAccept: () -> Unit,
     onDecline: () -> Unit,
     onMessage: () -> Unit,
-    onOpenLink: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -175,7 +171,7 @@ internal fun PersonBody(
             Spacer(Modifier.height(24.dp))
         }
 
-        ProfileNetworks(accounts = info.accounts, history = info.history, onOpenLink = onOpenLink)
+        ProfileNetworks(accounts = info.accounts)
 
         if (error != null) {
             Text(

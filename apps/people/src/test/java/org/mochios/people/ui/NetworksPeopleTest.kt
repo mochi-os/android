@@ -39,7 +39,6 @@ import org.mochios.people.api.PeopleApi
 import org.mochios.people.model.Contact
 import org.mochios.people.model.ContactMessage
 import org.mochios.people.model.ProfileAccount
-import org.mochios.people.model.ProfileHistory
 import org.mochios.people.model.XmppContact
 import org.mochios.people.repository.PeopleRepository
 import org.mochios.people.ui.contacts.AddContactViewModel
@@ -452,29 +451,17 @@ class NetworksPeopleTest {
     }
 
     @Test
-    fun `a profile links its accounts and lists its forum history`() {
-        val opened = mutableListOf<String>()
+    fun `a profile links its accounts`() {
         rule.setContent {
             ProfileNetworks(
                 accounts = listOf(
                     ProfileAccount(type = "fediverse", identifier = "@ada@example.social", url = "https://example.social/@ada"),
                     ProfileAccount(type = "bluesky", identifier = "ada.example", url = "http://ada.example"),
                 ),
-                history = listOf(
-                    ProfileHistory(
-                        kind = "comment", id = "c1", post = "p9", forum = "f1", forumName = "Engines",
-                        fingerprint = "fffffffff", title = "On the analytical engine", body = "It weaves", created = 1_700_000_000,
-                    ),
-                ),
-                onOpenLink = { opened.add(it) },
             )
         }
         rule.onNodeWithText("ActivityPub · @ada@example.social").assertExists()
         rule.onNodeWithText("Bluesky · ada.example").assertDoesNotExist()
-        rule.onNodeWithText("Forums").assertExists()
-        rule.onNodeWithText("It weaves").assertExists()
-        rule.onNodeWithText("On the analytical engine").performClick()
-        assertEquals(listOf("forums/fffffffff/p9"), opened)
     }
 
     private val shown = PersonInformation(
@@ -496,7 +483,6 @@ class NetworksPeopleTest {
                 onAccept = {},
                 onDecline = {},
                 onMessage = {},
-                onOpenLink = {},
             )
         }
         rule.onNodeWithText("ActivityPub · @ada@example.social").assertExists()
@@ -505,7 +491,7 @@ class NetworksPeopleTest {
     @Test
     fun `the preview of the user's own profile links the accounts they show`() {
         rule.setContent {
-            ProfilePreviewDialog(state = ProfileUiState(isLoading = false, info = shown, nameDraft = "Ada"), onDismiss = {}, onOpenLink = {})
+            ProfilePreviewDialog(state = ProfileUiState(isLoading = false, info = shown, nameDraft = "Ada"), onDismiss = {})
         }
         rule.onNodeWithText("ActivityPub · @ada@example.social").assertExists()
     }

@@ -194,7 +194,6 @@
     <string name="people_sync_permission_blocked">මෙම යෙදුම සඳහා සම්බන්ධතා ප්‍රවේශය ක්‍රියාවිරහිත කර ඇත. ඔබට එය යෙදුමේ සැකසුම්හි අවසර යටතේ ක්‍රියාත්මක කළ හැකිය.</string>
     <string name="people_contact_network">ජාලය</string>
     <string name="people_contact_xmpp">XMPP සම්බන්ධතාවය</string>
-    <string name="people_person_forums">සංසද</string>
     <string name="people_contact_network_other">වෙනත්</string>
     <string name="people_contacts_menu_unfriend">මිත්‍රත්වය අවසන් කරන්න</string>
     <string name="people_profile_directory_listing">නාමාවලියේ ලැයිස්තුගත කිරීම</string>

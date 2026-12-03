@@ -127,7 +127,7 @@ import org.mochios.people.ui.router.RememberPeopleSection
 fun ProfileScreen(
     drawer: PeopleDrawerNavigation,
     onOpenNotifications: () -> Unit,
-    /** Opens a link in the app: a forum post from the user's history. */
+    /** Opens a link in the app: Settings › Networks, from the accounts section. */
     onOpenLink: (String) -> Unit = {},
     viewModel: ProfileViewModel = hiltViewModel(),
 ) {
@@ -197,10 +197,6 @@ fun ProfileScreen(
         ProfilePreviewDialog(
             state = state,
             onDismiss = { showPreview = false },
-            onOpenLink = { link ->
-                showPreview = false
-                onOpenLink(link)
-            },
         )
     }
 }
@@ -829,7 +825,6 @@ private fun PrivacySection(
 internal fun ProfilePreviewDialog(
     state: ProfileUiState,
     onDismiss: () -> Unit,
-    onOpenLink: (String) -> Unit,
 ) {
     val info = state.info ?: return
     val accent = state.accentDraft.trim().takeIf { ProfileViewModel.ACCENT_PATTERN.matches(it) }
@@ -921,7 +916,7 @@ internal fun ProfilePreviewDialog(
                         Spacer(Modifier.height(24.dp))
                     }
 
-                    ProfileNetworks(accounts = info.accounts, history = info.history, onOpenLink = onOpenLink)
+                    ProfileNetworks(accounts = info.accounts)
                 }
 
                 // ---- Close button (top-right X) ----
