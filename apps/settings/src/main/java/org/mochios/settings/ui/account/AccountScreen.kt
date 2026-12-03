@@ -263,9 +263,10 @@ internal fun DataSection(
                         // from a hardware keyboard as from the IME.
                         // Not a password field, which a password manager would
                         // offer to fill with a saved password (sealing the
-                        // bundle with it) and to save the phrase from; but the
-                        // keyboard is asked, as for one, neither to learn the
-                        // phrase nor to suggest it, and the phrase is marked
+                        // bundle with it) and to save the phrase from, and whose
+                        // keyboard would take Latin letters only; but the
+                        // keyboard is asked neither to learn the phrase nor
+                        // to suggest it, and the phrase is marked
                         // sensitive, so no autofill request or accessibility
                         // service but a screen reader is given it.
                         InterceptPlatformTextInput(interceptor = { request, next ->

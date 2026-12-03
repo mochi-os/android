@@ -103,18 +103,18 @@ object Passphrase {
     }
 
     /**
-     * [request] asking the keyboard, as a visible password's field does,
-     * neither to learn what is typed nor to suggest anything, for a field that
-     * is plain text, so that no password manager offers to fill it or to save
-     * what was typed.
+     * [request] asking the keyboard neither to learn what is typed nor to
+     * suggest anything, for a field that stays plain text. A password
+     * variation, even a visible one, would make Gboard's and Samsung
+     * Keyboard's layouts Latin-only, so a phrase in another script could not
+     * be typed, and would mark the field for a keyboard's password manager.
      */
     @OptIn(ExperimentalComposeUiApi::class)
     fun unlearned(request: PlatformTextInputMethodRequest): PlatformTextInputMethodRequest =
         object : PlatformTextInputMethodRequest by request {
             override fun createInputConnection(outAttributes: EditorInfo): InputConnection {
                 val connection = request.createInputConnection(outAttributes)
-                outAttributes.inputType = outAttributes.inputType and InputType.TYPE_MASK_VARIATION.inv() or
-                    InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
+                outAttributes.inputType = outAttributes.inputType or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
                 outAttributes.imeOptions = outAttributes.imeOptions or EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING
                 return connection
             }

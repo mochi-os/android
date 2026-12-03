@@ -287,12 +287,14 @@ class DataSectionTest {
         field().performClick()
         rule.waitForIdle()
         assertEquals(InputType.TYPE_CLASS_TEXT, info.inputType and InputType.TYPE_MASK_CLASS)
-        assertEquals(InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD, info.inputType and InputType.TYPE_MASK_VARIATION)
         assertTrue(info.inputType and InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS != 0)
         assertTrue(info.imeOptions and EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING != 0)
-        // What the field is otherwise: it wraps, Enter is Done, and any script can be typed.
+        // What the field is otherwise: it wraps, Enter is Done, and any script
+        // can be typed - forced ASCII, or a password variation (visible or
+        // not), would give common keyboards a Latin-only layout.
         assertTrue(info.inputType and InputType.TYPE_TEXT_FLAG_MULTI_LINE != 0)
         assertEquals(EditorInfo.IME_ACTION_DONE, info.imeOptions and EditorInfo.IME_MASK_ACTION)
         assertEquals(0, info.imeOptions and EditorInfo.IME_FLAG_FORCE_ASCII)
+        assertEquals(InputType.TYPE_TEXT_VARIATION_NORMAL, info.inputType and InputType.TYPE_MASK_VARIATION)
     }
 }
