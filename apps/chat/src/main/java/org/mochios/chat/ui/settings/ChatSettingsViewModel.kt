@@ -32,7 +32,17 @@ data class ChatSettingsUiState(
     val friends: List<Friend> = emptyList(),
     val isLoadingFriends: Boolean = false,
     val notice: MochiError? = null,
-)
+) {
+    /**
+     * A chat between two people, as the server holds one: its name is each
+     * side's own label for the other, and it takes no third member. The
+     * server says which it is; one whose chat app predates that is read by
+     * its roster, two members, no one relayed, on no account.
+     */
+    val pair: Boolean
+        get() = chat.pair?.let { it == 1 }
+            ?: (chat.account.isEmpty() && chat.members.size == 2 && chat.members.none { it.relay.isNotEmpty() })
+}
 
 @HiltViewModel
 class ChatSettingsViewModel @Inject constructor(
@@ -76,6 +86,26 @@ class ChatSettingsViewModel @Inject constructor(
                     isSaving = false
                 )
                 onSaved()
+            } catch (e: Exception) {
+                _uiState.value = _uiState.value.copy(isSaving = false, notice = e.toMochiError())
+            }
+        }
+    }
+
+    /**
+     * Start a group of this chat's other member and [joining], named [name]:
+     * a chat between two takes no third member, its name being each side's
+     * own label for the other. [onCreated] runs with the new chat's id.
+     */
+    fun startGroup(name: String, joining: String, onCreated: (String) -> Unit) {
+        val state = _uiState.value
+        val other = state.chat.members.firstOrNull { it.id != state.identity }?.id ?: return
+        viewModelScope.launch {
+            _uiState.value = _uiState.value.copy(isSaving = true)
+            try {
+                val created = repository.createChat(name, listOf(other, joining))
+                _uiState.value = _uiState.value.copy(isSaving = false)
+                if (created.id.isNotEmpty()) onCreated(created.id)
             } catch (e: Exception) {
                 _uiState.value = _uiState.value.copy(isSaving = false, notice = e.toMochiError())
             }

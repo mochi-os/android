@@ -191,6 +191,13 @@ fun NavGraphBuilder.chatNavGraph(
                     popUpTo(ChatApp.CHAT) { inclusive = true }
                 }
             },
+            // A group started from a chat between two opens in its place.
+            onChatCreated = { id ->
+                navController.navigate(ChatApp.chat(id)) {
+                    popUpTo(ChatApp.CHAT) { inclusive = true }
+                    launchSingleTop = true
+                }
+            },
         )
     }
 }

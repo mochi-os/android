@@ -95,6 +95,12 @@ data class ChatDetail(
     val room: String = "",
     /** Whether its network encrypts it, which the server does for it. */
     val encrypted: Int = 0,
+    /**
+     * 1 for a chat between two people, kept by the server from when it was
+     * made; 0 for a group, however few are left in it. Null from a server
+     * whose chat app predates it.
+     */
+    val pair: Int? = null,
 )
 
 data class ChatViewResponse(

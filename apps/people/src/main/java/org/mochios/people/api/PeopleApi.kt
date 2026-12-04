@@ -109,7 +109,15 @@ data class ContactsChangesResponse(
 /** Body of `-/contacts/batch`: up to 500 contact ids. */
 data class ContactsBatchRequest(val contacts: List<String>)
 
-data class ContactsBatchResponse(val contacts: List<Contact> = emptyList())
+/**
+ * The contacts asked for, as many as one answer holds; [remaining] names the
+ * ids past that point, to ask for again. A server from before the bound
+ * answers none.
+ */
+data class ContactsBatchResponse(
+    val contacts: List<Contact> = emptyList(),
+    val remaining: List<String> = emptyList(),
+)
 
 /** `-/token/create`: the device's password, returned this once, and the username to enter beside it. */
 data class TokenResponse(val token: String = "", val username: String = "")

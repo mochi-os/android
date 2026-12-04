@@ -79,6 +79,7 @@ import org.mochios.android.R as MochiR
 fun ChatSettingsScreen(
     onBack: () -> Unit,
     onChatLeft: () -> Unit,
+    onChatCreated: (String) -> Unit,
     viewModel: ChatSettingsViewModel = hiltViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsState()
@@ -87,6 +88,10 @@ fun ChatSettingsScreen(
     var showDeleteDialog by remember { mutableStateOf(false) }
     var showAddMember by remember { mutableStateOf(false) }
     var editingName by remember { mutableStateOf(false) }
+    // Someone chosen to join a chat between two, which takes no third member:
+    // they join a group of the three, under a name the user gives it.
+    var joining by remember { mutableStateOf<String?>(null) }
+    var groupName by remember { mutableStateOf("") }
 
     LaunchedEffect(uiState.chat.name) {
         if (nameDraft.isEmpty()) nameDraft = uiState.chat.name
@@ -362,9 +367,42 @@ fun ChatSettingsScreen(
             members = existingMemberIds,
             // A refused member keeps the dialog, and an address typed into it.
             onConfirm = { friendId ->
-                viewModel.addMember(friendId) { showAddMember = false }
+                // One the other member has left takes them, or another, back.
+                if (uiState.pair && uiState.chat.members.size >= 2) {
+                    showAddMember = false
+                    groupName = ""
+                    joining = friendId
+                } else {
+                    viewModel.addMember(friendId) { showAddMember = false }
+                }
             },
             onDismiss = { showAddMember = false },
+        )
+    }
+
+    joining?.let { person ->
+        MochiAlertDialog(
+            onDismissRequest = { joining = null },
+            title = stringResource(R.string.chat_new_start_group),
+            content = {
+                MochiTextField(
+                    value = groupName,
+                    onValueChange = { groupName = it },
+                    label = { Text(stringResource(R.string.chat_new_name)) },
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            },
+            confirmText = stringResource(R.string.chat_new_start_group),
+            confirmEnabled = groupName.isNotBlank() && !uiState.isSaving,
+            confirmLoading = uiState.isSaving,
+            onConfirm = {
+                viewModel.startGroup(groupName.trim(), person) { id ->
+                    joining = null
+                    onChatCreated(id)
+                }
+            },
+            dismissText = cancelLabel,
         )
     }
 }

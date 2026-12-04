@@ -49,8 +49,22 @@ class PeopleContactsSource @Inject constructor(
         return ContactsChanges(data.version, data.changed, data.deleted, data.reset)
     }
 
-    override suspend fun fetch(ids: List<String>): List<SyncedContact> =
-        call { api.contactsBatch(ContactsBatchRequest(ids)) }.contacts.map { it.synced() }
+    /**
+     * The contacts named, asked again for those the server left out to keep
+     * one answer within its size ([ContactsBatchResponse.remaining]), until
+     * it answers them all or stops making progress.
+     */
+    override suspend fun fetch(ids: List<String>): List<SyncedContact> {
+        val out = mutableListOf<SyncedContact>()
+        var asked = ids
+        while (asked.isNotEmpty()) {
+            val data = call { api.contactsBatch(ContactsBatchRequest(asked)) }
+            out += data.contacts.map { it.synced() }
+            if (data.remaining.size >= asked.size) break
+            asked = data.remaining
+        }
+        return out
+    }
 
     override suspend fun create(properties: List<ContactProperty>, slug: String): SyncedContact =
         call { api.createContact(ContactRequest(properties, slug = slug)) }.contact.synced()
