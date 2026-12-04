@@ -32,7 +32,6 @@ import kotlinx.coroutines.async
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import okio.Buffer
-import org.mochios.android.api.OWNED
 import org.mochios.android.api.OwnedAddress
 import org.mochios.android.api.assetHeaders
 import org.mochios.android.api.resolved
@@ -47,20 +46,26 @@ import kotlin.math.roundToInt
  * extension, so a distinct type is the only way the fetcher can claim them.
  * The url may be a server URL or a `content://` clip picked on the device;
  * [owned] when it was made from an [OwnedAddress], the only kind fetched with
- * a credential.
+ * a credential, that of [account], the account the session signs in
+ * ([SessionManager.account]), which [OwnedInterceptor] gives it as it is
+ * loaded.
  */
-class VideoFrame private constructor(val url: String, val owned: Boolean) {
+class VideoFrame private constructor(val url: String, val owned: Boolean, val account: String?) {
 
     /** A clip at [url], fetched without a credential. */
-    constructor(url: String) : this(url, false)
+    constructor(url: String) : this(url, false, null)
 
-    override fun equals(other: Any?): Boolean = other is VideoFrame && other.url == url && other.owned == owned
+    /** This clip, fetched with [account]'s credential when it is one of the app's own. */
+    internal fun under(account: String?): VideoFrame = VideoFrame(url, owned, account)
 
-    override fun hashCode(): Int = url.hashCode() * 31 + owned.hashCode()
+    override fun equals(other: Any?): Boolean =
+        other is VideoFrame && other.url == url && other.owned == owned && other.account == account
+
+    override fun hashCode(): Int = (url.hashCode() * 31 + owned.hashCode()) * 31 + account.hashCode()
 
     companion object {
         /** One of the app's own clips, at [address], fetched with a credential. */
-        fun of(address: OwnedAddress): VideoFrame = VideoFrame(address.address, true)
+        fun of(address: OwnedAddress): VideoFrame = VideoFrame(address.address, true, null)
     }
 }
 
@@ -92,11 +97,14 @@ class VideoFrameFetcher(
         val local = picked(data.url)
         val bounds = bounds()
         // A frame at one size is not a frame at another, so the size is part
-        // of both the decode a request joins and the disk entry it reads.
-        val key = "${frameKey(data)} ${bounds.first}x${bounds.second} ${options.scale}"
-        if (!local) cached(key)?.let { return it }
+        // of both the decode a request joins and the disk entry it reads. An
+        // own clip's frame fetched for no known account is not kept.
+        val name = frameKey(data)
+        val key = "${name ?: ownedKey("", data.url)} ${bounds.first}x${bounds.second} ${options.scale}"
+        val kept = !local && name != null
+        if (kept) cached(key)?.let { return it }
         val frame = share(key) { decode(local, bounds) } ?: return null
-        if (!local) store(key, frame.bitmap)
+        if (kept) store(key, frame.bitmap)
         return ImageFetchResult(
             image = frame.bitmap.asImage(),
             isSampled = frame.sampled,
@@ -151,7 +159,7 @@ class VideoFrameFetcher(
             } else {
                 val url = resolved(sessionManager.server.value, data.url)
                 val own = if (data.owned) OwnedAddress.of(data.url) else null
-                retriever.setDataSource(AssetMediaSource(client(), url, assetHeaders(own)))
+                retriever.setDataSource(AssetMediaSource(client(), url, assetHeaders(own, data.account)))
             }
             frame(retriever, bounds)
         } catch (_: Exception) {
@@ -256,8 +264,20 @@ internal fun scaled(frame: Bitmap, multiplier: Double): VideoFrameFetcher.Frame 
     return VideoFrameFetcher.Frame(smaller, sampled = true)
 }
 
-/** The key a [VideoFrame] is cached under: its URL, marked when it is one of the app's own. */
-internal fun frameKey(data: VideoFrame): String = if (data.owned) "$OWNED ${data.url}" else data.url
+/**
+ * The key a [VideoFrame] is cached under: its URL, marked when it is one of
+ * the app's own with the account whose credential fetches it ([ownedKey]),
+ * and marked as not one when it is not, so no URL can name an own clip's
+ * entry. Null for an own clip with no account known: it is not cached.
+ */
+internal fun frameKey(data: VideoFrame): String? = when {
+    !data.owned -> "$UNOWNED ${data.url}"
+    data.account == null -> null
+    else -> ownedKey(data.account, data.url)
+}
+
+/** What a [VideoFrame] not of the app's own is cached under, before its URL. */
+private const val UNOWNED = "Mochi-Unowned"
 
 /**
  * Whether [address] is a clip picked on the device: a `content://` one, which
@@ -356,5 +376,5 @@ internal class AssetMediaSource(
  * that tile's size.
  */
 class VideoFrameKeyer : Keyer<VideoFrame> {
-    override fun key(data: VideoFrame, options: Options): String = frameKey(data)
+    override fun key(data: VideoFrame, options: Options): String? = frameKey(data)
 }

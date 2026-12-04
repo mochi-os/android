@@ -128,7 +128,7 @@ class PreferencesWatchTest {
     }
 
     private fun signIn() = runBlocking {
-        session.saveSession("cookie")
+        session.saveSession("cookie", origin = session.server.value)
         session.saveToken("settings", "token")
     }
 

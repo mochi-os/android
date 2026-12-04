@@ -11,6 +11,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
+import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -55,7 +56,7 @@ sealed interface PurchaseDetailEvent {
     data class Toast(val message: String) : PurchaseDetailEvent
     data class OpenUrl(val url: String) : PurchaseDetailEvent
     /** Bytes are cached and ready; the screen hands them to a viewer. */
-    data class OpenFile(val fileName: String, val mime: String) : PurchaseDetailEvent
+    data class OpenFile(val file: File, val mime: String) : PurchaseDetailEvent
 }
 
 @HiltViewModel
@@ -196,7 +197,7 @@ class PurchaseDetailViewModel @Inject constructor(
                             )
                         }
                         _events.tryEmit(
-                            PurchaseDetailEvent.OpenFile(saved.name, outcome.mime),
+                            PurchaseDetailEvent.OpenFile(saved, outcome.mime),
                         )
                     }
                 }

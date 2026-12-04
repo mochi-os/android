@@ -37,8 +37,11 @@ annotation class AnonymousAssetHttpClient
 
 /**
  * The header marking an asset request as one of this app's own addresses (see
- * [owned]). The asset client sends a credential to the user's server only with
- * it ([credentialed]), and takes it off before the request leaves.
+ * [owned]), naming the account it is for: the one the session signed in when
+ * the request was made ([SessionManager.account]), empty while none is known.
+ * The asset client sends a credential to the user's server only with it, and
+ * only while that account is still the one signed in ([credentialed]), and
+ * takes it off before the request leaves.
  */
 const val OWNED = "Mochi-Owned"
 
@@ -115,18 +118,21 @@ object AssetHttpModule {
             token = sessionManager::getTokenBlocking,
             asset = { app -> authRepository.get().assetBlocking(app) },
             jar = sessionManager.cookieJar,
+            account = { sessionManager.account.value },
         )
 
     /**
      * The asset client over [server], the user's server's origin, [token],
-     * an app's token by name, [asset], an app's asset token by name, and
-     * [jar], the session's cookie jar.
+     * an app's token by name, [asset], an app's asset token by name, [jar],
+     * the session's cookie jar, and [account], the account the session signs
+     * in ([SessionManager.account]), when known.
      */
     internal fun assetClient(
         server: () -> String,
         token: (String) -> String?,
         asset: (String) -> String?,
         jar: CookieJar,
+        account: () -> String?,
     ): OkHttpClient =
         OkHttpClient.Builder()
             .cookieJar(foreign(jar) { url -> isServerOrigin(url, server()) })
@@ -144,13 +150,23 @@ object AssetHttpModule {
             // the answer chose - a commenter's avatar route redirects to the icon
             // URL they set - and a header put on above would follow it there,
             // the Cookie to any host and the token anywhere on the server.
+            //
+            // A request made for one account goes without once another is
+            // signed in: what it fetched would be kept under the first
+            // account's name. The account is asked again after the credential
+            // is read, since a session is replaced only once the account the
+            // last one signed in is no longer named.
             .addNetworkInterceptor { chain ->
                 val request = chain.request()
                 val call = chain.call().request()
-                if (call.header(OWNED) == null || request.url != call.url || !isServerOrigin(request.url, server())) {
+                val mark = call.header(OWNED)
+                if (mark == null || request.url != call.url || !isServerOrigin(request.url, server())) {
                     return@addNetworkInterceptor chain.proceed(request)
                 }
-                chain.proceed(credentialed(request, token, asset, jar))
+                if (mark != account().orEmpty()) return@addNetworkInterceptor chain.proceed(request)
+                val sent = credentialed(request, token, asset, jar)
+                if (mark != account().orEmpty()) return@addNetworkInterceptor chain.proceed(request)
+                chain.proceed(sent)
             }
             .build()
 
@@ -221,8 +237,13 @@ internal fun credentialed(
     return session(authorised(request, app?.let(token)), jar.loadForRequest(request.url))
 }
 
-/** The header [AssetHttpClient] reads: [OWNED] for one of the app's own addresses, nothing for none. */
-fun assetHeaders(address: OwnedAddress?): Map<String, String> = if (address != null) mapOf(OWNED to "1") else emptyMap()
+/**
+ * The header [AssetHttpClient] reads: [OWNED], naming [account], the account
+ * the session signs in ([SessionManager.account]), for one of the app's own
+ * addresses; nothing for none.
+ */
+fun assetHeaders(address: OwnedAddress?, account: String?): Map<String, String> =
+    if (address != null) mapOf(OWNED to account.orEmpty()) else emptyMap()
 
 /**
  * The asset client's cookie jar: [jar] for foreign hosts, whose cookies a

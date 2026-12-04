@@ -11,12 +11,18 @@ import coil3.SingletonImageLoader
 import coil3.asImage
 import coil3.disk.DiskCache
 import coil3.memory.MemoryCache
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.asCoroutineDispatcher
+import kotlinx.coroutines.async
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
+import kotlinx.coroutines.withTimeoutOrNull
+import okhttp3.Cookie
+import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.mockwebserver.MockResponse
@@ -24,20 +30,29 @@ import okhttp3.mockwebserver.MockWebServer
 import okio.Path.Companion.toOkioPath
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.mochios.android.api.MochiError
+import org.mochios.android.api.toMochiError
 import org.mochios.android.i18n.FakeKeystore
 import org.mochios.android.ui.components.LastViewedStore
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
+import retrofit2.Retrofit
+import retrofit2.converter.gson.GsonConverterFactory
 import java.io.File
 import java.security.KeyStore
+import java.util.concurrent.ConcurrentLinkedQueue
+import java.util.concurrent.Executor
 import java.util.concurrent.atomic.AtomicInteger
+import kotlin.coroutines.CoroutineContext
 
 /**
  * What the session costs per request and what it leaves behind: the server
@@ -53,6 +68,12 @@ class SessionCacheTest {
     private lateinit var client: OkHttpClient
     private lateinit var images: ImageLoader
 
+    /** The server's origin, as the session manager holds it. */
+    private fun origin() = server.url("/").toString().trimEnd('/')
+
+    /** [identity] on the server, as [SessionManager.account] names it. */
+    private fun account(identity: String) = "$identity ${origin()}"
+
     @Before
     fun begin() {
         FakeKeystore.install()
@@ -62,7 +83,7 @@ class SessionCacheTest {
         runBlocking {
             session.clearAll()
             session.setServerUrl(server.url("/").toString())
-            session.saveSession("first")
+            session.saveSession("first", origin = origin())
         }
         client = OkHttpClient.Builder().cookieJar(session.cookieJar).build()
         images = ImageLoader.Builder(context)
@@ -89,7 +110,7 @@ class SessionCacheTest {
     }
 
     @Test
-    fun `the server's renewal of the same session writes nothing`() {
+    fun `the server sending the session again writes nothing`() {
         // Every write to the credential store is a new emission of it: a
         // re-sealed session differs from the stored one even when its value
         // does not.
@@ -111,10 +132,85 @@ class SessionCacheTest {
         assertEquals("first", runBlocking { session.currentToken.first() })
     }
 
+    // Older cores sent the session again with every answer: one to a request
+    // sent before an account switch carries the last account's.
     @Test
-    fun `a session the server changes is kept`() {
-        renewed("second")
-        assertEquals("second", runBlocking { session.currentToken.first() })
+    fun `a session an answer sets is neither kept nor sent`() {
+        runBlocking { session.saveSession("second", "bob", origin()) }
+        renewed("first")
+        assertEquals("THE POINT: not kept", "second", runBlocking { session.currentToken.first() })
+        server.enqueue(MockResponse())
+        client.newCall(Request.Builder().url(server.url("/feeds/-/info")).build()).execute().close()
+        server.takeRequest()
+        assertEquals("THE POINT: nor sent", "session=second", server.takeRequest().getHeader("Cookie"))
+    }
+
+    // Core reads this name before the plain one: one an answer left in the
+    // jar would ride every request across an account switch.
+    @Test
+    fun `a hosted session an answer sets is not sent`() {
+        server.enqueue(MockResponse().addHeader("Set-Cookie", "__Host-session=other; Path=/"))
+        client.newCall(Request.Builder().url(server.url("/feeds/-/info")).build()).execute().close()
+        server.enqueue(MockResponse())
+        client.newCall(Request.Builder().url(server.url("/feeds/-/info")).build()).execute().close()
+        server.takeRequest()
+        assertEquals("THE POINT", "session=first", server.takeRequest().getHeader("Cookie"))
+    }
+
+    // Two accounts on two servers taken up at once: one's session was kept
+    // after the other's server was chosen, and sent there.
+    @Test
+    fun `a session minted on another server is neither kept nor sent`() {
+        runBlocking { session.saveSession("s1", "alice", origin()) }
+        assertEquals(false, runBlocking { session.saveSession("foreign", "mallory", "https://elsewhere.example") })
+        assertEquals("THE POINT: not kept", "s1", runBlocking { session.currentToken.first() })
+        assertEquals("the account held stays named", account("alice"), session.account.value)
+        server.enqueue(MockResponse())
+        client.newCall(Request.Builder().url(server.url("/feeds/-/info")).build()).execute().close()
+        assertEquals("THE POINT: nor sent", "session=s1", server.takeRequest().getHeader("Cookie"))
+        assertEquals("the server's own, however written", true, runBlocking { session.saveSession("s2", "bob", server.url("/feeds").toString()) })
+    }
+
+    // The sign-in went out to one server, and another was chosen before the
+    // answer came back.
+    @Test
+    fun `a sign-in answered after another server was chosen is not kept`() {
+        val other = MockWebServer().apply { start() }
+        try {
+            other.enqueue(MockResponse().addHeader("Set-Cookie", "session=foreign; Path=/").setBody("""{"has_identity": true}"""))
+            val retrofit = Retrofit.Builder()
+                .baseUrl(other.url("/"))
+                .client(OkHttpClient.Builder().cookieJar(session.cookieJar).build())
+                .addConverterFactory(GsonConverterFactory.create())
+                .build()
+            val auth = AuthRepository(retrofit.create(AuthApi::class.java), retrofit.create(TokenApi::class.java), session)
+            val failure = runCatching { runBlocking { auth.verifyCode("123456") } }.exceptionOrNull()
+            assertTrue("THE POINT: it fails", failure is AuthRepository.Moved)
+            assertTrue("as a server not reached", failure!!.toMochiError() is MochiError.NetworkError)
+            assertEquals("THE POINT: not kept", "first", runBlocking { session.currentToken.first() })
+            server.enqueue(MockResponse())
+            client.newCall(Request.Builder().url(server.url("/feeds/-/info")).build()).execute().close()
+            assertEquals("THE POINT: nor sent", "session=first", server.takeRequest().getHeader("Cookie"))
+            // An image a peer names on the server that answered.
+            other.enqueue(MockResponse())
+            OkHttpClient.Builder().cookieJar(session.cookieJar).build()
+                .newCall(Request.Builder().url(other.url("/people/p/-/avatar")).build()).execute().close()
+            other.takeRequest()
+            assertNull("THE POINT: nor sent to the server that answered", other.takeRequest().getHeader("Cookie"))
+        } finally {
+            other.shutdown()
+        }
+    }
+
+    // A fetch of an app's token running as the session is replaced brings a
+    // token the server minted for either account.
+    @Test
+    fun `a token minted under a session since replaced is not kept`() {
+        runBlocking { session.saveSession("s1", "alice", origin()) }
+        assertEquals(false, runBlocking { session.keepToken("feeds", "token-s0", "s0") })
+        assertNull("THE POINT", runBlocking { session.getToken("feeds") })
+        assertEquals(true, runBlocking { session.keepToken("feeds", "token-s1", "s1") })
+        assertEquals("token-s1", runBlocking { session.getToken("feeds") })
     }
 
     @Test
@@ -195,6 +291,115 @@ class SessionCacheTest {
         assertNull(LastViewedStore.get(context, "forums"))
     }
 
+    // An account that was never bound - its account read failed - leaves
+    // what it had open as surely as one that was.
+    @Test
+    fun `an account taking the binding from none forgets the items the apps last had open`() {
+        LastViewedStore.set(context, "forums", "forum1")
+        runBlocking { session.setBoundAccount("first-identity") }
+        assertNull("THE POINT", LastViewedStore.get(context, "forums"))
+    }
+
+    // Core takes an app's token only for the user its session signs in.
+    @Test
+    fun `another account's session drops the apps' tokens and the same account's keeps them`() {
+        runBlocking {
+            session.saveSession("s1", "alice", origin())
+            session.saveToken("feeds", "alice-token")
+            session.saveSession("s1-again", "alice", origin())
+        }
+        assertEquals("the same account's", "alice-token", runBlocking { session.getToken("feeds") })
+        runBlocking { session.saveSession("s2", "bob", origin()) }
+        assertNull("THE POINT: not given to another account's requests", runBlocking { session.getToken("feeds") })
+        runBlocking {
+            session.saveToken("feeds", "bob-token")
+            session.saveSession("s3", origin = origin())
+        }
+        assertNull("nor to a session whose account is not yet known", runBlocking { session.getToken("feeds") })
+    }
+
+    // A host whose images both accounts load would see one cookie for both.
+    @Test
+    fun `a new session drops other hosts' cookies and keeps the server's own`() {
+        val elsewhere = "https://cdn.example/".toHttpUrl()
+        val own = server.url("/")
+        session.cookieJar.saveFromResponse(elsewhere, listOf(Cookie.parse(elsewhere, "track=1")!!))
+        session.cookieJar.saveFromResponse(own, listOf(Cookie.parse(own, "lang=fi")!!))
+        runBlocking { session.saveSession("second", "bob", origin()) }
+        assertTrue("THE POINT", session.cookieJar.loadForRequest(elsewhere).isEmpty())
+        assertEquals(listOf("lang", "session"), session.cookieJar.loadForRequest(own).map { cookie -> cookie.name }.sorted())
+    }
+
+    // A request made for the account held is sent with its credential only
+    // while that account is named: it is unnamed before its session goes, and
+    // the next is named only once its own is held.
+    @Test
+    fun `the account is unnamed before another's session is kept`() {
+        // Held still, so nothing but the session's own changes names an account.
+        val still = SessionManager(context, CoroutineScope(Executor { }.asCoroutineDispatcher()))
+        runBlocking { still.saveSession("first", "alice", origin()) }
+        // Each account named, with the session stored as it was named: the
+        // collector runs as the name is set, and reads the store before the
+        // change goes on.
+        val named = mutableListOf<Pair<String?, String?>>()
+        val watching = CoroutineScope(Dispatchers.Unconfined).launch {
+            still.account.collect { account -> named += account to runBlocking { still.currentToken.first() } }
+        }
+        try {
+            runBlocking { still.saveSession("second", "bob", origin()) }
+        } finally {
+            watching.cancel()
+        }
+        assertEquals(account("alice") to "first", named.first())
+        assertEquals("THE POINT: unnamed before the second account's session is stored", null to "first", named[1])
+        assertEquals("THE POINT: the second account named only beside its own session", account("bob") to "second", named[2])
+        assertEquals(3, named.size)
+    }
+
+    // The account a session is bound to is named as that session's: were it
+    // named after the binding's write, another account's session kept in
+    // between would be held beside the first account's name.
+    @Test
+    fun `an account bound as another's session is kept is not named beside it`() {
+        runBlocking { session.saveSession("s1", origin = origin()) }
+        // Runs what is dispatched to it only when asked, so the binding can be
+        // held between its write and what follows it.
+        val queue = ConcurrentLinkedQueue<Runnable>()
+        val paused = object : CoroutineDispatcher() {
+            override fun dispatch(context: CoroutineContext, block: Runnable) {
+                queue.add(block)
+            }
+        }
+        fun drain() {
+            while (true) queue.poll()?.run() ?: return
+        }
+        // The account the store holds, read afresh.
+        fun stored() = SessionManager(context, CoroutineScope(Executor { }.asCoroutineDispatcher())).account.value
+        val binding = CoroutineScope(paused).async { session.bindSession("s1", "alice") }
+        // The binding runs up to its write, which runs its change here too,
+        // and no further: what is asked for once the write has landed is what
+        // follows it.
+        val deadline = System.currentTimeMillis() + 5_000
+        while (stored() == null) {
+            check(System.currentTimeMillis() < deadline) { "the binding never wrote" }
+            if (queue.peek() != null && stored() == null) queue.poll()!!.run() else Thread.sleep(5)
+        }
+        val saving = CoroutineScope(Dispatchers.IO).async { session.saveSession("s2", "bob", origin()) }
+        // Unserialised, the save runs to its end here; serialised, it waits
+        // for the binding.
+        runBlocking { withTimeoutOrNull(2_000) { saving.await() } }
+        val finish = System.currentTimeMillis() + 15_000
+        while (!binding.isCompleted) {
+            check(System.currentTimeMillis() < finish) { "the binding never finished" }
+            drain()
+            Thread.sleep(10)
+        }
+        assertEquals(true, runBlocking { binding.await() })
+        assertEquals(true, runBlocking { withTimeout(15_000) { saving.await() } })
+        assertEquals("s2", runBlocking { session.currentToken.first() })
+        assertEquals("THE POINT", account("bob"), session.account.value)
+    }
+
     // The address is where the app points, not part of the session: emptied,
     // the next sign-in went to mochi-os.org with nothing saying so.
     @Test
@@ -259,5 +464,44 @@ class SessionCacheTest {
         assertEquals("the same server keeps them", "wiki1", LastViewedStore.get(context, "wikis"))
         runBlocking { session.setServerUrl("https://elsewhere.example") }
         assertNull(LastViewedStore.get(context, "wikis"))
+    }
+
+    // The image loader files what it fetches with the session's credential
+    // under this: it must name the account whose session is kept, as soon as
+    // that session is.
+    @Test
+    fun `the account is held in memory as the session naming it is kept`() {
+        val still = SessionManager(context, CoroutineScope(java.util.concurrent.Executor { }.asCoroutineDispatcher()))
+        runBlocking { still.saveSession("s1", "alice", origin()) }
+        assertEquals(account("alice"), still.account.value)
+        runBlocking { still.saveSession("s2", origin = origin()) }
+        assertNull("a session whose account is not yet known names none", still.account.value)
+        runBlocking { still.bindSession("s2", "bob") }
+        assertEquals(account("bob"), still.account.value)
+        runBlocking { still.bindSession("s1", "carol") }
+        assertEquals("a session no longer kept binds nothing", account("bob"), still.account.value)
+        assertEquals("read again as the app starts", account("bob"), SessionManager(context).account.value)
+        runBlocking { still.setServerUrl("https://elsewhere.example") }
+        assertNull(still.account.value)
+        runBlocking { still.saveSession("s3", "dave", "https://elsewhere.example") }
+        assertEquals("named with the server it signs in to", "dave https://elsewhere.example", still.account.value)
+        runBlocking { still.clearAll() }
+        assertNull(still.account.value)
+    }
+
+    // A server the user also holds an account on can answer the identity read
+    // with another account's identity: what it serves is then filed apart
+    // from what that account's own server serves.
+    @Test
+    fun `the same identity on another server is another account`() {
+        val still = SessionManager(context, CoroutineScope(Executor { }.asCoroutineDispatcher()))
+        runBlocking { still.saveSession("s1", "alice", origin()) }
+        val honest = still.account.value
+        runBlocking {
+            still.setServerUrl("https://elsewhere.example")
+            still.saveSession("s2", "alice", "https://elsewhere.example")
+        }
+        assertNotNull(still.account.value)
+        assertNotEquals("THE POINT", honest, still.account.value)
     }
 }

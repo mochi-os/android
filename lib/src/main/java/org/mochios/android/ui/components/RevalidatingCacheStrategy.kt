@@ -5,20 +5,175 @@
 
 package org.mochios.android.ui.components
 
-import coil3.Extras
+import coil3.ImageLoader
+import coil3.Uri
 import coil3.annotation.ExperimentalCoilApi
-import coil3.getExtra
+import coil3.decode.ImageSource
+import coil3.fetch.FetchResult
+import coil3.fetch.Fetcher
+import coil3.fetch.SourceFetchResult
 import coil3.network.CacheStrategy
+import coil3.network.ConcurrentRequestStrategy
+import coil3.network.HttpException
+import coil3.network.NetworkClient
+import coil3.network.NetworkFetcher
 import coil3.network.NetworkHeaders
 import coil3.network.NetworkRequest
 import coil3.network.NetworkResponse
+import coil3.network.okhttp.asNetworkClient
 import coil3.request.Options
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import okhttp3.Interceptor
+import okhttp3.OkHttpClient
 import okhttp3.Protocol
 import okhttp3.Request
 import okhttp3.Response
+import okhttp3.ResponseBody.Companion.asResponseBody
+import okhttp3.ResponseBody.Companion.toResponseBody
+import okio.buffer
+import okio.sink
+import okio.source
+import java.io.File
 import java.io.IOException
-import java.util.concurrent.ConcurrentHashMap
+import java.util.Collections
+import kotlin.coroutines.AbstractCoroutineContextElement
+import kotlin.coroutines.CoroutineContext
+
+/**
+ * The image loader's fetcher for images over [client]: held copies served and
+ * asked after as [RevalidatingCacheStrategy] says, a failing server covered by
+ * [StaleIfError], and loads of one copy taking turns, whichever client fetches
+ * it ([Sharing]), except a load that only reads the held copy
+ * ([RevalidatingCacheStrategy.Reading]), which stores nothing and need not wait
+ * out a load asking the server for the same image. No load holds a copy's
+ * cache entry open past its fetch ([Released]): an entry held open takes no
+ * answer. [now] is the clock a held copy's age is read on.
+ */
+@OptIn(ExperimentalCoilApi::class)
+fun imageFetcher(now: () -> Long = System::currentTimeMillis, client: () -> OkHttpClient): Fetcher.Factory<Uri> {
+    val network = NetworkFetcher.Factory(
+        networkClient = { Unheld(Storing(client().newBuilder().addInterceptor(StaleIfError()).build().asNetworkClient())) },
+        cacheStrategy = { RevalidatingCacheStrategy(now) },
+        concurrentRequestStrategy = { Sharing },
+    )
+    return object : Fetcher.Factory<Uri> {
+        override fun create(data: Uri, options: Options, imageLoader: ImageLoader): Fetcher? {
+            val fetcher = network.create(data, options, imageLoader) ?: return null
+            return Released(fetcher, data.toString(), options.diskCacheKey ?: data.toString(), imageLoader)
+        }
+    }
+}
+
+/**
+ * [fetcher] for [address], whose copy found or stored is let go of at once
+ * and read by the file it is held in, under its disk cache [key]: held open
+ * until decoded, as the loader holds it, the entry could take no answer
+ * another load stored meanwhile. A file an answer replaces is replaced whole,
+ * so the decoder reads the copy or the answer; one gone before it is read
+ * fails the load. A load that only reads the held copy
+ * ([RevalidatingCacheStrategy.Reading]) finds it in [storing]'s turn, apart
+ * from any answer being stored for the address.
+ *
+ * An empty copy is no image: an answer stored over an entry removed while it
+ * was asked after keeps the answer's description and loses the bytes. It is
+ * removed, and the server asked once more; a load reading the held copy alone
+ * fails instead, as with no copy, and the load asking the server follows. A
+ * load asking the server that fails leaves the copy due to be asked after,
+ * whatever the answer that failed to be stored said; one given up on says
+ * nothing of the copy.
+ */
+private class Released(
+    private val fetcher: Fetcher,
+    private val address: String,
+    private val key: String,
+    private val loader: ImageLoader,
+) : Fetcher {
+    override suspend fun fetch(): FetchResult? {
+        if (currentCoroutineContext()[RevalidatingCacheStrategy.Reading] != null) {
+            return storing.take(address) { release(fetcher.fetch()) } ?: throw IOException("The copy held is empty")
+        }
+        try {
+            return release(fetcher.fetch()) ?: release(fetcher.fetch()) ?: throw IOException("The answer stored is empty")
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            RevalidatingCacheStrategy.lapse(key)
+            throw e
+        }
+    }
+
+    /** [result], its copy let go of and read by its file; null for an empty copy, which is removed. */
+    private fun release(result: FetchResult?): FetchResult? {
+        if (result !is SourceFetchResult) return result
+        val source = result.source
+        val file = source.fileOrNull() ?: return result
+        // Let go of whatever happens: an entry held open takes no answer for
+        // as long as the app runs.
+        val empty = try {
+            source.fileSystem.metadata(file).size == 0L
+        } finally {
+            source.close()
+        }
+        if (empty) {
+            loader.diskCache?.remove(key)
+            return null
+        }
+        return SourceFetchResult(ImageSource(file, source.fileSystem, key, null, source.metadata), result.mimeType, result.dataSource)
+    }
+}
+
+/**
+ * Loads of one copy, by disk cache key, one at a time across the image
+ * loader's fetchers, which share its disk cache: loads asking together each
+ * held the copy open, so none could store its answer. Each takes its turn in
+ * full, so one that follows an answer finds that answer stored, and a copy
+ * the server has just answered for is not asked after again by the loads
+ * waiting on it ([RevalidatingCacheStrategy.MOMENT]). A load that only reads
+ * the held copy ([RevalidatingCacheStrategy.Reading]) runs at once.
+ */
+@OptIn(ExperimentalCoilApi::class)
+private object Sharing : ConcurrentRequestStrategy {
+    private val turns = Turns()
+
+    override suspend fun apply(key: String, block: suspend () -> FetchResult): FetchResult =
+        if (currentCoroutineContext()[RevalidatingCacheStrategy.Reading] != null) block() else turns.take(key, block)
+}
+
+/**
+ * Turns, by image address, at a copy's cache entry: storing an answer to a
+ * revalidation ([Storing]), or reading the held copy before the server is asked
+ * ([Released]). The entry takes no answer while a load reading it holds it
+ * open.
+ */
+internal val storing = Turns()
+
+/**
+ * One holder at a time for each key, the others waiting in the order they
+ * came. A key is let go of once none holds or waits for it.
+ */
+internal class Turns {
+    private class Turn {
+        val mutex = Mutex()
+        var users = 0
+    }
+
+    private val turns = HashMap<String, Turn>()
+
+    suspend fun <T> take(key: String, block: suspend () -> T): T {
+        val turn = synchronized(turns) { turns.getOrPut(key) { Turn() }.also { turn -> turn.users++ } }
+        try {
+            return turn.mutex.withLock { block() }
+        } finally {
+            synchronized(turns) {
+                turn.users--
+                if (turn.users == 0) turns.remove(key)
+            }
+        }
+    }
+}
 
 /**
  * How the image loader treats what it holds on disk. Coil's default serves a
@@ -27,14 +182,16 @@ import java.util.concurrent.ConcurrentHashMap
  * however often its owner changed it.
  *
  * This honours the server's `max-age`: within it the held copy is served; past
- * it, or under `no-cache`, the server is asked again with the copy's validator,
- * and a 304 keeps the held bytes. An answer that names no lifetime is served
- * from the cache as before - attachment and variant addresses never change
- * their bytes.
+ * it, or under `no-cache`, the server is asked again, with the copy's
+ * validators where it has them, and a 304 keeps the held bytes. An answer that
+ * names no lifetime is served from the cache as before - attachment and
+ * variant addresses never change their bytes.
  *
- * A load marked [HELD] asks for the held copy alone, to draw it at once
- * whatever its age ([HeldImage]); one past its lifetime is noted [overdue], so
- * the load that asks the server follows it.
+ * A load running in a [Reading] asks for the held copy alone, to draw it at
+ * once whatever its age ([HeldImage]); one past its lifetime is noted on the
+ * [Reading], so the load that asks the server follows it. When each copy read
+ * or answered for falls due to be asked after is kept for the loads that draw
+ * it from memory ([overdue]).
  */
 @OptIn(ExperimentalCoilApi::class)
 class RevalidatingCacheStrategy(
@@ -49,32 +206,46 @@ class RevalidatingCacheStrategy(
         val key = options.diskCacheKey ?: networkRequest.url
         val control = control(cacheResponse.headers)
         val lifetime = control.lifetime
-        // A copy its server has since refused (see write) is never current.
-        val refused = cacheResponse.code !in 200..299
+        // A copy its server has since refused, or an answer that was no image
+        // (see write), is never current; nor is a web page, such as the
+        // sign-in page a network's portal answers every address with.
+        val refused = cacheResponse.code !in 200..299 || page(cacheResponse.headers["Content-Type"])
+        // A copy the server answered for a moment ago stands, whatever its
+        // lifetime, for the loads that waited on that answer ([Sharing]).
+        val answered = now() - cacheResponse.responseMillis
         val fresh = when {
             refused -> false
+            answered in 0L until MOMENT -> true
             control.revalidate -> false
             lifetime == null -> true
-            else -> now() - cacheResponse.responseMillis < lifetime * 1000
+            else -> answered < lifetime * 1000
         }
         // Offline, or to draw it before the server is asked, the loader asks
         // for the held copy alone; there is no server to ask again. A refused
-        // copy, served, fails the load. A copy served offline is taken as the
-        // current one, as before.
+        // copy, served, fails the load, or is a 304 the server sent unasked,
+        // whose bytes are no answer: either way it is noted stale, and its
+        // refusal has already made it due (see write). A copy served offline
+        // keeps its lifetime from now, as one a failing server's stand-in
+        // keeps.
         if (control(networkRequest.headers).cached) {
+            val reading = currentCoroutineContext()[Reading]
+            if (reading != null && !fresh) reading.stale = true
             when {
                 refused -> Unit
-                !options.getExtra(HELD) -> overdue -= key
-                !fresh -> overdue += key
+                reading == null -> schedule(key, control, now())
+                else -> schedule(key, control, cacheResponse.responseMillis)
             }
             return CacheStrategy.ReadResult(cacheResponse)
         }
-        if (fresh) return CacheStrategy.ReadResult(cacheResponse)
-        // A refused copy is asked after afresh, without its validators: a
-        // failing server's stand-in 304 ([StaleIfError]) must not make it
-        // current again.
+        if (fresh) {
+            schedule(key, control, cacheResponse.responseMillis)
+            return CacheStrategy.ReadResult(cacheResponse)
+        }
+        // A refused copy is asked after afresh and unmarked: a failing
+        // server's stand-in 304 ([StaleIfError]) must not make it current
+        // again.
         if (refused) return CacheStrategy.ReadResult(networkRequest)
-        val headers = networkRequest.headers.newBuilder()
+        val headers = networkRequest.headers.newBuilder().set(REVALIDATION, "1")
         cacheResponse.headers["ETag"]?.let { headers.set("If-None-Match", it) }
         cacheResponse.headers["Last-Modified"]?.let { headers.set("If-Modified-Since", it) }
         return CacheStrategy.ReadResult(networkRequest.copy(headers = headers.build()))
@@ -87,20 +258,31 @@ class RevalidatingCacheStrategy(
         options: Options,
     ): CacheStrategy.WriteResult {
         val key = options.diskCacheKey ?: networkRequest.url
-        if (networkResponse.code == NOT_MODIFIED && cacheResponse != null) {
-            // The held bytes stand: the held response, whose body reads them
-            // from the cache, is written back with the new answer's headers
-            // over its own and the time the answer came, from which the next
-            // lifetime is counted. A response without a body would leave the
-            // cache an empty image.
+        if (networkResponse.code == NOT_MODIFIED) {
+            // A 304 says the copy the request named stands. One to a request
+            // that named none, for an entry whose description could not be
+            // read or for none at all, is no answer: stored, the old bytes
+            // would be drawn as one. The load fails, before anything is
+            // written, so the entry is let go of as it was.
+            if (cacheResponse == null) throw HttpException(NetworkResponse(code = NOT_MODIFIED))
+            // A refused copy is asked after without its validators, so a 304
+            // says nothing of it either. The load fails as the refusal it
+            // still is, or, for a web page, as the stray 304 it is.
+            if (cacheResponse.code !in 200..299) throw HttpException(NetworkResponse(code = cacheResponse.code))
+            if (page(cacheResponse.headers["Content-Type"])) throw HttpException(NetworkResponse(code = NOT_MODIFIED))
+            // The held bytes stand: the held response is written back with
+            // the new answer's headers over its own and the time the answer
+            // came, from which the next lifetime is counted. It carries no
+            // body, so the bytes held stay as they are.
             val headers = cacheResponse.headers.newBuilder()
             for ((name, values) in networkResponse.headers.asMap()) headers.set(name, values)
-            overdue -= key
+            val merged = headers.build()
+            schedule(key, control(merged), networkResponse.responseMillis)
             return CacheStrategy.WriteResult(
                 cacheResponse.copy(
                     requestMillis = networkResponse.requestMillis,
                     responseMillis = networkResponse.responseMillis,
-                    headers = headers.build(),
+                    headers = merged,
                 )
             )
         }
@@ -111,82 +293,209 @@ class RevalidatingCacheStrategy(
         // loader's open hold on the entry in place, and no later answer could
         // be stored over it. A refusal saying the image is gone or no longer
         // the user's to see marks it refused: it is not drawn before the
-        // server is asked, nor offline.
+        // server is asked, nor offline. An entry whose description could not
+        // be read, or no entry, takes the answer's status alone, which reads
+        // as refused: written nothing, the loader would keep its hold on the
+        // entry for as long as the app runs, and no later answer could be
+        // stored over it. Either way the load fails, which leaves the copy due
+        // for every view ([Released]).
         if (networkResponse.code !in 200..299) {
-            if (cacheResponse == null) return CacheStrategy.WriteResult.DISABLED
+            if (cacheResponse == null) return CacheStrategy.WriteResult(networkResponse.copy(body = null))
             if (networkResponse.code in REFUSALS) return CacheStrategy.WriteResult(cacheResponse.copy(code = networkResponse.code))
             return CacheStrategy.WriteResult(cacheResponse)
         }
-        overdue -= key
+        schedule(key, control(networkResponse.headers), networkResponse.responseMillis)
         return CacheStrategy.WriteResult(networkResponse)
     }
 
-    /** A `Cache-Control`, as far as it bears on serving a held copy. */
-    private class Control(val lifetime: Long?, val revalidate: Boolean, val cached: Boolean)
-
-    private fun control(headers: NetworkHeaders): Control {
-        var lifetime: Long? = null
-        var revalidate = false
-        var cached = false
-        for (value in headers.getAll("Cache-Control")) {
-            for (directive in value.split(',')) {
-                val part = directive.trim().lowercase()
-                when {
-                    part == "no-cache" -> revalidate = true
-                    part == "only-if-cached" -> cached = true
-                    part.startsWith("max-age=") -> lifetime = part.removePrefix("max-age=").trim('"').toLongOrNull()
-                }
-            }
+    /**
+     * Notes when the copy under [key], described by [control] and counted
+     * [from] the time it was answered, falls due to be asked after: at once
+     * under `no-cache`, never with no lifetime.
+     */
+    private fun schedule(key: String, control: Control, from: Long) {
+        val lifetime = control.lifetime
+        when {
+            control.revalidate -> due[key] = Due(Long.MIN_VALUE, now)
+            lifetime == null -> due.remove(key)
+            else -> due[key] = Due(from + lifetime * 1000, now)
         }
-        return Control(lifetime, revalidate, cached)
+    }
+
+    /**
+     * Marks the fetch of a load that asks for the held copy alone, to draw it
+     * before the server is asked, and notes what it found of the copy.
+     */
+    class Reading : AbstractCoroutineContextElement(Reading) {
+        /** Whether the copy had outlived its lifetime. */
+        @Volatile
+        var stale = false
+            internal set
+
+        companion object Key : CoroutineContext.Key<Reading>
     }
 
     companion object {
-        /** Set on a load that asks for the held copy alone, to draw it before the server is asked. */
-        val HELD = Extras.Key(default = false)
+        /** How long, in ms, a copy just answered for stands whatever its lifetime. */
+        internal const val MOMENT = 1_000L
 
-        private const val NOT_MODIFIED = 304
-
-        /** Answers saying the image is gone or no longer the user's to see. */
-        private val REFUSALS = setOf(403, 404, 410)
-
-        private val overdue: MutableSet<String> = ConcurrentHashMap.newKeySet()
+        /** How many copies' due times are kept. */
+        internal const val KEPT = 8192
 
         /**
-         * Whether the copy held under the disk cache [key] was drawn past its
-         * lifetime by a [HELD] load, and its server has not answered for it
+         * When each copy, by disk cache key, falls due to be asked after: the
+         * [KEPT] used most lately, so the map does not grow with every image
+         * the app shows. A copy let go of is one no view has drawn for long;
+         * read from disk again, its age is read afresh.
+         */
+        private val due: MutableMap<String, Due> = Collections.synchronizedMap(
+            object : LinkedHashMap<String, Due>(16, 0.75f, true) {
+                override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, Due>): Boolean = size > KEPT
+            }
+        )
+
+        /**
+         * Whether the copy held under the disk cache [key] has outlived its
+         * lifetime or been refused, and its server has not answered for it
          * since.
          */
-        fun overdue(key: String?): Boolean = key != null && key in overdue
+        fun overdue(key: String?): Boolean = key != null && due[key]?.passed() == true
+
+        /** Marks the copy under the disk cache [key] due: a load asking the server for it failed. */
+        internal fun lapse(key: String) {
+            due[key] = Due(Long.MIN_VALUE, System::currentTimeMillis)
+        }
+
+        /** Whether [error] is a server saying the image is gone or no longer the user's to see. */
+        fun refusal(error: Throwable?): Boolean = (error as? HttpException)?.response?.code in REFUSALS
+    }
+}
+
+/** A time [at] which a copy falls due, on the clock [now] it is read on. */
+private class Due(private val at: Long, private val now: () -> Long) {
+    fun passed(): Boolean = now() >= at
+}
+
+private const val NOT_MODIFIED = 304
+
+/** Answers saying the image is gone or no longer the user's to see. */
+private val REFUSALS = setOf(403, 404, 410)
+
+/** The header on a request asking a server after a copy held ([StaleIfError]). */
+internal const val REVALIDATION = "Mochi-Revalidation"
+
+/** A `Cache-Control`, as far as it bears on serving a held copy. */
+private class Control(val lifetime: Long?, val revalidate: Boolean, val cached: Boolean)
+
+private fun control(headers: NetworkHeaders): Control {
+    var lifetime: Long? = null
+    var revalidate = false
+    var cached = false
+    for (value in headers.getAll("Cache-Control")) {
+        for (directive in value.split(',')) {
+            val part = directive.trim().lowercase()
+            when {
+                part == "no-cache" -> revalidate = true
+                part == "only-if-cached" -> cached = true
+                part.startsWith("max-age=") -> lifetime = part.removePrefix("max-age=").trim('"').toLongOrNull()
+            }
+        }
+    }
+    return Control(lifetime, revalidate, cached)
+}
+
+/**
+ * [network], except for a request for the held copy alone (`only-if-cached`),
+ * which comes here only when no copy that can be read is held. It fails at
+ * once, as the client, which keeps no cache of its own, would answer it, but
+ * without waiting behind other requests for a connection to the server. A
+ * failure, unlike an answer, also makes the loader let go of an entry whose
+ * description it could not read: an answer it may not store would leave the
+ * entry open, and no later answer could be stored over it.
+ */
+private class Unheld(private val network: NetworkClient) : NetworkClient {
+    override suspend fun <T> executeRequest(request: NetworkRequest, block: suspend (NetworkResponse) -> T): T {
+        if (control(request.headers).cached) throw HttpException(NetworkResponse(code = UNSATISFIABLE))
+        return network.executeRequest(request, block)
+    }
+
+    private companion object {
+        const val UNSATISFIABLE = 504
     }
 }
 
 /**
- * Stale-if-error for the image loader's revalidations. Asked after a held copy,
- * a server that fails (a 5xx, or no answer at all) is answered as if it had
- * said the copy stands, so the held image is shown rather than a placeholder:
- * the loader fails a load on any answer but a 2xx or 304, though the held copy
- * survives on disk. A friend's server that is offline answers its avatar 502
- * through ours. The copy then keeps its lifetime from now, and is asked after
- * again when that passes. A 4xx passes through: the image is gone or no longer
- * the user's to see.
+ * [network], with each answer stored in its turn ([storing]), apart from
+ * loads reading the held copy before the server is asked: one of those
+ * holding the copy's entry open as the answer came would have the entry
+ * refuse it. The turn is taken once the answer has come, and an answer
+ * asking after a held copy has come whole ([StaleIfError]), so a load reading
+ * the held copy never waits on the server, only on the answer being stored.
+ */
+private class Storing(private val network: NetworkClient) : NetworkClient {
+    override suspend fun <T> executeRequest(request: NetworkRequest, block: suspend (NetworkResponse) -> T): T =
+        network.executeRequest(request) { response -> storing.take(request.url) { block(response) } }
+}
+
+/**
+ * Stale-if-error for the image loader's revalidations, the requests the
+ * strategy marks [REVALIDATION]: asked after a held copy, a server that fails
+ * (a 5xx, a 4xx such as 429 or 401 that says nothing of the image, a redirect
+ * the client could not follow, an image whose bytes break off, or no answer
+ * at all) is answered as if it had said the copy stands, so the held image is
+ * shown rather than a placeholder: the loader fails a load on any answer but
+ * a 2xx or 304, though the held copy survives on disk. A friend's server that
+ * is offline answers its avatar 502 through ours. The copy then keeps its
+ * lifetime from now, and is asked after again when that passes. A refusal
+ * passes through: the image is gone or no longer the user's to see. A web
+ * page, such as a network's portal answers every address with, is a failure
+ * too. A new image is read whole here, so one that breaks off is known for a
+ * failure before the loader stores it, and the loader stores it at once: the
+ * copy's entry is not open to be written while its bytes come, so a load
+ * drawing the held copy meanwhile does not wait on them ([Storing]). One of
+ * up to [LIMIT] bytes, an avatar's worth, is read into memory, a larger one
+ * into a file, so no answer is held in memory whole however large a server
+ * makes it. The mark is taken off before the request leaves.
  */
 class StaleIfError(private val now: () -> Long = System::currentTimeMillis) : Interceptor {
     override fun intercept(chain: Interceptor.Chain): Response {
-        val request = chain.request()
-        if (request.header("If-None-Match") == null && request.header("If-Modified-Since") == null) {
-            return chain.proceed(request)
-        }
+        val marked = chain.request()
+        if (marked.header(REVALIDATION) == null) return chain.proceed(marked)
+        val request = marked.newBuilder().removeHeader(REVALIDATION).build()
         val response = try {
-            chain.proceed(request)
-        } catch (e: IOException) {
-            // A load the caller gave up on is not a failure to cover.
-            if (chain.call().isCanceled()) throw e
+            val answer = chain.proceed(request)
+            if (answer.code in 200..299) whole(answer) else answer
+        } catch (_: IOException) {
+            // One the caller gave up on is not answered: the client fails a
+            // cancelled call whatever its interceptors answer.
             return held(request)
         }
-        if (response.code < 500) return response
+        if (response.code in 200..299 && !page(response.header("Content-Type"))) return response
+        if (response.code == NOT_MODIFIED || response.code in REFUSALS) return response
         response.close()
         return held(request)
+    }
+
+    /** [answer], read whole: into memory up to [LIMIT] bytes, a larger one into a file. */
+    private fun whole(answer: Response): Response {
+        val body = answer.body
+        val type = body.contentType()
+        body.use {
+            val source = body.source()
+            if (!source.request(LIMIT + 1)) {
+                return answer.newBuilder().body(source.buffer.readByteString().toResponseBody(type)).build()
+            }
+            val file = File.createTempFile("image", null)
+            try {
+                file.sink().buffer().use { sink -> sink.writeAll(source) }
+                val length = file.length()
+                // Read by its handle alone: the name goes now, so nothing is
+                // left behind however the answer is used.
+                return answer.newBuilder().body(file.source().buffer().asResponseBody(type, length)).build()
+            } finally {
+                file.delete()
+            }
+        }
     }
 
     /** The answer a server gives when the copy asked after stands. */
@@ -201,4 +510,16 @@ class StaleIfError(private val now: () -> Long = System::currentTimeMillis) : In
             .receivedResponseAtMillis(time)
             .build()
     }
+
+    companion object {
+        /** The largest answer read whole, in bytes. */
+        const val LIMIT = 1L shl 20
+    }
 }
+
+/**
+ * Whether [type], a `Content-Type`, names a web page, which no image is. Plain
+ * text says nothing: a server whose types do not name an image's format
+ * answers with it.
+ */
+private fun page(type: String?): Boolean = type?.trim()?.startsWith("text/html", ignoreCase = true) == true

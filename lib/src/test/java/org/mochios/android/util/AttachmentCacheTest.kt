@@ -5,15 +5,35 @@
 
 package org.mochios.android.util
 
+import androidx.core.content.FileProvider
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.asCoroutineDispatcher
+import kotlinx.coroutines.runBlocking
+import okhttp3.OkHttpClient
+import okhttp3.ResponseBody.Companion.toResponseBody
+import okhttp3.mockwebserver.Dispatcher
+import okhttp3.mockwebserver.MockResponse
+import okhttp3.mockwebserver.MockWebServer
+import okhttp3.mockwebserver.RecordedRequest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
+import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.mochios.android.api.OWNED
+import org.mochios.android.api.OwnedAddress
+import org.mochios.android.auth.SessionManager
+import org.mochios.android.i18n.FakeKeystore
+import org.mochios.android.model.Attachment
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import org.robolectric.util.ReflectionHelpers
 import java.io.File
+import java.util.concurrent.Executor
 
 /**
  * What the opener keeps on the device: the files it downloads and stages are
@@ -28,6 +48,13 @@ class AttachmentCacheTest {
     private val dir = File(context.cacheDir, "attachments")
     private val day = 24L * 60 * 60 * 1000
 
+    // The provider holds each authority's roots for the life of the process,
+    // and each test has a cache directory of its own.
+    @Before
+    fun begin() {
+        ReflectionHelpers.getStaticField<HashMap<*, *>>(FileProvider::class.java, "sCache").clear()
+    }
+
     private fun file(path: String, age: Long, now: Long): File =
         File(dir, path).apply {
             parentFile?.mkdirs()
@@ -40,11 +67,88 @@ class AttachmentCacheTest {
         val now = System.currentTimeMillis()
         val old = file("old.pdf", 8 * day, now)
         val shared = file("shared/old.pdf", 8 * day, now)
+        val account = file(AttachmentOpener.holder(dir, "alice").name + "/old.pdf", 8 * day, now)
+        val bytes = file("bytes/copy/old.pdf", 8 * day, now)
         val fresh = file("fresh.pdf", day, now)
+        val kept = file("bytes/kept/fresh.pdf", day, now)
         AttachmentOpener.prune(dir, now)
         assertFalse(old.exists())
         assertFalse("the shared copies too", shared.exists())
+        assertFalse("and each account's", account.exists())
+        assertFalse("and the bytes handed in", bytes.exists())
+        assertFalse("with the directory each was kept apart in", bytes.parentFile!!.exists())
         assertTrue(fresh.exists())
+        assertTrue(kept.exists())
+    }
+
+    // A market asset fetched for one account, written after another signed
+    // in and fetched one of the same name.
+    @Test
+    fun `bytes handed in under one name are each kept apart`() {
+        val first = AttachmentOpener.cacheBytes(context, "asset.pdf", "alice".toResponseBody())
+        val second = AttachmentOpener.cacheBytes(context, "asset.pdf", "bob".toResponseBody())
+        assertEquals("THE POINT", "alice", first.readText())
+        assertEquals("bob", second.readText())
+        assertEquals("asset.pdf", AttachmentOpener.unopened(second, null).name)
+    }
+
+    // A download an account switch raced, or one left by a process that died
+    // before the switch forgot it, is the last account's.
+    @Test
+    fun `a copy one account downloaded is not handed to another`() {
+        val server = MockWebServer()
+        server.start()
+        try {
+            val client = OkHttpClient()
+            val attachment = Attachment(id = "9", name = "report.pdf", size = 5)
+            val address = server.url("/feeds/1abc/-/attachments/9").toString()
+            dir.deleteRecursively()
+            server.enqueue(MockResponse().setBody("alice"))
+            val first = AttachmentOpener.download(dir, client, server.url("/").toString(), "alice", address, attachment)
+            assertEquals("alice", first.readText())
+            assertEquals("kept for the same account", first, AttachmentOpener.download(dir, client, server.url("/").toString(), "alice", address, attachment))
+            assertEquals(1, server.requestCount)
+
+            server.enqueue(MockResponse().setBody("bobby"))
+            val second = AttachmentOpener.download(dir, client, server.url("/").toString(), "bob", address, attachment)
+            assertEquals("THE POINT: asked for again", 2, server.requestCount)
+            assertEquals("bobby", second.readText())
+            assertEquals("alice", first.readText())
+        } finally {
+            server.shutdown()
+        }
+    }
+
+    // From a sign-in until the account is read, or for a run whose read
+    // failed: the sessions whose account is not known cannot be told apart.
+    @Test
+    fun `with no account known a download is not reused`() {
+        val server = MockWebServer()
+        server.start()
+        try {
+            val attachment = Attachment(id = "9", name = "report.pdf", size = 5)
+            val address = server.url("/feeds/1abc/-/attachments/9").toString()
+            dir.deleteRecursively()
+            server.enqueue(MockResponse().setBody("first"))
+            server.enqueue(MockResponse().setBody("other"))
+            AttachmentOpener.download(dir, OkHttpClient(), server.url("/").toString(), null, address, attachment)
+            val again = AttachmentOpener.download(dir, OkHttpClient(), server.url("/").toString(), null, address, attachment)
+            assertEquals("THE POINT: asked for again", 2, server.requestCount)
+            assertEquals("other", again.readText())
+        } finally {
+            server.shutdown()
+        }
+    }
+
+    @Test
+    fun `an account's downloads are filed where no account can name another's`() {
+        val alice = AttachmentOpener.holder(dir, "alice")
+        assertEquals(dir, alice.parentFile)
+        assertTrue("the account is not handed to a viewer in the path", "alice" !in alice.name)
+        assertTrue(alice != AttachmentOpener.holder(dir, "bob"))
+        assertEquals(dir, AttachmentOpener.holder(dir, "..").parentFile)
+        assertTrue(AttachmentOpener.holder(dir, "..").name.matches(Regex("[0-9a-f]{32}")))
+        assertEquals(File(dir, "none"), AttachmentOpener.holder(dir, null))
     }
 
     @Test
@@ -60,5 +164,74 @@ class AttachmentCacheTest {
     fun `a file the provider refuses fails instead of crashing`() {
         val outside = File(context.filesDir, "outside.pdf").apply { writeText("x") }
         assertEquals(AttachmentOpener.OpenResult.FAILED, AttachmentOpener.launch(context, outside, "application/pdf"))
+    }
+
+    // A market asset is named by its seller: named as one of the directories
+    // the downloads and the shared copies go in, it took its place.
+    @Test
+    fun `bytes handed in under any name leave the other copies their directories`() {
+        val server = MockWebServer()
+        server.start()
+        try {
+            dir.deleteRecursively()
+            val alice = AttachmentOpener.holder(dir, "alice").name
+            val written = listOf("shared", "none", alice).map { name -> AttachmentOpener.cacheBytes(context, name, "seller".toResponseBody()) }
+            val attachment = Attachment(id = "9", name = "report.pdf", size = 5)
+            val address = server.url("/feeds/1abc/-/attachments/9").toString()
+            server.enqueue(MockResponse().setBody("alice"))
+            server.enqueue(MockResponse().setBody("nobody"))
+            assertEquals("THE POINT", "alice", AttachmentOpener.download(dir, OkHttpClient(), server.url("/").toString(), "alice", address, attachment).readText())
+            assertEquals("THE POINT", "nobody", AttachmentOpener.download(dir, OkHttpClient(), server.url("/").toString(), null, address, attachment).readText())
+            val unopened = AttachmentOpener.UnopenedFile(File(dir, "x.pdf").apply { writeText("x") }, "x.pdf", "application/pdf")
+            assertTrue("THE POINT", runBlocking { AttachmentOpener.share(context, unopened) })
+            assertEquals("the bytes are still where they were written", "seller", written.first().readText())
+        } finally {
+            server.shutdown()
+        }
+    }
+
+    // Another account signed in while the copy was downloaded: the copy offered
+    // to save or share is still the one the open wrote.
+    @Test
+    fun `the copy offered when no app opens it is the one downloaded`() {
+        FakeKeystore.install()
+        val server = MockWebServer()
+        server.start()
+        try {
+            dir.deleteRecursively()
+            val origin = server.url("/").toString()
+            val session = SessionManager(context, CoroutineScope(Executor { }.asCoroutineDispatcher()))
+            runBlocking {
+                session.clearAll()
+                session.setServerUrl(origin)
+                session.saveSession("s1", "alice", origin)
+            }
+            server.dispatcher = object : Dispatcher() {
+                override fun dispatch(request: RecordedRequest): MockResponse {
+                    runBlocking { session.saveSession("s2", "bob", origin) }
+                    return MockResponse().setBody("alice")
+                }
+            }
+            shadowOf(context).checkActivities(true)
+            val attachment = Attachment(id = "9", name = "report.pdf", type = "application/pdf", size = 5)
+            val outcome = runBlocking { AttachmentOpener.open(context, dir, OkHttpClient(), session, OwnedAddress.of("/feeds/1abc/-/attachments/9")!!, attachment) }
+            assertEquals(AttachmentOpener.OpenResult.NO_APP, outcome.result)
+            val file = outcome.unopened!!.file
+            assertTrue("THE POINT: the copy written", file.exists())
+            assertEquals("THE POINT", "alice", file.readText())
+            assertEquals("report.pdf", outcome.unopened!!.name)
+        } finally {
+            server.shutdown()
+        }
+    }
+
+    // The asset client sends the credential only for the account the mark names.
+    @Test
+    fun `an own attachment is asked for as the account signed in`() {
+        val own = AttachmentOpener.downloadRequest(OwnedAddress.of("/feeds/1abc/-/attachments/9")!!, "https://mochi.example", "alice")
+        assertEquals("https://mochi.example/feeds/1abc/-/attachments/9", own.url.toString())
+        assertEquals("THE POINT", "alice", own.header(OWNED))
+        val other = AttachmentOpener.downloadRequest("https://elsewhere.example/a.pdf", "https://mochi.example", "alice")
+        assertNull("another address is not marked", other.header(OWNED))
     }
 }

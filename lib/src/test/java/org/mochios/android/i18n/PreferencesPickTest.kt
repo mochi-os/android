@@ -109,7 +109,7 @@ class PreferencesPickTest {
         session = SessionManager(context)
         runBlocking {
             session.clearAll()
-            session.saveSession("cookie")
+            session.saveSession("cookie", origin = session.server.value)
             session.saveToken("settings", "token")
         }
         val retrofit = Retrofit.Builder()

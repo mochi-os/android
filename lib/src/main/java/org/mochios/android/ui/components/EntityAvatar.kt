@@ -29,7 +29,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import coil3.compose.AsyncImage
 import coil3.compose.AsyncImagePainter
 import coil3.request.crossfade
 import org.mochios.android.R
@@ -91,12 +90,12 @@ fun EntityAvatar(
     val useImage = image != null && !loadFailed
     if (useImage) {
         // The held copy is drawn at once, before its server is asked.
-        val held = rememberHeldImage(image)
-        AsyncImage(
-            model = held.request { crossfade(true) },
+        HeldAsyncImage(
+            model = image,
             contentDescription = stringResource(R.string.entity_avatar_alt, name),
             contentScale = ContentScale.Crop,
-            onState = { state -> if (held.settle(state) is AsyncImagePainter.State.Error) loadFailed = true },
+            configure = { crossfade(true) },
+            onState = { state -> if (state is AsyncImagePainter.State.Error) loadFailed = true },
             modifier = outer,
         )
     } else {

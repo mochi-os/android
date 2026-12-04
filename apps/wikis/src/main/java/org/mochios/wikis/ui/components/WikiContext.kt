@@ -207,11 +207,9 @@ internal fun openAttachment(
         Toast.LENGTH_SHORT,
     ).show()
     scope.launch {
-        val result = AttachmentOpener.open(context, address, attachment)
-        if (result == AttachmentOpener.OpenResult.NO_APP) {
-            onNoApp(AttachmentOpener.unopened(context, attachment))
-        }
-        val message = when (result) {
+        val outcome = AttachmentOpener.open(context, address, attachment)
+        outcome.unopened?.let(onNoApp)
+        val message = when (outcome.result) {
             AttachmentOpener.OpenResult.NO_APP -> null
             AttachmentOpener.OpenResult.FAILED -> MochiR.string.common_file_open_failed
             AttachmentOpener.OpenResult.UNAVAILABLE -> MochiR.string.common_attachment_unavailable

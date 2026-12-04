@@ -6,11 +6,8 @@
 package org.mochios.android.ui.components
 
 import coil3.ImageLoader
-import coil3.annotation.ExperimentalCoilApi
 import coil3.fetch.Fetcher
 import coil3.key.Keyer
-import coil3.network.DeDupeConcurrentRequestStrategy
-import coil3.network.okhttp.OkHttpNetworkFetcherFactory
 import coil3.request.Options
 import coil3.toUri
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
@@ -53,19 +50,15 @@ class AnonymousImageKeyer(
 
 /**
  * Fetches [AnonymousImage] through [anonymousClient], with the same disk cache,
- * revalidation and concurrent request dedupe as the app's other images.
+ * revalidation and concurrent request dedupe as the app's other images
+ * ([imageFetcher]).
  */
-@OptIn(ExperimentalCoilApi::class)
 class AnonymousImageFetcherFactory(
     private val sessionManager: SessionManager,
     anonymousClient: () -> OkHttpClient,
 ) : Fetcher.Factory<AnonymousImage> {
 
-    private val network = OkHttpNetworkFetcherFactory(
-        callFactory = anonymousClient,
-        cacheStrategy = { RevalidatingCacheStrategy() },
-        concurrentRequestStrategy = { DeDupeConcurrentRequestStrategy() },
-    )
+    private val network = imageFetcher(client = anonymousClient)
 
     override fun create(
         data: AnonymousImage,

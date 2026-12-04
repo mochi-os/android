@@ -6,24 +6,45 @@
 package org.mochios.android.ui.components
 
 import android.graphics.Canvas
+import androidx.compose.foundation.layout.size
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshots.Snapshot
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.ColorPainter
+import androidx.compose.ui.test.assertHasClickAction
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.unit.dp
 import coil3.Image
 import coil3.ImageLoader
+import coil3.SingletonImageLoader
 import coil3.annotation.ExperimentalCoilApi
 import coil3.compose.AsyncImagePainter
+import coil3.compose.asPainter
 import coil3.decode.DataSource
 import coil3.decode.DecodeResult
 import coil3.decode.Decoder
 import coil3.disk.DiskCache
+import coil3.memory.MemoryCache
 import coil3.fetch.SourceFetchResult
-import coil3.network.DeDupeConcurrentRequestStrategy
-import coil3.network.okhttp.OkHttpNetworkFetcherFactory
+import coil3.request.CachePolicy
 import coil3.request.ErrorResult
+import coil3.request.ImageRequest
 import coil3.request.ImageResult
 import coil3.request.Options
 import coil3.request.SuccessResult
+import coil3.request.crossfade
+import coil3.request.transitionFactory
+import coil3.transition.CrossfadeTransition
+import kotlinx.coroutines.withTimeout
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
 import okhttp3.OkHttpClient
 import okhttp3.mockwebserver.Dispatcher
@@ -37,6 +58,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -59,6 +81,13 @@ class HeldImageTest {
     @Volatile private var offset = 0L
     private val answers = java.util.Collections.synchronizedList(mutableListOf<MockResponse>())
     private val seen = java.util.Collections.synchronizedList(mutableListOf<String>())
+    private val paths = java.util.Collections.synchronizedList(mutableListOf<String>())
+
+    /** Run as the server answers each request. */
+    @Volatile private var answering: () -> Unit = {}
+
+    @get:Rule
+    val rule = createComposeRule()
 
     @Before
     fun begin() {
@@ -66,7 +95,9 @@ class HeldImageTest {
         server.dispatcher = object : Dispatcher() {
             override fun dispatch(request: RecordedRequest): MockResponse {
                 seen += request.getHeader("If-None-Match") ?: "-"
-                return answers.removeFirstOrNull() ?: MockResponse().setResponseCode(418)
+                paths += request.path.orEmpty()
+                answering()
+                return answers.removeFirstOrNull() ?: MockResponse().setResponseCode(410)
             }
         }
         server.start()
@@ -74,16 +105,11 @@ class HeldImageTest {
         loader = ImageLoader.Builder(context)
             .diskCache { DiskCache.Builder().directory(directory.toOkioPath()).maxSizeBytes(1L shl 20).build() }
             .components {
-                add(
-                    OkHttpNetworkFetcherFactory(
-                        callFactory = { OkHttpClient.Builder().retryOnConnectionFailure(false).addInterceptor(StaleIfError()).build() },
-                        cacheStrategy = { RevalidatingCacheStrategy { System.currentTimeMillis() + offset } },
-                        concurrentRequestStrategy = { DeDupeConcurrentRequestStrategy() },
-                    )
-                )
+                add(imageFetcher(now = { System.currentTimeMillis() + offset }) { OkHttpClient.Builder().retryOnConnectionFailure(false).build() })
                 add(Reader)
             }
             .build()
+        SingletonImageLoader.setUnsafe(loader)
     }
 
     /** Decodes the bytes as text, closing them as a decoder does: an open source holds its cache entry. */
@@ -96,6 +122,7 @@ class HeldImageTest {
 
     @After
     fun end() {
+        SingletonImageLoader.reset()
         server.shutdown()
     }
 
@@ -110,15 +137,24 @@ class HeldImageTest {
 
     private val address get() = server.url("/people/p/-/avatar").toString()
 
+    /**
+     * [block] off the main thread, which Coil refuses a network fetch on, and
+     * failed rather than left waiting: loads that wait on each other for good
+     * are a defect to report, not a run to hang.
+     */
+    private fun <T> bounded(block: suspend CoroutineScope.() -> T): T =
+        runBlocking(Dispatchers.IO) { withTimeout(BOUND) { block() } }
+
     /** A composition of the avatar: what the composable's image would be handed. */
     private fun held() = HeldImage(address, context, loader)
 
     /** The load now due for [held], as its image runs it, and what the caller is then told. */
-    private fun step(held: HeldImage): Pair<ImageResult, AsyncImagePainter.State?> = runBlocking(Dispatchers.IO) {
+    private fun step(held: HeldImage): Pair<ImageResult, AsyncImagePainter.State?> = bounded {
         val result = loader.execute(held.request())
         val state = when (result) {
             is SuccessResult -> AsyncImagePainter.State.Success(ColorPainter(Color.Black), result)
-            is ErrorResult -> AsyncImagePainter.State.Error(null, result)
+            // As the image's painter takes a failure: drawing its error image.
+            is ErrorResult -> AsyncImagePainter.State.Error(result.image?.asPainter(context), result)
         }
         result to held.settle(state)
     }
@@ -160,6 +196,7 @@ class HeldImageTest {
         val (result, _) = step(held)
         assertEquals("first", drawn(result))
         assertEquals(DataSource.DISK, (result as SuccessResult).dataSource)
+        assertEquals("read from disk, it names the entry it was read from", address, result.diskCacheKey)
         assertFalse(held.asking)
         assertEquals(1, seen.size)
     }
@@ -178,10 +215,14 @@ class HeldImageTest {
         assertEquals("first", drawn(step(held).first))
         assertEquals("\"a\"", seen.last())
 
-        // The next composition finds the asked-after copy in memory.
+        // The next composition within the copy's lifetime draws it from
+        // memory and asks nothing. (How long a 304 renews it for is the
+        // strategy's, and pinned there.)
+        offset = 0
         val next = held()
         val (again, _) = step(next)
         assertEquals(DataSource.MEMORY_CACHE, (again as SuccessResult).dataSource)
+        assertEquals("first", drawn(again))
         assertFalse(next.asking)
         assertEquals(2, seen.size)
     }
@@ -195,6 +236,7 @@ class HeldImageTest {
         answers += answer("second", "\"b\"")
         assertEquals("second", drawn(step(held).first))
 
+        offset = 0
         val next = held()
         assertEquals("second", drawn(step(next).first))
         assertFalse(next.asking)
@@ -210,6 +252,7 @@ class HeldImageTest {
         answers += MockResponse().setResponseCode(404)
         val (_, told) = step(held)
         assertTrue("the refusal is the caller's to see", told is AsyncImagePainter.State.Error)
+        assertNull("THE POINT: drawing nothing", told!!.painter)
 
         // Not from memory, where the held load left it, nor from disk.
         val next = held()
@@ -219,5 +262,416 @@ class HeldImageTest {
         assertEquals(2, seen.size)
         answers += MockResponse().setResponseCode(404)
         assertTrue(step(next).second is AsyncImagePainter.State.Error)
+    }
+
+    // A rate limit, or a session that has lapsed: the image may stand.
+    @Test
+    fun `a failure that is no refusal leaves the held copy shown`() {
+        seed()
+        offset = 400_000
+        val held = held()
+        assertEquals("first", drawn(step(held).first))
+        answers += MockResponse().setResponseCode(429)
+        val (result, told) = step(held)
+        assertTrue("the held copy stands", told is AsyncImagePainter.State.Success)
+        assertEquals("first", drawn(result))
+    }
+
+    // The connection dropped as a new image came: it says nothing of the
+    // image held.
+    @Test
+    fun `an answer that breaks off leaves the held copy shown and in memory`() {
+        seed()
+        offset = 400_000
+        val held = held()
+        assertEquals("first", drawn(step(held).first))
+        answers += answer("second, longer than the first", "\"b\"").setSocketPolicy(okhttp3.mockwebserver.SocketPolicy.DISCONNECT_DURING_RESPONSE_BODY)
+        val (result, told) = step(held)
+        assertTrue("THE POINT: the held copy stands", told is AsyncImagePainter.State.Success)
+        assertEquals("first", drawn(result))
+
+        val (again, _) = step(held())
+        assertEquals("drawn from memory still", DataSource.MEMORY_CACHE, (again as SuccessResult).dataSource)
+        assertEquals("first", drawn(again))
+    }
+
+    // A list's avatar drawn from memory all day while image-heavy feeds
+    // pushed its copy out of the disk cache, its friend's server now offline:
+    // with no copy on disk, the server's failure is not answered for it.
+    @Test
+    fun `a copy drawn from memory with none on disk stays drawn when its server fails`() {
+        seed()
+        assertEquals("first", drawn(step(held()).first))
+        loader.diskCache!!.remove(address)
+        offset = 400_000
+        val next = held()
+        val (fromMemory, _) = step(next)
+        assertEquals(DataSource.MEMORY_CACHE, (fromMemory as SuccessResult).dataSource)
+        assertTrue(next.asking)
+
+        answers += MockResponse().setResponseCode(502)
+        val (result, told) = step(next)
+        assertTrue("the load failed", result is ErrorResult)
+        assertEquals("THE POINT: the copy is what the image draws", "first", ((result as ErrorResult).image as Text).text)
+        assertTrue("THE POINT: and the caller is told it stands", told is AsyncImagePainter.State.Success)
+        assertEquals("first", ((told as AsyncImagePainter.State.Success).result.image as Text).text)
+        // Within the lifetime the copy was given, as the failure left it.
+        offset = 0
+        assertTrue("asked again by the next view", RevalidatingCacheStrategy.overdue(address))
+    }
+
+    @Test
+    fun `a copy drawn from memory with none on disk goes when its server refuses it`() {
+        seed()
+        assertEquals("first", drawn(step(held()).first))
+        loader.diskCache!!.remove(address)
+        offset = 400_000
+        val next = held()
+        step(next)
+        answers += MockResponse().setResponseCode(404)
+        val (_, told) = step(next)
+        assertTrue("THE POINT", told is AsyncImagePainter.State.Error)
+        assertNull("THE POINT: drawing nothing", told!!.painter)
+        assertTrue("nor drawn by the next view", step(held()).first is ErrorResult)
+    }
+
+    // An own avatar, filed under the account that fetched it rather than its
+    // address.
+    @Test
+    fun `an own copy drawn from memory is asked after once its lifetime passes`() {
+        // An address no other test loads: the times copies fall due are kept for the whole run.
+        val own = server.url("/people/own/-/avatar").toString()
+        val owned = "Mochi-Owned alice /people/own/-/avatar"
+        val request = ImageRequest.Builder(context).data(own).diskCacheKey(owned).build()
+        answers += answer("first", "\"a\"")
+        val first = HeldImage(request, context, loader)
+        step(first)
+        assertEquals("first", drawn(step(first).first))
+
+        offset = 100_000
+        val within = HeldImage(request, context, loader)
+        val (current, _) = step(within)
+        assertEquals(DataSource.MEMORY_CACHE, (current as SuccessResult).dataSource)
+        assertFalse(within.asking)
+
+        offset = 400_000
+        val next = HeldImage(request, context, loader)
+        val (stale, _) = step(next)
+        assertEquals(DataSource.MEMORY_CACHE, (stale as SuccessResult).dataSource)
+        assertTrue("THE POINT: due under its own key", next.asking)
+        assertFalse("not its address", RevalidatingCacheStrategy.overdue(own))
+        assertEquals(1, seen.size)
+    }
+
+    // A copy kept in memory from an answer the loader could not store names
+    // no disk key of its own.
+    @Test
+    fun `a copy in memory with no disk key of its own is asked after once its lifetime passes`() {
+        seed()
+        val first = held()
+        val key = (step(first).first as SuccessResult).memoryCacheKey!!
+        loader.memoryCache!![key] = MemoryCache.Value(loader.memoryCache!![key]!!.image)
+
+        offset = 400_000
+        val next = held()
+        val (result, _) = step(next)
+        assertEquals(DataSource.MEMORY_CACHE, (result as SuccessResult).dataSource)
+        assertNull(result.diskCacheKey)
+        assertTrue("THE POINT: asked after though its copy names no disk key", next.asking)
+    }
+
+    @Test
+    fun `the copy an image drew is the one its request names`() {
+        val image = Text("x")
+        val plain = ImageRequest.Builder(context).data(address).build()
+        assertEquals("its own", "own", copy(SuccessResult(image, plain, DataSource.DISK, diskCacheKey = "own")))
+        val named = plain.newBuilder().diskCacheKey("Mochi-Owned alice /people/p/-/avatar").build()
+        assertEquals(
+            "the request's",
+            "Mochi-Owned alice /people/p/-/avatar",
+            copy(SuccessResult(image, named, DataSource.MEMORY_CACHE, memoryCacheKey = MemoryCache.Key("/people/p/-/avatar"))),
+        )
+        assertEquals("its address", address, copy(SuccessResult(image, plain, DataSource.MEMORY_CACHE, memoryCacheKey = MemoryCache.Key(address))))
+    }
+
+    // A list's avatar kept in memory, shown again once its lifetime is past.
+    @Test
+    fun `a copy held in memory is asked after once its lifetime passes`() {
+        seed()
+        val first = held()
+        assertEquals("first", drawn(step(first).first))
+        assertFalse(first.asking)
+
+        offset = 400_000
+        val next = held()
+        val (result, _) = step(next)
+        assertEquals(DataSource.MEMORY_CACHE, (result as SuccessResult).dataSource)
+        assertTrue("THE POINT: asked after though drawn from memory", next.asking)
+    }
+
+    // The same avatar large and small: the small one's load asks the server
+    // and is answered while the large one is still drawing the copy it read.
+    @Test
+    fun `a held load that read a stale copy asks though another has since been answered`() {
+        seed()
+        offset = 400_000
+        val held = held()
+        val result = bounded { loader.execute(held.request()) }
+        assertEquals("first", drawn(result))
+
+        val other = held()
+        step(other)
+        answers += MockResponse().setResponseCode(304).addHeader("ETag", "\"a\"")
+        step(other)
+        offset = 0
+        assertFalse(RevalidatingCacheStrategy.overdue((result as SuccessResult).diskCacheKey))
+
+        held.settle(AsyncImagePainter.State.Success(ColorPainter(Color.Black), result))
+        assertTrue("THE POINT: the copy it drew is asked after", held.asking)
+    }
+
+    // A profile's large avatar opened from a list whose small one is being
+    // asked after: what memory holds is too small for it.
+    @Test
+    fun `a held image is drawn while another view's load is asking the server`() {
+        seed()
+        offset = 400_000
+        val other = held()
+        step(other)
+        loader.memoryCache!!.clear()
+        val shown = java.util.concurrent.CountDownLatch(1)
+        val waited = java.util.concurrent.atomic.AtomicBoolean(false)
+        answering = { waited.set(!shown.await(WAIT, java.util.concurrent.TimeUnit.MILLISECONDS)) }
+        answers += MockResponse().setResponseCode(304).addHeader("ETag", "\"a\"")
+        bounded {
+            val asking = async { loader.execute(other.request()) }
+            kotlinx.coroutines.withTimeout(WAIT) { while (seen.size < 2) delay(10) }
+            assertEquals("first", drawn(loader.execute(held().request())))
+            shown.countDown()
+            asking.await()
+        }
+        assertFalse("THE POINT: drawn while the server was still being asked", waited.get())
+    }
+
+    // Any caller's request built as it composes, recomposed while the server
+    // is asked after the held copy.
+    @Test
+    fun `a held image whose caller recomposes is not begun again`() {
+        seed()
+        offset = 400_000
+        val answer = java.util.concurrent.CountDownLatch(1)
+        answering = { answer.await(30, java.util.concurrent.TimeUnit.SECONDS) }
+        answers += MockResponse().setResponseCode(304).addHeader("ETag", "\"a\"")
+        var tick by mutableIntStateOf(0)
+        val states = mutableListOf<AsyncImagePainter.State>()
+        rule.setContent {
+            tick
+            HeldAsyncImage(
+                model = ImageRequest.Builder(context).data(address).crossfade(true).build(),
+                contentDescription = "avatar",
+                modifier = Modifier.size(10.dp),
+                onState = { state -> states += state },
+            )
+        }
+        until(WAIT) { seen.size >= 2 }
+
+        tick++
+        idle()
+        assertTrue(
+            "THE POINT: the server is not asked again",
+            runCatching { until(1_000) { seen.size > 2 } }.isFailure,
+        )
+        answer.countDown()
+        until(WAIT) { states.lastOrNull() is AsyncImagePainter.State.Success && shown(states).size == 2 }
+        assertEquals(listOf("first", "first"), shown(states))
+    }
+
+    /** The image as the app composes it, telling [states] what its caller is told. */
+    private fun compose(states: MutableList<AsyncImagePainter.State>) {
+        rule.setContent {
+            HeldAsyncImage(
+                model = address,
+                contentDescription = "avatar",
+                modifier = Modifier.size(10.dp),
+                onState = { state -> states += state },
+            )
+        }
+    }
+
+    private fun shown(states: List<AsyncImagePainter.State>): List<String> =
+        states.filterIsInstance<AsyncImagePainter.State.Success>().map { state -> (state.result.image as Text).text }
+
+    @Test
+    fun `composed with nothing held the image asks its server and is drawn`() {
+        answers += answer("first", "\"a\"")
+        val states = mutableListOf<AsyncImagePainter.State>()
+        compose(states)
+        until(WAIT) { shown(states).isNotEmpty() }
+        assertEquals(listOf("first"), shown(states))
+        assertEquals(1, seen.size)
+        assertTrue("the held load failing is not told", states.none { state -> state is AsyncImagePainter.State.Error })
+    }
+
+    @Test
+    fun `composed with a copy past its lifetime the copy is drawn and then replaced by the answer`() {
+        seed()
+        offset = 400_000
+        answers += answer("second", "\"b\"")
+        val states = mutableListOf<AsyncImagePainter.State>()
+        compose(states)
+        until(WAIT) { "second" in shown(states) }
+        assertEquals(listOf("first", "second"), shown(states))
+        assertEquals("\"a\"", seen.last())
+    }
+
+    // An avatar past its lifetime, its server saying it stands: nothing seen
+    // changes. Faded out beneath the answer, it dimmed and came back.
+    @Test
+    fun `a held copy asked after stays drawn as the answer fades in over it`() {
+        seed()
+        offset = 400_000
+        answers += MockResponse().setResponseCode(304).addHeader("ETag", "\"a\"")
+        val states = mutableListOf<AsyncImagePainter.State>()
+        rule.setContent {
+            HeldAsyncImage(
+                model = address,
+                contentDescription = "avatar",
+                modifier = Modifier.size(10.dp),
+                configure = { crossfade(true) },
+                onState = { state -> states += state },
+            )
+        }
+        until(WAIT) { states.count { state -> state is AsyncImagePainter.State.Success } == 2 }
+        val (held, answered) = states.filterIsInstance<AsyncImagePainter.State.Success>()
+        assertFalse("the held copy is drawn at once", held.result.request.transitionFactory is CrossfadeTransition.Factory)
+        assertTrue("the answer fades in", answered.result.request.transitionFactory is CrossfadeTransition.Factory)
+        assertTrue("THE POINT: over the held copy, not with it faded out", answered.result.isPlaceholderCached)
+    }
+
+    // An image too large for memory to keep, past its lifetime: the copy
+    // drawn has no memory entry to stand in for it while its server is asked.
+    @Test
+    fun `a held copy memory does not keep stays drawn while its server is asked`() {
+        seed()
+        offset = 400_000
+        val answered = java.util.concurrent.CountDownLatch(1)
+        answering = { answered.await(30, java.util.concurrent.TimeUnit.SECONDS) }
+        answers += MockResponse().setResponseCode(304).addHeader("ETag", "\"a\"")
+        val states = mutableListOf<AsyncImagePainter.State>()
+        rule.setContent {
+            HeldAsyncImage(
+                model = address,
+                contentDescription = "avatar",
+                modifier = Modifier.size(10.dp),
+                configure = { memoryCachePolicy(CachePolicy.DISABLED) },
+                onState = { state -> states += state },
+            )
+        }
+        until(WAIT) { seen.size >= 2 }
+        idle()
+        val asking = states.dropWhile { state -> state !is AsyncImagePainter.State.Success }.drop(1)
+        answered.countDown()
+        assertTrue("THE POINT: the held copy is drawn while the server is asked", asking.isNotEmpty() && asking.all { state -> state.painter != null })
+        until(WAIT) { shown(states).size == 2 }
+    }
+
+    private val fallback get() = server.url("/people/p/-/fallback").toString()
+
+    // The image was refused and its fallback is loading: nothing is drawn.
+    @Test
+    fun `an image giving way to its fallback shows nothing loaded until the fallback is`() {
+        seed()
+        offset = 400_000
+        val fallen = java.util.concurrent.CountDownLatch(1)
+        answers += MockResponse().setResponseCode(404)
+        answers += answer("fallback", "\"f\"")
+        answering = { if (paths.lastOrNull()?.endsWith("fallback") == true) fallen.await(30, java.util.concurrent.TimeUnit.SECONDS) }
+        rule.setContent {
+            MochiImage(model = address, contentDescription = "photo", modifier = Modifier.size(100.dp), onClick = {}, fallback = fallback)
+        }
+        until(WAIT) { paths.any { path -> path.endsWith("fallback") } }
+        idle()
+        assertTrue(
+            "THE POINT: not tappable, as if the refused image were drawn",
+            runCatching { rule.onNodeWithContentDescription("photo").assertHasClickAction() }.isFailure,
+        )
+        fallen.countDown()
+        until(WAIT) { runCatching { rule.onNodeWithContentDescription("photo").assertHasClickAction() }.isSuccess }
+    }
+
+    // Tapping the broken glyph asks for the image again, not only its fallback.
+    @Test
+    fun `retrying an image whose fallback failed asks for the image`() {
+        answers += MockResponse().setResponseCode(404)
+        answers += MockResponse().setResponseCode(404)
+        rule.setContent {
+            MochiImage(model = address, contentDescription = "photo", modifier = Modifier.size(100.dp), fallback = fallback)
+        }
+        until(WAIT) { runCatching { rule.onNodeWithContentDescription("photo").assertHasClickAction() }.isSuccess }
+        assertEquals(listOf("/people/p/-/avatar", "/people/p/-/fallback"), paths.toList())
+
+        answers += answer("first", "\"a\"")
+        rule.onNodeWithContentDescription("photo").performClick()
+        until(WAIT) { paths.size == 3 }
+        assertEquals("THE POINT", "/people/p/-/avatar", paths.last())
+    }
+
+    // A photo whose caller builds its request as it composes, recomposed as a
+    // carousel is swiped while the server is asked after the held copy.
+    @Test
+    fun `an image whose caller recomposes is not begun again`() {
+        seed()
+        offset = 400_000
+        val answer = java.util.concurrent.CountDownLatch(1)
+        answering = { answer.await(30, java.util.concurrent.TimeUnit.SECONDS) }
+        answers += MockResponse().setResponseCode(304).addHeader("ETag", "\"a\"")
+        var tick by mutableIntStateOf(0)
+        rule.setContent {
+            tick
+            MochiImage(
+                model = ImageRequest.Builder(context).data(address).crossfade(true).build(),
+                contentDescription = "photo",
+                modifier = Modifier.size(100.dp),
+                onClick = {},
+            )
+        }
+        until(WAIT) { seen.size >= 2 }
+        until(WAIT) { runCatching { rule.onNodeWithContentDescription("photo").assertHasClickAction() }.isSuccess }
+
+        tick++
+        idle()
+        rule.onNodeWithContentDescription("photo").assertHasClickAction()
+        assertTrue(
+            "THE POINT: the server is not asked again",
+            runCatching { until(1_000) { seen.size > 2 } }.isFailure,
+        )
+        answer.countDown()
+    }
+
+    /**
+     * Waits up to [timeout] ms for [condition] as the app would. A state
+     * written outside a frame, as an image's load writes its own, reaches the
+     * composition once the snapshot's changes are sent: the app's snapshot
+     * manager sends them after each write, which under the test's rule it
+     * does not, so a load that changes nothing drawn would never be followed.
+     */
+    private fun until(timeout: Long = WAIT, condition: () -> Boolean) =
+        rule.waitUntil(timeout) {
+            Snapshot.sendApplyNotifications()
+            condition()
+        }
+
+    /** The rule's wait for idle, with the snapshot's changes sent first, as [until]. */
+    private fun idle() {
+        Snapshot.sendApplyNotifications()
+        rule.waitForIdle()
+    }
+
+    private companion object {
+        /** How long a composed image is given, in ms: the machine is shared, and too short a wait fails under load. */
+        const val WAIT = 15_000L
+
+        /** The longest any test's loads take, past which they are taken never to end. */
+        const val BOUND = 60_000L
     }
 }

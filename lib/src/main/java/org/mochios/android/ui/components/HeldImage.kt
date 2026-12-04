@@ -6,21 +6,65 @@
 package org.mochios.android.ui.components
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.ContentScale
 import coil3.ImageLoader
 import coil3.PlatformContext
 import coil3.SingletonImageLoader
 import coil3.annotation.ExperimentalCoilApi
+import coil3.compose.AsyncImage
+import coil3.compose.AsyncImageModelEqualityDelegate
 import coil3.compose.AsyncImagePainter
+import coil3.compose.LocalAsyncImageModelEqualityDelegate
 import coil3.compose.LocalPlatformContext
+import coil3.compose.asPainter
 import coil3.compose.useExistingImageAsPlaceholder
-import coil3.memory.MemoryCache
 import coil3.request.CachePolicy
 import coil3.request.ImageRequest
+import coil3.request.SuccessResult
+import coil3.request.crossfade
+
+/**
+ * An [AsyncImage] of [model] drawn from the copy the image loader holds before
+ * its server is asked about it ([HeldImage]). [onState] is told the states of
+ * the image as its caller should take them: not the held load failing for want
+ * of a copy, which is followed by a load that asks the server, nor that load
+ * failing otherwise than by a refusal while a copy is drawn, which stays. A
+ * caller told of an error shows something in the image's place: what the
+ * image draws then is not its to rely on.
+ *
+ * @param configure Applied to each request, as to an [ImageRequest.Builder].
+ */
+@OptIn(ExperimentalCoilApi::class)
+@Composable
+fun HeldAsyncImage(
+    model: Any?,
+    contentDescription: String?,
+    modifier: Modifier = Modifier,
+    alignment: Alignment = Alignment.Center,
+    contentScale: ContentScale = ContentScale.Fit,
+    configure: ImageRequest.Builder.() -> Unit = {},
+    onState: (AsyncImagePainter.State) -> Unit = {},
+) {
+    val held = rememberHeldImage(model)
+    CompositionLocalProvider(LocalAsyncImageModelEqualityDelegate provides phases) {
+        AsyncImage(
+            model = held.request(configure),
+            contentDescription = contentDescription,
+            modifier = modifier,
+            alignment = alignment,
+            contentScale = contentScale,
+            onState = { state -> held.settle(state)?.let(onState) },
+        )
+    }
+}
 
 /**
  * An image drawn from the copy the image loader holds before its server is
@@ -30,12 +74,15 @@ import coil3.request.ImageRequest
  *
  * The first load asks for the held copy alone, whatever its age, and draws it.
  * Only when that copy had outlived its lifetime
- * ([RevalidatingCacheStrategy.overdue]), or there was none, does a second load
- * ask the server, with the held copy drawn until the answer replaces it. A
- * refusal fails the second load, and the copy drawn from memory goes with it.
+ * ([RevalidatingCacheStrategy.Reading.stale], or
+ * [RevalidatingCacheStrategy.overdue] for one drawn from memory), or there was
+ * none, does a second load ask the server, with the held copy drawn until the
+ * answer replaces it: an answer that is the same image changes nothing seen,
+ * and another fades in over it. A refusal fails the second load, and the copy
+ * drawn from memory goes with it; any other failure leaves the copy drawn.
  *
- * Hand [request] to an [coil3.compose.AsyncImage] as its model, and each of its
- * states to [settle].
+ * Hand [request] to an [AsyncImage] as its model, under [phases], and each of
+ * its states to [settle]; [HeldAsyncImage] does.
  */
 @Stable
 class HeldImage internal constructor(
@@ -47,8 +94,11 @@ class HeldImage internal constructor(
     internal var asking by mutableStateOf(model == null)
         private set
 
-    /** The memory cache entry the held copy was drawn from. */
-    private var drawn: MemoryCache.Key? = null
+    /** What the held load found of the copy it drew. */
+    private val reading = RevalidatingCacheStrategy.Reading()
+
+    /** What the held load drew, drawn on if the server cannot be asked. */
+    private var kept: SuccessResult? = null
 
     /**
      * The request for the load now due, built on [model] (data, or an
@@ -60,12 +110,20 @@ class HeldImage internal constructor(
         builder.configure()
         if (asking) {
             // The held copy may be what memory holds: the answer replaces it
-            // there, and stays drawn until the answer comes.
+            // there, and stays drawn until the answer comes. Drawn from
+            // memory, it is the placeholder the answer fades in over, not
+            // one faded out beneath it. A load that fails draws it still
+            // (see settle).
             builder.memoryCachePolicy(CachePolicy.WRITE_ONLY)
             builder.useExistingImageAsPlaceholder(true)
+            kept?.let { result ->
+                result.memoryCacheKey?.let { key -> builder.placeholderMemoryCacheKey(key) }
+                builder.error(result.image)
+            }
         } else {
             builder.networkCachePolicy(CachePolicy.DISABLED)
-            builder.extras[RevalidatingCacheStrategy.HELD] = true
+            builder.fetcherCoroutineContext(loader.defaults.fetcherCoroutineContext + reading)
+            builder.crossfade(false)
         }
         return builder.build()
     }
@@ -82,22 +140,73 @@ class HeldImage internal constructor(
                     return null
                 }
                 is AsyncImagePainter.State.Success -> {
-                    drawn = state.result.memoryCacheKey
-                    if (RevalidatingCacheStrategy.overdue(state.result.diskCacheKey)) asking = true
+                    kept = state.result
+                    if (reading.stale || RevalidatingCacheStrategy.overdue(copy(state.result))) asking = true
                 }
                 else -> Unit
             }
             return state
         }
-        if (state is AsyncImagePainter.State.Error) drawn?.let { key -> loader.memoryCache?.remove(key) }
-        return state
+        if (state !is AsyncImagePainter.State.Error) return state
+        // A refusal draws nothing: the error image the request carries is
+        // the copy refused.
+        if (RevalidatingCacheStrategy.refusal(state.result.throwable)) {
+            kept?.memoryCacheKey?.let { key -> loader.memoryCache?.remove(key) }
+            return AsyncImagePainter.State.Error(null, state.result)
+        }
+        // Any other failure says nothing of the copy, which stays drawn, as
+        // one held on disk does when its server fails ([StaleIfError]): one
+        // drawn from memory may have no copy on disk for the server's failure
+        // to be covered by. The copy is left due, so the next view asks again.
+        val result = kept ?: return state
+        return AsyncImagePainter.State.Success(state.painter ?: result.image.asPainter(context), result)
     }
 }
 
-/** A [HeldImage] for [model], begun again when the model changes. */
+/**
+ * The disk cache key of the copy [result] drew. One kept in memory from an
+ * answer the loader could not store names none of its own; it is the
+ * request's, which the strategy keys the copy by: the one the request names,
+ * or else its address, which its memory key is.
+ */
+internal fun copy(result: SuccessResult): String? =
+    result.diskCacheKey ?: result.request.diskCacheKey ?: result.memoryCacheKey?.key
+
+/** A [HeldImage] for [model], begun again when the image loader would load another image. */
 @Composable
-fun rememberHeldImage(model: Any?): HeldImage {
+internal fun rememberHeldImage(model: Any?): HeldImage {
     val context = LocalPlatformContext.current
     val loader = SingletonImageLoader.get(context)
-    return remember(model, loader) { HeldImage(model, context, loader) }
+    return remember(Model(model), loader) { HeldImage(model, context, loader) }
+}
+
+/**
+ * [value], an image's model, as the image loader compares models to decide
+ * whether to load again ([AsyncImageModelEqualityDelegate.Default]): two
+ * requests built alike are the same model, though a crossfade each builds
+ * anew makes them unequal.
+ */
+@OptIn(ExperimentalCoilApi::class)
+internal class Model(private val value: Any?) {
+    override fun equals(other: Any?): Boolean =
+        other is Model && AsyncImageModelEqualityDelegate.Default.equals(value, other.value)
+
+    override fun hashCode(): Int = AsyncImageModelEqualityDelegate.Default.hashCode(value)
+}
+
+/**
+ * Model equality for a [HeldImage]'s image: the loader's own, with the held
+ * load and the one asking the server told apart. The loader's own sees only
+ * what names the image, so the second would never start.
+ */
+@OptIn(ExperimentalCoilApi::class)
+internal val phases = object : AsyncImageModelEqualityDelegate {
+    override fun equals(self: Any?, other: Any?): Boolean =
+        AsyncImageModelEqualityDelegate.Default.equals(self, other) && held(self) == held(other)
+
+    override fun hashCode(self: Any?): Int =
+        31 * AsyncImageModelEqualityDelegate.Default.hashCode(self) + held(self).hashCode()
+
+    private fun held(model: Any?): Boolean =
+        (model as? ImageRequest)?.fetcherCoroutineContext?.get(RevalidatingCacheStrategy.Reading) != null
 }

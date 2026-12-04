@@ -201,14 +201,12 @@ fun AttachmentGallery(
                                     Toast.LENGTH_SHORT
                                 ).show()
                                 scope.launch {
-                                    val result = AttachmentOpener.open(
+                                    val outcome = AttachmentOpener.open(
                                         context, resolvedUrl(file), file
                                     )
                                     downloadingId = null
-                                    if (result == AttachmentOpener.OpenResult.NO_APP) {
-                                        unopened = AttachmentOpener.unopened(context, file)
-                                    }
-                                    val message = when (result) {
+                                    outcome.unopened?.let { copy -> unopened = copy }
+                                    val message = when (outcome.result) {
                                         AttachmentOpener.OpenResult.NO_APP -> null
 
                                         AttachmentOpener.OpenResult.FAILED ->

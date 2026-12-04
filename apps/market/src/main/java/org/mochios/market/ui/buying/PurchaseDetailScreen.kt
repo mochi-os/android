@@ -109,11 +109,11 @@ fun PurchaseDetailScreen(
                     // launching a viewer is the part that needs an Activity.
                     val outcome = AttachmentOpener.openCached(
                         context = context,
-                        fileName = event.fileName,
+                        file = event.file,
                         mime = event.mime,
                     )
                     if (outcome == AttachmentOpener.OpenResult.NO_APP) {
-                        unopened = AttachmentOpener.unopened(context, event.fileName, event.mime)
+                        unopened = AttachmentOpener.unopened(event.file, event.mime)
                     } else if (outcome != AttachmentOpener.OpenResult.OPENED) {
                         snackbar.showSnackbar(
                             resources.getString(R.string.market_asset_download_failed)

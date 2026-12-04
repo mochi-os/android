@@ -5,38 +5,61 @@
 
 package org.mochios.android.ui.components
 
-import coil3.Extras
 import coil3.ImageLoader
+import coil3.Uri
 import coil3.disk.DiskCache
+import coil3.fetch.Fetcher
 import coil3.fetch.SourceFetchResult
-import coil3.network.DeDupeConcurrentRequestStrategy
-import coil3.network.okhttp.OkHttpNetworkFetcherFactory
+import coil3.network.NetworkFetcher
+import coil3.network.okhttp.asNetworkClient
 import coil3.request.CachePolicy
 import coil3.request.Options
 import coil3.toUri
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeout
+import kotlinx.coroutines.withTimeoutOrNull
 import okhttp3.OkHttpClient
+import okhttp3.ResponseBody.Companion.asResponseBody
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.RecordedRequest
 import okhttp3.mockwebserver.Dispatcher
 import okhttp3.mockwebserver.MockWebServer
 import okhttp3.mockwebserver.SocketPolicy
+import okio.Buffer
+import okio.FileMetadata
+import okio.FileSystem
+import okio.ForwardingFileSystem
+import okio.ForwardingSource
+import okio.Path
 import okio.Path.Companion.toOkioPath
+import okio.buffer
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.mochios.android.ui.components.RevalidatingCacheStrategy.Reading
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import java.io.File
+import java.io.IOException
+import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.atomic.AtomicInteger
+import kotlin.coroutines.EmptyCoroutineContext
 
 /**
  * The image loader's network fetch, with its disk cache, as the app builds it:
@@ -56,63 +79,110 @@ class RevalidatingCacheStrategyTest {
     private val answers = java.util.Collections.synchronizedList(mutableListOf<MockResponse>())
     private val seen = java.util.Collections.synchronizedList(mutableListOf<String>())
 
+    /** Requests that reached the server still carrying the strategy's mark. */
+    private val leaked = java.util.Collections.synchronizedList(mutableListOf<String>())
+
+    /** Requests handed to the client, whether or not they reached the server. */
+    private val calls = AtomicInteger()
+
     @Before
     fun begin() {
         server = MockWebServer()
         // Answers in the order enqueued, and records every request, so one the
         // cache should have answered shows as a failure rather than a wait: a
-        // refusal, which a failing server's stand-in would not cover.
+        // refusal, which a failing server's stand-in does not cover.
         server.dispatcher = object : Dispatcher() {
             override fun dispatch(request: RecordedRequest): MockResponse {
                 seen += "${request.path} ${request.getHeader("If-None-Match") ?: "-"}"
+                if (request.getHeader(REVALIDATION) != null) leaked += request.path.orEmpty()
                 answering()
-                return answers.removeFirstOrNull() ?: MockResponse().setResponseCode(418)
+                return answers.removeFirstOrNull() ?: MockResponse().setResponseCode(410)
             }
         }
         server.start()
         val directory = File(context.cacheDir, "revalidate-test").also { it.deleteRecursively() }
         loader = ImageLoader.Builder(context)
-            .diskCache { DiskCache.Builder().directory(directory.toOkioPath()).maxSizeBytes(1L shl 20).build() }
+            .diskCache { DiskCache.Builder().directory(directory.toOkioPath()).maxSizeBytes(1L shl 24).build() }
             .build()
     }
 
     @After
     fun end() {
         server.shutdown()
+        assertTrue("the mark never leaves the phone", leaked.isEmpty())
     }
 
     // As the app builds it. No second try on a dropped connection, so one
     // answer meets one request.
     private val factory by lazy {
-        OkHttpNetworkFetcherFactory(
-            callFactory = { OkHttpClient.Builder().retryOnConnectionFailure(false).addInterceptor(StaleIfError()).build() },
-            cacheStrategy = { RevalidatingCacheStrategy { System.currentTimeMillis() + offset } },
-            concurrentRequestStrategy = { DeDupeConcurrentRequestStrategy() },
-        )
+        imageFetcher(now = { System.currentTimeMillis() + offset }) {
+            OkHttpClient.Builder()
+                .retryOnConnectionFailure(false)
+                .addInterceptor { chain -> calls.incrementAndGet(); chain.proceed(chain.request()) }
+                .build()
+        }
     }
 
-    // Coil refuses a network fetch on the main thread, which the test's is.
-    private fun fetch(path: String, online: Boolean = true, held: Boolean = false): String =
-        runBlocking(Dispatchers.IO) { load(path, online, held) }
+    /** The clock [frozen] reads, which moves only when a test moves it. */
+    @Volatile private var clock = 0L
 
-    private suspend fun load(path: String, online: Boolean = true, held: Boolean = false): String {
+    /**
+     * A fetcher on [clock], its answers stamped on it too, a failing server's
+     * stand-ins among them: however long a load takes, no time passes.
+     */
+    private val frozen by lazy {
+        imageFetcher(now = { clock }) {
+            OkHttpClient.Builder()
+                .retryOnConnectionFailure(false)
+                .addInterceptor { chain ->
+                    chain.proceed(chain.request()).newBuilder().sentRequestAtMillis(clock).receivedResponseAtMillis(clock).build()
+                }
+                .build()
+        }
+    }
+
+    /** An own avatar's disk cache key: filed under the account that fetched it, not its address. */
+    private val owned = "Mochi-Owned alice /people/p/-/avatar"
+
+    /**
+     * [block] off the main thread, which Coil refuses a network fetch on, and
+     * failed rather than left waiting: loads that wait on each other for good
+     * are a defect to report, not a run to hang.
+     */
+    private fun <T> bounded(block: suspend CoroutineScope.() -> T): T =
+        runBlocking(Dispatchers.IO) { withTimeout(BOUND) { block() } }
+
+    // Coil refuses a network fetch on the main thread, which the test's is.
+    private fun fetch(path: String, online: Boolean = true, held: Boolean = false, key: String? = null): String =
+        bounded { load(path, online, if (held) Reading() else null, key = key) }
+
+    private suspend fun load(
+        path: String,
+        online: Boolean = true,
+        reading: Reading? = null,
+        through: Fetcher.Factory<Uri> = factory,
+        key: String? = null,
+    ): String =
+        // Closed as a decoder closes it: an open source may hold its cache
+        // entry, which the next answer could not then be written over.
+        open(path, online, reading, through, key).source.use { it.source().readUtf8() }
+
+    /** What a load of [path], filed under [key] or else its address, finds, not yet decoded. */
+    private suspend fun open(
+        path: String,
+        online: Boolean = true,
+        reading: Reading? = null,
+        through: Fetcher.Factory<Uri> = factory,
+        key: String? = null,
+    ): SourceFetchResult {
         // Offline the loader may not use the network, and asks for the held
         // copy alone; so does a load drawing the held copy before the server
-        // is asked, marked held.
-        val options = when {
-            held -> Options(
-                context,
-                networkCachePolicy = CachePolicy.DISABLED,
-                extras = Extras.Builder().set(RevalidatingCacheStrategy.HELD, true).build(),
-            )
-            online -> Options(context)
-            else -> Options(context, networkCachePolicy = CachePolicy.DISABLED)
-        }
-        val fetcher = factory.create(server.url(path).toString().toUri(), options, loader)!!
-        val result = fetcher.fetch() as SourceFetchResult
-        // Closed as a decoder closes it: an open source holds its cache entry,
-        // which the next answer could not then be written over.
-        return result.source.use { it.source().readUtf8() }
+        // is asked, whose fetch runs as the image loader runs it, in its
+        // reading.
+        val network = if (reading != null || !online) CachePolicy.DISABLED else CachePolicy.ENABLED
+        val options = Options(context, diskCacheKey = key, networkCachePolicy = network)
+        val fetcher = through.create(server.url(path).toString().toUri(), options, loader)!!
+        return withContext(reading ?: EmptyCoroutineContext) { fetcher.fetch() } as SourceFetchResult
     }
 
     private fun answer(body: String, etag: String, control: String? = "private, max-age=300") =
@@ -136,9 +206,6 @@ class RevalidatingCacheStrategyTest {
         answers += MockResponse().setResponseCode(304).addHeader("ETag", "\"a\"")
         assertEquals("a 304 keeps the held bytes", "first", fetch("/people/p/-/avatar"))
         assertEquals("/people/p/-/avatar \"a\"", seen.last())
-
-        offset = 100_000
-        assertEquals("the 304 starts a new lifetime", "first", fetch("/people/p/-/avatar"))
         assertEquals(2, seen.size)
 
         offset = 400_000
@@ -165,16 +232,6 @@ class RevalidatingCacheStrategyTest {
         answers += MockResponse().setSocketPolicy(SocketPolicy.DISCONNECT_AFTER_REQUEST)
         assertEquals("no answer keeps the held image", "first", fetch("/people/p/-/avatar"))
         assertEquals(3, seen.size)
-
-        // Asked after again once a lifetime from the failure has passed, not
-        // on every load while the server is down.
-        offset = 100_000
-        assertEquals("first", fetch("/people/p/-/avatar"))
-        assertEquals(3, seen.size)
-        offset = 400_000
-        answers += MockResponse().setResponseCode(304).addHeader("ETag", "\"a\"")
-        assertEquals("first", fetch("/people/p/-/avatar"))
-        assertEquals(4, seen.size)
     }
 
     // A wiki thread's comments by one author share one avatar address. Loads
@@ -191,7 +248,7 @@ class RevalidatingCacheStrategyTest {
         // lifetime starts then, and the loads waiting on the first find it fresh.
         answering = { offset = 0 }
         repeat(3) { answers += MockResponse().setResponseCode(502).setHeadersDelay(500, TimeUnit.MILLISECONDS) }
-        val shown = runBlocking(Dispatchers.IO) { List(3) { async { load("/people/p/-/avatar") } }.awaitAll() }
+        val shown = bounded { List(3) { async { load("/people/p/-/avatar") } }.awaitAll() }
         assertEquals(listOf("first", "first", "first"), shown)
         assertEquals("asked once for all of them", 2, seen.size)
     }
@@ -232,15 +289,19 @@ class RevalidatingCacheStrategyTest {
         assertEquals("again", fetch("/people/p/-/avatar", held = true))
     }
 
-    // A rate limit or a lapsed credential says nothing of the image.
+    // A rate limit, a timeout or a lapsed credential says nothing of the
+    // image: a screen of avatars past their lifetime asks for all at once.
     @Test
-    fun `a failure that is no refusal leaves the held image drawable`() {
+    fun `a failure that is no refusal leaves the held image shown`() {
         answers += answer("first", "\"a\"")
         assertEquals("first", fetch("/people/p/-/avatar"))
 
-        offset = 400_000
-        answers += MockResponse().setResponseCode(429)
-        assertTrue(runCatching { fetch("/people/p/-/avatar") }.isFailure)
+        for (code in listOf(429, 401, 408, 400)) {
+            offset = 400_000
+            answers += MockResponse().setResponseCode(code)
+            assertEquals("THE POINT: $code keeps the held image", "first", fetch("/people/p/-/avatar"))
+            assertEquals("/people/p/-/avatar \"a\"", seen.last())
+        }
         assertEquals("first", fetch("/people/p/-/avatar", held = true))
 
         answers += MockResponse().setResponseCode(304).addHeader("ETag", "\"a\"")
@@ -281,12 +342,14 @@ class RevalidatingCacheStrategyTest {
         answers += MockResponse().setResponseCode(304).addHeader("ETag", "\"a\"")
         assertEquals("first", fetch("/people/p/-/avatar"))
         assertEquals("/people/p/-/avatar \"a\"", seen.last())
+        offset = 0
         assertFalse("the server's answer makes it current", RevalidatingCacheStrategy.overdue(key))
 
         offset = 400_000
         assertEquals("first", fetch("/people/p/-/avatar", held = true))
         answers += answer("second", "\"b\"")
         assertEquals("second", fetch("/people/p/-/avatar"))
+        offset = 0
         assertFalse("a new image is current too", RevalidatingCacheStrategy.overdue(key))
     }
 
@@ -294,9 +357,287 @@ class RevalidatingCacheStrategyTest {
     fun `a held load with nothing held fails without asking`() {
         assertTrue(runCatching { fetch("/people/p/-/avatar", held = true) }.isFailure)
         assertEquals(0, seen.size)
+        assertEquals("nor waits for the client, which has no copy to give", 0, calls.get())
+    }
+
+    @Test
+    fun `a held load notes on itself whether its copy had outlived its lifetime`() {
+        answers += answer("first", "\"a\"")
+        assertEquals("first", fetch("/people/p/-/avatar"))
+
+        offset = 100_000
+        val current = Reading()
+        assertEquals("first", bounded { load("/people/p/-/avatar", reading = current) })
+        assertFalse(current.stale)
+
+        offset = 400_000
+        val stale = Reading()
+        assertEquals("first", bounded { load("/people/p/-/avatar", reading = stale) })
+        assertTrue(stale.stale)
+    }
+
+    // An avatar served without an ETag, as a peer's is when the peer names no
+    // version of it: its server is asked after it with nothing to compare.
+    @Test
+    fun `a copy without validators is shown when its server fails the asking`() {
+        answers += MockResponse().setBody("first").addHeader("Cache-Control", "private, max-age=300")
+        assertEquals("first", fetch("/people/p/-/avatar"))
+
+        offset = 400_000
+        answers += MockResponse().setResponseCode(502)
+        assertEquals("a failing server keeps the held image", "first", fetch("/people/p/-/avatar"))
+        assertEquals("/people/p/-/avatar -", seen.last())
+        answers += MockResponse().setSocketPolicy(SocketPolicy.DISCONNECT_AFTER_REQUEST)
+        assertEquals("no answer keeps the held image", "first", fetch("/people/p/-/avatar"))
+        assertEquals(3, seen.size)
+
+        answers += MockResponse().setBody("second").addHeader("Cache-Control", "private, max-age=300")
+        offset = 800_000
+        assertEquals("second", fetch("/people/p/-/avatar"))
+    }
+
+    // A profile's large avatar, opened from a list whose small one is being
+    // asked after: the profile draws the held copy at once.
+    @Test
+    fun `a held load does not wait for a load asking the server`() {
+        answers += answer("first", "\"a\"")
+        assertEquals("first", fetch("/people/p/-/avatar"))
+
+        offset = 400_000
+        val drawn = CountDownLatch(1)
+        val waited = AtomicBoolean(false)
+        answering = { waited.set(!drawn.await(WAIT, TimeUnit.MILLISECONDS)) }
+        answers += MockResponse().setResponseCode(304).addHeader("ETag", "\"a\"")
+        bounded {
+            val asking = async { load("/people/p/-/avatar") }
+            withTimeout(WAIT) { while (seen.size < 2) delay(10) }
+            assertEquals("first", load("/people/p/-/avatar", reading = Reading()))
+            drawn.countDown()
+            assertEquals("first", asking.await())
+        }
+        assertFalse("THE POINT: drawn while the server was still being asked", waited.get())
+    }
+
+    // An entry whose description was cut short, as a power cut can leave one.
+    @Test
+    fun `an entry that cannot be read is replaced by the next answer`() {
+        val key = address("/people/p/-/avatar")
+        val cache = loader.diskCache!!
+        val editor = cache.openEditor(key)!!
+        cache.fileSystem.write(editor.metadata) { writeUtf8("200\n") }
+        cache.fileSystem.write(editor.data) { writeUtf8("old") }
+        editor.commit()
+
+        assertTrue(runCatching { fetch("/people/p/-/avatar", held = true) }.isFailure)
+        answers += answer("fresh", "\"f\"")
+        assertEquals("fresh", fetch("/people/p/-/avatar"))
+        assertEquals("THE POINT: the answer was stored", "fresh", fetch("/people/p/-/avatar", held = true))
+        assertNotNull(cache.openSnapshot(key)?.also { it.close() })
     }
 
     private fun address(path: String): String = server.url(path).toString()
+
+    // The entry's description is cut short and the server then fails: the
+    // entry must still take the answer after.
+    @Test
+    fun `an entry that cannot be read takes a failing answer and then stores the next`() {
+        val key = address("/people/p/-/avatar")
+        val cache = loader.diskCache!!
+        val editor = cache.openEditor(key)!!
+        cache.fileSystem.write(editor.metadata) { writeUtf8("200\n") }
+        cache.fileSystem.write(editor.data) { writeUtf8("old") }
+        editor.commit()
+
+        answers += MockResponse().setResponseCode(500)
+        assertTrue(runCatching { fetch("/people/p/-/avatar") }.isFailure)
+        assertTrue("a failure is never drawn", runCatching { fetch("/people/p/-/avatar", held = true) }.isFailure)
+        answers += answer("fresh", "\"f\"")
+        assertEquals("fresh", fetch("/people/p/-/avatar"))
+        assertEquals("THE POINT: the answer was stored", "fresh", fetch("/people/p/-/avatar", held = true))
+    }
+
+    // A profile's large avatar is drawn from disk while a list's small one
+    // is asked after: the copy is held open until it is decoded.
+    @Test
+    fun `a held load's copy does not keep an answer from being stored`() {
+        answers += answer("first", "\"a\"")
+        assertEquals("first", fetch("/people/p/-/avatar"))
+
+        offset = 400_000
+        bounded {
+            val held = open("/people/p/-/avatar", reading = Reading())
+            answers += answer("second", "\"b\"")
+            assertEquals("second", load("/people/p/-/avatar"))
+            held.source.close()
+        }
+        offset = 0
+        assertEquals("THE POINT: the answer was stored", "second", fetch("/people/p/-/avatar", held = true))
+        assertEquals(2, seen.size)
+    }
+
+    // A list's avatar kept in memory, shown again later on another screen.
+    @Test
+    fun `a copy held in memory falls due once its lifetime passes`() {
+        answers += answer("first", "\"a\"")
+        assertEquals("first", fetch("/people/p/-/avatar"))
+        val key = address("/people/p/-/avatar")
+        offset = 100_000
+        assertFalse(RevalidatingCacheStrategy.overdue(key))
+        offset = 400_000
+        assertTrue("THE POINT: due without being read again", RevalidatingCacheStrategy.overdue(key))
+
+        answers += MockResponse().setResponseCode(304).addHeader("ETag", "\"a\"")
+        assertEquals("first", fetch("/people/p/-/avatar"))
+        offset = 100_000
+        assertFalse("the answer starts a new lifetime", RevalidatingCacheStrategy.overdue(key))
+    }
+
+    // A copy stored before the app's process began: written as the image
+    // loader writes it, with nothing noted of when it falls due.
+    @OptIn(coil3.annotation.ExperimentalCoilApi::class)
+    @Test
+    fun `a copy read from disk falls due once its lifetime passes`() {
+        val plain = NetworkFetcher.Factory(networkClient = { OkHttpClient().asNetworkClient() })
+        for (path in listOf("/people/held/-/avatar", "/people/asked/-/avatar")) {
+            answers += answer("first", "\"a\"")
+            bounded {
+                (plain.create(server.url(path).toString().toUri(), Options(context), loader)!!.fetch() as SourceFetchResult).source.close()
+            }
+        }
+        offset = 100_000
+        assertEquals("first", fetch("/people/held/-/avatar", held = true))
+        assertEquals("first", fetch("/people/asked/-/avatar"))
+        assertEquals(2, seen.size)
+        assertFalse(RevalidatingCacheStrategy.overdue(address("/people/held/-/avatar")))
+        offset = 400_000
+        assertTrue("THE POINT: a held load's copy", RevalidatingCacheStrategy.overdue(address("/people/held/-/avatar")))
+        assertTrue("THE POINT: an asking load's", RevalidatingCacheStrategy.overdue(address("/people/asked/-/avatar")))
+    }
+
+    /**
+     * A fetcher whose answers, a failing server's stand-ins among them, are
+     * stamped on the test's clock, so one answered later starts a later
+     * lifetime: stamped on the real clock, every answer comes milliseconds
+     * after the first, and a lifetime counted from any of them reads the same.
+     */
+    private val stamped by lazy {
+        imageFetcher(now = { System.currentTimeMillis() + offset }) {
+            OkHttpClient.Builder()
+                .retryOnConnectionFailure(false)
+                .addInterceptor { chain ->
+                    chain.proceed(chain.request()).newBuilder().receivedResponseAtMillis(System.currentTimeMillis() + offset).build()
+                }
+                .build()
+        }
+    }
+
+    @Test
+    fun `an answer or a failing server's stand-in starts the copy's lifetime`() {
+        val path = "/people/p/-/avatar"
+        val key = address(path)
+        fun asked() = bounded { load(path, through = stamped) }
+        answers += answer("first", "\"a\"")
+        assertEquals("first", asked())
+        offset = 400_000
+        assertTrue(RevalidatingCacheStrategy.overdue(key))
+        answers += MockResponse().setResponseCode(304).addHeader("ETag", "\"a\"")
+        assertEquals("first", asked())
+        assertEquals(2, seen.size)
+
+        offset = 600_000
+        assertFalse("THE POINT: the answer starts its lifetime", RevalidatingCacheStrategy.overdue(key))
+        assertEquals("first", asked())
+        assertEquals("THE POINT: for the copy on disk too", 2, seen.size)
+
+        offset = 800_000
+        assertTrue(RevalidatingCacheStrategy.overdue(key))
+        answers += MockResponse().setResponseCode(502)
+        assertEquals("first", asked())
+        assertEquals(3, seen.size)
+        offset = 1_000_000
+        assertEquals("first", asked())
+        assertEquals("THE POINT: a server that failed is asked again a lifetime after, not on every load", 3, seen.size)
+        offset = 1_200_000
+        answers += MockResponse().setResponseCode(304).addHeader("ETag", "\"a\"")
+        assertEquals("first", asked())
+        assertEquals(4, seen.size)
+    }
+
+    // A server may change a copy's lifetime or validator in the 304 it answers.
+    @Test
+    fun `a 304's headers replace the held copy's`() {
+        val path = "/people/renewed/-/avatar"
+        fun asked() = bounded { load(path, through = frozen) }
+        clock = 0
+        answers += answer("first", "\"a\"")
+        assertEquals("first", asked())
+
+        clock = 400_000
+        answers += MockResponse().setResponseCode(304).addHeader("ETag", "\"b\"").addHeader("Cache-Control", "private, max-age=3600")
+        assertEquals("first", asked())
+        assertEquals("$path \"a\"", seen.last())
+
+        clock = 1_000_000
+        assertEquals("first", asked())
+        assertEquals("THE POINT: the copy on disk keeps the 304's lifetime", 2, seen.size)
+
+        clock = 4_100_000
+        answers += MockResponse().setResponseCode(304).addHeader("ETag", "\"b\"")
+        assertEquals("first", asked())
+        assertEquals("THE POINT: and its validator", "$path \"b\"", seen.last())
+    }
+
+    @Test
+    fun `a copy with no lifetime never falls due`() {
+        answers += answer("bytes", "\"x\"", control = null)
+        assertEquals("bytes", fetch("/feeds/f/-/attachments/1/thumbnail"))
+        offset += 30L * 24 * 3600 * 1000
+        assertFalse(RevalidatingCacheStrategy.overdue(address("/feeds/f/-/attachments/1/thumbnail")))
+    }
+
+    // A removed avatar is still drawn by every view holding it in memory.
+    @Test
+    fun `a refused copy is due for every view`() {
+        answers += answer("first", "\"a\"")
+        assertEquals("first", fetch("/people/p/-/avatar"))
+        val key = address("/people/p/-/avatar")
+
+        offset = 400_000
+        answers += MockResponse().setResponseCode(404)
+        assertTrue(runCatching { fetch("/people/p/-/avatar") }.isFailure)
+        offset = 0
+        assertTrue("THE POINT: however recently it was refused", RevalidatingCacheStrategy.overdue(key))
+
+        answers += answer("again", "\"b\"")
+        assertEquals("again", fetch("/people/p/-/avatar"))
+        assertFalse(RevalidatingCacheStrategy.overdue(key))
+    }
+
+    // An address a post wrote, loaded anonymously, and the same address
+    // loaded as an image's: one disk entry, which both would ask to write.
+    @Test
+    fun `loads of one address through two fetchers ask once`() {
+        val other = imageFetcher(now = { System.currentTimeMillis() + offset }) {
+            OkHttpClient.Builder().retryOnConnectionFailure(false).build()
+        }
+        // The answer is held until the second load has had a second to ask:
+        // begun only once the first is being answered, it cannot find the
+        // first's answer stored unless it waited for it.
+        val answer = CountDownLatch(1)
+        answering = { answer.await(WAIT, TimeUnit.MILLISECONDS) }
+        answers += answer("first", "\"a\"")
+        answers += answer("first", "\"a\"")
+        val shown = bounded {
+            val first = async { load("/people/p/-/avatar") }
+            withTimeout(WAIT) { while (seen.isEmpty()) delay(10) }
+            val second = async { load("/people/p/-/avatar", through = other) }
+            delay(1_000)
+            answer.countDown()
+            listOf(first.await(), second.await())
+        }
+        assertEquals(listOf("first", "first"), shown)
+        assertEquals("THE POINT: asked once", 1, seen.size)
+    }
 
     @Test
     fun `an answer that names no lifetime is served from the cache as before`() {
@@ -311,8 +652,476 @@ class RevalidatingCacheStrategyTest {
     fun `no-cache is asked after every time`() {
         answers += answer("bytes", "\"n\"", control = "no-cache")
         assertEquals("bytes", fetch("/x"))
+        // Past the moment in which the loads waiting on an answer take it.
+        offset = 2 * RevalidatingCacheStrategy.MOMENT
         answers += MockResponse().setResponseCode(304)
         assertEquals("bytes", fetch("/x"))
         assertEquals(listOf("/x -", "/x \"n\""), seen.toList())
+    }
+
+    // A redirect the client cannot follow, or a new image whose bytes break
+    // off, says nothing of the held copy.
+    @Test
+    fun `a revalidation the server answers in part leaves the held image shown`() {
+        answers += answer("first", "\"a\"")
+        assertEquals("first", fetch("/people/p/-/avatar"))
+
+        offset = 400_000
+        answers += MockResponse().setResponseCode(302)
+        assertEquals("THE POINT: a redirect to nowhere", "first", fetch("/people/p/-/avatar"))
+        answers += answer("second, cut short".repeat(64), "\"b\"").setSocketPolicy(SocketPolicy.DISCONNECT_DURING_RESPONSE_BODY)
+        assertEquals("THE POINT: bytes that break off", "first", fetch("/people/p/-/avatar"))
+        assertEquals("first", fetch("/people/p/-/avatar", held = true))
+        assertEquals(3, seen.size)
+    }
+
+    // A profile's large avatar is read from disk just as a list's small one
+    // is answered: the entry takes no answer while a load reading it holds it
+    // open.
+    @Test
+    fun `an answer to a revalidation is stored after a load reading the held copy`() {
+        val path = "/people/p/-/avatar"
+        answers += answer("first", "\"a\"")
+        assertEquals("first", fetch(path))
+
+        offset = 400_000
+        answers += answer("second", "\"b\"")
+        bounded {
+            val scope = this
+            lateinit var asking: kotlinx.coroutines.Deferred<String>
+            storing.take(address(path)) {
+                asking = scope.async { load(path) }
+                withTimeout(WAIT) { while (seen.size < 2) delay(10) }
+                delay(300)
+                assertFalse("THE POINT: the answer waits out the reading", asking.isCompleted)
+            }
+            assertEquals("second", asking.await())
+        }
+        offset = 0
+        assertEquals("the answer was stored", "second", fetch(path, held = true))
+    }
+
+    @Test
+    fun `a load reading the held copy waits out an answer being stored`() {
+        val path = "/people/p/-/avatar"
+        answers += answer("first", "\"a\"")
+        assertEquals("first", fetch(path))
+        bounded {
+            val scope = this
+            lateinit var reading: kotlinx.coroutines.Deferred<String>
+            storing.take(address(path)) {
+                reading = scope.async { load(path, reading = Reading()) }
+                delay(300)
+                assertFalse("THE POINT", reading.isCompleted)
+            }
+            assertEquals("first", reading.await())
+        }
+    }
+
+    // A thread's comments by one author, whose avatar is marked no-cache:
+    // the loads waiting on its server's answer take it.
+    @Test
+    fun `loads waiting on an answer take it rather than each asking again`() {
+        val path = "/people/p/-/avatar"
+        clock = 1_000_000
+        answers += answer("first", "\"a\"", control = "no-cache")
+        assertEquals("first", bounded { load(path, through = frozen) })
+        clock += 2 * RevalidatingCacheStrategy.MOMENT
+        answers += MockResponse().setResponseCode(304).addHeader("ETag", "\"a\"").setHeadersDelay(500, TimeUnit.MILLISECONDS)
+        val shown = bounded { List(3) { async { load(path, through = frozen) } }.awaitAll() }
+        assertEquals(listOf("first", "first", "first"), shown)
+        assertEquals("THE POINT: asked once", listOf("$path -", "$path \"a\""), seen.toList())
+    }
+
+    // Loads asking together that each held the copy open stored none of
+    // their answers, and each asked again for the whole image.
+    @Test
+    fun `loads of one copy that must each ask take turns, so each answer is stored`() {
+        val path = "/people/p/-/avatar"
+        answers += answer("first", "\"a\"", control = "no-cache")
+        assertEquals("first", fetch(path))
+        // The clock moves past the moment as each answer comes, so every load
+        // must ask.
+        offset = 2 * RevalidatingCacheStrategy.MOMENT
+        answering = { offset += 2 * RevalidatingCacheStrategy.MOMENT }
+        repeat(3) { answers += MockResponse().setResponseCode(304).addHeader("ETag", "\"a\"").setHeadersDelay(300, TimeUnit.MILLISECONDS) }
+        val shown = bounded { List(3) { async { load(path) } }.awaitAll() }
+        assertEquals(listOf("first", "first", "first"), shown)
+        assertEquals(4, seen.size)
+        assertTrue("THE POINT: never asked again for the whole image", seen.drop(1).all { request -> request.endsWith("\"a\"") })
+    }
+
+    // A description cut short by a power cut, and a server answering 304 to
+    // a request that named no copy.
+    @Test
+    fun `an entry that cannot be read and is answered 304 takes the next answer`() {
+        val path = "/people/p/-/avatar"
+        val key = address(path)
+        val cache = loader.diskCache!!
+        val editor = cache.openEditor(key)!!
+        cache.fileSystem.write(editor.metadata) { writeUtf8("200\n") }
+        cache.fileSystem.write(editor.data) { writeUtf8("old") }
+        editor.commit()
+
+        answers += MockResponse().setResponseCode(304)
+        val asked = runCatching { fetch(path) }
+        assertTrue("THE POINT: the old bytes are not drawn as its answer", asked.isFailure)
+        assertFalse("nor is it a refusal", RevalidatingCacheStrategy.refusal(asked.exceptionOrNull()))
+        assertTrue(RevalidatingCacheStrategy.overdue(key))
+        assertTrue("nor are they drawn held", runCatching { fetch(path, held = true) }.isFailure)
+
+        answers += answer("fresh", "\"f\"")
+        assertEquals("fresh", fetch(path))
+        assertEquals("the answer was stored", "fresh", fetch(path, held = true))
+        assertEquals(2, seen.size)
+    }
+
+    // A server answering 304 to an image's first asking.
+    @Test
+    fun `a 304 to a load that holds nothing is no image`() {
+        val path = "/people/p/-/avatar"
+        answers += MockResponse().setResponseCode(304)
+        assertTrue(runCatching { fetch(path) }.isFailure)
+        assertEquals("THE POINT: failed at once, not stored and asked again", 1, seen.size)
+        assertTrue("nothing held", runCatching { fetch(path, held = true) }.isFailure)
+    }
+
+    // A server that answers 304 to a request naming no copy says nothing of
+    // the copy it refused.
+    @Test
+    fun `a refused copy is not drawn on a 304 to its asking afresh`() {
+        val path = "/people/p/-/avatar"
+        answers += answer("first", "\"a\"")
+        assertEquals("first", fetch(path))
+        offset = 400_000
+        answers += MockResponse().setResponseCode(404)
+        assertTrue(runCatching { fetch(path) }.isFailure)
+
+        offset = 0
+        answers += MockResponse().setResponseCode(304)
+        val asked = runCatching { fetch(path) }
+        assertTrue("THE POINT: not drawn", asked.isFailure)
+        assertTrue("still a refusal", RevalidatingCacheStrategy.refusal(asked.exceptionOrNull()))
+        assertTrue(runCatching { fetch(path, held = true) }.isFailure)
+        assertTrue(RevalidatingCacheStrategy.overdue(address(path)))
+    }
+
+    // An account switch clears the cache while an image is being asked after.
+    @Test
+    fun `a copy removed while it was asked after is asked for whole`() {
+        val path = "/people/p/-/avatar"
+        answers += answer("first", "\"a\"")
+        assertEquals("first", fetch(path))
+        offset = 400_000
+        answering = { loader.diskCache!!.remove(address(path)) }
+        answers += MockResponse().setResponseCode(304).addHeader("ETag", "\"a\"")
+        answers += answer("first", "\"a\"")
+        assertEquals("first", fetch(path))
+        answering = {}
+        offset = 0
+        assertEquals("THE POINT: its bytes are held, not an empty copy", "first", fetch(path, held = true))
+        assertEquals(listOf("$path -", "$path \"a\"", "$path -"), seen.toList())
+    }
+
+    @Test
+    fun `a load that fails to store its answer leaves the copy due`() {
+        val path = "/people/p/-/avatar"
+        answers += answer("first", "\"a\"")
+        assertEquals("first", fetch(path))
+        offset = 400_000
+        answering = { loader.diskCache!!.remove(address(path)) }
+        answers += MockResponse().setResponseCode(304).addHeader("ETag", "\"a\"")
+        // Asked for whole, the server answers with no bytes at all.
+        answers += answer("", "\"a\"")
+        assertTrue(runCatching { fetch(path) }.isFailure)
+        answering = {}
+        offset = 0
+        assertTrue("THE POINT: though the answers said it stands", RevalidatingCacheStrategy.overdue(address(path)))
+    }
+
+    // A list scrolled past an image before it came.
+    @Test
+    fun `a load given up on says nothing of its copy`() {
+        // An address no other test loads: what the strategy keeps outlives each test.
+        val path = "/people/given-up/-/avatar"
+        answers += answer("first", "\"a\"").setHeadersDelay(5, TimeUnit.SECONDS)
+        bounded {
+            val asking = launch { load(path) }
+            withTimeout(WAIT) { while (seen.isEmpty()) delay(10) }
+            asking.cancelAndJoin()
+        }
+        assertFalse("THE POINT: not taken for a failure", RevalidatingCacheStrategy.overdue(address(path)))
+    }
+
+    // The bytes lost and the description kept.
+    @Test
+    fun `a held load that finds an empty copy fails, and the load asking the server fetches the image`() {
+        val path = "/people/p/-/avatar"
+        answers += answer("first", "\"a\"")
+        assertEquals("first", fetch(path))
+        val cache = loader.diskCache!!
+        val data = cache.openSnapshot(address(path))!!.use { snapshot -> snapshot.data }
+        cache.fileSystem.write(data) {}
+        assertTrue("THE POINT: nothing drawn", runCatching { fetch(path, held = true) }.isFailure)
+        answers += answer("first", "\"a\"")
+        assertEquals("first", fetch(path))
+        assertEquals(2, seen.size)
+    }
+
+    @Test
+    fun `an own copy is drawn, falls due and is asked after under its own key`() {
+        // An address no other test loads: the times copies fall due are kept for the whole run.
+        val path = "/people/own/-/avatar"
+        // On the frozen clock, so the 304's new lifetime is counted from when it came.
+        fun own(reading: Reading? = null) = bounded { load(path, reading = reading, through = frozen, key = owned) }
+        clock = 1_000_000
+        answers += answer("first", "\"a\"")
+        assertEquals("first", own())
+        clock += 100_000
+        assertFalse(RevalidatingCacheStrategy.overdue(owned))
+        assertEquals("first", own())
+        assertEquals(1, seen.size)
+
+        clock += 300_000
+        assertTrue("THE POINT: due under its own key", RevalidatingCacheStrategy.overdue(owned))
+        assertFalse("not under its address", RevalidatingCacheStrategy.overdue(address(path)))
+        val held = Reading()
+        assertEquals("first", own(held))
+        assertTrue(held.stale)
+        answers += MockResponse().setResponseCode(304).addHeader("ETag", "\"a\"")
+        assertEquals("first", own())
+        assertEquals("$path \"a\"", seen.last())
+        assertFalse(RevalidatingCacheStrategy.overdue(owned))
+        assertTrue("nothing filed under its address", runCatching { fetch(path, held = true) }.isFailure)
+    }
+
+    // An account switch clears the cache while an own avatar is asked after.
+    @Test
+    fun `an own copy removed while it was asked after is asked for whole`() {
+        val path = "/people/p/-/avatar"
+        answers += answer("first", "\"a\"")
+        assertEquals("first", fetch(path, key = owned))
+        offset = 400_000
+        answering = { loader.diskCache!!.remove(owned) }
+        answers += MockResponse().setResponseCode(304).addHeader("ETag", "\"a\"")
+        answers += answer("first", "\"a\"")
+        assertEquals("first", fetch(path, key = owned))
+        answering = {}
+        offset = 0
+        assertEquals("THE POINT: its bytes are held, not an empty copy", "first", fetch(path, held = true, key = owned))
+        assertEquals(listOf("$path -", "$path \"a\"", "$path -"), seen.toList())
+    }
+
+    @Test
+    fun `an own copy whose load fails is left due under its own key`() {
+        val path = "/people/p/-/avatar"
+        answers += answer("first", "\"a\"")
+        assertEquals("first", fetch(path, key = owned))
+        offset = 400_000
+        answering = { loader.diskCache!!.remove(owned) }
+        answers += MockResponse().setResponseCode(304).addHeader("ETag", "\"a\"")
+        answers += answer("", "\"a\"")
+        assertTrue(runCatching { fetch(path, key = owned) }.isFailure)
+        answering = {}
+        offset = 0
+        assertTrue("THE POINT", RevalidatingCacheStrategy.overdue(owned))
+    }
+
+    // A photo's new version, larger than an avatar.
+    @Test
+    fun `a changed image larger than is read whole replaces the held one`() {
+        val path = "/people/p/-/avatar"
+        val large = "b".repeat((StaleIfError.LIMIT * 2).toInt())
+        answers += answer("first", "\"a\"")
+        assertEquals("first", fetch(path))
+        offset = 400_000
+        answers += answer(large, "\"b\"")
+        assertEquals(large, fetch(path))
+        offset = 0
+        assertEquals(large, fetch(path, held = true))
+    }
+
+    // A photo's new version over a slow connection, broken off.
+    @Test
+    fun `a changed image larger than is read into memory that breaks off leaves the held copy shown`() {
+        val path = "/people/p/-/avatar"
+        answers += answer("first", "\"a\"")
+        assertEquals("first", fetch(path))
+        offset = 400_000
+        // Cut off halfway, past what is read into memory.
+        val large = "b".repeat((StaleIfError.LIMIT * 4).toInt())
+        answers += answer(large, "\"b\"").setSocketPolicy(SocketPolicy.DISCONNECT_DURING_RESPONSE_BODY)
+        assertEquals("THE POINT", "first", fetch(path))
+        assertEquals("first", fetch(path, held = true))
+    }
+
+    // A photo's new version over a slow connection, and another view of it opened meanwhile.
+    @Test
+    fun `a held copy is drawn while a changed image larger than is read into memory comes`() {
+        val path = "/people/slow/-/avatar"
+        val gate = CountDownLatch(1)
+        val reached = CountDownLatch(1)
+        // The answer to the asking stops once more than is read into memory has come, until let through.
+        val slow = imageFetcher(now = { System.currentTimeMillis() + offset }) {
+            OkHttpClient.Builder()
+                .retryOnConnectionFailure(false)
+                .addNetworkInterceptor { chain ->
+                    val response = chain.proceed(chain.request())
+                    if (chain.request().header("If-None-Match") == null) return@addNetworkInterceptor response
+                    val body = response.body
+                    val held = object : ForwardingSource(body.source()) {
+                        var delivered = 0L
+
+                        override fun read(sink: Buffer, byteCount: Long): Long {
+                            if (delivered > StaleIfError.LIMIT) {
+                                reached.countDown()
+                                gate.await(WAIT, TimeUnit.MILLISECONDS)
+                            }
+                            return super.read(sink, byteCount).also { read -> if (read > 0) delivered += read }
+                        }
+                    }
+                    response.newBuilder().body(held.buffer().asResponseBody(body.contentType(), body.contentLength())).build()
+                }
+                .build()
+        }
+        answers += answer("first", "\"a\"")
+        assertEquals("first", bounded { load(path, through = slow) })
+        offset = 400_000
+        val large = "b".repeat((StaleIfError.LIMIT * 2).toInt())
+        answers += answer(large, "\"b\"")
+        bounded {
+            val asking = async { load(path, through = slow) }
+            assertTrue(reached.await(WAIT, TimeUnit.MILLISECONDS))
+            val drawn = withTimeoutOrNull(5_000) { load(path, reading = Reading(), through = slow) }
+            gate.countDown()
+            assertEquals("THE POINT: not waiting on the answer's bytes", "first", drawn)
+            assertEquals(large, asking.await())
+        }
+    }
+
+    // The app's cache cleared under it as a copy was read.
+    @Test
+    fun `a copy whose file cannot be read is let go of, so the next answer is stored`() {
+        val failing = object : ForwardingFileSystem(FileSystem.SYSTEM) {
+            @Volatile var on = false
+
+            override fun metadataOrNull(path: Path): FileMetadata? {
+                val releasing = Thread.currentThread().stackTrace.any { frame ->
+                    frame.methodName == "release" && frame.className.endsWith(".Released")
+                }
+                if (on && releasing) throw IOException("The cache was cleared")
+                return super.metadataOrNull(path)
+            }
+        }
+        val directory = File(context.cacheDir, "revalidate-failing").also { it.deleteRecursively() }
+        loader = ImageLoader.Builder(context)
+            .diskCache { DiskCache.Builder().directory(directory.toOkioPath()).fileSystem(failing).maxSizeBytes(1L shl 24).build() }
+            .build()
+        val path = "/people/p/-/avatar"
+        answers += answer("first", "\"a\"")
+        assertEquals("first", fetch(path))
+        failing.on = true
+        assertTrue(runCatching { fetch(path, held = true) }.isFailure)
+        failing.on = false
+
+        offset = 400_000
+        answers += answer("second", "\"b\"")
+        assertEquals("second", fetch(path))
+        offset = 0
+        assertEquals("THE POINT: stored, the entry not held open", "second", fetch(path, held = true))
+    }
+
+    // The person put back an avatar they had removed, as a profile's large
+    // one is read from disk.
+    @Test
+    fun `an answer to a refused copy's asking afresh is stored after a load reading it`() {
+        val path = "/people/p/-/avatar"
+        answers += answer("first", "\"a\"")
+        assertEquals("first", fetch(path))
+        offset = 400_000
+        answers += MockResponse().setResponseCode(404)
+        assertTrue(runCatching { fetch(path) }.isFailure)
+
+        answers += answer("back", "\"b\"")
+        bounded {
+            val scope = this
+            lateinit var asking: kotlinx.coroutines.Deferred<String>
+            storing.take(address(path)) {
+                asking = scope.async { load(path) }
+                withTimeout(WAIT) { while (seen.size < 3) delay(10) }
+                delay(300)
+                assertFalse("THE POINT: the answer waits out the reading", asking.isCompleted)
+            }
+            assertEquals("back", asking.await())
+        }
+        offset = 0
+        assertEquals("the answer was stored", "back", fetch(path, held = true))
+    }
+
+    @Test
+    fun `only the copies used most lately are kept due`() {
+        RevalidatingCacheStrategy.lapse("kept-first")
+        repeat(RevalidatingCacheStrategy.KEPT - 1) { index -> RevalidatingCacheStrategy.lapse("kept-$index") }
+        // Drawn from memory since: a copy shown is used, however long ago it was answered.
+        assertTrue(RevalidatingCacheStrategy.overdue("kept-first"))
+        RevalidatingCacheStrategy.lapse("kept-last")
+        assertTrue("THE POINT: kept", RevalidatingCacheStrategy.overdue("kept-first"))
+        assertFalse("THE POINT: the one used least lately let go of", RevalidatingCacheStrategy.overdue("kept-0"))
+        assertTrue(RevalidatingCacheStrategy.overdue("kept-last"))
+    }
+
+    // A server whose types do not name the image's format.
+    @Test
+    fun `a changed image typed as plain text replaces the held one`() {
+        val path = "/people/p/-/avatar"
+        answers += answer("first", "\"a\"")
+        assertEquals("first", fetch(path))
+        offset = 400_000
+        answers += answer("second", "\"b\"").addHeader("Content-Type", "text/plain")
+        assertEquals("THE POINT", "second", fetch(path))
+        offset = 0
+        assertEquals("second", fetch(path))
+        assertEquals("and kept for its lifetime", 2, seen.size)
+    }
+
+    // A network's sign-in portal answers every address with its page.
+    @Test
+    fun `a web page answering a revalidation leaves the held image shown`() {
+        val path = "/people/p/-/avatar"
+        answers += answer("first", "\"a\"")
+        assertEquals("first", fetch(path))
+        offset = 400_000
+        answers += MockResponse().setBody("<html>Sign in</html>").addHeader("Content-Type", "text/html; charset=utf-8")
+        assertEquals("THE POINT", "first", fetch(path))
+        offset = 0
+        assertEquals("still held", "first", fetch(path, held = true))
+    }
+
+    @Test
+    fun `a web page stored for an image is asked after on every load`() {
+        val path = "/people/p/-/avatar"
+        answers += MockResponse().setBody("<html>Sign in</html>").addHeader("Content-Type", "text/html")
+        fetch(path)
+        answers += answer("image", "\"i\"")
+        assertEquals("THE POINT: not served as current", "image", fetch(path))
+        assertEquals(2, seen.size)
+    }
+
+    @Test
+    fun `a web page stored for an image is not drawn on a 304 to its asking afresh`() {
+        val path = "/people/p/-/avatar"
+        answers += MockResponse().setBody("<html>Sign in</html>").addHeader("Content-Type", "text/html").addHeader("ETag", "\"p\"")
+        fetch(path)
+        answers += MockResponse().setResponseCode(304).addHeader("ETag", "\"p\"")
+        assertTrue("THE POINT", runCatching { fetch(path) }.isFailure)
+        assertEquals("asked afresh", "$path -", seen.last())
+    }
+
+    private companion object {
+        /** How long a load is given, in ms: the machine is shared, and too short a wait fails under load. */
+        const val WAIT = 15_000L
+
+        /** The longest any test's loads take, past which they are taken never to end. */
+        const val BOUND = 60_000L
     }
 }

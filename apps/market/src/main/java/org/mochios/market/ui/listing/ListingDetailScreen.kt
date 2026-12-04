@@ -241,15 +241,11 @@ fun ListingDetailScreen(
                 is ListingDetailEvent.OpenFile -> {
                     val outcome = AttachmentOpener.openCached(
                         snackbarContext,
-                        event.fileName,
+                        event.file,
                         event.mime,
                     )
                     if (outcome == AttachmentOpener.OpenResult.NO_APP) {
-                        unopened = AttachmentOpener.unopened(
-                            snackbarContext,
-                            event.fileName,
-                            event.mime,
-                        )
+                        unopened = AttachmentOpener.unopened(event.file, event.mime)
                     } else if (outcome != AttachmentOpener.OpenResult.OPENED) {
                         snackbarHostState.showSnackbar(
                             resources.getString(R.string.market_asset_download_failed)

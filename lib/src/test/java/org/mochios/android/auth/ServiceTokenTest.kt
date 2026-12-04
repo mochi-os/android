@@ -92,7 +92,7 @@ class ServiceTokenTest {
         runBlocking {
             session.clearAll()
             session.setServerUrl(server.url("/").toString())
-            session.saveSession("s1")
+            session.saveSession("s1", origin = server.url("/").toString())
         }
         val retrofit = Retrofit.Builder()
             .baseUrl(server.url("/"))

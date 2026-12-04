@@ -64,13 +64,15 @@ fun MochiImage(
     // Loaded in place of [model] if [model] fails, before the broken glyph shows.
     fallback: Any? = null,
 ) {
-    var source by remember(model, fallback) { mutableStateOf(model) }
-    var state by remember(model) {
+    // Begun again only for a model the image loader would load anew: a
+    // request built in the caller's composition is a new object each time.
+    var source by remember(Model(model), Model(fallback)) { mutableStateOf(model) }
+    var state by remember(Model(model)) {
         mutableStateOf<AsyncImagePainter.State>(AsyncImagePainter.State.Empty)
     }
     // Recreating the painter under a new key is what makes Coil fetch again;
     // recomposing the same model would replay the remembered failure.
-    var retry by remember(model) { mutableIntStateOf(0) }
+    var retry by remember(Model(model)) { mutableIntStateOf(0) }
     // An image is drawn: the loaded one, or the held copy while its server is
     // asked about it. No placeholder or error image is set, so no other state
     // carries one.
@@ -94,6 +96,9 @@ fun MochiImage(
                     modifier = Modifier
                         .size(48.dp)
                         .clickable {
+                            // The image itself is asked for again, not only
+                            // the fallback it gave way to.
+                            source = model
                             state = AsyncImagePainter.State.Empty
                             retry++
                         },
@@ -102,19 +107,18 @@ fun MochiImage(
         } else {
             key(retry) {
                 // The held copy is drawn at once, before its server is asked.
-                val held = rememberHeldImage(source)
-                AsyncImage(
-                    model = held.request(),
+                HeldAsyncImage(
+                    model = source,
                     contentDescription = contentDescription,
                     contentScale = contentScale,
                     alignment = alignment,
-                    onState = { update ->
-                        held.settle(update)?.let { next ->
-                            if (next is AsyncImagePainter.State.Error && fallback != null && source != fallback) {
-                                source = fallback
-                            } else {
-                                state = next
-                            }
+                    onState = { next ->
+                        if (next is AsyncImagePainter.State.Error && fallback != null && Model(source) != Model(fallback)) {
+                            // The fallback's load tells its own states from
+                            // its start, the first of them drawing nothing.
+                            source = fallback
+                        } else {
+                            state = next
                         }
                     },
                     modifier = Modifier.fillMaxSize(),

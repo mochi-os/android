@@ -109,6 +109,9 @@ class AppBootstrapViewModel @Inject constructor(
     // it up; see [reauthenticate].
     private var hinted: String? = null
 
+    // Set on the main thread while a picked account is taken up; see [pickAccount].
+    private var picking = false
+
     init {
         // The ViewModel survives Activity.recreate(), so logout's clearAll
         // would leave _stage at Ready. Re-evaluate when the session goes null:
@@ -204,10 +207,20 @@ class AppBootstrapViewModel @Inject constructor(
         return true
     }
 
-    /** User picked an account from the picker. */
+    /**
+     * User picked an account from the picker. A pick while another is still
+     * being taken up is ignored: two at once would interleave their server
+     * and session writes.
+     */
     fun pickAccount(snap: MochiAccount.Snapshot) {
+        if (picking) return
+        picking = true
         viewModelScope.launch {
-            if (adopt(snap)) bootstrap()
+            try {
+                if (adopt(snap)) bootstrap()
+            } finally {
+                picking = false
+            }
         }
     }
 
@@ -301,17 +314,19 @@ class AppBootstrapViewModel @Inject constructor(
             return
         }
 
-        _stage.value = if (accounts.isEmpty()) {
-            AuthStage.NeedsLogin
-        } else {
-            AuthStage.NeedsAccountChoice(accounts)
-        }
+        _stage.value = choice(accounts)
     }
+
+    /** The stage offering [accounts] to sign in as: the sign-in screen when there are none. */
+    private fun choice(accounts: List<MochiAccount.Snapshot>): AuthStage =
+        if (accounts.isEmpty()) AuthStage.NeedsLogin else AuthStage.NeedsAccountChoice(accounts)
 
     /**
      * Make [snap] the signed-in account, its session kept as the one minted
      * for it. False for an account whose session cannot be read: the sign-in
      * screen opens on its server instead, and the account stays on the device.
+     * False too when another server was chosen while it was taken up: its
+     * session is not kept, as that server would be sent it.
      */
     private suspend fun adopt(snap: MochiAccount.Snapshot): Boolean {
         val session = snap.session
@@ -323,7 +338,12 @@ class AppBootstrapViewModel @Inject constructor(
             return false
         }
         sessionManager.setServerUrl(snap.server)
-        sessionManager.saveSession(session, snap.identity)
+        if (!sessionManager.saveSession(session, snap.identity, snap.server)) {
+            // Whatever chose the other server moves the stage on; a start
+            // nothing has moved on yet offers the accounts.
+            _stage.compareAndSet(AuthStage.Booting, choice(MochiAccount.all(context)))
+            return false
+        }
         sessionManager.setBoundAccount(snap.identity)
         return true
     }

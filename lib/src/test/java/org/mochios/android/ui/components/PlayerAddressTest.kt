@@ -30,28 +30,28 @@ class PlayerAddressTest {
 
     @Test
     fun `the player's own address is resolved onto the server and marked`() {
-        val sent = marked(DataSpec(Uri.parse(own)), own, "https://mochi.example/")
+        val sent = marked(DataSpec(Uri.parse(own)), own, "https://mochi.example/", "alice")
         assertEquals("https://mochi.example/feeds/1abc/-/attachments/9", sent.uri.toString())
-        assertEquals("1", sent.httpRequestHeaders[OWNED])
+        assertEquals("the account signed in as the request is made", "alice", sent.httpRequestHeaders[OWNED])
     }
 
     @Test
     fun `another relative address is resolved onto the server and not marked`() {
-        val sent = marked(DataSpec(Uri.parse("/feeds/1abc/-/attachments/segment2.ts")), own, "https://mochi.example")
+        val sent = marked(DataSpec(Uri.parse("/feeds/1abc/-/attachments/segment2.ts")), own, "https://mochi.example", "alice")
         assertEquals("https://mochi.example/feeds/1abc/-/attachments/segment2.ts", sent.uri.toString())
         assertNull(sent.httpRequestHeaders[OWNED])
     }
 
     @Test
     fun `the server read at each request is the one used`() {
-        val sent = marked(DataSpec(Uri.parse(own)), own, "https://moved.example")
+        val sent = marked(DataSpec(Uri.parse(own)), own, "https://moved.example", "alice")
         assertEquals("https://moved.example/feeds/1abc/-/attachments/9", sent.uri.toString())
     }
 
     @Test
     fun `an absolute address is sent as given and not marked`() {
         val spec = DataSpec(Uri.parse("https://cdn.example/clip.mp4"))
-        val sent = marked(spec, own, "https://mochi.example")
+        val sent = marked(spec, own, "https://mochi.example", "alice")
         assertEquals("https://cdn.example/clip.mp4", sent.uri.toString())
         assertNull(sent.httpRequestHeaders[OWNED])
     }

@@ -9,6 +9,7 @@ import coil3.intercept.Interceptor
 import coil3.map.Mapper
 import coil3.network.NetworkHeaders
 import coil3.network.httpHeaders
+import coil3.request.CachePolicy
 import coil3.request.ImageResult
 import coil3.request.Options
 import org.mochios.android.api.OWNED
@@ -52,19 +53,40 @@ class OwnedAddressMapper(
  * a server-relative `String` included: only the type says an address is the
  * app's own. The two are cached apart, so an absolute URL naming the same
  * file is never answered with what a credential fetched, nor an own address
- * with what an anonymous request was given. The disk cache is cleared on
- * sign-out, so the server-relative key cannot answer for another server.
+ * with what an anonymous request was given.
+ *
+ * What a credential fetched is cached under the account the session signs in
+ * ([SessionManager.account]) as well as the address, and the mark names that
+ * account, so the credential goes with it only while that account is signed
+ * in: the caches are cleared when the account changes, but a load in flight
+ * across the change still stores what it fetched. While no account is known,
+ * what is fetched is not cached at all: sessions whose account is unknown
+ * cannot be told apart. The disk cache is cleared on sign-out too, so the
+ * server-relative key cannot answer for another server. One of the app's own
+ * clips ([VideoFrame]) is given the account in the same way.
  */
-class OwnedInterceptor : Interceptor {
+class OwnedInterceptor(
+    private val sessionManager: SessionManager,
+) : Interceptor {
 
     override suspend fun intercept(chain: Interceptor.Chain): ImageResult {
-        val data = chain.request.data as? OwnedAddress ?: return chain.proceed()
-        val headers = NetworkHeaders.Builder(chain.request.httpHeaders).set(OWNED, "1").build()
-        val request = chain.request.newBuilder()
-            .httpHeaders(headers)
-            .memoryCacheKeyExtra(OWNED, "1")
-            .diskCacheKey("$OWNED ${data.address}")
-            .build()
-        return chain.withRequest(request).proceed()
+        val account = sessionManager.account.value
+        when (val data = chain.request.data) {
+            is OwnedAddress -> {
+                val headers = NetworkHeaders.Builder(chain.request.httpHeaders).set(OWNED, account.orEmpty()).build()
+                val request = chain.request.newBuilder().httpHeaders(headers)
+                if (account == null) {
+                    request.memoryCachePolicy(CachePolicy.DISABLED).diskCachePolicy(CachePolicy.DISABLED)
+                } else {
+                    request.memoryCacheKeyExtra(OWNED, account).diskCacheKey(ownedKey(account, data.address))
+                }
+                return chain.withRequest(request.build()).proceed()
+            }
+            is VideoFrame -> if (data.owned) return chain.withRequest(chain.request.newBuilder().data(data.under(account)).build()).proceed()
+        }
+        return chain.proceed()
     }
 }
+
+/** The disk cache key for [address], one of the app's own, fetched with [account]'s credential. */
+internal fun ownedKey(account: String, address: String): String = "$OWNED $account $address"

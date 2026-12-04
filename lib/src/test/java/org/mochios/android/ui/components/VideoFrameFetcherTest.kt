@@ -6,6 +6,7 @@
 package org.mochios.android.ui.components
 
 import android.graphics.Bitmap
+import android.media.MediaDataSource
 import android.media.MediaMetadataRetriever
 import android.net.Uri
 import coil3.decode.DataSource
@@ -15,23 +16,36 @@ import coil3.fetch.SourceFetchResult
 import coil3.request.Options
 import coil3.size.Scale
 import coil3.size.Size
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.runBlocking
 import okhttp3.OkHttpClient
+import okhttp3.mockwebserver.MockResponse
+import okhttp3.mockwebserver.MockWebServer
 import okio.Path.Companion.toOkioPath
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.mochios.android.api.OWNED
+import org.mochios.android.api.OwnedAddress
 import org.mochios.android.auth.SessionManager
+import org.mochios.android.i18n.FakeKeystore
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
+import org.robolectric.annotation.Implementation
+import org.robolectric.annotation.Implements
 import org.robolectric.shadows.ShadowMediaMetadataRetriever
 import org.robolectric.shadows.util.DataSource as Source
+import java.util.concurrent.Executor
+import java.util.concurrent.TimeUnit
 
 /**
  * A video's thumbnail frame is decoded at the size its tile asks for, not the
@@ -55,7 +69,9 @@ class VideoFrameFetcherTest {
         options: Options,
         disk: DiskCache? = null,
         share: suspend (String, () -> VideoFrameFetcher.Frame?) -> VideoFrameFetcher.Frame? = { _, decode -> decode() },
-    ) = VideoFrameFetcher(VideoFrame(url), options, SessionManager(context), { OkHttpClient() }, { disk }, share)
+    ) = VideoFrameFetcher(VideoFrame(url), options, session(), { OkHttpClient() }, { disk }, share)
+
+    private fun session() = SessionManager(context)
 
     private fun video(width: Int, height: Int, rotation: Int = 0) {
         val source = Source.toDataSource(context, Uri.parse(clip))
@@ -149,5 +165,95 @@ class VideoFrameFetcherTest {
         runBlocking { fetcher(address, options(80, 60), disk, decode).fetch() }
         assertEquals("another size is another frame", 2, keys.size)
         assertNotEquals(keys[0], keys[1])
+    }
+
+    // One account's load of a clip, then another's: the second is decoded
+    // again, not read from what the first's fetched.
+    @Test
+    fun `an own clip's frame is kept apart for each account`() {
+        val directory = java.io.File(context.cacheDir, "frames-" + System.nanoTime())
+        val disk = DiskCache.Builder().directory(directory.toOkioPath()).build()
+        val clip = VideoFrame.of(OwnedAddress.of("/feeds/f1/-/attachments/v1")!!)
+        val keys = mutableListOf<String>()
+        val decode: suspend (String, () -> VideoFrameFetcher.Frame?) -> VideoFrameFetcher.Frame? = { key, _ ->
+            keys += key
+            VideoFrameFetcher.Frame(bitmap(40, 30), sampled = true)
+        }
+        val keyer = VideoFrameKeyer()
+
+        val alice = clip.under("alice")
+        val bob = clip.under("bob")
+        runBlocking { VideoFrameFetcher(alice, options(40, 30), session(), { OkHttpClient() }, { disk }, decode).fetch() }
+        assertNotEquals(keyer.key(alice, options(40, 30)), keyer.key(bob, options(40, 30)))
+        val again = runBlocking { VideoFrameFetcher(bob, options(40, 30), session(), { OkHttpClient() }, { disk }, decode).fetch() }
+        assertTrue("THE POINT: not read from what the other account fetched", again is ImageFetchResult)
+        assertEquals(2, keys.size)
+        assertNotEquals(keys[0], keys[1])
+        directory.deleteRecursively()
+    }
+
+    @Test
+    fun `an own clip's frame fetched for no known account is not kept`() {
+        val directory = java.io.File(context.cacheDir, "frames-" + System.nanoTime())
+        val disk = DiskCache.Builder().directory(directory.toOkioPath()).build()
+        val clip = VideoFrame.of(OwnedAddress.of("/feeds/f1/-/attachments/v1")!!)
+        val decode: suspend (String, () -> VideoFrameFetcher.Frame?) -> VideoFrameFetcher.Frame? = { _, _ ->
+            VideoFrameFetcher.Frame(bitmap(40, 30), sampled = true)
+        }
+        assertNull("THE POINT: not in memory", VideoFrameKeyer().key(clip, options(40, 30)))
+        val fetched = runBlocking { VideoFrameFetcher(clip, options(40, 30), session(), { OkHttpClient() }, { disk }, decode).fetch() }
+        assertTrue("the frame is still shown", fetched is ImageFetchResult)
+        assertEquals("THE POINT: nor on disk", 0L, disk.size)
+        directory.deleteRecursively()
+    }
+
+    // The clip is read through the asset client, which sends the credential
+    // only for the account the request is marked with.
+    @Test
+    @Config(shadows = [ShadowReadingRetriever::class])
+    fun `an own clip is read over the network for the account the load was made for`() {
+        FakeKeystore.install()
+        val server = MockWebServer().apply { start() }
+        try {
+            server.enqueue(MockResponse().setResponseCode(206).setHeader("Content-Range", "bytes 0-3/4").setBody("clip"))
+            // Held still, so only the address set here is the server's.
+            val session = SessionManager(context, CoroutineScope(Executor { }.asCoroutineDispatcher()))
+            runBlocking { session.setServerUrl(server.url("/").toString()) }
+            val clip = VideoFrame.of(OwnedAddress.of("/feeds/f1/-/attachments/v1")!!).under("alice https://mochi.example")
+            val share: suspend (String, () -> VideoFrameFetcher.Frame?) -> VideoFrameFetcher.Frame? = { _, decode -> decode() }
+            runBlocking { VideoFrameFetcher(clip, options(40, 30), session, { OkHttpClient() }, { null }, share).fetch() }
+            val request = server.takeRequest(5, TimeUnit.SECONDS)
+            assertNotNull("read over the network", request)
+            assertEquals("/feeds/f1/-/attachments/v1", request!!.path)
+            assertEquals("THE POINT", "alice https://mochi.example", request.getHeader(OWNED))
+        } finally {
+            server.shutdown()
+        }
+    }
+
+    // A clip's URL is a peer's choice: it must not be able to name an own
+    // clip's entry.
+    @Test
+    fun `no clip's URL names an own clip's frame`() {
+        val keyer = VideoFrameKeyer()
+        val own = VideoFrame.of(OwnedAddress.of("/feeds/f1/-/attachments/v1")!!).under("alice")
+        val named = VideoFrame(keyer.key(own, options(40, 30))!!)
+        assertNotEquals("THE POINT", keyer.key(own, options(40, 30)), keyer.key(named, options(40, 30)))
+        val clip = "https://elsewhere.example/clip.mp4"
+        assertEquals("a clip no account's own is one for all", keyer.key(VideoFrame(clip), options(40, 30)), keyer.key(VideoFrame(clip).under("bob"), options(40, 30)))
+    }
+}
+
+/**
+ * The retriever reading the source it is given, as the platform's does: the
+ * shadow it extends only files a [MediaDataSource] under a key, never reading
+ * it. The frame itself is still the shadow's.
+ */
+@Implements(MediaMetadataRetriever::class)
+class ShadowReadingRetriever : ShadowMediaMetadataRetriever() {
+    @Implementation
+    override fun setDataSource(source: MediaDataSource) {
+        source.size
+        super.setDataSource(source)
     }
 }

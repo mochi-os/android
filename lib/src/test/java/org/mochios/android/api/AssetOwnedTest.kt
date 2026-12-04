@@ -48,11 +48,18 @@ class AssetOwnedTest {
     /** The asset tokens the client holds, by app; none for an app not listed. */
     private var assets: (String) -> String? = { app -> "asset-$app" }
 
+    /** The account the session signs in. */
+    private var account: String? = "alice"
+
+    /** The apps a token was asked for, each a request to the server. */
+    private val minted = mutableListOf<String>()
+
     private fun client() = AssetHttpModule.assetClient(
         server = ::origin,
-        token = { app -> "token-$app" },
+        token = { app -> minted += app; "token-$app" },
         asset = { app -> assets(app) },
         jar = jar,
+        account = { account },
     )
 
     @Before
@@ -107,13 +114,14 @@ class AssetOwnedTest {
     fun `an own address resolves onto the server, any other stays as given`() {
         assertEquals("https://mochi.example/feeds/1/-/a", resolved("https://mochi.example/", "/feeds/1/-/a"))
         assertEquals("https://attacker.example/x", resolved("https://mochi.example", "https://attacker.example/x"))
-        assertEquals(mapOf(OWNED to "1"), assetHeaders(OwnedAddress.of("/chat/1/-/attachments/9")))
-        assertEquals(emptyMap<String, String>(), assetHeaders(OwnedAddress.of("https://mochi.example/chat/1/-/attachments/9")))
+        assertEquals(mapOf(OWNED to "alice"), assetHeaders(OwnedAddress.of("/chat/1/-/attachments/9"), "alice"))
+        assertEquals("no account known", mapOf(OWNED to ""), assetHeaders(OwnedAddress.of("/chat/1/-/attachments/9"), null))
+        assertEquals(emptyMap<String, String>(), assetHeaders(OwnedAddress.of("https://mochi.example/chat/1/-/attachments/9"), "alice"))
     }
 
     @Test
     fun `a marked request for the user's server carries its app's asset token and nothing else`() {
-        val recorded = fetch(origin() + "/forums/1abc/-/attachments/9", assetHeaders(OwnedAddress.of("/forums/1abc/-/attachments/9")))
+        val recorded = fetch(origin() + "/forums/1abc/-/attachments/9", assetHeaders(OwnedAddress.of("/forums/1abc/-/attachments/9"), "alice"))
         assertEquals("Bearer asset-forums", recorded.getHeader("Authorization"))
         assertNull("THE POINT: no session", recorded.getHeader("Cookie"))
         assertNull("the mark never leaves the phone", recorded.getHeader(OWNED))
@@ -125,7 +133,7 @@ class AssetOwnedTest {
     fun `a person's banner and favicon carry the asset token and no session`() {
         for (image in listOf("banner", "favicon")) {
             val path = "/people/1abc/-/$image"
-            val recorded = fetch(origin() + path, assetHeaders(OwnedAddress.of(path)))
+            val recorded = fetch(origin() + path, assetHeaders(OwnedAddress.of(path), "alice"))
             assertEquals(image, "Bearer asset-people", recorded.getHeader("Authorization"))
             assertNull("THE POINT: no session for the $image", recorded.getHeader("Cookie"))
         }
@@ -134,9 +142,42 @@ class AssetOwnedTest {
     @Test
     fun `an app no asset token can be had for goes with the session and the app's token`() {
         assets = { null }
-        val recorded = fetch(origin() + "/forums/1abc/-/attachments/9", assetHeaders(OwnedAddress.of("/forums/1abc/-/attachments/9")))
+        val recorded = fetch(origin() + "/forums/1abc/-/attachments/9", assetHeaders(OwnedAddress.of("/forums/1abc/-/attachments/9"), "alice"))
         assertEquals("Bearer token-forums", recorded.getHeader("Authorization"))
         assertEquals("session=s3cret", recorded.getHeader("Cookie"))
+    }
+
+    // A load made for one account, still running as another signs in, would
+    // be kept under the first account's name.
+    @Test
+    fun `a request made for one account goes without once another is signed in`() {
+        account = "bob"
+        val recorded = fetch(origin() + "/forums/1abc/-/attachments/9", assetHeaders(OwnedAddress.of("/forums/1abc/-/attachments/9"), "alice"))
+        assertNull("THE POINT: not bob's token for what is kept as alice's", recorded.getHeader("Authorization"))
+        assertNull(recorded.getHeader("Cookie"))
+        assets = { null }
+        val fallback = fetch(origin() + "/forums/1abc/-/attachments/9", assetHeaders(OwnedAddress.of("/forums/1abc/-/attachments/9"), "alice"))
+        assertNull("nor bob's session", fallback.getHeader("Cookie"))
+        assertNull(fallback.getHeader("Authorization"))
+        assertEquals("THE POINT: nor a token asked for, for a request that goes without", emptyList<String>(), minted)
+    }
+
+    // The session is replaced while the credential is read: what was read
+    // may be the next account's.
+    @Test
+    fun `a request whose account changes while its credential is read goes without`() {
+        assets = { app -> account = "bob"; "asset-$app" }
+        val recorded = fetch(origin() + "/forums/1abc/-/attachments/9", assetHeaders(OwnedAddress.of("/forums/1abc/-/attachments/9"), "alice"))
+        assertNull("THE POINT: the token read as the account changed is not sent", recorded.getHeader("Authorization"))
+        assertNull(recorded.getHeader("Cookie"))
+    }
+
+    @Test
+    fun `with no account known a request made for none is credentialed`() {
+        account = null
+        val recorded = fetch(origin() + "/forums/1abc/-/attachments/9", assetHeaders(OwnedAddress.of("/forums/1abc/-/attachments/9"), null))
+        assertEquals("Bearer asset-forums", recorded.getHeader("Authorization"))
+        assertNull(recorded.getHeader(OWNED))
     }
 
     @Test
@@ -149,7 +190,7 @@ class AssetOwnedTest {
 
     @Test
     fun `a foreign host gets neither, marked or not`() {
-        val recorded = fetch(elsewhere.url("/feeds/1abc/-/attachments/9").toString(), mapOf(OWNED to "1"))
+        val recorded = fetch(elsewhere.url("/feeds/1abc/-/attachments/9").toString(), mapOf(OWNED to "alice"))
         assertNull(recorded.getHeader("Authorization"))
         assertNull(recorded.getHeader("Cookie"))
         assertNull(recorded.getHeader(OWNED))
@@ -162,7 +203,7 @@ class AssetOwnedTest {
         server.enqueue(MockResponse().setResponseCode(302).setHeader("Location", elsewhere.url("/icon.png").toString()))
         elsewhere.enqueue(MockResponse().setBody("x"))
         val request = Request.Builder().url(origin() + "/feeds/1abc/-/post/comment/asset/avatar")
-        for ((name, value) in assetHeaders(OwnedAddress.of("/feeds/1abc/-/post/comment/asset/avatar"))) request.header(name, value)
+        for ((name, value) in assetHeaders(OwnedAddress.of("/feeds/1abc/-/post/comment/asset/avatar"), "alice")) request.header(name, value)
         client().newCall(request.build()).execute().close()
         val first = server.takeRequest(5, TimeUnit.SECONDS)!!
         assertEquals("the own address itself is credentialed", "Bearer asset-feeds", first.getHeader("Authorization"))
@@ -177,7 +218,7 @@ class AssetOwnedTest {
         server.enqueue(MockResponse().setResponseCode(302).setHeader("Location", "/settings/-/account/delete?confirm=1"))
         server.enqueue(MockResponse().setBody("x"))
         val request = Request.Builder().url(origin() + "/feeds/1abc/-/post/comment/asset/avatar")
-        for ((name, value) in assetHeaders(OwnedAddress.of("/feeds/1abc/-/post/comment/asset/avatar"))) request.header(name, value)
+        for ((name, value) in assetHeaders(OwnedAddress.of("/feeds/1abc/-/post/comment/asset/avatar"), "alice")) request.header(name, value)
         client().newCall(request.build()).execute().close()
         assertEquals("Bearer asset-feeds", server.takeRequest(5, TimeUnit.SECONDS)!!.getHeader("Authorization"))
         val hop = server.takeRequest(5, TimeUnit.SECONDS)!!
@@ -192,7 +233,7 @@ class AssetOwnedTest {
     @Test
     fun `the anonymous client sends neither to the user's server, even for a marked request`() {
         server.enqueue(MockResponse().setBody("x"))
-        val request = Request.Builder().url(origin() + "/settings/-/account/delete?confirm=1").header(OWNED, "1")
+        val request = Request.Builder().url(origin() + "/settings/-/account/delete?confirm=1").header(OWNED, "alice")
         anonymous().newCall(request.build()).execute().close()
         val recorded = server.takeRequest(5, TimeUnit.SECONDS)!!
         assertNull("THE POINT: no token for the action a body named", recorded.getHeader("Authorization"))

@@ -12,8 +12,6 @@ import coil3.ImageLoader
 import coil3.PlatformContext
 import coil3.SingletonImageLoader
 import coil3.annotation.ExperimentalCoilApi
-import coil3.network.DeDupeConcurrentRequestStrategy
-import coil3.network.okhttp.OkHttpNetworkFetcherFactory
 import dagger.hilt.android.HiltAndroidApp
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -27,9 +25,8 @@ import org.mochios.android.ui.components.AnonymousImageFetcherFactory
 import org.mochios.android.ui.components.AnonymousImageKeyer
 import org.mochios.android.ui.components.OwnedAddressMapper
 import org.mochios.android.ui.components.OwnedInterceptor
+import org.mochios.android.ui.components.imageFetcher
 import org.mochios.android.ui.components.RelativeAssetUrlMapper
-import org.mochios.android.ui.components.RevalidatingCacheStrategy
-import org.mochios.android.ui.components.StaleIfError
 import org.mochios.android.ui.components.VideoFrameFetcher
 import org.mochios.android.ui.components.VideoFrameKeyer
 import org.mochios.android.i18n.LanguageStore
@@ -86,7 +83,7 @@ class MochiApplication : Application(), SingletonImageLoader.Factory {
                 // Mark a request for one of the app's own addresses, an
                 // OwnedAddress, the only kind the asset client sends a
                 // credential with: any String may be a peer's choice.
-                add(OwnedInterceptor())
+                add(OwnedInterceptor(sessionManager))
                 // Expand server-relative addresses ("/people/<id>/-/avatar")
                 // to absolute URLs, so call sites pass relative paths without
                 // threading the server URL through; a String one goes without
@@ -96,23 +93,10 @@ class MochiApplication : Application(), SingletonImageLoader.Factory {
                 // Avatars live at addresses that do not change with them; the
                 // strategy asks again once the server's max-age has passed, and
                 // a server that fails the asking leaves the held image shown.
-                // One load of an address at a time: loads asking together each
-                // held the cached copy open, so none could store the answer.
-                add(
-                    OkHttpNetworkFetcherFactory(
-                        callFactory = { assetHttpClient.newBuilder().addInterceptor(StaleIfError()).build() },
-                        cacheStrategy = { RevalidatingCacheStrategy() },
-                        concurrentRequestStrategy = { DeDupeConcurrentRequestStrategy() },
-                    )
-                )
+                add(imageFetcher { assetHttpClient })
                 // Images in peer-written bodies: same caches, no credentials.
                 add(AnonymousImageKeyer(sessionManager))
-                add(
-                    AnonymousImageFetcherFactory(
-                        sessionManager = sessionManager,
-                        anonymousClient = { anonymousAssetHttpClient.newBuilder().addInterceptor(StaleIfError()).build() },
-                    )
-                )
+                add(AnonymousImageFetcherFactory(sessionManager) { anonymousAssetHttpClient })
                 add(VideoFrameKeyer())
                 add(VideoFrameFetcher.Factory(sessionManager) { assetHttpClient })
             }

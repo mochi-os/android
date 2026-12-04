@@ -16,8 +16,11 @@ import androidx.core.content.FileProvider
 import dagger.hilt.android.EntryPointAccessors
 import java.io.File
 import java.io.IOException
+import java.security.MessageDigest
+import java.util.UUID
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.ResponseBody
 import org.mochios.android.api.AssetHttpEntryPoint
@@ -25,6 +28,7 @@ import org.mochios.android.api.OwnedAddress
 import org.mochios.android.api.assetHeaders
 import org.mochios.android.api.resolved
 import org.mochios.android.auth.SessionEntryPoint
+import org.mochios.android.auth.SessionManager
 import org.mochios.android.model.Attachment
 
 /**
@@ -41,6 +45,17 @@ object AttachmentOpener {
     private const val CACHE_DIR = "attachments"
 
     private const val SHARED_DIR = "shared"
+
+    /**
+     * Where [cacheBytes] files the bytes a caller hands it, each copy in a
+     * directory of its own under the name a server chose: at the top, a name
+     * could take the place of [SHARED_DIR], [NONE] or an account's directory
+     * ([holder]).
+     */
+    private const val BYTES_DIR = "bytes"
+
+    /** Where [download] files copies asked for with no account known, which carry no credential. */
+    private const val NONE = "none"
 
     /**
      * How long, in ms, a downloaded or staged file is kept after it was last
@@ -63,6 +78,12 @@ object AttachmentOpener {
      */
     data class UnopenedFile(val file: File, val name: String, val mime: String)
 
+    /**
+     * What [open] did: its [result], and for [OpenResult.NO_APP] the copy it
+     * downloaded, to save or share.
+     */
+    data class Outcome(val result: OpenResult, val unopened: UnopenedFile? = null)
+
     /** A download the server answered with a non-success status, kept so [open] can classify it. */
     private class StatusException(val status: Int) : IOException("HTTP " + status)
 
@@ -72,9 +93,27 @@ object AttachmentOpener {
      * its credential, any other URL without. Safe to call from the main
      * thread; the network and disk work runs on [Dispatchers.IO].
      */
-    suspend fun open(context: Context, model: Any, attachment: Attachment): OpenResult {
+    suspend fun open(context: Context, model: Any, attachment: Attachment): Outcome {
+        val client = EntryPointAccessors
+            .fromApplication(context.applicationContext, AssetHttpEntryPoint::class.java)
+            .assetHttpClient()
+        return open(context, File(context.cacheDir, CACHE_DIR), client, sessions(context), model, attachment)
+    }
+
+    /** [open], downloading into [cache] through [client] as the account [sessions] holds. */
+    internal suspend fun open(
+        context: Context,
+        cache: File,
+        client: OkHttpClient,
+        sessions: SessionManager,
+        model: Any,
+        attachment: Attachment,
+    ): Outcome {
+        // Read once: the copy is asked for with this account's credential and
+        // filed under it, whoever is signed in by the time it is written.
+        val (server, account) = sessions.holding()
         val file = try {
-            withContext(Dispatchers.IO) { download(context, model, attachment) }
+            withContext(Dispatchers.IO) { download(cache, client, server, account, model, attachment) }
         } catch (e: StatusException) {
             Log.w(TAG, "Failed to download ${attachment.name}: ${e.message}")
             // The server's failure class, as the web gallery reads it: its
@@ -82,21 +121,25 @@ object AttachmentOpener {
             // after a backoff) is worth telling apart from bytes that are
             // gone - a later attempt may simply work.
             return if (attachmentFailure(e.status) == AttachmentFailure.UNAVAILABLE) {
-                OpenResult.UNAVAILABLE
+                Outcome(OpenResult.UNAVAILABLE)
             } else {
-                OpenResult.FAILED
+                Outcome(OpenResult.FAILED)
             }
         } catch (e: IOException) {
             // Never reached the server, or the transfer broke off: the
             // unavailable class, not a verdict about the bytes.
             Log.w(TAG, "Failed to download ${attachment.name}: ${e.message}")
-            return OpenResult.UNAVAILABLE
+            return Outcome(OpenResult.UNAVAILABLE)
         } catch (e: Exception) {
             Log.w(TAG, "Failed to download ${attachment.name}: ${e.message}")
-            return OpenResult.FAILED
+            return Outcome(OpenResult.FAILED)
         }
 
-        return launch(context, file, mimeType(attachment))
+        val mime = mimeType(attachment)
+        val result = launch(context, file, mime)
+        if (result != OpenResult.NO_APP) return Outcome(result)
+        // The copy this download wrote: the account held now may be another.
+        return Outcome(result, UnopenedFile(file, attachment.name.ifBlank { attachment.id }, mime))
     }
 
     /**
@@ -122,11 +165,15 @@ object AttachmentOpener {
 
     /**
      * Write [body] into the attachment cache under a sanitised [fileName] and
-     * return the file. Blocking: call it off the main thread.
+     * return the file, for the caller to open ([openCached]). Each copy is
+     * kept apart: found by its name, bytes fetched for one account and
+     * written late would be opened as another's of the same name. Blocking:
+     * call it off the main thread.
      */
     fun cacheBytes(context: Context, fileName: String, body: ResponseBody): File {
-        val dir = File(context.cacheDir, CACHE_DIR).apply { mkdirs() }
-        prune(dir, System.currentTimeMillis())
+        val cache = File(context.cacheDir, CACHE_DIR)
+        prune(cache, System.currentTimeMillis())
+        val dir = File(bytes(context), UUID.randomUUID().toString()).apply { mkdirs() }
         val target = File(dir, safeName(fileName))
         body.use { source ->
             target.outputStream().use { out -> source.byteStream().copyTo(out) }
@@ -135,34 +182,23 @@ object AttachmentOpener {
     }
 
     /**
-     * Open a file already written by [cacheBytes]. [mime] is coerced, so a
-     * hostile or absent type cannot become something the viewer will execute.
+     * Open [file], written by [cacheBytes]. [mime] is coerced, so a hostile or
+     * absent type cannot become something the viewer will execute.
      */
-    fun openCached(context: Context, fileName: String, mime: String?): OpenResult {
-        // Sanitise exactly as cacheBytes did when it wrote the file, so the two
-        // agree on the on-disk name and a `../` cannot resolve outside the
-        // cache directory - FileProvider then throws rather than serving it.
-        val file = File(File(context.cacheDir, CACHE_DIR), safeName(fileName))
+    fun openCached(context: Context, file: File, mime: String?): OpenResult {
         if (!file.exists()) return OpenResult.FAILED
         return launch(context, file, coerceMimeType(mime.orEmpty()))
     }
 
-    /**
-     * The cached copy [open] left behind for [attachment], to save or share
-     * when no app could open it.
-     */
-    fun unopened(context: Context, attachment: Attachment): UnopenedFile = UnopenedFile(
-        file = File(File(context.cacheDir, CACHE_DIR), cacheName(attachment)),
-        name = attachment.name.ifBlank { attachment.id },
-        mime = mimeType(attachment),
-    )
-
-    /** The copy [cacheBytes] wrote under [fileName], to save or share. */
-    fun unopened(context: Context, fileName: String, mime: String?): UnopenedFile = UnopenedFile(
-        file = File(File(context.cacheDir, CACHE_DIR), safeName(fileName)),
-        name = fileName,
+    /** [file], written by [cacheBytes], to save or share. */
+    fun unopened(file: File, mime: String?): UnopenedFile = UnopenedFile(
+        file = file,
+        name = file.name,
         mime = coerceMimeType(mime.orEmpty()),
     )
+
+    /** The directory [cacheBytes] writes in. */
+    private fun bytes(context: Context): File = File(File(context.cacheDir, CACHE_DIR), BYTES_DIR)
 
     /**
      * Copy [unopened] to [target], a document the user chose in the system's
@@ -236,8 +272,7 @@ object AttachmentOpener {
     }
 
     /**
-     * The on-disk name for a caller-supplied one. Both the write ([cacheBytes])
-     * and the read ([openCached]) go through here: a name carrying `../` would
+     * The on-disk name for a caller-supplied one: a name carrying `../` would
      * otherwise resolve outside the cache directory the FileProvider serves.
      */
     internal fun safeName(fileName: String): String =
@@ -253,15 +288,40 @@ object AttachmentOpener {
     }
 
     /**
-     * Delete the files in [dir], and in its shared copies, last written more
-     * than [AGE] before [now].
+     * Delete the files in [dir], and in the directories under it (each
+     * account's downloads, the shared copies, the bytes handed to
+     * [cacheBytes]), last written more than [AGE] before [now], and the
+     * directories [cacheBytes] made that this leaves empty, or that are as
+     * old and empty: one made since may be about to be written in.
      */
     internal fun prune(dir: File, now: Long) {
-        val files = dir.listFiles().orEmpty().toList() + File(dir, SHARED_DIR).listFiles().orEmpty().toList()
-        for (file in files) {
-            if (file.isFile && now - file.lastModified() > AGE) file.delete()
+        val bytes = File(dir, BYTES_DIR)
+        val emptied = HashSet<File>()
+        for (file in dir.walkBottomUp()) {
+            if (file.isFile) {
+                if (now - file.lastModified() > AGE && file.delete()) file.parentFile?.let { parent -> emptied += parent }
+            } else if (file.parentFile == bytes && file.list().isNullOrEmpty() && (file in emptied || now - file.lastModified() > AGE)) {
+                file.delete()
+            }
         }
     }
+
+    /**
+     * The directory in [cache] that [download] files [account]'s copies in,
+     * so a copy fetched with one account's credential is never handed to
+     * another's view, even one an account switch it raced left behind. Named
+     * by a digest of the account: no account can name another directory, and
+     * a viewer handed a copy is not handed the account with it.
+     */
+    internal fun holder(cache: File, account: String?): File {
+        if (account == null) return File(cache, NONE)
+        val digest = MessageDigest.getInstance("SHA-256").digest(account.toByteArray())
+        return File(cache, digest.take(16).joinToString("") { byte -> "%02x".format(byte) })
+    }
+
+    private fun sessions(context: Context) = EntryPointAccessors
+        .fromApplication(context.applicationContext, SessionEntryPoint::class.java)
+        .sessionManager()
 
     /**
      * Hand [file] to a viewer through the FileProvider: [OpenResult.FAILED]
@@ -295,28 +355,30 @@ object AttachmentOpener {
     /** Anything outside this class is replaced before a value reaches a path. */
     private val UNSAFE_FILENAME = Regex("[^A-Za-z0-9._-]")
 
-    private fun download(context: Context, model: Any, attachment: Attachment): File {
-        val dir = File(context.cacheDir, CACHE_DIR).apply { mkdirs() }
+    /**
+     * The request for [model] on [server]: one of the app's own addresses is
+     * marked for the asset client to send with [account]'s credential.
+     */
+    internal fun downloadRequest(model: Any, server: String, account: String?): Request {
+        val own = model as? OwnedAddress
+        val request = Request.Builder().url(resolved(server, own?.address ?: model.toString()))
+        for ((name, value) in assetHeaders(own, account)) request.header(name, value)
+        return request.build()
+    }
+
+    /** [model], [attachment]'s bytes, from [server] through [client] as [account], in [cache]. */
+    internal fun download(cache: File, client: OkHttpClient, server: String, account: String?, model: Any, attachment: Attachment): File {
         val now = System.currentTimeMillis()
-        prune(dir, now)
-        val target = File(dir, cacheName(attachment))
+        prune(cache, now)
+        val target = File(holder(cache, account).apply { mkdirs() }, cacheName(attachment))
         // Reuse an already-downloaded copy when its size matches the server's,
-        // and keep it from the next prune.
-        if (target.exists() && attachment.size > 0 && target.length() == attachment.size) {
+        // and keep it from the next prune. With no account known, sessions
+        // cannot be told apart, so none reuses another's copy.
+        if (account != null && target.exists() && attachment.size > 0 && target.length() == attachment.size) {
             target.setLastModified(now)
             return target
         }
-        val client = EntryPointAccessors
-            .fromApplication(context.applicationContext, AssetHttpEntryPoint::class.java)
-            .assetHttpClient()
-        val server = EntryPointAccessors
-            .fromApplication(context.applicationContext, SessionEntryPoint::class.java)
-            .sessionManager()
-            .server.value
-        val own = model as? OwnedAddress
-        val request = Request.Builder().url(resolved(server, own?.address ?: model.toString()))
-        for ((name, value) in assetHeaders(own)) request.header(name, value)
-        client.newCall(request.build()).execute().use { response ->
+        client.newCall(downloadRequest(model, server, account)).execute().use { response ->
             if (!response.isSuccessful) {
                 throw StatusException(response.code)
             }

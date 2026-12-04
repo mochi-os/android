@@ -81,7 +81,7 @@ class BadgeSocketTest {
         val session = SessionManager(context)
         runBlocking {
             session.setServerUrl(base)
-            session.saveSession("cookie")
+            session.saveSession("cookie", origin = base)
         }
         socket = MochiWebSocket(OkHttpClient(), Gson(), object : SocketSession {
             override suspend fun serverUrl(): String = base

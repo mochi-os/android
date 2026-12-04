@@ -84,7 +84,7 @@ class BootstrapStagesTest {
         runBlocking {
             session.clearAll()
             session.setServerUrl(base)
-            session.saveSession("s1")
+            session.saveSession("s1", origin = base)
         }
         val retrofit = Retrofit.Builder()
             .baseUrl(server.url("/"))

@@ -131,7 +131,8 @@ internal fun assetPlayer(context: Context, url: String, own: Boolean, content: I
     val sessions = entry.sessionManager()
     val mine = if (own) url else null
     val source = ResolvingDataSource.Factory(OkHttpDataSource.Factory(client)) { spec ->
-        marked(spec, mine, sessions.server.value)
+        val (server, account) = sessions.holding()
+        marked(spec, mine, server, account)
     }
     return mediaPlayer(context, DefaultMediaSourceFactory(source), content)
 }
@@ -155,13 +156,14 @@ internal fun mediaPlayer(context: Context, sources: MediaSource.Factory, content
 
 /**
  * [spec] as it is sent: a server-relative address resolved onto [server], and
- * marked [OWNED] when it is [own], the player's own address; any other as
- * given.
+ * marked [OWNED] for [account], the account the session signs in
+ * ([org.mochios.android.auth.SessionManager.account]), when it is [own], the
+ * player's own address; any other as given.
  */
 @OptIn(UnstableApi::class)
-internal fun marked(spec: DataSpec, own: String?, server: String): DataSpec {
+internal fun marked(spec: DataSpec, own: String?, server: String, account: String?): DataSpec {
     val address = spec.uri.toString()
     if (spec.uri.scheme != null || !address.startsWith("/") || address.startsWith("//")) return spec
     val absolute = spec.withUri(Uri.parse(server.trimEnd('/') + address))
-    return if (own != null && address == own) absolute.withAdditionalHeaders(mapOf(OWNED to "1")) else absolute
+    return if (own != null && address == own) absolute.withAdditionalHeaders(mapOf(OWNED to account.orEmpty())) else absolute
 }

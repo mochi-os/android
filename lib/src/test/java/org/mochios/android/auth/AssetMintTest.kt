@@ -6,11 +6,15 @@
 package org.mochios.android.auth
 
 import kotlinx.coroutines.runBlocking
+import okhttp3.mockwebserver.Dispatcher
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
+import okhttp3.mockwebserver.RecordedRequest
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -35,6 +39,8 @@ class AssetMintTest {
     private lateinit var session: SessionManager
     private lateinit var auth: AuthRepository
 
+    private fun origin() = server.url("/").toString()
+
     /** A JWT whose `exp` is [seconds] from now; [mark] tells two apart. */
     private fun jwt(seconds: Long, mark: String): String {
         val encoder = Base64.getUrlEncoder().withoutPadding()
@@ -55,7 +61,7 @@ class AssetMintTest {
         runBlocking {
             session.clearAll()
             session.setServerUrl(server.url("/").toString())
-            session.saveSession("s1")
+            session.saveSession("s1", origin = origin())
         }
         val retrofit = Retrofit.Builder()
             .baseUrl(server.url("/"))
@@ -101,7 +107,7 @@ class AssetMintTest {
         val second = jwt(30 * 60, "second")
         minted(second)
         runBlocking { auth.asset("feeds") }
-        runBlocking { session.saveSession("s2") }
+        runBlocking { session.saveSession("s2", origin = origin()) }
         assertEquals(second, runBlocking { auth.asset("feeds") })
     }
 
@@ -121,6 +127,42 @@ class AssetMintTest {
         assertNull(runBlocking { auth.asset("feeds") })
         assertNull(runBlocking { auth.asset("feeds") })
         assertEquals("THE POINT: asked once", 1, server.requestCount)
+    }
+
+    /** Answers each mint with a fresh token marked [mark]; the first replaces the session as it is answered. */
+    private fun switching(mark: String) {
+        var first = true
+        server.dispatcher = object : Dispatcher() {
+            override fun dispatch(request: RecordedRequest): MockResponse {
+                if (first) runBlocking { session.saveSession("s2", origin = origin()) }
+                first = false
+                return MockResponse().setBody("""{"token": "${jwt(365L * 86400, mark)}", "asset": "${jwt(30 * 60, mark)}"}""")
+            }
+        }
+    }
+
+    // The mint went out as another account's session replaced the one it was
+    // asked for: the token it brings may be either account's.
+    @Test
+    fun `an asset token minted as the session was replaced is kept for neither`() {
+        switching("minted")
+        assertNull("THE POINT: not given to the load that asked", runBlocking { auth.asset("feeds") })
+        runBlocking { session.saveSession("s1", origin = origin()) }
+        assertNotNull(runBlocking { auth.asset("feeds") })
+        assertEquals("nor held for the session it was asked for", 2, server.requestCount)
+    }
+
+    // Push registration, the websocket and the preferences use the token a
+    // fetch hands back as it is: handed back, it does the other account's work.
+    @Test
+    fun `an app token minted as the session was replaced is neither kept nor handed back`() {
+        switching("minted")
+        val fetched = runBlocking { auth.fetchToken("feeds", fresh = true) }
+        assertTrue("THE POINT: not handed back", fetched.exceptionOrNull() is AuthRepository.Replaced)
+        assertNull("THE POINT", runBlocking { session.getToken("feeds") })
+        runBlocking { session.saveSession("s1", origin = origin()) }
+        runBlocking { auth.asset("feeds") }
+        assertEquals("nor its asset token", 2, server.requestCount)
     }
 
     @Test

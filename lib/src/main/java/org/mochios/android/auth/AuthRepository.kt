@@ -12,6 +12,8 @@ import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import org.mochios.android.api.unwrapRaw
+import org.mochios.android.util.originOf
+import java.io.IOException
 import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -145,6 +147,8 @@ class AuthRepository @Inject constructor(
      * life left, otherwise a fresh mint. [fresh] forces the mint - the
      * bootstrap uses the mint's 401 as its session-liveness probe. A cached
      * token dies with its session, and the sign-out that follows clears it.
+     * A mint that the session was replaced during fails ([Replaced]): its
+     * token may be either account's, so it is neither kept nor handed back.
      */
     suspend fun fetchToken(app: String, fresh: Boolean = false): Result<String> {
         if (!fresh) {
@@ -156,11 +160,18 @@ class AuthRepository @Inject constructor(
         return runCatching {
             val session = sessionManager.currentToken.first()
             val response = tokenApi.fetchToken(Token.request(app)).unwrapRaw()
-            sessionManager.saveToken(app, response.token)
+            if (!sessionManager.keepToken(app, response.token, session)) throw Replaced()
             hold(app, session, response.asset)
             response.token
         }
     }
+
+    /**
+     * A token mint the session was replaced during. Its callers take it as
+     * they take a server not reached: they go on without the token, and the
+     * next mint, under the session held then, is the next account's.
+     */
+    class Replaced : IOException("The session was replaced while the token was minted")
 
     /**
      * [app]'s asset token, for the images, media and files the app shows from
@@ -183,6 +194,8 @@ class AuthRepository @Inject constructor(
             } catch (_: Exception) {
                 return@withLock null
             }
+            // Minted as the session was replaced, it may be either account's.
+            if (sessionManager.currentToken.first() != session) return@withLock null
             hold(app, session, response.asset)
             held(app, session)?.token?.ifEmpty { null }
         }
@@ -362,16 +375,28 @@ class AuthRepository @Inject constructor(
         return AuthResult.Success
     }
 
+    /**
+     * Keep the session [response] sets, for the server that answered.
+     *
+     * @throws Moved when another server was chosen while it was asked for.
+     */
     private suspend fun <T> extractSessionCookie(response: retrofit2.Response<T>) {
         val setCookie = response.headers().values("Set-Cookie")
         for (cookie in setCookie) {
             if (cookie.startsWith("session=")) {
                 val value = cookie.substringAfter("session=").substringBefore(";")
-                sessionManager.saveSession(value)
+                if (!sessionManager.saveSession(value, origin = originOf(response.raw().request.url))) throw Moved()
                 break
             }
         }
     }
+
+    /**
+     * A sign-in answered after another server was chosen. Its session is not
+     * kept, as the server now chosen would be sent it, and the sign-in fails
+     * as one whose server was not reached.
+     */
+    class Moved : IOException("Another server was chosen while signing in")
 
     private companion object {
         /** How long, in ms, an identity read stands for the same session. */

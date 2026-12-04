@@ -10,6 +10,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
+import java.io.File
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
@@ -150,7 +151,7 @@ sealed interface ListingDetailEvent {
     /** Hosted elsewhere: the screen opens this externally. */
     data class OpenUrl(val url: String) : ListingDetailEvent
     /** Bytes cached and ready; the screen hands them to a viewer. */
-    data class OpenFile(val fileName: String, val mime: String) : ListingDetailEvent
+    data class OpenFile(val file: File, val mime: String) : ListingDetailEvent
 }
 
 @HiltViewModel
@@ -196,7 +197,7 @@ class ListingDetailViewModel @Inject constructor(
                         val saved = withContext(Dispatchers.IO) {
                             AttachmentOpener.cacheBytes(context, outcome.fileName, outcome.body)
                         }
-                        _events.tryEmit(ListingDetailEvent.OpenFile(saved.name, outcome.mime))
+                        _events.tryEmit(ListingDetailEvent.OpenFile(saved, outcome.mime))
                     }
                 }
             } catch (e: Exception) {
