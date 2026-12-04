@@ -25,11 +25,9 @@ plugins {
     alias(libs.plugins.ksp)
 }
 
-// Release signing reads its config from ~/.gradle/gradle.properties so the
-// keystore and passwords stay out of the repo. Losing the signing key means
-// every existing install must be uninstalled before a new build can replace it.
-val releaseStorePath: String? = providers.gradleProperty("MOCHI_RELEASE_STORE_FILE").orNull
-val releaseStoreFile: File? = releaseStorePath?.let(::File)?.takeIf { it.exists() }
+// A release build is unsigned: gradle never sees the release keystore or its
+// passwords. The Makefile's `sign` signs the APK outside the build sandbox
+// with the SDK's apksigner.
 
 android {
     namespace = "org.mochios.mochi"
@@ -44,17 +42,6 @@ android {
         // -> 10004 across a major bump.
         versionCode = versionNameToCode(mochiVersion)
         versionName = mochiVersion
-    }
-
-    signingConfigs {
-        if (releaseStoreFile != null) {
-            create("release") {
-                storeFile = releaseStoreFile
-                storePassword = providers.gradleProperty("MOCHI_RELEASE_STORE_PASSWORD").orNull
-                keyAlias = providers.gradleProperty("MOCHI_RELEASE_KEY_ALIAS").orNull
-                keyPassword = providers.gradleProperty("MOCHI_RELEASE_KEY_PASSWORD").orNull
-            }
-        }
     }
 
     buildTypes {
@@ -75,9 +62,6 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
             )
-            if (releaseStoreFile != null) {
-                signingConfig = signingConfigs.getByName("release")
-            }
         }
     }
 
