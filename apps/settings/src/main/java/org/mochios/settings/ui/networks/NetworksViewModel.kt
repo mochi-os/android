@@ -93,15 +93,6 @@ internal fun failureText(e: Throwable, fallback: Int): String = when (val error 
 }
 
 /**
- * A Mastodon or Bluesky account becomes a way to sign in once linked, so
- * linking one takes the step-up first, as linking a sign-in provider does;
- * another network's account links at once.
- */
-internal fun linkGated(type: String, stepUp: StepUpController, link: (String?) -> Unit) {
-    if (type == "mastodon" || type == "bluesky") stepUp.request { token -> link(token) } else link(null)
-}
-
-/**
  * The Networks screen (the federation plan, phases 9 to 11): the user's
  * handles, the hosted account each network makes of one, the accounts linked
  * on other servers, and what is blocked and muted. Every change refetches the
@@ -135,10 +126,10 @@ class NetworksViewModel @Inject constructor(
     val passwordDialog: StateFlow<PasswordDialogState?> = _passwordDialog.asStateFlow()
 
     /**
-     * Step-up gate for a link that becomes a way to sign in, and for the
-     * recovery key and the minted password, each of which hands over the
-     * account. Each gated action runs as a change, which reports its own
-     * failure in its own words; this reports only a failure to start one.
+     * Step-up gate for the recovery key and the minted password, each of
+     * which hands over the account. Each gated action runs as a change,
+     * which reports its own failure in its own words; this reports only a
+     * failure to start one.
      */
     val stepUp = StepUpController(
         client = stepUpClient,
@@ -252,13 +243,9 @@ class NetworksViewModel @Inject constructor(
      * the app.
      */
     fun link(type: String, fields: Map<String, String>, oauth: Boolean, onLinked: () -> Unit) =
-        linkGated(type, stepUp) { token -> linkWith(type, fields, oauth, token, onLinked) }
-
-    private fun linkWith(type: String, fields: Map<String, String>, oauth: Boolean, token: String?, onLinked: () -> Unit) =
         change("link", R.string.networks_link_failed) {
             val payload = HashMap<String, String>(fields)
             payload["type"] = type
-            if (token != null) payload["token"] = token
             if (oauth) {
                 val verifier = OAuthPkce.generateVerifier()
                 payload["scheme"] = OAUTH_SCHEME

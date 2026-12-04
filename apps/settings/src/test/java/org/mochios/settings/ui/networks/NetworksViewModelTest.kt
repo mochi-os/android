@@ -377,14 +377,11 @@ class NetworksViewModelTest {
         until { model.uiState.value.data != null }
         var linked = false
         model.link("mastodon", mapOf("server" to "mastodon.social"), oauth = true) { linked = true }
-        // A Mastodon account becomes a way to sign in, so nothing is sent
-        // before the step-up, and the link carries its proof.
-        assertTrue(model.stepUp.visible.value)
-        assertTrue(sent("settings/-/user/networks/account/link").isEmpty())
-        model.stepUp.onVerified("proof")
+        // A link is no way to sign in, so it asks for no step-up.
+        assertFalse(model.stepUp.visible.value)
         until { model.launch.value != null }
         val begun = sent("settings/-/user/networks/account/link").single()
-        assertEquals("proof", begun["token"])
+        assertNull(begun["token"])
         assertEquals("mastodon", begun["type"])
         assertEquals("mastodon.social", begun["server"])
         assertEquals("mochi", begun["scheme"])
@@ -403,7 +400,6 @@ class NetworksViewModelTest {
         val said = CopyOnWriteArrayList<String>()
         val collecting = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.Main).launchCollect(model, said)
         model.link("lemmy", mapOf("server" to "lemmy.world", "username" to "bob", "password" to "pw"), oauth = false) {}
-        // A Lemmy account is no way to sign in, so it links with no step-up.
         assertFalse(model.stepUp.visible.value)
         until { said.isNotEmpty() }
         collecting.cancel()
