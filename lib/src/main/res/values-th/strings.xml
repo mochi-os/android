@@ -169,7 +169,7 @@
     <string name="auth_error_suspended_body">บัญชีของคุณถูกระงับ โปรดติดต่อผู้ดูแลเซิร์ฟเวอร์หากคุณคิดว่านี่เป็นความผิดพลาด</string>
     <string name="auth_error_signup_disabled_title">ปิดการลงทะเบียน</string>
     <string name="auth_error_signup_disabled_body">เซิร์ฟเวอร์นี้ไม่รับการลงทะเบียนใหม่ในขณะนี้</string>
-    <string name="auth_error_other_server">บัญชีนี้เป็นของเซิร์ฟเวอร์อื่น</string>
+    <string name="auth_error_other_server">บัญชีนี้ลงชื่อเข้าใช้ที่ %1$s อยู่แล้ว ลบบัญชีนั้นออกเพื่อลงชื่อเข้าใช้ที่นี่</string>
     <string name="bootstrap_welcome_back">ยินดีต้อนรับกลับ</string>
     <string name="bootstrap_continue_as">ดำเนินการต่อในชื่อ %1$s</string>
     <string name="bootstrap_sign_in_differently">ลงชื่อเข้าใช้ด้วยวิธีอื่น</string>

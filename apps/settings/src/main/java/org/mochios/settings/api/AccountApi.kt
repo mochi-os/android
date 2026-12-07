@@ -11,6 +11,7 @@ import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import okhttp3.ResponseBody
+import org.mochios.android.api.Pinned
 import org.mochios.android.api.Slow
 import retrofit2.Response
 import retrofit2.Retrofit
@@ -20,6 +21,7 @@ import retrofit2.http.GET
 import retrofit2.http.POST
 import retrofit2.http.Query
 import retrofit2.http.Streaming
+import retrofit2.http.Tag
 import javax.inject.Singleton
 
 // ---------- Shared ----------
@@ -182,7 +184,10 @@ interface AccountApi {
     @POST("settings/-/user/account/passkey/register/begin")
     suspend fun beginPasskeyRegister(): Response<PasskeyCeremony>
 
-    /** Complete passkey registration. Gated on step-up re-authentication. */
+    /**
+     * Complete passkey registration. Gated on step-up re-authentication. Sent
+     * to [pinned]'s server, the one that began the ceremony, or to none.
+     */
     @FormUrlEncoded
     @POST("settings/-/user/account/passkey/register/finish")
     suspend fun finishPasskeyRegister(
@@ -190,6 +195,7 @@ interface AccountApi {
         @Field("ceremony") ceremony: String,
         @Field("credential") credential: String,
         @Field("name") name: String,
+        @Tag pinned: Pinned,
     ): Response<OkResponse>
 
     @FormUrlEncoded
@@ -288,11 +294,13 @@ interface AccountApi {
     @POST("settings/-/user/account/passkey/verify/begin")
     suspend fun beginPasskeyVerify(): Response<PasskeyCeremony>
 
+    /** Sent to [pinned]'s server, the one that began the ceremony, or to none. */
     @FormUrlEncoded
     @POST("settings/-/user/account/passkey/verify/finish")
     suspend fun finishPasskeyVerify(
         @Field("ceremony") ceremony: String,
         @Field("assertion") assertion: String,
+        @Tag pinned: Pinned,
     ): Response<StepUpResponse>
 
     @FormUrlEncoded

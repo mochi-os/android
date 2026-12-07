@@ -171,7 +171,7 @@
     <string name="auth_error_suspended_body">I-akhawunti yakho imisiwe. Xhumana nomlawuli weseva uma ucabanga ukuthi leli yiphutha.</string>
     <string name="auth_error_signup_disabled_title">Ukubhaliswa kuvaliwe</string>
     <string name="auth_error_signup_disabled_body">Le seva ayemukeli okubhaliswa okusha okwamanje.</string>
-    <string name="auth_error_other_server">Le akhawunti ingeyeseva ehlukile.</string>
+    <string name="auth_error_other_server">Le akhawunti isivele ingene ngemvume ku-%1$s. Khipha leyo akhawunti ukuze ungene ngemvume lapha.</string>
     <string name="bootstrap_welcome_back">Siyakwamukela futhi</string>
     <string name="bootstrap_continue_as">Qhubeka njengo-%1$s</string>
     <string name="bootstrap_sign_in_differently">Ngena ngemvume ngendlela ehlukile</string>

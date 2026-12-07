@@ -169,7 +169,7 @@
     <string name="auth_error_suspended_body">Akaunti yako imesimamishwa. Wasiliana na msimamizi wa seva ikiwa unafikiri huu ni makosa.</string>
     <string name="auth_error_signup_disabled_title">Usajili umezimwa</string>
     <string name="auth_error_signup_disabled_body">Seva hii haikubali usajili mpya kwa sasa.</string>
-    <string name="auth_error_other_server">Akaunti hii ni ya seva nyingine.</string>
+    <string name="auth_error_other_server">Akaunti hii tayari imeingia kwenye %1$s. Ondoa akaunti hiyo ili uingie hapa.</string>
     <string name="bootstrap_welcome_back">Karibu tena</string>
     <string name="bootstrap_continue_as">Endelea kama %1$s</string>
     <string name="bootstrap_sign_in_differently">Ingia kwa njia tofauti</string>

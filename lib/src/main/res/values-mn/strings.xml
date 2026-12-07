@@ -171,7 +171,7 @@
     <string name="auth_error_suspended_body">Таны бүртгэлийг түр зогсоосон байна. Хэрэв энэ нь алдаа гэж үзвэл серверийн админтай холбогдоно уу.</string>
     <string name="auth_error_signup_disabled_title">Бүртгэл хаагдсан</string>
     <string name="auth_error_signup_disabled_body">Энэ сервер одоогоор шинэ бүртгэл хүлээн авахгүй байна.</string>
-    <string name="auth_error_other_server">Энэ данс өөр серверт харьяалагддаг.</string>
+    <string name="auth_error_other_server">Энэ данс аль хэдийн %1$s дээр нэвтэрсэн байна. Энд нэвтрэхийн тулд тэр дансыг хасна уу.</string>
     <string name="bootstrap_welcome_back">Тавтай морилно уу</string>
     <string name="bootstrap_continue_as">%1$s нэрээр үргэлжлүүлэх</string>
     <string name="bootstrap_sign_in_differently">Өөр аргаар нэвтрэх</string>

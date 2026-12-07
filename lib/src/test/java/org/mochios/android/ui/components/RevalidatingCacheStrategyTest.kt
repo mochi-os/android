@@ -1297,6 +1297,26 @@ class RevalidatingCacheStrategyTest {
         assertEquals(2, seen.size)
     }
 
+    // A view draws an image from memory until its copy falls due: a portal's
+    // page answering a load asking afresh, naming no lifetime, made the copy
+    // current, and the view never asked the server again.
+    @Test
+    fun `a web page answering a load asking afresh leaves the copy due`() {
+        val path = "/people/p/-/avatar"
+        val key = address(path)
+        answers += MockResponse().setResponseCode(404)
+        assertTrue(runCatching { fetch(path) }.isFailure)
+        assertTrue("a refused copy is due", RevalidatingCacheStrategy.overdue(key))
+        // Asked afresh, unmarked, as a refused copy is.
+        answers += MockResponse().setBody("<html>Sign in</html>").addHeader("Content-Type", "text/html")
+        fetch(path)
+        assertEquals("asked afresh", "$path -", seen.last())
+        assertTrue("THE POINT: still due", RevalidatingCacheStrategy.overdue(key))
+        answers += answer("image", "\"i\"")
+        assertEquals("image", fetch(path))
+        assertFalse("the image's answer starts its lifetime", RevalidatingCacheStrategy.overdue(key))
+    }
+
     @Test
     fun `a web page stored for an image is not drawn on a 304 to its asking afresh`() {
         val path = "/people/p/-/avatar"

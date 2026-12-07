@@ -168,7 +168,7 @@
     <string name="auth_error_suspended_body">تم تعليق حسابك. تواصل مع مسؤول الخادم إذا كنت تعتقد أن هذا خطأ.</string>
     <string name="auth_error_signup_disabled_title">التسجيل معطل</string>
     <string name="auth_error_signup_disabled_body">هذا الخادم لا يقبل تسجيلات جديدة في الوقت الحالي.</string>
-    <string name="auth_error_other_server">هذا الحساب تابع لخادم آخر.</string>
+    <string name="auth_error_other_server">هذا الحساب مسجّل دخوله بالفعل على %1$s. أزل ذلك الحساب لتسجيل الدخول هنا.</string>
     <string name="bootstrap_welcome_back">مرحبًا بعودتك</string>
     <string name="bootstrap_continue_as">المتابعة باسم %1$s</string>
     <string name="bootstrap_sign_in_differently">تسجيل الدخول بطريقة مختلفة</string>

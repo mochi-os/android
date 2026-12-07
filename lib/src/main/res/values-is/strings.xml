@@ -171,7 +171,7 @@
     <string name="auth_error_suspended_body">Reikningurinn þinn hefur verið settur í bið. Hafðu samband við stjórnanda þjónsins ef þú telur þetta vera mistök.</string>
     <string name="auth_error_signup_disabled_title">Nýskráning óvirk</string>
     <string name="auth_error_signup_disabled_body">Þessi þjónn tekur ekki við nýjum skráningum sem stendur.</string>
-    <string name="auth_error_other_server">Þessi reikningur tilheyrir öðrum þjóni.</string>
+    <string name="auth_error_other_server">Þessi reikningur er nú þegar skráður inn á %1$s. Fjarlægðu þann reikning til að skrá þig inn hér.</string>
     <string name="bootstrap_welcome_back">Velkomin(n) aftur</string>
     <string name="bootstrap_continue_as">Halda áfram sem %1$s</string>
     <string name="bootstrap_sign_in_differently">Skrá inn á annan hátt</string>

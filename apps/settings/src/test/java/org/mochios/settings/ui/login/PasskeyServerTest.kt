@@ -11,22 +11,26 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.ViewModelStore
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
+import okhttp3.OkHttpClient
 import okhttp3.mockwebserver.Dispatcher
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
 import okhttp3.mockwebserver.RecordedRequest
 import org.junit.After
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.mochios.android.api.ApiClient
 import org.mochios.android.api.MochiError
+import org.mochios.android.api.Pinned
 import org.mochios.android.auth.AuthApi
 import org.mochios.android.auth.AuthRepository
 import org.mochios.android.auth.PasskeyManager
 import org.mochios.android.auth.SessionManager
+import org.mochios.android.auth.StepUpResult
 import org.mochios.android.auth.TokenApi
 import org.mochios.android.i18n.AppContext
 import org.mochios.settings.api.AccountApi
@@ -37,84 +41,154 @@ import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
+import java.net.InetAddress
+import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.TimeUnit
-import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.atomic.AtomicInteger
 
-private const val SERVER = "https://mochi.example"
-private const val OTHER = "https://other.example"
+/** What [Answering] signs a step-up ceremony with. */
+private const val ASSERTION =
+    """{"id": "k", "rawId": "k", "type": "public-key", "response": {"clientDataJSON": "c", "authenticatorData": "a", "signature": "s"}}"""
+
+/** What [Answering] makes a passkey with. */
+private const val REGISTRATION =
+    """{"id": "k", "rawId": "k", "type": "public-key", "response": {"clientDataJSON": "c", "attestationObject": "a"}}"""
+
+/**
+ * Passkey prompts that answer every ceremony with a made-up passkey, running
+ * [asking] where the user would be asked; [asked] counts them.
+ */
+private class Answering(private val asking: () -> Unit) : PasskeyManager.Prompts {
+    val asked = AtomicInteger()
+
+    override suspend fun create(options: String): String {
+        asked.incrementAndGet()
+        asking()
+        return REGISTRATION
+    }
+
+    override suspend fun get(options: String): String {
+        asked.incrementAndGet()
+        asking()
+        return ASSERTION
+    }
+}
 
 /**
  * Adding a passkey and stepping up with one judge the ceremony's site against
- * the server its options came from, read before they are asked for, not the
- * server held once they arrive: here the account switches to another server
- * while the options are being answered.
+ * the server that answered its options, as the answer names it, not the
+ * server held when they were asked for; and post its finish to that server or
+ * to none. Here another server is chosen as the options are asked for, or as
+ * the passkey is.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
 class PasskeyServerTest {
 
     private val context = RuntimeEnvironment.getApplication()
-    private lateinit var server: MockWebServer
+
+    // Two servers on two sites: one reached as localhost, the other as
+    // 127.0.0.1, both listening on the loopback.
+    private lateinit var near: MockWebServer
+    private lateinit var far: MockWebServer
     private lateinit var session: SessionManager
 
     // Each test's view model is cleared when it ends, so none goes on
     // following the session store the next test shares.
     private val models = ViewModelStore()
 
-    /** The site the passkey options the server answers name. */
-    @Volatile private var named = "mochi.example"
+    /** The site the passkey options either server answers name. */
+    @Volatile private var named = "localhost"
 
-    /** Whether the server has answered for the options. */
-    private val answered = AtomicBoolean(false)
+    /** Runs as a ceremony's options are asked for, before the request goes out. */
+    @Volatile private var switching: () -> Unit = {}
+
+    /** Runs where the user is asked for the passkey. */
+    @Volatile private var asking: () -> Unit = {}
+
+    private val credentials = Answering { asking() }
+
+    /** Each server's requests, as `here:path` or `there:path`. */
+    private val requests = CopyOnWriteArrayList<String>()
 
     private val refused = MochiError.Local(org.mochios.android.R.string.error_passkey_site)
 
+    private fun answering(name: String) = object : Dispatcher() {
+        override fun dispatch(request: RecordedRequest): MockResponse {
+            val path = request.path.orEmpty().substringBefore("?").removePrefix("/")
+            requests += "$name:$path"
+            return when (path) {
+                "settings/-/user/account/methods" -> json(
+                    """{"methods": {
+                        "email": {"state": "allowed", "system": "allowed", "available": true},
+                        "passkey": {"state": "allowed", "system": "allowed", "available": true}}}""",
+                )
+                "settings/-/user/account/passkeys" -> json("""{"passkeys": []}""")
+                "settings/-/user/account/totp" -> json("""{"enabled": false}""")
+                "settings/-/user/account/recovery" -> json("""{"count": 0}""")
+                "settings/-/user/account/oauth" -> json("""{"identities": []}""")
+                "settings/-/user/account/passkey/register/begin",
+                "settings/-/user/account/passkey/verify/begin" ->
+                    json("""{"ceremony": "c", "options": {"rp": {"id": "$named"}, "rpId": "$named", "challenge": "AA"}}""")
+                "settings/-/user/account/passkey/register/finish" -> json("""{"ok": true}""")
+                "settings/-/user/account/passkey/verify/finish" -> json("""{"token": "proof"}""")
+                else -> MockResponse().setResponseCode(404)
+            }
+        }
+    }
+
     @Before
     fun begin() {
-        server = MockWebServer()
-        server.dispatcher = object : Dispatcher() {
-            override fun dispatch(request: RecordedRequest): MockResponse =
-                when (request.path.orEmpty().substringBefore("?").removePrefix("/")) {
-                    "settings/-/user/account/methods" -> json(
-                        """{"methods": {
-                            "email": {"state": "allowed", "system": "allowed", "available": true},
-                            "passkey": {"state": "allowed", "system": "allowed", "available": true}}}""",
-                    )
-                    "settings/-/user/account/passkeys" -> json("""{"passkeys": []}""")
-                    "settings/-/user/account/totp" -> json("""{"enabled": false}""")
-                    "settings/-/user/account/recovery" -> json("""{"count": 0}""")
-                    "settings/-/user/account/oauth" -> json("""{"identities": []}""")
-                    "settings/-/user/account/passkey/register/begin",
-                    "settings/-/user/account/passkey/verify/begin" -> {
-                        runBlocking { session.setServerUrl(OTHER) }
-                        answered.set(true)
-                        json("""{"ceremony": "c", "options": {"rp": {"id": "$named"}, "rpId": "$named", "challenge": "AA"}}""")
-                    }
-                    else -> MockResponse().setResponseCode(404)
-                }
+        near = MockWebServer().apply {
+            dispatcher = answering("here")
+            start(InetAddress.getByName("127.0.0.1"), 0)
         }
-        server.start()
+        far = MockWebServer().apply {
+            dispatcher = answering("there")
+            start(InetAddress.getByName("127.0.0.1"), 0)
+        }
         AppContext.set(context)
         FakeKeystore.install()
         session = SessionManager(context)
         runBlocking {
             session.clearAll()
-            session.setServerUrl(SERVER)
+            session.setServerUrl(here())
         }
     }
 
     @After
     fun end() {
         models.clear()
-        server.shutdown()
+        near.shutdown()
+        far.shutdown()
     }
+
+    /** The server signed in to, whose site is localhost. */
+    private fun here() = "http://localhost:${near.port}"
+
+    /** Another server, whose site is 127.0.0.1. */
+    private fun there() = "http://127.0.0.1:${far.port}"
+
+    /** Choose [there] as the app's server. */
+    private fun move() = runBlocking { session.setServerUrl(there()) }
 
     private fun json(body: String) = MockResponse().setBody(body).setHeader("Content-Type", "application/json")
 
-    private fun retrofit(): Retrofit = Retrofit.Builder()
-        .baseUrl(server.url("/"))
-        .addConverterFactory(GsonConverterFactory.create())
-        .build()
+    /** The app's client: its own server interceptor, outermost but for [switching]. */
+    private fun retrofit(): Retrofit {
+        val client = OkHttpClient.Builder()
+            .addInterceptor { chain ->
+                if (chain.request().url.encodedPath.endsWith("/begin")) switching()
+                chain.proceed(chain.request())
+            }
+            .addInterceptor(ApiClient.provideServerInterceptor(session))
+            .build()
+        return Retrofit.Builder()
+            .baseUrl(here() + "/")
+            .client(client)
+            .addConverterFactory(GsonConverterFactory.create())
+            .build()
+    }
 
     private fun until(done: () -> Boolean) {
         val deadline = System.currentTimeMillis() + 5_000
@@ -125,25 +199,19 @@ class PasskeyServerTest {
         }
     }
 
-    /** What stepping up with a passkey threw; one that never answers is cut off and throws. */
-    private fun stepUp(): Throwable? {
-        val client = SettingsStepUpClient(retrofit().create(AccountApi::class.java), PasskeyManager(context, session))
-        val error = try {
-            runBlocking { withTimeout(5_000) { client.passkey() } }
-            null
-        } catch (error: Throwable) {
-            error
-        }
-        assertEquals(OTHER, session.server.value)
-        return error
+    /** What stepping up with a passkey answered, or threw. */
+    private fun stepUp(): Result<StepUpResult> {
+        val client = SettingsStepUpClient(retrofit().create(AccountApi::class.java), PasskeyManager(session, credentials))
+        return runCatching { runBlocking { withTimeout(5_000) { client.passkey() } } }
     }
 
-    /** The error adding a passkey ends with, once the step-up's proof is in. */
+    /** The error adding a passkey ends with, once the step-up's proof is in, or null once it is finished. */
     private fun register(): MochiError? {
         val retrofit = retrofit()
         val api = retrofit.create(AccountApi::class.java)
         val auth = AuthRepository(retrofit.create(AuthApi::class.java), retrofit.create(TokenApi::class.java), session)
-        val made = LoginViewModel(api, PasskeyManager(context, session), auth, session, SettingsStepUpClient(api, PasskeyManager(context, session)))
+        val passkeys = PasskeyManager(session, credentials)
+        val made = LoginViewModel(api, passkeys, auth, session, SettingsStepUpClient(api, passkeys))
         val model = ViewModelProvider(models, object : ViewModelProvider.Factory {
             @Suppress("UNCHECKED_CAST")
             override fun <T : ViewModel> create(modelClass: Class<T>): T = made as T
@@ -152,38 +220,67 @@ class PasskeyServerTest {
         assertNull(model.uiState.value.error)
         model.registerPasskey("Work key", "Passkey")
         model.stepUp.onVerified("proof")
-        until { answered.get() }
-        // The check runs as the options arrive: a refusal shows at once, while
-        // a ceremony that passes goes on to Credential Manager, which never
-        // answers here.
-        val settled = System.currentTimeMillis() + 1_000
-        while (model.uiState.value.error == null && System.currentTimeMillis() < settled) {
-            shadowOf(Looper.getMainLooper()).idleFor(10, TimeUnit.MILLISECONDS)
-            Thread.sleep(10)
-        }
-        assertEquals(OTHER, session.server.value)
+        until { model.uiState.value.error != null || "here:settings/-/user/account/passkey/register/finish" in requests }
         return model.uiState.value.error
     }
 
+    /** What [name] was asked for that belongs to a passkey ceremony. */
+    private fun ceremonies(name: String): List<String> =
+        requests.filter { request -> request.startsWith("$name:") && "/passkey/" in request }.map { request -> request.substringAfter(':') }
+
+    // CONTROL: nothing switches, and the step-up finishes where it began.
     @Test
-    fun `stepping up judges the options by the server that sent them`() {
-        assertNotEquals(refused, stepUp())
+    fun `stepping up finishes on the server that answered`() {
+        assertEquals("proof", stepUp().getOrThrow().token)
+        assertEquals(listOf("settings/-/user/account/passkey/verify/begin", "settings/-/user/account/passkey/verify/finish"), ceremonies("here"))
+        assertEquals(emptyList<String>(), ceremonies("there"))
+    }
+
+    // Another server chosen as the options were asked for has them answered
+    // there, naming the first server's site.
+    @Test
+    fun `stepping up judges the options by the server that answered them`() {
+        switching = { move() }
+        assertEquals("THE POINT", refused, stepUp().exceptionOrNull())
+        assertEquals("nor is the passkey asked for", 0, credentials.asked.get())
+        assertEquals(listOf("settings/-/user/account/passkey/verify/begin"), ceremonies("there"))
+    }
+
+    // Another server chosen as the passkey was asked for: the answer to the
+    // first server's ceremony was posted to it.
+    @Test
+    fun `a step-up's finish is posted to no server chosen after its options`() {
+        asking = { move() }
+        assertTrue("refused unsent", stepUp().exceptionOrNull() is Pinned.Refused)
+        assertEquals("THE POINT: the other server is sent nothing", emptyList<String>(), ceremonies("there"))
+        assertEquals("nor the first its finish", listOf("settings/-/user/account/passkey/verify/begin"), ceremonies("here"))
+    }
+
+    // CONTROL: nothing switches, and the passkey is added where it began.
+    @Test
+    fun `adding a passkey finishes on the server that answered`() {
+        assertNull(register())
+        assertEquals(
+            listOf("settings/-/user/account/passkey/register/begin", "settings/-/user/account/passkey/register/finish"),
+            ceremonies("here"),
+        )
+        assertEquals(emptyList<String>(), ceremonies("there"))
     }
 
     @Test
-    fun `stepping up refuses options naming the server switched to`() {
-        named = "other.example"
-        assertEquals(refused, stepUp())
+    fun `adding a passkey judges the options by the server that answered them`() {
+        switching = { move() }
+        assertEquals("THE POINT", refused, register())
+        assertEquals("nor is the passkey asked for", 0, credentials.asked.get())
+        assertEquals(listOf("settings/-/user/account/passkey/register/begin"), ceremonies("there"))
     }
 
     @Test
-    fun `adding a passkey judges the options by the server that sent them`() {
-        assertNotEquals(refused, register())
-    }
-
-    @Test
-    fun `adding a passkey refuses options naming the server switched to`() {
-        named = "other.example"
-        assertEquals(refused, register())
+    fun `adding a passkey posts its finish to no server chosen after its options`() {
+        asking = { move() }
+        val error = register()
+        assertTrue("refused unsent: $error", (error as? MochiError.NetworkError)?.cause is Pinned.Refused)
+        assertEquals("THE POINT: the other server is sent nothing", emptyList<String>(), ceremonies("there"))
+        assertEquals("nor the first its finish", listOf("settings/-/user/account/passkey/register/begin"), ceremonies("here"))
     }
 }

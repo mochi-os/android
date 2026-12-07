@@ -168,7 +168,7 @@
     <string name="auth_error_suspended_body">Ваш уліковы запіс прыпынены. Звяжыцеся з адміністратарам сервера, калі лічыце, што гэта памылка.</string>
     <string name="auth_error_signup_disabled_title">Рэгістрацыя адключана</string>
     <string name="auth_error_signup_disabled_body">Гэты сервер зараз не прымае новыя рэгістрацыі.</string>
-    <string name="auth_error_other_server">Гэты ўліковы запіс належыць іншаму серверу.</string>
+    <string name="auth_error_other_server">У гэты ўліковы запіс ужо выкананы ўваход на %1$s. Выдаліце той уліковы запіс, каб увайсці тут.</string>
     <string name="bootstrap_welcome_back">Сардэчна запрашаем зноў</string>
     <string name="bootstrap_continue_as">Працягнуць як %1$s</string>
     <string name="bootstrap_sign_in_differently">Увайсці іначай</string>

@@ -170,7 +170,7 @@
     <string name="auth_error_suspended_body">Cuenta-yki sayachisqa kachkan. Servidor kamachiqwan rimay, sichus pantay nispa yuyanki chayqa.</string>
     <string name="auth_error_signup_disabled_title">Registro desactivasqa</string>
     <string name="auth_error_signup_disabled_body">Kay servidorqa kunan musuq registrokunata mana chaskichkanchu.</string>
-    <string name="auth_error_other_server">Kay cuentaqa huk servidorpam.</string>
+    <string name="auth_error_other_server">Kay cuentaqa %1$s nisqapiña yaykusqa. Kaypi yaykunaykipaq chay cuentata qichuy.</string>
     <string name="bootstrap_welcome_back">Allin kutimuy</string>
     <string name="bootstrap_continue_as">%1$s hina qatiy</string>
     <string name="bootstrap_sign_in_differently">Huk hina yaykuy</string>

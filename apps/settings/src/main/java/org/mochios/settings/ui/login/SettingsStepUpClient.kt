@@ -6,12 +6,14 @@
 package org.mochios.settings.ui.login
 
 import org.mochios.android.api.MochiError
+import org.mochios.android.api.Pinned
 import org.mochios.android.api.unwrapRaw
 import org.mochios.android.auth.OAuthPkce
 import org.mochios.android.auth.OAuthVerifyReturn
 import org.mochios.android.auth.PasskeyManager
 import org.mochios.android.auth.StepUpClient
 import org.mochios.android.auth.StepUpResult
+import org.mochios.android.util.originOf
 import org.mochios.settings.api.AccountApi
 import org.mochios.settings.api.MethodsResponse
 import org.mochios.settings.api.StepUpResponse
@@ -75,12 +77,14 @@ class SettingsStepUpClient @Inject constructor(
         api.verifyTotp(code).unwrapRaw().toResult()
 
     override suspend fun passkey(): StepUpResult {
-        // The server the options come from, read before they are asked for.
-        val server = passkeyManager.server()
-        val begin = api.beginPasskeyVerify().unwrapRaw()
+        val answer = api.beginPasskeyVerify()
+        val begin = answer.unwrapRaw()
         if (begin.ceremony.isBlank()) throw RuntimeException("missing ceremony")
-        val assertion = passkeyManager.authenticateRaw(begin.options, server)
-        return api.finishPasskeyVerify(begin.ceremony, assertion).unwrapRaw().toResult()
+        // Judged by the server that answered the options, and finished there
+        // or nowhere.
+        val origin = originOf(answer)
+        val assertion = passkeyManager.authenticateRaw(begin.options, origin)
+        return api.finishPasskeyVerify(begin.ceremony, assertion, Pinned(origin)).unwrapRaw().toResult()
     }
 
     override suspend fun oauthProviders(): List<String> {

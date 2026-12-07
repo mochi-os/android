@@ -172,7 +172,7 @@
     <string name="auth_error_suspended_body">Nde mba\'ete oñembopytu\'u. Eñe\'ẽ mohendaha sãmbyhyhára ndive rejeroviáramo ha\'eha jejavy.</string>
     <string name="auth_error_signup_disabled_title">Ñemboheraguapy oñembotýma</string>
     <string name="auth_error_signup_disabled_body">Ko mohendaha ndohupytýi ñemboheraguapy pyahu ko\'ág̃a.</string>
-    <string name="auth_error_other_server">Ko mba\'ete ambue mohendahagua.</string>
+    <string name="auth_error_other_server">Ko mba\'ete oikéma %1$s-pe. Embogue upe mba\'ete eike hag̃ua ko\'ápe.</string>
     <string name="bootstrap_welcome_back">Tereg̃uahẽporã jey</string>
     <string name="bootstrap_continue_as">Eku\'e %1$s ramo</string>
     <string name="bootstrap_sign_in_differently">Eike ambue tape rupi</string>

@@ -171,7 +171,7 @@
     <string name="auth_error_suspended_body">നിങ്ങളുടെ അക്കൗണ്ട് സസ്പെൻഡ് ചെയ്തിരിക്കുന്നു. ഇതൊരു തെറ്റാണെന്ന് നിങ്ങൾ കരുതുന്നുവെങ്കിൽ സെർവർ അഡ്മിനിസ്ട്രേറ്ററെ ബന്ധപ്പെടുക.</string>
     <string name="auth_error_signup_disabled_title">സൈൻ-അപ്പ് പ്രവർത്തനരഹിതമാക്കിയിരിക്കുന്നു</string>
     <string name="auth_error_signup_disabled_body">ഈ സെർവർ ഇപ്പോൾ പുതിയ രജിസ്ട്രേഷനുകൾ സ്വീകരിക്കുന്നില്ല.</string>
-    <string name="auth_error_other_server">ഈ അക്കൗണ്ട് മറ്റൊരു സെർവറിന്റേതാണ്.</string>
+    <string name="auth_error_other_server">ഈ അക്കൗണ്ട് ഇതിനകം %1$s-ൽ സൈൻ ഇൻ ചെയ്തിട്ടുണ്ട്. ഇവിടെ സൈൻ ഇൻ ചെയ്യാൻ ആ അക്കൗണ്ട് നീക്കം ചെയ്യുക.</string>
     <string name="bootstrap_welcome_back">വീണ്ടും സ്വാഗതം</string>
     <string name="bootstrap_continue_as">%1$s ആയി തുടരുക</string>
     <string name="bootstrap_sign_in_differently">മറ്റൊരു രീതിയിൽ സൈൻ ഇൻ ചെയ്യുക</string>

@@ -171,7 +171,7 @@
     <string name="auth_error_suspended_body">თქვენი ანგარიში შეჩერებულია. დაუკავშირდით სერვერის ადმინისტრატორს, თუ ფიქრობთ, რომ ეს შეცდომაა.</string>
     <string name="auth_error_signup_disabled_title">რეგისტრაცია გათიშულია</string>
     <string name="auth_error_signup_disabled_body">ეს სერვერი ამჟამად ახალ რეგისტრაციებს არ იღებს.</string>
-    <string name="auth_error_other_server">ეს ანგარიში სხვა სერვერს ეკუთვნის.</string>
+    <string name="auth_error_other_server">ეს ანგარიში უკვე შესულია %1$s-ზე. აქ შესასვლელად წაშალეთ ის ანგარიში.</string>
     <string name="bootstrap_welcome_back">კეთილი იყოს თქვენი დაბრუნება</string>
     <string name="bootstrap_continue_as">გაგრძელება როგორც %1$s</string>
     <string name="bootstrap_sign_in_differently">სხვაგვარად შესვლა</string>

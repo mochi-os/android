@@ -173,7 +173,7 @@
     <string name="auth_error_suspended_body">Chaidh an cunntas agad a chur à rian. Cuir fios gu rianaire an fhrithealaiche ma tha thu a\' smaoineachadh gur e mearachd a tha seo.</string>
     <string name="auth_error_signup_disabled_title">Clàradh à comas</string>
     <string name="auth_error_signup_disabled_body">Chan eil am frithealaiche seo a\' gabhail ri clàraidhean ùra an-dràsta.</string>
-    <string name="auth_error_other_server">Buinidh an cunntas seo do fhrithealaiche eile.</string>
+    <string name="auth_error_other_server">Tha an cunntas seo air a chlàradh a-steach mu thràth air %1$s. Thoir air falbh an cunntas sin gus clàradh a-steach an-seo.</string>
     <string name="bootstrap_welcome_back">Fàilte air ais</string>
     <string name="bootstrap_continue_as">Lean air adhart mar %1$s</string>
     <string name="bootstrap_sign_in_differently">Clàraich a-steach ann an dòigh eile</string>

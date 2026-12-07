@@ -171,7 +171,7 @@
     <string name="auth_error_suspended_body">Hesabê te hatiye rawestandin. Eger te xwe dixapîne, bi rêveberê serverê re têkilî daîne.</string>
     <string name="auth_error_signup_disabled_title">Tomarbûn neçalak e</string>
     <string name="auth_error_signup_disabled_body">Ev server niha tomarên nû napejirîne.</string>
-    <string name="auth_error_other_server">Ev hesab aîdî serverekî din e.</string>
+    <string name="auth_error_other_server">Ev hesab berê li ser %1$s ketiye hundir. Ji bo ku li vir têkevî, wî hesabî rake.</string>
     <string name="bootstrap_welcome_back">Bi xêr hatî dîsa</string>
     <string name="bootstrap_continue_as">Wek %1$s bidomîne</string>
     <string name="bootstrap_sign_in_differently">Bi awayekî din têkeve</string>

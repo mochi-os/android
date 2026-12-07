@@ -171,7 +171,7 @@
     <string name="auth_error_suspended_body">Hisobingiz to\'xtatib qo\'yilgan. Agar bu xato deb hisoblasangiz, server administratoriga murojaat qiling.</string>
     <string name="auth_error_signup_disabled_title">Ro\'yxatdan o\'tish o\'chirilgan</string>
     <string name="auth_error_signup_disabled_body">Ushbu server hozircha yangi ro\'yxatdan o\'tishlarni qabul qilmaydi.</string>
-    <string name="auth_error_other_server">Bu hisob boshqa serverga tegishli.</string>
+    <string name="auth_error_other_server">Bu hisob allaqachon %1$s serverida kirgan. Bu yerda kirish uchun o\'sha hisobni olib tashlang.</string>
     <string name="bootstrap_welcome_back">Xush kelibsiz</string>
     <string name="bootstrap_continue_as">%1$s sifatida davom etish</string>
     <string name="bootstrap_sign_in_differently">Boshqacha kirish</string>

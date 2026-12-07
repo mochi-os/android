@@ -7,10 +7,12 @@ package org.mochios.android.auth
 
 import com.google.gson.JsonObject
 import com.google.gson.annotations.SerializedName
+import org.mochios.android.api.Pinned
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.POST
+import retrofit2.http.Tag
 
 data class BeginResponse(
     val allowed: List<String> = emptyList(),
@@ -155,8 +157,9 @@ interface AuthApi {
     @POST("_/auth/passkey/begin")
     suspend fun passkeyBegin(): Response<PasskeyBeginResponse>
 
+    /** Sent to [pinned]'s server, the one that began the ceremony, or to none. */
     @POST("_/auth/passkey/finish")
-    suspend fun passkeyFinish(@Body body: PasskeyFinishRequest): Response<VerifyResponse>
+    suspend fun passkeyFinish(@Body body: PasskeyFinishRequest, @Tag pinned: Pinned): Response<VerifyResponse>
 
     @POST("_/identity")
     suspend fun createIdentity(@Body body: IdentityRequest): Response<IdentityResponse>

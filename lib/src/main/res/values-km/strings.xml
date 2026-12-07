@@ -171,7 +171,7 @@
     <string name="auth_error_suspended_body">គណនីរបស់អ្នកត្រូវបានផ្អាក។ ទាក់ទងអ្នកគ្រប់គ្រងម៉ាស៊ីនមេ ប្រសិនបើអ្នកគិតថានេះជាការច្រឡំ។</string>
     <string name="auth_error_signup_disabled_title">ការចុះឈ្មោះត្រូវបានបិទ</string>
     <string name="auth_error_signup_disabled_body">ម៉ាស៊ីនមេនេះមិនទទួលយកការចុះឈ្មោះថ្មីនៅពេលនេះទេ។</string>
-    <string name="auth_error_other_server">គណនីនេះជារបស់ម៉ាស៊ីនមេផ្សេង។</string>
+    <string name="auth_error_other_server">គណនីនេះបានចូលប្រើរួចហើយនៅលើ %1$s។ យកគណនីនោះចេញ ដើម្បីចូលប្រើនៅទីនេះ។</string>
     <string name="bootstrap_welcome_back">សូមស្វាគមន៍ការត្រឡប់មកវិញ</string>
     <string name="bootstrap_continue_as">បន្តជា %1$s</string>
     <string name="bootstrap_sign_in_differently">ចូលប្រើដោយរបៀបផ្សេង</string>

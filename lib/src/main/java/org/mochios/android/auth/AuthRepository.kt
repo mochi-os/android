@@ -7,10 +7,10 @@ package org.mochios.android.auth
 
 import android.os.SystemClock
 import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import org.mochios.android.api.Pinned
 import org.mochios.android.api.unwrapRaw
 import org.mochios.android.util.originOf
 import java.io.IOException
@@ -33,9 +33,15 @@ data class BeginResult(
     val oauth: Boolean
 )
 
+/**
+ * A passkey ceremony's options and its id, with [origin], the server that
+ * answered them ([originOf]): the ceremony is judged by its site, and its
+ * finish is sent there or nowhere ([Pinned]).
+ */
 data class PasskeyChallenge(
     val options: com.google.gson.JsonObject,
-    val ceremony: String
+    val ceremony: String,
+    val origin: String,
 )
 
 data class Identity(
@@ -104,14 +110,21 @@ class AuthRepository @Inject constructor(
     }
 
     suspend fun beginPasskey(): PasskeyChallenge {
-        val response = authApi.passkeyBegin().unwrapRaw()
+        val response = authApi.passkeyBegin()
+        val body = response.unwrapRaw()
         return PasskeyChallenge(
-            options = response.options,
-            ceremony = response.ceremony
+            options = body.options,
+            ceremony = body.ceremony,
+            origin = originOf(response),
         )
     }
 
+    /**
+     * Finish the ceremony [origin] began ([PasskeyChallenge.origin]): sent
+     * there, or not at all once another server is held ([Pinned.Refused]).
+     */
     suspend fun finishPasskey(
+        origin: String,
         ceremony: String,
         id: String,
         rawId: String,
@@ -132,7 +145,8 @@ class AuthRepository @Inject constructor(
                     authenticatorData = authenticatorData,
                     signature = signature
                 )
-            )
+            ),
+            Pinned(origin),
         )
         extractSessionCookie(response, expected)
         val data = response.unwrapRaw()
@@ -154,9 +168,12 @@ class AuthRepository @Inject constructor(
      * token dies with its session, and the sign-out that follows clears it.
      * A mint that the session was replaced during fails ([Replaced]): its
      * token may be either account's, so it is neither kept nor handed back.
-     * Replaced is told by [SessionManager.generation], not by the session's
-     * value, which reads the same again once the account switched away from
-     * is switched back to.
+     * Replaced is told by the [SessionManager.Moment] it was asked under,
+     * the generation as well as the session: the session's value alone reads
+     * the same again once the account switched away from is switched back
+     * to, and the generation alone moves only once the replacing session's
+     * write has landed, after which the mint may have gone out with the
+     * session before.
      */
     suspend fun fetchToken(app: String, fresh: Boolean = false): Result<String> {
         if (!fresh) {
@@ -166,10 +183,10 @@ class AuthRepository @Inject constructor(
             }
         }
         return runCatching {
-            val generation = sessionManager.generation
+            val moment = sessionManager.moment()
             val response = tokenApi.fetchToken(Token.request(app)).unwrapRaw()
-            if (!sessionManager.keepToken(app, response.token, generation)) throw Replaced()
-            hold(app, generation, response.asset)
+            if (!sessionManager.keepToken(app, response.token, moment)) throw Replaced()
+            hold(app, moment, response.asset)
             response.token
         }
     }
@@ -191,11 +208,11 @@ class AuthRepository @Inject constructor(
      * once.
      */
     suspend fun asset(app: String): String? {
-        val generation = sessionManager.generation
-        sessionManager.currentToken.first() ?: return null
-        held(app, generation)?.let { held -> return held.token.ifEmpty { null } }
+        val moment = sessionManager.moment()
+        moment.digest ?: return null
+        held(app, moment)?.let { held -> return held.token.ifEmpty { null } }
         return minting.computeIfAbsent(app) { Mutex() }.withLock {
-            held(app, generation)?.let { held -> return@withLock held.token.ifEmpty { null } }
+            held(app, moment)?.let { held -> return@withLock held.token.ifEmpty { null } }
             val response = try {
                 tokenApi.fetchToken(Token.request(app)).unwrapRaw()
             } catch (e: CancellationException) {
@@ -204,10 +221,11 @@ class AuthRepository @Inject constructor(
                 return@withLock null
             }
             // Minted as the session was replaced, it may be either account's,
-            // though the session held now reads as the one it was asked under.
-            if (sessionManager.generation != generation) return@withLock null
-            hold(app, generation, response.asset)
-            held(app, generation)?.token?.ifEmpty { null }
+            // though the session held now reads as the one it was asked under,
+            // or the generation has not yet moved.
+            if (!sessionManager.current(moment)) return@withLock null
+            hold(app, moment, response.asset)
+            held(app, moment)?.token?.ifEmpty { null }
         }
     }
 
@@ -215,21 +233,21 @@ class AuthRepository @Inject constructor(
     fun assetBlocking(app: String): String? = runBlocking { asset(app) }
 
     /**
-     * What [app] holds for the session of [generation] ([SessionManager.generation])
+     * What [app] holds for the session of [moment] ([SessionManager.moment])
      * with life left: an asset token, or the answer that there is none.
      */
-    private fun held(app: String, generation: Long): HeldAsset? =
-        assets[app]?.takeIf { held -> held.generation == generation && held.until - System.currentTimeMillis() > ASSET_MARGIN }
+    private fun held(app: String, moment: SessionManager.Moment): HeldAsset? =
+        assets[app]?.takeIf { held -> held.moment == moment && held.until - System.currentTimeMillis() > ASSET_MARGIN }
 
-    private fun hold(app: String, generation: Long, asset: String) {
+    private fun hold(app: String, moment: SessionManager.Moment, asset: String) {
         // A server that issues none answers the same until a token would have
         // ended: asked again, every image of the app would wait on a mint.
         val until = if (asset.isBlank()) System.currentTimeMillis() + ASSET_LIFETIME else Token.expiry(asset) ?: return
-        assets[app] = HeldAsset(generation, asset.ifBlank { "" }, until)
+        assets[app] = HeldAsset(moment, asset.ifBlank { "" }, until)
     }
 
-    /** An asset token, empty for none, the session it was minted for by its generation, and until when it stands. */
-    private class HeldAsset(val generation: Long, val token: String, val until: Long)
+    /** An asset token, empty for none, the session it was minted for by its moment, and until when it stands. */
+    private class HeldAsset(val moment: SessionManager.Moment, val token: String, val until: Long)
 
     private val assets = ConcurrentHashMap<String, HeldAsset>()
 
@@ -254,27 +272,28 @@ class AuthRepository @Inject constructor(
      * and again for the home menu. Calls that change either half drop the
      * held answer.
      *
-     * Held under the [SessionManager.generation] read before it was asked,
-     * which every change of server or session moves on: an answer read as
-     * the session was replaced, perhaps another account's, is filed under a
-     * session no read asks for again, even where the one held then reads the
-     * same as the one it was asked under.
+     * Held under the [SessionManager.Moment] read before it was asked, and
+     * only while that moment still stands once it is answered: an answer read
+     * as the session was replaced, perhaps another account's, is handed to the
+     * caller that asked under the session before, and held for none, even
+     * where the session then held reads the same as the one it was asked
+     * under or the generation has not yet moved.
      */
     suspend fun getIdentityInfo(): IdentityInfo {
-        val generation = sessionManager.generation
+        val moment = sessionManager.moment()
         val held = heldIdentity
-        if (held != null && held.generation == generation &&
+        if (held != null && held.moment == moment &&
             SystemClock.elapsedRealtime() - held.at < IDENTITY_LIFETIME
         ) {
             return held.info
         }
         val info = readIdentityInfo()
-        heldIdentity = HeldIdentity(generation, SystemClock.elapsedRealtime(), info)
+        if (sessionManager.current(moment)) heldIdentity = HeldIdentity(moment, SystemClock.elapsedRealtime(), info)
         return info
     }
 
-    /** The last [getIdentityInfo] answer, for the session of which generation, and when. */
-    private class HeldIdentity(val generation: Long, val at: Long, val info: IdentityInfo)
+    /** The last [getIdentityInfo] answer, for the session of which moment, and when. */
+    private class HeldIdentity(val moment: SessionManager.Moment, val at: Long, val info: IdentityInfo)
 
     @Volatile
     private var heldIdentity: HeldIdentity? = null

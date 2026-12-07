@@ -169,7 +169,7 @@
     <string name="auth_error_suspended_body">Akaun anda telah digantung. Hubungi pentadbir pelayan jika anda fikir ini satu kesilapan.</string>
     <string name="auth_error_signup_disabled_title">Pendaftaran dilumpuhkan</string>
     <string name="auth_error_signup_disabled_body">Pelayan ini tidak menerima pendaftaran baharu pada masa ini.</string>
-    <string name="auth_error_other_server">Akaun ini milik pelayan lain.</string>
+    <string name="auth_error_other_server">Akaun ini sudah didaftar masuk di %1$s. Alih keluar akaun tersebut untuk mendaftar masuk di sini.</string>
     <string name="bootstrap_welcome_back">Selamat kembali</string>
     <string name="bootstrap_continue_as">Teruskan sebagai %1$s</string>
     <string name="bootstrap_sign_in_differently">Daftar masuk dengan cara berbeza</string>

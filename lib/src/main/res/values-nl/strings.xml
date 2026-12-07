@@ -169,7 +169,7 @@
     <string name="auth_error_suspended_body">Je account is opgeschort. Neem contact op met de serverbeheerder als je denkt dat dit een vergissing is.</string>
     <string name="auth_error_signup_disabled_title">Registratie uitgeschakeld</string>
     <string name="auth_error_signup_disabled_body">Deze server accepteert op dit moment geen nieuwe registraties.</string>
-    <string name="auth_error_other_server">Dit account hoort bij een andere server.</string>
+    <string name="auth_error_other_server">Dit account is al aangemeld op %1$s. Verwijder dat account om je hier aan te melden.</string>
     <string name="bootstrap_welcome_back">Welkom terug</string>
     <string name="bootstrap_continue_as">Doorgaan als %1$s</string>
     <string name="bootstrap_sign_in_differently">Op een andere manier aanmelden</string>

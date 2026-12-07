@@ -172,7 +172,7 @@
     <string name="auth_error_suspended_body">Tu cuenta ha sido suspendida. Contacta con el administrador del servidor si crees que es un error.</string>
     <string name="auth_error_signup_disabled_title">Registro deshabilitado</string>
     <string name="auth_error_signup_disabled_body">Este servidor no acepta nuevos registros en este momento.</string>
-    <string name="auth_error_other_server">Esta cuenta pertenece a otro servidor.</string>
+    <string name="auth_error_other_server">Esta cuenta ya tiene la sesión iniciada en %1$s. Elimina esa cuenta para iniciar sesión aquí.</string>
     <string name="bootstrap_welcome_back">Bienvenido de nuevo</string>
     <string name="bootstrap_continue_as">Continuar como %1$s</string>
     <string name="bootstrap_sign_in_differently">Iniciar sesión de otra forma</string>

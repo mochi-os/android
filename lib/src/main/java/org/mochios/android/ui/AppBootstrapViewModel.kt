@@ -8,6 +8,7 @@ package org.mochios.android.ui
 import android.content.Context
 import android.os.Build
 import android.util.Log
+import androidx.core.text.BidiFormatter
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -26,6 +27,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import org.mochios.android.R
 import org.mochios.android.account.MochiAccount
 import org.mochios.android.api.ApiException
@@ -42,6 +44,8 @@ import org.mochios.android.notifications.NotificationsUnreadStore
 import org.mochios.android.push.MochiPushClient
 import org.mochios.android.push.PushService
 import org.mochios.android.push.PushTransport
+import org.mochios.android.push.RegistrationStore
+import org.mochios.android.util.serverOrigin
 import org.mochios.android.websocket.MochiWebSocket
 import javax.inject.Inject
 
@@ -100,13 +104,18 @@ class AppBootstrapViewModel internal constructor(
     private val webSocket: MochiWebSocket,
     private val unreadStore: NotificationsUnreadStore,
     private val context: Context,
+    private val unregister: (Context, String) -> Unit = { app, instance -> MochiPushClient.unregister(app, instance) },
+    private val teardown: suspend (Context) -> Unit = { app -> PushTransport.tearDown(app) },
     private val retire: suspend (Context) -> Unit,
 ) : ViewModel() {
 
     /**
      * [retire] drops the device's push account from the server at sign-out
      * ([PushService.removeAccount]); a test holds it, to leave the app while
-     * a sign-out waits on the server.
+     * a sign-out waits on the server. [unregister] retires an identity's
+     * UnifiedPush registration ([MochiPushClient.unregister]); a test hears
+     * which. [teardown] stops the device's push once no session is held
+     * ([PushTransport.tearDown]); a test hears whether it ran.
      */
     @Inject constructor(
         sessionManager: SessionManager,
@@ -115,7 +124,7 @@ class AppBootstrapViewModel internal constructor(
         webSocket: MochiWebSocket,
         unreadStore: NotificationsUnreadStore,
         @ApplicationContext context: Context,
-    ) : this(sessionManager, authRepository, preferencesManager, webSocket, unreadStore, context, { app -> PushService.removeAccount(app) })
+    ) : this(sessionManager, authRepository, preferencesManager, webSocket, unreadStore, context, retire = { app -> PushService.removeAccount(app) })
 
     private val _stage = MutableStateFlow<AuthStage>(AuthStage.Booting)
     val stage: StateFlow<AuthStage> = _stage.asStateFlow()
@@ -271,31 +280,60 @@ class AppBootstrapViewModel internal constructor(
      * a sign-out cancelled as it waits on the server would stop before the
      * session goes, leaving the account's row and sealed session for the next
      * start to sign in with again.
+     *
+     * Signs out the session and the account held as it begins, and no other:
+     * the sign-in screen is up while it waits on the server, and an account
+     * signed in or taken up meanwhile keeps its session, its row, its synced
+     * contacts and calendars and its push.
      */
     fun logout() {
         _stage.value = AuthStage.NeedsLogin()
         remint?.cancel()
         viewModelScope.launch {
             withContext(NonCancellable) {
+                val session = sessionManager.currentToken.first()
+                val identity = sessionManager.getBoundIdentity()?.takeIf { it.isNotBlank() }
                 // Stop the notifications poller + websocket first: otherwise the
                 // socket keeps reconnect-looping and the unread-count call 401s
-                // once clearAll() drops the session cookie.
+                // once the session cookie is dropped.
                 unreadStore.stop()
                 webSocket.disconnectAll()
                 // Drop the device's push account server-side while the session can
-                // still mint a notifications token — once clearAll() runs the call
-                // would 401 and the server would keep pushing to this device.
+                // still mint a notifications token — once the session is cleared
+                // the call would 401 and the server would keep pushing to this device.
                 retire(context)
+                // Another session put in place while the sign-out waited is
+                // another account's: that one stays, with the push it set up,
+                // and only the account signed out goes, unless it is the one
+                // signed in again.
+                val cleared = sessionManager.clearIfHeld(session)
+                val gone = cleared || (identity != null && sessionManager.dropAccount(identity))
                 // Retire the UnifiedPush instance too: removeAccount drops the
                 // server-side push account, but without this the distributor keeps
                 // the local registration and its endpoint, and the next sign-in
-                // registers a second one.
-                MochiPushClient.unregisterBound(context, sessionManager)
-                // Clear the session before tearDown(): Firebase re-registers after
-                // unregister() and fires onRegistered, which only skips
-                // re-registering while no session is active.
-                sessionManager.clearAll()
-                PushTransport.tearDown(context)
+                // registers a second one. The account's alone, as it began.
+                if (gone && identity != null) unregister(context, identity)
+                if (cleared || sessionManager.currentToken.first() == null) {
+                    // The device's push goes whenever no session is left,
+                    // whoever cleared it: a 401 to retire's request clears it
+                    // before the clearing above can, and so does another
+                    // server chosen while retire waited. Left, FCM and its
+                    // keys, the push service and the registration memo would
+                    // stay, and the server could go on pushing to an account
+                    // signed out. The session is cleared before teardown:
+                    // Firebase re-registers after unregister() and fires
+                    // onRegistered, which only skips re-registering while no
+                    // session is active.
+                    teardown(context)
+                } else {
+                    // A session put in place while the sign-out waited keeps
+                    // its push, but not the memo of the registration posted:
+                    // it names the server, the transport and the credential,
+                    // not the account, and retire has removed the push
+                    // account it records, so the account signed in would be
+                    // judged registered and its registration never posted.
+                    RegistrationStore(context).clear()
+                }
             }
         }
     }
@@ -431,17 +469,14 @@ class AppBootstrapViewModel internal constructor(
         // An identity is one server's. One the phone holds for another server,
         // answered by this one, is not taken at its word: published, it would
         // take that account's row and session, which the sibling apps, push
-        // and the contacts and calendar sync follow, to this server. The stage
-        // goes first, as in logout, so the observer above does not take the
-        // dropped session for a sign-out and take up the account bound before.
+        // and the contacts and calendar sync follow, to this server.
         val claimed = identityInfo?.identity?.identity
-        if (session != null && !claimed.isNullOrBlank() &&
-            MochiAccount.elsewhere(context, claimed, sessionManager.serverUrl.first())
-        ) {
-            Log.w(TAG, "The server answers with an identity held for another server; not signing in")
-            _stage.value = AuthStage.NeedsLogin(MochiError.Local(R.string.auth_error_other_server))
-            sessionManager.dropSession(session)
-            return
+        if (session != null && !claimed.isNullOrBlank()) {
+            val holder = MochiAccount.elsewhere(context, claimed, sessionManager.serverUrl.first())
+            if (holder != null) {
+                refuse(session, holder)
+                return
+            }
         }
 
         val unreachable = going.unreachable
@@ -465,8 +500,13 @@ class AppBootstrapViewModel internal constructor(
 
         // Republish every bootstrap so a missing account record self-heals.
         // The local session is canonical; the account's sealed copy is what
-        // push and the account picker read.
-        runCatching { publishAccount(identityInfo?.identity, session) }
+        // push and the account picker read. An identity found held for
+        // another server only as it was written is refused as above.
+        val holder = runCatching { publishAccount(identityInfo?.identity, session) }.getOrNull()
+        if (holder != null && session != null) {
+            refuse(session, holder)
+            return
+        }
 
         // The locale matters only after a fresh authentication; returning users
         // keep whatever they last set. refresh() has already stored and applied
@@ -517,42 +557,86 @@ class AppBootstrapViewModel internal constructor(
     }
 
     /**
+     * Refuse the sign-in whose session is [session]: the account it signs in
+     * is the phone's for [holder], another server. The user is told which,
+     * and the session goes. The stage goes first, as in logout, so the
+     * observer above does not take the dropped session for a sign-out and
+     * take up the account bound before.
+     */
+    private suspend fun refuse(session: String, holder: String) {
+        Log.w(TAG, "The server answers with an identity held for another server; not signing in")
+        _stage.value = AuthStage.NeedsLogin(MochiError.Local(R.string.auth_error_other_server, listOf(shown(holder))))
+        remint?.cancel()
+        sessionManager.dropSession(session)
+    }
+
+    /**
+     * [server], as another app may have stored it, as the user is shown it:
+     * its origin, or its host alone for one carrying a user name or password
+     * or one that does not parse, so no credential reaches the screen. It is
+     * isolated for its direction, so a right-to-left message keeps its own
+     * order around it.
+     */
+    private fun shown(server: String): String {
+        val safe = serverOrigin(server)
+            ?: server.trim().toHttpUrlOrNull()?.host
+            ?: MochiAccount.host(server.substringAfterLast('@'))
+        return BidiFormatter.getInstance().unicodeWrap(safe)
+    }
+
+    /**
      * Write or refresh the phone's account for this identity, which the sync
      * adapters, the account picker and push read, with [session], the session
      * it was read for: one replaced since is not bound. Best-effort.
+     *
+     * @return the server the phone holds the identity for, when the account
+     *   was refused as that server's ([MochiAccount.upsert]): held for it
+     *   since the start checked, the binding made here is undone, and the
+     *   caller refuses the sign-in, which would otherwise stay bound to that
+     *   account with this server's session. Null otherwise.
      */
-    private suspend fun publishAccount(identity: Identity?, session: String?) {
-        if (session == null) return
+    private suspend fun publishAccount(identity: Identity?, session: String?): String? {
+        if (session == null) return null
         val server = sessionManager.serverUrl.first()
-        if (identity == null || identity.identity.isBlank()) return
+        if (identity == null || identity.identity.isBlank()) return null
 
-        // A session kept for one account and answering for another is stored
-        // under neither: that would hand the second account the first's.
-        if (!sessionManager.bindSession(session, identity.identity)) {
-            Log.w(TAG, "The session answers for another account than it was kept for; not publishing it")
-            return
+        // Not cancellable from the binding to its undoing: a start cancelled
+        // between them, as leaving the app cancels it, would leave an account
+        // refused as another server's bound, with this server's session.
+        return withContext(NonCancellable) {
+            // A session kept for one account and answering for another is
+            // stored under neither: that would hand the second account the
+            // first's.
+            if (!sessionManager.bindSession(session, identity.identity)) {
+                Log.w(TAG, "The session answers for another account than it was kept for; not publishing it")
+                return@withContext null
+            }
+
+            // Write the local binding before the best-effort AccountManager
+            // upsert: an addAccountExplicitly failure must not leave
+            // boundIdentity empty.
+            val previous = sessionManager.getBoundIdentity()
+            sessionManager.setBoundAccount(identity.identity)
+
+            val displayName = identity.name.takeIf { it.isNotBlank() }
+                ?: identity.email.takeIf { it.isNotBlank() }
+                ?: ""
+            val written = runCatching {
+                MochiAccount.upsert(
+                    context,
+                    identity = identity.identity,
+                    name = displayName,
+                    email = identity.email,
+                    server = server,
+                    fingerprint = identity.fingerprint.takeIf { it.isNotBlank() },
+                    session = session
+                )
+            }.onFailure { e -> Log.e(TAG, "Account upsert failed", e) }.getOrNull()
+            if (written != false) return@withContext null
+            val holder = MochiAccount.elsewhere(context, identity.identity, server) ?: return@withContext null
+            sessionManager.unbind(identity.identity, previous)
+            holder
         }
-
-        // Write the local binding before the best-effort AccountManager upsert:
-        // an addAccountExplicitly failure must not leave boundIdentity empty.
-        sessionManager.setBoundAccount(identity.identity)
-
-        val displayName = identity.name.takeIf { it.isNotBlank() }
-            ?: identity.email.takeIf { it.isNotBlank() }
-            ?: ""
-        runCatching {
-            MochiAccount.upsert(
-                context,
-                identity = identity.identity,
-                name = displayName,
-                email = identity.email,
-                server = server,
-                fingerprint = identity.fingerprint.takeIf { it.isNotBlank() },
-                session = session
-            )
-        }.onSuccess { written ->
-            if (!written) Log.w(TAG, "The identity is held for another server; its account is left as it was")
-        }.onFailure { e -> Log.e(TAG, "Account upsert failed", e) }
     }
 
     private companion object {

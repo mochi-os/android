@@ -169,7 +169,7 @@
     <string name="auth_error_suspended_body">Il tuo account è stato sospeso. Contatta l\'amministratore del server se pensi che sia un errore.</string>
     <string name="auth_error_signup_disabled_title">Registrazione disabilitata</string>
     <string name="auth_error_signup_disabled_body">Questo server non accetta nuove registrazioni al momento.</string>
-    <string name="auth_error_other_server">Questo account appartiene a un altro server.</string>
+    <string name="auth_error_other_server">Questo account ha già effettuato l\'accesso su %1$s. Rimuovi quell\'account per accedere qui.</string>
     <string name="bootstrap_welcome_back">Bentornato</string>
     <string name="bootstrap_continue_as">Continua come %1$s</string>
     <string name="bootstrap_sign_in_differently">Accedi in modo diverso</string>

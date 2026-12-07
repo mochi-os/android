@@ -171,7 +171,7 @@
     <string name="auth_error_suspended_body">Hasabyňyz togtadyldy. Munuň ýalňyşlyk bolandygyny pikir edýän bolsaňyz, serweriň administratory bilen habarlaşyň.</string>
     <string name="auth_error_signup_disabled_title">Hasaba alyş öçürilen</string>
     <string name="auth_error_signup_disabled_body">Bu serwer häzir täze hasaba alyşlary kabul etmeýär.</string>
-    <string name="auth_error_other_server">Bu hasap başga serwere degişli.</string>
+    <string name="auth_error_other_server">Bu hasap eýýäm %1$s serwerine girdi. Bu ýerde girmek üçin şol hasaby aýyryň.</string>
     <string name="bootstrap_welcome_back">Hoş geldiňiz</string>
     <string name="bootstrap_continue_as">%1$s hökmünde dowam et</string>
     <string name="bootstrap_sign_in_differently">Başgaça girmek</string>

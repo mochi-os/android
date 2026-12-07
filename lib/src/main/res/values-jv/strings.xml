@@ -171,7 +171,7 @@
     <string name="auth_error_suspended_body">Akun sampeyan wis ditundha. Hubungi administrator server yen sampeyan ngira iki kaliru.</string>
     <string name="auth_error_signup_disabled_title">Pendhaftaran dipateni</string>
     <string name="auth_error_signup_disabled_body">Server iki ora nampa pendhaftaran anyar saiki.</string>
-    <string name="auth_error_other_server">Akun iki duweke server liyane.</string>
+    <string name="auth_error_other_server">Akun iki wis mlebu ing %1$s. Cabut akun kasebut supaya bisa mlebu ing kene.</string>
     <string name="bootstrap_welcome_back">Sugeng rawuh maneh</string>
     <string name="bootstrap_continue_as">Terusake minangka %1$s</string>
     <string name="bootstrap_sign_in_differently">Mlebu kanthi cara liya</string>

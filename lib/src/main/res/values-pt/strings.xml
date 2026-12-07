@@ -169,7 +169,7 @@
     <string name="auth_error_suspended_body">A sua conta foi suspensa. Contacte o administrador do servidor se achar que isto é um engano.</string>
     <string name="auth_error_signup_disabled_title">Registo desativado</string>
     <string name="auth_error_signup_disabled_body">Este servidor não está a aceitar novos registos de momento.</string>
-    <string name="auth_error_other_server">Esta conta pertence a outro servidor.</string>
+    <string name="auth_error_other_server">Esta conta já tem sessão iniciada em %1$s. Remova essa conta para iniciar sessão aqui.</string>
     <string name="bootstrap_welcome_back">Bem-vindo de volta</string>
     <string name="bootstrap_continue_as">Continuar como %1$s</string>
     <string name="bootstrap_sign_in_differently">Iniciar sessão de outra forma</string>

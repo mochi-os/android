@@ -173,7 +173,7 @@
     <string name="auth_error_suspended_body">Cuireadh do chuntas ar fionraí. Déan teagmháil le riarthóir an fhreastalaí má cheapann tú gur botún é seo.</string>
     <string name="auth_error_signup_disabled_title">Clárú díchumasaithe</string>
     <string name="auth_error_signup_disabled_body">Níl an freastalaí seo ag glacadh le cláruithe nua faoi láthair.</string>
-    <string name="auth_error_other_server">Baineann an cuntas seo le freastalaí eile.</string>
+    <string name="auth_error_other_server">Tá an cuntas seo sínithe isteach cheana ar %1$s. Bain an cuntas sin chun síniú isteach anseo.</string>
     <string name="bootstrap_welcome_back">Fáilte ar ais</string>
     <string name="bootstrap_continue_as">Lean ar aghaidh mar %1$s</string>
     <string name="bootstrap_sign_in_differently">Sínigh isteach ar bhealach eile</string>

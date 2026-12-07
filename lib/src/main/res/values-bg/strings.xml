@@ -168,7 +168,7 @@
     <string name="auth_error_suspended_body">Акаунтът ви е спрян. Свържете се с администратора на сървъра, ако смятате, че това е грешка.</string>
     <string name="auth_error_signup_disabled_title">Регистрацията е изключена</string>
     <string name="auth_error_signup_disabled_body">Този сървър в момента не приема нови регистрации.</string>
-    <string name="auth_error_other_server">Този профил принадлежи на друг сървър.</string>
+    <string name="auth_error_other_server">Този профил вече е вписан в %1$s. Премахнете онзи профил, за да влезете тук.</string>
     <string name="bootstrap_welcome_back">Добре дошли отново</string>
     <string name="bootstrap_continue_as">Продължете като %1$s</string>
     <string name="bootstrap_sign_in_differently">Вход по друг начин</string>

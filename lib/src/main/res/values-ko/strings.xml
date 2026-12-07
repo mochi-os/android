@@ -169,7 +169,7 @@
     <string name="auth_error_suspended_body">계정이 정지되었습니다. 잘못된 조치라고 생각되면 서버 관리자에게 문의하세요.</string>
     <string name="auth_error_signup_disabled_title">가입 비활성화됨</string>
     <string name="auth_error_signup_disabled_body">이 서버는 현재 신규 가입을 받지 않습니다.</string>
-    <string name="auth_error_other_server">이 계정은 다른 서버의 계정입니다.</string>
+    <string name="auth_error_other_server">이 계정은 이미 %1$s에 로그인되어 있습니다. 여기에서 로그인하려면 해당 계정을 제거하세요.</string>
     <string name="bootstrap_welcome_back">다시 오신 것을 환영합니다</string>
     <string name="bootstrap_continue_as">%1$s(으)로 계속</string>
     <string name="bootstrap_sign_in_differently">다른 방법으로 로그인</string>

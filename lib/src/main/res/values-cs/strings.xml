@@ -168,7 +168,7 @@
     <string name="auth_error_suspended_body">Váš účet byl pozastaven. Pokud si myslíte, že se jedná o omyl, kontaktujte správce serveru.</string>
     <string name="auth_error_signup_disabled_title">Registrace zakázána</string>
     <string name="auth_error_signup_disabled_body">Tento server momentálně nepřijímá nové registrace.</string>
-    <string name="auth_error_other_server">Tento účet patří jinému serveru.</string>
+    <string name="auth_error_other_server">Tento účet je už přihlášen na %1$s. Chcete-li se přihlásit zde, odeberte onen účet.</string>
     <string name="bootstrap_welcome_back">Vítejte zpět</string>
     <string name="bootstrap_continue_as">Pokračovat jako %1$s</string>
     <string name="bootstrap_sign_in_differently">Přihlásit se jinak</string>

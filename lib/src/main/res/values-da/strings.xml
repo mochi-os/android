@@ -168,7 +168,7 @@
     <string name="auth_error_suspended_body">Din konto er blevet suspenderet. Kontakt serveradministratoren, hvis du mener, at dette er en fejl.</string>
     <string name="auth_error_signup_disabled_title">Tilmelding deaktiveret</string>
     <string name="auth_error_signup_disabled_body">Denne server accepterer ikke nye registreringer i øjeblikket.</string>
-    <string name="auth_error_other_server">Denne konto tilhører en anden server.</string>
+    <string name="auth_error_other_server">Denne konto er allerede logget ind på %1$s. Fjern den konto for at logge ind her.</string>
     <string name="bootstrap_welcome_back">Velkommen tilbage</string>
     <string name="bootstrap_continue_as">Fortsæt som %1$s</string>
     <string name="bootstrap_sign_in_differently">Log ind på en anden måde</string>

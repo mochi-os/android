@@ -174,9 +174,11 @@ verification:
 # would run gradlew and its wrapper jar unconfined, files any sandboxed Android
 # build can rewrite. find does not follow a link a build put in place of a
 # module or its build directory, and rm removes a directory without following
-# the links inside it.
+# the links inside it. rm runs in the directory find found each one in
+# (-execdir), handed its last name alone, so a module a build swaps for a link
+# once find has passed it cannot lead rm to a build directory elsewhere.
 clean:
-	find . -maxdepth 3 \( -path ./build -o -path ./lib/build -o -path ./app/build -o -path './apps/*/build' \) -type d -prune -exec rm -rf -- {} +
+	find . -maxdepth 3 \( -path ./build -o -path ./lib/build -o -path ./app/build -o -path './apps/*/build' \) -type d -prune -execdir rm -rf -- {} +
 
 # --------------------------------------------------------------------------
 # Release

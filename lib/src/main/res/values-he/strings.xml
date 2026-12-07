@@ -170,7 +170,7 @@
     <string name="auth_error_suspended_body">החשבון שלכם הושעה. צרו קשר עם מנהל השרת אם לדעתכם מדובר בטעות.</string>
     <string name="auth_error_signup_disabled_title">ההרשמה מושבתת</string>
     <string name="auth_error_signup_disabled_body">שרת זה אינו מקבל הרשמות חדשות כרגע.</string>
-    <string name="auth_error_other_server">חשבון זה שייך לשרת אחר.</string>
+    <string name="auth_error_other_server">חשבון זה כבר מחובר בשרת %1$s. הסר את החשבון ההוא כדי להיכנס כאן.</string>
     <string name="bootstrap_welcome_back">ברוכים השבים</string>
     <string name="bootstrap_continue_as">המשך בתור %1$s</string>
     <string name="bootstrap_sign_in_differently">כניסה בדרך אחרת</string>

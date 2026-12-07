@@ -223,7 +223,7 @@
     <string name="auth_error_suspended_body">El vostre compte ha estat suspès. Contacteu amb l\'administrador del servidor si creieu que és un error.</string>
     <string name="auth_error_signup_disabled_title">Registre desactivat</string>
     <string name="auth_error_signup_disabled_body">Aquest servidor no accepta registres nous en aquest moment.</string>
-    <string name="auth_error_other_server">Aquest compte pertany a un altre servidor.</string>
+    <string name="auth_error_other_server">Aquest compte ja té la sessió iniciada a %1$s. Elimineu aquell compte per iniciar la sessió aquí.</string>
     <string name="bootstrap_welcome_back">Hola de nou</string>
     <string name="bootstrap_continue_as">Continua com a %1$s</string>
     <string name="bootstrap_sign_in_differently">Inicia la sessió d\'una altra manera</string>

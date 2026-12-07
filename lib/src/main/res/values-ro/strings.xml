@@ -169,7 +169,7 @@
     <string name="auth_error_suspended_body">Contul tău a fost suspendat. Contactează administratorul serverului dacă crezi că este o greșeală.</string>
     <string name="auth_error_signup_disabled_title">Înregistrare dezactivată</string>
     <string name="auth_error_signup_disabled_body">Acest server nu acceptă înregistrări noi în acest moment.</string>
-    <string name="auth_error_other_server">Acest cont aparține altui server.</string>
+    <string name="auth_error_other_server">Acest cont este deja autentificat pe %1$s. Eliminați acel cont pentru a vă autentifica aici.</string>
     <string name="bootstrap_welcome_back">Bine ai revenit</string>
     <string name="bootstrap_continue_as">Continuă ca %1$s</string>
     <string name="bootstrap_sign_in_differently">Autentifică-te altfel</string>

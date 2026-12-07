@@ -223,7 +223,7 @@
     <string name="auth_error_suspended_body">Jou rekening is opgeskort. Kontak die bedienerbeheerder indien jy dink dit is \'n fout.</string>
     <string name="auth_error_signup_disabled_title">Registrasie gedeaktiveer</string>
     <string name="auth_error_signup_disabled_body">Hierdie bediener aanvaar tans nie nuwe registrasies nie.</string>
-    <string name="auth_error_other_server">Hierdie rekening behoort aan \'n ander bediener.</string>
+    <string name="auth_error_other_server">Hierdie rekening is reeds op %1$s aangemeld. Verwyder daardie rekening om hier aan te meld.</string>
     <string name="bootstrap_welcome_back">Welkom terug</string>
     <string name="bootstrap_continue_as">Gaan voort as %1$s</string>
     <string name="bootstrap_sign_in_differently">Meld op \'n ander manier aan</string>

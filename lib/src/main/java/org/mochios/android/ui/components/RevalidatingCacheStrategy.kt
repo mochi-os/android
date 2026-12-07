@@ -204,14 +204,15 @@ private class Entry(val name: String) : AbstractCoroutineContextElement(Entry) {
  * else of the load.
  *
  * A load notes the copy it reads as it begins ([Released]), before its turn
- * at the copy, so an answer stored as it waits counts as newer than what it
- * read, and its image is refused though it may be the answer's: the next view
- * reads the answer from disk. Noted once its turn is over, it could name an
- * answer whose bytes are still being stored, while the decoder, reading the
- * copy by its file, reads the bytes before them. An answer is noted as it is
- * stored ([Storing]), numbered above every answer before it, whichever load
- * stored that; one saying the copy stands (a 304) changes no bytes, and
- * supersedes nothing.
+ * at the copy, and an answer is numbered only once its bytes are stored
+ * ([Storing]), above every answer before it, whichever load stored that: the
+ * bytes a load reads are those of the answer it noted or of a later one,
+ * never of an earlier one. An answer stored as it waits counts as newer than
+ * what it read, and its image is refused though it may be the answer's: the
+ * next view reads the answer from disk. An answer that stores no image
+ * supersedes nothing: one saying the copy stands (a 304), one whose bytes
+ * break off or never come, and a web page, such as the sign-in page a
+ * network's portal answers every address with.
  */
 internal class Load : AbstractCoroutineContextElement(Load), ThreadContextElement<Load?> {
     /**
@@ -272,7 +273,7 @@ private val versions: MutableMap<String, Long> = object : LinkedHashMap<String, 
 private var answers = 0L
 
 /** Notes an answer stored for the copy under [key], and returns its number, above every answer's before it. */
-private fun answered(key: String): Long = synchronized(versions) { (++answers).also { number -> versions[key] = number } }
+internal fun answered(key: String): Long = synchronized(versions) { (++answers).also { number -> versions[key] = number } }
 
 /** Gives each load of the image loader its [Load], under which the loader writes its image to memory ([Latest]). */
 object Versioning : coil3.intercept.Interceptor {
@@ -288,20 +289,33 @@ object Versioning : coil3.intercept.Interceptor {
  * the answer from disk: the answer's own load writes it to memory only once
  * decoded, if ever, and a view opened meanwhile, or after that load was given
  * up on, would draw the older image, its copy no longer due to be asked
- * after. An image written outside a load, or by a load that read no copy
- * an answer is stored for, is not marked and always found: no answer can
- * supersede it, and passed over it would never be drawn from memory. Each
+ * after. One found superseded is let go of, from the references [cache]
+ * keeps to images a screen still draws as well: its copy's answers are kept
+ * only for so long ([versions]), and once they are not, its mark would read
+ * as current. An image written outside a load, or by a load that read no
+ * copy an answer is stored for, is not marked and always found: no answer
+ * can supersede it, and passed over it would never be drawn from memory. Each
  * load needs its [Load] from [Versioning].
  */
 class Latest(private val cache: MemoryCache) : MemoryCache by cache {
-    override fun get(key: MemoryCache.Key): MemoryCache.Value? =
-        cache[key]?.takeUnless { value -> (value.extras[VERSION] as? Version)?.superseded() == true }
+    // Reads and writes take turns, so the image let go of is the one found
+    // superseded, never one written in its place meanwhile.
+    override fun get(key: MemoryCache.Key): MemoryCache.Value? {
+        synchronized(this) {
+            val value = cache[key] ?: return null
+            if ((value.extras[VERSION] as? Version)?.superseded() != true) return value
+            cache.remove(key)
+            return null
+        }
+    }
 
     override fun set(key: MemoryCache.Key, value: MemoryCache.Value) {
         val version = Load.current()?.version
-        when {
-            version == null -> cache[key] = value
-            !version.superseded() -> cache[key] = value.copy(extras = value.extras + (VERSION to version))
+        synchronized(this) {
+            when {
+                version == null -> cache[key] = value
+                !version.superseded() -> cache[key] = value.copy(extras = value.extras + (VERSION to version))
+            }
         }
     }
 }
@@ -463,7 +477,14 @@ class RevalidatingCacheStrategy(
             if (networkResponse.code in REFUSALS) return CacheStrategy.WriteResult(cacheResponse.copy(code = networkResponse.code))
             return CacheStrategy.WriteResult(cacheResponse)
         }
-        schedule(key, control(networkResponse.headers), networkResponse.responseMillis)
+        // A web page, such as the sign-in page a network's portal answers
+        // every address with, says nothing of when the image falls due, and
+        // names no lifetime: scheduled from it, the copy would no longer be
+        // due, and a view drawing the image from memory would never ask
+        // again. The copy is left due instead, as a page stored is never
+        // current (see read).
+        if (page(networkResponse.headers["Content-Type"])) lapse(key)
+        else schedule(key, control(networkResponse.headers), networkResponse.responseMillis)
         return CacheStrategy.WriteResult(networkResponse)
     }
 
@@ -592,8 +613,10 @@ private class Unheld(private val network: NetworkClient) : NetworkClient {
  * ([StaleIfError]), so a load reading the held copy never waits on the
  * server, only on the answer being stored. A request no load names a key for
  * is stored in its address's turn, the key a copy is filed under by default.
- * An image answered is noted in that turn, before its bytes are stored, as
- * newer than every copy read before it ([Load]).
+ * An image answered is noted in that turn once its bytes are stored, as newer
+ * than every copy read before it ([Load]). An answer that stores no image is
+ * not: one whose bytes break off, of which the loader stores nothing, one
+ * with no bytes, one the loader could not store, or a web page.
  */
 private class Storing(private val network: NetworkClient) : NetworkClient {
     override suspend fun <T> executeRequest(request: NetworkRequest, block: suspend (NetworkResponse) -> T): T {
@@ -601,14 +624,30 @@ private class Storing(private val network: NetworkClient) : NetworkClient {
         val key = context[Entry]?.name ?: request.url
         return network.executeRequest(request) { response ->
             storing.take(key) {
-                // Numbered whether or not the load storing it notes it: a
-                // load that read the copy before it is superseded either way.
-                if (response.code in 200..299) {
-                    val version = answered(key)
-                    context[Load]?.stored(key, version)
+                block(response).also { result ->
+                    // Numbered whether or not the load storing it notes it: a
+                    // load that read the copy before it is superseded either way.
+                    if (response.code in 200..299 && !page(response.headers["Content-Type"]) && written(result)) {
+                        val version = answered(key)
+                        context[Load]?.stored(key, version)
+                    }
                 }
-                block(response)
             }
+        }
+    }
+
+    /**
+     * Whether [result], what the loader made of an answer, is read from bytes
+     * it stored: not from an answer read into memory, which it could not
+     * store, nor from one stored with no bytes.
+     */
+    private fun written(result: Any?): Boolean {
+        val source = (result as? SourceFetchResult)?.source ?: return false
+        val file = source.fileOrNull() ?: return false
+        return try {
+            (source.fileSystem.metadataOrNull(file)?.size ?: 0L) > 0L
+        } catch (_: IOException) {
+            false
         }
     }
 }

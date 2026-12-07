@@ -5,7 +5,12 @@
 
 package org.mochios.android.auth
 
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import okhttp3.OkHttpClient
 import okhttp3.mockwebserver.Dispatcher
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
@@ -25,6 +30,9 @@ import org.robolectric.annotation.Config
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import java.util.Base64
+import java.util.concurrent.ConcurrentLinkedQueue
+import java.util.concurrent.atomic.AtomicReference
+import kotlin.coroutines.CoroutineContext
 
 /**
  * The asset token a mint answers beside the app's own: kept in memory, used
@@ -211,6 +219,152 @@ class AssetMintTest {
         assertEquals("THE POINT: asked again", 2, server.requestCount)
         runBlocking { auth.getIdentityInfo() }
         assertEquals("then held", 2, server.requestCount)
+    }
+
+    /**
+     * Runs [change] on a dispatcher that runs what is dispatched to it only
+     * when asked, until [landed] says its edit of the store has been written:
+     * what follows the write, the generation moving on among it, is queued
+     * only once the write has landed, and is left queued. Returns what lets
+     * the rest run.
+     */
+    private fun midway(change: suspend () -> Unit, landed: () -> Boolean): () -> Unit {
+        val queue = ConcurrentLinkedQueue<Runnable>()
+        val paused = object : CoroutineDispatcher() {
+            override fun dispatch(context: CoroutineContext, block: Runnable) {
+                queue.add(block)
+            }
+        }
+        val job = CoroutineScope(paused).launch { change() }
+        val deadline = System.currentTimeMillis() + 5_000
+        while (!landed()) {
+            check(System.currentTimeMillis() < deadline) { "the change never wrote" }
+            if (queue.peek() != null && !landed()) queue.poll()!!.run() else Thread.sleep(1)
+        }
+        return {
+            val finish = System.currentTimeMillis() + 15_000
+            while (!job.isCompleted) {
+                check(System.currentTimeMillis() < finish) { "the change never finished" }
+                queue.poll()?.run() ?: Thread.sleep(1)
+            }
+        }
+    }
+
+    /** The session the store hands out now. */
+    private fun stored(): String? = runBlocking { session.currentToken.first() }
+
+    /**
+     * An [AuthRepository] whose requests carry the session the store hands
+     * out as they are sent, after [sending] has run.
+     */
+    private fun sent(sending: () -> Unit): AuthRepository {
+        val client = OkHttpClient.Builder()
+            .addInterceptor { chain ->
+                sending()
+                chain.proceed(chain.request())
+            }
+            .cookieJar(session.cookieJar)
+            .build()
+        val retrofit = Retrofit.Builder()
+            .baseUrl(server.url("/"))
+            .client(client)
+            .addConverterFactory(GsonConverterFactory.create())
+            .build()
+        return AuthRepository(retrofit.create(AuthApi::class.java), retrofit.create(TokenApi::class.java), session)
+    }
+
+    /** Puts [change] [midway] as the first request is sent; [rest] lets it finish. */
+    private class Racing(private val change: () -> () -> Unit) {
+        private val held = AtomicReference<() -> Unit>()
+
+        fun sending() {
+            if (held.get() == null) held.set(change())
+        }
+
+        fun rest() {
+            held.get()?.invoke()
+        }
+    }
+
+    private fun replacing() = Racing { midway({ session.saveSession("s2", origin = origin()) }) { stored() == "s2" } }
+
+    private fun moving() = Racing { midway({ session.setServerUrl("https://elsewhere.example") }) { stored() == null } }
+
+    // The session replaced as an image load's mint went out: written, the
+    // next session is sent before the generation moves on, and the token
+    // answered is that session's account's.
+    @Test
+    fun `an asset token asked for as the next session is written is not handed to a load under the last`() {
+        val race = replacing()
+        val auth = sent(race::sending)
+        minted(jwt(30 * 60, "next"))
+        try {
+            assertNull("THE POINT", runBlocking { auth.asset("feeds") })
+            assertEquals("sent with the next session", "session=s2", server.takeRequest().getHeader("Cookie"))
+        } finally {
+            race.rest()
+        }
+    }
+
+    @Test
+    fun `an app token asked for as the next session is written is not kept`() {
+        val race = replacing()
+        val auth = sent(race::sending)
+        minted(jwt(30 * 60, "next"))
+        try {
+            val fetched = runBlocking { auth.fetchToken("feeds", fresh = true) }
+            assertTrue("THE POINT: not handed back", fetched.exceptionOrNull() is AuthRepository.Replaced)
+            assertNull("THE POINT: nor kept", runBlocking { session.getToken("feeds") })
+        } finally {
+            race.rest()
+        }
+    }
+
+    @Test
+    fun `an app token asked for as another server is written is not kept`() {
+        val race = moving()
+        val auth = sent(race::sending)
+        minted(jwt(30 * 60, "next"))
+        try {
+            val fetched = runBlocking { auth.fetchToken("feeds", fresh = true) }
+            assertTrue("THE POINT: not handed back", fetched.exceptionOrNull() is AuthRepository.Replaced)
+            assertNull("THE POINT: nor kept", runBlocking { session.getToken("feeds") })
+        } finally {
+            race.rest()
+        }
+    }
+
+    // Held by its generation alone, what was minted under the last session
+    // went to a load under the next one read before the generation moved on.
+    @Test
+    fun `a load under the next session, before the generation moves, is not handed the last session's asset token`() {
+        val last = jwt(30 * 60, "last")
+        val next = jwt(30 * 60, "next")
+        minted(last)
+        minted(next)
+        assertEquals(last, runBlocking { auth.asset("feeds") })
+        val rest = midway({ session.saveSession("s2", origin = origin()) }) { stored() == "s2" }
+        try {
+            assertEquals("THE POINT: its own", next, runBlocking { auth.asset("feeds") })
+        } finally {
+            rest()
+        }
+    }
+
+    @Test
+    fun `an identity read under the last session is not given to a read under the next before the generation moves`() {
+        server.dispatcher = object : Dispatcher() {
+            override fun dispatch(request: RecordedRequest): MockResponse =
+                MockResponse().setBody("""{"user": {"email": "", "status": "active"}, "identity": {"id": "A", "name": "A", "fingerprint": "fp"}}""")
+        }
+        runBlocking { auth.getIdentityInfo() }
+        val rest = midway({ session.saveSession("s2", origin = origin()) }) { stored() == "s2" }
+        try {
+            runBlocking { auth.getIdentityInfo() }
+            assertEquals("THE POINT: asked again", 2, server.requestCount)
+        } finally {
+            rest()
+        }
     }
 
     @Test

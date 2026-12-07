@@ -60,7 +60,7 @@
     <string name="auth_error_suspended_body">Your account has been suspended. Contact the server administrator if you think this is a mistake.</string>
     <string name="auth_error_signup_disabled_title">Sign-up disabled</string>
     <string name="auth_error_signup_disabled_body">This server isn\'t accepting new registrations right now.</string>
-    <string name="auth_error_other_server">This account belongs to another server.</string>
+    <string name="auth_error_other_server">This account is already signed in on %1$s. Remove that account to sign in here.</string>
 
     <!-- App bootstrap: account picker shown to returning users -->
     <string name="bootstrap_welcome_back">Welcome back</string>

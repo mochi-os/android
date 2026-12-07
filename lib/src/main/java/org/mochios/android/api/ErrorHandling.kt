@@ -31,8 +31,11 @@ sealed class MochiError : Exception() {
         val code: Int? = null,
         val errorCode: String? = null,
     ) : MochiError()
-    /** Client-side validation or local error that resolves to a string resource. */
-    data class Local(val messageRes: Int) : MochiError()
+    /**
+     * Client-side validation or local error that resolves to a string
+     * resource, formatted with [arguments] where it takes any (`%1$s`, ...).
+     */
+    data class Local(val messageRes: Int, val arguments: List<String> = emptyList()) : MochiError()
 }
 
 fun Throwable.toMochiError(): MochiError {
@@ -88,7 +91,8 @@ fun MochiError.userMessage(): String {
         // only a body without either gets the generic line.
         is MochiError.ServerError -> message ?: ctx.getString(R.string.error_server, code.toString())
         is MochiError.Unknown -> message ?: ctx.getString(R.string.error_unexpected)
-        is MochiError.Local -> ctx.getString(messageRes)
+        is MochiError.Local ->
+            if (arguments.isEmpty()) ctx.getString(messageRes) else ctx.getString(messageRes, *arguments.toTypedArray())
     }
 }
 

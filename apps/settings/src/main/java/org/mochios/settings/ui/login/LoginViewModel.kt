@@ -16,6 +16,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import org.mochios.android.R as MochiR
 import org.mochios.android.api.MochiError
+import org.mochios.android.api.Pinned
 import org.mochios.android.api.toMochiError
 import org.mochios.android.api.unwrapRaw
 import org.mochios.android.auth.AuthRepository
@@ -23,6 +24,7 @@ import org.mochios.android.auth.OAuthPkce
 import org.mochios.android.auth.PasskeyManager
 import org.mochios.android.auth.SessionManager
 import org.mochios.android.util.NaturalCompare
+import org.mochios.android.util.originOf
 import org.mochios.settings.R
 import org.mochios.settings.api.AccountApi
 import org.mochios.settings.api.MethodInfo
@@ -179,13 +181,15 @@ class LoginViewModel @Inject constructor(
     fun registerPasskey(name: String, fallback: String) {
         if (turnedOff("passkey")) return
         requestStepUp { token ->
-            // The server the options come from, read before they are asked for.
-            val server = sessionManager.server.value
-            val begin = api.beginPasskeyRegister().unwrapRaw()
+            val answer = api.beginPasskeyRegister()
+            val begin = answer.unwrapRaw()
             if (begin.ceremony.isBlank()) throw RuntimeException("missing ceremony")
-            val credentialJson = passkeyManager.register(begin.options, server)
+            // Judged by the server that answered the options, and finished
+            // there or nowhere.
+            val origin = originOf(answer)
+            val credentialJson = passkeyManager.register(begin.options, origin)
             val finishName = passkeyRegisterName(name, fallback)
-            api.finishPasskeyRegister(token, begin.ceremony, credentialJson, finishName).unwrapRaw()
+            api.finishPasskeyRegister(token, begin.ceremony, credentialJson, finishName, Pinned(origin)).unwrapRaw()
             refresh()
         }
     }

@@ -167,7 +167,7 @@
     <string name="auth_error_suspended_body">आपन खाता निलंबित कर दिहल गइल बा। अगर आपके लागे कि ई गलती बा त सर्वर प्रशासक से संपर्क करीं।</string>
     <string name="auth_error_signup_disabled_title">साइन-अप बंद बा</string>
     <string name="auth_error_signup_disabled_body">ई सर्वर अभी नया पंजीकरण स्वीकार ना कर रहल बा।</string>
-    <string name="auth_error_other_server">ई खाता कवनो दोसर सर्वर के बा।</string>
+    <string name="auth_error_other_server">ई खाता पहिले से %1$s पर साइन इन बा। इहाँ साइन इन करे खातिर ऊ खाता हटाईं।</string>
     <string name="bootstrap_welcome_back">फिर से स्वागत बा</string>
     <string name="bootstrap_continue_as">%1$s के रूप में जारी राखीं</string>
     <string name="bootstrap_sign_in_differently">अलग तरीका से साइन इन करीं</string>

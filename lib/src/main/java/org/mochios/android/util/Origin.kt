@@ -7,6 +7,7 @@ package org.mochios.android.util
 
 import okhttp3.HttpUrl
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
+import retrofit2.Response
 
 /**
  * True when [url] is the origin named by [serverUrl]. Compares scheme, host and
@@ -44,6 +45,20 @@ fun serverOrigin(address: String): String? {
 /**
  * Cache key for [url]'s origin - scheme, host and effective port, matching
  * [isServerOrigin]. A host-only key shares one bucket between http and https,
- * so a cookie set by one is replayed to the other.
+ * so a cookie set by one is replayed to the other. An IPv6 host is bracketed,
+ * as an address writes it, so the origin reads back as the same server
+ * ([isServerOrigin], [sameServer]): unbracketed, it parses as no address, and
+ * a passkey ceremony's finish, held to it ([org.mochios.android.api.Pinned]),
+ * would never be sent.
  */
-internal fun originOf(url: HttpUrl): String = "${url.scheme}://${url.host}:${url.port}"
+internal fun originOf(url: HttpUrl): String {
+    val host = if (':' in url.host) "[${url.host}]" else url.host
+    return "${url.scheme}://$host:${url.port}"
+}
+
+/**
+ * The origin of the server that answered [response]: where its request was
+ * sent once every interceptor had retargeted it, not the server held when it
+ * was asked for, nor the one held now.
+ */
+fun originOf(response: Response<*>): String = originOf(response.raw().request.url)

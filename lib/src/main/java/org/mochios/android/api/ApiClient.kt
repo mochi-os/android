@@ -83,7 +83,19 @@ internal fun retargetToServer(url: HttpUrl, serverUrl: String): HttpUrl {
 internal fun serverInterceptor(server: () -> String): Interceptor = Interceptor { chain ->
     val request = chain.request()
     val target = retargetToServer(request.url, server())
+    request.tag(Pinned::class.java)?.let { pinned -> if (!isServerOrigin(target, pinned.origin)) throw Pinned.Refused() }
     chain.proceed(if (target == request.url) request else request.newBuilder().url(target).build())
+}
+
+/**
+ * A request's tag naming the one server it may be sent to: [serverInterceptor]
+ * refuses it, rather than retarget it, once another server is held. For the
+ * finish of a ceremony one server began, such as a passkey's, whose answer
+ * that server alone may be sent. A call passes it as a Retrofit `@Tag`.
+ */
+class Pinned(val origin: String) {
+    /** A pinned request refused, unsent, as another server is held. */
+    class Refused : IOException("Another server was chosen; the request was not sent")
 }
 
 /** The error code core's own 401 answers carry. */

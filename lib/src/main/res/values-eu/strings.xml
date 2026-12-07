@@ -175,7 +175,7 @@
     <string name="auth_error_suspended_body">Zure kontua bertan behera utzi da. Jarri harremanetan zerbitzariaren administratzailearekin akatsa dela uste baduzu.</string>
     <string name="auth_error_signup_disabled_title">Erregistroa desgaituta</string>
     <string name="auth_error_signup_disabled_body">Zerbitzari hau ez du onartzen erregistro berririk une honetan.</string>
-    <string name="auth_error_other_server">Kontu hau beste zerbitzari batena da.</string>
+    <string name="auth_error_other_server">Kontu honek saioa hasita du dagoeneko %1$s zerbitzarian. Kendu kontu hori hemen saioa hasteko.</string>
     <string name="bootstrap_welcome_back">Ongi etorri berriz</string>
     <string name="bootstrap_continue_as">Jarraitu %1$s gisa</string>
     <string name="bootstrap_sign_in_differently">Hasi saioa beste modu batera</string>

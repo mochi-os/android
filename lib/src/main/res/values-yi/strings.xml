@@ -171,7 +171,7 @@
     <string name="auth_error_suspended_body">אײַער חשבון איז סוספּענדירט. רעדט אױף מיטן סערװער־אַדמיניסטראַטאָר אױב איר מײנט אַז דאָס איז אַ טעות.</string>
     <string name="auth_error_signup_disabled_title">פֿאַרשרײַבן אױסגעשלאָסן</string>
     <string name="auth_error_signup_disabled_body">דער סערװער נעמט איצט ניט אָן קײן נײַע פֿאַרשרײַבונגען.</string>
-    <string name="auth_error_other_server">די קאָנטע געהערט צו אַן אַנדער סערװער.</string>
+    <string name="auth_error_other_server">די קאָנטע איז שוין אַרײַנגעגאַנגען אויף %1$s. נעמט אַראָפּ יענע קאָנטע כּדי אַרײַנצוגײן דאָ.</string>
     <string name="bootstrap_welcome_back">ברוך הבא צוריק</string>
     <string name="bootstrap_continue_as">המשך װי %1$s</string>
     <string name="bootstrap_sign_in_differently">אַרײַנגײן אױף אַן אַנדער אופֿן</string>

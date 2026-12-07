@@ -90,7 +90,7 @@ object MochiAccount {
         if (identity.isBlank()) return false
         val am = AccountManager.get(context)
         val existing = find(am, identity)
-        if (existing != null && elsewhere(am, existing, server)) return false
+        if (existing != null && elsewhere(am, existing, server) != null) return false
         // Kept before the account is written: adding it tells every listener,
         // and the push service reads the session as it hears.
         keep(context, identity, session)
@@ -118,22 +118,23 @@ object MochiAccount {
     }
 
     /**
-     * Whether the phone holds [identity] for a server other than [server]:
-     * the same identity answered by two servers is one server's account,
-     * claimed by the other.
+     * The server the phone holds [identity] for, when that is another than
+     * [server]: the same identity answered by two servers is one server's
+     * account, claimed by the other. Null when the phone holds it for
+     * [server], or not at all.
      */
-    fun elsewhere(context: Context, identity: String, server: String): Boolean =
+    fun elsewhere(context: Context, identity: String, server: String): String? =
         try {
             val am = AccountManager.get(context)
-            find(am, identity)?.let { account -> elsewhere(am, account, server) } == true
+            find(am, identity)?.let { account -> elsewhere(am, account, server) }
         } catch (_: SecurityException) {
-            false
+            null
         }
 
-    /** Whether [account] signs in to a server other than [server]; one with none recorded, which is never listed, signs in nowhere. */
-    private fun elsewhere(am: AccountManager, account: Account, server: String): Boolean {
-        val held = am.getUserData(account, USER_DATA_SERVER) ?: return false
-        return !sameServer(held, server)
+    /** The server [account] signs in to, when it is another than [server]; one with none recorded, which is never listed, signs in nowhere. */
+    private fun elsewhere(am: AccountManager, account: Account, server: String): String? {
+        val held = am.getUserData(account, USER_DATA_SERVER) ?: return null
+        return held.takeUnless { sameServer(held, server) }
     }
 
     /**

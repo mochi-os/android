@@ -171,7 +171,7 @@
     <string name="auth_error_suspended_body">Il-kont tiegħek ġie sospiż. Ikkuntattja lill-amministratur tas-server jekk taħseb li dan huwa żball.</string>
     <string name="auth_error_signup_disabled_title">Reġistrazzjoni diżattivata</string>
     <string name="auth_error_signup_disabled_body">Bħalissa dan is-server mhux qed jaċċetta reġistrazzjonijiet ġodda.</string>
-    <string name="auth_error_other_server">Dan il-kont jappartjeni lil server ieħor.</string>
+    <string name="auth_error_other_server">Dan il-kont diġà dieħel f\'%1$s. Neħħi dak il-kont biex tidħol hawn.</string>
     <string name="bootstrap_welcome_back">Merħba lura</string>
     <string name="bootstrap_continue_as">Kompli bħala %1$s</string>
     <string name="bootstrap_sign_in_differently">Idħol b\'mod differenti</string>

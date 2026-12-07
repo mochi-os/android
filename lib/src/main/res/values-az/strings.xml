@@ -168,7 +168,7 @@
     <string name="auth_error_suspended_body">Hesabınız dayandırılıb. Bunun səhv olduğunu düşünürsünüzsə, server administratoru ilə əlaqə saxlayın.</string>
     <string name="auth_error_signup_disabled_title">Qeydiyyat söndürülüb</string>
     <string name="auth_error_signup_disabled_body">Bu server hazırda yeni qeydiyyatları qəbul etmir.</string>
-    <string name="auth_error_other_server">Bu hesab başqa serverə aiddir.</string>
+    <string name="auth_error_other_server">Bu hesabla artıq %1$s serverində daxil olunub. Burada daxil olmaq üçün həmin hesabı silin.</string>
     <string name="bootstrap_welcome_back">Xoş gəldiniz</string>
     <string name="bootstrap_continue_as">%1$s kimi davam et</string>
     <string name="bootstrap_sign_in_differently">Başqa cür daxil ol</string>

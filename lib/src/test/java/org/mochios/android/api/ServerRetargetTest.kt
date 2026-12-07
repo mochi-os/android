@@ -7,13 +7,19 @@ package org.mochios.android.api
 
 import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.OkHttpClient
+import okhttp3.Protocol
+import okhttp3.Request
+import okhttp3.Response
+import okhttp3.ResponseBody.Companion.toResponseBody
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
+import org.mochios.android.util.originOf
 import retrofit2.Retrofit
 import retrofit2.http.GET
 
@@ -128,6 +134,40 @@ class ServerRetargetTest {
 
         assertEquals("reproduces the bug: A still gets it", 1, serverA.requestCount)
         assertNotEquals("B never hears about the change", 1, serverB.requestCount)
+    }
+
+    // A passkey ceremony's finish is pinned to the origin that answered its
+    // options: one an IPv6 server answered was refused unsent, as its origin
+    // parsed as no server.
+    @Test
+    fun `a request pinned to an IPv6 server is sent there and refused once another is held`() {
+        var current = "http://[::1]:8080"
+        val sent = mutableListOf<String>()
+        // Answered here rather than over the network: what is asked is
+        // whether the pinned request leaves the phone.
+        val client = OkHttpClient.Builder()
+            .addInterceptor(serverInterceptor { current })
+            .addInterceptor { chain ->
+                sent += chain.request().url.toString()
+                Response.Builder()
+                    .request(chain.request())
+                    .protocol(Protocol.HTTP_1_1)
+                    .code(200)
+                    .message("OK")
+                    .body("{}".toResponseBody())
+                    .build()
+            }
+            .build()
+        val pinned = Pinned(originOf("http://[::1]:8080/_/auth/passkey/begin".toHttpUrl()))
+        fun finish() = client.newCall(
+            Request.Builder().url("https://mochi-os.org/_/auth/passkey/finish").tag(Pinned::class.java, pinned).build()
+        ).execute().close()
+
+        finish()
+        assertEquals("THE POINT: sent to the server that began it", listOf("http://[::1]:8080/_/auth/passkey/finish"), sent.toList())
+        current = "http://[::1]:8081"
+        assertTrue("refused once another is held", runCatching { finish() }.exceptionOrNull() is Pinned.Refused)
+        assertEquals("and not sent", 1, sent.size)
     }
 
     private fun <T> runBlocking(block: suspend () -> T): T =

@@ -169,7 +169,7 @@
     <string name="auth_error_suspended_body">Ditt konto har stängts av. Kontakta serveradministratören om du tror att detta är ett misstag.</string>
     <string name="auth_error_signup_disabled_title">Registrering inaktiverad</string>
     <string name="auth_error_signup_disabled_body">Den här servern tar inte emot nya registreringar just nu.</string>
-    <string name="auth_error_other_server">Det här kontot tillhör en annan server.</string>
+    <string name="auth_error_other_server">Det här kontot är redan inloggat på %1$s. Ta bort det kontot för att logga in här.</string>
     <string name="bootstrap_welcome_back">Välkommen tillbaka</string>
     <string name="bootstrap_continue_as">Fortsätt som %1$s</string>
     <string name="bootstrap_sign_in_differently">Logga in på annat sätt</string>

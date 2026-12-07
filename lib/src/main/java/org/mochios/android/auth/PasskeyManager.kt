@@ -23,6 +23,9 @@ import javax.inject.Inject
 import javax.inject.Singleton
 import org.mochios.android.R
 import org.mochios.android.api.MochiError
+import org.mochios.android.api.Pinned
+import org.mochios.android.util.originOf
+import org.mochios.android.util.sameServer
 
 /**
  * The site a server's passkeys belong to, as the server names it: the host of
@@ -54,26 +57,77 @@ data class PasskeyCredentialResult(
 )
 
 /**
- * Each ceremony is judged by the site of `server`, the server its options came
- * from, which the caller reads ([server]) before asking for them: read when
- * the check runs, the server held may be another, the account having been
- * switched in between.
+ * Each ceremony is judged by the site of `origin`, the server that answered
+ * its options, as the answer itself names it ([originOf]): not the server
+ * held when they were asked for, since another chosen before the request went
+ * out has it sent there and answered from there, nor the one held when the
+ * check runs. The caller sends the ceremony's finish to that origin or to none
+ * ([org.mochios.android.api.Pinned]).
+ *
+ * [prompts] asks the user for the passkey: the device's Credential Manager,
+ * or, in a test, one that answers.
  */
 @Singleton
-class PasskeyManager @Inject constructor(
-    @param:ApplicationContext private val context: Context,
+class PasskeyManager(
     private val sessionManager: SessionManager,
+    private val prompts: Prompts,
 ) {
-    private val credentialManager = CredentialManager.create(context)
+    @Inject constructor(
+        @ApplicationContext context: Context,
+        sessionManager: SessionManager,
+    ) : this(sessionManager, Credentials(context))
 
-    /** The server held now: capture this before asking for a ceremony's options. */
-    fun server(): String = sessionManager.server.value
+    /**
+     * The passkey prompts, as JSON in and out: [create] answers a
+     * registration's options with its registrationResponseJson, [get] a
+     * sign-in's with its authenticationResponseJson.
+     */
+    interface Prompts {
+        suspend fun create(options: String): String
 
-    /** Refuse a ceremony that names any site but [server]'s own. */
-    private fun requireSite(named: JsonElement?, server: String) {
-        if (!passkeySiteMatches(named, server)) {
+        suspend fun get(options: String): String
+    }
+
+    /** [Prompts] put to the device's Credential Manager. */
+    private class Credentials(private val context: Context) : Prompts {
+        private val manager = CredentialManager.create(context)
+
+        override suspend fun create(options: String): String {
+            val response: CreateCredentialResponse = manager.createCredential(
+                context = context,
+                request = CreatePublicKeyCredentialRequest(requestJson = options),
+            )
+            if (response !is CreatePublicKeyCredentialResponse) {
+                throw IllegalStateException("Unexpected create-credential response: ${response.type}")
+            }
+            return response.registrationResponseJson
+        }
+
+        override suspend fun get(options: String): String {
+            val option = GetPublicKeyCredentialOption(requestJson = options)
+            val response: GetCredentialResponse = manager.getCredential(
+                context = context,
+                request = GetCredentialRequest(credentialOptions = listOf(option)),
+            )
+            val credential = response.credential
+            if (credential !is PublicKeyCredential) {
+                throw IllegalStateException("Expected PublicKeyCredential but got ${credential.type}")
+            }
+            return credential.authenticationResponseJson
+        }
+    }
+
+    /**
+     * Refuse a ceremony that names any site but [origin]'s own, [origin]
+     * being the server that answered its options; and one whose server is no
+     * longer the one held, before the user is asked for a passkey whose answer
+     * would not be sent.
+     */
+    private fun admit(named: JsonElement?, origin: String) {
+        if (!passkeySiteMatches(named, origin)) {
             throw MochiError.Local(R.string.error_passkey_site)
         }
+        if (!sameServer(origin, sessionManager.server.value)) throw Pinned.Refused()
     }
 
     /**
@@ -81,52 +135,29 @@ class PasskeyManager @Inject constructor(
      * options JSON and returns the registrationResponseJson to post as
      * `credential` to `passkey/register/finish`.
      */
-    suspend fun register(options: JsonObject, server: String): String {
-        requireSite(options.get("rp")?.takeIf { it.isJsonObject }?.asJsonObject?.get("id"), server)
-        val request = CreatePublicKeyCredentialRequest(requestJson = options.toString())
-        val response: CreateCredentialResponse = credentialManager.createCredential(
-            context = context,
-            request = request,
-        )
-        if (response !is CreatePublicKeyCredentialResponse) {
-            throw IllegalStateException("Unexpected create-credential response: ${response.type}")
-        }
-        return response.registrationResponseJson
+    suspend fun register(options: JsonObject, origin: String): String {
+        admit(options.get("rp")?.takeIf { it.isJsonObject }?.asJsonObject?.get("id"), origin)
+        return prompts.create(options.toString())
     }
 
-    suspend fun authenticate(options: JsonObject, server: String): PasskeyCredentialResult {
-        return extractCredential(getCredential(options, server))
+    suspend fun authenticate(options: JsonObject, origin: String): PasskeyCredentialResult {
+        return extractCredential(getCredential(options, origin))
     }
 
     /**
      * WebAuthn assertion ceremony; returns the authenticationResponseJson that
      * step-up `passkey/verify/finish` takes as `assertion`.
      */
-    suspend fun authenticateRaw(options: JsonObject, server: String): String {
-        val response = getCredential(options, server)
-        val credential = response.credential
-        if (credential !is PublicKeyCredential) {
-            throw IllegalStateException("Expected PublicKeyCredential but got ${credential.type}")
-        }
-        return credential.authenticationResponseJson
+    suspend fun authenticateRaw(options: JsonObject, origin: String): String = getCredential(options, origin)
+
+    /** The authenticationResponseJson for the sign-in [options], once they are admitted. */
+    private suspend fun getCredential(options: JsonObject, origin: String): String {
+        admit(options.get("rpId"), origin)
+        return prompts.get(options.toString())
     }
 
-    private suspend fun getCredential(options: JsonObject, server: String): GetCredentialResponse {
-        requireSite(options.get("rpId"), server)
-        val publicKeyOption = GetPublicKeyCredentialOption(requestJson = options.toString())
-        val request = GetCredentialRequest(credentialOptions = listOf(publicKeyOption))
-        return credentialManager.getCredential(context = context, request = request)
-    }
-
-    private fun extractCredential(response: GetCredentialResponse): PasskeyCredentialResult {
-        val credential = response.credential
-        if (credential !is PublicKeyCredential) {
-            throw IllegalStateException("Expected PublicKeyCredential but got ${credential.type}")
-        }
-
-        val responseJson = com.google.gson.JsonParser.parseString(
-            credential.authenticationResponseJson
-        ).asJsonObject
+    private fun extractCredential(answer: String): PasskeyCredentialResult {
+        val responseJson = com.google.gson.JsonParser.parseString(answer).asJsonObject
 
         val id = responseJson.get("id").asString
         val rawId = responseJson.get("rawId").asString

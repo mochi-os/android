@@ -33,11 +33,10 @@ import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicBoolean
 
 /**
- * Sign-out retires the UnifiedPush registration made for the signed-in
- * identity, which is the instance PushTransport registered - not the package
- * name, which was never registered, so the distributor kept a row for every
- * identity ever signed in. It drops the server's push account for the
- * identity first.
+ * Sign-out drops the server's push account for the signed-in identity before
+ * it retires the UnifiedPush registration made for it, which is the instance
+ * PushTransport registered; which instance is retired is the sign-out's, and
+ * its tests are [org.mochios.android.ui.AccountSwitchTest]'s.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
@@ -50,23 +49,6 @@ class UnregisterTest {
         FakeKeystore.install()
         sessions = SessionManager(context)
         runBlocking { sessions.clearAll() }
-    }
-
-    @Test
-    fun `sign-out unregisters the bound identity`() {
-        val retired = mutableListOf<String>()
-        runBlocking {
-            sessions.setBoundAccount("i1")
-            MochiPushClient.unregisterBound(context, sessions) { instance -> retired += instance }
-        }
-        assertEquals(listOf("i1"), retired)
-    }
-
-    @Test
-    fun `with no identity bound nothing is unregistered`() {
-        val retired = mutableListOf<String>()
-        runBlocking { MochiPushClient.unregisterBound(context, sessions) { instance -> retired += instance } }
-        assertEquals(emptyList<String>(), retired)
     }
 
     // Swallowed with the failures, a cancellation let the sign-out around it

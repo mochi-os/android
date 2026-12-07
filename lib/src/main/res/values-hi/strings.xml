@@ -169,7 +169,7 @@
     <string name="auth_error_suspended_body">आपका खाता निलंबित कर दिया गया है। यदि आपको लगता है कि यह एक गलती है तो सर्वर व्यवस्थापक से संपर्क करें।</string>
     <string name="auth_error_signup_disabled_title">साइन-अप अक्षम है</string>
     <string name="auth_error_signup_disabled_body">यह सर्वर अभी नए पंजीकरण स्वीकार नहीं कर रहा है।</string>
-    <string name="auth_error_other_server">यह अकाउंट किसी दूसरे सर्वर का है।</string>
+    <string name="auth_error_other_server">यह अकाउंट पहले से ही %1$s पर साइन इन है। यहाँ साइन इन करने के लिए उस अकाउंट को हटाएँ।</string>
     <string name="bootstrap_welcome_back">वापसी पर स्वागत है</string>
     <string name="bootstrap_continue_as">%1$s के रूप में जारी रखें</string>
     <string name="bootstrap_sign_in_differently">अलग तरीके से साइन इन करें</string>

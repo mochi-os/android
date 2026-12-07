@@ -44,6 +44,7 @@ import kotlinx.coroutines.withTimeout
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.async
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.delay
@@ -68,7 +69,10 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import java.io.File
+import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicReference
+import kotlin.coroutines.CoroutineContext
+import kotlin.coroutines.EmptyCoroutineContext
 
 /**
  * An avatar on the first screen of a cold start, through the image loader as
@@ -119,7 +123,11 @@ class HeldImageTest {
         Reader.hold.set(null)
     }
 
-    /** Decodes the bytes as text, closing them as a decoder does: an open source holds its cache entry. */
+    /**
+     * Decodes the bytes as text, closing them as a decoder does: an open
+     * source holds its cache entry. A web page fails, as it does an image
+     * decoder.
+     */
     private object Reader : Decoder.Factory {
         /** The next decode to hold once it has read its bytes, until let through; none if null. */
         val hold = AtomicReference<Hold?>(null)
@@ -128,6 +136,7 @@ class HeldImageTest {
             object : Decoder {
                 override suspend fun decode(): DecodeResult {
                     val text = result.source.use { it.source().readUtf8() }
+                    check(!text.startsWith("<html")) { "A web page is no image" }
                     hold.getAndSet(null)?.let { held ->
                         held.reached.complete(Unit)
                         held.gate.await()
@@ -346,6 +355,85 @@ class HeldImageTest {
         assertTrue("asked again by the next view", RevalidatingCacheStrategy.overdue(address))
     }
 
+    /**
+     * The avatar drawn from memory, past its lifetime, its copy gone from
+     * disk: the view's load asking the server has no copy to name, and asks
+     * unmarked, as after a refused or empty copy, so no failing server's
+     * stand-in covers what it is answered. The view, its asking load due.
+     */
+    private fun unheld(): HeldImage {
+        seed()
+        assertEquals("first", drawn(step(held()).first))
+        loader.diskCache!!.remove(address)
+        offset = 400_000
+        val next = held()
+        val (fromMemory, _) = step(next)
+        assertEquals(DataSource.MEMORY_CACHE, (fromMemory as SuccessResult).dataSource)
+        assertTrue(next.asking)
+        return next
+    }
+
+    /** Whether the next view draws the first image from memory. */
+    private fun remembered(): Boolean {
+        val (result, _) = step(held())
+        return result is SuccessResult && result.dataSource == DataSource.MEMORY_CACHE && drawn(result) == "first"
+    }
+
+    // The phone losing its network as a new image came.
+    @Test
+    fun `an answer that breaks off does not supersede the image memory holds`() {
+        val next = unheld()
+        answers += answer("second, longer than the first", "\"b\"").setSocketPolicy(okhttp3.mockwebserver.SocketPolicy.DISCONNECT_DURING_RESPONSE_BODY)
+        val (result, told) = step(next)
+        assertTrue(result is ErrorResult)
+        assertEquals("asked without the copy's validators", "-", seen.last())
+        assertTrue(told is AsyncImagePainter.State.Success)
+        assertTrue("THE POINT: memory's image is found still", remembered())
+    }
+
+    // A network's sign-in portal answers every address with its page.
+    @Test
+    fun `a web page answered for an image does not supersede the image memory holds`() {
+        val next = unheld()
+        answers += MockResponse().setBody("<html>Sign in</html>").addHeader("Content-Type", "text/html; charset=utf-8")
+        val (result, told) = step(next)
+        assertTrue("no image", result is ErrorResult)
+        assertTrue(told is AsyncImagePainter.State.Success)
+        assertTrue("THE POINT: memory's image is found still", remembered())
+    }
+
+    // A server answering an image with no bytes at all.
+    @Test
+    fun `an answer with no bytes does not supersede the image memory holds`() {
+        val next = unheld()
+        answers += answer("", "\"b\"")
+        answers += answer("", "\"b\"")
+        val (result, told) = step(next)
+        assertTrue(result is ErrorResult)
+        assertEquals("asked once more once the empty copy was removed", 3, seen.size)
+        assertTrue(told is AsyncImagePainter.State.Success)
+        assertTrue("THE POINT: memory's image is found still", remembered())
+    }
+
+    @Test
+    fun `an answer stored for an image memory holds supersedes it`() {
+        val next = unheld()
+        val hold = Hold()
+        Reader.hold.set(hold)
+        answers += answer("second", "\"b\"")
+        bounded {
+            val decoding = async { loader.execute(next.request()) }
+            withTimeout(WAIT) { hold.reached.await() }
+            // The answer gave the copy a lifetime from now.
+            offset = 0
+            val (result, _) = advance(held())
+            assertEquals("THE POINT: the answer, not the image memory holds", "second", drawn(result))
+            assertEquals(DataSource.DISK, (result as SuccessResult).dataSource)
+            hold.gate.complete(Unit)
+            assertEquals("second", drawn(decoding.await()))
+        }
+    }
+
     @Test
     fun `a copy drawn from memory with none on disk goes when its server refuses it`() {
         seed()
@@ -460,9 +548,9 @@ class HeldImageTest {
      * The same avatar in two views, past its lifetime: one view's held copy
      * is still decoding as the other's load is answered with a new image. The
      * late view is told of its image if [settled], and otherwise was closed
-     * before its image could be drawn.
+     * before its image could be drawn. Its load begins [on] the context given.
      */
-    private fun decodedLate(settled: Boolean) {
+    private fun decodedLate(settled: Boolean, on: CoroutineContext = EmptyCoroutineContext) {
         seed()
         offset = 400_000
         val late = held()
@@ -471,7 +559,7 @@ class HeldImageTest {
         Reader.hold.set(hold)
         answers += answer("second", "\"b\"")
         bounded {
-            val decoding = async { loader.execute(late.request()) }
+            val decoding = async(on) { loader.execute(late.request()) }
             withTimeout(WAIT) { hold.reached.await() }
             assertEquals("first", drawn(advance(other).first))
             assertTrue(other.asking)
@@ -504,6 +592,17 @@ class HeldImageTest {
         assertEquals("THE POINT: the next view draws the answer", "second", drawn(result))
         assertEquals("from memory, where the answer was kept", DataSource.MEMORY_CACHE, (result as SuccessResult).dataSource)
         assertFalse(next.asking)
+    }
+
+    // As the app runs a load: begun on the main thread, its image written to
+    // memory on the thread its fetch and decode ran on.
+    @Test
+    fun `a held copy decoded late whose load began on another thread does not stand in for the answer in memory`() {
+        Executors.newSingleThreadExecutor().asCoroutineDispatcher().use { main -> decodedLate(settled = false, on = main) }
+        val next = held()
+        val (result, _) = step(next)
+        assertEquals("THE POINT: the next view draws the answer", "second", drawn(result))
+        assertEquals("from memory, where the answer was kept", DataSource.MEMORY_CACHE, (result as SuccessResult).dataSource)
     }
 
     // The same avatar in two views, past its lifetime, both asking its
@@ -593,10 +692,40 @@ class HeldImageTest {
     // noted for it are no longer kept.
     @Test
     fun `an image whose copy's answers are no longer kept is found in memory`() {
+        val copy = "a copy shown all day"
         val cache = MemoryCache.Builder().maxSizeBytes(1L shl 20).build()
         val key = MemoryCache.Key(address)
-        cache[key] = MemoryCache.Value(Text("first"), mapOf(VERSION to Version("a copy no answer is kept for", 1)))
-        assertNotNull("THE POINT", Latest(cache)[key])
+        cache[key] = MemoryCache.Value(Text("first"), mapOf(VERSION to Version(copy, answered(copy))))
+        val latest = Latest(cache)
+        assertNotNull(latest[key])
+        forget(copy)
+        assertNotNull("THE POINT", latest[key])
+    }
+
+    // A profile's avatar left drawn by a screen on the back stack, which
+    // keeps it among the images memory holds weakly, after its copy was
+    // answered with a new image and thousands of others were loaded.
+    @Test
+    fun `an image superseded in memory is let go of, so not found once its copy's answers are no longer kept`() {
+        val copy = "a copy answered since its image was kept"
+        val image = Text("first")
+        val cache = MemoryCache.Builder().strongReferencesEnabled(false).build()
+        val key = MemoryCache.Key(address)
+        cache[key] = MemoryCache.Value(image, mapOf(VERSION to Version(copy, answered(copy))))
+        val latest = Latest(cache)
+        assertNotNull(latest[key])
+        answered(copy)
+        assertNull("passed over", latest[key])
+        forget(copy)
+        assertNull("THE POINT: let go of", latest[key])
+        // Drawn by the screen all along.
+        java.lang.ref.Reference.reachabilityFence(image)
+    }
+
+    /** Answers noted for so many other copies that [copy]'s are no longer kept. */
+    private fun forget(copy: String) {
+        repeat(RevalidatingCacheStrategy.KEPT) { index -> answered("$copy, then another $index") }
+        assertEquals("no answer is kept for it", 0L, Load().apply { read(copy) }.version!!.number)
     }
 
     // A profile's large avatar opened from a list whose small one is being

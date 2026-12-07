@@ -170,7 +170,7 @@
     <string name="auth_error_suspended_body">Vaš je račun suspendiran. Obratite se administratoru poslužitelja ako mislite da je riječ o pogrešci.</string>
     <string name="auth_error_signup_disabled_title">Registracija je onemogućena</string>
     <string name="auth_error_signup_disabled_body">Ovaj poslužitelj trenutačno ne prihvaća nove registracije.</string>
-    <string name="auth_error_other_server">Ovaj račun pripada drugom poslužitelju.</string>
+    <string name="auth_error_other_server">Ovaj račun već je prijavljen na %1$s. Uklonite taj račun kako biste se prijavili ovdje.</string>
     <string name="bootstrap_welcome_back">Dobro došli natrag</string>
     <string name="bootstrap_continue_as">Nastavi kao %1$s</string>
     <string name="bootstrap_sign_in_differently">Prijavi se na drugi način</string>

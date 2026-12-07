@@ -171,7 +171,7 @@
     <string name="auth_error_suspended_body">Тіркелгіңіз тоқтатылды. Бұл қате деп ойласаңыз, сервер әкімшісіне хабарласыңыз.</string>
     <string name="auth_error_signup_disabled_title">Тіркелу өшірілген</string>
     <string name="auth_error_signup_disabled_body">Бұл сервер қазір жаңа тіркелулерді қабылдамайды.</string>
-    <string name="auth_error_other_server">Бұл есептік жазба басқа серверге тиесілі.</string>
+    <string name="auth_error_other_server">Бұл есептік жазбамен %1$s серверінде кіру орындалған. Мұнда кіру үшін сол есептік жазбаны жойыңыз.</string>
     <string name="bootstrap_welcome_back">Қайта қош келдіңіз</string>
     <string name="bootstrap_continue_as">%1$s ретінде жалғастыру</string>
     <string name="bootstrap_sign_in_differently">Басқаша кіру</string>

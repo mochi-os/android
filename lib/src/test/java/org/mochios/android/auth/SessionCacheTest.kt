@@ -32,6 +32,7 @@ import okhttp3.mockwebserver.RecordedRequest
 import okio.Path.Companion.toOkioPath
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
@@ -209,11 +210,11 @@ class SessionCacheTest {
     // token the server minted for either account.
     @Test
     fun `a token minted under a session since replaced is not kept`() {
-        val before = session.generation
+        val before = runBlocking { session.moment() }
         runBlocking { session.saveSession("s1", "alice", origin()) }
         assertEquals(false, runBlocking { session.keepToken("feeds", "token-s0", before) })
         assertNull("THE POINT", runBlocking { session.getToken("feeds") })
-        val held = session.generation
+        val held = runBlocking { session.moment() }
         assertEquals(true, runBlocking { session.keepToken("feeds", "token-s1", held) })
         assertEquals("token-s1", runBlocking { session.getToken("feeds") })
         // Switched away and back: the session reads as it did, and the
@@ -224,6 +225,94 @@ class SessionCacheTest {
         }
         assertEquals("THE POINT: not the same session", false, runBlocking { session.keepToken("feeds", "token-either", held) })
         assertNull(runBlocking { session.getToken("feeds") })
+    }
+
+    /**
+     * Runs [change] on a dispatcher that runs what is dispatched to it only
+     * when asked, until [landed] says its edit of the store has been written:
+     * what follows the write is queued only once the write has landed, and is
+     * left queued. Returns what lets the rest run. With [cancel], the change's
+     * caller is cancelled there, as one waiting on the write would be.
+     */
+    private fun midway(change: suspend () -> Unit, cancel: Boolean = false, landed: () -> Boolean): () -> Unit {
+        val queue = ConcurrentLinkedQueue<Runnable>()
+        val paused = object : CoroutineDispatcher() {
+            override fun dispatch(context: CoroutineContext, block: Runnable) {
+                queue.add(block)
+            }
+        }
+        val job = CoroutineScope(paused).launch { change() }
+        val deadline = System.currentTimeMillis() + 5_000
+        while (!landed()) {
+            check(System.currentTimeMillis() < deadline) { "the change never wrote" }
+            if (queue.peek() != null && !landed()) queue.poll()!!.run() else Thread.sleep(1)
+        }
+        if (cancel) job.cancel()
+        return {
+            val finish = System.currentTimeMillis() + 15_000
+            while (!job.isCompleted) {
+                check(System.currentTimeMillis() < finish) { "the change never finished" }
+                queue.poll()?.run() ?: Thread.sleep(1)
+            }
+        }
+    }
+
+    // The generation moved on inside the store's edit, which goes on handing
+    // out the session before until its write lands: a mint sent with that
+    // session in between, read under the generation after, was kept as the
+    // next account's.
+    @Test
+    fun `a token minted under the session before is not kept as the next one's is written`() {
+        fun race(change: suspend () -> Unit, after: String?) {
+            val before = runBlocking { session.moment() }
+            val rest = midway(change) { runBlocking { session.currentToken.first() } == after }
+            try {
+                assertEquals("THE POINT: the generation waits for the write", before.generation, session.generation)
+                assertEquals("THE POINT: kept for neither", false, runBlocking { session.keepToken("feeds", "token-before", before) })
+            } finally {
+                rest()
+            }
+            assertNotEquals("moved once written", before.generation, session.generation)
+            assertNull(runBlocking { session.getToken("feeds") })
+        }
+        race({ session.saveSession("second", "bob", origin()) }, "second")
+        race({ session.setServerUrl("https://elsewhere.example") }, null)
+    }
+
+    // The store can take an edit and still hand a caller cancelled as it
+    // waited the cancellation: the session was replaced in the store, but the
+    // generation stayed, and the account went unnamed.
+    @Test
+    fun `a session change whose caller is cancelled as it is written still moves the generation`() {
+        fun race(change: suspend () -> Unit, after: String?) {
+            val before = session.generation
+            val rest = midway(change, cancel = true) { runBlocking { session.currentToken.first() } == after }
+            rest()
+            assertNotEquals("THE POINT: the generation moved", before, session.generation)
+        }
+        race({ session.saveSession("second", "bob", origin()) }, "second")
+        assertEquals("THE POINT: and the account is named", account("bob"), session.account.value)
+        race({ session.setServerUrl("https://elsewhere.example") }, null)
+        assertEquals("THE POINT: and the server held", "https://elsewhere.example", session.server.value)
+        assertNull(session.account.value)
+    }
+
+    // A moment is kept with what was asked under it, the asset tokens and the
+    // identity read, which signing out does not empty: it held the session
+    // cookie itself.
+    @Test
+    fun `a moment holds no session`() {
+        val cookie = "plain-session-cookie"
+        runBlocking { session.saveSession(cookie, "alice", origin()) }
+        val moment = runBlocking { session.moment() }
+        for (field in SessionManager.Moment::class.java.declaredFields) {
+            field.isAccessible = true
+            assertFalse("THE POINT: ${field.name}", field.get(moment).toString().contains(cookie))
+        }
+        assertFalse(moment.toString().contains(cookie))
+        assertTrue("it stands for the session", runBlocking { session.current(moment) })
+        runBlocking { session.saveSession("other", "alice", origin()) }
+        assertFalse("and for no other", runBlocking { session.current(moment) })
     }
 
     // The sign-in went out, and another account on the same server was taken

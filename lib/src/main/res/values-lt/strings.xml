@@ -169,7 +169,7 @@
     <string name="auth_error_suspended_body">Jūsų paskyra sustabdyta. Susisiekite su serverio administratoriumi, jei manote, kad tai klaida.</string>
     <string name="auth_error_signup_disabled_title">Registracija išjungta</string>
     <string name="auth_error_signup_disabled_body">Šis serveris šiuo metu nepriima naujų registracijų.</string>
-    <string name="auth_error_other_server">Ši paskyra priklauso kitam serveriui.</string>
+    <string name="auth_error_other_server">Ši paskyra jau prisijungusi prie %1$s. Pašalinkite tą paskyrą, kad galėtumėte prisijungti čia.</string>
     <string name="bootstrap_welcome_back">Sveiki sugrįžę</string>
     <string name="bootstrap_continue_as">Tęsti kaip %1$s</string>
     <string name="bootstrap_sign_in_differently">Prisijungti kitaip</string>

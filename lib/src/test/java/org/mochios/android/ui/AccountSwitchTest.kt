@@ -9,10 +9,16 @@ import android.accounts.AccountManager
 import android.content.Context
 import android.os.Looper
 import androidx.lifecycle.viewModelScope
+import coil3.ImageLoader
+import coil3.SingletonImageLoader
+import coil3.memory.MemoryCache
 import com.google.gson.Gson
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import kotlin.concurrent.thread
 import kotlinx.coroutines.runBlocking
 import okhttp3.OkHttpClient
@@ -33,6 +39,7 @@ import org.mochios.android.R
 import org.mochios.android.account.MochiAccount
 import org.mochios.android.api.MochiError
 import org.mochios.android.api.serverInterceptor
+import org.mochios.android.api.userMessage
 import org.mochios.android.auth.AuthApi
 import org.mochios.android.auth.AuthRepository
 import org.mochios.android.auth.PasskeyManager
@@ -46,6 +53,11 @@ import org.mochios.android.i18n.PreferencesManager
 import org.mochios.android.notifications.NotificationsApi
 import org.mochios.android.notifications.NotificationsRepository
 import org.mochios.android.notifications.NotificationsUnreadStore
+import org.mochios.android.push.FcmKeys
+import org.mochios.android.push.FcmRegistrar
+import org.mochios.android.push.PushTransport
+import org.mochios.android.push.Registration
+import org.mochios.android.push.RegistrationStore
 import org.mochios.android.ui.auth.AuthViewModel
 import org.mochios.android.websocket.MochiWebSocket
 import org.mochios.android.websocket.SocketSession
@@ -56,8 +68,10 @@ import org.robolectric.annotation.Config
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import java.util.Base64
+import java.util.Locale
 import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicInteger
 import kotlin.random.Random
 
@@ -87,10 +101,14 @@ class AccountSwitchTest {
     @Volatile
     private var minting: ((RecordedRequest) -> MockResponse)? = null
 
+    /** How many push registrations the server was sent. */
+    private val registrations = AtomicInteger()
+
     @Before
     fun begin() {
         FakeKeystore.install()
         AppContext.set(context)
+        RegistrationStore(context).clear()
         server = MockWebServer()
         // Each session signs in its own identity; the identity read sets the
         // cookie it was sent again, as an older core did on every request.
@@ -100,6 +118,10 @@ class AccountSwitchTest {
                 val value = cookie.substringAfter("session=", "").substringBefore(';')
                 return when (request.path) {
                     "/_/token" -> minting?.invoke(request) ?: MockResponse().setBody("""{"token": "t"}""")
+                    "/notifications/-/push/register/fcm" -> {
+                        registrations.incrementAndGet()
+                        MockResponse().setBody("""{"data": {"id": "push"}}""")
+                    }
                     "/_/identity" -> {
                         sent += value
                         val identity = when (value) {
@@ -181,6 +203,34 @@ class AccountSwitchTest {
     }
 
     private fun ready(epoch: Long) = (model.stage.value as? AuthStage.Ready)?.epoch == epoch
+
+    /** This phone's FCM registration, as push makes it on the server held; what it came to. */
+    private fun register(): FcmRegistrar.Outcome = runBlocking {
+        FcmRegistrar.registerWith(
+            context,
+            OkHttpClient(),
+            base,
+            "installation",
+            token = { "t" },
+            device = { "device-0001" },
+            accepted = { },
+            keys = { FcmKeys.Public("auth", "key") },
+        )
+    }
+
+    /** A view model whose sign-out waits on the server until [answered], [asked] once it does. */
+    private fun waiting(
+        asked: CompletableDeferred<Unit>,
+        answered: CompletableDeferred<Unit>,
+        unregister: (Context, String) -> Unit = { _, _ -> },
+        teardown: suspend (Context) -> Unit = { },
+    ): AppBootstrapViewModel {
+        model.viewModelScope.cancel()
+        return AppBootstrapViewModel(session, auth, preferences, socket, store, context, unregister = unregister, teardown = teardown) {
+            asked.complete(Unit)
+            answered.await()
+        }
+    }
 
     @Test
     fun `an account whose session cannot be read is not a sign-out`() {
@@ -302,7 +352,11 @@ class AccountSwitchTest {
         until { decided() }
         settle()
         val stage = model.stage.value
-        assertEquals("THE POINT: the user is told", AuthStage.NeedsLogin(MochiError.Local(R.string.auth_error_other_server)), stage)
+        assertEquals(
+            "THE POINT: the user is told which server holds it",
+            AuthStage.NeedsLogin(MochiError.Local(R.string.auth_error_other_server, listOf("https://honest.example"))),
+            stage,
+        )
         val held = MochiAccount.byIdentity(context, "A")!!
         assertEquals("THE POINT: the account keeps its server", "https://honest.example", held.server)
         assertEquals("and its session", "honest", held.session)
@@ -314,6 +368,55 @@ class AccountSwitchTest {
         val screen = AuthViewModel(auth, session, PasskeyManager(context, session))
         screen.refuse((stage as AuthStage.NeedsLogin).failure!!)
         assertEquals(stage.failure, screen.uiState.value.error)
+        assertEquals(
+            "THE POINT: named on screen",
+            "This account is already signed in on https://honest.example. Remove that account to sign in here.",
+            screen.uiState.value.error!!.userMessage(),
+        )
+    }
+
+    // The account turned out to be another server's between the start's check
+    // and its write: the app stayed bound to it, with this server's session.
+    @Test
+    fun `an identity found held for another server as its account is written is refused`() {
+        // A's row, this server's when the start checks it.
+        MochiAccount.upsert(context, "A", "A", "", base, null, "older")
+        MochiAccount.upsert(context, "B", "B", "", base, null, "sb")
+        val garbled = "sealed:" + Base64.getEncoder().encodeToString(Random(11).nextBytes(48))
+        context.getSharedPreferences("mochi_sessions", Context.MODE_PRIVATE).edit().putString("B", garbled).commit()
+        runBlocking { session.setBoundAccount("B") }
+        settle()
+        // Once the session is bound to A, past the check, A's row names
+        // another server. Its user data changes, which tells no listener.
+        val moved = AtomicBoolean(false)
+        val watching = CoroutineScope(Dispatchers.Unconfined).launch {
+            session.account.collect { account ->
+                if (account == "A $base" && moved.compareAndSet(false, true)) {
+                    val manager = AccountManager.get(context)
+                    val row = manager.getAccountsByType(MochiAccount.TYPE).first { row -> manager.getUserData(row, "identity") == "A" }
+                    manager.setUserData(row, "server", "https://honest.example")
+                }
+            }
+        }
+        try {
+            model.start("feeds")
+            until { decided() }
+            settle()
+        } finally {
+            watching.cancel()
+        }
+        assertTrue("moved past the check", moved.get())
+        assertEquals(
+            "THE POINT: refused, naming the server",
+            AuthStage.NeedsLogin(MochiError.Local(R.string.auth_error_other_server, listOf("https://honest.example"))),
+            model.stage.value,
+        )
+        assertNull("THE POINT: its session is not kept", runBlocking { session.currentToken.first() })
+        assertNull(session.account.value)
+        assertEquals("THE POINT: nor is it bound: the binding before is put back", "B", runBlocking { session.getBoundIdentity() })
+        val held = MochiAccount.byIdentity(context, "A")!!
+        assertEquals("https://honest.example", held.server)
+        assertEquals("its row keeps its session", "older", held.session)
     }
 
     // An account written with its server's address as an older release kept
@@ -365,6 +468,40 @@ class AccountSwitchTest {
         assertNull("THE POINT: the account with it", MochiAccount.byIdentity(context, "A"))
     }
 
+    // An account signed in on the sign-in screen while a sign-out waited on
+    // the server was signed out in the other's place: its session, its row
+    // and synced data, and its push.
+    @Test
+    fun `an account signed in as another's sign-out waits on the server stays signed in`() {
+        val asked = CompletableDeferred<Unit>()
+        val answered = CompletableDeferred<Unit>()
+        val unregistered = CopyOnWriteArrayList<String>()
+        model.viewModelScope.cancel()
+        model = AppBootstrapViewModel(session, auth, preferences, socket, store, context, unregister = { _, instance -> unregistered += instance }) {
+            asked.complete(Unit)
+            answered.await()
+        }
+        model.start("feeds")
+        until { ready(1) }
+        assertNotNull(MochiAccount.byIdentity(context, "A"))
+        model.logout()
+        until { asked.isCompleted }
+        // B signs in on the screen the sign-out left up.
+        runBlocking { session.saveSession("sb", origin = base) }
+        model.onAuthSuccess()
+        until { ready(2) }
+        assertEquals("sb", MochiAccount.byIdentity(context, "B")?.session)
+        answered.complete(Unit)
+        idle { MochiAccount.byIdentity(context, "A") == null && unregistered.isNotEmpty() }
+        settle()
+        assertEquals("THE POINT: B's session stays", "sb", runBlocking { session.currentToken.first() })
+        assertEquals("and its binding", "B", runBlocking { session.getBoundIdentity() })
+        assertEquals("THE POINT: and its account", "sb", MochiAccount.byIdentity(context, "B")?.session)
+        assertTrue("still signed in", model.stage.value is AuthStage.Ready)
+        assertNull("THE POINT: A is signed out", MochiAccount.byIdentity(context, "A"))
+        assertEquals("THE POINT: A's push alone is retired", listOf("A"), unregistered.toList())
+    }
+
     // The mint was refused as another account's session was put in place:
     // signed out, that account went, its row and synced data with it.
     @Test
@@ -402,5 +539,186 @@ class AccountSwitchTest {
         until(15) { mints.get() >= 2 }
         settle()
         assertEquals("THE POINT", "sb", runBlocking { session.currentToken.first() })
+    }
+
+    // The session ended on the server: the push account's removal was
+    // answered 401, which cleared the session before the sign-out could, and
+    // push stayed up for an account signed out.
+    @Test
+    fun `push goes when the session is cleared as the sign-out waits on the server`() {
+        val torn = AtomicInteger()
+        model.viewModelScope.cancel()
+        model = AppBootstrapViewModel(session, auth, preferences, socket, store, context, teardown = { torn.incrementAndGet() }) {
+            // As the invalidation interceptor does on a 401 about the session.
+            session.clearIfHeld("sa")
+        }
+        model.start("feeds")
+        until { ready(1) }
+        model.logout()
+        idle { torn.get() > 0 }
+        settle()
+        assertEquals("THE POINT", 1, torn.get())
+        assertNull(runBlocking { session.currentToken.first() })
+        assertNull(MochiAccount.byIdentity(context, "A"))
+    }
+
+    @Test
+    fun `push goes when another server is chosen as the sign-out waits on the server`() {
+        val torn = AtomicInteger()
+        model.viewModelScope.cancel()
+        model = AppBootstrapViewModel(session, auth, preferences, socket, store, context, teardown = { torn.incrementAndGet() }) {
+            session.setServerUrl("https://elsewhere.example")
+        }
+        model.start("feeds")
+        until { ready(1) }
+        model.logout()
+        idle { torn.get() > 0 }
+        settle()
+        assertEquals("THE POINT", 1, torn.get())
+        assertNull(runBlocking { session.currentToken.first() })
+        assertNull("the account is signed out", MochiAccount.byIdentity(context, "A"))
+    }
+
+    // The registration memo names the server, the transport and the
+    // credential, not the account: an account signed in while another's
+    // sign-out waited on the server was judged registered, though the
+    // sign-out had removed the push account the memo recorded.
+    @Test
+    fun `an account signed in as another's sign-out waits on the server has its push registered`() {
+        val asked = CompletableDeferred<Unit>()
+        val answered = CompletableDeferred<Unit>()
+        val torn = AtomicInteger()
+        model = waiting(asked, answered, teardown = { torn.incrementAndGet() })
+        model.start("feeds")
+        until { ready(1) }
+        assertEquals(FcmRegistrar.Outcome.REGISTERED, register())
+        assertEquals("held for a day", FcmRegistrar.Outcome.FRESH, register())
+        model.logout()
+        until { asked.isCompleted }
+        // B signs in on the screen the sign-out left up.
+        runBlocking { session.saveSession("sb", origin = base) }
+        model.onAuthSuccess()
+        until { ready(2) }
+        answered.complete(Unit)
+        idle { RegistrationStore(context).last() == null }
+        settle()
+        assertEquals("sb", runBlocking { session.currentToken.first() })
+        assertEquals("B's push stays up", 0, torn.get())
+        assertEquals("THE POINT: B's registration is posted", FcmRegistrar.Outcome.REGISTERED, register())
+        assertEquals(2, registrations.get())
+    }
+
+    // The account signing out signed in again while its sign-out waited on
+    // the server, its identity not yet read: taken for another account's
+    // session, the sign-out took its row, its synced contacts and calendars
+    // and its push.
+    @Test
+    fun `an account signed in again as its sign-out waits on the server keeps its row`() {
+        val asked = CompletableDeferred<Unit>()
+        val answered = CompletableDeferred<Unit>()
+        val unregistered = CopyOnWriteArrayList<String>()
+        model = waiting(asked, answered, unregister = { _, instance -> unregistered += instance })
+        model.start("feeds")
+        until { ready(1) }
+        assertNotNull(MochiAccount.byIdentity(context, "A"))
+        // Cleared as the sign-out ends.
+        RegistrationStore(context).success(Registration(base, PushTransport.TRANSPORT_FCM, "credential", System.currentTimeMillis()))
+        model.logout()
+        until { asked.isCompleted }
+        runBlocking { session.saveSession("sa2", origin = base) }
+        answered.complete(Unit)
+        idle { RegistrationStore(context).last() == null }
+        settle()
+        assertEquals("sa2", runBlocking { session.currentToken.first() })
+        assertNotNull("THE POINT: its row stays", MochiAccount.byIdentity(context, "A"))
+        assertTrue("THE POINT: and its push", unregistered.isEmpty())
+    }
+
+    // Leaving the app cancelled the start once the refused account was bound,
+    // before the binding could be undone: it stayed bound, with this server's
+    // session.
+    @Test
+    fun `a refused identity's binding is undone though leaving the app cancels the start`() {
+        MochiAccount.upsert(context, "A", "A", "", base, null, "older")
+        MochiAccount.upsert(context, "B", "B", "", base, null, "sb")
+        val garbled = "sealed:" + Base64.getEncoder().encodeToString(Random(13).nextBytes(48))
+        context.getSharedPreferences("mochi_sessions", Context.MODE_PRIVATE).edit().putString("B", garbled).commit()
+        runBlocking { session.setBoundAccount("B") }
+        settle()
+        // Once the session is bound to A, past the check, A's row names
+        // another server, as in the test above.
+        val moved = AtomicBoolean(false)
+        val watching = CoroutineScope(Dispatchers.Unconfined).launch {
+            session.account.collect { account ->
+                if (account == "A $base" && moved.compareAndSet(false, true)) {
+                    val manager = AccountManager.get(context)
+                    val row = manager.getAccountsByType(MochiAccount.TYPE).first { row -> manager.getUserData(row, "identity") == "A" }
+                    manager.setUserData(row, "server", "https://honest.example")
+                }
+            }
+        }
+        // Binding A forgets what the phone held for B, the image cache among
+        // it: the app is left there, once A is bound and before the binding
+        // is undone.
+        val left = AtomicBoolean(false)
+        val memory = MemoryCache.Builder().maxSizeBytes(1 shl 20).build()
+        SingletonImageLoader.setUnsafe(
+            ImageLoader.Builder(context).memoryCache {
+                object : MemoryCache by memory {
+                    override fun clear() {
+                        memory.clear()
+                        if (moved.get() && left.compareAndSet(false, true)) model.viewModelScope.cancel()
+                    }
+                }
+            }.build()
+        )
+        try {
+            model.start("feeds")
+            idle { left.get() && runBlocking { session.getBoundIdentity() } == "B" }
+            settle()
+        } finally {
+            watching.cancel()
+            SingletonImageLoader.reset()
+        }
+        assertTrue("left once A was bound", left.get())
+        assertEquals("THE POINT: the binding before is put back", "B", runBlocking { session.getBoundIdentity() })
+        val held = MochiAccount.byIdentity(context, "A")!!
+        assertEquals("https://honest.example", held.server)
+        assertEquals("its row keeps its session", "older", held.session)
+    }
+
+    // The server holding the identity is another app's word: one stored with
+    // a user name and password was named on screen as stored.
+    @Test
+    fun `a server stored with a password is named without it`() {
+        MochiAccount.upsert(context, "A", "A", "", "https://user:secret@honest.example", null, "honest")
+        settle()
+        model.start("feeds")
+        until { decided() }
+        settle()
+        val failure = (model.stage.value as AuthStage.NeedsLogin).failure
+        assertEquals("THE POINT: its host alone", MochiError.Local(R.string.auth_error_other_server, listOf("honest.example")), failure)
+        assertFalse(failure!!.userMessage().contains("secret"))
+    }
+
+    // Named inside a right-to-left sentence, an address unisolated had its
+    // parts reordered among the sentence's.
+    @Test
+    fun `the server holding the identity is isolated for its direction`() {
+        MochiAccount.upsert(context, "A", "A", "", "https://honest.example", null, "honest")
+        settle()
+        val before = Locale.getDefault()
+        Locale.setDefault(Locale.forLanguageTag("ar"))
+        try {
+            model.start("feeds")
+            until { decided() }
+            settle()
+        } finally {
+            Locale.setDefault(before)
+        }
+        val named = ((model.stage.value as AuthStage.NeedsLogin).failure as MochiError.Local).arguments.single()
+        // Left-to-right embedding, and the pop that ends it.
+        val embedded = "${Char(0x202A)}https://honest.example${Char(0x202C)}"
+        assertTrue("THE POINT: embedded left to right in $named", named.contains(embedded))
     }
 }
