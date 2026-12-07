@@ -169,8 +169,14 @@ locales:
 verification:
 	BWRAP_GRADLE=fresh python3 $(heavy) 7 --name android-verification -- timeout 3600 $(sandbox) ./gradlew --write-verification-metadata sha256 --init-script gradle/verification.gradle help :app:assembleDebug :app:assembleRelease testDebugUnitTest lintAnalyzeDebug
 
+# Gradle's clean removes each project's build directory and nothing else, so
+# this removes them itself: run straight from this directory, ./gradlew clean
+# would run gradlew and its wrapper jar unconfined, files any sandboxed Android
+# build can rewrite. find does not follow a link a build put in place of a
+# module or its build directory, and rm removes a directory without following
+# the links inside it.
 clean:
-	./gradlew clean
+	find . -maxdepth 3 \( -path ./build -o -path ./lib/build -o -path ./app/build -o -path './apps/*/build' \) -type d -prune -exec rm -rf -- {} +
 
 # --------------------------------------------------------------------------
 # Release
