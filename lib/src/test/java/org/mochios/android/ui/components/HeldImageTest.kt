@@ -45,6 +45,7 @@ import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
 import okhttp3.OkHttpClient
@@ -56,6 +57,7 @@ import okio.Path.Companion.toOkioPath
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -106,7 +108,9 @@ class HeldImageTest {
         val directory = File(context.cacheDir, "held-test").also { it.deleteRecursively() }
         loader = ImageLoader.Builder(context)
             .diskCache { DiskCache.Builder().directory(directory.toOkioPath()).maxSizeBytes(1L shl 20).build() }
+            .memoryCache { Latest(MemoryCache.Builder().maxSizePercent(context).build()) }
             .components {
+                add(Versioning)
                 add(imageFetcher(now = { System.currentTimeMillis() + offset }) { OkHttpClient.Builder().retryOnConnectionFailure(false).build() })
                 add(Reader)
             }
@@ -452,10 +456,13 @@ class HeldImageTest {
         assertTrue("THE POINT: the copy it drew is asked after", held.asking)
     }
 
-    // The same avatar in two views, past its lifetime: one view's held copy
-    // is still decoding as the other's load is answered with a new image.
-    @Test
-    fun `a held copy decoded after another view's answer does not stand in for it in memory`() {
+    /**
+     * The same avatar in two views, past its lifetime: one view's held copy
+     * is still decoding as the other's load is answered with a new image. The
+     * late view is told of its image if [settled], and otherwise was closed
+     * before its image could be drawn.
+     */
+    private fun decodedLate(settled: Boolean) {
         seed()
         offset = 400_000
         val late = held()
@@ -474,12 +481,122 @@ class HeldImageTest {
             hold.gate.complete(Unit)
             val result = decoding.await()
             assertEquals("the copy read before the answer came", "first", drawn(result))
-            late.settle(AsyncImagePainter.State.Success(ColorPainter(Color.Black), result as SuccessResult))
-            assertTrue(late.asking)
+            if (settled) {
+                late.settle(AsyncImagePainter.State.Success(ColorPainter(Color.Black), result as SuccessResult))
+                assertTrue(late.asking)
+            }
         }
+    }
+
+    @Test
+    fun `a held copy decoded after another view's answer does not stand in for it in memory`() {
+        decodedLate(settled = true)
         val next = held()
         assertEquals("THE POINT: the next view draws the answer", "second", drawn(step(next).first))
         assertFalse(next.asking)
+    }
+
+    @Test
+    fun `a held copy decoded after another view's answer for a view since closed does not stand in for it in memory`() {
+        decodedLate(settled = false)
+        val next = held()
+        val (result, _) = step(next)
+        assertEquals("THE POINT: the next view draws the answer", "second", drawn(result))
+        assertEquals("from memory, where the answer was kept", DataSource.MEMORY_CACHE, (result as SuccessResult).dataSource)
+        assertFalse(next.asking)
+    }
+
+    // The same avatar in two views, past its lifetime, both asking its
+    // server: the first view's answer is still decoding as the second view's
+    // load is answered with a newer image, and draws it.
+    @Test
+    fun `an answer decoded after a newer one does not stand in for it in memory`() {
+        seed()
+        offset = 400_000
+        val first = held()
+        val second = held()
+        step(first)
+        step(second)
+        assertTrue(first.asking && second.asking)
+        val hold = Hold()
+        Reader.hold.set(hold)
+        answers += answer("second", "\"b\"")
+        answers += answer("third", "\"c\"")
+        bounded {
+            val decoding = async { loader.execute(first.request()) }
+            withTimeout(WAIT) { hold.reached.await() }
+            // The first answer is as far past its lifetime as the copy was,
+            // so the second view asks after it.
+            assertEquals("third", drawn(advance(second).first))
+            offset = 0
+            hold.gate.complete(Unit)
+            assertEquals("the answer that came first", "second", drawn(decoding.await()))
+        }
+        assertEquals(listOf("-", "\"a\"", "\"b\""), seen.toList())
+        val next = held()
+        val (result, _) = step(next)
+        assertEquals("THE POINT: the next view draws the newer answer", "third", drawn(result))
+        assertEquals("from memory, where the newer answer was kept", DataSource.MEMORY_CACHE, (result as SuccessResult).dataSource)
+        assertFalse(next.asking)
+    }
+
+    // A list's avatar past its lifetime, drawn from memory: one view's load
+    // is answered with a new image, which is still decoding as another view
+    // opens.
+    @Test
+    fun `a view opened while a new answer is decoding draws the answer`() {
+        seed()
+        offset = 400_000
+        val asking = held()
+        assertEquals("first", drawn(step(asking).first))
+        assertTrue(asking.asking)
+        val hold = Hold()
+        Reader.hold.set(hold)
+        answers += answer("second", "\"b\"")
+        bounded {
+            val decoding = async { loader.execute(asking.request()) }
+            withTimeout(WAIT) { hold.reached.await() }
+            // The answer gave the copy a lifetime from now.
+            offset = 0
+            val next = held()
+            assertEquals("THE POINT: the answer, not the copy memory holds", "second", drawn(advance(next).first))
+            assertFalse(next.asking)
+            hold.gate.complete(Unit)
+            assertEquals("second", drawn(decoding.await()))
+        }
+    }
+
+    // A list's avatar past its lifetime, its view closed after the answer, a
+    // new image, was stored and before it was decoded.
+    @Test
+    fun `an answer whose load is given up on before it is decoded is drawn by the next view`() {
+        seed()
+        offset = 400_000
+        val closed = held()
+        assertEquals("first", drawn(step(closed).first))
+        val hold = Hold()
+        Reader.hold.set(hold)
+        answers += answer("second", "\"b\"")
+        bounded {
+            val decoding = async { loader.execute(closed.request()) }
+            withTimeout(WAIT) { hold.reached.await() }
+            decoding.cancelAndJoin()
+        }
+        // The answer gave the copy a lifetime from now.
+        offset = 0
+        val next = held()
+        assertEquals("THE POINT: the answer, not the copy memory holds", "second", drawn(step(next).first))
+        assertFalse(next.asking)
+    }
+
+    // A copy shown all day as thousands of others were loaded: the answers
+    // noted for it are no longer kept.
+    @Test
+    fun `an image whose copy's answers are no longer kept is found in memory`() {
+        val cache = MemoryCache.Builder().maxSizeBytes(1L shl 20).build()
+        val key = MemoryCache.Key(address)
+        cache[key] = MemoryCache.Value(Text("first"), mapOf(VERSION to Version("a copy no answer is kept for", 1)))
+        assertNotNull("THE POINT", Latest(cache)[key])
     }
 
     // A profile's large avatar opened from a list whose small one is being

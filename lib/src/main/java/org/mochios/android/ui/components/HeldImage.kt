@@ -141,15 +141,7 @@ class HeldImage internal constructor(
                 }
                 is AsyncImagePainter.State.Success -> {
                     kept = state.result
-                    val overdue = RevalidatingCacheStrategy.overdue(copy(state.result))
-                    if (reading.stale || overdue) asking = true
-                    // A stale copy its server has answered for since it was
-                    // read may be older than the answer: decoded after the
-                    // answer reached memory, it replaced the answer there for
-                    // every view, and this one's asking load, which would put
-                    // the answer back, may never run. It is let go of, so
-                    // the next view reads the answer from disk.
-                    if (reading.stale && !overdue) forget(state.result)
+                    if (reading.stale || RevalidatingCacheStrategy.overdue(copy(state.result))) asking = true
                 }
                 else -> Unit
             }
@@ -168,13 +160,6 @@ class HeldImage internal constructor(
         // to be covered by. The copy is left due, so the next view asks again.
         val result = kept ?: return state
         return AsyncImagePainter.State.Success(state.painter ?: result.image.asPainter(context), result)
-    }
-
-    /** Removes [result]'s image from memory, if memory still holds it rather than another written since. */
-    private fun forget(result: SuccessResult) {
-        val cache = loader.memoryCache ?: return
-        val key = result.memoryCacheKey ?: return
-        if (cache[key]?.image === result.image) cache.remove(key)
     }
 }
 

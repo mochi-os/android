@@ -12,6 +12,7 @@ import coil3.ImageLoader
 import coil3.PlatformContext
 import coil3.SingletonImageLoader
 import coil3.annotation.ExperimentalCoilApi
+import coil3.memory.MemoryCache
 import dagger.hilt.android.HiltAndroidApp
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -23,12 +24,14 @@ import org.mochios.android.auth.SessionManager
 import org.mochios.android.i18n.AppContext
 import org.mochios.android.ui.components.AnonymousImageFetcherFactory
 import org.mochios.android.ui.components.AnonymousImageKeyer
+import org.mochios.android.ui.components.Latest
 import org.mochios.android.ui.components.OwnedAddressMapper
 import org.mochios.android.ui.components.OwnedInterceptor
 import org.mochios.android.ui.components.imageFetcher
 import org.mochios.android.ui.components.RelativeAssetUrlMapper
 import org.mochios.android.ui.components.VideoFrameFetcher
 import org.mochios.android.ui.components.VideoFrameKeyer
+import org.mochios.android.ui.components.Versioning
 import org.mochios.android.i18n.LanguageStore
 import org.mochios.android.i18n.LocaleHelper
 import org.mochios.android.i18n.PreferencesManager
@@ -79,11 +82,18 @@ class MochiApplication : Application(), SingletonImageLoader.Factory {
     @OptIn(ExperimentalCoilApi::class)
     override fun newImageLoader(context: PlatformContext): ImageLoader =
         ImageLoader.Builder(context)
+            // Coil's own memory, which gives no image older than its copy's
+            // latest answer: decodes end in any order, and an answer's own
+            // load may be given up on before it writes the answer there.
+            .memoryCache { Latest(MemoryCache.Builder().maxSizePercent(context).build()) }
             .components {
                 // Mark a request for one of the app's own addresses, an
                 // OwnedAddress, the only kind the asset client sends a
                 // credential with: any String may be a peer's choice.
                 add(OwnedInterceptor(sessionManager))
+                // Note which answer for its copy each load read, for the
+                // memory above.
+                add(Versioning)
                 // Expand server-relative addresses ("/people/<id>/-/avatar")
                 // to absolute URLs, so call sites pass relative paths without
                 // threading the server URL through; a String one goes without

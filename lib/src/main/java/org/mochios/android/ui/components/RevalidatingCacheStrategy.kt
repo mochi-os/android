@@ -12,6 +12,7 @@ import coil3.decode.ImageSource
 import coil3.fetch.FetchResult
 import coil3.fetch.Fetcher
 import coil3.fetch.SourceFetchResult
+import coil3.memory.MemoryCache
 import coil3.network.CacheStrategy
 import coil3.network.ConcurrentRequestStrategy
 import coil3.network.HttpException
@@ -21,8 +22,10 @@ import coil3.network.NetworkHeaders
 import coil3.network.NetworkRequest
 import coil3.network.NetworkResponse
 import coil3.network.okhttp.asNetworkClient
+import coil3.request.ImageResult
 import coil3.request.Options
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.ThreadContextElement
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -51,7 +54,9 @@ import kotlin.coroutines.CoroutineContext
  * ([RevalidatingCacheStrategy.Reading]), which stores nothing and need not wait
  * out a load asking the server for the same image. No load holds a copy's
  * cache entry open past its fetch ([Released]): an entry held open takes no
- * answer. [now] is the clock a held copy's age is read on.
+ * answer. Each load notes which answer for its copy it read ([Load]), so the
+ * loader's memory gives no image older than its copy's latest answer
+ * ([Latest]). [now] is the clock a held copy's age is read on.
  */
 @OptIn(ExperimentalCoilApi::class)
 fun imageFetcher(now: () -> Long = System::currentTimeMillis, client: () -> OkHttpClient): Fetcher.Factory<Uri> {
@@ -93,6 +98,9 @@ private class Released(
     private val loader: ImageLoader,
 ) : Fetcher {
     override suspend fun fetch(): FetchResult? {
+        // Noted before the load's turn at the copy, so what it is given then
+        // is the copy noted or one stored since, never an older one.
+        currentCoroutineContext()[Load]?.read(key)
         if (currentCoroutineContext()[RevalidatingCacheStrategy.Reading] != null) {
             val result = storing.take(key) { release(fetcher.fetch()).also { result -> if (result == null) discard() } }
             return result ?: throw IOException("The copy held is empty")
@@ -182,6 +190,124 @@ internal val storing = Turns()
 private class Entry(val name: String) : AbstractCoroutineContextElement(Entry) {
     companion object Key : CoroutineContext.Key<Entry>
 }
+
+/**
+ * Which answer for its copy a load read ([Version]). The image loader writes
+ * each image it decodes to memory as the decode ends, over whatever was
+ * written there meanwhile, and decodes of one copy end in any order: an image
+ * read before its server last answered for the copy would replace the
+ * answer's there, and be drawn by every view until evicted or the copy next
+ * fell due, whether the late decode was another load's answer or a held copy
+ * whose view was gone before it could be told. [Latest] refuses it by this,
+ * which [Versioning] gives each load, and which is the running load's on
+ * whatever thread its coroutine runs on: the memory write is handed nothing
+ * else of the load.
+ *
+ * A load notes the copy it reads as it begins ([Released]), before its turn
+ * at the copy, so an answer stored as it waits counts as newer than what it
+ * read, and its image is refused though it may be the answer's: the next view
+ * reads the answer from disk. Noted once its turn is over, it could name an
+ * answer whose bytes are still being stored, while the decoder, reading the
+ * copy by its file, reads the bytes before them. An answer is noted as it is
+ * stored ([Storing]), numbered above every answer before it, whichever load
+ * stored that; one saying the copy stands (a 304) changes no bytes, and
+ * supersedes nothing.
+ */
+internal class Load : AbstractCoroutineContextElement(Load), ThreadContextElement<Load?> {
+    /**
+     * The answer for its copy the load read; null until it notes one, as a
+     * load of an image no answer is stored for (a clip's frame) never does.
+     */
+    @Volatile
+    var version: Version? = null
+        private set
+
+    override fun updateThreadContext(context: CoroutineContext): Load? = thread.get().also { thread.set(this) }
+
+    override fun restoreThreadContext(context: CoroutineContext, oldState: Load?) = thread.set(oldState)
+
+    /** Notes that the load reads the copy under [key], as it now stands. */
+    fun read(key: String) {
+        version = Version(key, synchronized(versions) { versions[key] ?: 0L })
+    }
+
+    /** Notes that the load stored the answer numbered [number] for the copy under [key]. */
+    fun stored(key: String, number: Long) {
+        version = Version(key, number)
+    }
+
+    companion object Key : CoroutineContext.Key<Load> {
+        private val thread = ThreadLocal<Load?>()
+
+        /** The load whose coroutine is running on this thread, if any. */
+        fun current(): Load? = thread.get()
+    }
+}
+
+/**
+ * The answer numbered [number] for the copy under the disk cache key [copy];
+ * 0 for the copy as it stood before any answer noted for it.
+ */
+internal class Version(val copy: String, val number: Long) {
+    /**
+     * Whether an answer for the copy has been stored since. A copy whose
+     * answers have been let go of ([versions]) reads as answered by none:
+     * taken for superseded, every image of it would be refused and passed
+     * over in memory until its server next answered.
+     */
+    fun superseded(): Boolean = synchronized(versions) { versions[copy] ?: 0L } > number
+}
+
+/**
+ * The number of the latest answer stored for each copy, by disk cache key
+ * ([Load]): the [RevalidatingCacheStrategy.KEPT] used most lately, as with
+ * when copies fall due. Numbers grow across all copies, so an answer stored
+ * for a copy let go of is still numbered above any read of it before.
+ */
+private val versions: MutableMap<String, Long> = object : LinkedHashMap<String, Long>(16, 0.75f, true) {
+    override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, Long>): Boolean = size > RevalidatingCacheStrategy.KEPT
+}
+
+/** How many answers have been stored, under the lock of [versions]. */
+private var answers = 0L
+
+/** Notes an answer stored for the copy under [key], and returns its number, above every answer's before it. */
+private fun answered(key: String): Long = synchronized(versions) { (++answers).also { number -> versions[key] = number } }
+
+/** Gives each load of the image loader its [Load], under which the loader writes its image to memory ([Latest]). */
+object Versioning : coil3.intercept.Interceptor {
+    override suspend fun intercept(chain: coil3.intercept.Interceptor.Chain): ImageResult = withContext(Load()) { chain.proceed() }
+}
+
+/**
+ * The image loader's memory, [cache], which gives no image older than its
+ * copy's latest answer ([Load]). An image decoded from a copy answered for
+ * since it was read is refused, so what memory holds, the answer's image or
+ * none, stands. Each image written is marked with the answer it was read
+ * from ([VERSION]), and one superseded since is not found, so the view reads
+ * the answer from disk: the answer's own load writes it to memory only once
+ * decoded, if ever, and a view opened meanwhile, or after that load was given
+ * up on, would draw the older image, its copy no longer due to be asked
+ * after. An image written outside a load, or by a load that read no copy
+ * an answer is stored for, is not marked and always found: no answer can
+ * supersede it, and passed over it would never be drawn from memory. Each
+ * load needs its [Load] from [Versioning].
+ */
+class Latest(private val cache: MemoryCache) : MemoryCache by cache {
+    override fun get(key: MemoryCache.Key): MemoryCache.Value? =
+        cache[key]?.takeUnless { value -> (value.extras[VERSION] as? Version)?.superseded() == true }
+
+    override fun set(key: MemoryCache.Key, value: MemoryCache.Value) {
+        val version = Load.current()?.version
+        when {
+            version == null -> cache[key] = value
+            !version.superseded() -> cache[key] = value.copy(extras = value.extras + (VERSION to version))
+        }
+    }
+}
+
+/** The extra marking an image in memory with the answer for its copy it was read from ([Version]). */
+internal const val VERSION = "mochi#version"
 
 /**
  * One holder at a time for each key, the others waiting in the order they
@@ -466,11 +592,24 @@ private class Unheld(private val network: NetworkClient) : NetworkClient {
  * ([StaleIfError]), so a load reading the held copy never waits on the
  * server, only on the answer being stored. A request no load names a key for
  * is stored in its address's turn, the key a copy is filed under by default.
+ * An image answered is noted in that turn, before its bytes are stored, as
+ * newer than every copy read before it ([Load]).
  */
 private class Storing(private val network: NetworkClient) : NetworkClient {
     override suspend fun <T> executeRequest(request: NetworkRequest, block: suspend (NetworkResponse) -> T): T {
-        val key = currentCoroutineContext()[Entry]?.name ?: request.url
-        return network.executeRequest(request) { response -> storing.take(key) { block(response) } }
+        val context = currentCoroutineContext()
+        val key = context[Entry]?.name ?: request.url
+        return network.executeRequest(request) { response ->
+            storing.take(key) {
+                // Numbered whether or not the load storing it notes it: a
+                // load that read the copy before it is superseded either way.
+                if (response.code in 200..299) {
+                    val version = answered(key)
+                    context[Load]?.stored(key, version)
+                }
+                block(response)
+            }
+        }
     }
 }
 

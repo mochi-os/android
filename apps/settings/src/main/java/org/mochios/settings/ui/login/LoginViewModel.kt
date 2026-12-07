@@ -179,9 +179,11 @@ class LoginViewModel @Inject constructor(
     fun registerPasskey(name: String, fallback: String) {
         if (turnedOff("passkey")) return
         requestStepUp { token ->
+            // The server the options come from, read before they are asked for.
+            val server = sessionManager.server.value
             val begin = api.beginPasskeyRegister().unwrapRaw()
             if (begin.ceremony.isBlank()) throw RuntimeException("missing ceremony")
-            val credentialJson = passkeyManager.register(begin.options)
+            val credentialJson = passkeyManager.register(begin.options, server)
             val finishName = passkeyRegisterName(name, fallback)
             api.finishPasskeyRegister(token, begin.ceremony, credentialJson, finishName).unwrapRaw()
             refresh()

@@ -370,8 +370,10 @@ class AuthViewModel @Inject constructor(
                 error = null
             )
             try {
+                // The server the options come from, read before they are asked for.
+                val server = sessionManager.server.value
                 val challenge = authRepository.beginPasskey()
-                val credential = passkeyManager.authenticate(challenge.options)
+                val credential = passkeyManager.authenticate(challenge.options, server)
                 handleAuthResult(
                     authRepository.finishPasskey(
                         ceremony = challenge.ceremony,

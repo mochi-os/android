@@ -265,7 +265,7 @@ class AttachmentCacheTest {
             val file = outcome.unopened!!.file
             assertTrue("THE POINT: the copy written", file.exists())
             assertEquals("THE POINT", "alice", file.readText())
-            assertEquals("report.pdf", outcome.unopened!!.name)
+            assertEquals("report.pdf", outcome.unopened.name)
         } finally {
             server.shutdown()
         }

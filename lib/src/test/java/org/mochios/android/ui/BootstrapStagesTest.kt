@@ -7,7 +7,9 @@ package org.mochios.android.ui
 
 import android.accounts.AccountManager
 import android.os.Looper
+import androidx.lifecycle.viewModelScope
 import com.google.gson.Gson
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.runBlocking
 import okhttp3.OkHttpClient
 import okhttp3.mockwebserver.Dispatcher
@@ -107,6 +109,9 @@ class BootstrapStagesTest {
 
     @After
     fun end() {
+        // Never cleared, a test's view model would go on following the
+        // session store, which the next test shares, and act on its changes.
+        model.viewModelScope.cancel()
         server.shutdown()
     }
 

@@ -399,8 +399,7 @@ object AttachmentOpener {
             if (!response.isSuccessful) {
                 throw StatusException(response.code)
             }
-            val body = response.body ?: throw IOException("Empty response body")
-            target.outputStream().use { out -> body.byteStream().copyTo(out) }
+            target.outputStream().use { out -> response.body.byteStream().copyTo(out) }
         }
         return target
     }

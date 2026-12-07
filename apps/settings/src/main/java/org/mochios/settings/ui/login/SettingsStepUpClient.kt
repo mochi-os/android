@@ -75,9 +75,11 @@ class SettingsStepUpClient @Inject constructor(
         api.verifyTotp(code).unwrapRaw().toResult()
 
     override suspend fun passkey(): StepUpResult {
+        // The server the options come from, read before they are asked for.
+        val server = passkeyManager.server()
         val begin = api.beginPasskeyVerify().unwrapRaw()
         if (begin.ceremony.isBlank()) throw RuntimeException("missing ceremony")
-        val assertion = passkeyManager.authenticateRaw(begin.options)
+        val assertion = passkeyManager.authenticateRaw(begin.options, server)
         return api.finishPasskeyVerify(begin.ceremony, assertion).unwrapRaw().toResult()
     }
 

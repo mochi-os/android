@@ -53,6 +53,12 @@ data class PasskeyCredentialResult(
     val signature: String
 )
 
+/**
+ * Each ceremony is judged by the site of `server`, the server its options came
+ * from, which the caller reads ([server]) before asking for them: read when
+ * the check runs, the server held may be another, the account having been
+ * switched in between.
+ */
 @Singleton
 class PasskeyManager @Inject constructor(
     @param:ApplicationContext private val context: Context,
@@ -60,9 +66,12 @@ class PasskeyManager @Inject constructor(
 ) {
     private val credentialManager = CredentialManager.create(context)
 
-    /** Refuse a ceremony that names any site but the server's own. */
-    private fun requireSite(named: JsonElement?) {
-        if (!passkeySiteMatches(named, sessionManager.getServerUrlBlocking())) {
+    /** The server held now: capture this before asking for a ceremony's options. */
+    fun server(): String = sessionManager.server.value
+
+    /** Refuse a ceremony that names any site but [server]'s own. */
+    private fun requireSite(named: JsonElement?, server: String) {
+        if (!passkeySiteMatches(named, server)) {
             throw MochiError.Local(R.string.error_passkey_site)
         }
     }
@@ -72,8 +81,8 @@ class PasskeyManager @Inject constructor(
      * options JSON and returns the registrationResponseJson to post as
      * `credential` to `passkey/register/finish`.
      */
-    suspend fun register(options: JsonObject): String {
-        requireSite(options.get("rp")?.takeIf { it.isJsonObject }?.asJsonObject?.get("id"))
+    suspend fun register(options: JsonObject, server: String): String {
+        requireSite(options.get("rp")?.takeIf { it.isJsonObject }?.asJsonObject?.get("id"), server)
         val request = CreatePublicKeyCredentialRequest(requestJson = options.toString())
         val response: CreateCredentialResponse = credentialManager.createCredential(
             context = context,
@@ -85,16 +94,16 @@ class PasskeyManager @Inject constructor(
         return response.registrationResponseJson
     }
 
-    suspend fun authenticate(options: JsonObject): PasskeyCredentialResult {
-        return extractCredential(getCredential(options))
+    suspend fun authenticate(options: JsonObject, server: String): PasskeyCredentialResult {
+        return extractCredential(getCredential(options, server))
     }
 
     /**
      * WebAuthn assertion ceremony; returns the authenticationResponseJson that
      * step-up `passkey/verify/finish` takes as `assertion`.
      */
-    suspend fun authenticateRaw(options: JsonObject): String {
-        val response = getCredential(options)
+    suspend fun authenticateRaw(options: JsonObject, server: String): String {
+        val response = getCredential(options, server)
         val credential = response.credential
         if (credential !is PublicKeyCredential) {
             throw IllegalStateException("Expected PublicKeyCredential but got ${credential.type}")
@@ -102,8 +111,8 @@ class PasskeyManager @Inject constructor(
         return credential.authenticationResponseJson
     }
 
-    private suspend fun getCredential(options: JsonObject): GetCredentialResponse {
-        requireSite(options.get("rpId"))
+    private suspend fun getCredential(options: JsonObject, server: String): GetCredentialResponse {
+        requireSite(options.get("rpId"), server)
         val publicKeyOption = GetPublicKeyCredentialOption(requestJson = options.toString())
         val request = GetCredentialRequest(credentialOptions = listOf(publicKeyOption))
         return credentialManager.getCredential(context = context, request = request)
