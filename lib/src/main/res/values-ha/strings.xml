@@ -172,6 +172,7 @@
     <string name="auth_error_suspended_body">An dakatar da asusun ka. Ka tuntuɓi mai gudanar da sabar idan ka ga wannan kuskure ne.</string>
     <string name="auth_error_signup_disabled_title">An kashe rajista</string>
     <string name="auth_error_signup_disabled_body">Wannan sabar ba ta karɓar sabbin rajista a yanzu.</string>
+    <string name="auth_error_other_server">Wannan account na wata sabar daban ne.</string>
     <string name="bootstrap_welcome_back">Barka da dawowa</string>
     <string name="bootstrap_continue_as">Ci gaba a matsayin %1$s</string>
     <string name="bootstrap_sign_in_differently">Shiga ta hanya daban</string>

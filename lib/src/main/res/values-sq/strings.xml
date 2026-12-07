@@ -171,6 +171,7 @@
     <string name="auth_error_suspended_body">Llogaria juaj është pezulluar. Kontaktoni administratorin e serverit nëse mendoni se kjo është një gabim.</string>
     <string name="auth_error_signup_disabled_title">Regjistrimi është çaktivizuar</string>
     <string name="auth_error_signup_disabled_body">Ky server nuk po pranon regjistrime të reja për momentin.</string>
+    <string name="auth_error_other_server">Kjo llogari i përket një serveri tjetër.</string>
     <string name="bootstrap_welcome_back">Mirë se ktheheni</string>
     <string name="bootstrap_continue_as">Vazhdoni si %1$s</string>
     <string name="bootstrap_sign_in_differently">Hyni në mënyrë tjetër</string>

@@ -169,6 +169,7 @@
     <string name="auth_error_suspended_body">您的帳戶已被停用。如果您認為這是錯誤，請聯絡伺服器管理員。</string>
     <string name="auth_error_signup_disabled_title">已停用註冊</string>
     <string name="auth_error_signup_disabled_body">此伺服器目前不接受新的註冊。</string>
+    <string name="auth_error_other_server">此帳戶屬於另一部伺服器。</string>
     <string name="bootstrap_welcome_back">歡迎回來</string>
     <string name="bootstrap_continue_as">以 %1$s 繼續</string>
     <string name="bootstrap_sign_in_differently">改用其他方式登入</string>

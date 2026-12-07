@@ -171,6 +171,7 @@
     <string name="auth_error_suspended_body">మీ ఖాతా నిలిపివేయబడింది. ఇది పొరపాటు అని మీరు భావిస్తే సర్వర్ నిర్వాహకుడిని సంప్రదించండి.</string>
     <string name="auth_error_signup_disabled_title">సైన్-అప్ నిలిపివేయబడింది</string>
     <string name="auth_error_signup_disabled_body">ఈ సర్వర్ ప్రస్తుతం కొత్త నమోదులను అంగీకరించడం లేదు.</string>
+    <string name="auth_error_other_server">ఈ ఖాతా వేరే సర్వర్‌కు చెందినది.</string>
     <string name="bootstrap_welcome_back">తిరిగి స్వాగతం</string>
     <string name="bootstrap_continue_as">%1$sగా కొనసాగండి</string>
     <string name="bootstrap_sign_in_differently">వేరే విధంగా సైన్ ఇన్ చేయండి</string>

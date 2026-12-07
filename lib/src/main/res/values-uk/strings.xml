@@ -169,6 +169,7 @@
     <string name="auth_error_suspended_body">Ваш обліковий запис призупинено. Звʼяжіться з адміністратором сервера, якщо вважаєте це помилкою.</string>
     <string name="auth_error_signup_disabled_title">Реєстрацію вимкнено</string>
     <string name="auth_error_signup_disabled_body">Цей сервер наразі не приймає нових реєстрацій.</string>
+    <string name="auth_error_other_server">Цей обліковий запис належить іншому серверу.</string>
     <string name="bootstrap_welcome_back">З поверненням</string>
     <string name="bootstrap_continue_as">Продовжити як %1$s</string>
     <string name="bootstrap_sign_in_differently">Увійти інакше</string>

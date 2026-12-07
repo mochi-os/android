@@ -21,6 +21,13 @@ fun isServerOrigin(url: HttpUrl, serverUrl: String): Boolean {
 }
 
 /**
+ * True when [one] and [other] name the same server: the same origin, however
+ * either is written ([isServerOrigin]). False when [one] will not parse.
+ */
+fun sameServer(one: String, other: String): Boolean =
+    one.trim().toHttpUrlOrNull()?.let { url -> isServerOrigin(url, other.trim()) } == true
+
+/**
  * The origin of [address] as the app stores a server: `scheme://host`, with
  * the port only when it is not the scheme's own, and nothing after it. Null
  * when [address] does not parse or carries a user name or password. A path

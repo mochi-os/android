@@ -169,6 +169,7 @@
     <string name="auth_error_suspended_body">آپ کا اکاؤنٹ معطل کر دیا گیا ہے۔ اگر آپ کو لگتا ہے کہ یہ غلطی ہے تو سرور کے منتظم سے رابطہ کریں۔</string>
     <string name="auth_error_signup_disabled_title">سائن اپ غیر فعال ہے</string>
     <string name="auth_error_signup_disabled_body">یہ سرور اس وقت نئی رجسٹریشن قبول نہیں کر رہا۔</string>
+    <string name="auth_error_other_server">یہ اکاؤنٹ کسی دوسرے سرور کا ہے۔</string>
     <string name="bootstrap_welcome_back">خوش آمدید</string>
     <string name="bootstrap_continue_as">%1$s کے طور پر جاری رکھیں</string>
     <string name="bootstrap_sign_in_differently">مختلف طریقے سے سائن ان کریں</string>

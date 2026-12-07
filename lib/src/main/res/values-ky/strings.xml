@@ -171,6 +171,7 @@
     <string name="auth_error_suspended_body">Аккаунтуңуз убактылуу токтотулду. Эгер бул ката деп ойлосоңуз, сервер администратору менен байланышыңыз.</string>
     <string name="auth_error_signup_disabled_title">Катталуу өчүрүлгөн</string>
     <string name="auth_error_signup_disabled_body">Бул сервер азыр жаңы катталууларды кабыл албайт.</string>
+    <string name="auth_error_other_server">Бул аккаунт башка серверге таандык.</string>
     <string name="bootstrap_welcome_back">Кайра кош келиңиз</string>
     <string name="bootstrap_continue_as">%1$s катары улантуу</string>
     <string name="bootstrap_sign_in_differently">Башкача кирүү</string>

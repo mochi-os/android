@@ -170,6 +170,16 @@ class AuthViewModel @Inject constructor(
         )
     }
 
+    /**
+     * Back to the email step after a sign-in the app's start-up refused once
+     * it was made, saying why: [failure]. The account's session is already
+     * dropped.
+     */
+    fun refuse(failure: MochiError) {
+        resetForLogin()
+        _uiState.value = _uiState.value.copy(error = failure)
+    }
+
     /** Stop the spinner a finished sign-in left running, once the app has stopped
      *  starting up without reaching its content. */
     fun stopLoading() {

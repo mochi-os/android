@@ -172,6 +172,7 @@
     <string name="auth_error_suspended_body">Ձեր հաշիվը կասեցված է։ Կապվեք սերվերի ադմինիստրատորի հետ, եթե կարծում եք, որ սա սխալմունք է։</string>
     <string name="auth_error_signup_disabled_title">Գրանցումն անջատված է</string>
     <string name="auth_error_signup_disabled_body">Այս սերվերը ներկայումս չի ընդունում նոր գրանցումներ։</string>
+    <string name="auth_error_other_server">Այս հաշիվը պատկանում է այլ սերվերի։</string>
     <string name="bootstrap_welcome_back">Բարի վերադարձ</string>
     <string name="bootstrap_continue_as">Շարունակել որպես %1$s</string>
     <string name="bootstrap_sign_in_differently">Մուտք գործել այլ կերպ</string>

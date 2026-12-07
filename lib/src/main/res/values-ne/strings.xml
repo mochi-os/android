@@ -171,6 +171,7 @@
     <string name="auth_error_suspended_body">तपाईंको खाता निलम्बन गरिएको छ। यो गल्ती हो भन्ने लाग्छ भने सर्भर प्रशासकलाई सम्पर्क गर्नुहोस्।</string>
     <string name="auth_error_signup_disabled_title">साइन-अप असक्षम पारिएको</string>
     <string name="auth_error_signup_disabled_body">यो सर्भरले अहिले नयाँ दर्ता स्वीकार गरिरहेको छैन।</string>
+    <string name="auth_error_other_server">यो खाता अर्को सर्भरको हो।</string>
     <string name="bootstrap_welcome_back">फेरि स्वागत छ</string>
     <string name="bootstrap_continue_as">%1$s को रूपमा जारी राख्नुहोस्</string>
     <string name="bootstrap_sign_in_differently">फरक तरिकाले साइन इन गर्नुहोस्</string>

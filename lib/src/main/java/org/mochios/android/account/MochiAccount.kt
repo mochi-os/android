@@ -19,6 +19,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
 import org.mochios.android.auth.Keystore
 import org.mochios.android.auth.Sealed
+import org.mochios.android.util.sameServer
 
 /**
  * The phone's accounts for the Mochi identities signed in on this device, of
@@ -69,6 +70,14 @@ object MochiAccount {
         val session: String?
     )
 
+    /**
+     * Write or refresh [identity]'s account on [server], with its [session].
+     * False, and nothing written, when the phone holds [identity] for another
+     * server ([elsewhere]): an identity is one server's, and a server
+     * answering with one held for another does not take that account's row,
+     * nor its session, which the sibling apps, push and the contacts and
+     * calendar sync would then send to it.
+     */
     fun upsert(
         context: Context,
         identity: String,
@@ -77,13 +86,14 @@ object MochiAccount {
         server: String,
         fingerprint: String?,
         session: String
-    ) {
-        if (identity.isBlank()) return
+    ): Boolean {
+        if (identity.isBlank()) return false
         val am = AccountManager.get(context)
+        val existing = find(am, identity)
+        if (existing != null && elsewhere(am, existing, server)) return false
         // Kept before the account is written: adding it tells every listener,
         // and the push service reads the session as it hears.
         keep(context, identity, session)
-        val existing = find(am, identity)
         val taken = am.getAccountsByType(TYPE).filter { it != existing }.map { it.name }.toSet()
         val wanted = unique(label(email, name, server, identity), host(server), taken)
         if (existing == null) {
@@ -94,7 +104,7 @@ object MochiAccount {
                 if (fingerprint != null) putString(USER_DATA_FINGERPRINT, fingerprint)
             }
             am.addAccountExplicitly(Account(wanted, TYPE), null, data)
-            return
+            return true
         }
         // An account written before the sealed store held its session as the
         // password, in the clear.
@@ -104,6 +114,26 @@ object MochiAccount {
         am.setUserData(existing, USER_DATA_SERVER, server)
         if (fingerprint != null) am.setUserData(existing, USER_DATA_FINGERPRINT, fingerprint)
         if (existing.name != wanted) rename(am, existing, wanted)
+        return true
+    }
+
+    /**
+     * Whether the phone holds [identity] for a server other than [server]:
+     * the same identity answered by two servers is one server's account,
+     * claimed by the other.
+     */
+    fun elsewhere(context: Context, identity: String, server: String): Boolean =
+        try {
+            val am = AccountManager.get(context)
+            find(am, identity)?.let { account -> elsewhere(am, account, server) } == true
+        } catch (_: SecurityException) {
+            false
+        }
+
+    /** Whether [account] signs in to a server other than [server]; one with none recorded, which is never listed, signs in nowhere. */
+    private fun elsewhere(am: AccountManager, account: Account, server: String): Boolean {
+        val held = am.getUserData(account, USER_DATA_SERVER) ?: return false
+        return !sameServer(held, server)
     }
 
     /**

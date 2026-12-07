@@ -168,6 +168,7 @@
     <string name="auth_error_suspended_body">আপনার অ্যাকাউন্ট স্থগিত করা হয়েছে। যদি আপনি মনে করেন এটি একটি ভুল, তবে সার্ভার অ্যাডমিনিস্ট্রেটরের সাথে যোগাযোগ করুন।</string>
     <string name="auth_error_signup_disabled_title">সাইন-আপ নিষ্ক্রিয়</string>
     <string name="auth_error_signup_disabled_body">এই সার্ভার এই মুহূর্তে নতুন নিবন্ধন গ্রহণ করছে না।</string>
+    <string name="auth_error_other_server">এই অ্যাকাউন্টটি অন্য একটি সার্ভারের।</string>
     <string name="bootstrap_welcome_back">আবার স্বাগতম</string>
     <string name="bootstrap_continue_as">%1$s হিসেবে চালিয়ে যান</string>
     <string name="bootstrap_sign_in_differently">ভিন্নভাবে সাইন ইন করুন</string>

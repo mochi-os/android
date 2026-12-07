@@ -168,6 +168,7 @@
     <string name="auth_error_suspended_body">Kontoen din er suspendert. Kontakt tenaradministratoren dersom du trur dette er ein feil.</string>
     <string name="auth_error_signup_disabled_title">Registrering slått av</string>
     <string name="auth_error_signup_disabled_body">Denne tenaren tek ikkje imot nye registreringar no.</string>
+    <string name="auth_error_other_server">Denne kontoen høyrer til ein annan tenar.</string>
     <string name="bootstrap_welcome_back">Velkomen tilbake</string>
     <string name="bootstrap_continue_as">Hald fram som %1$s</string>
     <string name="bootstrap_sign_in_differently">Logg inn på ein annan måte</string>

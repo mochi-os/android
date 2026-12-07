@@ -91,9 +91,12 @@ internal const val AUTHENTICATION_REQUIRED = "authentication_required"
 
 /**
  * Clears the session, through [clear], on a 401 that is about the session the
- * request rode, read through [session], and only while that session is still
- * the one held. Only a JSON 401 counts: an HTML one is a captive portal or a
- * proxy.
+ * request rode, read through [session]. [clear] is handed that session, and
+ * clears only while it is still the one held, judged under the lock the
+ * sign-out takes ([SessionManager.clearIfHeld]): judged here, an account
+ * switched to between the two would be signed out in its place, its row and
+ * its synced contacts and calendars with it. Only a JSON 401 counts: an HTML
+ * one is a captive portal or a proxy.
  *
  * Not every 401 is about the session. An app's action answers whatever status
  * it chooses, and one that relays a peer server's answer can relay that
@@ -109,7 +112,7 @@ internal const val AUTHENTICATION_REQUIRED = "authentication_required"
  */
 internal fun invalidationInterceptor(
     session: suspend () -> String?,
-    clear: suspend () -> Unit,
+    clear: suspend (String) -> Unit,
 ): Interceptor = Interceptor { chain ->
     val request = chain.request()
     val sessionAtSend = runBlocking { session() }
@@ -127,9 +130,7 @@ internal fun invalidationInterceptor(
         request.url.encodedPath == IDENTITY_PATH -> true
         else -> identityRefused(chain, request)
     }
-    if (dead && runBlocking { session() } == sessionAtSend) {
-        runBlocking { clear() }
-    }
+    if (dead) runBlocking { clear(sessionAtSend) }
     answer
 }
 
@@ -278,7 +279,7 @@ object ApiClient {
     fun provideInvalidationInterceptor(sessionManager: SessionManager): Interceptor =
         invalidationInterceptor(
             session = { sessionManager.currentToken.first() },
-            clear = { sessionManager.clearAll() },
+            clear = { dead -> sessionManager.clearIfHeld(dead) },
         )
 
     @Provides

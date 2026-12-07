@@ -169,6 +169,7 @@
     <string name="auth_error_suspended_body">Tài khoản của bạn đã bị tạm ngưng. Vui lòng liên hệ quản trị viên máy chủ nếu bạn cho rằng đây là nhầm lẫn.</string>
     <string name="auth_error_signup_disabled_title">Đăng ký đã tắt</string>
     <string name="auth_error_signup_disabled_body">Máy chủ này hiện không chấp nhận đăng ký mới.</string>
+    <string name="auth_error_other_server">Tài khoản này thuộc về một máy chủ khác.</string>
     <string name="bootstrap_welcome_back">Chào mừng trở lại</string>
     <string name="bootstrap_continue_as">Tiếp tục với tên %1$s</string>
     <string name="bootstrap_sign_in_differently">Đăng nhập theo cách khác</string>

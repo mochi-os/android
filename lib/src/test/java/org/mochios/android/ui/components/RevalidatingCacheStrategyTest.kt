@@ -868,6 +868,112 @@ class RevalidatingCacheStrategyTest {
         assertEquals(2, seen.size)
     }
 
+    /**
+     * Builds [loader] anew on a disk cache that runs [removing] as an entry is
+     * removed, before it is, and [closing] as a copy read is let go of, after
+     * it is: the points at which loads of one copy may cross.
+     */
+    private fun hooked(removing: () -> Unit = {}, closing: () -> Unit = {}) {
+        val directory = File(context.cacheDir, "revalidate-hooked").also { it.deleteRecursively() }
+        val real = DiskCache.Builder().directory(directory.toOkioPath()).maxSizeBytes(1L shl 24).build()
+        val cache = object : DiskCache by real {
+            override fun openSnapshot(key: String): DiskCache.Snapshot? = real.openSnapshot(key)?.let { snapshot ->
+                object : DiskCache.Snapshot by snapshot {
+                    override fun close() {
+                        snapshot.close()
+                        closing()
+                    }
+                }
+            }
+
+            override fun remove(key: String): Boolean {
+                removing()
+                return real.remove(key)
+            }
+        }
+        loader = ImageLoader.Builder(context).diskCache { cache }.build()
+    }
+
+    /** Empties the bytes of the copy held for [path], keeping its description. */
+    private fun emptied(path: String) {
+        val cache = loader.diskCache!!
+        val data = cache.openSnapshot(address(path))!!.use { snapshot -> snapshot.data }
+        cache.fileSystem.write(data) {}
+    }
+
+    // Two views of an avatar whose copy lost its bytes: one finds the copy
+    // empty and removes it as the other, later, stores its server's new image.
+    @Test
+    fun `an answer stored while an empty copy is removed is kept`() {
+        val path = "/people/p/-/avatar"
+        val armed = AtomicBoolean(false)
+        val removing = CountDownLatch(1)
+        val gate = CountDownLatch(1)
+        hooked(removing = {
+            if (armed.compareAndSet(true, false)) {
+                removing.countDown()
+                gate.await(WAIT, TimeUnit.MILLISECONDS)
+            }
+        })
+        answers += answer("first", "\"a\"")
+        assertEquals("first", fetch(path))
+        emptied(path)
+        // Within its lifetime for the first view, past it for the second.
+        offset = 100_000
+        answers += answer("second", "\"b\"")
+        answers += MockResponse().setResponseCode(304).addHeader("ETag", "\"b\"")
+        val shown = bounded {
+            armed.set(true)
+            val first = async { runCatching { load(path) }.getOrNull() }
+            assertTrue(removing.await(WAIT, TimeUnit.MILLISECONDS))
+            offset = 400_000
+            val second = async { load(path) }
+            withTimeout(WAIT) { while (seen.size < 2) delay(10) }
+            // Stored by now, unless something holds the answer back.
+            withTimeoutOrNull(1_000) { second.await() }
+            gate.countDown()
+            listOf(first.await(), second.await())
+        }
+        assertEquals(listOf("second", "second"), shown)
+        offset = 0
+        assertEquals("THE POINT: the answer is held", "second", fetch(path, held = true))
+    }
+
+    // As above, the second view's image stored just before the first removes
+    // the copy it found empty.
+    @Test
+    fun `an answer stored after a copy was found empty is kept`() {
+        val path = "/people/p/-/avatar"
+        val armed = AtomicBoolean(false)
+        val closed = CountDownLatch(1)
+        val gate = CountDownLatch(1)
+        hooked(closing = {
+            if (armed.compareAndSet(true, false)) {
+                closed.countDown()
+                gate.await(WAIT, TimeUnit.MILLISECONDS)
+            }
+        })
+        answers += answer("first", "\"a\"")
+        assertEquals("first", fetch(path))
+        emptied(path)
+        offset = 100_000
+        answers += answer("second", "\"b\"")
+        answers += MockResponse().setResponseCode(304).addHeader("ETag", "\"b\"")
+        val shown = bounded {
+            armed.set(true)
+            // Held once it has found its copy empty and let go of it.
+            val first = async { runCatching { load(path) }.getOrNull() }
+            assertTrue(closed.await(WAIT, TimeUnit.MILLISECONDS))
+            offset = 400_000
+            val second = load(path)
+            gate.countDown()
+            listOf(first.await(), second)
+        }
+        assertEquals(listOf("second", "second"), shown)
+        offset = 0
+        assertEquals("THE POINT: the answer is held", "second", fetch(path, held = true))
+    }
+
     @Test
     fun `an own copy is drawn, falls due and is asked after under its own key`() {
         // An address no other test loads: the times copies fall due are kept for the whole run.
@@ -1058,6 +1164,68 @@ class RevalidatingCacheStrategyTest {
         assertEquals("the answer was stored", "back", fetch(path, held = true))
     }
 
+    // An own avatar asked after as a profile's large one is read from disk
+    // under the same key.
+    @Test
+    fun `an answer to an own copy's revalidation is stored after a load reading it`() {
+        val path = "/people/p/-/avatar"
+        answers += answer("first", "\"a\"")
+        assertEquals("first", fetch(path, key = owned))
+        offset = 400_000
+        answers += answer("second", "\"b\"")
+        bounded {
+            val scope = this
+            lateinit var asking: kotlinx.coroutines.Deferred<String>
+            storing.take(owned) {
+                asking = scope.async { load(path, key = owned) }
+                withTimeout(WAIT) { while (seen.size < 2) delay(10) }
+                delay(300)
+                assertFalse("THE POINT: the answer waits out the reading", asking.isCompleted)
+            }
+            assertEquals("second", asking.await())
+        }
+        offset = 0
+        assertEquals("the answer was stored", "second", fetch(path, held = true, key = owned))
+    }
+
+    // An own avatar drawn from disk while its address, loaded anonymously
+    // elsewhere, is fetched over a slow connection: two entries.
+    @Test
+    fun `a held own copy is drawn while its address is stored anonymously`() {
+        val path = "/people/p/-/avatar"
+        val gate = CountDownLatch(1)
+        val reached = CountDownLatch(1)
+        // Each answer's bytes stop until let through.
+        val slow = imageFetcher(now = { System.currentTimeMillis() + offset }) {
+            OkHttpClient.Builder()
+                .retryOnConnectionFailure(false)
+                .addNetworkInterceptor { chain ->
+                    val response = chain.proceed(chain.request())
+                    val body = response.body
+                    val held = object : ForwardingSource(body.source()) {
+                        override fun read(sink: Buffer, byteCount: Long): Long {
+                            reached.countDown()
+                            gate.await(WAIT, TimeUnit.MILLISECONDS)
+                            return super.read(sink, byteCount)
+                        }
+                    }
+                    response.newBuilder().body(held.buffer().asResponseBody(body.contentType(), body.contentLength())).build()
+                }
+                .build()
+        }
+        answers += answer("own", "\"o\"")
+        assertEquals("own", fetch(path, key = owned))
+        answers += answer("anonymous", "\"n\"")
+        bounded {
+            val anonymous = async { load(path, through = slow) }
+            assertTrue(reached.await(WAIT, TimeUnit.MILLISECONDS))
+            val drawn = withTimeoutOrNull(5_000) { load(path, reading = Reading(), key = owned) }
+            gate.countDown()
+            assertEquals("THE POINT: not waiting on another entry's bytes", "own", drawn)
+            assertEquals("anonymous", anonymous.await())
+        }
+    }
+
     @Test
     fun `only the copies used most lately are kept due`() {
         RevalidatingCacheStrategy.lapse("kept-first")
@@ -1095,6 +1263,28 @@ class RevalidatingCacheStrategyTest {
         assertEquals("THE POINT", "first", fetch(path))
         offset = 0
         assertEquals("still held", "first", fetch(path, held = true))
+    }
+
+    // A server answering an avatar's asking with no bytes at all.
+    @Test
+    fun `an empty answer to a revalidation leaves the held image shown`() {
+        // Each on an address of its own, so neither answer bears on the other's copy.
+        val empty = listOf(
+            "/people/a/-/avatar" to MockResponse().setResponseCode(204),
+            "/people/b/-/avatar" to answer("", "\"b\""),
+        )
+        for ((path, _) in empty) {
+            answers += answer("first", "\"a\"")
+            assertEquals("first", fetch(path))
+        }
+        offset = 400_000
+        val shown = empty.map { (path, response) ->
+            answers += response
+            runCatching { fetch(path) }.getOrNull()
+        }
+        assertEquals("THE POINT: a 204 and an empty 200", listOf("first", "first"), shown)
+        for ((path, _) in empty) assertEquals("still held", "first", fetch(path, held = true))
+        assertEquals("never asked for whole", empty.map { (path, _) -> "$path \"a\"" }, seen.drop(2))
     }
 
     @Test

@@ -171,6 +171,7 @@
     <string name="auth_error_suspended_body">Akkaawuntiin kee dhaabameera. Yoo kun dogoggora ta\'e jettee yaadde bulchaa sarvarii qunnami.</string>
     <string name="auth_error_signup_disabled_title">Galmaa\'uun dhaabbateera</string>
     <string name="auth_error_signup_disabled_body">Sarvariin kun amma galmee haaraa hin fudhatu.</string>
+    <string name="auth_error_other_server">Akkaawuntiin kun kan sarvarii biraati.</string>
     <string name="bootstrap_welcome_back">Baga deebitee dhufte</string>
     <string name="bootstrap_continue_as">Akka %1$s itti fufi</string>
     <string name="bootstrap_sign_in_differently">Karaa biraan seeni</string>

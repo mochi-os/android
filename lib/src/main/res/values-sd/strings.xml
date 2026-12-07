@@ -171,6 +171,7 @@
     <string name="auth_error_suspended_body">توھان جو اڪائونٽ معطل ڪيو ويو آھي. جيڪڏھن توھان سمجھو ٿا ته ھي غلطي آھي ته سرور منتظم سان رابطو ڪريو.</string>
     <string name="auth_error_signup_disabled_title">سائن اپ بند آھي</string>
     <string name="auth_error_signup_disabled_body">ھي سرور ھن وقت نوان رجسٽريشن قبول نه ڪري رھيو آھي.</string>
+    <string name="auth_error_other_server">ھي اڪائونٽ ڪنھن ٻئي سرور جو آھي.</string>
     <string name="bootstrap_welcome_back">ڀليڪار آھي واپس</string>
     <string name="bootstrap_continue_as">%1$s طور جاري رکو</string>
     <string name="bootstrap_sign_in_differently">مختلف طريقي سان سائن ان ٿيو</string>

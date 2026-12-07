@@ -168,6 +168,7 @@
     <string name="auth_error_suspended_body">Vaš račun je suspendiran. Kontaktirajte administratora servera ako mislite da je ovo greška.</string>
     <string name="auth_error_signup_disabled_title">Registracija onemogućena</string>
     <string name="auth_error_signup_disabled_body">Ovaj server trenutno ne prihvata nove registracije.</string>
+    <string name="auth_error_other_server">Ovaj račun pripada drugom serveru.</string>
     <string name="bootstrap_welcome_back">Dobrodošli nazad</string>
     <string name="bootstrap_continue_as">Nastavi kao %1$s</string>
     <string name="bootstrap_sign_in_differently">Prijavite se drugačije</string>

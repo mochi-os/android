@@ -169,6 +169,7 @@
     <string name="auth_error_suspended_body">Akun Anda telah ditangguhkan. Hubungi administrator server jika Anda merasa ini adalah kesalahan.</string>
     <string name="auth_error_signup_disabled_title">Pendaftaran dinonaktifkan</string>
     <string name="auth_error_signup_disabled_body">Server ini tidak menerima pendaftaran baru saat ini.</string>
+    <string name="auth_error_other_server">Akun ini milik server lain.</string>
     <string name="bootstrap_welcome_back">Selamat datang kembali</string>
     <string name="bootstrap_continue_as">Lanjutkan sebagai %1$s</string>
     <string name="bootstrap_sign_in_differently">Masuk dengan cara berbeda</string>

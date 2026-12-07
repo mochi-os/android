@@ -5,6 +5,7 @@
 
 package org.mochios.android.auth
 
+import android.accounts.AccountManager
 import android.graphics.Bitmap
 import coil3.ImageLoader
 import coil3.SingletonImageLoader
@@ -13,7 +14,6 @@ import coil3.disk.DiskCache
 import coil3.memory.MemoryCache
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.async
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
@@ -25,8 +25,10 @@ import okhttp3.Cookie
 import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.OkHttpClient
 import okhttp3.Request
+import okhttp3.mockwebserver.Dispatcher
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
+import okhttp3.mockwebserver.RecordedRequest
 import okio.Path.Companion.toOkioPath
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -38,19 +40,20 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.mochios.android.account.MochiAccount
 import org.mochios.android.api.MochiError
 import org.mochios.android.api.toMochiError
 import org.mochios.android.i18n.FakeKeystore
 import org.mochios.android.ui.components.LastViewedStore
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import java.io.File
 import java.security.KeyStore
 import java.util.concurrent.ConcurrentLinkedQueue
-import java.util.concurrent.Executor
 import java.util.concurrent.atomic.AtomicInteger
 import kotlin.coroutines.CoroutineContext
 
@@ -206,11 +209,117 @@ class SessionCacheTest {
     // token the server minted for either account.
     @Test
     fun `a token minted under a session since replaced is not kept`() {
+        val before = session.generation
         runBlocking { session.saveSession("s1", "alice", origin()) }
-        assertEquals(false, runBlocking { session.keepToken("feeds", "token-s0", "s0") })
+        assertEquals(false, runBlocking { session.keepToken("feeds", "token-s0", before) })
         assertNull("THE POINT", runBlocking { session.getToken("feeds") })
-        assertEquals(true, runBlocking { session.keepToken("feeds", "token-s1", "s1") })
+        val held = session.generation
+        assertEquals(true, runBlocking { session.keepToken("feeds", "token-s1", held) })
         assertEquals("token-s1", runBlocking { session.getToken("feeds") })
+        // Switched away and back: the session reads as it did, and the
+        // account switched to may have been the one the server minted for.
+        runBlocking {
+            session.saveSession("s2", "bob", origin())
+            session.saveSession("s1", "alice", origin())
+        }
+        assertEquals("THE POINT: not the same session", false, runBlocking { session.keepToken("feeds", "token-either", held) })
+        assertNull(runBlocking { session.getToken("feeds") })
+    }
+
+    // The sign-in went out, and another account on the same server was taken
+    // up before its answer came back.
+    @Test
+    fun `a sign-in answered after another account was taken up is not kept`() {
+        server.dispatcher = object : Dispatcher() {
+            override fun dispatch(request: RecordedRequest): MockResponse {
+                runBlocking { session.saveSession("adopted", "bob", origin()) }
+                return MockResponse().addHeader("Set-Cookie", "session=late; Path=/").setBody("""{"has_identity": true}""")
+            }
+        }
+        val retrofit = Retrofit.Builder()
+            .baseUrl(server.url("/"))
+            .client(OkHttpClient.Builder().cookieJar(session.cookieJar).build())
+            .addConverterFactory(GsonConverterFactory.create())
+            .build()
+        val auth = AuthRepository(retrofit.create(AuthApi::class.java), retrofit.create(TokenApi::class.java), session)
+        val failure = runCatching { runBlocking { auth.verifyCode("123456") } }.exceptionOrNull()
+        assertTrue("it fails", failure is AuthRepository.Moved)
+        assertEquals("THE POINT: the account taken up keeps its session", "adopted", runBlocking { session.currentToken.first() })
+        assertEquals(account("bob"), session.account.value)
+    }
+
+    // A sign-in ceremony left in the browser, finished after another account
+    // was taken up or signed in, would sign in over it.
+    @Test
+    fun `a session kept ends the sign-in ceremony waiting on the browser`() {
+        runBlocking { session.saveOAuthVerifier("verifier", "nonce") }
+        assertEquals(true, runBlocking { session.oauthCeremony() }.hasVerifier)
+        runBlocking { session.saveSession("adopted", "bob", origin()) }
+        assertEquals("THE POINT: an account taken up", SessionManager.OAuthCeremony(false, null), runBlocking { session.oauthCeremony() })
+        runBlocking {
+            session.saveOAuthVerifier("verifier", "nonce")
+            session.saveSession("signed", origin = origin())
+        }
+        assertEquals("a sign-in", SessionManager.OAuthCeremony(false, null), runBlocking { session.oauthCeremony() })
+        runBlocking {
+            session.saveOAuthVerifier("verifier", "nonce")
+            session.saveSession("foreign", "mallory", "https://elsewhere.example")
+        }
+        assertEquals("a session not kept leaves it", SessionManager.OAuthCeremony(true, "nonce"), runBlocking { session.oauthCeremony() })
+    }
+
+    // A 401 judged for one session, cleared as another account's is held,
+    // signed that account out, its row and synced contacts and calendars too.
+    @Test
+    fun `a sign-out for a session no longer held does nothing`() {
+        shadowOf(AccountManager.get(context)).addAuthenticator(MochiAccount.TYPE)
+        runBlocking {
+            session.saveSession("s2", "bob", origin())
+            session.setBoundAccount("bob")
+        }
+        MochiAccount.upsert(context, "bob", "Bob", "", origin(), null, "s2")
+        assertEquals(false, runBlocking { session.clearIfHeld("first") })
+        assertEquals("THE POINT", "s2", runBlocking { session.currentToken.first() })
+        assertEquals("bob", runBlocking { session.getBoundIdentity() })
+        assertNotNull(MochiAccount.byIdentity(context, "bob"))
+        assertEquals(true, runBlocking { session.clearIfHeld("s2") })
+        assertNull(runBlocking { session.currentToken.first() })
+        assertNull("the session held is signed out with its account", MochiAccount.byIdentity(context, "bob"))
+    }
+
+    // Leaving the app part way through a sign-out cancels it: the store
+    // emptied, the account's row and sealed session stayed for the next
+    // start to sign in with.
+    @Test
+    fun `a sign-out cancelled as it runs still removes the account`() {
+        shadowOf(AccountManager.get(context)).addAuthenticator(MochiAccount.TYPE)
+        runBlocking {
+            session.saveSession("s2", "bob", origin())
+            session.setBoundAccount("bob")
+        }
+        MochiAccount.upsert(context, "bob", "Bob", "", origin(), null, "s2")
+        // Runs what is dispatched to it only when asked, so the sign-out can
+        // be cancelled once its edit of the store has landed.
+        val queue = ConcurrentLinkedQueue<Runnable>()
+        val paused = object : CoroutineDispatcher() {
+            override fun dispatch(context: CoroutineContext, block: Runnable) {
+                queue.add(block)
+            }
+        }
+        val signing = CoroutineScope(paused).launch { session.clearAll() }
+        val deadline = System.currentTimeMillis() + 5_000
+        while (runBlocking { session.currentToken.first() } != null) {
+            check(System.currentTimeMillis() < deadline) { "the sign-out never wrote" }
+            queue.poll()?.run() ?: Thread.sleep(5)
+        }
+        signing.cancel()
+        val finish = System.currentTimeMillis() + 15_000
+        while (!signing.isCompleted) {
+            check(System.currentTimeMillis() < finish) { "the sign-out never finished" }
+            queue.poll()?.run() ?: Thread.sleep(5)
+        }
+        assertNull("THE POINT", MochiAccount.byIdentity(context, "bob"))
+        assertNull(runBlocking { session.getBoundIdentity() })
     }
 
     @Test
@@ -335,8 +444,7 @@ class SessionCacheTest {
     // the next is named only once its own is held.
     @Test
     fun `the account is unnamed before another's session is kept`() {
-        // Held still, so nothing but the session's own changes names an account.
-        val still = SessionManager(context, CoroutineScope(Executor { }.asCoroutineDispatcher()))
+        val still = SessionManager(context)
         runBlocking { still.saveSession("first", "alice", origin()) }
         // Each account named, with the session stored as it was named: the
         // collector runs as the name is set, and reads the store before the
@@ -374,7 +482,7 @@ class SessionCacheTest {
             while (true) queue.poll()?.run() ?: return
         }
         // The account the store holds, read afresh.
-        fun stored() = SessionManager(context, CoroutineScope(Executor { }.asCoroutineDispatcher())).account.value
+        fun stored() = SessionManager(context).account.value
         val binding = CoroutineScope(paused).async { session.bindSession("s1", "alice") }
         // The binding runs up to its write, which runs its change here too,
         // and no further: what is asked for once the write has landed is what
@@ -445,7 +553,7 @@ class SessionCacheTest {
     // after it to the server before.
     @Test
     fun `the address is held in memory as it is written`() {
-        val still = SessionManager(context, CoroutineScope(java.util.concurrent.Executor { }.asCoroutineDispatcher()))
+        val still = SessionManager(context)
         runBlocking { still.setServerUrl("https://written.example/login") }
         assertEquals("https://written.example", still.server.value)
     }
@@ -471,7 +579,7 @@ class SessionCacheTest {
     // that session is.
     @Test
     fun `the account is held in memory as the session naming it is kept`() {
-        val still = SessionManager(context, CoroutineScope(java.util.concurrent.Executor { }.asCoroutineDispatcher()))
+        val still = SessionManager(context)
         runBlocking { still.saveSession("s1", "alice", origin()) }
         assertEquals(account("alice"), still.account.value)
         runBlocking { still.saveSession("s2", origin = origin()) }
@@ -494,7 +602,7 @@ class SessionCacheTest {
     // from what that account's own server serves.
     @Test
     fun `the same identity on another server is another account`() {
-        val still = SessionManager(context, CoroutineScope(Executor { }.asCoroutineDispatcher()))
+        val still = SessionManager(context)
         runBlocking { still.saveSession("s1", "alice", origin()) }
         val honest = still.account.value
         runBlocking {

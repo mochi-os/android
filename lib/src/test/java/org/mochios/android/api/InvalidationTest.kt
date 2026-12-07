@@ -30,6 +30,9 @@ class InvalidationTest {
     private var held: String? = "s1"
     private var cleared = 0
 
+    /** The sessions the interceptor asked to clear, judged dead. */
+    private val judged = mutableListOf<String>()
+
     private fun json(code: Int, body: String) =
         MockResponse().setResponseCode(code).setHeader("Content-Type", "application/json").setBody(body)
 
@@ -46,8 +49,15 @@ class InvalidationTest {
     @After
     fun stop() = server.shutdown()
 
+    /** Clears as [SessionManager.clearIfHeld][org.mochios.android.auth.SessionManager.clearIfHeld] does: only the session judged, while it is held. */
     private fun client(session: () -> String? = { held }) = OkHttpClient.Builder()
-        .addInterceptor(invalidationInterceptor(session = { session() }, clear = { cleared++; held = null }))
+        .addInterceptor(invalidationInterceptor(session = { session() }, clear = { dead ->
+            judged += dead
+            if (session() == dead) {
+                cleared++
+                held = null
+            }
+        }))
         .build()
 
     private fun call(path: String, session: () -> String? = { held }): Pair<Int, String> =
@@ -118,6 +128,7 @@ class InvalidationTest {
         answers["/_/token"] = json(401, """{"error": "authentication_required"}""")
         val sessions = ArrayDeque(listOf("s1", "s2"))
         call("/_/token") { sessions.removeFirstOrNull() ?: "s2" }
+        assertEquals("THE POINT: the session the request rode is the one put to the sign-out", listOf("s1"), judged)
         assertEquals(0, cleared)
     }
 

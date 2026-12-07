@@ -169,6 +169,7 @@
     <string name="auth_error_suspended_body">您的账户已被暂停。如果您认为这是错误，请联系服务器管理员。</string>
     <string name="auth_error_signup_disabled_title">注册已停用</string>
     <string name="auth_error_signup_disabled_body">此服务器目前不接受新注册。</string>
+    <string name="auth_error_other_server">此账户属于另一台服务器。</string>
     <string name="bootstrap_welcome_back">欢迎回来</string>
     <string name="bootstrap_continue_as">以 %1$s 身份继续</string>
     <string name="bootstrap_sign_in_differently">使用其他方式登录</string>

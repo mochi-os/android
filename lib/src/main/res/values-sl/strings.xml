@@ -169,6 +169,7 @@
     <string name="auth_error_suspended_body">Vaš račun je bil začasno onemogočen. Če menite, da gre za napako, se obrnite na skrbnika strežnika.</string>
     <string name="auth_error_signup_disabled_title">Registracija onemogočena</string>
     <string name="auth_error_signup_disabled_body">Ta strežnik trenutno ne sprejema novih registracij.</string>
+    <string name="auth_error_other_server">Ta račun pripada drugemu strežniku.</string>
     <string name="bootstrap_welcome_back">Dobrodošli nazaj</string>
     <string name="bootstrap_continue_as">Nadaljuj kot %1$s</string>
     <string name="bootstrap_sign_in_differently">Prijavite se drugače</string>

@@ -129,12 +129,19 @@ class AssetMintTest {
         assertEquals("THE POINT: asked once", 1, server.requestCount)
     }
 
-    /** Answers each mint with a fresh token marked [mark]; the first replaces the session as it is answered. */
-    private fun switching(mark: String) {
+    /**
+     * Answers each mint with a fresh token marked [mark]; the first replaces
+     * the session as it is answered, and with [back] puts the one it replaced
+     * back again, as switching to another account and back does.
+     */
+    private fun switching(mark: String, back: Boolean = false) {
         var first = true
         server.dispatcher = object : Dispatcher() {
             override fun dispatch(request: RecordedRequest): MockResponse {
-                if (first) runBlocking { session.saveSession("s2", origin = origin()) }
+                if (first) runBlocking {
+                    session.saveSession("s2", origin = origin())
+                    if (back) session.saveSession("s1", origin = origin())
+                }
                 first = false
                 return MockResponse().setBody("""{"token": "${jwt(365L * 86400, mark)}", "asset": "${jwt(30 * 60, mark)}"}""")
             }
@@ -163,6 +170,47 @@ class AssetMintTest {
         runBlocking { session.saveSession("s1", origin = origin()) }
         runBlocking { auth.asset("feeds") }
         assertEquals("nor its asset token", 2, server.requestCount)
+    }
+
+    // Switched to another account and back as the mint was answered: the
+    // session reads as the one it was asked under, and the token may be the
+    // other account's, which across servers would go to this one's server.
+    @Test
+    fun `an asset token minted as another session came and went is kept for neither`() {
+        switching("minted", back = true)
+        assertNull("THE POINT: not given to the load that asked", runBlocking { auth.asset("feeds") })
+        assertNotNull(runBlocking { auth.asset("feeds") })
+        assertEquals("nor held for the session it was asked for", 2, server.requestCount)
+    }
+
+    @Test
+    fun `an app token minted as another session came and went is neither kept nor handed back`() {
+        switching("minted", back = true)
+        val fetched = runBlocking { auth.fetchToken("feeds", fresh = true) }
+        assertTrue("THE POINT: not handed back", fetched.exceptionOrNull() is AuthRepository.Replaced)
+        assertNull("THE POINT", runBlocking { session.getToken("feeds") })
+    }
+
+    // The identity read is answered from the last for the same session: one
+    // read as another account came and went may be that account's.
+    @Test
+    fun `an identity read as another session came and went is not held`() {
+        var first = true
+        server.dispatcher = object : Dispatcher() {
+            override fun dispatch(request: RecordedRequest): MockResponse {
+                if (first) runBlocking {
+                    session.saveSession("s2", origin = origin())
+                    session.saveSession("s1", origin = origin())
+                }
+                first = false
+                return MockResponse().setBody("""{"user": {"email": "", "status": "active"}, "identity": {"id": "A", "name": "A", "fingerprint": "fp"}}""")
+            }
+        }
+        runBlocking { auth.getIdentityInfo() }
+        runBlocking { auth.getIdentityInfo() }
+        assertEquals("THE POINT: asked again", 2, server.requestCount)
+        runBlocking { auth.getIdentityInfo() }
+        assertEquals("then held", 2, server.requestCount)
     }
 
     @Test

@@ -169,6 +169,7 @@
     <string name="auth_error_suspended_body">Ваш аккаунт был заблокирован. Свяжитесь с администратором сервера, если считаете, что это ошибка.</string>
     <string name="auth_error_signup_disabled_title">Регистрация отключена</string>
     <string name="auth_error_signup_disabled_body">Этот сервер сейчас не принимает новые регистрации.</string>
+    <string name="auth_error_other_server">Этот аккаунт принадлежит другому серверу.</string>
     <string name="bootstrap_welcome_back">С возвращением</string>
     <string name="bootstrap_continue_as">Продолжить как %1$s</string>
     <string name="bootstrap_sign_in_differently">Войти другим способом</string>

@@ -8,7 +8,10 @@ package org.mochios.android.ui
 import android.accounts.AccountManager
 import android.content.Context
 import android.os.Looper
+import androidx.lifecycle.viewModelScope
 import com.google.gson.Gson
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.first
 import kotlin.concurrent.thread
 import kotlinx.coroutines.runBlocking
@@ -26,10 +29,13 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.mochios.android.R
 import org.mochios.android.account.MochiAccount
+import org.mochios.android.api.MochiError
 import org.mochios.android.api.serverInterceptor
 import org.mochios.android.auth.AuthApi
 import org.mochios.android.auth.AuthRepository
+import org.mochios.android.auth.PasskeyManager
 import org.mochios.android.auth.SessionManager
 import org.mochios.android.auth.ShellApi
 import org.mochios.android.auth.TokenApi
@@ -40,6 +46,7 @@ import org.mochios.android.i18n.PreferencesManager
 import org.mochios.android.notifications.NotificationsApi
 import org.mochios.android.notifications.NotificationsRepository
 import org.mochios.android.notifications.NotificationsUnreadStore
+import org.mochios.android.ui.auth.AuthViewModel
 import org.mochios.android.websocket.MochiWebSocket
 import org.mochios.android.websocket.SocketSession
 import org.robolectric.RobolectricTestRunner
@@ -51,6 +58,7 @@ import retrofit2.converter.gson.GsonConverterFactory
 import java.util.Base64
 import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicInteger
 import kotlin.random.Random
 
 /**
@@ -67,9 +75,17 @@ class AccountSwitchTest {
     private lateinit var session: SessionManager
     private lateinit var model: AppBootstrapViewModel
     private lateinit var base: String
+    private lateinit var auth: AuthRepository
+    private lateinit var preferences: PreferencesManager
+    private lateinit var socket: MochiWebSocket
+    private lateinit var store: NotificationsUnreadStore
 
     /** The session each identity read carried. */
     private val sent = CopyOnWriteArrayList<String>()
+
+    /** How a test answers the token mints, in place of a token. */
+    @Volatile
+    private var minting: ((RecordedRequest) -> MockResponse)? = null
 
     @Before
     fun begin() {
@@ -83,7 +99,7 @@ class AccountSwitchTest {
                 val cookie = request.getHeader("Cookie").orEmpty()
                 val value = cookie.substringAfter("session=", "").substringBefore(';')
                 return when (request.path) {
-                    "/_/token" -> MockResponse().setBody("""{"token": "t"}""")
+                    "/_/token" -> minting?.invoke(request) ?: MockResponse().setBody("""{"token": "t"}""")
                     "/_/identity" -> {
                         sent += value
                         val identity = when (value) {
@@ -112,9 +128,9 @@ class AccountSwitchTest {
             .client(OkHttpClient.Builder().addInterceptor(serverInterceptor { session.server.value }).cookieJar(session.cookieJar).build())
             .addConverterFactory(GsonConverterFactory.create())
             .build()
-        val auth = AuthRepository(retrofit.create(AuthApi::class.java), retrofit.create(TokenApi::class.java), session)
-        val preferences = PreferencesManager(context, session, retrofit.create(PreferencesApi::class.java), auth, retrofit.create(ShellApi::class.java))
-        val socket = MochiWebSocket(OkHttpClient(), Gson(), object : SocketSession {
+        auth = AuthRepository(retrofit.create(AuthApi::class.java), retrofit.create(TokenApi::class.java), session)
+        preferences = PreferencesManager(context, session, retrofit.create(PreferencesApi::class.java), auth, retrofit.create(ShellApi::class.java))
+        socket = MochiWebSocket(OkHttpClient(), Gson(), object : SocketSession {
             override suspend fun serverUrl(): String = base
 
             override suspend fun token(app: String): String? = null
@@ -122,24 +138,39 @@ class AccountSwitchTest {
             override suspend fun invalidate(app: String) {
             }
         })
-        val store = NotificationsUnreadStore(NotificationsRepository(retrofit.create(NotificationsApi::class.java)), socket, session, context)
+        store = NotificationsUnreadStore(NotificationsRepository(retrofit.create(NotificationsApi::class.java)), socket, session, context)
         shadowOf(AccountManager.get(context)).addAuthenticator(MochiAccount.TYPE)
         model = AppBootstrapViewModel(session, auth, preferences, socket, store, context)
     }
 
     @After
     fun end() {
+        // Never cleared, a test's view model would go on following the
+        // session store, which the next test shares, and act on its changes.
+        model.viewModelScope.cancel()
         server.shutdown()
     }
 
-    private fun until(done: () -> Boolean) {
-        val deadline = System.currentTimeMillis() + 5_000
+    private fun until(seconds: Int = 5, done: () -> Boolean) {
+        val deadline = System.currentTimeMillis() + seconds * 1_000L
         while (!done()) {
             shadowOf(Looper.getMainLooper()).idleFor(50, TimeUnit.MILLISECONDS)
             check(System.currentTimeMillis() < deadline) { "timed out at ${model.stage.value}" }
             Thread.sleep(10)
         }
     }
+
+    /** Let what is queued run until [done], or five seconds have passed. */
+    private fun idle(done: () -> Boolean) {
+        val deadline = System.currentTimeMillis() + 5_000
+        while (!done() && System.currentTimeMillis() < deadline) {
+            shadowOf(Looper.getMainLooper()).idleFor(50, TimeUnit.MILLISECONDS)
+            Thread.sleep(10)
+        }
+    }
+
+    /** Whether the start has decided: past booting and bootstrapping. */
+    private fun decided() = model.stage.value.let { stage -> stage !is AuthStage.Booting && stage !is AuthStage.Bootstrapping }
 
     /** Let what is queued run: an accounts update and what it starts. */
     private fun settle() {
@@ -250,5 +281,126 @@ class AccountSwitchTest {
             assertFalse("then it is A's", session.bindSession("sx", "B"))
             assertFalse("nor is a session replaced since it was read bound", session.bindSession("sb", "A"))
         }
+    }
+
+    // A server answering a sign-in with an identity the phone holds for
+    // another server: published, it took that account's row and session,
+    // which the sibling apps and the contacts and calendar sync follow.
+    @Test
+    fun `an identity the phone holds for another server is refused`() {
+        MochiAccount.upsert(context, "A", "A", "", "https://honest.example", null, "honest")
+        // The account bound before the sign-in, on this server, being signed
+        // in again as its session can no longer be read: a sign-out in the
+        // refusal's place would take it from the phone.
+        MochiAccount.upsert(context, "B", "B", "", base, null, "sb")
+        val garbled = "sealed:" + Base64.getEncoder().encodeToString(Random(7).nextBytes(48))
+        context.getSharedPreferences("mochi_sessions", Context.MODE_PRIVATE).edit().putString("B", garbled).commit()
+        runBlocking { session.setBoundAccount("B") }
+        settle()
+        // The session the sign-in kept names no account yet.
+        model.start("feeds")
+        until { decided() }
+        settle()
+        val stage = model.stage.value
+        assertEquals("THE POINT: the user is told", AuthStage.NeedsLogin(MochiError.Local(R.string.auth_error_other_server)), stage)
+        val held = MochiAccount.byIdentity(context, "A")!!
+        assertEquals("THE POINT: the account keeps its server", "https://honest.example", held.server)
+        assertEquals("and its session", "honest", held.session)
+        assertNull("THE POINT: not signed in on the server that claimed it", runBlocking { session.currentToken.first() })
+        assertEquals("nor bound to it", "B", runBlocking { session.getBoundIdentity() })
+        assertNull(session.account.value)
+        assertNotNull("THE POINT: the account bound before stays", MochiAccount.byIdentity(context, "B"))
+        // The sign-in screen says so.
+        val screen = AuthViewModel(auth, session, PasskeyManager(context, session))
+        screen.refuse((stage as AuthStage.NeedsLogin).failure!!)
+        assertEquals(stage.failure, screen.uiState.value.error)
+    }
+
+    // An account written with its server's address as an older release kept
+    // it signs in again on that server.
+    @Test
+    fun `the same identity on the same server is published`() {
+        MochiAccount.upsert(context, "A", "A", "", "$base/", null, "older")
+        settle()
+        model.start("feeds")
+        until { ready(1) }
+        val held = MochiAccount.byIdentity(context, "A")!!
+        assertEquals("THE POINT", "sa", held.session)
+        assertEquals(base, held.server)
+        assertEquals("A", runBlocking { session.getBoundIdentity() })
+    }
+
+    @Test
+    fun `an account is not moved to another server`() {
+        MochiAccount.upsert(context, "A", "A", "a@example.org", "https://honest.example", null, "honest")
+        assertFalse("THE POINT", MochiAccount.upsert(context, "A", "A", "a@example.org", base, null, "claimed"))
+        val held = MochiAccount.byIdentity(context, "A")!!
+        assertEquals("https://honest.example", held.server)
+        assertEquals("THE POINT: nor its session replaced", "honest", held.session)
+        assertTrue("its own server refreshes it", MochiAccount.upsert(context, "A", "A", "a@example.org", "https://honest.example:443/", null, "renewed"))
+        assertEquals("renewed", MochiAccount.byIdentity(context, "A")!!.session)
+    }
+
+    // Leaving the app while a sign-out waited on the server cancelled it
+    // before the session went: the next start signed back in.
+    @Test
+    fun `a sign-out finishes though leaving the app cancels it`() {
+        val asked = CompletableDeferred<Unit>()
+        val answered = CompletableDeferred<Unit>()
+        model.viewModelScope.cancel()
+        model = AppBootstrapViewModel(session, auth, preferences, socket, store, context) {
+            asked.complete(Unit)
+            answered.await()
+        }
+        model.start("feeds")
+        until { ready(1) }
+        assertNotNull(MochiAccount.byIdentity(context, "A"))
+        model.logout()
+        until { asked.isCompleted }
+        // Leaving the app clears the view model, which cancels what it started.
+        model.viewModelScope.cancel()
+        answered.complete(Unit)
+        idle { runBlocking { session.currentToken.first() } == null && MochiAccount.byIdentity(context, "A") == null }
+        assertNull("THE POINT: signed out", runBlocking { session.currentToken.first() })
+        assertNull("THE POINT: the account with it", MochiAccount.byIdentity(context, "A"))
+    }
+
+    // The mint was refused as another account's session was put in place:
+    // signed out, that account went, its row and synced data with it.
+    @Test
+    fun `a start's mint refused as another account is taken up does not sign that one out`() {
+        val refused = CompletableDeferred<Unit>()
+        // Every mint is refused, the preferences' as well as the app's.
+        minting = { _ ->
+            runBlocking { session.saveSession("sb", "B", base) }
+            refused.complete(Unit)
+            MockResponse().setResponseCode(401).setBody("""{"error": "authentication_required"}""")
+        }
+        model.start("feeds")
+        until { refused.isCompleted }
+        settle()
+        assertEquals("THE POINT", "sb", runBlocking { session.currentToken.first() })
+    }
+
+    @Test
+    fun `a mint retried as another account is taken up does not sign that one out`() {
+        val mints = AtomicInteger()
+        // The app's own mints; the preferences' warm-up mints its own token.
+        minting = { request ->
+            when {
+                !request.body.readUtf8().contains("\"feeds\"") -> MockResponse().setBody("""{"token": "t"}""")
+                mints.incrementAndGet() == 1 -> MockResponse().setResponseCode(500).setBody("""{"error": "unreachable"}""")
+                else -> {
+                    runBlocking { session.saveSession("sb", "B", base) }
+                    MockResponse().setResponseCode(401).setBody("""{"error": "authentication_required"}""")
+                }
+            }
+        }
+        model.start("feeds")
+        until { ready(1) }
+        // Retried five seconds on.
+        until(15) { mints.get() >= 2 }
+        settle()
+        assertEquals("THE POINT", "sb", runBlocking { session.currentToken.first() })
     }
 }

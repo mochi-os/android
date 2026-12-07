@@ -167,6 +167,7 @@
     <string name="auth_error_suspended_body">Cuentamax sayt\'ayatawa. Pantjasiwi sasin amuyasta ukhax servidoran administradorapamp aruskipt\'am.</string>
     <string name="auth_error_signup_disabled_title">Qillqantasiñax desactivatawa</string>
     <string name="auth_error_signup_disabled_body">Aka servidorax jichhax janiw machaq qillqantasiwinak katuqkiti.</string>
+    <string name="auth_error_other_server">Aka cuentax yaqha servidoranwa.</string>
     <string name="bootstrap_welcome_back">Wasitat suma jutawi</string>
     <string name="bootstrap_continue_as">%1$s ukham sarantaskakim</string>
     <string name="bootstrap_sign_in_differently">Mä yaqha tuqit mantam</string>

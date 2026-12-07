@@ -173,6 +173,7 @@
     <string name="auth_error_suspended_body">Ο λογαριασμός σας έχει ανασταλεί. Επικοινωνήστε με τον διαχειριστή του διακομιστή αν θεωρείτε ότι πρόκειται για λάθος.</string>
     <string name="auth_error_signup_disabled_title">Η εγγραφή είναι απενεργοποιημένη</string>
     <string name="auth_error_signup_disabled_body">Αυτός ο διακομιστής δεν δέχεται νέες εγγραφές αυτή τη στιγμή.</string>
+    <string name="auth_error_other_server">Αυτός ο λογαριασμός ανήκει σε άλλον διακομιστή.</string>
     <string name="bootstrap_welcome_back">Καλώς ήρθατε ξανά</string>
     <string name="bootstrap_continue_as">Συνέχεια ως %1$s</string>
     <string name="bootstrap_sign_in_differently">Σύνδεση με διαφορετικό τρόπο</string>

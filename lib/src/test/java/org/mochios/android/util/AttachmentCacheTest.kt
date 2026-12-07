@@ -5,9 +5,10 @@
 
 package org.mochios.android.util
 
+import android.content.Intent
+import android.net.Uri
 import androidx.core.content.FileProvider
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.asCoroutineDispatcher
+import androidx.core.content.IntentCompat
 import kotlinx.coroutines.runBlocking
 import okhttp3.OkHttpClient
 import okhttp3.ResponseBody.Companion.toResponseBody
@@ -27,13 +28,13 @@ import org.mochios.android.api.OwnedAddress
 import org.mochios.android.auth.SessionManager
 import org.mochios.android.i18n.FakeKeystore
 import org.mochios.android.model.Attachment
+import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.util.ReflectionHelpers
 import java.io.File
-import java.util.concurrent.Executor
 
 /**
  * What the opener keeps on the device: the files it downloads and stages are
@@ -69,16 +70,61 @@ class AttachmentCacheTest {
         val shared = file("shared/old.pdf", 8 * day, now)
         val account = file(AttachmentOpener.holder(dir, "alice").name + "/old.pdf", 8 * day, now)
         val bytes = file("bytes/copy/old.pdf", 8 * day, now)
+        val staged = file("shared/copy/old.pdf", 8 * day, now)
         val fresh = file("fresh.pdf", day, now)
         val kept = file("bytes/kept/fresh.pdf", day, now)
+        val sharing = file("shared/kept/fresh.pdf", day, now)
         AttachmentOpener.prune(dir, now)
         assertFalse(old.exists())
         assertFalse("the shared copies too", shared.exists())
         assertFalse("and each account's", account.exists())
         assertFalse("and the bytes handed in", bytes.exists())
         assertFalse("with the directory each was kept apart in", bytes.parentFile!!.exists())
+        assertFalse(staged.exists())
+        assertFalse("THE POINT: and the directory each share was staged in", staged.parentFile!!.exists())
         assertTrue(fresh.exists())
         assertTrue(kept.exists())
+        assertTrue(sharing.exists())
+    }
+
+    // Left empty by a share that failed before its copy was written, or by a
+    // process that died between the two.
+    @Test
+    fun `an old empty directory a share was staged in is pruned`() {
+        val now = System.currentTimeMillis()
+        val old = File(dir, "shared/old").apply { mkdirs(); setLastModified(now - 8 * day) }
+        val made = File(dir, "shared/made").apply { mkdirs() }
+        AttachmentOpener.prune(dir, now)
+        assertFalse("THE POINT", old.exists())
+        assertTrue("one made since may be about to be written in", made.exists())
+    }
+
+    // A recipient's grant names the staged copy's path, which the provider
+    // resolves on every read, for as long as the recipient holds it.
+    @Test
+    fun `a share of the same name later is not read through an earlier grant`() {
+        dir.deleteRecursively()
+        Robolectric.setupContentProvider(AttachmentFileProvider::class.java)
+        fun shared(text: String): Uri {
+            val source = File(dir, "$text.pdf").apply { parentFile?.mkdirs(); writeText(text) }
+            assertTrue(runBlocking { AttachmentOpener.share(context, AttachmentOpener.UnopenedFile(source, "report.pdf", "application/pdf")) })
+            val chooser = shadowOf(context).nextStartedActivity
+            val send = IntentCompat.getParcelableExtra(chooser, Intent.EXTRA_INTENT, Intent::class.java)!!
+            return IntentCompat.getParcelableExtra(send, Intent.EXTRA_STREAM, Uri::class.java)!!
+        }
+        fun read(uri: Uri): String = context.contentResolver.openInputStream(uri)!!.use { input -> input.readBytes().decodeToString() }
+        val first = shared("alice")
+        val second = shared("bob")
+        assertEquals("THE POINT: the first recipient still reads the copy shared with it", "alice", read(first))
+        assertEquals("bob", read(second))
+    }
+
+    @Test
+    fun `a name of dots alone is not taken as a file name`() {
+        assertEquals("THE POINT", listOf("download", "download"), listOf(".", "..").map { name -> AttachmentOpener.safeName(name) })
+        assertEquals("report.pdf", AttachmentOpener.safeName("report.pdf"))
+        assertEquals("...", AttachmentOpener.safeName("..."))
+        assertEquals("download", AttachmentOpener.safeName(""))
     }
 
     // A market asset fetched for one account, written after another signed
@@ -200,7 +246,7 @@ class AttachmentCacheTest {
         try {
             dir.deleteRecursively()
             val origin = server.url("/").toString()
-            val session = SessionManager(context, CoroutineScope(Executor { }.asCoroutineDispatcher()))
+            val session = SessionManager(context)
             runBlocking {
                 session.clearAll()
                 session.setServerUrl(origin)

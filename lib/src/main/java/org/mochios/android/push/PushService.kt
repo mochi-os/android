@@ -19,6 +19,7 @@ import android.util.Log
 import com.google.gson.Gson
 import dagger.hilt.android.AndroidEntryPoint
 import dagger.hilt.android.EntryPointAccessors
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -45,8 +46,10 @@ import org.mochios.android.api.ApiClient
 import org.mochios.android.api.foreignClient
 import org.mochios.android.api.ApiException
 import org.mochios.android.api.unwrapRaw
+import org.mochios.android.auth.SessionManager
 import org.mochios.android.auth.Token
 import org.mochios.android.auth.TokenApi
+import org.mochios.android.notifications.NotificationsRepository
 import org.mochios.android.util.isServerOrigin
 import org.mochios.android.model.WebSocketEvent
 import org.mochios.android.websocket.Mint
@@ -437,16 +440,33 @@ class PushService : Service() {
                 context.applicationContext,
                 PushEntryPoint::class.java
             )
-            val identity = deps.sessionManager().getBoundIdentity().orEmpty()
+            removeAccount(deps.sessionManager(), deps.pushAccountStore(), deps.notificationsRepository())
+        }
+
+        /**
+         * [removeAccount] over the bound identity [sessions] names, the
+         * account ids [store] holds and the server [notifications] reaches. A
+         * cancelled removal throws, as the caller was cancelled: swallowed
+         * with the failures, the caller went on as though it had ended and
+         * stopped at its next suspension, part way through the sign-out.
+         */
+        internal suspend fun removeAccount(
+            sessions: SessionManager,
+            store: PushAccountStore,
+            notifications: NotificationsRepository,
+        ) {
+            val identity = sessions.getBoundIdentity().orEmpty()
             if (identity.isBlank()) return
-            val store = deps.pushAccountStore()
             val accountId = store.read(identity) ?: return
-            runCatching { deps.notificationsRepository().removeAccount(accountId) }
+            runCatching { notifications.removeAccount(accountId) }
                 .onSuccess {
                     Log.i(TAG, "Removed push account $accountId")
                     store.clear(identity)
                 }
-                .onFailure { e -> Log.w(TAG, "accounts/remove failed: ${e.message}") }
+                .onFailure { e ->
+                    if (e is CancellationException) throw e
+                    Log.w(TAG, "accounts/remove failed: ${e.message}")
+                }
         }
     }
 }

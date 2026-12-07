@@ -15,16 +15,14 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import dagger.hilt.android.qualifiers.ApplicationContext
-import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -48,16 +46,7 @@ import javax.inject.Singleton
 private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "mochi_session")
 
 @Singleton
-class SessionManager internal constructor(
-    private val context: Context,
-    following: CoroutineScope,
-) {
-    /**
-     * [following] is where [server] is kept current from the store; a test
-     * holds it still to see what [setServerUrl] sets by itself.
-     */
-    @Inject constructor(@ApplicationContext context: Context) :
-        this(context, CoroutineScope(SupervisorJob() + Dispatchers.IO))
+class SessionManager @Inject constructor(@ApplicationContext private val context: Context) {
 
     companion object {
         private val KEY_SERVER_URL = stringPreferencesKey("server_url")
@@ -137,10 +126,13 @@ class SessionManager internal constructor(
     private val held = MutableStateFlow(runBlocking { dataStore.data.first()[KEY_SERVER_URL] ?: DEFAULT_SERVER_URL })
 
     /**
-     * The server address, held in memory: read once as this is made, then
-     * kept current from the store, and set as [setServerUrl] writes. For the
-     * image pipeline and the players, which ask on the main thread for every
-     * request, and for anything else that needs it without a suspension.
+     * The server address, held in memory: read once as this is made, and set
+     * as [setServerUrl], the address's one writer, stores it. Not followed
+     * from the store as well: an emission of the store arriving after
+     * [setServerUrl] had set it put the server before back, and the cookie
+     * jar sent the session held there. For the image pipeline and the
+     * players, which ask on the main thread for every request, and for
+     * anything else that needs it without a suspension.
      */
     val server: StateFlow<String> = held.asStateFlow()
 
@@ -173,16 +165,24 @@ class SessionManager internal constructor(
     /**
      * Held through the whole of each change to the session, the server and
      * the account named ([saveSession], [bindSession], [setServerUrl],
-     * [clearAll]), so none interleaves another. Not reentrant: none of them
-     * calls another.
+     * [clearAll], [clearIfHeld], [dropSession]), so none interleaves another.
+     * Not reentrant: none of them calls another.
      */
     private val changing = Mutex()
 
-    init {
-        following.launch {
-            serverUrl.collect { address -> point(address) }
-        }
-    }
+    /**
+     * Moves on each time the session held is replaced or dropped
+     * ([saveSession], [setServerUrl] to another server, [clearAll],
+     * [clearIfHeld], [dropSession]), in the same edit of the store, under
+     * [changing]. Held in memory only. What was asked for under one session
+     * is kept only while it has not moved ([keepToken], [saveSession]'s
+     * `expected`): comparing the sessions themselves takes an account
+     * switched away from and back to, whose session reads the same again,
+     * for one that never left.
+     */
+    @Volatile
+    var generation = 0L
+        private set
 
     /** Hold [address] as the server and [identity] as the session's, and name the account they make. */
     private fun hold(address: String, identity: String?) {
@@ -242,6 +242,7 @@ class SessionManager internal constructor(
                 // The binding names an identity on the old server. Left in place, a
                 // surviving AccountManager row is adopted and points us back at it.
                 prefs.remove(KEY_BOUND_IDENTITY)
+                generation++
             }
             if (!changed) {
                 point(server)
@@ -263,16 +264,20 @@ class SessionManager internal constructor(
      *
      * False, and nothing kept, unless [origin] is the server held when it is
      * stored: another server chosen since would otherwise be sent the
-     * session.
+     * session. False too when [expected], the [generation] a sign-in read as
+     * it asked, has moved since: another account taken up on the same server
+     * meanwhile would otherwise be replaced by an answer that came late.
      *
      * The account held is unnamed ([account]) before the session is replaced,
      * so no request made for it is sent with the next one's credential. The
      * apps' tokens go unless the session is the same account's: core refuses
      * a token naming another user than the session. Other hosts' cookies go
      * too, so a host whose images both accounts load cannot tell it is one
-     * phone.
+     * phone. So does a sign-in ceremony still waiting on the browser: its
+     * return, however late, would sign in over the session kept here.
      */
-    suspend fun saveSession(cookie: String, identity: String? = null, origin: String): Boolean = changing.withLock {
+    suspend fun saveSession(cookie: String, identity: String? = null, origin: String, expected: Long? = null): Boolean = changing.withLock {
+        if (expected != null && expected != generation) return@withLock false
         sign(null)
         var kept = false
         var previous: String? = null
@@ -283,6 +288,9 @@ class SessionManager internal constructor(
             if (identity == null || previous != identity) dropTokens(prefs)
             prefs[KEY_SESSION_COOKIE] = sealed.seal(cookie)
             if (identity != null) prefs[KEY_SESSION_IDENTITY] = identity else prefs.remove(KEY_SESSION_IDENTITY)
+            prefs.remove(KEY_OAUTH_VERIFIER)
+            prefs.remove(KEY_OAUTH_NONCE)
+            generation++
             kept = true
         }
         if (!kept) {
@@ -401,15 +409,17 @@ class SessionManager internal constructor(
     }
 
     /**
-     * Cache [jwt], minted for [app] under [session], as [saveToken] does, if
-     * [session] is still the session held: false, and nothing kept, when it
-     * has been replaced since, as the token may then be either account's.
-     * Asked in the same edit that stores it, so no replacement falls between.
+     * Cache [jwt], minted for [app] while the session held was [generation]'s,
+     * as [saveToken] does, if it still is: false, and nothing kept, when the
+     * session has been replaced since, as the token may then be either
+     * account's, even where the session now held reads the same as the one it
+     * was asked under. Asked in the same edit that stores it, and the session
+     * is replaced in an edit of its own, so no replacement falls between.
      */
-    suspend fun keepToken(app: String, jwt: String, session: String?): Boolean {
+    suspend fun keepToken(app: String, jwt: String, generation: Long): Boolean {
         var kept = false
         dataStore.edit { prefs ->
-            if (prefs[KEY_SESSION_COOKIE]?.let { sealed.open(it) } != session) return@edit
+            if (generation != this.generation) return@edit
             store(prefs, app, jwt, Token.form(app))
             kept = true
         }
@@ -429,11 +439,69 @@ class SessionManager internal constructor(
      * Sign out: the session, every app token, the binding and any ceremony in
      * flight go, with the account's synced contacts and calendars; the server
      * address and its theme stay ([KEPT]).
+     *
+     * Not cancellable, from waiting for [changing] on: a caller cancelled
+     * part way, as a screen left is, would otherwise leave the store emptied
+     * and the account's row and sealed session behind, which the next start
+     * signs in with again.
      */
-    suspend fun clearAll() = changing.withLock {
+    suspend fun clearAll() = withContext(NonCancellable) {
+        changing.withLock { clear() }
+    }
+
+    /**
+     * [clearAll], if [session] is still the session held, compared under the
+     * same lock as the sign-out itself: false, and nothing cleared, when
+     * another has been put in its place since it was judged dead. That one
+     * is another account's, and the sign-out would take that account's row
+     * and its synced contacts and calendars with it.
+     */
+    suspend fun clearIfHeld(session: String?): Boolean = withContext(NonCancellable) {
+        changing.withLock {
+            if (stored() != session) return@withLock false
+            clear()
+            true
+        }
+    }
+
+    /**
+     * Drop [session], if it is still the session held, with every app token,
+     * the other cookies its answers set and the account it names, and nothing
+     * else: the binding, the phone's accounts, their sealed sessions and their
+     * synced contacts and calendars stay. For a sign-in refused before it was
+     * bound, which [clearAll] would take the account bound before it with.
+     * False, and nothing dropped, when another session has been put in its
+     * place since.
+     */
+    suspend fun dropSession(session: String): Boolean = withContext(NonCancellable) {
+        changing.withLock {
+            var dropped = false
+            dataStore.edit { prefs ->
+                if (prefs[KEY_SESSION_COOKIE]?.let { sealed.open(it) } != session) return@edit
+                dropTokens(prefs)
+                prefs.remove(KEY_SESSION_COOKIE)
+                prefs.remove(KEY_SESSION_IDENTITY)
+                generation++
+                dropped = true
+            }
+            if (dropped) {
+                cookieStore.clear()
+                sealed.forget()
+                sign(null)
+            }
+            dropped
+        }
+    }
+
+    /** The session held, as the store has it now. */
+    private suspend fun stored(): String? = dataStore.data.first()[KEY_SESSION_COOKIE]?.let { sealed.open(it) }
+
+    /** [clearAll]'s body, run under [changing]. */
+    private suspend fun clear() {
         val identity = dataStore.data.first()[KEY_BOUND_IDENTITY]
         dataStore.edit { prefs ->
             for (key in prefs.asMap().keys - KEPT) prefs.remove(key)
+            generation++
         }
         // The other cookies the account's responses set go with it.
         cookieStore.clear()

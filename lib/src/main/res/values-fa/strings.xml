@@ -173,6 +173,7 @@
     <string name="auth_error_suspended_body">حساب شما تعلیق شده است. اگر فکر می‌کنید این یک اشتباه است، با مدیر سرور تماس بگیرید.</string>
     <string name="auth_error_signup_disabled_title">ثبت‌نام غیرفعال است</string>
     <string name="auth_error_signup_disabled_body">این سرور در حال حاضر ثبت‌نام جدید را نمی‌پذیرد.</string>
+    <string name="auth_error_other_server">این حساب متعلق به سرور دیگری است.</string>
     <string name="bootstrap_welcome_back">خوش آمدید</string>
     <string name="bootstrap_continue_as">ادامه به‌عنوان %1$s</string>
     <string name="bootstrap_sign_in_differently">ورود به روشی دیگر</string>

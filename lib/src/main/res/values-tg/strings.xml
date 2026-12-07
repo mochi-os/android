@@ -169,6 +169,7 @@
     <string name="auth_error_suspended_body">Ҳисоби шумо боздошта шудааст. Агар фикр кунед, ки ин хатост, ба маъмури сервер муроҷиат кунед.</string>
     <string name="auth_error_signup_disabled_title">Бақайдгирӣ ғайрифаъол аст</string>
     <string name="auth_error_signup_disabled_body">Ин сервер айни замон бақайдгирии навро қабул намекунад.</string>
+    <string name="auth_error_other_server">Ин ҳисоб ба сервери дигар тааллуқ дорад.</string>
     <string name="bootstrap_welcome_back">Хуш омадед боз</string>
     <string name="bootstrap_continue_as">Идома ҳамчун %1$s</string>
     <string name="bootstrap_sign_in_differently">Ба тарзи дигар ворид шавед</string>

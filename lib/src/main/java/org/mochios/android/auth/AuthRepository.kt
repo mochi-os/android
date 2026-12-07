@@ -80,22 +80,25 @@ class AuthRepository @Inject constructor(
     }
 
     suspend fun verifyCode(code: String): AuthResult {
+        val expected = sessionManager.generation
         val response = authApi.verify(CodeRequest(code))
-        extractSessionCookie(response)
+        extractSessionCookie(response, expected)
         val data = response.unwrapRaw()
         return mapVerifyResponse(data)
     }
 
     suspend fun verifyTotp(email: String, code: String): AuthResult {
+        val expected = sessionManager.generation
         val response = authApi.verifyTotp(TotpRequest(email, code))
-        extractSessionCookie(response)
+        extractSessionCookie(response, expected)
         val data = response.unwrapRaw()
         return mapVerifyResponse(data)
     }
 
     suspend fun completeMfa(partial: String, emailCode: String?, totpCode: String?): AuthResult {
+        val expected = sessionManager.generation
         val response = authApi.completeMfa(MfaRequest(partial, emailCode, totpCode))
-        extractSessionCookie(response)
+        extractSessionCookie(response, expected)
         val data = response.unwrapRaw()
         return mapVerifyResponse(data)
     }
@@ -117,6 +120,7 @@ class AuthRepository @Inject constructor(
         authenticatorData: String,
         signature: String
     ): AuthResult {
+        val expected = sessionManager.generation
         val response = authApi.passkeyFinish(
             PasskeyFinishRequest(
                 ceremony = ceremony,
@@ -130,14 +134,15 @@ class AuthRepository @Inject constructor(
                 )
             )
         )
-        extractSessionCookie(response)
+        extractSessionCookie(response, expected)
         val data = response.unwrapRaw()
         return mapVerifyResponse(data)
     }
 
     suspend fun verifyRecoveryCode(username: String, code: String): AuthResult {
+        val expected = sessionManager.generation
         val response = authApi.verifyRecoveryCode(RecoveryRequest(username, code))
-        extractSessionCookie(response)
+        extractSessionCookie(response, expected)
         val data = response.unwrapRaw()
         return mapVerifyResponse(data)
     }
@@ -149,6 +154,9 @@ class AuthRepository @Inject constructor(
      * token dies with its session, and the sign-out that follows clears it.
      * A mint that the session was replaced during fails ([Replaced]): its
      * token may be either account's, so it is neither kept nor handed back.
+     * Replaced is told by [SessionManager.generation], not by the session's
+     * value, which reads the same again once the account switched away from
+     * is switched back to.
      */
     suspend fun fetchToken(app: String, fresh: Boolean = false): Result<String> {
         if (!fresh) {
@@ -158,10 +166,10 @@ class AuthRepository @Inject constructor(
             }
         }
         return runCatching {
-            val session = sessionManager.currentToken.first()
+            val generation = sessionManager.generation
             val response = tokenApi.fetchToken(Token.request(app)).unwrapRaw()
-            if (!sessionManager.keepToken(app, response.token, session)) throw Replaced()
-            hold(app, session, response.asset)
+            if (!sessionManager.keepToken(app, response.token, generation)) throw Replaced()
+            hold(app, generation, response.asset)
             response.token
         }
     }
@@ -183,10 +191,11 @@ class AuthRepository @Inject constructor(
      * once.
      */
     suspend fun asset(app: String): String? {
-        val session = sessionManager.currentToken.first() ?: return null
-        held(app, session)?.let { held -> return held.token.ifEmpty { null } }
+        val generation = sessionManager.generation
+        sessionManager.currentToken.first() ?: return null
+        held(app, generation)?.let { held -> return held.token.ifEmpty { null } }
         return minting.computeIfAbsent(app) { Mutex() }.withLock {
-            held(app, session)?.let { held -> return@withLock held.token.ifEmpty { null } }
+            held(app, generation)?.let { held -> return@withLock held.token.ifEmpty { null } }
             val response = try {
                 tokenApi.fetchToken(Token.request(app)).unwrapRaw()
             } catch (e: CancellationException) {
@@ -194,30 +203,33 @@ class AuthRepository @Inject constructor(
             } catch (_: Exception) {
                 return@withLock null
             }
-            // Minted as the session was replaced, it may be either account's.
-            if (sessionManager.currentToken.first() != session) return@withLock null
-            hold(app, session, response.asset)
-            held(app, session)?.token?.ifEmpty { null }
+            // Minted as the session was replaced, it may be either account's,
+            // though the session held now reads as the one it was asked under.
+            if (sessionManager.generation != generation) return@withLock null
+            hold(app, generation, response.asset)
+            held(app, generation)?.token?.ifEmpty { null }
         }
     }
 
     /** [asset] for the asset client's threads, which have no coroutine. */
     fun assetBlocking(app: String): String? = runBlocking { asset(app) }
 
-    /** What [app] holds for [session] with life left: an asset token, or the answer that there is none. */
-    private fun held(app: String, session: String): HeldAsset? =
-        assets[app]?.takeIf { held -> held.session == session && held.until - System.currentTimeMillis() > ASSET_MARGIN }
+    /**
+     * What [app] holds for the session of [generation] ([SessionManager.generation])
+     * with life left: an asset token, or the answer that there is none.
+     */
+    private fun held(app: String, generation: Long): HeldAsset? =
+        assets[app]?.takeIf { held -> held.generation == generation && held.until - System.currentTimeMillis() > ASSET_MARGIN }
 
-    private fun hold(app: String, session: String?, asset: String) {
-        if (session == null) return
+    private fun hold(app: String, generation: Long, asset: String) {
         // A server that issues none answers the same until a token would have
         // ended: asked again, every image of the app would wait on a mint.
         val until = if (asset.isBlank()) System.currentTimeMillis() + ASSET_LIFETIME else Token.expiry(asset) ?: return
-        assets[app] = HeldAsset(session, asset.ifBlank { "" }, until)
+        assets[app] = HeldAsset(generation, asset.ifBlank { "" }, until)
     }
 
-    /** An asset token, empty for none, the session it was minted for, and until when it stands. */
-    private class HeldAsset(val session: String, val token: String, val until: Long)
+    /** An asset token, empty for none, the session it was minted for by its generation, and until when it stands. */
+    private class HeldAsset(val generation: Long, val token: String, val until: Long)
 
     private val assets = ConcurrentHashMap<String, HeldAsset>()
 
@@ -237,27 +249,32 @@ class AuthRepository @Inject constructor(
 
     /**
      * The signed-in identity and the account status, from one `_/identity`
-     * round-trip. A read for the same server and session within
-     * [IDENTITY_LIFETIME] is answered from the last one: launch asks for it in
-     * the app's bootstrap and again for the home menu. Calls that change
-     * either half drop the held answer.
+     * round-trip. A read for the same session within [IDENTITY_LIFETIME] is
+     * answered from the last one: launch asks for it in the app's bootstrap
+     * and again for the home menu. Calls that change either half drop the
+     * held answer.
+     *
+     * Held under the [SessionManager.generation] read before it was asked,
+     * which every change of server or session moves on: an answer read as
+     * the session was replaced, perhaps another account's, is filed under a
+     * session no read asks for again, even where the one held then reads the
+     * same as the one it was asked under.
      */
     suspend fun getIdentityInfo(): IdentityInfo {
-        val key = sessionManager.server.value + "|" +
-            sessionManager.currentToken.first().orEmpty()
+        val generation = sessionManager.generation
         val held = heldIdentity
-        if (held != null && held.key == key &&
+        if (held != null && held.generation == generation &&
             SystemClock.elapsedRealtime() - held.at < IDENTITY_LIFETIME
         ) {
             return held.info
         }
         val info = readIdentityInfo()
-        heldIdentity = HeldIdentity(key, SystemClock.elapsedRealtime(), info)
+        heldIdentity = HeldIdentity(generation, SystemClock.elapsedRealtime(), info)
         return info
     }
 
-    /** The last [getIdentityInfo] answer, for which server and session, and when. */
-    private class HeldIdentity(val key: String, val at: Long, val info: IdentityInfo)
+    /** The last [getIdentityInfo] answer, for the session of which generation, and when. */
+    private class HeldIdentity(val generation: Long, val at: Long, val info: IdentityInfo)
 
     @Volatile
     private var heldIdentity: HeldIdentity? = null
@@ -356,8 +373,9 @@ class AuthRepository @Inject constructor(
     }
 
     suspend fun exchangeOAuth(code: String, verifier: String): AuthResult {
+        val expected = sessionManager.generation
         val response = authApi.oauthExchange(OAuthExchangeRequest(code, verifier))
-        extractSessionCookie(response)
+        extractSessionCookie(response, expected)
         val data = response.unwrapRaw()
         return mapVerifyResponse(data)
     }
@@ -376,27 +394,31 @@ class AuthRepository @Inject constructor(
     }
 
     /**
-     * Keep the session [response] sets, for the server that answered.
+     * Keep the session [response] sets, for the server that answered, if the
+     * session held is still the one held as it was asked for, [expected]
+     * being [SessionManager.generation] then.
      *
-     * @throws Moved when another server was chosen while it was asked for.
+     * @throws Moved when another server or account was chosen while it was
+     *   asked for.
      */
-    private suspend fun <T> extractSessionCookie(response: retrofit2.Response<T>) {
+    private suspend fun <T> extractSessionCookie(response: retrofit2.Response<T>, expected: Long) {
         val setCookie = response.headers().values("Set-Cookie")
         for (cookie in setCookie) {
             if (cookie.startsWith("session=")) {
                 val value = cookie.substringAfter("session=").substringBefore(";")
-                if (!sessionManager.saveSession(value, origin = originOf(response.raw().request.url))) throw Moved()
+                if (!sessionManager.saveSession(value, origin = originOf(response.raw().request.url), expected = expected)) throw Moved()
                 break
             }
         }
     }
 
     /**
-     * A sign-in answered after another server was chosen. Its session is not
-     * kept, as the server now chosen would be sent it, and the sign-in fails
-     * as one whose server was not reached.
+     * A sign-in answered after another server was chosen, or another account
+     * taken up. Its session is not kept, as the server now chosen would be
+     * sent it, or it would replace the account taken up, and the sign-in
+     * fails as one whose server was not reached.
      */
-    class Moved : IOException("Another server was chosen while signing in")
+    class Moved : IOException("Another server or account was chosen while signing in")
 
     private companion object {
         /** How long, in ms, an identity read stands for the same session. */

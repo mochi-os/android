@@ -168,6 +168,7 @@
     <string name="auth_error_suspended_body">መለያዎ ታግዷል። ይህ ስህተት ነው ብለው ካሰቡ የአገልጋዩን አስተዳዳሪ ያነጋግሩ።</string>
     <string name="auth_error_signup_disabled_title">የመመዝገቢያ አገልግሎት ተሰናክሏል</string>
     <string name="auth_error_signup_disabled_body">ይህ አገልጋይ በአሁኑ ጊዜ አዲስ ምዝገባዎችን አይቀበልም።</string>
+    <string name="auth_error_other_server">ይህ መለያ የሌላ አገልጋይ ነው።</string>
     <string name="bootstrap_welcome_back">እንኳን ደህና መጡ</string>
     <string name="bootstrap_continue_as">እንደ %1$s ይቀጥሉ</string>
     <string name="bootstrap_sign_in_differently">በተለየ መንገድ ይግቡ</string>

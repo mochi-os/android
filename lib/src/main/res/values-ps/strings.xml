@@ -171,6 +171,7 @@
     <string name="auth_error_suspended_body">ستاسو حساب وځنډول شو. که فکر کوئ دا تېروتنه ده، د سرور له مدیر سره اړیکه ونیسئ.</string>
     <string name="auth_error_signup_disabled_title">نوم لیکنه غیر فعاله</string>
     <string name="auth_error_signup_disabled_body">دا سرور اوس مهال نوې نوم لیکنې نه مني.</string>
+    <string name="auth_error_other_server">دا حساب د بل سرور دی.</string>
     <string name="bootstrap_welcome_back">بیا ښه راغلاست</string>
     <string name="bootstrap_continue_as">د %1$s په توګه دوام ورکړئ</string>
     <string name="bootstrap_sign_in_differently">په بل ډول ننوتل</string>

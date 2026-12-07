@@ -16,8 +16,6 @@ import coil3.fetch.SourceFetchResult
 import coil3.request.Options
 import coil3.size.Scale
 import coil3.size.Size
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.runBlocking
 import okhttp3.OkHttpClient
 import okhttp3.mockwebserver.MockResponse
@@ -44,7 +42,6 @@ import org.robolectric.annotation.Implementation
 import org.robolectric.annotation.Implements
 import org.robolectric.shadows.ShadowMediaMetadataRetriever
 import org.robolectric.shadows.util.DataSource as Source
-import java.util.concurrent.Executor
 import java.util.concurrent.TimeUnit
 
 /**
@@ -216,8 +213,7 @@ class VideoFrameFetcherTest {
         val server = MockWebServer().apply { start() }
         try {
             server.enqueue(MockResponse().setResponseCode(206).setHeader("Content-Range", "bytes 0-3/4").setBody("clip"))
-            // Held still, so only the address set here is the server's.
-            val session = SessionManager(context, CoroutineScope(Executor { }.asCoroutineDispatcher()))
+            val session = SessionManager(context)
             runBlocking { session.setServerUrl(server.url("/").toString()) }
             val clip = VideoFrame.of(OwnedAddress.of("/feeds/f1/-/attachments/v1")!!).under("alice https://mochi.example")
             val share: suspend (String, () -> VideoFrameFetcher.Frame?) -> VideoFrameFetcher.Frame? = { _, decode -> decode() }

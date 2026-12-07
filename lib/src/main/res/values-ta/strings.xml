@@ -171,6 +171,7 @@
     <string name="auth_error_suspended_body">உங்கள் கணக்கு இடைநிறுத்தப்பட்டுள்ளது. இது தவறு என்று நினைத்தால் சேவையக நிர்வாகியைத் தொடர்பு கொள்ளவும்.</string>
     <string name="auth_error_signup_disabled_title">பதிவு முடக்கப்பட்டுள்ளது</string>
     <string name="auth_error_signup_disabled_body">இந்த சேவையகம் தற்போது புதிய பதிவுகளை ஏற்கவில்லை.</string>
+    <string name="auth_error_other_server">இந்தக் கணக்கு வேறொரு சேவையகத்துக்குச் சொந்தமானது.</string>
     <string name="bootstrap_welcome_back">மீண்டும் வருக</string>
     <string name="bootstrap_continue_as">%1$s ஆக தொடரவும்</string>
     <string name="bootstrap_sign_in_differently">வேறு வழியில் உள்நுழைக</string>

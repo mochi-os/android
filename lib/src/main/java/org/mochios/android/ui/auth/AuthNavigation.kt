@@ -14,18 +14,22 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import org.mochios.android.api.MochiError
 import org.mochios.android.util.webUri
 
 /**
  * The sign-in flow. While [signingIn], the app is starting up behind a finished
  * sign-in and the tapped button keeps its spinner; once it turns false without
  * this leaving the screen, the start-up failed and the spinner stops.
+ * [failure] is why the start-up refused the sign-in it was made for: the flow
+ * goes back to the email step and says so.
  */
 @Composable
 fun AuthNavigation(
     onAuthenticated: () -> Unit,
     oauthScheme: String? = null,
-    signingIn: Boolean = false
+    signingIn: Boolean = false,
+    failure: MochiError? = null
 ) {
     val navController = rememberNavController()
     val viewModel: AuthViewModel = hiltViewModel()
@@ -42,6 +46,17 @@ fun AuthNavigation(
     LaunchedEffect(signingIn) {
         if (!signingIn) {
             viewModel.stopLoading()
+        }
+    }
+
+    // A sign-in the start-up refused: back to the email step, saying why.
+    // Entering with one, this runs after the reset on entry above. An
+    // identity step, with no email step under it, is left as refuse() clears
+    // needsIdentity (below).
+    LaunchedEffect(failure) {
+        if (failure != null) {
+            viewModel.refuse(failure)
+            navController.popBackStack("login", inclusive = false)
         }
     }
 

@@ -41,6 +41,7 @@ import coil3.request.crossfade
 import coil3.request.transitionFactory
 import coil3.transition.CrossfadeTransition
 import kotlinx.coroutines.withTimeout
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
@@ -65,6 +66,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import java.io.File
+import java.util.concurrent.atomic.AtomicReference
 
 /**
  * An avatar on the first screen of a cold start, through the image loader as
@@ -110,14 +112,31 @@ class HeldImageTest {
             }
             .build()
         SingletonImageLoader.setUnsafe(loader)
+        Reader.hold.set(null)
     }
 
     /** Decodes the bytes as text, closing them as a decoder does: an open source holds its cache entry. */
     private object Reader : Decoder.Factory {
+        /** The next decode to hold once it has read its bytes, until let through; none if null. */
+        val hold = AtomicReference<Hold?>(null)
+
         override fun create(result: SourceFetchResult, options: Options, imageLoader: ImageLoader): Decoder =
             object : Decoder {
-                override suspend fun decode(): DecodeResult = DecodeResult(Text(result.source.use { it.source().readUtf8() }), false)
+                override suspend fun decode(): DecodeResult {
+                    val text = result.source.use { it.source().readUtf8() }
+                    hold.getAndSet(null)?.let { held ->
+                        held.reached.complete(Unit)
+                        held.gate.await()
+                    }
+                    return DecodeResult(Text(text), false)
+                }
             }
+    }
+
+    /** A decode held once it has read its bytes: [reached] then, and let through by [gate]. */
+    private class Hold {
+        val reached = CompletableDeferred<Unit>()
+        val gate = CompletableDeferred<Unit>()
     }
 
     @After
@@ -149,14 +168,17 @@ class HeldImageTest {
     private fun held() = HeldImage(address, context, loader)
 
     /** The load now due for [held], as its image runs it, and what the caller is then told. */
-    private fun step(held: HeldImage): Pair<ImageResult, AsyncImagePainter.State?> = bounded {
+    private fun step(held: HeldImage): Pair<ImageResult, AsyncImagePainter.State?> = bounded { advance(held) }
+
+    /** [step], within a bounded run of the test's own. */
+    private suspend fun advance(held: HeldImage): Pair<ImageResult, AsyncImagePainter.State?> {
         val result = loader.execute(held.request())
         val state = when (result) {
             is SuccessResult -> AsyncImagePainter.State.Success(ColorPainter(Color.Black), result)
             // As the image's painter takes a failure: drawing its error image.
             is ErrorResult -> AsyncImagePainter.State.Error(result.image?.asPainter(context), result)
         }
-        result to held.settle(state)
+        return result to held.settle(state)
     }
 
     private fun drawn(result: ImageResult): String = ((result as SuccessResult).image as Text).text
@@ -428,6 +450,36 @@ class HeldImageTest {
 
         held.settle(AsyncImagePainter.State.Success(ColorPainter(Color.Black), result))
         assertTrue("THE POINT: the copy it drew is asked after", held.asking)
+    }
+
+    // The same avatar in two views, past its lifetime: one view's held copy
+    // is still decoding as the other's load is answered with a new image.
+    @Test
+    fun `a held copy decoded after another view's answer does not stand in for it in memory`() {
+        seed()
+        offset = 400_000
+        val late = held()
+        val other = held()
+        val hold = Hold()
+        Reader.hold.set(hold)
+        answers += answer("second", "\"b\"")
+        bounded {
+            val decoding = async { loader.execute(late.request()) }
+            withTimeout(WAIT) { hold.reached.await() }
+            assertEquals("first", drawn(advance(other).first))
+            assertTrue(other.asking)
+            assertEquals("second", drawn(advance(other).first))
+            // The answer gave the copy a lifetime from now.
+            offset = 0
+            hold.gate.complete(Unit)
+            val result = decoding.await()
+            assertEquals("the copy read before the answer came", "first", drawn(result))
+            late.settle(AsyncImagePainter.State.Success(ColorPainter(Color.Black), result as SuccessResult))
+            assertTrue(late.asking)
+        }
+        val next = held()
+        assertEquals("THE POINT: the next view draws the answer", "second", drawn(step(next).first))
+        assertFalse(next.asking)
     }
 
     // A profile's large avatar opened from a list whose small one is being

@@ -54,7 +54,11 @@ object AttachmentOpener {
      */
     private const val BYTES_DIR = "bytes"
 
-    /** Where [download] files copies asked for with no account known, which carry no credential. */
+    /**
+     * Where [download] files copies asked for with no account known. They are
+     * asked for with the credential like any other, but never reused: the
+     * sessions whose account is not known cannot be told apart.
+     */
     private const val NONE = "none"
 
     /**
@@ -228,17 +232,25 @@ object AttachmentOpener {
      * Offer [unopened] to the share sheet, so another app can take it - a
      * cloud drive, mail, or another device. The cache names files after their
      * id, so a copy under the attachment's own name is what is shared: that
-     * name is what the receiving app shows and keeps. The type stays coerced,
-     * as for viewing.
+     * name is what the receiving app shows and keeps. Each copy is staged in
+     * a directory of its own. The type stays coerced, as for viewing.
      *
      * @return whether the share sheet opened.
      */
     suspend fun share(context: Context, unopened: UnopenedFile): Boolean {
         val named = try {
             withContext(Dispatchers.IO) {
-                val dir = File(File(context.cacheDir, CACHE_DIR), SHARED_DIR).apply { mkdirs() }
-                prune(dir, System.currentTimeMillis())
-                unopened.file.copyTo(File(dir, safeName(unopened.name)), overwrite = true)
+                val cache = File(context.cacheDir, CACHE_DIR)
+                // The grant a recipient is handed names the copy's path, which
+                // the provider resolves on every read: a later share of the
+                // same name at the same path, for this account or the next,
+                // would be read through every earlier recipient's grant.
+                val dir = File(File(cache, SHARED_DIR), UUID.randomUUID().toString()).apply { mkdirs() }
+                val copy = unopened.file.copyTo(File(dir, safeName(unopened.name)))
+                // Pruned after the copy: the file being shared may be old
+                // enough to go itself.
+                prune(cache, System.currentTimeMillis())
+                copy
             }
         } catch (e: IOException) {
             Log.w(TAG, "Failed to stage ${unopened.name} for sharing: ${e.message}")
@@ -273,10 +285,14 @@ object AttachmentOpener {
 
     /**
      * The on-disk name for a caller-supplied one: a name carrying `../` would
-     * otherwise resolve outside the cache directory the FileProvider serves.
+     * otherwise resolve outside the cache directory the FileProvider serves,
+     * and `.` or `..` alone, which the replacement keeps, names the directory
+     * itself or its parent rather than a file in it.
      */
-    internal fun safeName(fileName: String): String =
-        fileName.replace(UNSAFE_FILENAME, "_").takeLast(120).ifBlank { "download" }
+    internal fun safeName(fileName: String): String {
+        val safe = fileName.replace(UNSAFE_FILENAME, "_").takeLast(120)
+        return if (safe.isBlank() || safe == "." || safe == "..") "download" else safe
+    }
 
     /**
      * Delete every file downloaded or staged here, for an account signing out
@@ -291,16 +307,17 @@ object AttachmentOpener {
      * Delete the files in [dir], and in the directories under it (each
      * account's downloads, the shared copies, the bytes handed to
      * [cacheBytes]), last written more than [AGE] before [now], and the
-     * directories [cacheBytes] made that this leaves empty, or that are as
-     * old and empty: one made since may be about to be written in.
+     * directories [cacheBytes] and [share] made, one for each copy, that this
+     * leaves empty, or that are as old and empty: one made since may be about
+     * to be written in.
      */
     internal fun prune(dir: File, now: Long) {
-        val bytes = File(dir, BYTES_DIR)
+        val apart = setOf<File?>(File(dir, BYTES_DIR), File(dir, SHARED_DIR))
         val emptied = HashSet<File>()
         for (file in dir.walkBottomUp()) {
             if (file.isFile) {
                 if (now - file.lastModified() > AGE && file.delete()) file.parentFile?.let { parent -> emptied += parent }
-            } else if (file.parentFile == bytes && file.list().isNullOrEmpty() && (file in emptied || now - file.lastModified() > AGE)) {
+            } else if (file.parentFile in apart && file.list().isNullOrEmpty() && (file in emptied || now - file.lastModified() > AGE)) {
                 file.delete()
             }
         }

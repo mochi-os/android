@@ -171,6 +171,7 @@
     <string name="auth_error_suspended_body">Ang iyong account ay sinuspinde. Makipag-ugnayan sa administrator ng server kung sa tingin mo ay isang pagkakamali ito.</string>
     <string name="auth_error_signup_disabled_title">Hindi pinagana ang pag-sign up</string>
     <string name="auth_error_signup_disabled_body">Hindi tumatanggap ng mga bagong rehistrasyon ang server na ito sa ngayon.</string>
+    <string name="auth_error_other_server">Ang account na ito ay pag-aari ng ibang server.</string>
     <string name="bootstrap_welcome_back">Maligayang pagbabalik</string>
     <string name="bootstrap_continue_as">Magpatuloy bilang %1$s</string>
     <string name="bootstrap_sign_in_differently">Mag-sign in sa ibang paraan</string>

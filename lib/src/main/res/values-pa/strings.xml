@@ -171,6 +171,7 @@
     <string name="auth_error_suspended_body">ਤੁਹਾਡਾ ਖਾਤਾ ਮੁਅੱਤਲ ਕਰ ਦਿੱਤਾ ਗਿਆ ਹੈ। ਜੇ ਤੁਹਾਨੂੰ ਲੱਗਦਾ ਹੈ ਕਿ ਇਹ ਗਲਤੀ ਹੈ ਤਾਂ ਸਰਵਰ ਪ੍ਰਸ਼ਾਸਕ ਨਾਲ ਸੰਪਰਕ ਕਰੋ।</string>
     <string name="auth_error_signup_disabled_title">ਸਾਈਨ-ਅਪ ਅਯੋਗ ਕੀਤਾ ਗਿਆ</string>
     <string name="auth_error_signup_disabled_body">ਇਹ ਸਰਵਰ ਇਸ ਸਮੇਂ ਨਵੀਆਂ ਰਜਿਸਟ੍ਰੇਸ਼ਨਾਂ ਸਵੀਕਾਰ ਨਹੀਂ ਕਰ ਰਿਹਾ।</string>
+    <string name="auth_error_other_server">ਇਹ ਖਾਤਾ ਕਿਸੇ ਹੋਰ ਸਰਵਰ ਦਾ ਹੈ।</string>
     <string name="bootstrap_welcome_back">ਮੁੜ ਜੀ ਆਇਆਂ ਨੂੰ</string>
     <string name="bootstrap_continue_as">%1$s ਵਜੋਂ ਜਾਰੀ ਰੱਖੋ</string>
     <string name="bootstrap_sign_in_differently">ਵੱਖਰੇ ਢੰਗ ਨਾਲ ਸਾਈਨ ਇਨ ਕਰੋ</string>

@@ -173,6 +173,7 @@
     <string name="auth_error_suspended_body">Votre compte a été suspendu. Contactez l\'administrateur du serveur si vous pensez qu\'il s\'agit d\'une erreur.</string>
     <string name="auth_error_signup_disabled_title">Inscription désactivée</string>
     <string name="auth_error_signup_disabled_body">Ce serveur n\'accepte pas de nouvelles inscriptions pour le moment.</string>
+    <string name="auth_error_other_server">Ce compte appartient à un autre serveur.</string>
     <string name="bootstrap_welcome_back">Bon retour</string>
     <string name="bootstrap_continue_as">Continuer en tant que %1$s</string>
     <string name="bootstrap_sign_in_differently">Se connecter autrement</string>

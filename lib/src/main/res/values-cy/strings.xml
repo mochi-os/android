@@ -168,6 +168,7 @@
     <string name="auth_error_suspended_body">Mae eich cyfrif wedi\'i atal. Cysylltwch â gweinyddwr y gweinydd os credwch fod hyn yn gamgymeriad.</string>
     <string name="auth_error_signup_disabled_title">Cofrestru wedi\'i analluogi</string>
     <string name="auth_error_signup_disabled_body">Nid yw\'r gweinydd hwn yn derbyn cofrestriadau newydd ar hyn o bryd.</string>
+    <string name="auth_error_other_server">Mae\'r cyfrif hwn yn perthyn i weinydd arall.</string>
     <string name="bootstrap_welcome_back">Croeso\'n ôl</string>
     <string name="bootstrap_continue_as">Parhau fel %1$s</string>
     <string name="bootstrap_sign_in_differently">Mewngofnodi\'n wahanol</string>

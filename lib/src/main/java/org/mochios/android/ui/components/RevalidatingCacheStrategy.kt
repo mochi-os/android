@@ -26,6 +26,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 import okhttp3.Interceptor
 import okhttp3.OkHttpClient
 import okhttp3.Protocol
@@ -62,41 +63,42 @@ fun imageFetcher(now: () -> Long = System::currentTimeMillis, client: () -> OkHt
     return object : Fetcher.Factory<Uri> {
         override fun create(data: Uri, options: Options, imageLoader: ImageLoader): Fetcher? {
             val fetcher = network.create(data, options, imageLoader) ?: return null
-            return Released(fetcher, data.toString(), options.diskCacheKey ?: data.toString(), imageLoader)
+            return Released(fetcher, options.diskCacheKey ?: data.toString(), imageLoader)
         }
     }
 }
 
 /**
- * [fetcher] for [address], whose copy found or stored is let go of at once
- * and read by the file it is held in, under its disk cache [key]: held open
- * until decoded, as the loader holds it, the entry could take no answer
- * another load stored meanwhile. A file an answer replaces is replaced whole,
- * so the decoder reads the copy or the answer; one gone before it is read
- * fails the load. A load that only reads the held copy
- * ([RevalidatingCacheStrategy.Reading]) finds it in [storing]'s turn, apart
- * from any answer being stored for the address.
+ * [fetcher] for the copy under the disk cache [key], let go of at once when
+ * found or stored and read by the file it is held in: held open until
+ * decoded, as the loader holds it, the entry could take no answer another
+ * load stored meanwhile. A file an answer replaces is replaced whole, so the
+ * decoder reads the copy or the answer; one gone before it is read fails the
+ * load. A load that only reads the held copy
+ * ([RevalidatingCacheStrategy.Reading]) finds it in the key's turn at
+ * [storing], apart from any answer being stored for the entry; a load asking
+ * the server names the key ([Entry]), so its answer is stored in that turn.
  *
  * An empty copy is no image: an answer stored over an entry removed while it
  * was asked after keeps the answer's description and loses the bytes. It is
- * removed, and the server asked once more; a load reading the held copy alone
- * fails instead, as with no copy, and the load asking the server follows. A
- * load asking the server that fails leaves the copy due to be asked after,
- * whatever the answer that failed to be stored said; one given up on says
- * nothing of the copy.
+ * removed while still empty ([discard]), and the server asked once more; a
+ * load reading the held copy alone fails instead, as with no copy, and the
+ * load asking the server follows. A load asking the server that fails leaves
+ * the copy due to be asked after, whatever the answer that failed to be
+ * stored said; one given up on says nothing of the copy.
  */
 private class Released(
     private val fetcher: Fetcher,
-    private val address: String,
     private val key: String,
     private val loader: ImageLoader,
 ) : Fetcher {
     override suspend fun fetch(): FetchResult? {
         if (currentCoroutineContext()[RevalidatingCacheStrategy.Reading] != null) {
-            return storing.take(address) { release(fetcher.fetch()) } ?: throw IOException("The copy held is empty")
+            val result = storing.take(key) { release(fetcher.fetch()).also { result -> if (result == null) discard() } }
+            return result ?: throw IOException("The copy held is empty")
         }
         try {
-            return release(fetcher.fetch()) ?: release(fetcher.fetch()) ?: throw IOException("The answer stored is empty")
+            return withContext(Entry(key)) { asked() ?: asked() } ?: throw IOException("The answer stored is empty")
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
@@ -105,7 +107,30 @@ private class Released(
         }
     }
 
-    /** [result], its copy let go of and read by its file; null for an empty copy, which is removed. */
+    /**
+     * What a fetch asking the server finds, let go of; null for an empty copy.
+     * The fetch's turn at the copy ([Sharing]) has ended by then, so the copy
+     * is removed in its turn at [storing].
+     */
+    private suspend fun asked(): FetchResult? {
+        release(fetcher.fetch())?.let { result -> return result }
+        storing.take(key) { discard() }
+        return null
+    }
+
+    /**
+     * Removes the copy under [key] if it is still empty, in the key's turn at
+     * [storing], which the caller holds. Another load may have stored an
+     * answer since this one found the copy empty, which is kept; none can be
+     * stored as the copy goes, and be taken with it.
+     */
+    private fun discard() {
+        val cache = loader.diskCache ?: return
+        val empty = cache.openSnapshot(key)?.use { snapshot -> cache.fileSystem.metadataOrNull(snapshot.data)?.size == 0L } ?: return
+        if (empty) cache.remove(key)
+    }
+
+    /** [result], its copy let go of and read by its file; null for an empty copy. */
     private fun release(result: FetchResult?): FetchResult? {
         if (result !is SourceFetchResult) return result
         val source = result.source
@@ -117,10 +142,7 @@ private class Released(
         } finally {
             source.close()
         }
-        if (empty) {
-            loader.diskCache?.remove(key)
-            return null
-        }
+        if (empty) return null
         return SourceFetchResult(ImageSource(file, source.fileSystem, key, null, source.metadata), result.mimeType, result.dataSource)
     }
 }
@@ -143,12 +165,23 @@ private object Sharing : ConcurrentRequestStrategy {
 }
 
 /**
- * Turns, by image address, at a copy's cache entry: storing an answer to a
- * revalidation ([Storing]), or reading the held copy before the server is asked
- * ([Released]). The entry takes no answer while a load reading it holds it
- * open.
+ * Turns, by disk cache key, at a copy's cache entry: storing an answer
+ * ([Storing]), reading the held copy before the server is asked, or removing
+ * an empty copy ([Released]). The entry takes no answer while a load reading
+ * it holds it open, and an answer stored as it is removed goes with it. An
+ * own copy, filed under the account that fetched it, and its address loaded
+ * anonymously are two entries, which do not wait on each other.
  */
 internal val storing = Turns()
+
+/**
+ * The copy a load asking the server is for, [name]d by its disk cache key,
+ * which [Storing], seeing only the request, takes its turn by: the request
+ * names the address, under which an own copy is not filed.
+ */
+private class Entry(val name: String) : AbstractCoroutineContextElement(Entry) {
+    companion object Key : CoroutineContext.Key<Entry>
+}
 
 /**
  * One holder at a time for each key, the others waiting in the order they
@@ -425,37 +458,42 @@ private class Unheld(private val network: NetworkClient) : NetworkClient {
 }
 
 /**
- * [network], with each answer stored in its turn ([storing]), apart from
- * loads reading the held copy before the server is asked: one of those
- * holding the copy's entry open as the answer came would have the entry
- * refuse it. The turn is taken once the answer has come, and an answer
- * asking after a held copy has come whole ([StaleIfError]), so a load reading
- * the held copy never waits on the server, only on the answer being stored.
+ * [network], with each answer stored in its copy's turn ([storing]), by the
+ * disk cache key its load names ([Entry]), apart from loads reading the held
+ * copy before the server is asked: one of those holding the copy's entry open
+ * as the answer came would have the entry refuse it. The turn is taken once
+ * the answer has come, and an answer asking after a held copy has come whole
+ * ([StaleIfError]), so a load reading the held copy never waits on the
+ * server, only on the answer being stored. A request no load names a key for
+ * is stored in its address's turn, the key a copy is filed under by default.
  */
 private class Storing(private val network: NetworkClient) : NetworkClient {
-    override suspend fun <T> executeRequest(request: NetworkRequest, block: suspend (NetworkResponse) -> T): T =
-        network.executeRequest(request) { response -> storing.take(request.url) { block(response) } }
+    override suspend fun <T> executeRequest(request: NetworkRequest, block: suspend (NetworkResponse) -> T): T {
+        val key = currentCoroutineContext()[Entry]?.name ?: request.url
+        return network.executeRequest(request) { response -> storing.take(key) { block(response) } }
+    }
 }
 
 /**
  * Stale-if-error for the image loader's revalidations, the requests the
  * strategy marks [REVALIDATION]: asked after a held copy, a server that fails
  * (a 5xx, a 4xx such as 429 or 401 that says nothing of the image, a redirect
- * the client could not follow, an image whose bytes break off, or no answer
- * at all) is answered as if it had said the copy stands, so the held image is
- * shown rather than a placeholder: the loader fails a load on any answer but
- * a 2xx or 304, though the held copy survives on disk. A friend's server that
- * is offline answers its avatar 502 through ours. The copy then keeps its
- * lifetime from now, and is asked after again when that passes. A refusal
- * passes through: the image is gone or no longer the user's to see. A web
- * page, such as a network's portal answers every address with, is a failure
- * too. A new image is read whole here, so one that breaks off is known for a
- * failure before the loader stores it, and the loader stores it at once: the
- * copy's entry is not open to be written while its bytes come, so a load
- * drawing the held copy meanwhile does not wait on them ([Storing]). One of
- * up to [LIMIT] bytes, an avatar's worth, is read into memory, a larger one
- * into a file, so no answer is held in memory whole however large a server
- * makes it. The mark is taken off before the request leaves.
+ * the client could not follow, an image whose bytes break off, a 2xx with no
+ * bytes at all, or no answer at all) is answered as if it had said the copy
+ * stands, so the held image is shown rather than a placeholder: the loader
+ * fails a load on any answer but a 2xx or 304, though the held copy survives
+ * on disk. A friend's server that is offline answers its avatar 502 through
+ * ours. The copy then keeps its lifetime from now, and is asked after again
+ * when that passes. A refusal passes through: the image is gone or no longer
+ * the user's to see. A web page, such as a network's portal answers every
+ * address with, is a failure too. A new image is read whole here, so one that
+ * breaks off is known for a failure before the loader stores it, and the
+ * loader stores it at once: the copy's entry is not open to be written while
+ * its bytes come, so a load drawing the held copy meanwhile does not wait on
+ * them ([Storing]). One of up to [LIMIT] bytes, an avatar's worth, is read
+ * into memory, a larger one into a file, so no answer is held in memory whole
+ * however large a server makes it. The mark is taken off before the request
+ * leaves.
  */
 class StaleIfError(private val now: () -> Long = System::currentTimeMillis) : Interceptor {
     override fun intercept(chain: Interceptor.Chain): Response {
@@ -470,7 +508,10 @@ class StaleIfError(private val now: () -> Long = System::currentTimeMillis) : In
             // cancelled call whatever its interceptors answer.
             return held(request)
         }
-        if (response.code in 200..299 && !page(response.header("Content-Type"))) return response
+        // Read whole, a 2xx's length is exact: one with no bytes, stored
+        // over the copy, would leave it empty, to be removed and asked for
+        // whole of a server that has just answered with nothing.
+        if (response.code in 200..299 && !page(response.header("Content-Type")) && response.body.contentLength() != 0L) return response
         if (response.code == NOT_MODIFIED || response.code in REFUSALS) return response
         response.close()
         return held(request)

@@ -94,7 +94,8 @@ fun AppBootstrapHost(
                         viewModel.onAuthSuccess()
                     },
                     oauthScheme = oauthScheme,
-                    signingIn = signingIn
+                    signingIn = signingIn,
+                    failure = (s as? AuthStage.NeedsLogin)?.failure
                 )
             } else {
                 Loading()

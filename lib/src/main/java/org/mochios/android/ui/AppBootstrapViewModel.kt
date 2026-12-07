@@ -15,6 +15,7 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
@@ -24,6 +25,8 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import org.mochios.android.R
 import org.mochios.android.account.MochiAccount
 import org.mochios.android.api.ApiException
 import org.mochios.android.api.MochiError
@@ -56,8 +59,11 @@ sealed class AuthStage {
     /** A session exists in AccountManager; user must choose / confirm it. */
     data class NeedsAccountChoice(val accounts: List<MochiAccount.Snapshot>) : AuthStage()
 
-    /** No usable session anywhere; user must run the AuthNavigation flow. */
-    data object NeedsLogin : AuthStage()
+    /**
+     * No usable session anywhere; user must run the AuthNavigation flow.
+     * [failure] is why the sign-in just made was refused once it was made.
+     */
+    data class NeedsLogin(val failure: MochiError? = null) : AuthStage()
 
     /** Session in hand; fetching app JWT + theme + preferences + language. */
     data object Bootstrapping : AuthStage()
@@ -87,14 +93,29 @@ sealed class AuthStage {
 }
 
 @HiltViewModel
-class AppBootstrapViewModel @Inject constructor(
+class AppBootstrapViewModel internal constructor(
     private val sessionManager: SessionManager,
     private val authRepository: AuthRepository,
     private val preferencesManager: PreferencesManager,
     private val webSocket: MochiWebSocket,
     private val unreadStore: NotificationsUnreadStore,
-    @param:ApplicationContext private val context: Context
+    private val context: Context,
+    private val retire: suspend (Context) -> Unit,
 ) : ViewModel() {
+
+    /**
+     * [retire] drops the device's push account from the server at sign-out
+     * ([PushService.removeAccount]); a test holds it, to leave the app while
+     * a sign-out waits on the server.
+     */
+    @Inject constructor(
+        sessionManager: SessionManager,
+        authRepository: AuthRepository,
+        preferencesManager: PreferencesManager,
+        webSocket: MochiWebSocket,
+        unreadStore: NotificationsUnreadStore,
+        @ApplicationContext context: Context,
+    ) : this(sessionManager, authRepository, preferencesManager, webSocket, unreadStore, context, { app -> PushService.removeAccount(app) })
 
     private val _stage = MutableStateFlow<AuthStage>(AuthStage.Booting)
     val stage: StateFlow<AuthStage> = _stage.asStateFlow()
@@ -140,7 +161,7 @@ class AppBootstrapViewModel @Inject constructor(
                             unreadStore.stop()
                             webSocket.disconnectAll()
                             sessionManager.clearAll()
-                            _stage.value = AuthStage.NeedsLogin
+                            _stage.value = AuthStage.NeedsLogin()
                         }
                     }
 
@@ -231,7 +252,7 @@ class AppBootstrapViewModel @Inject constructor(
 
     /** User declined every offered account; show the login flow. */
     fun useDifferentServer() {
-        _stage.value = AuthStage.NeedsLogin
+        _stage.value = AuthStage.NeedsLogin()
     }
 
     /** AuthNavigation reports successful login. */
@@ -245,30 +266,37 @@ class AppBootstrapViewModel @Inject constructor(
      * before clearAll and MochiAccount.remove emit, so the observers above
      * cannot bounce it back through Ready and restore the previous session's
      * back stack.
+     *
+     * Not cancellable once begun: leaving the app clears this view model, and
+     * a sign-out cancelled as it waits on the server would stop before the
+     * session goes, leaving the account's row and sealed session for the next
+     * start to sign in with again.
      */
     fun logout() {
-        _stage.value = AuthStage.NeedsLogin
+        _stage.value = AuthStage.NeedsLogin()
         remint?.cancel()
         viewModelScope.launch {
-            // Stop the notifications poller + websocket first: otherwise the
-            // socket keeps reconnect-looping and the unread-count call 401s
-            // once clearAll() drops the session cookie.
-            unreadStore.stop()
-            webSocket.disconnectAll()
-            // Drop the device's push account server-side while the session can
-            // still mint a notifications token — once clearAll() runs the call
-            // would 401 and the server would keep pushing to this device.
-            PushService.removeAccount(context)
-            // Retire the UnifiedPush instance too: removeAccount drops the
-            // server-side push account, but without this the distributor keeps
-            // the local registration and its endpoint, and the next sign-in
-            // registers a second one.
-            MochiPushClient.unregisterBound(context, sessionManager)
-            // Clear the session before tearDown(): Firebase re-registers after
-            // unregister() and fires onRegistered, which only skips
-            // re-registering while no session is active.
-            sessionManager.clearAll()
-            PushTransport.tearDown(context)
+            withContext(NonCancellable) {
+                // Stop the notifications poller + websocket first: otherwise the
+                // socket keeps reconnect-looping and the unread-count call 401s
+                // once clearAll() drops the session cookie.
+                unreadStore.stop()
+                webSocket.disconnectAll()
+                // Drop the device's push account server-side while the session can
+                // still mint a notifications token — once clearAll() runs the call
+                // would 401 and the server would keep pushing to this device.
+                retire(context)
+                // Retire the UnifiedPush instance too: removeAccount drops the
+                // server-side push account, but without this the distributor keeps
+                // the local registration and its endpoint, and the next sign-in
+                // registers a second one.
+                MochiPushClient.unregisterBound(context, sessionManager)
+                // Clear the session before tearDown(): Firebase re-registers after
+                // unregister() and fires onRegistered, which only skips
+                // re-registering while no session is active.
+                sessionManager.clearAll()
+                PushTransport.tearDown(context)
+            }
         }
     }
 
@@ -319,7 +347,7 @@ class AppBootstrapViewModel @Inject constructor(
 
     /** The stage offering [accounts] to sign in as: the sign-in screen when there are none. */
     private fun choice(accounts: List<MochiAccount.Snapshot>): AuthStage =
-        if (accounts.isEmpty()) AuthStage.NeedsLogin else AuthStage.NeedsAccountChoice(accounts)
+        if (accounts.isEmpty()) AuthStage.NeedsLogin() else AuthStage.NeedsAccountChoice(accounts)
 
     /**
      * Make [snap] the signed-in account, its session kept as the one minted
@@ -333,7 +361,7 @@ class AppBootstrapViewModel @Inject constructor(
         if (session == null) {
             // The stage first: a server change drops the session held, and
             // the observer above re-evaluates only from the signed-in stages.
-            _stage.value = AuthStage.NeedsLogin
+            _stage.value = AuthStage.NeedsLogin()
             sessionManager.setServerUrl(snap.server)
             return false
         }
@@ -351,6 +379,11 @@ class AppBootstrapViewModel @Inject constructor(
     private suspend fun bootstrap() {
         _stage.value = AuthStage.Bootstrapping
         remint?.cancel()
+
+        // The session this start is for. What it decides - a sign-out, a
+        // refusal, the account it publishes - is for this session alone, never
+        // for one put in its place since, which is another account's.
+        val session = sessionManager.currentToken.first()
 
         // Read the language before the warm-up starts: preferencesManager.refresh()
         // stores and applies the server's tag itself, so a comparison made
@@ -378,8 +411,9 @@ class AppBootstrapViewModel @Inject constructor(
         )
         val going = when (outcome) {
             Startup.SignedOut -> {
-                sessionManager.clearAll()
-                _stage.value = AuthStage.NeedsLogin
+                // A session put in place since the mint was refused is another
+                // account's, which its own start takes up.
+                if (sessionManager.clearIfHeld(session)) _stage.value = AuthStage.NeedsLogin()
                 return
             }
             is Startup.Closing -> {
@@ -393,10 +427,27 @@ class AppBootstrapViewModel @Inject constructor(
             is Startup.Continue -> outcome
         }
         val identityInfo = going.identity
+
+        // An identity is one server's. One the phone holds for another server,
+        // answered by this one, is not taken at its word: published, it would
+        // take that account's row and session, which the sibling apps, push
+        // and the contacts and calendar sync follow, to this server. The stage
+        // goes first, as in logout, so the observer above does not take the
+        // dropped session for a sign-out and take up the account bound before.
+        val claimed = identityInfo?.identity?.identity
+        if (session != null && !claimed.isNullOrBlank() &&
+            MochiAccount.elsewhere(context, claimed, sessionManager.serverUrl.first())
+        ) {
+            Log.w(TAG, "The server answers with an identity held for another server; not signing in")
+            _stage.value = AuthStage.NeedsLogin(MochiError.Local(R.string.auth_error_other_server))
+            sessionManager.dropSession(session)
+            return
+        }
+
         val unreachable = going.unreachable
         if (unreachable) {
             Log.w(TAG, "Token mint unreachable; continuing with cached credentials", going.failure)
-            remintWhenReachable(appName)
+            remintWhenReachable(appName, session)
         }
 
         // Prefetch the other apps' tokens so a launchpad or notification jump
@@ -415,7 +466,7 @@ class AppBootstrapViewModel @Inject constructor(
         // Republish every bootstrap so a missing account record self-heals.
         // The local session is canonical; the account's sealed copy is what
         // push and the account picker read.
-        runCatching { publishAccount(identityInfo?.identity) }
+        runCatching { publishAccount(identityInfo?.identity, session) }
 
         // The locale matters only after a fresh authentication; returning users
         // keep whatever they last set. refresh() has already stored and applied
@@ -439,10 +490,11 @@ class AppBootstrapViewModel @Inject constructor(
 
     /**
      * Retry the app's token mint after a transport failure, backing off to once
-     * a minute. A 401 clears the session, which flips the stage back to login;
-     * a session with no identity yet goes to making one.
+     * a minute. A 401 clears [session], the session the start was for, which
+     * flips the stage back to login, unless another has been put in its place
+     * since; a session with no identity yet goes to making one.
      */
-    private fun remintWhenReachable(app: String) {
+    private fun remintWhenReachable(app: String, session: String?) {
         remint?.cancel()
         remint = viewModelScope.launch(Dispatchers.IO) {
             var wait = 5_000L
@@ -452,7 +504,7 @@ class AppBootstrapViewModel @Inject constructor(
                 if (result.isSuccess) return@launch
                 val failure = result.exceptionOrNull()
                 if (failure is ApiException && failure.code == 401) {
-                    sessionManager.clearAll()
+                    sessionManager.clearIfHeld(session)
                     return@launch
                 }
                 if (identityRequired(failure)) {
@@ -466,10 +518,11 @@ class AppBootstrapViewModel @Inject constructor(
 
     /**
      * Write or refresh the phone's account for this identity, which the sync
-     * adapters, the account picker and push read, with its session. Best-effort.
+     * adapters, the account picker and push read, with [session], the session
+     * it was read for: one replaced since is not bound. Best-effort.
      */
-    private suspend fun publishAccount(identity: Identity?) {
-        val session = sessionManager.currentToken.first() ?: return
+    private suspend fun publishAccount(identity: Identity?, session: String?) {
+        if (session == null) return
         val server = sessionManager.serverUrl.first()
         if (identity == null || identity.identity.isBlank()) return
 
@@ -497,6 +550,8 @@ class AppBootstrapViewModel @Inject constructor(
                 fingerprint = identity.fingerprint.takeIf { it.isNotBlank() },
                 session = session
             )
+        }.onSuccess { written ->
+            if (!written) Log.w(TAG, "The identity is held for another server; its account is left as it was")
         }.onFailure { e -> Log.e(TAG, "Account upsert failed", e) }
     }
 

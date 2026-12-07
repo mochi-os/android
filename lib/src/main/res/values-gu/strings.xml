@@ -172,6 +172,7 @@
     <string name="auth_error_suspended_body">તમારું ખાતું સ્થગિત કરવામાં આવ્યું છે. જો તમને લાગે કે આ ભૂલ છે તો સર્વર સંચાલકનો સંપર્ક કરો.</string>
     <string name="auth_error_signup_disabled_title">સાઇન-અપ અક્ષમ</string>
     <string name="auth_error_signup_disabled_body">આ સર્વર અત્યારે નવી નોંધણીઓ સ્વીકારી રહ્યો નથી.</string>
+    <string name="auth_error_other_server">આ ખાતું બીજા સર્વરનું છે.</string>
     <string name="bootstrap_welcome_back">પાછા આવવા બદલ આભાર</string>
     <string name="bootstrap_continue_as">%1$s તરીકે ચાલુ રાખો</string>
     <string name="bootstrap_sign_in_differently">અલગ રીતે સાઇન ઇન કરો</string>
