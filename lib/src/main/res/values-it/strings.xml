@@ -413,4 +413,5 @@
     <string name="view_list_sorted_descending">ordine decrescente</string>
     <string name="notification_channel_settings">Notifiche di Impostazioni</string>
     <string name="error_passkey_site">Questo server ha chiesto una passkey che appartiene a un altro sito</string>
+    <string name="error_server_changed">Il server è cambiato mentre l\'operazione era in corso. Riprova.</string>
 </resources>

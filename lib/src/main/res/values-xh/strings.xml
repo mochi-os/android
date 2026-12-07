@@ -412,4 +412,5 @@
     <string name="view_list_sorted_descending">kulungelelaniswe ngokwehla</string>
     <string name="notification_channel_settings">Izaziso zeesetingi</string>
     <string name="error_passkey_site">Le seva icele isitshixo sokungena sesinye isiza</string>
+    <string name="error_server_changed">Iseva itshintshile ngelixa oku bekuqhubeka. Nceda uzame kwakhona.</string>
 </resources>

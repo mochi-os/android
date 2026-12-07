@@ -412,4 +412,5 @@
     <string name="view_list_sorted_descending">ταξινόμηση κατά φθίνουσα σειρά</string>
     <string name="notification_channel_settings">Ειδοποιήσεις ρυθμίσεων</string>
     <string name="error_passkey_site">Αυτός ο διακομιστής ζήτησε κλειδί πρόσβασης που ανήκει σε άλλον ιστότοπο</string>
+    <string name="error_server_changed">Ο διακομιστής άλλαξε ενώ αυτό βρισκόταν σε εξέλιξη. Δοκιμάστε ξανά.</string>
 </resources>

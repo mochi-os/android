@@ -412,4 +412,5 @@
     <string name="view_list_sorted_descending">diurutkeun turun</string>
     <string name="notification_channel_settings">Béwara Setélan</string>
     <string name="error_passkey_site">Server ieu ménta konci akses milik situs séjén</string>
+    <string name="error_server_changed">Server robah nalika ieu nuju lumangsung. Mangga cobian deui.</string>
 </resources>

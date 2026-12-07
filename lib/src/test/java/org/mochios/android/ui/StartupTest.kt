@@ -14,6 +14,7 @@ import org.junit.Test
 import org.mochios.android.api.ApiError
 import org.mochios.android.api.ApiException
 import org.mochios.android.auth.AccountStatus
+import org.mochios.android.auth.AuthRepository
 import org.mochios.android.auth.Identity
 import org.mochios.android.auth.IdentityInfo
 import java.io.IOException
@@ -93,6 +94,21 @@ class StartupTest {
             preferences = { delay(10 * TRIP); warmed.set(true) },
         )
         assertEquals(Startup.NeedsIdentity, outcome)
+        assertTrue("took $took ms", took < 2 * TRIP)
+        assertFalse(warmed.get())
+    }
+
+    // Taken for a server not reached, it went on to Ready and a remint of
+    // its own, cancelling the one the start for the session in its place
+    // had begun.
+    @Test
+    fun `a mint the session was replaced during decides nothing, the rest abandoned`() {
+        val (outcome, took) = run(
+            mint = { delay(TRIP); Result.failure(AuthRepository.Replaced()) },
+            identity = { delay(10 * TRIP); person() },
+            preferences = { delay(10 * TRIP); warmed.set(true) },
+        )
+        assertEquals(Startup.Stale, outcome)
         assertTrue("took $took ms", took < 2 * TRIP)
         assertFalse(warmed.get())
     }

@@ -416,4 +416,5 @@
     <string name="view_list_sorted_descending">сортировка по убыванию</string>
     <string name="notification_channel_settings">Уведомления настроек</string>
     <string name="error_passkey_site">Этот сервер запросил ключ доступа, принадлежащий другому сайту</string>
+    <string name="error_server_changed">Сервер сменился, пока это выполнялось. Попробуйте ещё раз.</string>
 </resources>

@@ -414,4 +414,5 @@
     <string name="view_list_sorted_descending">aflopend gesorteer</string>
     <string name="notification_channel_settings">Instellingskennisgewings</string>
     <string name="error_passkey_site">Hierdie bediener het gevra vir \'n toegangsleutel wat aan \'n ander werf behoort</string>
+    <string name="error_server_changed">Die bediener het verander terwyl dit aan die gang was. Probeer asseblief weer.</string>
 </resources>

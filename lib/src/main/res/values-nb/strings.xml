@@ -412,4 +412,5 @@
     <string name="view_list_sorted_descending">sortert synkende</string>
     <string name="notification_channel_settings">Innstillingsvarsler</string>
     <string name="error_passkey_site">Denne serveren ba om en passnøkkel som tilhører et annet nettsted</string>
+    <string name="error_server_changed">Serveren ble byttet mens dette pågikk. Prøv igjen.</string>
 </resources>

@@ -412,4 +412,5 @@
     <string name="view_list_sorted_descending">بە شێوەی داکەوتوو ڕیزکراوە</string>
     <string name="notification_channel_settings">ئاگادارکردنەوەکانی ڕێکخستنەکان</string>
     <string name="error_passkey_site">ئەم ڕاژەکارە داوای پاسکییەکی کرد کە هی ماڵپەڕێکی ترە</string>
+    <string name="error_server_changed">لە کاتی ئەنجامدانی ئەمەدا ڕاژەکار گۆڕدرا. تکایە دووبارە هەوڵ بدەرەوە.</string>
 </resources>

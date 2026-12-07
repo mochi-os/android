@@ -412,4 +412,5 @@
     <string name="view_list_sorted_descending">bi rêza daketî</string>
     <string name="notification_channel_settings">Agahdariyên Mîhengan</string>
     <string name="error_passkey_site">Vê serverê passkeyeke ku aîdî malpereke din e xwest</string>
+    <string name="error_server_changed">Dema ku ev di pêvajoyê de bû, server hate guhertin. Ji kerema xwe dîsa biceribîne.</string>
 </resources>

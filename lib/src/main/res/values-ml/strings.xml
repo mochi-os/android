@@ -412,4 +412,5 @@
     <string name="view_list_sorted_descending">അവരോഹണ ക്രമത്തിൽ അടുക്കിയത്</string>
     <string name="notification_channel_settings">ക്രമീകരണങ്ങളുടെ അറിയിപ്പുകൾ</string>
     <string name="error_passkey_site">ഈ സെർവർ മറ്റൊരു സൈറ്റിന്റെ പാസ്കീ ആവശ്യപ്പെട്ടു</string>
+    <string name="error_server_changed">ഇത് നടന്നുകൊണ്ടിരിക്കെ സെർവർ മാറി. ദയവായി വീണ്ടും ശ്രമിക്കുക.</string>
 </resources>

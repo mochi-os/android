@@ -412,4 +412,5 @@
     <string name="view_list_sorted_descending">ಅವರೋಹಣ ಕ್ರಮದಲ್ಲಿ ವಿಂಗಡಿಸಲಾಗಿದೆ</string>
     <string name="notification_channel_settings">ಸೆಟ್ಟಿಂಗ್‌ಗಳ ಅಧಿಸೂಚನೆಗಳು</string>
     <string name="error_passkey_site">ಈ ಸರ್ವರ್ ಬೇರೊಂದು ಸೈಟ್‌ಗೆ ಸೇರಿದ ಪಾಸ್‌ಕೀ ಕೇಳಿದೆ</string>
+    <string name="error_server_changed">ಇದು ನಡೆಯುತ್ತಿರುವಾಗ ಸರ್ವರ್ ಬದಲಾಗಿದೆ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
 </resources>

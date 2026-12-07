@@ -412,4 +412,5 @@
     <string name="view_list_sorted_descending">azalan sıra ilə sıralanıb</string>
     <string name="notification_channel_settings">Parametrlər bildirişləri</string>
     <string name="error_passkey_site">Bu server başqa sayta aid giriş açarı istədi</string>
+    <string name="error_server_changed">Bu proses gedərkən server dəyişdi. Zəhmət olmasa yenidən cəhd edin.</string>
 </resources>

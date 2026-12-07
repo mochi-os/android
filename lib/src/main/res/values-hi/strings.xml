@@ -412,4 +412,5 @@
     <string name="view_list_sorted_descending">अवरोही क्रम में सॉर्ट किया गया</string>
     <string name="notification_channel_settings">सेटिंग्स नोटिफ़िकेशन</string>
     <string name="error_passkey_site">इस सर्वर ने किसी दूसरी साइट की पासकी माँगी</string>
+    <string name="error_server_changed">यह प्रक्रिया चलते समय सर्वर बदल गया। कृपया पुनः प्रयास करें।</string>
 </resources>

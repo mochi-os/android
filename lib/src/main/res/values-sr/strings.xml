@@ -414,4 +414,5 @@
     <string name="view_list_sorted_descending">сортирано опадајуће</string>
     <string name="notification_channel_settings">Обавештења подешавања</string>
     <string name="error_passkey_site">Овај сервер је затражио приступни кључ који припада другом сајту</string>
+    <string name="error_server_changed">Сервер је промењен док је ово било у току. Покушајте поново.</string>
 </resources>

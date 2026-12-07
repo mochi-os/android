@@ -411,4 +411,5 @@
     <string name="view_list_sorted_descending">diurutake mudhun</string>
     <string name="notification_channel_settings">Notifikasi Setelan</string>
     <string name="error_passkey_site">Server iki njaluk passkey sing kagungane situs liya</string>
+    <string name="error_server_changed">Server diganti nalika iki lagi mlaku. Coba maneh.</string>
 </resources>

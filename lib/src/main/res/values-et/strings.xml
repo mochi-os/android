@@ -412,4 +412,5 @@
     <string name="view_list_sorted_descending">sorditud kahanevalt</string>
     <string name="notification_channel_settings">Seadete teavitused</string>
     <string name="error_passkey_site">See server küsis pääsuvõtit, mis kuulub teisele saidile</string>
+    <string name="error_server_changed">Server vahetus selle toimingu ajal. Proovige uuesti.</string>
 </resources>

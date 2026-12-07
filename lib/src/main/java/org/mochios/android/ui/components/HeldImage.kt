@@ -78,8 +78,9 @@ fun HeldAsyncImage(
  * [RevalidatingCacheStrategy.overdue] for one drawn from memory), or there was
  * none, does a second load ask the server, with the held copy drawn until the
  * answer replaces it: an answer that is the same image changes nothing seen,
- * and another fades in over it. A refusal fails the second load, and the copy
- * drawn from memory goes with it; any other failure leaves the copy drawn.
+ * and another fades in over it. A refusal fails the second load, and every
+ * image of the copy in memory goes with it, at whatever size ([Latest]); any
+ * other failure leaves the copy drawn.
  *
  * Hand [request] to an [AsyncImage] as its model, under [phases], and each of
  * its states to [settle]; [HeldAsyncImage] does.
@@ -149,7 +150,9 @@ class HeldImage internal constructor(
         }
         if (state !is AsyncImagePainter.State.Error) return state
         // A refusal draws nothing: the error image the request carries is
-        // the copy refused.
+        // the copy refused. The refusal has let go of the copy's images in
+        // memory ([Latest]); the one drawn goes even if written unmarked,
+        // which no answer reaches.
         if (RevalidatingCacheStrategy.refusal(state.result.throwable)) {
             kept?.memoryCacheKey?.let { key -> loader.memoryCache?.remove(key) }
             return AsyncImagePainter.State.Error(null, state.result)

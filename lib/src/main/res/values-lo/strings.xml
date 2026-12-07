@@ -411,4 +411,5 @@
     <string name="view_list_sorted_descending">ຈັດລຽງຈາກຫຼາຍຫາໜ້ອຍ</string>
     <string name="notification_channel_settings">ການແຈ້ງເຕືອນການຕັ້ງຄ່າ</string>
     <string name="error_passkey_site">ເຊີບເວີນີ້ຂໍກະແຈຜ່ານທີ່ເປັນຂອງເວັບໄຊອື່ນ</string>
+    <string name="error_server_changed">ເຊີບເວີຖືກປ່ຽນໃນຂະນະທີ່ກຳລັງດຳເນີນການນີ້. ກະລຸນາລອງອີກຄັ້ງ.</string>
 </resources>

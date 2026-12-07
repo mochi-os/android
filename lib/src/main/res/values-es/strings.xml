@@ -412,4 +412,5 @@
     <string name="view_list_sorted_descending">orden descendente</string>
     <string name="notification_channel_settings">Notificaciones de Ajustes</string>
     <string name="error_passkey_site">Este servidor ha pedido una clave de acceso que pertenece a otro sitio</string>
+    <string name="error_server_changed">El servidor ha cambiado mientras esto estaba en curso. Inténtalo de nuevo.</string>
 </resources>

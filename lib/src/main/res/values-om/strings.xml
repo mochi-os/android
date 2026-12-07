@@ -412,4 +412,5 @@
     <string name="view_list_sorted_descending">gad buʼaatti tartiibeffame</string>
     <string name="notification_channel_settings">Beeksisaalee Qindaa\'inootaa</string>
     <string name="error_passkey_site">Sarvariin kun passkey marsariitii biroo kan ta\'e gaafate</string>
+    <string name="error_server_changed">Yeroo kun adeemsifamaa jirutti sarvariin jijjiirame. Maaloo irra deebi\'ii yaali.</string>
 </resources>

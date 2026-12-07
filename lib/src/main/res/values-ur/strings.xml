@@ -412,4 +412,5 @@
     <string name="view_list_sorted_descending">نزولی ترتیب میں</string>
     <string name="notification_channel_settings">سیٹنگز کی نوٹیفکیشنز</string>
     <string name="error_passkey_site">اس سرور نے کسی دوسری سائٹ کی پاس کی مانگی</string>
+    <string name="error_server_changed">اس عمل کے دوران سرور تبدیل ہو گیا۔ براہ کرم دوبارہ کوشش کریں۔</string>
 </resources>

@@ -78,8 +78,9 @@ private class Answering(private val asking: () -> Unit) : PasskeyManager.Prompts
  * Adding a passkey and stepping up with one judge the ceremony's site against
  * the server that answered its options, as the answer names it, not the
  * server held when they were asked for; and post its finish to that server or
- * to none. Here another server is chosen as the options are asked for, or as
- * the passkey is.
+ * to none, carrying a step-up's proof only to the server that issued it. Here
+ * another server is chosen as the options are asked for, as the passkey is,
+ * or once the step-up is proven.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
@@ -113,6 +114,9 @@ class PasskeyServerTest {
 
     private val refused = MochiError.Local(org.mochios.android.R.string.error_passkey_site)
 
+    /** What a ceremony refused unsent, as another server was chosen, ends with. */
+    private val changed = MochiError.Local(org.mochios.android.R.string.error_server_changed)
+
     private fun answering(name: String) = object : Dispatcher() {
         override fun dispatch(request: RecordedRequest): MockResponse {
             val path = request.path.orEmpty().substringBefore("?").removePrefix("/")
@@ -132,6 +136,7 @@ class PasskeyServerTest {
                     json("""{"ceremony": "c", "options": {"rp": {"id": "$named"}, "rpId": "$named", "challenge": "AA"}}""")
                 "settings/-/user/account/passkey/register/finish" -> json("""{"ok": true}""")
                 "settings/-/user/account/passkey/verify/finish" -> json("""{"token": "proof"}""")
+                "settings/-/user/account/code/verify" -> json("""{"token": "proof-$name"}""")
                 else -> MockResponse().setResponseCode(404)
             }
         }
@@ -172,6 +177,9 @@ class PasskeyServerTest {
     /** Choose [there] as the app's server. */
     private fun move() = runBlocking { session.setServerUrl(there()) }
 
+    /** Choose [here] as the app's server again. */
+    private fun back() = runBlocking { session.setServerUrl(here()) }
+
     private fun json(body: String) = MockResponse().setBody(body).setHeader("Content-Type", "application/json")
 
     /** The app's client: its own server interceptor, outermost but for [switching]. */
@@ -205,8 +213,13 @@ class PasskeyServerTest {
         return runCatching { runBlocking { withTimeout(5_000) { client.passkey() } } }
     }
 
-    /** The error adding a passkey ends with, once the step-up's proof is in, or null once it is finished. */
-    private fun register(): MochiError? {
+    /**
+     * The error adding a passkey ends with, once the step-up's proof is in, or
+     * null once its finish is sent to either server. The step-up is proven
+     * with an emailed code, as the dialog would: [proving] runs before the
+     * code is sent, and [proven] once the proof is in, before it is used.
+     */
+    private fun register(proving: () -> Unit = {}, proven: () -> Unit = {}): MochiError? {
         val retrofit = retrofit()
         val api = retrofit.create(AccountApi::class.java)
         val auth = AuthRepository(retrofit.create(AuthApi::class.java), retrofit.create(TokenApi::class.java), session)
@@ -219,8 +232,13 @@ class PasskeyServerTest {
         until { !model.uiState.value.isLoading && model.uiState.value.methods.isNotEmpty() }
         assertNull(model.uiState.value.error)
         model.registerPasskey("Work key", "Passkey")
-        model.stepUp.onVerified("proof")
-        until { model.uiState.value.error != null || "here:settings/-/user/account/passkey/register/finish" in requests }
+        proving()
+        val proof = runBlocking { withTimeout(5_000) { model.stepUp.client.verifyEmail("123456") } }.token!!
+        proven()
+        model.stepUp.onVerified(proof)
+        // A finish sent to either server ends the wait, so one sent where it
+        // should not be is told by the assertions, not by a timeout.
+        until { model.uiState.value.error != null || requests.any { request -> request.endsWith(":settings/-/user/account/passkey/register/finish") } }
         return model.uiState.value.error
     }
 
@@ -267,10 +285,13 @@ class PasskeyServerTest {
         assertEquals(emptyList<String>(), ceremonies("there"))
     }
 
+    // The step-up is proven on the other server, so its proof is that
+    // server's when it answers the options, and the site alone stands in the
+    // way.
     @Test
     fun `adding a passkey judges the options by the server that answered them`() {
         switching = { move() }
-        assertEquals("THE POINT", refused, register())
+        assertEquals("THE POINT", refused, register(proving = { move() }, proven = { back() }))
         assertEquals("nor is the passkey asked for", 0, credentials.asked.get())
         assertEquals(listOf("settings/-/user/account/passkey/register/begin"), ceremonies("there"))
     }
@@ -279,8 +300,20 @@ class PasskeyServerTest {
     fun `adding a passkey posts its finish to no server chosen after its options`() {
         asking = { move() }
         val error = register()
-        assertTrue("refused unsent: $error", (error as? MochiError.NetworkError)?.cause is Pinned.Refused)
         assertEquals("THE POINT: the other server is sent nothing", emptyList<String>(), ceremonies("there"))
         assertEquals("nor the first its finish", listOf("settings/-/user/account/passkey/register/begin"), ceremonies("here"))
+        assertEquals("refused unsent, and said so, not as a lost connection", changed, error)
+    }
+
+    // Another server chosen once the step-up was proven, its options naming
+    // its own site: the finish, held to the server that answered them, took
+    // the first server's proof there.
+    @Test
+    fun `adding a passkey sends no server another's proof`() {
+        named = "127.0.0.1"
+        val error = register(proven = { move() })
+        assertEquals("THE POINT: the other server is sent no finish", listOf("settings/-/user/account/passkey/register/begin"), ceremonies("there"))
+        assertEquals("nor is the passkey asked for", 0, credentials.asked.get())
+        assertEquals("refused unsent, and said so", changed, error)
     }
 }

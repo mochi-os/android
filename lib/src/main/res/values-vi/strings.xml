@@ -413,4 +413,5 @@
     <string name="view_list_sorted_descending">sắp xếp giảm dần</string>
     <string name="notification_channel_settings">Thông báo Cài đặt</string>
     <string name="error_passkey_site">Máy chủ này đã yêu cầu mã khóa thuộc về một trang web khác</string>
+    <string name="error_server_changed">Máy chủ đã thay đổi trong khi thao tác này đang diễn ra. Vui lòng thử lại.</string>
 </resources>

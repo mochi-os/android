@@ -411,6 +411,125 @@ class SessionCacheTest {
         assertNull(runBlocking { session.getBoundIdentity() })
     }
 
+    /** Bob signed in and bound, with his account on the phone. */
+    private fun bob() {
+        shadowOf(AccountManager.get(context)).addAuthenticator(MochiAccount.TYPE)
+        runBlocking {
+            session.saveSession("s2", "bob", origin())
+            session.setBoundAccount("bob")
+        }
+        MochiAccount.upsert(context, "bob", "Bob", "", origin(), null, "s2")
+    }
+
+    // A sign-in whose identity read failed is held beside the binding of the
+    // account before it: signing it out took that account off the phone.
+    @Test
+    fun `a sign-out of a session whose account is unknown leaves the account bound`() {
+        bob()
+        runBlocking { session.saveSession("s3", origin = origin()) }
+        assertEquals("bob", runBlocking { session.getBoundIdentity() })
+        val gone = runBlocking { session.signOut("s3") }
+        assertNull(runBlocking { session.currentToken.first() })
+        assertEquals("THE POINT", "s2", MochiAccount.byIdentity(context, "bob")?.session)
+        assertEquals("none signed out with it", emptySet<String>(), gone)
+    }
+
+    // An account signed out while a session not yet known to be its own was
+    // held stayed on the phone, its sealed session live, once that session
+    // turned out to be another's.
+    @Test
+    fun `an account signed out as an unknown session is held goes once it is another's`() {
+        bob()
+        runBlocking { session.saveSession("s3", origin = origin()) }
+        assertEquals("it may be bob's", false, runBlocking { session.dropAccount("bob") })
+        assertNotNull(MochiAccount.byIdentity(context, "bob"))
+        val dropped = mutableListOf<String>()
+        assertEquals(true, runBlocking { session.bindSession("s3", "carol") { account -> dropped += account } })
+        assertNull("THE POINT", MochiAccount.byIdentity(context, "bob"))
+        assertEquals("THE POINT: the caller hears it", listOf("bob"), dropped)
+        assertNull("and its binding", runBlocking { session.getBoundIdentity() })
+        assertEquals("s3", runBlocking { session.currentToken.first() })
+    }
+
+    @Test
+    fun `an account signed out as an unknown session is held stays once it is its own`() {
+        bob()
+        runBlocking { session.saveSession("s3", origin = origin()) }
+        assertEquals(false, runBlocking { session.dropAccount("bob") })
+        val dropped = mutableListOf<String>()
+        assertEquals(true, runBlocking { session.bindSession("s3", "bob") { account -> dropped += account } })
+        assertEquals("THE POINT: signed in again", "s2", MochiAccount.byIdentity(context, "bob")?.session)
+        assertTrue(dropped.isEmpty())
+        // Remembered no longer: a later session of another's leaves it.
+        runBlocking { session.saveSession("s4", origin = origin()) }
+        assertEquals(true, runBlocking { session.bindSession("s4", "carol") })
+        assertNotNull("THE POINT: forgotten once bob signed in again", MochiAccount.byIdentity(context, "bob"))
+    }
+
+    @Test
+    fun `an account signed out as an unknown session is held goes with that session`() {
+        bob()
+        runBlocking { session.saveSession("s3", origin = origin()) }
+        assertEquals(false, runBlocking { session.dropAccount("bob") })
+        assertEquals("THE POINT", setOf("bob"), runBlocking { session.signOut("s3") })
+        assertNull(MochiAccount.byIdentity(context, "bob"))
+    }
+
+    // Another app signed the account bound out, and the sign-out it heard of
+    // cleared whatever session was held by then.
+    @Test
+    fun `a sign-out elsewhere leaves another account's session`() {
+        // Bob's session kept as he is taken up, the binding not yet moved.
+        runBlocking {
+            session.setBoundAccount("alice")
+            session.saveSession("s2", "bob", origin())
+        }
+        assertEquals("THE POINT", false, runBlocking { session.clearIfBound("alice") })
+        assertEquals("s2", runBlocking { session.currentToken.first() })
+        runBlocking { session.saveSession("s3", "alice", origin()) }
+        assertEquals("the account's own goes", true, runBlocking { session.clearIfBound("alice") })
+        assertNull(runBlocking { session.currentToken.first() })
+    }
+
+    @Test
+    fun `a sign-out elsewhere leaves the session once another account is bound`() {
+        // A session not yet known, beside another account's binding.
+        runBlocking {
+            session.saveSession("s3", origin = origin())
+            session.setBoundAccount("bob")
+        }
+        assertEquals("THE POINT", false, runBlocking { session.clearIfBound("alice") })
+        assertEquals("s3", runBlocking { session.currentToken.first() })
+        runBlocking { session.setBoundAccount("alice") }
+        assertEquals("one not known to be another's goes", true, runBlocking { session.clearIfBound("alice") })
+        assertNull(runBlocking { session.currentToken.first() })
+    }
+
+    // The store can take an edit and still hand a caller cancelled as it
+    // waited the cancellation: what follows the edit was skipped.
+    @Test
+    fun `a binding whose caller is cancelled as it is written forgets what the account before held`() {
+        runBlocking { session.setBoundAccount("first-identity") }
+        LastViewedStore.set(context, "feeds", "feed1")
+        midway({ session.setBoundAccount("second-identity") }, cancel = true) { runBlocking { session.getBoundIdentity() } == "second-identity" }()
+        assertNull("THE POINT", LastViewedStore.get(context, "feeds"))
+    }
+
+    @Test
+    fun `a binding undone whose caller is cancelled as it is written forgets what was held`() {
+        runBlocking { session.setBoundAccount("second-identity") }
+        LastViewedStore.set(context, "feeds", "feed2")
+        midway({ session.unbind("second-identity", "first-identity") }, cancel = true) { runBlocking { session.getBoundIdentity() } == "first-identity" }()
+        assertNull("THE POINT", LastViewedStore.get(context, "feeds"))
+    }
+
+    @Test
+    fun `a session bound whose caller is cancelled as it is written names its account`() {
+        runBlocking { session.saveSession("s1", origin = origin()) }
+        midway({ session.bindSession("s1", "alice") }, cancel = true) { SessionManager(context).account.value == account("alice") }()
+        assertEquals("THE POINT", account("alice"), session.account.value)
+    }
+
     @Test
     fun `the key is found in the keystore once and then held`() {
         val vault = Keystore("mochi.test.held")

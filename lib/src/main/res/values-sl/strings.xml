@@ -416,4 +416,5 @@
     <string name="view_list_sorted_descending">razvrščeno padajoče</string>
     <string name="notification_channel_settings">Obvestila nastavitev</string>
     <string name="error_passkey_site">Ta strežnik je zahteval geslo-ključ, ki pripada drugemu spletnemu mestu</string>
+    <string name="error_server_changed">Strežnik se je zamenjal, medtem ko je to potekalo. Poskusite znova.</string>
 </resources>

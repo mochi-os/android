@@ -82,8 +82,10 @@ class MochiPushReceiver : MessagingReceiver() {
                 }
                 // The distributor re-announces the endpoint on every register
                 // call, and PushTransport registers on every resume; post it only
-                // when the server has not already accepted or refused it.
-                val credential = RegistrationMemo.fingerprint(endpointToSend, keys.auth, keys.pubKey)
+                // when the server has not already accepted or refused it for
+                // the account signed in, which the token below is minted for.
+                val identity = deps.sessionManager().getBoundIdentity().orEmpty()
+                val credential = RegistrationMemo.fingerprint(identity, endpointToSend, keys.auth, keys.pubKey)
                 val store = RegistrationStore(context)
                 val now = System.currentTimeMillis()
                 val verdict = RegistrationMemo.judge(

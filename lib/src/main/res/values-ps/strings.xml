@@ -412,4 +412,5 @@
     <string name="view_list_sorted_descending">له ډېر څخه کم ته ترتیب شوی</string>
     <string name="notification_channel_settings">د تنظیماتو خبرتیاوې</string>
     <string name="error_passkey_site">دې سرور د بل سایټ پاسکي وغوښته</string>
+    <string name="error_server_changed">د دې کار په جریان کې سرور بدل شو. مهرباني وکړئ بیا هڅه وکړئ.</string>
 </resources>

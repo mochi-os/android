@@ -109,6 +109,7 @@ object FcmRegistrar {
             client,
             server,
             installationId,
+            identity = deps.sessionManager().getBoundIdentity().orEmpty(),
             token = { deps.authRepository().fetchToken("notifications").getOrNull() },
             device = { deps.deviceStore().id() },
             accepted = { account ->
@@ -122,10 +123,10 @@ object FcmRegistrar {
     }
 
     /**
-     * [registerLocked] with its dependencies given: [token] mints the
-     * notifications app token, [device] is this phone's device id, [accepted]
-     * keeps the push account id the server answers with, and [keys] gives
-     * this device's Web Push keys.
+     * [registerLocked] with its dependencies given: [identity] is the account
+     * signed in, which [token] mints the notifications app token for, [device]
+     * is this phone's device id, [accepted] keeps the push account id the
+     * server answers with, and [keys] gives this device's Web Push keys.
      *
      * A device without keys does not register: the server would send its
      * notifications through Google in the clear. [Outcome.FAILED] sends the
@@ -137,6 +138,7 @@ object FcmRegistrar {
         client: OkHttpClient,
         server: String,
         installationId: String,
+        identity: String = "",
         token: suspend () -> String?,
         device: () -> String,
         accepted: suspend (String) -> Unit,
@@ -150,8 +152,11 @@ object FcmRegistrar {
         // The memo: an unchanged FID and keys were registered on an earlier
         // resume, or were refused and re-posting them would only be refused
         // again. The keys are part of it, so a build that first has them
-        // registers them once over a memo of the FID alone.
-        val credential = RegistrationMemo.fingerprint(installationId, held.auth, held.p256dh)
+        // registers them once over a memo of the FID alone. So is the
+        // account: the FID and keys are the phone's, the same for every
+        // account on this server, and another account switched to would be
+        // judged registered and its registration never posted.
+        val credential = RegistrationMemo.fingerprint(identity, installationId, held.auth, held.p256dh)
         val store = RegistrationStore(context)
         val now = System.currentTimeMillis()
         when (RegistrationMemo.judge(now, server, PushTransport.TRANSPORT_FCM, credential, store.last(), store.refusal())) {

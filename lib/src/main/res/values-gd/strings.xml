@@ -416,4 +416,5 @@
     <string name="view_list_sorted_descending">air an seòrsachadh a\' teàrnadh</string>
     <string name="notification_channel_settings">Brathan nan Roghainnean</string>
     <string name="error_passkey_site">Dh\'iarr am frithealaiche seo pasgair a bhuineas do làrach eile</string>
+    <string name="error_server_changed">Dh\'atharraich am frithealaiche fhad \'s a bha seo a\' dol air adhart. Feuch ris a-rithist.</string>
 </resources>

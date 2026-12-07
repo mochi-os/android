@@ -418,4 +418,5 @@
     <string name="view_list_sorted_descending">sórtáilte go híslitheach</string>
     <string name="notification_channel_settings">Fógraí Socruithe</string>
     <string name="error_passkey_site">D\'iarr an freastalaí seo pasluiche a bhaineann le suíomh eile</string>
+    <string name="error_server_changed">Athraíodh an freastalaí agus é seo ar siúl. Bain triail eile as.</string>
 </resources>

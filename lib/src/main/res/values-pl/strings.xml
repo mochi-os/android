@@ -416,4 +416,5 @@
     <string name="view_list_sorted_descending">sortowanie malejąco</string>
     <string name="notification_channel_settings">Powiadomienia Ustawień</string>
     <string name="error_passkey_site">Ten serwer poprosił o klucz dostępu należący do innej witryny</string>
+    <string name="error_server_changed">Serwer zmienił się w trakcie tej operacji. Spróbuj ponownie.</string>
 </resources>

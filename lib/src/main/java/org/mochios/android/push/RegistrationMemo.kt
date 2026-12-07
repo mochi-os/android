@@ -11,8 +11,9 @@ import java.security.MessageDigest
 
 /**
  * One push registration this client made, or had refused: the server, the
- * transport, a fingerprint of the credential it sent (an FCM token and
- * installation id, or a UnifiedPush endpoint and keys) and when.
+ * transport, a fingerprint of the account it was posted for and the
+ * credential it sent (an FCM installation id and keys, or a UnifiedPush
+ * endpoint and keys) and when.
  */
 data class Registration(
     val server: String,
@@ -31,9 +32,10 @@ data class Answer(val code: Int, val account: String?) {
  * Whether a registration needs posting. PushTransport.configure runs on every
  * resume, so without a memo an unchanged phone re-registers on each one and a
  * refused registration is retried on every resume forever. A success or a
- * refusal for this exact server, transport and credential is trusted for
- * [WINDOW]; anything else, including a credential the phone has never sent,
- * is posted.
+ * refusal for this exact server, transport and credential, whose fingerprint
+ * covers the account it was posted for, is trusted for [WINDOW]; anything
+ * else, including a credential the phone has never sent or another account
+ * on the same server, is posted.
  */
 object RegistrationMemo {
     const val WINDOW: Long = 24L * 60 * 60 * 1000
@@ -87,8 +89,8 @@ object RegistrationMemo {
 
 /**
  * The memo's persistence: the last success and the last refusal. Cleared on
- * sign-out, and superseded rather than cleared when the server or credential
- * changes, since the judge compares all three.
+ * sign-out, and superseded rather than cleared when the server, the account
+ * or the credential changes, since the judge compares them all.
  */
 class RegistrationStore(private val prefs: SharedPreferences) {
     constructor(context: Context) : this(

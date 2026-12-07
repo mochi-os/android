@@ -412,4 +412,5 @@
     <string name="view_list_sorted_descending">diurutkan turun</string>
     <string name="notification_channel_settings">Notifikasi Pengaturan</string>
     <string name="error_passkey_site">Server ini meminta kunci sandi milik situs lain</string>
+    <string name="error_server_changed">Server berubah saat proses ini berlangsung. Silakan coba lagi.</string>
 </resources>

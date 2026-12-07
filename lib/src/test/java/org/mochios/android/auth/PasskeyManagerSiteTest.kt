@@ -21,7 +21,6 @@ import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNull
-import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -265,7 +264,7 @@ class PasskeyManagerSiteTest {
         near.dispatcher = answering("localhost")
         far.dispatcher = answering("127.0.0.1")
         val error = signIn(asking = { runBlocking { sessions.setServerUrl(there()) } })
-        assertTrue("refused unsent: $error", (error as? MochiError.NetworkError)?.cause is Pinned.Refused)
+        assertEquals("refused unsent, and said so, not as a lost connection", MochiError.Local(R.string.error_server_changed), error)
         assertEquals("the passkey was asked for", 1, credentials.asked.get())
         assertEquals("THE POINT: the other server is sent nothing", emptyList<String>(), asked(far))
         assertEquals("nor the first its finish", listOf("/_/auth/passkey/begin"), asked(near))

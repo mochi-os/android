@@ -449,6 +449,60 @@ class HeldImageTest {
         assertTrue("nor drawn by the next view", step(held()).first is ErrorResult)
     }
 
+    /** A view of the avatar drawn at [size], which memory keeps under a key of its own. */
+    private fun sized(size: String) =
+        HeldImage(ImageRequest.Builder(context).data(address).memoryCacheKeyExtra("size", size).build(), context, loader)
+
+    // A person's avatar, small in a list and large on their profile, removed
+    // as the list's is asked after; the profile opened later in the day, the
+    // answers noted for the avatar no longer kept.
+    @Test
+    fun `a refused copy's image is not drawn from memory by a view of another size`() {
+        seed()
+        assertEquals("first", drawn(step(sized("small")).first))
+        assertEquals("first", drawn(step(sized("large")).first))
+        offset = 400_000
+        val small = sized("small")
+        val (fromMemory, _) = step(small)
+        assertEquals(DataSource.MEMORY_CACHE, (fromMemory as SuccessResult).dataSource)
+        assertTrue(small.asking)
+        answers += MockResponse().setResponseCode(404)
+        assertTrue(step(small).second is AsyncImagePainter.State.Error)
+
+        forget(address)
+        val large = sized("large")
+        val (result, told) = step(large)
+        assertTrue("THE POINT: not drawn from memory", result is ErrorResult)
+        assertNull("the held load failing is not the caller's to see", told)
+        assertTrue(large.asking)
+    }
+
+    // The same avatar in two views, past its lifetime: one view's held copy
+    // is still decoding as the other's load is refused, and the view is
+    // closed before its image can be drawn.
+    @Test
+    fun `a held copy decoded after another view's refusal is not drawn from memory`() {
+        seed()
+        offset = 400_000
+        val late = held()
+        val other = held()
+        val hold = Hold()
+        Reader.hold.set(hold)
+        answers += MockResponse().setResponseCode(404)
+        bounded {
+            val decoding = async { loader.execute(late.request()) }
+            withTimeout(WAIT) { hold.reached.await() }
+            assertEquals("first", drawn(advance(other).first))
+            assertTrue(other.asking)
+            assertTrue(advance(other).second is AsyncImagePainter.State.Error)
+            hold.gate.complete(Unit)
+            assertEquals("the copy read before the refusal came", "first", drawn(decoding.await()))
+        }
+        val (result, told) = step(held())
+        assertTrue("THE POINT: not drawn from memory", result is ErrorResult)
+        assertNull(told)
+    }
+
     // An own avatar, filed under the account that fetched it rather than its
     // address.
     @Test
@@ -580,7 +634,9 @@ class HeldImageTest {
     fun `a held copy decoded after another view's answer does not stand in for it in memory`() {
         decodedLate(settled = true)
         val next = held()
-        assertEquals("THE POINT: the next view draws the answer", "second", drawn(step(next).first))
+        val (result, _) = step(next)
+        assertEquals("THE POINT: the next view draws the answer", "second", drawn(result))
+        assertEquals("from memory, where the answer was kept", DataSource.MEMORY_CACHE, (result as SuccessResult).dataSource)
         assertFalse(next.asking)
     }
 
@@ -726,6 +782,78 @@ class HeldImageTest {
     private fun forget(copy: String) {
         repeat(RevalidatingCacheStrategy.KEPT) { index -> answered("$copy, then another $index") }
         assertEquals("no answer is kept for it", 0L, Load().apply { read(copy) }.version!!.number)
+    }
+
+    // A profile's large avatar left drawn by a screen on the back stack, and
+    // the list's small one, which memory holds weakly, as the list's is
+    // answered with a new image, smaller than the old, and thousands of other
+    // images are answered for later in the day.
+    @Test
+    fun `an image superseded by an answer is found in memory at no size once its copy's answers are no longer kept`() {
+        val directory = File(context.cacheDir, "held-weak-test").also { it.deleteRecursively() }
+        val weak = ImageLoader.Builder(context)
+            .diskCache { DiskCache.Builder().directory(directory.toOkioPath()).maxSizeBytes(1L shl 20).build() }
+            .memoryCache { Latest(MemoryCache.Builder().strongReferencesEnabled(false).build()) }
+            .components {
+                add(Versioning)
+                add(imageFetcher(now = { System.currentTimeMillis() + offset }) { OkHttpClient.Builder().retryOnConnectionFailure(false).build() })
+                add(Reader)
+            }
+            .build()
+        fun request(size: String) = ImageRequest.Builder(context).data(address).memoryCacheKeyExtra("size", size)
+        val old = "first, larger than the answer"
+        answers += answer(old, "\"a\"")
+        val small = bounded { weak.execute(request("small").build()) } as SuccessResult
+        val large = bounded { weak.execute(request("large").build()) } as SuccessResult
+        assertEquals(old, drawn(large))
+        assertEquals("one copy", small.diskCacheKey, large.diskCacheKey)
+
+        offset = 400_000
+        answers += answer("second", "\"b\"")
+        val answered = bounded { weak.execute(request("small").memoryCachePolicy(CachePolicy.WRITE_ONLY).build()) }
+        assertEquals("second", drawn(answered))
+        forget(address)
+        val found = listOf(small, large).map { result -> (weak.memoryCache!![result.memoryCacheKey!!]?.image as? Text)?.text }
+        assertEquals("THE POINT: the old image at no size", listOf(false, false), found.map { text -> text == old })
+        // Drawn by the screens all along.
+        java.lang.ref.Reference.reachabilityFence(small.image)
+        java.lang.ref.Reference.reachabilityFence(large.image)
+    }
+
+    // Images of thousands of other copies written to memory since one was:
+    // memory keeps track of so many copies' images, and lets go of those of
+    // a copy it no longer does, which an answer for it could not reach.
+    @Test
+    fun `an image of a copy memory no longer keeps track of is let go of`() {
+        val cache = MemoryCache.Builder().maxSizeBytes(1L shl 24).build()
+        val latest = Latest(cache)
+        val load = Load()
+        val key = MemoryCache.Key(address)
+        runBlocking(load) {
+            load.read("the copy written first")
+            latest[key] = MemoryCache.Value(Text("first"))
+            assertNotNull(cache[key])
+            repeat(RevalidatingCacheStrategy.KEPT) { index ->
+                load.read("then another $index")
+                latest[MemoryCache.Key("then another $index")] = MemoryCache.Value(Text("other"))
+            }
+        }
+        assertNull("THE POINT", cache[key])
+    }
+
+    // One avatar drawn at size after size.
+    @Test
+    fun `memory keeps track of a copy's images written most lately, and lets go of the rest`() {
+        val cache = MemoryCache.Builder().maxSizeBytes(1L shl 24).build()
+        val latest = Latest(cache)
+        val load = Load()
+        fun key(size: Int) = MemoryCache.Key(address, mapOf("size" to size.toString()))
+        runBlocking(load) {
+            load.read(address)
+            repeat(VARIANTS + 1) { size -> latest[key(size)] = MemoryCache.Value(Text("first")) }
+        }
+        assertNull("THE POINT: the one written least lately let go of", cache[key(0)])
+        assertNotNull("the rest kept", cache[key(1)])
     }
 
     // A profile's large avatar opened from a list whose small one is being

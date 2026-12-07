@@ -587,6 +587,58 @@ class RevalidatingCacheStrategyTest {
         assertEquals("THE POINT: and its validator", "$path \"b\"", seen.last())
     }
 
+    // A copy held open as its server answers with a new image, so its entry
+    // takes no answer: the image is decoded from the bytes as they came, and
+    // the old bytes stay held, as old as they were.
+    @Test
+    fun `an answer the disk cannot take gives the copy held no new lifetime`() {
+        val path = "/people/unstored/-/avatar"
+        val key = address(path)
+        fun asked() = bounded { load(path, through = frozen) }
+        clock = 0
+        answers += answer("first", "\"a\"")
+        assertEquals("first", asked())
+        val number = Load().apply { read(key) }.version!!.number
+
+        clock = 400_000
+        answers += answer("second", "\"b\"")
+        val held = loader.diskCache!!.openSnapshot(key)!!
+        val drawn = try {
+            asked()
+        } finally {
+            held.close()
+        }
+        assertEquals("decoded from the bytes as they came", "second", drawn)
+        assertTrue("THE POINT: the copy held is due still", RevalidatingCacheStrategy.overdue(key))
+        assertEquals("and no answer is noted for it", number, Load().apply { read(key) }.version!!.number)
+        assertEquals("the old bytes stay held", "first", bounded { load(path, reading = Reading(), through = frozen) })
+    }
+
+    // As above, the server saying the copy stands: the loader, finding
+    // nothing stored, asks again for the whole image.
+    @Test
+    fun `a 304 the disk cannot take gives the copy held no new lifetime`() {
+        val path = "/people/unstored-304/-/avatar"
+        val key = address(path)
+        fun asked() = bounded { load(path, through = frozen) }
+        clock = 0
+        answers += answer("first", "\"a\"")
+        assertEquals("first", asked())
+
+        clock = 400_000
+        answers += MockResponse().setResponseCode(304).addHeader("ETag", "\"a\"")
+        answers += answer("second", "\"b\"")
+        val held = loader.diskCache!!.openSnapshot(key)!!
+        val drawn = try {
+            asked()
+        } finally {
+            held.close()
+        }
+        assertEquals("the answer to the loader's asking again", "second", drawn)
+        assertEquals("asked again without the copy's validator", listOf("$path -", "$path \"a\"", "$path -"), seen.toList())
+        assertTrue("THE POINT: the copy held is due still", RevalidatingCacheStrategy.overdue(key))
+    }
+
     @Test
     fun `a copy with no lifetime never falls due`() {
         answers += answer("bytes", "\"x\"", control = null)

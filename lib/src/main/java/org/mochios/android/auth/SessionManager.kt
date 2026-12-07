@@ -73,6 +73,9 @@ class SessionManager @Inject constructor(@ApplicationContext private val context
         private val KEY_OAUTH_GRANT_RETURN_CODE = stringPreferencesKey("oauth_grant_return_code")
         private val KEY_OAUTH_GRANT_RETURN_ERROR = stringPreferencesKey("oauth_grant_return_error")
         private val KEY_BOUND_IDENTITY = stringPreferencesKey("bound_identity")
+        // The accounts signed out while a session not yet known to be theirs
+        // was held: see dropAccount.
+        private val KEY_LEAVING = stringSetPreferencesKey("leaving")
         // Written by releases before this one and read by none: dropped on the
         // next binding.
         private val KEY_BOUND_SERVER = stringPreferencesKey("bound_server")
@@ -166,11 +169,20 @@ class SessionManager @Inject constructor(@ApplicationContext private val context
     /**
      * Held through the whole of each change to the session, the server and
      * the account named ([saveSession], [bindSession], [setServerUrl],
-     * [clearAll], [clearIfHeld], [dropSession], [dropAccount]), so none
-     * interleaves another.
+     * [clearAll], [signOut], [clearIfBound], [dropSession], [dropAccount]),
+     * so none interleaves another.
      * Not reentrant: none of them calls another.
      */
     private val changing = Mutex()
+
+    /**
+     * Held through each session kept ([saveSession]), taken before
+     * [changing], and through [vacant]'s work, so a sign-in waits for what is
+     * undone while no session is held. Not [changing] itself: that work may
+     * wait on a request answered 401, whose sign-out ([clearIfHeld]) waits on
+     * [changing].
+     */
+    private val entering = Mutex()
 
     /**
      * Moves on each time the session held is replaced or dropped
@@ -333,8 +345,15 @@ class SessionManager @Inject constructor(@ApplicationContext private val context
      * the store can take the edit and still hand a caller cancelled as it
      * waited the cancellation, and the [generation] would then not move, nor
      * the account be named, with the session already replaced in the store.
+     *
+     * Waits while [vacant] undoes what no session needs.
      */
     suspend fun saveSession(cookie: String, identity: String? = null, origin: String, expected: Long? = null): Boolean = withContext(NonCancellable) {
+        entering.withLock { keep(cookie, identity, origin, expected) }
+    }
+
+    /** [saveSession]'s body, run under [entering]. */
+    private suspend fun keep(cookie: String, identity: String?, origin: String, expected: Long?): Boolean =
         changing.withLock {
             if (expected != null && expected != generation) return@withLock false
             sign(null)
@@ -361,7 +380,6 @@ class SessionManager @Inject constructor(@ApplicationContext private val context
             sign(identity)
             true
         }
-    }
 
     /** Drops every app's token, and the form each was asked for in. */
     private fun dropTokens(prefs: MutablePreferences) {
@@ -376,25 +394,49 @@ class SessionManager @Inject constructor(@ApplicationContext private val context
      * Bind the session held, [session] as it was read, to [identity], the
      * account the server says it signs in. False when it was kept for another
      * account, or has been replaced since it was read.
+     *
+     * An account signed out while the session's account was not yet known
+     * ([dropAccount]) goes now, unless it is [identity], signed in again:
+     * its row, its sealed session and its synced contacts and calendars, and
+     * the binding while it names it. [dropped] hears each.
+     *
+     * Not cancellable, from waiting for [changing] on, as [saveSession] is
+     * not: a caller cancelled as the binding is written would leave the
+     * account unnamed, and the accounts signed out still on the phone.
      */
-    suspend fun bindSession(session: String, identity: String): Boolean = changing.withLock {
-        var bound = false
-        dataStore.edit { prefs ->
-            val held = prefs[KEY_SESSION_COOKIE]?.let { sealed.open(it) }
-            if (held != session) return@edit
-            val owner = prefs[KEY_SESSION_IDENTITY]
-            if (owner != null && owner != identity) return@edit
-            prefs[KEY_SESSION_IDENTITY] = identity
-            bound = true
+    suspend fun bindSession(session: String, identity: String, dropped: (String) -> Unit = {}): Boolean = withContext(NonCancellable) {
+        changing.withLock {
+            var bound = false
+            var leaving: Set<String> = emptySet()
+            dataStore.edit { prefs ->
+                val held = prefs[KEY_SESSION_COOKIE]?.let { sealed.open(it) }
+                if (held != session) return@edit
+                val owner = prefs[KEY_SESSION_IDENTITY]
+                if (owner != null && owner != identity) return@edit
+                prefs[KEY_SESSION_IDENTITY] = identity
+                leaving = prefs[KEY_LEAVING].orEmpty() - identity
+                prefs.remove(KEY_LEAVING)
+                if (prefs[KEY_BOUND_IDENTITY] in leaving) prefs.remove(KEY_BOUND_IDENTITY)
+                bound = true
+            }
+            if (bound) sign(identity)
+            for (account in leaving) {
+                remove(account)
+                dropped(account)
+            }
+            bound
         }
-        if (bound) sign(identity)
-        bound
     }
 
     /** Identity (network-unique entity ID) this app is currently bound to. */
     val boundIdentity: Flow<String?> = dataStore.data.map { it[KEY_BOUND_IDENTITY] }
 
-    suspend fun setBoundAccount(identity: String) {
+    /**
+     * Bind the app to [identity]'s account. Not cancellable, as [saveSession]
+     * is not: a caller cancelled as the binding is written would leave what
+     * the device held for the account before in place for this one.
+     */
+    suspend fun setBoundAccount(identity: String) = withContext(NonCancellable) {
         var previous: String? = null
         dataStore.edit { prefs ->
             previous = prefs[KEY_BOUND_IDENTITY]
@@ -500,16 +542,21 @@ class SessionManager @Inject constructor(@ApplicationContext private val context
 
     /**
      * Sign out: the session, every app token, the binding and any ceremony in
-     * flight go, with the account's synced contacts and calendars; the server
-     * address and its theme stay ([KEPT]).
+     * flight go, with the account the session signs in, when that is known,
+     * and its synced contacts and calendars; the server address and its theme
+     * stay ([KEPT]). The account bound is not taken for the session's: a
+     * session whose identity read failed is still held beside the binding of
+     * the account before it, which is not the one signing out.
      *
      * Not cancellable, from waiting for [changing] on: a caller cancelled
      * part way, as a screen left is, would otherwise leave the store emptied
      * and the account's row and sealed session behind, which the next start
      * signs in with again.
      */
-    suspend fun clearAll() = withContext(NonCancellable) {
-        changing.withLock { clear() }
+    suspend fun clearAll() {
+        withContext(NonCancellable) {
+            changing.withLock { clear() }
+        }
     }
 
     /**
@@ -519,10 +566,62 @@ class SessionManager @Inject constructor(@ApplicationContext private val context
      * is another account's, and the sign-out would take that account's row
      * and its synced contacts and calendars with it.
      */
-    suspend fun clearIfHeld(session: String?): Boolean = withContext(NonCancellable) {
+    suspend fun clearIfHeld(session: String?): Boolean = signOut(session) != null
+
+    /**
+     * [clearIfHeld], answering the accounts taken off the phone with the
+     * session: its own, when known, and any whose sign-out waited on it
+     * ([dropAccount]). Null, and nothing cleared, when another session has
+     * been put in its place.
+     */
+    suspend fun signOut(session: String?): Set<String>? = withContext(NonCancellable) {
         changing.withLock {
-            if (stored() != session) return@withLock false
+            if (stored() != session) return@withLock null
             clear()
+        }
+    }
+
+    /**
+     * [clearAll], for [identity]'s account signed out elsewhere, if the app is
+     * still bound to it and the session held is not known to sign in another,
+     * compared under the same lock as the sign-out itself. False, and nothing
+     * cleared, when another account has been taken up since: its session
+     * names it as it is kept, before the binding moves.
+     */
+    suspend fun clearIfBound(identity: String): Boolean = withContext(NonCancellable) {
+        changing.withLock {
+            val prefs = dataStore.data.first()
+            if (prefs[KEY_BOUND_IDENTITY] != identity) return@withLock false
+            val owner = prefs[KEY_SESSION_IDENTITY]
+            if (prefs[KEY_SESSION_COOKIE] != null && owner != null && owner != identity) return@withLock false
+            clear()
+            true
+        }
+    }
+
+    /**
+     * The session held and the identity it signs in, once known, read
+     * together. Not a data class: the session is a credential, and a printed
+     * occupant would show it.
+     */
+    class Occupant(val session: String?, val identity: String?)
+
+    suspend fun occupant(): Occupant {
+        val prefs = dataStore.data.first()
+        return Occupant(prefs[KEY_SESSION_COOKIE]?.let { sealed.open(it) }, prefs[KEY_SESSION_IDENTITY])
+    }
+
+    /**
+     * Run [block] if no session is held, with every session kept
+     * ([saveSession]) held off until it returns: for what is undone only
+     * while no session needs it, such as push torn down at sign-out, which a
+     * sign-in landing as it ran would lose. False, and [block] not run, when
+     * a session is held. Not cancellable.
+     */
+    suspend fun vacant(block: suspend () -> Unit): Boolean = withContext(NonCancellable) {
+        entering.withLock {
+            if (stored() != null) return@withLock false
+            block()
             true
         }
     }
@@ -559,10 +658,15 @@ class SessionManager @Inject constructor(@ApplicationContext private val context
     /** The session held, as the store has it now. */
     private suspend fun stored(): String? = dataStore.data.first()[KEY_SESSION_COOKIE]?.let { sealed.open(it) }
 
-    /** [clearAll]'s body, run under [changing]. */
-    private suspend fun clear() {
-        val identity = dataStore.data.first()[KEY_BOUND_IDENTITY]
+    /**
+     * [clearAll]'s body, run under [changing]: the accounts taken off the
+     * phone, the session's own when known and those signed out while it was
+     * not ([dropAccount]).
+     */
+    private suspend fun clear(): Set<String> {
+        var gone: Set<String> = emptySet()
         dataStore.edit { prefs ->
+            gone = prefs[KEY_LEAVING].orEmpty() + listOfNotNull(prefs[KEY_SESSION_IDENTITY])
             for (key in prefs.asMap().keys - KEPT) prefs.remove(key)
         }
         generation++
@@ -571,9 +675,10 @@ class SessionManager @Inject constructor(@ApplicationContext private val context
         sealed.forget()
         sign(null)
         forgetAccount()
-        // Logout in this app shouldn't tear down OTHER apps' bindings —
-        // remove only the account this app was bound to.
-        if (identity != null) remove(identity)
+        // Only the accounts signed out: another app's, or the one bound
+        // before a session whose identity was never read, stay.
+        for (identity in gone) remove(identity)
+        return gone
     }
 
     /**
@@ -596,18 +701,25 @@ class SessionManager @Inject constructor(@ApplicationContext private val context
      * been replaced since it began ([clearIfHeld] false): the session put in
      * its place, by a sign-in or an account taken up while the sign-out
      * waited on the server, stays with its tokens and everything held for it.
-     * Nothing goes while the session held signs [identity] in, or an account
-     * not yet known: that may be [identity] signed in again, its identity not
-     * yet read ([bindSession]).
+     * Nothing goes while the session held signs [identity] in. Nor while it
+     * signs in an account not yet known, which may be [identity] signed in
+     * again: [identity] is remembered, and goes once the session is bound to
+     * another ([bindSession]) or signed out before it is ([clearAll]).
      *
-     * @return whether the account was signed out.
+     * @return whether the account was signed out now.
      */
     suspend fun dropAccount(identity: String): Boolean = withContext(NonCancellable) {
         changing.withLock {
             var dropped = false
             dataStore.edit { prefs ->
-                val owner = prefs[KEY_SESSION_IDENTITY]
-                if (prefs[KEY_SESSION_COOKIE] != null && (owner == null || owner == identity)) return@edit
+                if (prefs[KEY_SESSION_COOKIE] != null) {
+                    val owner = prefs[KEY_SESSION_IDENTITY]
+                    if (owner == identity) return@edit
+                    if (owner == null) {
+                        prefs[KEY_LEAVING] = prefs[KEY_LEAVING].orEmpty() + identity
+                        return@edit
+                    }
+                }
                 if (prefs[KEY_BOUND_IDENTITY] == identity) prefs.remove(KEY_BOUND_IDENTITY)
                 dropped = true
             }
@@ -620,9 +732,10 @@ class SessionManager @Inject constructor(@ApplicationContext private val context
      * Put [previous] back as the identity bound, if [identity] still is: a
      * binding undone, for a sign-in refused once [identity] had been bound.
      * What the device held while [identity] was bound goes, as it does when
-     * [setBoundAccount] moves the binding to another account.
+     * [setBoundAccount] moves the binding to another account; not
+     * cancellable, as that is not.
      */
-    suspend fun unbind(identity: String, previous: String?) {
+    suspend fun unbind(identity: String, previous: String?) = withContext(NonCancellable) {
         var undone = false
         dataStore.edit { prefs ->
             if (prefs[KEY_BOUND_IDENTITY] != identity) return@edit

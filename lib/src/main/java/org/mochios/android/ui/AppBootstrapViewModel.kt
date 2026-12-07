@@ -14,6 +14,7 @@ import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
@@ -142,6 +143,10 @@ class AppBootstrapViewModel internal constructor(
     // Set on the main thread while a picked account is taken up; see [pickAccount].
     private var picking = false
 
+    // The session a sign-out is taking, from the tap until it has gone, once
+    // read; see [logout].
+    private var leaving: CompletableDeferred<String?>? = null
+
     init {
         // The ViewModel survives Activity.recreate(), so logout's clearAll
         // would leave _stage at Ready. Re-evaluate when the session goes null:
@@ -165,11 +170,12 @@ class AppBootstrapViewModel internal constructor(
                     is AuthStage.Ready -> {
                         // Cross-app logout: our bound identity vanished. One
                         // listed whose session cannot be read is still there.
+                        // Only that account is signed out: another taken up
+                        // since the list was read keeps its session.
                         val boundId = sessionManager.getBoundIdentity()
-                        if (boundId != null && accounts.none { it.identity == boundId }) {
+                        if (boundId != null && accounts.none { it.identity == boundId } && sessionManager.clearIfBound(boundId)) {
                             unreadStore.stop()
                             webSocket.disconnectAll()
-                            sessionManager.clearAll()
                             _stage.value = AuthStage.NeedsLogin()
                         }
                     }
@@ -284,57 +290,74 @@ class AppBootstrapViewModel internal constructor(
      * Signs out the session and the account held as it begins, and no other:
      * the sign-in screen is up while it waits on the server, and an account
      * signed in or taken up meanwhile keeps its session, its row, its synced
-     * contacts and calendars and its push.
+     * contacts and calendars and its push. The account is the one the session
+     * signs in, not the one bound, which after an identity read that failed
+     * is still the account before it. The session is not taken up again
+     * ([evaluate]) while it waits.
      */
     fun logout() {
         _stage.value = AuthStage.NeedsLogin()
         remint?.cancel()
+        // Marked before the session is read, so an accounts change heard in
+        // between does not take it up either.
+        val captured = CompletableDeferred<String?>()
+        leaving = captured
         viewModelScope.launch {
             withContext(NonCancellable) {
-                val session = sessionManager.currentToken.first()
-                val identity = sessionManager.getBoundIdentity()?.takeIf { it.isNotBlank() }
-                // Stop the notifications poller + websocket first: otherwise the
-                // socket keeps reconnect-looping and the unread-count call 401s
-                // once the session cookie is dropped.
-                unreadStore.stop()
-                webSocket.disconnectAll()
-                // Drop the device's push account server-side while the session can
-                // still mint a notifications token — once the session is cleared
-                // the call would 401 and the server would keep pushing to this device.
-                retire(context)
-                // Another session put in place while the sign-out waited is
-                // another account's: that one stays, with the push it set up,
-                // and only the account signed out goes, unless it is the one
-                // signed in again.
-                val cleared = sessionManager.clearIfHeld(session)
-                val gone = cleared || (identity != null && sessionManager.dropAccount(identity))
-                // Retire the UnifiedPush instance too: removeAccount drops the
-                // server-side push account, but without this the distributor keeps
-                // the local registration and its endpoint, and the next sign-in
-                // registers a second one. The account's alone, as it began.
-                if (gone && identity != null) unregister(context, identity)
-                if (cleared || sessionManager.currentToken.first() == null) {
-                    // The device's push goes whenever no session is left,
-                    // whoever cleared it: a 401 to retire's request clears it
-                    // before the clearing above can, and so does another
-                    // server chosen while retire waited. Left, FCM and its
-                    // keys, the push service and the registration memo would
-                    // stay, and the server could go on pushing to an account
-                    // signed out. The session is cleared before teardown:
-                    // Firebase re-registers after unregister() and fires
-                    // onRegistered, which only skips re-registering while no
-                    // session is active.
-                    teardown(context)
-                } else {
-                    // A session put in place while the sign-out waited keeps
-                    // its push, but not the memo of the registration posted:
-                    // it names the server, the transport and the credential,
-                    // not the account, and retire has removed the push
-                    // account it records, so the account signed in would be
-                    // judged registered and its registration never posted.
-                    RegistrationStore(context).clear()
+                try {
+                    depart(captured)
+                } finally {
+                    captured.complete(null)
+                    if (leaving === captured) leaving = null
                 }
             }
+        }
+    }
+
+    /** [logout]'s work, once the stage has moved; [captured] hears the session it takes. */
+    private suspend fun depart(captured: CompletableDeferred<String?>) {
+        val occupant = sessionManager.occupant()
+        captured.complete(occupant.session)
+        val identity = occupant.identity?.takeIf { it.isNotBlank() }
+        // Stop the notifications poller + websocket first: otherwise the
+        // socket keeps reconnect-looping and the unread-count call 401s
+        // once the session cookie is dropped.
+        unreadStore.stop()
+        webSocket.disconnectAll()
+        // Drop the device's push account server-side while the session can
+        // still mint a notifications token — once the session is cleared
+        // the call would 401 and the server would keep pushing to this device.
+        retire(context)
+        // Another session put in place while the sign-out waited is
+        // another account's: that one stays, with the push it set up,
+        // and only the account signed out goes, unless it is the one
+        // signed in again. One whose account is not yet known leaves the
+        // account signed out to go once it is ([SessionManager.dropAccount]).
+        val gone = sessionManager.signOut(occupant.session)
+            ?: setOfNotNull(identity?.takeIf { sessionManager.dropAccount(it) })
+        // Retire the UnifiedPush instance too: removeAccount drops the
+        // server-side push account, but without this the distributor keeps
+        // the local registration and its endpoint, and the next sign-in
+        // registers a second one. The accounts signed out alone.
+        for (account in gone) unregister(context, account)
+        // The device's push goes whenever no session is left, whoever
+        // cleared it: a 401 to retire's request clears it before the
+        // clearing above can, and so does another server chosen while
+        // retire waited. Left, FCM and its keys, the push service and the
+        // registration memo would stay, and the server could go on pushing
+        // to an account signed out. The session is cleared before teardown:
+        // Firebase re-registers after unregister() and fires onRegistered,
+        // which only skips re-registering while no session is active. A
+        // sign-in waits for the teardown, which would otherwise take the
+        // push it sets up.
+        if (!sessionManager.vacant { teardown(context) }) {
+            // A session put in place while the sign-out waited keeps
+            // its push, but not the memo of the registration posted:
+            // retire has removed the push account it records, and when
+            // the session is the signed-out account's own, signed in
+            // again, the memo still names it, so it would be judged
+            // registered and its registration never posted.
+            RegistrationStore(context).clear()
         }
     }
 
@@ -366,8 +389,11 @@ class AppBootstrapViewModel internal constructor(
             hinted = null
             if (resign(identity)) return
         }
-        val hasSession = sessionManager.currentToken.first() != null
-        if (hasSession) {
+        val session = sessionManager.currentToken.first()
+        if (session != null) {
+            // A session a sign-out is taking stays where the sign-out put it,
+            // on the sign-in screen, while it waits on the server.
+            if (session == leaving?.await()) return
             bootstrap()
             return
         }
@@ -462,6 +488,10 @@ class AppBootstrapViewModel internal constructor(
                 _stage.value = AuthStage.NeedsIdentity
                 return
             }
+            // The session was replaced as the token was minted: whatever
+            // replaced it moves the stage on, and a start for the session in
+            // its place may already be under way, with its own remint.
+            Startup.Stale -> return
             is Startup.Continue -> outcome
         }
         val identityInfo = going.identity
@@ -501,8 +531,16 @@ class AppBootstrapViewModel internal constructor(
         // Republish every bootstrap so a missing account record self-heals.
         // The local session is canonical; the account's sealed copy is what
         // push and the account picker read. An identity found held for
-        // another server only as it was written is refused as above.
-        val holder = runCatching { publishAccount(identityInfo?.identity, session) }.getOrNull()
+        // another server only as it was written is refused as above. A start
+        // cancelled does not go on to Ready.
+        val holder = try {
+            publishAccount(identityInfo?.identity, session)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Log.w(TAG, "Publishing the account failed", e)
+            null
+        }
         if (holder != null && session != null) {
             refuse(session, holder)
             return
@@ -607,7 +645,9 @@ class AppBootstrapViewModel internal constructor(
             // A session kept for one account and answering for another is
             // stored under neither: that would hand the second account the
             // first's.
-            if (!sessionManager.bindSession(session, identity.identity)) {
+            // An account signed out while this session's account was not yet
+            // known goes as it is learnt, and its push with it.
+            if (!sessionManager.bindSession(session, identity.identity) { gone -> unregister(context, gone) }) {
                 Log.w(TAG, "The session answers for another account than it was kept for; not publishing it")
                 return@withContext null
             }
@@ -664,6 +704,13 @@ internal sealed class Startup {
     object NeedsIdentity : Startup()
 
     /**
+     * The session was replaced while the token was minted
+     * ([AuthRepository.Replaced]): the start is for a session no longer
+     * held, and decides nothing.
+     */
+    object Stale : Startup()
+
+    /**
      * Go on to Ready, with the identity when it was read. [unreachable] when
      * the mint could not reach the server, [failure] saying why.
      */
@@ -695,8 +742,9 @@ internal fun identityRequired(failure: Throwable?): Boolean =
  * own. A 401 from the mint signs out, "closing" shows the reactivation
  * interstitial, an account that read as having no identity, or whose mint was
  * refused for want of one, goes to making one - a read that failed is not
- * taken for that - and any other failure goes on with the cached
- * credentials; each abandons whatever is still in flight,
+ * taken for that - a mint the session was replaced during decides nothing,
+ * and any other failure goes on with the cached credentials; each abandons
+ * whatever is still in flight,
  * which after a transport failure would only spend its connect timeout on the
  * spinner.
  */
@@ -718,6 +766,11 @@ internal suspend fun startup(
         read.cancel()
         warm.cancel()
         return@coroutineScope Startup.NeedsIdentity
+    }
+    if (failure is AuthRepository.Replaced) {
+        read.cancel()
+        warm.cancel()
+        return@coroutineScope Startup.Stale
     }
     if (failure != null) {
         read.cancel()

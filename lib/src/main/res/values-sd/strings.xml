@@ -412,4 +412,5 @@
     <string name="view_list_sorted_descending">وڌيڪ کان گهٽ ترتيب ڏنل</string>
     <string name="notification_channel_settings">سيٽنگن جون اطلاعون</string>
     <string name="error_passkey_site">هن سرور ٻي سائيٽ جي پاس ڪي گهري</string>
+    <string name="error_server_changed">هن عمل دوران سرور تبديل ٿي ويو. مهرباني ڪري ٻيهر ڪوشش ڪريو.</string>
 </resources>

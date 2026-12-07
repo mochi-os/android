@@ -411,4 +411,5 @@
     <string name="view_list_sorted_descending">តម្រៀបតាមលំដាប់ថយ</string>
     <string name="notification_channel_settings">ការជូនដំណឹងពីការកំណត់</string>
     <string name="error_passkey_site">ម៉ាស៊ីនមេនេះបានស្នើសុំកូនសោចូលដែលជារបស់គេហទំព័រផ្សេង</string>
+    <string name="error_server_changed">ម៉ាស៊ីនមេបានផ្លាស់ប្ដូរ ខណៈពេលដែលកំពុងដំណើរការនេះ។ សូមព្យាយាមម្ដងទៀត។</string>
 </resources>

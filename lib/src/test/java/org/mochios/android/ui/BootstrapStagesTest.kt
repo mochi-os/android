@@ -42,9 +42,13 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import org.robolectric.shadows.ShadowLog
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
+import java.io.OutputStream
+import java.io.PrintStream
 import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicBoolean
 
 /**
  * The start-up's stages for an account that needs something first: one with
@@ -178,5 +182,36 @@ class BootstrapStagesTest {
         model.start("feeds")
         until { model.stage.value is AuthStage.Ready }
         assertTrue(model.stage.value !is AuthStage.NeedsIdentity)
+    }
+
+    // The account's publishing was best-effort, its every failure swallowed,
+    // the start's cancellation among them: a start cancelled as it published
+    // the account went on to Ready.
+    @Test
+    fun `a start cancelled as it publishes the account does not go on to Ready`() {
+        server.dispatcher = object : Dispatcher() {
+            override fun dispatch(request: RecordedRequest): MockResponse =
+                MockResponse().setResponseCode(500).setBody("""{"error": "down"}""")
+        }
+        // Leaving the app as the start goes on with the cached credentials,
+        // which it says just before it publishes the account.
+        val left = AtomicBoolean(false)
+        val before = ShadowLog.stream
+        ShadowLog.stream = object : PrintStream(OutputStream.nullOutputStream()) {
+            override fun println(line: String?) {
+                if (line?.contains("Token mint unreachable") == true && left.compareAndSet(false, true)) model.viewModelScope.cancel()
+            }
+        }
+        try {
+            model.start("feeds")
+            until { left.get() }
+            repeat(20) {
+                shadowOf(Looper.getMainLooper()).idleFor(50, TimeUnit.MILLISECONDS)
+                Thread.sleep(10)
+            }
+        } finally {
+            ShadowLog.stream = before
+        }
+        assertEquals("THE POINT", AuthStage.Bootstrapping, model.stage.value)
     }
 }

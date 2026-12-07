@@ -412,4 +412,5 @@
     <string name="view_list_sorted_descending">aflopend gesorteerd</string>
     <string name="notification_channel_settings">Meldingen van Instellingen</string>
     <string name="error_passkey_site">Deze server vroeg om een toegangssleutel van een andere site</string>
+    <string name="error_server_changed">De server is gewijzigd terwijl dit bezig was. Probeer het opnieuw.</string>
 </resources>

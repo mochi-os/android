@@ -82,7 +82,8 @@ fun imageFetcher(now: () -> Long = System::currentTimeMillis, client: () -> OkHt
  * load. A load that only reads the held copy
  * ([RevalidatingCacheStrategy.Reading]) finds it in the key's turn at
  * [storing], apart from any answer being stored for the entry; a load asking
- * the server names the key ([Entry]), so its answer is stored in that turn.
+ * the server names the key ([Entry]), so its answer is stored in that turn,
+ * and the loader's memory, whose images of the copy the answer supersedes.
  *
  * An empty copy is no image: an answer stored over an entry removed while it
  * was asked after keeps the answer's description and loses the bytes. It is
@@ -106,7 +107,7 @@ private class Released(
             return result ?: throw IOException("The copy held is empty")
         }
         try {
-            return withContext(Entry(key)) { asked() ?: asked() } ?: throw IOException("The answer stored is empty")
+            return withContext(Entry(key, loader.memoryCache as? Latest)) { asked() ?: asked() } ?: throw IOException("The answer stored is empty")
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
@@ -185,10 +186,33 @@ internal val storing = Turns()
 /**
  * The copy a load asking the server is for, [name]d by its disk cache key,
  * which [Storing], seeing only the request, takes its turn by: the request
- * names the address, under which an own copy is not filed.
+ * names the address, under which an own copy is not filed. [memory] is the
+ * loader's, whose images of the copy an answer supersedes ([Latest]); null
+ * for a loader whose memory keeps no track of them.
  */
-private class Entry(val name: String) : AbstractCoroutineContextElement(Entry) {
+private class Entry(val name: String, val memory: Latest?) : AbstractCoroutineContextElement(Entry) {
     companion object Key : CoroutineContext.Key<Entry>
+}
+
+/**
+ * The lifetime one answer gives its copy, as the strategy reads it in
+ * writing the answer ([RevalidatingCacheStrategy.defer]), kept by [Storing]
+ * once it has seen the answer stored, and otherwise not at all.
+ */
+private class Lifetime : AbstractCoroutineContextElement(Lifetime) {
+    private var schedule: (() -> Unit)? = null
+
+    /** Notes [schedule] as what keeping the lifetime does. */
+    fun note(schedule: () -> Unit) {
+        this.schedule = schedule
+    }
+
+    /** Keeps the lifetime noted, if any. */
+    fun keep() {
+        schedule?.invoke()
+    }
+
+    companion object Key : CoroutineContext.Key<Lifetime>
 }
 
 /**
@@ -204,14 +228,16 @@ private class Entry(val name: String) : AbstractCoroutineContextElement(Entry) {
  * else of the load.
  *
  * A load notes the copy it reads as it begins ([Released]), before its turn
- * at the copy, and an answer is numbered only once its bytes are stored
- * ([Storing]), above every answer before it, whichever load stored that: the
- * bytes a load reads are those of the answer it noted or of a later one,
- * never of an earlier one. An answer stored as it waits counts as newer than
- * what it read, and its image is refused though it may be the answer's: the
- * next view reads the answer from disk. An answer that stores no image
- * supersedes nothing: one saying the copy stands (a 304), one whose bytes
- * break off or never come, and a web page, such as the sign-in page a
+ * at the copy, and an image answered is numbered only once its bytes are
+ * stored ([Storing]), above every answer before it, whichever load stored
+ * that: the bytes a load reads are those of the answer it noted or of a later
+ * one, never of an earlier one. An answer stored as it waits counts as newer
+ * than what it read, and its image is refused though it may be the answer's:
+ * the next view reads the answer from disk. A refusal, saying the image is
+ * gone or no longer the user's to see, is numbered as it comes, stored or
+ * not, so no image read before it is kept. Any other answer that stores no
+ * image supersedes nothing: one saying the copy stands (a 304), one whose
+ * bytes break off or never come, and a web page, such as the sign-in page a
  * network's portal answers every address with.
  */
 internal class Load : AbstractCoroutineContextElement(Load), ThreadContextElement<Load?> {
@@ -282,24 +308,49 @@ object Versioning : coil3.intercept.Interceptor {
 
 /**
  * The image loader's memory, [cache], which gives no image older than its
- * copy's latest answer ([Load]). An image decoded from a copy answered for
- * since it was read is refused, so what memory holds, the answer's image or
- * none, stands. Each image written is marked with the answer it was read
- * from ([VERSION]), and one superseded since is not found, so the view reads
- * the answer from disk: the answer's own load writes it to memory only once
- * decoded, if ever, and a view opened meanwhile, or after that load was given
- * up on, would draw the older image, its copy no longer due to be asked
- * after. One found superseded is let go of, from the references [cache]
- * keeps to images a screen still draws as well: its copy's answers are kept
- * only for so long ([versions]), and once they are not, its mark would read
- * as current. An image written outside a load, or by a load that read no
- * copy an answer is stored for, is not marked and always found: no answer
- * can supersede it, and passed over it would never be drawn from memory. Each
- * load needs its [Load] from [Versioning].
+ * copy's latest answer ([Load]). Each image written is marked with the answer
+ * it was read from ([VERSION]) and noted under its copy ([copies]). An answer
+ * that supersedes a copy, a new image stored for it or a refusal, lets go of
+ * every image of the copy as it is numbered ([supersede]): at every size
+ * memory keeps it at, and from the references [cache] keeps to images a
+ * screen still draws, into which an image replaced moves, as well. The view
+ * then reads the answer from disk, or the refusal: the answer's own load
+ * writes it to memory only once decoded, if ever, and a view opened
+ * meanwhile, or after that load was given up on, would draw the older image,
+ * its copy no longer due to be asked after. Let go of only as each was looked
+ * up, an image kept at a size no view asked for again stayed, and once its
+ * copy's answers were let go of ([versions]), its mark read as current.
+ *
+ * An image decoded from a copy answered for since it was read is refused, so
+ * what memory holds, the answer's image, none, or the refusal, stands. One
+ * found superseded is passed over and let go of: an answer reaching another
+ * loader's memory, or none, numbers the copy without letting go of this
+ * memory's images of it. An image written outside a load, or by a load that
+ * read no copy an answer is stored for, is not marked and always found: no
+ * answer can supersede it, and passed over it would never be drawn from
+ * memory. Each load needs its [Load] from [Versioning], and each answer comes
+ * through the loader's fetcher ([imageFetcher]).
  */
 class Latest(private val cache: MemoryCache) : MemoryCache by cache {
-    // Reads and writes take turns, so the image let go of is the one found
-    // superseded, never one written in its place meanwhile.
+    /**
+     * The memory keys each copy's images were written under, by its disk
+     * cache key: the [RevalidatingCacheStrategy.KEPT] copies written most
+     * lately, as with their answers, and of each the [VARIANTS] keys written
+     * most lately. The images under a key let go of here are let go of from
+     * [cache] too, so an answer reaches every marked image [cache] holds.
+     */
+    private val copies = object : LinkedHashMap<String, LinkedHashSet<MemoryCache.Key>>(16, 0.75f, true) {
+        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, LinkedHashSet<MemoryCache.Key>>): Boolean {
+            if (size <= RevalidatingCacheStrategy.KEPT) return false
+            for (key in eldest.value) cache.remove(key)
+            return true
+        }
+    }
+
+    // Reads, writes and answers take turns, so the image let go of is the one
+    // found superseded, never one written in its place meanwhile, and no
+    // image is written for a copy between its answer being numbered and its
+    // images let go of.
     override fun get(key: MemoryCache.Key): MemoryCache.Value? {
         synchronized(this) {
             val value = cache[key] ?: return null
@@ -314,11 +365,47 @@ class Latest(private val cache: MemoryCache) : MemoryCache by cache {
         synchronized(this) {
             when {
                 version == null -> cache[key] = value
-                !version.superseded() -> cache[key] = value.copy(extras = value.extras + (VERSION to version))
+                !version.superseded() -> {
+                    note(version.copy, key)
+                    cache[key] = value.copy(extras = value.extras + (VERSION to version))
+                }
             }
         }
     }
+
+    override fun clear() {
+        synchronized(this) {
+            copies.clear()
+            cache.clear()
+        }
+    }
+
+    /**
+     * Numbers an answer superseding the copy under the disk cache key [copy]
+     * ([answered]), and lets go of every image of the copy, in one turn.
+     */
+    internal fun supersede(copy: String): Long = synchronized(this) {
+        answered(copy).also { copies.remove(copy)?.forEach { key -> cache.remove(key) } }
+    }
+
+    /** Notes [key] as written for the copy under [copy], in the caller's turn. */
+    private fun note(copy: String, key: MemoryCache.Key) {
+        val keys = copies.getOrPut(copy) { LinkedHashSet() }
+        keys.remove(key)
+        keys.add(key)
+        if (keys.size <= VARIANTS) return
+        val eldest = keys.first()
+        keys.remove(eldest)
+        cache.remove(eldest)
+    }
 }
+
+/**
+ * How many memory keys of one copy [Latest] keeps track of, at different
+ * sizes or transformed differently: past them, the image under the key
+ * written least lately is let go of.
+ */
+internal const val VARIANTS = 16
 
 /** The extra marking an image in memory with the answer for its copy it was read from ([Version]). */
 internal const val VERSION = "mochi#version"
@@ -364,7 +451,7 @@ internal class Turns {
  * once whatever its age ([HeldImage]); one past its lifetime is noted on the
  * [Reading], so the load that asks the server follows it. When each copy read
  * or answered for falls due to be asked after is kept for the loads that draw
- * it from memory ([overdue]).
+ * it from memory ([overdue]), an answer's only once it is stored ([Lifetime]).
  */
 @OptIn(ExperimentalCoilApi::class)
 class RevalidatingCacheStrategy(
@@ -450,7 +537,7 @@ class RevalidatingCacheStrategy(
             val headers = cacheResponse.headers.newBuilder()
             for ((name, values) in networkResponse.headers.asMap()) headers.set(name, values)
             val merged = headers.build()
-            schedule(key, control(merged), networkResponse.responseMillis)
+            defer(key, control(merged), networkResponse.responseMillis)
             return CacheStrategy.WriteResult(
                 cacheResponse.copy(
                     requestMillis = networkResponse.requestMillis,
@@ -484,8 +571,23 @@ class RevalidatingCacheStrategy(
         // again. The copy is left due instead, as a page stored is never
         // current (see read).
         if (page(networkResponse.headers["Content-Type"])) lapse(key)
-        else schedule(key, control(networkResponse.headers), networkResponse.responseMillis)
+        else defer(key, control(networkResponse.headers), networkResponse.responseMillis)
         return CacheStrategy.WriteResult(networkResponse)
+    }
+
+    /**
+     * [schedule]s the copy under [key] as an answer [from] then, described
+     * by [control], would have it, once the answer is stored ([Lifetime]):
+     * the loader writes an answer to the cache only after this has said what
+     * to write, and an answer it could not store, which it decodes from the
+     * bytes as they came, leaves the copy held as it was. Scheduled from the
+     * answer, those held bytes would be taken for current, and a view drawing
+     * them from memory would not ask again. A fetch that does not say whether
+     * its answers are stored has the copy scheduled at once.
+     */
+    private suspend fun defer(key: String, control: Control, from: Long) {
+        val lifetime = currentCoroutineContext()[Lifetime] ?: return schedule(key, control, from)
+        lifetime.note { schedule(key, control, from) }
     }
 
     /**
@@ -614,32 +716,57 @@ private class Unheld(private val network: NetworkClient) : NetworkClient {
  * server, only on the answer being stored. A request no load names a key for
  * is stored in its address's turn, the key a copy is filed under by default.
  * An image answered is noted in that turn once its bytes are stored, as newer
- * than every copy read before it ([Load]). An answer that stores no image is
- * not: one whose bytes break off, of which the loader stores nothing, one
- * with no bytes, one the loader could not store, or a web page.
+ * than every copy read before it ([Load]), and every image of the copy the
+ * loader's memory holds let go of ([Latest]); so is a refusal, whether or not
+ * the loader stores it. Any other answer that stores no image is not: one
+ * whose bytes break off, of which the loader stores nothing, one with no
+ * bytes, one the loader could not store, or a web page. The lifetime an
+ * answer gives its copy is kept in that turn too, once the answer is stored
+ * ([Lifetime]).
  */
 private class Storing(private val network: NetworkClient) : NetworkClient {
     override suspend fun <T> executeRequest(request: NetworkRequest, block: suspend (NetworkResponse) -> T): T {
         val context = currentCoroutineContext()
-        val key = context[Entry]?.name ?: request.url
+        val entry = context[Entry]
+        val key = entry?.name ?: request.url
         return network.executeRequest(request) { response ->
             storing.take(key) {
-                block(response).also { result ->
+                val lifetime = Lifetime()
+                val result = try {
+                    withContext(lifetime) { block(response) }
+                } finally {
+                    // The loader fails a refusal once it is written, if the
+                    // entry takes it: either way, nothing read of the copy
+                    // before it stands.
+                    if (response.code in REFUSALS) supersede(entry, key)
+                }
+                if (written(result)) {
+                    lifetime.keep()
                     // Numbered whether or not the load storing it notes it: a
                     // load that read the copy before it is superseded either way.
-                    if (response.code in 200..299 && !page(response.headers["Content-Type"]) && written(result)) {
-                        val version = answered(key)
+                    if (response.code in 200..299 && !page(response.headers["Content-Type"])) {
+                        val version = supersede(entry, key)
                         context[Load]?.stored(key, version)
                     }
                 }
+                result
             }
         }
     }
 
     /**
+     * Numbers an answer superseding the copy under [key], letting go of its
+     * images in the memory of the loader [entry] names, if it keeps track of
+     * them.
+     */
+    private fun supersede(entry: Entry?, key: String): Long = entry?.memory?.supersede(key) ?: answered(key)
+
+    /**
      * Whether [result], what the loader made of an answer, is read from bytes
-     * it stored: not from an answer read into memory, which it could not
-     * store, nor from one stored with no bytes.
+     * it stored, or held and described anew by a 304: not from an answer read
+     * into memory, which it could not store, nor from one stored with no
+     * bytes. For a 304 it could not store, it has asked again, and made
+     * nothing of the 304.
      */
     private fun written(result: Any?): Boolean {
         val source = (result as? SourceFetchResult)?.source ?: return false

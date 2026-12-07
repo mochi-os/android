@@ -412,4 +412,5 @@
     <string name="view_list_sorted_descending">raðað í lækkandi röð</string>
     <string name="notification_channel_settings">Tilkynningar stillinga</string>
     <string name="error_passkey_site">Þessi þjónn bað um aðgangslykil sem tilheyrir öðru vefsvæði</string>
+    <string name="error_server_changed">Skipt var um þjón á meðan þetta var í gangi. Reyndu aftur.</string>
 </resources>

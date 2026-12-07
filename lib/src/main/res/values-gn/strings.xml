@@ -412,4 +412,5 @@
     <string name="view_list_sorted_descending">oguejýva oñemohenda</string>
     <string name="notification_channel_settings">Ñemboheko momarandukuéra</string>
     <string name="error_passkey_site">Ko servidor ojerure peteĩ jeike rape ambue sitio mba\'éva</string>
+    <string name="error_server_changed">Mohendaha oñemoambue ko mba\'e ojejapo aja. Eha\'ã jey.</string>
 </resources>

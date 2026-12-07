@@ -412,4 +412,5 @@
     <string name="view_list_sorted_descending">кемүү тартибинде иреттелген</string>
     <string name="notification_channel_settings">Жөндөөлөр эскертмелери</string>
     <string name="error_passkey_site">Бул сервер башка сайтка таандык кирүү ачкычын сурады</string>
+    <string name="error_server_changed">Бул аткарылып жатканда сервер алмашты. Кайра аракет кылыңыз.</string>
 </resources>

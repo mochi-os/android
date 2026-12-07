@@ -411,4 +411,5 @@
     <string name="view_list_sorted_descending">ကြီးစဉ်ငယ်လိုက် စီထားသည်</string>
     <string name="notification_channel_settings">ဆက်တင်များ အကြောင်းကြားချက်များ</string>
     <string name="error_passkey_site">ဤဆာဗာသည် အခြားဆိုက်တစ်ခု၏ ဝင်ရောက်ခွင့်သော့ကို တောင်းခဲ့သည်</string>
+    <string name="error_server_changed">ဤလုပ်ဆောင်ချက် လုပ်ဆောင်နေစဉ် ဆာဗာ ပြောင်းသွားပါသည်။ ကျေးဇူးပြု၍ ထပ်စမ်းကြည့်ပါ။</string>
 </resources>

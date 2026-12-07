@@ -412,4 +412,5 @@
     <string name="view_list_sorted_descending">буурахаар эрэмбэлсэн</string>
     <string name="notification_channel_settings">Тохиргооны мэдэгдлүүд</string>
     <string name="error_passkey_site">Энэ сервер өөр сайтын нэвтрэх түлхүүрийг хүссэн</string>
+    <string name="error_server_changed">Энэ үйлдэл явагдаж байх үед сервер солигдсон. Дахин оролдоно уу.</string>
 </resources>

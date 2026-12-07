@@ -412,4 +412,5 @@
     <string name="view_list_sorted_descending">sorterat fallande</string>
     <string name="notification_channel_settings">Inställningsaviseringar</string>
     <string name="error_passkey_site">Den här servern bad om en nyckel som tillhör en annan webbplats</string>
+    <string name="error_server_changed">Servern byttes medan detta pågick. Försök igen.</string>
 </resources>

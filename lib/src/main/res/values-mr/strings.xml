@@ -412,4 +412,5 @@
     <string name="view_list_sorted_descending">उतरत्या क्रमाने लावलेले</string>
     <string name="notification_channel_settings">सेटिंग्ज सूचना</string>
     <string name="error_passkey_site">या सर्व्हरने दुसऱ्या साइटची पासकी मागितली</string>
+    <string name="error_server_changed">हे सुरू असताना सर्व्हर बदलला. कृपया पुन्हा प्रयत्न करा.</string>
 </resources>

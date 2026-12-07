@@ -63,6 +63,10 @@ fun Throwable.toMochiError(): MochiError {
             in 500..599 -> MochiError.ServerError(code())
             else -> MochiError.Unknown(code = code())
         }
+        // Never sent: another server was chosen as a ceremony one server
+        // began was finishing. Nothing is wrong with the connection, and
+        // trying again begins it on the server chosen.
+        is Pinned.Refused -> MochiError.Local(R.string.error_server_changed)
         is UnknownHostException -> MochiError.NetworkError(this)
         is SocketTimeoutException -> MochiError.NetworkError(this)
         is IOException -> MochiError.NetworkError(this)

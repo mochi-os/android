@@ -415,4 +415,5 @@
     <string name="view_list_sorted_descending">seřazeno sestupně</string>
     <string name="notification_channel_settings">Oznámení nastavení</string>
     <string name="error_passkey_site">Tento server požádal o přístupový klíč, který patří jinému webu</string>
+    <string name="error_server_changed">Server se změnil, zatímco tato akce probíhala. Zkuste to prosím znovu.</string>
 </resources>

@@ -17,7 +17,6 @@ import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import okhttp3.Dispatcher
 import okhttp3.HttpUrl
@@ -94,21 +93,32 @@ internal fun serverInterceptor(server: () -> String): Interceptor = Interceptor 
  * that server alone may be sent. A call passes it as a Retrofit `@Tag`.
  */
 class Pinned(val origin: String) {
-    /** A pinned request refused, unsent, as another server is held. */
+    /**
+     * A pinned request refused, unsent, as another server is held. Told to
+     * the user as the server having changed ([toMochiError]), not as a lost
+     * connection.
+     */
     class Refused : IOException("Another server was chosen; the request was not sent")
 }
 
 /** The error code core's own 401 answers carry. */
 internal const val AUTHENTICATION_REQUIRED = "authentication_required"
 
+/** The cookie the session rides in, as [SessionManager.cookieJar] attaches it. */
+private const val SESSION_COOKIE = "session"
+
 /**
  * Clears the session, through [clear], on a 401 that is about the session the
- * request rode, read through [session]. [clear] is handed that session, and
- * clears only while it is still the one held, judged under the lock the
- * sign-out takes ([SessionManager.clearIfHeld]): judged here, an account
- * switched to between the two would be signed out in its place, its row and
- * its synced contacts and calendars with it. Only a JSON 401 counts: an HTML
- * one is a captive portal or a proxy.
+ * request rode: the one its `Cookie` header carried as it was sent
+ * ([sessionOf]). The cookie jar attaches it below every interceptor, so the
+ * session held as the request set out may not be the one sent: an account
+ * switched to and back meanwhile would have the other's 401 judged against
+ * it. [clear] is handed that session, and clears only while it is still the
+ * one held, judged under the lock the sign-out takes
+ * ([SessionManager.clearIfHeld]): judged here, an account switched to between
+ * the two would be signed out in its place, its row and its synced contacts
+ * and calendars with it. Only a JSON 401 counts: an HTML one is a captive
+ * portal or a proxy.
  *
  * Not every 401 is about the session. An app's action answers whatever status
  * it chooses, and one that relays a peer server's answer can relay that
@@ -123,13 +133,12 @@ internal const val AUTHENTICATION_REQUIRED = "authentication_required"
  * can carry core's code in it.
  */
 internal fun invalidationInterceptor(
-    session: suspend () -> String?,
     clear: suspend (String) -> Unit,
 ): Interceptor = Interceptor { chain ->
     val request = chain.request()
-    val sessionAtSend = runBlocking { session() }
     val response = chain.proceed(request)
-    if (response.code != 401 || sessionAtSend == null) return@Interceptor response
+    if (response.code != 401) return@Interceptor response
+    val sent = sessionOf(response.networkResponse?.request) ?: return@Interceptor response
     if (response.header("Content-Type")?.contains("application/json") != true) return@Interceptor response
     // The body is read whole, so the answer can still be handed on after the
     // identity read below reuses the call.
@@ -140,11 +149,23 @@ internal fun invalidationInterceptor(
     val dead = when {
         core && authenticationRequired(bytes) -> true
         request.url.encodedPath == IDENTITY_PATH -> true
-        else -> identityRefused(chain, request)
+        else -> identityRefused(chain, request, sent)
     }
-    if (dead) runBlocking { clear(sessionAtSend) }
+    if (dead) runBlocking { clear(sent) }
     answer
 }
+
+/**
+ * The session [request] carried in its `Cookie` header, or null for none.
+ * Read from the request as it went over the network (a response's
+ * `networkResponse`), which the cookie jar has filled in.
+ */
+private fun sessionOf(request: Request?): String? =
+    request?.headers("Cookie").orEmpty()
+        .flatMap { header -> header.split(';') }
+        .map { pair -> pair.trim() }
+        .firstOrNull { pair -> pair.substringBefore('=') == SESSION_COOKIE }
+        ?.substringAfter('=')
 
 /** Core's identity read, which every client signed in can make and no app answers. */
 private const val IDENTITY_PATH = "/_/identity"
@@ -156,18 +177,23 @@ private fun authenticationRequired(body: ByteArray): Boolean =
     }.getOrDefault(false)
 
 /**
- * Whether core refuses the session [request] rode: `GET /_/identity` on the
- * same origin, carrying the session cookie and nothing of the request's own,
- * answers 401. An answer that does not come, or any other, keeps the session.
+ * Whether core refuses [session], the session [request] rode: `GET
+ * /_/identity` on the same origin, carrying the session cookie and nothing of
+ * the request's own, answers 401, and was sent with [session]. The jar
+ * attaches the session held as it is sent, so an account switched to since
+ * has the read made with its own, and core's word on that one says nothing of
+ * [session]. An answer that does not come, or any other, keeps the session.
  */
-private fun identityRefused(chain: Interceptor.Chain, request: Request): Boolean {
+private fun identityRefused(chain: Interceptor.Chain, request: Request, session: String): Boolean {
     val identity = Request.Builder()
         .url(request.url.newBuilder().encodedPath(IDENTITY_PATH).query(null).fragment(null).build())
         .header("Accept", "application/json")
         .apply { request.header("Device")?.let { device -> header("Device", device) } }
         .build()
     return try {
-        chain.proceed(identity).use { answer -> answer.code == 401 }
+        chain.proceed(identity).use { answer ->
+            answer.code == 401 && sessionOf(answer.networkResponse?.request) == session
+        }
     } catch (e: IOException) {
         false
     }
@@ -289,10 +315,7 @@ object ApiClient {
     @Singleton
     @InvalidationInterceptor
     fun provideInvalidationInterceptor(sessionManager: SessionManager): Interceptor =
-        invalidationInterceptor(
-            session = { sessionManager.currentToken.first() },
-            clear = { dead -> sessionManager.clearIfHeld(dead) },
-        )
+        invalidationInterceptor(clear = { dead -> sessionManager.clearIfHeld(dead) })
 
     @Provides
     @Singleton

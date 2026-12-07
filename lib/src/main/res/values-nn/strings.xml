@@ -412,4 +412,5 @@
     <string name="view_list_sorted_descending">sortert fallande</string>
     <string name="notification_channel_settings">Innstillingsvarsel</string>
     <string name="error_passkey_site">Denne tenaren bad om ein tilgangsnøkkel som høyrer til ein annan nettstad</string>
+    <string name="error_server_changed">Tenaren vart bytt medan dette pågjekk. Prøv igjen.</string>
 </resources>

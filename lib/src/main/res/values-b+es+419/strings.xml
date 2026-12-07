@@ -60,4 +60,5 @@
     <string name="launcher_add_to_home">Agregar a la pantalla de inicio</string>
     <string name="game_not_found">No se encontró el juego</string>
     <string name="notification_channel_settings">Notificaciones de Configuración</string>
+    <string name="error_server_changed">El servidor cambió mientras esto estaba en curso. Inténtalo de nuevo.</string>
 </resources>

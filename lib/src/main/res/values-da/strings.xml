@@ -414,4 +414,5 @@
     <string name="view_list_sorted_descending">sorteret faldende</string>
     <string name="notification_channel_settings">Indstillingsnotifikationer</string>
     <string name="error_passkey_site">Denne server bad om en adgangsnøgle, der tilhører et andet websted</string>
+    <string name="error_server_changed">Serveren blev skiftet, mens dette var i gang. Prøv igen.</string>
 </resources>

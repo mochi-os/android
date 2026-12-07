@@ -25,6 +25,7 @@ import org.mochios.android.auth.PasskeyManager
 import org.mochios.android.auth.SessionManager
 import org.mochios.android.util.NaturalCompare
 import org.mochios.android.util.originOf
+import org.mochios.android.util.sameServer
 import org.mochios.settings.R
 import org.mochios.settings.api.AccountApi
 import org.mochios.settings.api.MethodInfo
@@ -74,7 +75,7 @@ class LoginViewModel @Inject constructor(
     private val passkeyManager: PasskeyManager,
     private val authRepository: AuthRepository,
     private val sessionManager: SessionManager,
-    stepUpClient: SettingsStepUpClient,
+    private val stepUpClient: SettingsStepUpClient,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(LoginUiState())
@@ -187,6 +188,12 @@ class LoginViewModel @Inject constructor(
             // Judged by the server that answered the options, and finished
             // there or nowhere.
             val origin = originOf(answer)
+            // The finish carries the step-up's proof to that server alone, so
+            // it must be that server's own: one issued by the server held
+            // before another was chosen is refused unsent, before the
+            // passkey is asked for.
+            val issuer = stepUpClient.issuer(token)
+            if (issuer == null || !sameServer(issuer, origin)) throw Pinned.Refused()
             val credentialJson = passkeyManager.register(begin.options, origin)
             val finishName = passkeyRegisterName(name, fallback)
             api.finishPasskeyRegister(token, begin.ceremony, credentialJson, finishName, Pinned(origin)).unwrapRaw()

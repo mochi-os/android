@@ -17,6 +17,7 @@ import org.mochios.android.util.originOf
 import org.mochios.settings.api.AccountApi
 import org.mochios.settings.api.MethodsResponse
 import org.mochios.settings.api.StepUpResponse
+import retrofit2.Response
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -41,6 +42,29 @@ class SettingsStepUpClient @Inject constructor(
     // held here for the poll, with whether its proof returns to the app.
     private var oauthVerifier: String? = null
     private var oauthNative = false
+
+    /** A step-up's proof, and the origin of the server that issued it. */
+    private class Proof(val token: String, val origin: String)
+
+    /** The last proof a step-up was answered with. */
+    @Volatile
+    private var proof: Proof? = null
+
+    /**
+     * The origin of the server that issued [token], as the step-up answer
+     * carrying it names it ([originOf]), or null for a proof this client was
+     * not answered with. A proof is that server's alone: a change that
+     * finishes on one server ([LoginViewModel.registerPasskey]) sends it
+     * there only when it is that server's own.
+     */
+    fun issuer(token: String): String? = proof?.takeIf { held -> held.token == token }?.origin
+
+    /** [answer] as a result, its proof kept with the server that issued it. */
+    private fun kept(answer: Response<StepUpResponse>): StepUpResult {
+        val result = answer.unwrapRaw().toResult()
+        result.token?.let { token -> proof = Proof(token, originOf(answer)) }
+        return result
+    }
 
     private suspend fun states(): MethodsResponse = api.getMethods().unwrapRaw()
 
@@ -70,11 +94,9 @@ class SettingsStepUpClient @Inject constructor(
         api.sendCode().unwrapRaw()
     }
 
-    override suspend fun verifyEmail(code: String): StepUpResult =
-        api.verifyCode(code).unwrapRaw().toResult()
+    override suspend fun verifyEmail(code: String): StepUpResult = kept(api.verifyCode(code))
 
-    override suspend fun verifyTotp(code: String): StepUpResult =
-        api.verifyTotp(code).unwrapRaw().toResult()
+    override suspend fun verifyTotp(code: String): StepUpResult = kept(api.verifyTotp(code))
 
     override suspend fun passkey(): StepUpResult {
         val answer = api.beginPasskeyVerify()
@@ -84,7 +106,7 @@ class SettingsStepUpClient @Inject constructor(
         // or nowhere.
         val origin = originOf(answer)
         val assertion = passkeyManager.authenticateRaw(begin.options, origin)
-        return api.finishPasskeyVerify(begin.ceremony, assertion, Pinned(origin)).unwrapRaw().toResult()
+        return kept(api.finishPasskeyVerify(begin.ceremony, assertion, Pinned(origin)))
     }
 
     override suspend fun oauthProviders(): List<String> {
@@ -117,10 +139,10 @@ class SettingsStepUpClient @Inject constructor(
         // A server that answered no nonce proves the consent where the browser
         // finished it, so the proof is polled for; otherwise the proof comes
         // back to the app as a code, and nothing is asked until it does.
-        if (!oauthNative) return api.finishOauthVerify(verifier, null).unwrapRaw().toResult()
+        if (!oauthNative) return kept(api.finishOauthVerify(verifier, null))
         val (code, error) = returns.take() ?: return StepUpResult()
         if (error != null || code == null) throw MochiError.Unknown()
-        val result = api.finishOauthVerify(verifier, code).unwrapRaw().toResult()
+        val result = kept(api.finishOauthVerify(verifier, code))
         // The code is spent either way: one the server would not redeem leaves
         // nothing to wait for.
         if (result.token == null && result.remaining == null) throw MochiError.Unknown()

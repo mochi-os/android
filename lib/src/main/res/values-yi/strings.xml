@@ -412,4 +412,5 @@
     <string name="view_list_sorted_descending">סאָרטירט אַראָפּגייענדיק</string>
     <string name="notification_channel_settings">מעלדונגען פֿון אײַנשטעלונגען</string>
     <string name="error_passkey_site">דער סערווער האָט געבעטן אַ פּאַסקיי וואָס געהערט צו אַן אַנדער זייטל</string>
+    <string name="error_server_changed">דער סערווער האָט זיך געביטן בשעת דאָס איז געווען אין גאַנג. ביטע פּרוביר ווידער.</string>
 </resources>

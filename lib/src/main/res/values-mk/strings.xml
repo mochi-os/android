@@ -412,4 +412,5 @@
     <string name="view_list_sorted_descending">подредено опаѓачки</string>
     <string name="notification_channel_settings">Известувања од поставките</string>
     <string name="error_passkey_site">Овој сервер побара клуч за пристап што припаѓа на друга страница</string>
+    <string name="error_server_changed">Серверот беше променет додека ова беше во тек. Обидете се повторно.</string>
 </resources>
