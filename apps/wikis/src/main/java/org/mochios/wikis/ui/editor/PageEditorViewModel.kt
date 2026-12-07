@@ -46,6 +46,14 @@ data class PageEditorUiState(
     /** The title and content an existing page was loaded with, which edits are measured against. */
     val originalTitle: String = "",
     val originalContent: String = "",
+    /** The version of an existing page the draft was made from, which a save names. */
+    val version: Int = 0,
+    /**
+     * Why the last save was refused because the page changed somewhere else
+     * since it was loaded, as the server words it; null otherwise. The editor
+     * asks whether to load the page as it now stands.
+     */
+    val changed: String? = null,
     val content: String = "",
     val comment: String = "",
     /** The page was saved: what the editor holds is the page's, with nothing left to lose. */
@@ -167,6 +175,20 @@ class PageEditorViewModel @Inject constructor(
         if (isNew) loadWiki() else loadPage()
     }
 
+    /**
+     * A save was refused because the page changed somewhere else: load the
+     * page as it now stands, in place of the draft, to edit from.
+     */
+    fun reload() {
+        _uiState.value = _uiState.value.copy(changed = null)
+        loadPage()
+    }
+
+    /** Keep the draft after a refused save; saving it is refused until the page is reloaded. */
+    fun dismissChanged() {
+        _uiState.value = _uiState.value.copy(changed = null)
+    }
+
     private fun loadPage() {
         val slug = initialSlug ?: return
         viewModelScope.launch {
@@ -181,6 +203,8 @@ class PageEditorViewModel @Inject constructor(
                             originalTitle = r.page.title,
                             content = r.page.content,
                             originalContent = r.page.content,
+                            version = r.page.version,
+                            changed = null,
                             // The page a redirect served may have another
                             // slug than the route's; saving and deleting act
                             // on the page shown.
@@ -282,13 +306,29 @@ class PageEditorViewModel @Inject constructor(
             viewModelScope.launch {
                 _uiState.value = _uiState.value.copy(isSaving = true, error = null)
                 try {
-                    val r = repository.editPage(wikiId, slug, title, state.content, state.comment.trim())
+                    // The version the draft was made from: a save over a page
+                    // that has moved on since would write over a change it
+                    // never saw, so the server refuses it.
+                    val r = repository.editPage(
+                        wikiId, slug, title, state.content, state.comment.trim(),
+                        state.version.takeIf { it > 0 },
+                    )
                     _uiState.value = _uiState.value.copy(isSaving = false, saved = true)
                     // The server answers with the page it saved.
                     _events.send(PageEditorEvent.Saved(r.slug.ifEmpty { slug }))
                 } catch (e: Exception) {
-                    _uiState.value = _uiState.value.copy(isSaving = false)
-                    _events.send(PageEditorEvent.Toast(e.toMochiError().messageOrFallback(editFailed)))
+                    val error = e.toMochiError()
+                    if (error is MochiError.Unknown && error.code == 409) {
+                        // The draft stays as it is; the editor asks whether to
+                        // load the page as it now stands.
+                        _uiState.value = _uiState.value.copy(
+                            isSaving = false,
+                            changed = error.messageOrFallback(editFailed),
+                        )
+                    } else {
+                        _uiState.value = _uiState.value.copy(isSaving = false)
+                        _events.send(PageEditorEvent.Toast(error.messageOrFallback(editFailed)))
+                    }
                 }
             }
         }

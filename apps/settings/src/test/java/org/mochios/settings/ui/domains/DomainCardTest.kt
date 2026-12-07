@@ -6,11 +6,18 @@
 package org.mochios.settings.ui.domains
 
 import android.content.ClipboardManager
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTextInput
 import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Rule
@@ -21,14 +28,17 @@ import org.mochios.android.i18n.AppContext
 import org.mochios.android.util.fingerprint
 import org.mochios.settings.R
 import org.mochios.settings.api.Domain
+import org.mochios.settings.api.DomainDetailsData
 import org.mochios.settings.api.Route
+import org.mochios.settings.api.UserSearchResult
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.mochios.android.R as MochiR
 
 /**
- * A domain's card, its verification record and the route editor. Plain
+ * A domain's card, its verification record, the route editor and the
+ * delegation dialog. Plain
  * @Config: a MochiAlertDialog with text fields never idles under display
  * qualifiers.
  */
@@ -62,6 +72,7 @@ class DomainCardTest {
                 detailsError = error,
                 isVerifying = verifying,
                 isAdmin = true,
+                isDelegating = false,
                 apps = emptyList(),
                 entities = emptyList(),
                 userResults = emptyList(),
@@ -75,7 +86,7 @@ class DomainCardTest {
                 onRouteCreate = { _, _, _, _ -> },
                 onRouteUpdate = { _, _, _, _, _ -> },
                 onRouteDelete = {},
-                onDelegationCreate = { _, _ -> },
+                onDelegationCreate = { _, _, _ -> },
                 onDelegationDelete = { _, _ -> },
             )
         }
@@ -126,6 +137,64 @@ class DomainCardTest {
     }
 
     private fun pickerOf(label: Int, value: String) = context.getString(R.string.route_picker_value, text(label), value)
+
+    /** The dialog closed on its button, so a step-up backed out of or a refusal lost what was typed and the user picked. */
+    @Test
+    fun `the delegation dialog keeps what was typed until the delegation is made`() {
+        val asked = mutableListOf<Pair<String, String>>()
+        var made: (() -> Unit)? = null
+        var delegating by mutableStateOf(false)
+        rule.setContent {
+            DomainCard(
+                domain = domain.copy(verified = 1),
+                details = DomainDetailsData(domain = domain.copy(verified = 1), admin = true),
+                isLoadingDetails = false,
+                detailsError = null,
+                isVerifying = false,
+                isAdmin = true,
+                isDelegating = delegating,
+                apps = emptyList(),
+                entities = emptyList(),
+                userResults = listOf(UserSearchResult(uid = "u2", username = "bob")),
+                onExpand = {},
+                onLoadRouteTargets = {},
+                onUserSearch = {},
+                onClearUserResults = {},
+                onVerify = {},
+                onTls = {},
+                onDelete = {},
+                onRouteCreate = { _, _, _, _ -> },
+                onRouteUpdate = { _, _, _, _, _ -> },
+                onRouteDelete = {},
+                onDelegationCreate = { path, owner, onCreated ->
+                    asked += path to owner
+                    made = onCreated
+                },
+                onDelegationDelete = { _, _ -> },
+            )
+        }
+        rule.onNodeWithContentDescription(text(MochiR.string.common_expand)).performClick()
+        rule.onNodeWithText(text(R.string.domain_delegation_add)).performClick()
+        rule.onNodeWithText(text(R.string.domain_delegation_user)).performTextInput("bo")
+        rule.onNodeWithText("bob").performClick()
+        rule.onNodeWithText(text(R.string.domain_delegation_path)).performTextInput("/blog")
+        rule.onNode(hasText(text(R.string.domain_delegation_add)) and hasAnyAncestor(isDialog())).performClick()
+        rule.waitForIdle()
+        assertEquals(listOf("/blog" to "u2"), asked)
+        // THE POINT: asked for, the dialog keeps the path and the user until
+        // the delegation is made; a step-up backed out of or a refusal never
+        // says it was.
+        rule.onNodeWithText(text(R.string.domain_delegation_add_title)).assertExists()
+        rule.onNodeWithText("/blog").assertExists()
+        rule.onNodeWithText("bob").assertExists()
+        // While it is being made, the dialog cannot be dismissed.
+        delegating = true
+        rule.onNode(hasText(text(MochiR.string.common_cancel)) and hasAnyAncestor(isDialog())).assertIsNotEnabled()
+        delegating = false
+        made!!()
+        rule.waitForIdle()
+        rule.onNodeWithText(text(R.string.domain_delegation_add_title)).assertDoesNotExist()
+    }
 
     /** A route the server has no name for used to print its target's raw entity id. */
     @Test

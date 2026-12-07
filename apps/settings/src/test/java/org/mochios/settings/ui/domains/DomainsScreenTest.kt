@@ -7,6 +7,9 @@ package org.mochios.settings.ui.domains
 
 import android.os.Looper
 import androidx.compose.ui.test.isToggleable
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -16,13 +19,18 @@ import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
 import okhttp3.mockwebserver.RecordedRequest
 import org.junit.After
+import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.mochios.android.auth.PasskeyManager
+import org.mochios.android.auth.SessionManager
 import org.mochios.android.i18n.AppContext
 import org.mochios.settings.R
+import org.mochios.settings.api.AccountApi
 import org.mochios.settings.api.DomainsApi
+import org.mochios.settings.ui.login.SettingsStepUpClient
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
@@ -44,6 +52,7 @@ class DomainsScreenTest {
     private val context = RuntimeEnvironment.getApplication()
     private lateinit var server: MockWebServer
     private val lists = AtomicInteger()
+    private val deletes = AtomicInteger()
 
     private fun json(body: String, code: Int = 200) =
         MockResponse().setResponseCode(code).setBody(body).setHeader("Content-Type", "application/json")
@@ -75,6 +84,10 @@ class DomainsScreenTest {
                     "settings/-/domains/get" -> json("""{"domain": {"domain": "a.example", "verified": 1, "tls": 1}, "routes": [], "delegations": [], "admin": true}""")
                     "settings/-/domains/update" -> json("""{"error": "Certificates are off on this server"}""", 400)
                     "settings/-/domains/create" -> json("{}")
+                    "settings/-/domains/delete" -> {
+                        deletes.incrementAndGet()
+                        json("{}")
+                    }
                     else -> MockResponse().setResponseCode(404)
                 }
         }
@@ -85,12 +98,14 @@ class DomainsScreenTest {
     fun end() = server.shutdown()
 
     private fun open(): DomainsViewModel {
-        val api = Retrofit.Builder()
+        val retrofit = Retrofit.Builder()
             .baseUrl(server.url("/"))
             .addConverterFactory(GsonConverterFactory.create())
             .build()
-            .create(DomainsApi::class.java)
-        val model = DomainsViewModel(api)
+        val model = DomainsViewModel(
+            retrofit.create(DomainsApi::class.java),
+            SettingsStepUpClient(retrofit.create(AccountApi::class.java), PasskeyManager(context, SessionManager(context))),
+        )
         rule.setContent { DomainsScreen(onBack = {}, viewModel = model) }
         until { shown("a.example") }
         return model
@@ -122,5 +137,19 @@ class DomainsScreenTest {
         until { lists.get() > before }
         until { model.uiState.value.loadingDetails.isEmpty() }
         rule.onNodeWithText(context.getString(R.string.route_section)).assertExists()
+    }
+
+    /** A step-up the screen does not draw leaves a confirmed deletion doing nothing, with no word. */
+    @Test
+    fun `a confirmed deletion asks for the step-up on the screen, and sends nothing before it`() {
+        open()
+        rule.onNodeWithContentDescription(context.getString(MochiR.string.common_expand)).performClick()
+        until { shown(context.getString(R.string.route_section)) }
+        rule.onNodeWithText(context.getString(R.string.domain_delete)).performClick()
+        until { shown(context.getString(R.string.domain_delete_title)) }
+        // The confirmation's button has the card's words.
+        rule.onNode(hasText(context.getString(R.string.domain_delete)) and hasAnyAncestor(isDialog())).performClick()
+        until { shown(context.getString(MochiR.string.stepup_title)) }
+        assertEquals(0, deletes.get())
     }
 }

@@ -121,9 +121,13 @@ interface DomainsApi {
     @POST("settings/-/domains/create")
     suspend fun createDomain(@Field("domain") domain: String): Response<Unit>
 
+    /** [token] is a step-up proof, spent by this one call. */
     @FormUrlEncoded
     @POST("settings/-/domains/delete")
-    suspend fun deleteDomain(@Field("domain") domain: String): Response<Unit>
+    suspend fun deleteDomain(
+        @Field("domain") domain: String,
+        @Field("token") token: String,
+    ): Response<Unit>
 
     @FormUrlEncoded
     @POST("settings/-/domains/verify")
@@ -165,12 +169,14 @@ interface DomainsApi {
         @Field("path") path: String,
     ): Response<Unit>
 
+    /** [token] is a step-up proof, spent by this one call. */
     @FormUrlEncoded
     @POST("settings/-/domains/delegation/create")
     suspend fun createDelegation(
         @Field("domain") domain: String,
         @Field("path") path: String,
         @Field("owner") owner: String,
+        @Field("token") token: String,
     ): Response<Unit>
 
     @FormUrlEncoded

@@ -5,6 +5,8 @@
 
 package org.mochios.wikis.ui
 
+import android.app.Application
+import android.content.Intent
 import android.text.Spanned
 import android.view.View
 import android.view.ViewGroup
@@ -19,12 +21,25 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.dp
+import dagger.hilt.internal.GeneratedComponent
+import dagger.hilt.internal.GeneratedComponentManager
 import io.noties.markwon.core.spans.LinkSpan
-import org.junit.Assert.assertNull
+import java.util.concurrent.CopyOnWriteArrayList
+import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.OkHttpClient
+import okhttp3.Protocol
+import okhttp3.Request
+import okhttp3.Response
+import okhttp3.ResponseBody.Companion.toResponseBody
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.mochios.android.api.AssetHttpEntryPoint
+import org.mochios.android.api.OWNED
+import org.mochios.android.auth.SessionEntryPoint
+import org.mochios.android.auth.SessionManager
 import org.mochios.android.ui.components.ClickableLinkTextView
 import org.mochios.wikis.model.Attachment
 import org.mochios.wikis.model.WikiInfo
@@ -46,8 +61,42 @@ import org.robolectric.shadows.ShadowToast
  * address answered "access denied" on every wiki not open to all.
  */
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [35])
+@Config(sdk = [35], application = WikiFilesTest.FilesApplication::class)
 class WikiFilesTest {
+
+    /**
+     * The application the tests run in. The file opener asks the application
+     * for its HTTP client and session through Hilt's entry points, which only
+     * the app's generated application answers, so under a plain Application
+     * every open threw before it fetched anything. This one answers them
+     * itself; its client records each request and answers it with a file, so
+     * nothing reaches a network.
+     */
+    class FilesApplication : Application(), GeneratedComponentManager<Any> {
+        val requests = CopyOnWriteArrayList<Request>()
+
+        private val component by lazy {
+            object : GeneratedComponent, AssetHttpEntryPoint, SessionEntryPoint {
+                private val sessions = SessionManager(this@FilesApplication)
+                private val client = OkHttpClient.Builder().addInterceptor { chain ->
+                    requests += chain.request()
+                    Response.Builder()
+                        .request(chain.request())
+                        .protocol(Protocol.HTTP_1_1)
+                        .code(200)
+                        .message("OK")
+                        .body("%PDF-1.4".toResponseBody("application/pdf".toMediaType()))
+                        .build()
+                }.build()
+
+                override fun assetHttpClient(): OkHttpClient = client
+
+                override fun sessionManager(): SessionManager = sessions
+            }
+        }
+
+        override fun generatedComponent(): Any = component
+    }
 
     @get:Rule
     val rule = createComposeRule()
@@ -74,12 +123,25 @@ class WikiFilesTest {
         return null
     }
 
-    /** Whether a file was fetched for a viewer, and no other app was handed an address. */
+    /**
+     * Whether the file was fetched with the reader's credential for a viewer
+     * on the device, and no app was handed the server's address.
+     */
     private fun assertFetched() {
         rule.waitForIdle()
-        assertTrue("THE POINT: the file is fetched for a viewer", ShadowToast.showedToast("Opening file…"))
-        val started = shadowOf(RuntimeEnvironment.getApplication()).nextStartedActivity
-        assertNull("no browser was handed the server's address: $started", started)
+        assertTrue("the reader is told the file is opening", ShadowToast.showedToast("Opening file…"))
+        val application = RuntimeEnvironment.getApplication() as FilesApplication
+        // The fetch runs off the main thread, and the viewer is started once it is back.
+        rule.waitUntil(TIMEOUT) { application.requests.isNotEmpty() }
+        rule.waitUntil(TIMEOUT) { shadowOf(application).peekNextStartedActivity() != null || ShadowToast.shownToastCount() > 1 }
+        val request = application.requests.singleOrNull() ?: error("one fetch expected, made ${application.requests}")
+        assertEquals("THE POINT: the file is fetched from the wiki", "/wikis/w1/-/attachments/a9", request.url.encodedPath)
+        assertTrue("THE POINT: and marked for the reader's credential", request.header(OWNED) != null)
+        val started = shadowOf(application).nextStartedActivity
+        assertTrue(
+            "only a viewer on the device was handed the file, as a content: copy, never the server's address: $started",
+            started == null || (started.action == Intent.ACTION_VIEW && started.data?.scheme == "content"),
+        )
     }
 
     @Test
@@ -97,5 +159,9 @@ class WikiFilesTest {
         val span = text.getSpans(0, text.length, LinkSpan::class.java).single()
         rule.runOnUiThread { span.onClick(textView) }
         assertFetched()
+    }
+
+    private companion object {
+        const val TIMEOUT = 5_000L
     }
 }

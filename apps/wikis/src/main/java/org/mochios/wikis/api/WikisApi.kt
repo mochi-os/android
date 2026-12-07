@@ -152,6 +152,10 @@ interface WikisApi {
         @Field("title") title: String,
         @Field("content") content: String,
         @Field("comment") comment: String?,
+        // The version the edit was made from; the server refuses the save
+        // (409) when the page has moved on since. Left out, the save is taken
+        // as before.
+        @Field("version") version: String? = null,
     ): Response<ApiResponse<PageEditResponse>>
 
     

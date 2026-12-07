@@ -93,11 +93,16 @@ class NotificationsReadTest {
             override fun dispatch(request: RecordedRequest): MockResponse {
                 return when (request.path.orEmpty().substringBefore("?")) {
                     "/notifications/-/list" -> {
-                        lists.incrementAndGet()
+                        // The rows answered and whether the answer is held are
+                        // taken before the request is counted: a test that
+                        // sees the count and then changes either changes the
+                        // next answer, never this one.
                         val rows = listed
+                        val hold = held
+                        lists.incrementAndGet()
                         val unread = rows.count { it.endsWith("\"read\": 0}") }
                         val body = """{"data": [${rows.joinToString()}], "count": $unread}"""
-                        held?.await(5, TimeUnit.SECONDS)
+                        hold?.await(5, TimeUnit.SECONDS)
                         MockResponse().setBody(body)
                     }
                     "/notifications/-/read" -> {
@@ -516,9 +521,12 @@ class NotificationsReadTest {
         frame("""{"type": "read", "id": "b", "app": "feeds"}""")
         until { read("b") != 0L }
         gate.countDown()
-        until { lists.get() > before + 1 && !model.uiState.value.isRefreshing }
+        // Refreshing until an answer stands: the one from before the frame,
+        // were it taken, or the list fetched again in its place.
+        until { !model.uiState.value.isRefreshing }
         settle()
         assertEquals("THE POINT: the answer from before the frame did not undo it", 300L, read("b"))
+        assertEquals("fetched again", before + 2, lists.get())
         assertEquals(1, model.uiState.value.unreadCount)
     }
 

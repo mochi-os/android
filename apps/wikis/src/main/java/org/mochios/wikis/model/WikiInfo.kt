@@ -19,6 +19,11 @@ data class WikiInfo(
      *  about the time". */
     val pages: Int = 0,
     val updated: Long = 0,
+    /** Pages a schema step moved off a name the app keeps for its own
+     *  screens, old name to new, so a link in page text to the old name still
+     *  reaches the page. Sent by the wiki's own info only; null from a server
+     *  that predates it. */
+    val moves: Map<String, String>? = null,
 )
 
 data class WikiInfoResponse(

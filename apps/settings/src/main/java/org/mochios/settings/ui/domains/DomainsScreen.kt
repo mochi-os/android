@@ -74,6 +74,7 @@ import org.mochios.settings.api.Delegation
 import org.mochios.settings.api.Domain
 import org.mochios.settings.api.DomainDetailsData
 import org.mochios.settings.api.Route
+import org.mochios.settings.ui.login.StepUpHost
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -98,6 +99,8 @@ fun DomainsScreen(
             viewModel.clearError()
         }
     }
+
+    StepUpHost(viewModel.stepUp)
 
     Scaffold(
         snackbarHost = { SnackbarHost(snackbar) },
@@ -148,6 +151,7 @@ fun DomainsScreen(
                             isLoadingDetails = state.loadingDetails.contains(domain.domain),
                             detailsError = state.detailsErrors[domain.domain],
                             isVerifying = domain.domain in state.verifying,
+                            isDelegating = domain.domain in state.delegating,
                             isAdmin = state.isAdmin,
                             apps = state.apps,
                             entities = state.entities,
@@ -166,8 +170,8 @@ fun DomainsScreen(
                                 viewModel.updateRoute(domain.domain, path, method, target, priority, enabled)
                             },
                             onRouteDelete = { path -> viewModel.deleteRoute(domain.domain, path) },
-                            onDelegationCreate = { path, owner ->
-                                viewModel.createDelegation(domain.domain, path, owner)
+                            onDelegationCreate = { path, owner, onCreated ->
+                                viewModel.createDelegation(domain.domain, path, owner, onCreated)
                             },
                             onDelegationDelete = { path, owner ->
                                 viewModel.deleteDelegation(domain.domain, path, owner)
@@ -198,6 +202,7 @@ internal fun DomainCard(
     detailsError: MochiError?,
     isVerifying: Boolean,
     isAdmin: Boolean,
+    isDelegating: Boolean,
     apps: List<org.mochios.settings.api.RouteApp>,
     entities: List<org.mochios.settings.api.RouteEntity>,
     userResults: List<org.mochios.settings.api.UserSearchResult>,
@@ -211,7 +216,7 @@ internal fun DomainCard(
     onRouteCreate: (path: String, method: String, target: String, priority: Int) -> Unit,
     onRouteUpdate: (path: String, method: String, target: String, priority: Int, enabled: Boolean) -> Unit,
     onRouteDelete: (path: String) -> Unit,
-    onDelegationCreate: (path: String, owner: String) -> Unit,
+    onDelegationCreate: (path: String, owner: String, onCreated: () -> Unit) -> Unit,
     onDelegationDelete: (path: String, owner: String) -> Unit,
 ) {
     // Saved, so the card stays open while the list is read again after an
@@ -420,14 +425,18 @@ internal fun DomainCard(
         )
     }
     if (showAddDelegation) {
+        // Open until the delegation is made: a step-up backed out of or a
+        // refusal keeps what was typed and the user picked, as the web does.
         DelegationDialog(
             userResults = userResults,
+            busy = isDelegating,
             onSearch = onUserSearch,
             onDismiss = { onClearUserResults(); showAddDelegation = false },
             onConfirm = { path, owner ->
-                onClearUserResults()
-                showAddDelegation = false
-                onDelegationCreate(path, owner)
+                onDelegationCreate(path, owner) {
+                    onClearUserResults()
+                    showAddDelegation = false
+                }
             },
         )
     }
@@ -762,6 +771,7 @@ private fun TargetPicker(
 @Composable
 private fun DelegationDialog(
     userResults: List<org.mochios.settings.api.UserSearchResult>,
+    busy: Boolean,
     onSearch: (String) -> Unit,
     onDismiss: () -> Unit,
     onConfirm: (path: String, owner: String) -> Unit,
@@ -773,7 +783,7 @@ private fun DelegationDialog(
     var selected by remember { mutableStateOf<org.mochios.settings.api.UserSearchResult?>(null) }
 
     MochiAlertDialog(
-        onDismissRequest = onDismiss,
+        onDismissRequest = { if (!busy) onDismiss() },
         title = stringResource(R.string.domain_delegation_add_title),
         content = {
             Column {
@@ -822,6 +832,8 @@ private fun DelegationDialog(
             onConfirm(path.trim(), uid)
         },
         confirmEnabled = selected != null,
+        confirmLoading = busy,
         dismissText = stringResource(MochiR.string.common_cancel),
+        dismissEnabled = !busy,
     )
 }

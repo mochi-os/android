@@ -171,7 +171,7 @@ fun MarkdownContent(
     // them in document order to attach the right id by index.)
     val headingIds = remember(parsed.headings) { parsed.headings.map { it.id } }
 
-    val markwon = remember(context, wiki.baseURL, missingLinksKey, onInternalLink) {
+    val markwon = remember(context, wiki.baseURL, wiki.info.moves, missingLinksKey, onInternalLink) {
         Markwon.builder(context)
             // CommonMark folds a single newline into the paragraph around it and
             // renders it as a space, so a page typed as two lines came out as
@@ -846,7 +846,9 @@ private class WikiLinkResolver(
         if (isInternalRelative(link)) {
             val slug = linkSlug(link)
             if (slug.isNotEmpty()) {
-                onInternalLink(slug)
+                // A page's name before a schema step moved it off a reserved
+                // one, which the page text still names: the page it moved to.
+                onInternalLink(wiki.info.moves?.get(slug) ?: slug)
                 return
             }
         }

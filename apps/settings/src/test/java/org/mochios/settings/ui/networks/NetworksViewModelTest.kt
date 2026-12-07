@@ -49,7 +49,9 @@ import java.util.concurrent.TimeUnit
 /**
  * The Networks view model against a server: an OAuth link begun from the app
  * names the app's scheme and its PKCE challenge, keeps the verifier for the
- * return, and lands the link at the exchange; lists go up as one JSON list.
+ * return, and lands the link at the exchange; lists go up as one JSON list;
+ * and a change signing in again would not undo waits for a step-up, whose
+ * proof it carries.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
@@ -160,6 +162,9 @@ class NetworksViewModelTest {
                         accountGate?.await(5, TimeUnit.SECONDS)
                         json("""{}""")
                     }
+                    "settings/-/user/networks/handle/release" -> json("""{"released": true}""")
+                    "settings/-/user/networks/account/move" -> json("""{"id": "f1", "moved": "https://b.example/users/alice"}""")
+                    "settings/-/user/networks/account/keys/replace" -> json("""{"replaced": true}""")
                     "_/auth/oauth/exchange" -> json("""{"linked": "l2"}""")
                     else -> MockResponse().setResponseCode(404)
                 }
@@ -361,14 +366,101 @@ class NetworksViewModelTest {
     }
 
     @Test
-    fun `a network switch moves off at once when its removal is confirmed`() {
+    fun `a hosted account is removed only with a step-up's proof, its switch moving off once that is through`() {
         accountGate = CountDownLatch(1)
         val model = model()
         until { model.uiState.value.data != null }
-        model.remove(NetworkAccount(id = "f1", type = "fediverse", hosted = true, identifier = "@alice@a.example"))
+        val account = NetworkAccount(id = "f1", type = "fediverse", hosted = true, identifier = "@alice@a.example")
+        val removal = "settings/-/user/networks/account/remove"
+        model.remove(account)
+        // What it published and its followers do not come back, so nothing
+        // is sent, and the switch does not move, before the step-up.
+        assertTrue("a step-up is asked for", model.stepUp.visible.value)
+        settle()
+        assertTrue("nothing is sent before the step-up", sent(removal).isEmpty())
+        assertTrue(model.uiState.value.moving.isEmpty())
+        model.stepUp.cancel()
+        settle()
+        assertTrue("a cancelled step-up sends nothing", sent(removal).isEmpty())
+        assertTrue(model.uiState.value.moving.isEmpty())
+        model.remove(account)
+        model.stepUp.onVerified("proof")
+        // THE POINT: once through, the switch moves off at once, before the
+        // server answers, and the removal carries the proof.
         assertEquals(mapOf("f1" to false), model.uiState.value.moving)
+        until { sent(removal).isNotEmpty() }
+        assertEquals(listOf(mapOf("id" to "f1", "token" to "proof")), sent(removal))
         accountGate!!.countDown()
         until { model.uiState.value.moving.isEmpty() }
+    }
+
+    @Test
+    fun `a linked account is unlinked with no step-up, and sends no proof`() {
+        val model = model()
+        until { model.uiState.value.data != null }
+        model.remove(NetworkAccount(id = "l1", type = "mastodon", identifier = "@bob@m.example", server = "m.example"))
+        // Unlinking leaves what it published on its server.
+        assertFalse(model.stepUp.visible.value)
+        until { sent("settings/-/user/networks/account/remove").isNotEmpty() && model.uiState.value.busy.isEmpty() }
+        assertEquals(listOf(mapOf("id" to "l1")), sent("settings/-/user/networks/account/remove"))
+    }
+
+    /**
+     * Acts through [act], which a step-up gates: nothing reaches [path] while
+     * the step-up is open, nor once it is backed out of; acted on again and
+     * verified with "proof", the change goes. Answers what [path] took.
+     */
+    private fun gated(model: NetworksViewModel, path: String, act: () -> Unit): List<Map<String, String>> {
+        act()
+        assertTrue("a step-up is asked for", model.stepUp.visible.value)
+        settle()
+        assertTrue("nothing is sent before the step-up", sent(path).isEmpty())
+        model.stepUp.cancel()
+        settle()
+        assertTrue("a cancelled step-up sends nothing", sent(path).isEmpty())
+        act()
+        model.stepUp.onVerified("proof")
+        until { sent(path).isNotEmpty() && model.uiState.value.busy.isEmpty() }
+        return sent(path)
+    }
+
+    @Test
+    fun `a handle is released only with a step-up's proof, and a cancelled step-up releases nothing`() {
+        val model = model()
+        until { model.uiState.value.data != null }
+        val released = gated(model, "settings/-/user/networks/handle/release") {
+            model.release(Handle(name = "alice", domain = "a.example"))
+        }
+        // THE POINT: the handle's accounts go with it, so the release carries the proof.
+        assertEquals(listOf(mapOf("name" to "alice", "domain" to "a.example", "token" to "proof")), released)
+    }
+
+    @Test
+    fun `an account is moved only with a step-up's proof, and its dialog closes once it has moved`() {
+        val model = model()
+        until { model.uiState.value.data != null }
+        val account = NetworkAccount(id = "f1", type = "fediverse", hosted = true, identifier = "@alice@a.example")
+        var closed = 0
+        val moved = gated(model, "settings/-/user/networks/account/move") {
+            model.move(account, " @alice@b.example ") { closed++ }
+        }
+        // THE POINT: the followers are moved for good, so the move carries the proof.
+        assertEquals(listOf(mapOf("id" to "f1", "address" to "@alice@b.example", "token" to "proof")), moved)
+        assertEquals(1, closed)
+    }
+
+    @Test
+    fun `keys are replaced only with a step-up's proof, and read again once replaced`() {
+        val model = model()
+        until { model.uiState.value.data != null }
+        val account = NetworkAccount(id = "f1", type = "fediverse", hosted = true)
+        model.openKeys(account)
+        until { model.keysDialog.value?.keys != null }
+        val reads = sent("settings/-/user/networks/account/keys").size
+        val replaced = gated(model, "settings/-/user/networks/account/keys/replace") { model.replaceKeys(account) }
+        // THE POINT: what the account is known by elsewhere changes, so the replacement carries the proof.
+        assertEquals(listOf(mapOf("id" to "f1", "token" to "proof")), replaced)
+        until { sent("settings/-/user/networks/account/keys").size > reads && model.keysDialog.value?.keys != null }
     }
 
     @Test

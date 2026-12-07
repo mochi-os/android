@@ -34,6 +34,8 @@ import org.mochios.settings.api.DomainsApi
 import org.mochios.settings.api.RouteApp
 import org.mochios.settings.api.RouteEntity
 import org.mochios.settings.api.UserSearchResult
+import org.mochios.settings.ui.login.SettingsStepUpClient
+import org.mochios.settings.ui.login.StepUpController
 import javax.inject.Inject
 
 data class DomainsUiState(
@@ -46,6 +48,8 @@ data class DomainsUiState(
     val detailsErrors: Map<String, MochiError> = emptyMap(),
     /** The domains whose verification record is being looked up. */
     val verifying: Set<String> = emptySet(),
+    /** The domains a delegation is being made on. */
+    val delegating: Set<String> = emptySet(),
     /** A failed read of the list; an action's failure is a message instead. */
     val error: MochiError? = null,
     // Route-target pickers: installed apps and the user's own entities. Loaded
@@ -61,6 +65,7 @@ data class DomainsUiState(
 @HiltViewModel
 class DomainsViewModel @Inject constructor(
     private val api: DomainsApi,
+    stepUpClient: SettingsStepUpClient,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(DomainsUiState())
@@ -69,6 +74,18 @@ class DomainsViewModel @Inject constructor(
     /** What an action found or why it failed, for the screen's snackbar. */
     private val _messages = MutableSharedFlow<String>(extraBufferCapacity = 8)
     val messages: SharedFlow<String> = _messages.asSharedFlow()
+
+    /**
+     * Step-up gate for a domain's deletion, which stops it serving every
+     * route on it, and a delegation's creation, which hands a path of it to
+     * another account. Each reports its own failure in its own words; this
+     * reports only a failure to start one.
+     */
+    val stepUp = StepUpController(
+        client = stepUpClient,
+        scope = viewModelScope,
+        onError = { e -> _messages.tryEmit(e.toMochiError().userMessage()) },
+    )
 
     /** In-flight user search, cancelled by the next keystroke. */
     private var userSearchJob: Job? = null
@@ -130,7 +147,10 @@ class DomainsViewModel @Inject constructor(
 
     fun createDomain(name: String) = mutate(R.string.domain_create_failed) { api.createDomain(name).unwrapEmpty() }
 
-    fun deleteDomain(name: String) = mutate(R.string.domain_delete_failed) { api.deleteDomain(name).unwrapEmpty() }
+    /** Delete a domain once confirmed, behind a step-up whose proof the deletion spends. */
+    fun deleteDomain(name: String) = stepUp.request { token ->
+        mutate(R.string.domain_delete_failed) { api.deleteDomain(name, token).unwrapEmpty() }
+    }
 
     /** Look the verification record up, and say what was found, as the web does. */
     fun verifyDomain(name: String) {
@@ -209,9 +229,22 @@ class DomainsViewModel @Inject constructor(
         loadDetails(domain)
     }
 
-    fun createDelegation(domain: String, path: String, owner: String) = mutate(R.string.domain_delegation_create_failed) {
-        api.createDelegation(domain, path, owner).unwrapEmpty()
-        loadDetails(domain)
+    /**
+     * Hand [path] of [domain] to [owner], behind a step-up whose proof the
+     * delegation spends. [onCreated] runs only once the server has made it,
+     * so a step-up backed out of or a refusal leaves the dialog as it was.
+     */
+    fun createDelegation(domain: String, path: String, owner: String, onCreated: () -> Unit) = stepUp.request { token ->
+        mutate(R.string.domain_delegation_create_failed) {
+            _uiState.value = _uiState.value.copy(delegating = _uiState.value.delegating + domain)
+            try {
+                api.createDelegation(domain, path, owner, token).unwrapEmpty()
+            } finally {
+                _uiState.value = _uiState.value.copy(delegating = _uiState.value.delegating - domain)
+            }
+            onCreated()
+            loadDetails(domain)
+        }
     }
 
     fun deleteDelegation(domain: String, path: String, owner: String) = mutate(R.string.domain_delegation_delete_failed) {

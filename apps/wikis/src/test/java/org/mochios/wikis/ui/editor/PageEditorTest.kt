@@ -125,4 +125,48 @@ class PageEditorTest {
             answered.stop()
         }
     }
+
+    @Test
+    fun `a save names the version it was made from, and one the page has moved past asks to load it again`() {
+        val current = java.util.concurrent.atomic.AtomicInteger(3)
+        val moved = TestWiki { method, path ->
+            when ("$method $path") {
+                "GET /wikis/w1/-/info" -> ok("""{"wiki": {"id": "w1", "name": "Wiki"}, "permissions": {"edit": true}}""")
+                "GET /wikis/w1/-/pages/home" ->
+                    ok("""{"page": {"id": "p1", "slug": "home", "title": "Home", "content": "Text ${current.get()}", "version": ${current.get()}}}""")
+                "POST /wikis/w1/-/pages/home/edit" -> refused(409, "The page was changed elsewhere. Reload and try again.")
+                else -> null
+            }
+        }.start()
+        try {
+            val model = PageEditorViewModel(SavedStateHandle(mapOf("wikiId" to "w1", "page" to "home")), moved.repository, moved.session)
+            val events = moved.collect(model.events)
+            until { model.uiState.value.title == "Home" }
+            assertEquals(3, model.uiState.value.version)
+
+            model.setContent("My draft")
+            model.save("title", "slug", "create", "edit")
+            until { model.uiState.value.changed != null }
+            assertTrue(
+                "THE POINT: the save names the version the draft was made from",
+                moved.body("POST /wikis/w1/-/pages/home/edit").orEmpty().split("&").contains("version=3"),
+            )
+            assertEquals(
+                "THE POINT: the refusal is shown, asking to load the page again",
+                "The page was changed elsewhere. Reload and try again.",
+                model.uiState.value.changed,
+            )
+            assertFalse(model.uiState.value.saved)
+            assertEquals("the draft stays as it was", "My draft", model.uiState.value.content)
+            assertTrue("nothing is said to be saved", events.none { it is PageEditorEvent.Saved })
+
+            current.set(4)
+            model.reload()
+            until { model.uiState.value.content == "Text 4" }
+            assertNull(model.uiState.value.changed)
+            assertEquals("the page as it now stands, to edit from", 4, model.uiState.value.version)
+        } finally {
+            moved.stop()
+        }
+    }
 }

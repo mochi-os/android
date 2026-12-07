@@ -49,6 +49,9 @@ internal class TestWiki(private val answer: (method: String, path: String) -> Mo
 
     /** Each request the server has been sent, as "METHOD path". */
     val requests = ConcurrentLinkedQueue<String>()
+
+    /** The body of each request, beside its "METHOD path". */
+    private val bodies = ConcurrentLinkedQueue<Pair<String, String>>()
     lateinit var repository: WikisRepository
     lateinit var session: SessionManager
     lateinit var socket: MochiWebSocket
@@ -61,6 +64,7 @@ internal class TestWiki(private val answer: (method: String, path: String) -> Mo
                 val method = request.method.orEmpty()
                 val path = request.path.orEmpty().substringBefore("?")
                 requests.add("$method $path")
+                bodies.add("$method $path" to request.body.clone().readUtf8())
                 if (path == "/_/websocket") {
                     return MockResponse().withWebSocketUpgrade(object : WebSocketListener() {
                         override fun onOpen(webSocket: WebSocket, response: Response) = Unit
@@ -106,6 +110,9 @@ internal class TestWiki(private val answer: (method: String, path: String) -> Mo
 
     /** How many times "METHOD path" has been asked for. */
     fun count(request: String): Int = requests.count { sent -> sent == request }
+
+    /** The body "METHOD path" was last sent with, or null when it was not asked for. */
+    fun body(request: String): String? = bodies.lastOrNull { (sent, _) -> sent == request }?.second
 
     /** Everything [flow] emits from now on, as it arrives on the main thread. */
     fun <T> collect(flow: Flow<T>): MutableList<T> {

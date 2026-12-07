@@ -23,14 +23,19 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.mochios.android.auth.PasskeyManager
+import org.mochios.android.auth.SessionManager
 import org.mochios.android.i18n.AppContext
+import org.mochios.settings.api.AccountApi
 import org.mochios.settings.api.DomainsApi
+import org.mochios.settings.ui.login.SettingsStepUpClient
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
+import java.net.URLDecoder
 import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
@@ -38,7 +43,9 @@ import java.util.concurrent.atomic.AtomicInteger
 
 /**
  * What the Domains screen says when something fails once domains are listed,
- * and what "Verify DNS" found, as the web's toasts say it.
+ * and what "Verify DNS" found, as the web's toasts say it; and that a
+ * domain's deletion and a delegation's creation wait for a step-up, whose
+ * proof each carries.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
@@ -66,6 +73,25 @@ class DomainsFailuresTest {
     private val messages = CopyOnWriteArrayList<String>()
     private var collector: Job? = null
 
+    /** Each deletion and delegation the server took: its path and its form, decoded. */
+    private val taken = CopyOnWriteArrayList<Pair<String, Map<String, String>>>()
+
+    /** Whether the server refuses a deletion or a delegation. */
+    @Volatile private var gatedRefused = false
+
+    private fun form(body: String): Map<String, String> = body.split("&").filter { it.contains("=") }.associate {
+        val (key, value) = it.split("=", limit = 2)
+        URLDecoder.decode(key, "UTF-8") to URLDecoder.decode(value, "UTF-8")
+    }
+
+    private fun sent(path: String): List<Map<String, String>> = taken.filter { it.first == path }.map { it.second }
+
+    /** Lets a request already on its way reach the server: one sent alongside would have by now. */
+    private fun settle() = repeat(30) {
+        shadowOf(Looper.getMainLooper()).idleFor(10, TimeUnit.MILLISECONDS)
+        Thread.sleep(10)
+    }
+
     private fun json(body: String, code: Int = 200) =
         MockResponse().setResponseCode(code).setBody(body).setHeader("Content-Type", "application/json")
 
@@ -84,7 +110,7 @@ class DomainsFailuresTest {
         server = MockWebServer()
         server.dispatcher = object : Dispatcher() {
             override fun dispatch(request: RecordedRequest): MockResponse =
-                when (request.path.orEmpty().substringBefore("?").removePrefix("/")) {
+                when (val path = request.path.orEmpty().substringBefore("?").removePrefix("/")) {
                     "settings/-/domains/data" -> {
                         if (lists.incrementAndGet() > 1) listGate?.await(5, TimeUnit.SECONDS)
                         json("""{"domains": [{"domain": "a.example", "verified": 0, "token": "t0k3n"}], "count": 1, "admin": true}""")
@@ -96,6 +122,10 @@ class DomainsFailuresTest {
                     }
                     "settings/-/domains/route/create" -> route
                     "settings/-/domains/create" -> json("{}")
+                    "settings/-/domains/delete", "settings/-/domains/delegation/create" -> {
+                        taken += (path to form(request.body.readUtf8()))
+                        if (gatedRefused) json("""{"error": "That path is delegated already"}""", 400) else json("""{"ok": true}""")
+                    }
                     "settings/-/domains/verify" -> {
                         verifyGate?.await(5, TimeUnit.SECONDS)
                         json("""{"verified": $verified}""")
@@ -115,12 +145,14 @@ class DomainsFailuresTest {
     }
 
     private fun model(): DomainsViewModel {
-        val api = Retrofit.Builder()
+        val retrofit = Retrofit.Builder()
             .baseUrl(server.url("/"))
             .addConverterFactory(GsonConverterFactory.create())
             .build()
-            .create(DomainsApi::class.java)
-        val made = DomainsViewModel(api)
+        val made = DomainsViewModel(
+            retrofit.create(DomainsApi::class.java),
+            SettingsStepUpClient(retrofit.create(AccountApi::class.java), PasskeyManager(context, SessionManager(context))),
+        )
         collector = CoroutineScope(Dispatchers.Unconfined).launch { made.messages.collect { messages += it } }
         until { !made.uiState.value.isLoading && made.uiState.value.domains.isNotEmpty() }
         return made
@@ -190,5 +222,56 @@ class DomainsFailuresTest {
         assertFalse(model.uiState.value.isLoading)
         assertEquals(1, model.uiState.value.domains.size)
         listGate!!.countDown()
+    }
+
+    /**
+     * Acts through [act], which a step-up gates: nothing reaches [path] while
+     * the step-up is open, nor once it is backed out of; acted on again and
+     * verified with "proof", the change goes and the list is read again.
+     * Answers what [path] took.
+     */
+    private fun gated(model: DomainsViewModel, path: String, act: () -> Unit): List<Map<String, String>> {
+        act()
+        assertTrue("a step-up is asked for", model.stepUp.visible.value)
+        settle()
+        assertTrue("nothing is sent before the step-up", sent(path).isEmpty())
+        model.stepUp.cancel()
+        settle()
+        assertTrue("a cancelled step-up sends nothing", sent(path).isEmpty())
+        val reads = lists.get()
+        act()
+        model.stepUp.onVerified("proof")
+        // The list is read again only once the change has gone through.
+        until { sent(path).isNotEmpty() && lists.get() > reads }
+        return sent(path)
+    }
+
+    @Test
+    fun `a domain is deleted only with a step-up's proof, and a cancelled step-up deletes nothing`() {
+        val model = model()
+        val deleted = gated(model, "settings/-/domains/delete") { model.deleteDomain("a.example") }
+        // THE POINT: the hostname stops serving every route on it, so the deletion carries the proof.
+        assertEquals(listOf(mapOf("domain" to "a.example", "token" to "proof")), deleted)
+        assertTrue(messages.isEmpty())
+    }
+
+    @Test
+    fun `a delegation is made only with a step-up's proof, and a cancelled step-up makes none`() {
+        val model = model()
+        var created = 0
+        val made = gated(model, "settings/-/domains/delegation/create") { model.createDelegation("a.example", "/blog", "u2") { created++ } }
+        // THE POINT: a path of the hostname goes to another account, so the delegation carries the proof.
+        assertEquals(listOf(mapOf("domain" to "a.example", "path" to "/blog", "owner" to "u2", "token" to "proof")), made)
+        assertTrue(messages.isEmpty())
+        // Told it was made once, for the attempt that went through.
+        assertEquals(1, created)
+        assertTrue(model.uiState.value.delegating.isEmpty())
+        // A refusal says the server's reason and does not say it was made, so its dialog stays.
+        gatedRefused = true
+        model.createDelegation("a.example", "/blog", "u2") { created++ }
+        model.stepUp.onVerified("again")
+        until { messages.isNotEmpty() && model.uiState.value.delegating.isEmpty() }
+        assertEquals(listOf("That path is delegated already"), messages)
+        assertEquals(1, created)
     }
 }

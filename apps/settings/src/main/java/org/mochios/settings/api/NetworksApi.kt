@@ -270,11 +270,13 @@ interface NetworksApi {
         @Field("domain") domain: String,
     ): Response<Unit>
 
+    /** [token] is a step-up proof, spent by this one call. */
     @FormUrlEncoded
     @POST("settings/-/user/networks/handle/release")
     suspend fun release(
         @Field("name") name: String,
         @Field("domain") domain: String,
+        @Field("token") token: String,
     ): Response<Unit>
 
     @FormUrlEncoded
@@ -291,9 +293,16 @@ interface NetworksApi {
     @POST("settings/-/user/networks/account/link")
     suspend fun link(@FieldMap fields: Map<String, String>): Response<LinkAnswer>
 
+    /**
+     * [token] is a step-up proof, spent by a hosted account's removal; a
+     * linked account's unlink takes none.
+     */
     @FormUrlEncoded
     @POST("settings/-/user/networks/account/remove")
-    suspend fun remove(@Field("id") id: String): Response<Unit>
+    suspend fun remove(
+        @Field("id") id: String,
+        @Field("token") token: String? = null,
+    ): Response<Unit>
 
     /**
      * [handle] moves a restored Bluesky account here, onto that handle, on
@@ -320,11 +329,13 @@ interface NetworksApi {
         @Field("aliases") aliases: String,
     ): Response<NetworkAccount>
 
+    /** [token] is a step-up proof, spent by this one call. */
     @FormUrlEncoded
     @POST("settings/-/user/networks/account/move")
     suspend fun move(
         @Field("id") id: String,
         @Field("address") address: String,
+        @Field("token") token: String,
     ): Response<NetworkAccount>
 
     /**
@@ -349,9 +360,13 @@ interface NetworksApi {
     @POST("settings/-/user/networks/account/keys")
     suspend fun keys(@Field("id") id: String): Response<List<AccountKey>>
 
+    /** [token] is a step-up proof, spent by this one call. */
     @FormUrlEncoded
     @POST("settings/-/user/networks/account/keys/replace")
-    suspend fun replaceKeys(@Field("id") id: String): Response<Unit>
+    suspend fun replaceKeys(
+        @Field("id") id: String,
+        @Field("token") token: String,
+    ): Response<Unit>
 
     /** [token] is a step-up proof, spent by this one call. */
     @FormUrlEncoded

@@ -43,13 +43,13 @@ class MarkdownLinksTest {
 
     private val wiki = WikiContextValue("w1", WikiInfo(id = "w1"), WikiPermissions(view = true), "https://server")
 
-    private fun page(content: String): TextView {
+    private fun page(content: String, shown: WikiContextValue = wiki, onInternalLink: (String) -> Unit = {}): TextView {
         var root: View? = null
         rule.setContent {
             root = LocalView.current
-            CompositionLocalProvider(LocalWikiContext provides wiki) {
+            CompositionLocalProvider(LocalWikiContext provides shown) {
                 Box(Modifier.width(320.dp)) {
-                    MarkdownContent(content = content)
+                    MarkdownContent(content = content, onInternalLink = onInternalLink)
                 }
             }
         }
@@ -97,5 +97,25 @@ class MarkdownLinksTest {
         val textView = page("[call us](tel:+37255551234) now")
         links(textView).getValue("call us").onClick(textView)
         assertNull(started())
+    }
+
+    @Test
+    fun `a link to a page's name before a step moved it opens the page at its new name`() {
+        val moved = wiki.copy(info = WikiInfo(id = "w1", moves = mapOf("Settings" to "Settings-2")))
+        val opened = mutableListOf<String>()
+        val textView = page("See [configured](Settings), [up](../Settings#top) and [other](settings)", moved) { slug -> opened += slug }
+        val links = links(textView)
+        links.getValue("configured").onClick(textView)
+        links.getValue("up").onClick(textView)
+        links.getValue("other").onClick(textView)
+        assertEquals("THE POINT: the old name, however written, opens the moved page; another name stays", listOf("Settings-2", "Settings-2", "settings"), opened)
+    }
+
+    @Test
+    fun `a page link opens the page it names where the wiki moved none`() {
+        val opened = mutableListOf<String>()
+        val textView = page("See [configured](Settings)") { slug -> opened += slug }
+        links(textView).getValue("configured").onClick(textView)
+        assertEquals(listOf("Settings"), opened)
     }
 }

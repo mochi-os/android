@@ -413,9 +413,10 @@ class WikisRepository @Inject constructor(
         title: String,
         content: String,
         comment: String,
+        version: Int? = null,
     ): PageEditResponse {
         return try {
-            api.editPage(escaped(wiki), escaped(slug), title, content, comment).unwrap()
+            api.editPage(escaped(wiki), escaped(slug), title, content, comment, version?.toString()).unwrap()
         } catch (e: Exception) {
             throw e.toMochiError()
         }

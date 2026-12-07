@@ -72,6 +72,7 @@ import org.mochios.android.ui.components.MochiIconButton
 import org.mochios.android.ui.components.MochiTextField
 import org.mochios.android.ui.components.rememberDiscardGuard
 import org.mochios.wikis.R
+import org.mochios.android.R as MochiR
 import org.mochios.wikis.navigation.WikisApp
 import androidx.compose.runtime.CompositionLocalProvider
 import org.mochios.wikis.model.WikiInfo
@@ -406,6 +407,19 @@ fun PageEditorScreen(
     )
 
     DiscardDialog(guard)
+
+    state.changed?.let { message ->
+        // The page changed somewhere else since it was loaded, and the save
+        // was refused rather than written over that change: load the page as
+        // it now stands, or keep the draft to copy from.
+        MochiAlertDialog(
+            onDismissRequest = viewModel::dismissChanged,
+            text = message,
+            confirmText = stringResource(MochiR.string.common_refresh),
+            onConfirm = viewModel::reload,
+            dismissText = stringResource(MochiR.string.common_cancel),
+        )
+    }
 
     if (showDeleteDialog) {
         // Deleting asks over the editor rather than sending the writer to a

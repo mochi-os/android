@@ -126,10 +126,12 @@ class NetworksViewModel @Inject constructor(
     val passwordDialog: StateFlow<PasswordDialogState?> = _passwordDialog.asStateFlow()
 
     /**
-     * Step-up gate for the recovery key and the minted password, each of
-     * which hands over the account. Each gated action runs as a change,
-     * which reports its own failure in its own words; this reports only a
-     * failure to start one.
+     * Step-up gate for what hands over the account (the recovery key, the
+     * minted password), changes what it is known by elsewhere (a key's
+     * replacement) or cannot be undone by signing in again (a hosted
+     * account's removal or move, a handle's release). Each gated action runs
+     * as a change, which reports its own failure in its own words; this
+     * reports only a failure to start one.
      */
     val stepUp = StepUpController(
         client = stepUpClient,
@@ -205,9 +207,16 @@ class NetworksViewModel @Inject constructor(
             onAdded()
         }
 
-    fun release(handle: Handle) = change("release", R.string.networks_release_failed) {
-        api.release(handle.name, handle.domain).unwrapEmpty()
-        say(R.string.networks_released)
+    /**
+     * Release a handle, behind a step-up whose proof the release spends: its
+     * accounts go with it, with everything they published and their
+     * followers.
+     */
+    fun release(handle: Handle) = stepUp.request { token ->
+        change("release", R.string.networks_release_failed) {
+            api.release(handle.name, handle.domain, token).unwrapEmpty()
+            say(R.string.networks_released)
+        }
     }
 
     /**
@@ -232,10 +241,21 @@ class NetworksViewModel @Inject constructor(
             if (made.id.isNotEmpty()) openPassword(made)
         }
 
-    fun remove(account: NetworkAccount) = change(account.id, R.string.networks_remove_failed, moved = false) {
-        api.remove(account.id).unwrapEmpty()
-        say(R.string.networks_removed)
+    /**
+     * Remove an account once confirmed. A hosted one goes with everything it
+     * published and its followers, so its removal waits for a step-up whose
+     * proof it spends, and its switch moves only once that is through; a
+     * linked one's unlink leaves all that on its server and takes none.
+     */
+    fun remove(account: NetworkAccount) {
+        if (account.hosted) stepUp.request { token -> removal(account, token) } else removal(account, null)
     }
+
+    private fun removal(account: NetworkAccount, token: String?) =
+        change(account.id, R.string.networks_remove_failed, moved = false) {
+            api.remove(account.id, token).unwrapEmpty()
+            say(R.string.networks_removed)
+        }
 
     /**
      * Link an existing account: a form provider signs in at once; an OAuth one
@@ -352,12 +372,18 @@ class NetworksViewModel @Inject constructor(
             api.home(account.id, choice).unwrapRaw()
         }
 
-    fun move(account: NetworkAccount, address: String, onMoved: () -> Unit) =
+    /**
+     * Move a hosted fediverse account to [address], behind a step-up whose
+     * proof the move spends: the followers are moved for good. A refusal
+     * leaves [onMoved] uncalled, so the dialog stays open.
+     */
+    fun move(account: NetworkAccount, address: String, onMoved: () -> Unit) = stepUp.request { token ->
         change("move", R.string.networks_move_failed) {
-            api.move(account.id, address.trim()).unwrapRaw()
+            api.move(account.id, address.trim(), token).unwrapRaw()
             say(R.string.networks_moved)
             onMoved()
         }
+    }
 
     fun test(account: NetworkAccount) = change(account.id, R.string.networks_test_failed) {
         val result = api.test(account.id).unwrapRaw()
@@ -403,12 +429,18 @@ class NetworksViewModel @Inject constructor(
         }
     }
 
-    fun replaceKeys(account: NetworkAccount) =
+    /**
+     * Replace a hosted account's keys, behind a step-up whose proof the
+     * replacement spends, as the recovery key's is: it changes what the
+     * account is known by elsewhere.
+     */
+    fun replaceKeys(account: NetworkAccount) = stepUp.request { token ->
         change("keys", R.string.networks_keys_failed) {
-            api.replaceKeys(account.id).unwrapEmpty()
+            api.replaceKeys(account.id, token).unwrapEmpty()
             say(R.string.networks_keys_replaced)
             readKeys(account)
         }
+    }
 
     /**
      * A Bluesky recovery key, behind a step-up since it can take the account

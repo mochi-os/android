@@ -19,8 +19,12 @@ import org.junit.Assert.assertNotNull
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.mochios.android.auth.PasskeyManager
+import org.mochios.android.auth.SessionManager
 import org.mochios.android.i18n.AppContext
+import org.mochios.settings.api.AccountApi
 import org.mochios.settings.api.DomainsApi
+import org.mochios.settings.ui.login.SettingsStepUpClient
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
@@ -76,11 +80,16 @@ class TlsSwitchTest {
         }
     }
 
-    private fun api(): DomainsApi = Retrofit.Builder()
-        .baseUrl(server.url("/"))
-        .addConverterFactory(GsonConverterFactory.create())
-        .build()
-        .create(DomainsApi::class.java)
+    private val retrofit by lazy {
+        Retrofit.Builder()
+            .baseUrl(server.url("/"))
+            .addConverterFactory(GsonConverterFactory.create())
+            .build()
+    }
+
+    private fun api(): DomainsApi = retrofit.create(DomainsApi::class.java)
+
+    private fun stepUp() = SettingsStepUpClient(retrofit.create(AccountApi::class.java), PasskeyManager(context, SessionManager(context)))
 
     @Before
     fun begin() {
@@ -101,7 +110,7 @@ class TlsSwitchTest {
     }
 
     private fun model(): DomainsViewModel {
-        val made = DomainsViewModel(api())
+        val made = DomainsViewModel(api(), stepUp())
         until { !made.uiState.value.isLoading && made.uiState.value.domains.isNotEmpty() }
         return made
     }
