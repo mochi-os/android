@@ -147,6 +147,11 @@ class AppBootstrapViewModel internal constructor(
     // read; see [logout].
     private var leaving: CompletableDeferred<String?>? = null
 
+    // The session the identity stage was last entered for; see
+    // [abandonIdentity]. Set from the remint's thread too.
+    @Volatile
+    private var identifying: String? = null
+
     init {
         // The ViewModel survives Activity.recreate(), so logout's clearAll
         // would leave _stage at Ready. Re-evaluate when the session goes null:
@@ -263,6 +268,18 @@ class AppBootstrapViewModel internal constructor(
     /** The host is about to rebuild the Activity for a new locale (see [ReadyStage]). */
     fun localeApplied() {
         _stage.update { stage -> stage.localeApplied() }
+    }
+
+    /**
+     * "Use a different account" on the identity stage: the session the stage
+     * was entered for is signed out, and the stage follows the session
+     * ([init]). Only that session: another put in its place since is another
+     * account's, which keeps it, its row and its synced contacts and
+     * calendars, and whatever put it there takes it up and moves the stage on.
+     */
+    fun abandonIdentity() {
+        val session = identifying ?: return
+        viewModelScope.launch { sessionManager.clearIfHeld(session) }
     }
 
     /** User declined every offered account; show the login flow. */
@@ -485,6 +502,7 @@ class AppBootstrapViewModel internal constructor(
                 return
             }
             Startup.NeedsIdentity -> {
+                identifying = session
                 _stage.value = AuthStage.NeedsIdentity
                 return
             }
@@ -570,7 +588,9 @@ class AppBootstrapViewModel internal constructor(
      * Retry the app's token mint after a transport failure, backing off to once
      * a minute. A 401 clears [session], the session the start was for, which
      * flips the stage back to login, unless another has been put in its place
-     * since; a session with no identity yet goes to making one.
+     * since; a session with no identity yet goes to making one. A mint the
+     * session was replaced during ([AuthRepository.Replaced]) ends the retries:
+     * each would then be for the session in its place, whose own start mints.
      */
     private fun remintWhenReachable(app: String, session: String?) {
         remint?.cancel()
@@ -581,11 +601,13 @@ class AppBootstrapViewModel internal constructor(
                 val result = authRepository.fetchToken(app, fresh = true)
                 if (result.isSuccess) return@launch
                 val failure = result.exceptionOrNull()
+                if (failure is AuthRepository.Replaced) return@launch
                 if (failure is ApiException && failure.code == 401) {
                     sessionManager.clearIfHeld(session)
                     return@launch
                 }
                 if (identityRequired(failure)) {
+                    identifying = session
                     _stage.value = AuthStage.NeedsIdentity
                     return@launch
                 }

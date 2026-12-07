@@ -70,6 +70,14 @@ class AuthViewModel @Inject constructor(
 
     private var oauthProvider: String? = null
 
+    /**
+     * The session the identity step is shown for: the one the sign-in that
+     * led to it kept, read as it answered. Null when none was held then, or
+     * the one held named an account, as a session an account taken up does
+     * and a sign-in's does not; and once the flow restarts ([resetForLogin]).
+     */
+    private var identifying: String? = null
+
     init {
         viewModelScope.launch {
             sessionManager.serverUrl.collect { url ->
@@ -128,14 +136,18 @@ class AuthViewModel @Inject constructor(
     /**
      * Abandon the in-progress identity creation and drop the user back to the
      * email entry step, as the web's "Use a different account" link does. The
-     * account's session, saved when its code verified, is signed out with it:
+     * session the step was shown for ([identifying]) is signed out with it:
      * kept, the account the user turned away from would stay signed in on
-     * the phone. The server and its sign-in methods stay, so the email step
-     * can be shown at once.
+     * the phone. Only that session: another put in its place since is
+     * another account's, which keeps it, its row and its synced contacts and
+     * calendars, and whatever put it there takes it up. The email step comes
+     * back either way. The server and its sign-in methods stay, so it can be
+     * shown at once.
      */
     fun abandonIdentity() {
+        val session = identifying
         viewModelScope.launch {
-            sessionManager.clearAll()
+            if (session != null) sessionManager.clearIfHeld(session)
             resetForLogin()
         }
     }
@@ -150,6 +162,7 @@ class AuthViewModel @Inject constructor(
      * logout. Server config is deliberately kept.
      */
     fun resetForLogin() {
+        identifying = null
         _uiState.value = _uiState.value.copy(
             email = "",
             beginResult = null,
@@ -506,12 +519,16 @@ class AuthViewModel @Inject constructor(
         }
     }
 
-    private fun handleAuthResult(result: AuthResult) {
+    private suspend fun handleAuthResult(result: AuthResult) {
         when (result) {
             is AuthResult.Success -> {
                 _uiState.value = _uiState.value.copy(authComplete = true)
             }
             is AuthResult.NeedsIdentity -> {
+                // Read before the step opens, so a session put in place while
+                // it is open is never taken for the one it is shown for.
+                val occupant = sessionManager.occupant()
+                identifying = occupant.session?.takeIf { occupant.identity == null }
                 _uiState.value = _uiState.value.copy(
                     isLoading = false,
                     needsIdentity = true

@@ -89,6 +89,7 @@ class LoginTurnedOffTest {
                     "settings/-/user/account/totp" -> json("""{"enabled": false}""")
                     "settings/-/user/account/recovery" -> json("""{"count": 0}""")
                     "settings/-/user/account/oauth" -> json("""{"identities": []}""")
+                    "settings/-/user/account/code/verify" -> json("""{"token": "proof"}""")
                     "settings/-/user/account/methods/set" -> MockResponse().setResponseCode(400)
                         .setHeader("Content-Type", "application/json")
                         .setBody("""{"error": "You must keep at least one way to sign in"}""")
@@ -193,7 +194,10 @@ class LoginTurnedOffTest {
         val model = model()
         rule.setContent { LoginScreen(onBack = {}, viewModel = model) }
         model.setMethodState("email", "disabled")
-        model.stepUp.onVerified("proof")
+        // Proven through the client, which then knows the server that
+        // issued the proof, and the change is sent there.
+        val proof = runBlocking { model.stepUp.client.verifyEmail("123456") }.token!!
+        model.stepUp.onVerified(proof)
         // In a snackbar, which announces itself, not a line at the column's foot.
         val snackbar = hasText("You must keep at least one way to sign in") and
             hasAnyAncestor(SemanticsMatcher.keyIsDefined(SemanticsProperties.LiveRegion))

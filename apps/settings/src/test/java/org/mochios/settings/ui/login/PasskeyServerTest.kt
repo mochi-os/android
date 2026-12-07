@@ -80,7 +80,8 @@ private class Answering(private val asking: () -> Unit) : PasskeyManager.Prompts
  * server held when they were asked for; and post its finish to that server or
  * to none, carrying a step-up's proof only to the server that issued it. Here
  * another server is chosen as the options are asked for, as the passkey is,
- * or once the step-up is proven.
+ * or once the step-up is proven. Every other change a step-up gates sends its
+ * proof to the server that issued it or to none, too.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
@@ -112,6 +113,9 @@ class PasskeyServerTest {
     /** Each server's requests, as `here:path` or `there:path`. */
     private val requests = CopyOnWriteArrayList<String>()
 
+    /** Each server's POSTs, the changes among them, as [requests] names them. */
+    private val posts = CopyOnWriteArrayList<String>()
+
     private val refused = MochiError.Local(org.mochios.android.R.string.error_passkey_site)
 
     /** What a ceremony refused unsent, as another server was chosen, ends with. */
@@ -121,6 +125,7 @@ class PasskeyServerTest {
         override fun dispatch(request: RecordedRequest): MockResponse {
             val path = request.path.orEmpty().substringBefore("?").removePrefix("/")
             requests += "$name:$path"
+            if (request.method == "POST") posts += "$name:$path"
             return when (path) {
                 "settings/-/user/account/methods" -> json(
                     """{"methods": {
@@ -137,6 +142,14 @@ class PasskeyServerTest {
                 "settings/-/user/account/passkey/register/finish" -> json("""{"ok": true}""")
                 "settings/-/user/account/passkey/verify/finish" -> json("""{"token": "proof"}""")
                 "settings/-/user/account/code/verify" -> json("""{"token": "proof-$name"}""")
+                "settings/-/user/account/methods/set",
+                "settings/-/user/account/passkey/delete",
+                "settings/-/user/account/totp/disable",
+                "settings/-/user/account/oauth/unlink" -> json("""{"ok": true}""")
+                "settings/-/user/account/totp/setup" ->
+                    json("""{"secret": "S", "url": "otpauth://totp/x", "issuer": "Mochi", "domain": "$name"}""")
+                "settings/-/user/account/recovery/generate" -> json("""{"codes": ["one", "two"]}""")
+                "_/auth/oauth/google/begin" -> json("""{"url": "https://accounts.example/consent", "nonce": "n"}""")
                 else -> MockResponse().setResponseCode(404)
             }
         }
@@ -219,7 +232,8 @@ class PasskeyServerTest {
      * with an emailed code, as the dialog would: [proving] runs before the
      * code is sent, and [proven] once the proof is in, before it is used.
      */
-    private fun register(proving: () -> Unit = {}, proven: () -> Unit = {}): MochiError? {
+    /** The security screen's view model, once it has read the account. */
+    private fun model(): LoginViewModel {
         val retrofit = retrofit()
         val api = retrofit.create(AccountApi::class.java)
         val auth = AuthRepository(retrofit.create(AuthApi::class.java), retrofit.create(TokenApi::class.java), session)
@@ -231,6 +245,11 @@ class PasskeyServerTest {
         })[LoginViewModel::class.java]
         until { !model.uiState.value.isLoading && model.uiState.value.methods.isNotEmpty() }
         assertNull(model.uiState.value.error)
+        return model
+    }
+
+    private fun register(proving: () -> Unit = {}, proven: () -> Unit = {}): MochiError? {
+        val model = model()
         model.registerPasskey("Work key", "Passkey")
         proving()
         val proof = runBlocking { withTimeout(5_000) { model.stepUp.client.verifyEmail("123456") } }.token!!
@@ -315,5 +334,88 @@ class PasskeyServerTest {
         assertEquals("THE POINT: the other server is sent no finish", listOf("settings/-/user/account/passkey/register/begin"), ceremonies("there"))
         assertEquals("nor is the passkey asked for", 0, credentials.asked.get())
         assertEquals("refused unsent, and said so", changed, error)
+    }
+
+    /** A change a step-up gates: what it is, the path it posts the proof to, and how it is asked for. */
+    private class Gated(val name: String, val path: String, val ask: (LoginViewModel) -> Unit)
+
+    private val gated = listOf(
+        Gated("a method's state", "settings/-/user/account/methods/set") { model -> model.setMethodState("email", "required") },
+        Gated("a passkey deleted", "settings/-/user/account/passkey/delete") { model -> model.deletePasskey("k") },
+        Gated("an authenticator set up", "settings/-/user/account/totp/setup") { model -> model.beginTotpSetup() },
+        Gated("the authenticator turned off", "settings/-/user/account/totp/disable") { model -> model.disableTotp() },
+        Gated("recovery codes made", "settings/-/user/account/recovery/generate") { model -> model.generateRecovery() },
+        Gated("a sign-in linked", "_/auth/oauth/google/begin") { model -> model.linkOAuth("google") },
+        Gated("a sign-in unlinked", "settings/-/user/account/oauth/unlink") { model -> model.unlinkOAuth("google") },
+    )
+
+    /** What a gated change ended with once its proof was handed over: its error, and the changes each server was sent. */
+    private data class Sent(val error: MochiError?, val here: List<String>, val there: List<String>)
+
+    /** Keep [token] as the settings app's token, as a start on the server held mints it. */
+    private fun keep(token: String) = runBlocking { session.saveToken("settings", token) }
+
+    /**
+     * Asks for [change] on a fresh view model, on [here] with its settings
+     * token held, and proves the step-up with an emailed code there, as the
+     * dialog would; runs [proven] once the proof is in, and hands it over, or
+     * hands over [proof] in place of any step-up, a proof this client was
+     * never answered with.
+     */
+    private fun attempt(change: Gated, proven: () -> Unit = {}, proof: String? = null): Sent {
+        models.clear()
+        back()
+        keep("token-here")
+        val model = model()
+        change.ask(model)
+        assertTrue("${change.name}: a step-up is asked for", model.stepUp.visible.value)
+        val handed = proof ?: runBlocking { withTimeout(5_000) { model.stepUp.client.verifyEmail("123456") } }.token!!
+        proven()
+        val from = posts.size
+        model.stepUp.onVerified(handed)
+        // A change sent to either server ends the wait, so one sent where it
+        // should not be is told by the assertions, not by a timeout.
+        until { model.uiState.value.error != null || posts.drop(from).any { post -> post.endsWith(":${change.path}") } }
+        val sent = posts.drop(from)
+        return Sent(
+            model.uiState.value.error,
+            sent.filter { post -> post.startsWith("here:") }.map { post -> post.substringAfter(':') },
+            sent.filter { post -> post.startsWith("there:") }.map { post -> post.substringAfter(':') },
+        )
+    }
+
+    // CONTROL: nothing switches, and each change reaches the server that
+    // issued its proof.
+    @Test
+    fun `a change a step-up gates is sent to the server that issued the proof`() {
+        val sent = gated.associate { change -> change.name to attempt(change) }
+        assertEquals(gated.associate { change -> change.name to Sent(null, listOf(change.path), emptyList()) }, sent)
+    }
+
+    // Another server chosen once the step-up was proven, and the app's token
+    // minted there: each change went to it, with the first server's proof.
+    @Test
+    fun `a change a step-up gates sends no server another's proof`() {
+        val sent = gated.associate { change ->
+            change.name to attempt(change, proven = {
+                move()
+                keep("token-there")
+            })
+        }
+        assertEquals(
+            "THE POINT: neither server is sent the change, and the user is told the server changed",
+            gated.associate { change -> change.name to Sent(changed, emptyList(), emptyList()) },
+            sent,
+        )
+    }
+
+    @Test
+    fun `a change a step-up gates sends a proof whose issuer is not known nowhere`() {
+        val sent = gated.associate { change -> change.name to attempt(change, proof = "forged") }
+        assertEquals(
+            "THE POINT: neither server is sent the change, and the user is told the server changed",
+            gated.associate { change -> change.name to Sent(changed, emptyList(), emptyList()) },
+            sent,
+        )
     }
 }

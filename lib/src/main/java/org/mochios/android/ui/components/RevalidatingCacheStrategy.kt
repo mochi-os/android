@@ -8,11 +8,14 @@ package org.mochios.android.ui.components
 import coil3.ImageLoader
 import coil3.Uri
 import coil3.annotation.ExperimentalCoilApi
+import coil3.annotation.InternalCoilApi
 import coil3.decode.ImageSource
+import coil3.disk.DiskCache
 import coil3.fetch.FetchResult
 import coil3.fetch.Fetcher
 import coil3.fetch.SourceFetchResult
 import coil3.memory.MemoryCache
+import coil3.network.CacheNetworkResponse
 import coil3.network.CacheStrategy
 import coil3.network.ConcurrentRequestStrategy
 import coil3.network.HttpException
@@ -21,12 +24,14 @@ import coil3.network.NetworkFetcher
 import coil3.network.NetworkHeaders
 import coil3.network.NetworkRequest
 import coil3.network.NetworkResponse
+import coil3.network.NetworkResponseBody
 import coil3.network.okhttp.asNetworkClient
 import coil3.request.ImageResult
 import coil3.request.Options
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.ThreadContextElement
 import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
@@ -37,6 +42,7 @@ import okhttp3.Request
 import okhttp3.Response
 import okhttp3.ResponseBody.Companion.asResponseBody
 import okhttp3.ResponseBody.Companion.toResponseBody
+import okio.Buffer
 import okio.buffer
 import okio.sink
 import okio.source
@@ -107,7 +113,7 @@ private class Released(
             return result ?: throw IOException("The copy held is empty")
         }
         try {
-            return withContext(Entry(key, loader.memoryCache as? Latest)) { asked() ?: asked() } ?: throw IOException("The answer stored is empty")
+            return withContext(Entry(key, loader.memoryCache as? Latest, loader.diskCache)) { asked() ?: asked() } ?: throw IOException("The answer stored is empty")
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
@@ -188,9 +194,17 @@ internal val storing = Turns()
  * which [Storing], seeing only the request, takes its turn by: the request
  * names the address, under which an own copy is not filed. [memory] is the
  * loader's, whose images of the copy an answer supersedes ([Latest]); null
- * for a loader whose memory keeps no track of them.
+ * for a loader whose memory keeps no track of them. [disk] is the loader's,
+ * which holds the copy.
  */
-private class Entry(val name: String, val memory: Latest?) : AbstractCoroutineContextElement(Entry) {
+private class Entry(val name: String, val memory: Latest?, val disk: DiskCache?) : AbstractCoroutineContextElement(Entry) {
+    /**
+     * Whether the load's next request is the loader asking again for the
+     * whole image, as it does after a 304 it could not store ([Storing]).
+     */
+    @Volatile
+    var again = false
+
     companion object Key : CoroutineContext.Key<Entry>
 }
 
@@ -723,11 +737,20 @@ private class Unheld(private val network: NetworkClient) : NetworkClient {
  * bytes, one the loader could not store, or a web page. The lifetime an
  * answer gives its copy is kept in that turn too, once the answer is stored
  * ([Lifetime]).
+ *
+ * A 304 to an asking after the held copy that the loader could not store,
+ * for want of the copy's entry, leaves it nothing to draw: it asks again for
+ * the whole image at once, without the copy's validators, and would draw
+ * whatever it is answered, whatever its status ([again]).
  */
 private class Storing(private val network: NetworkClient) : NetworkClient {
     override suspend fun <T> executeRequest(request: NetworkRequest, block: suspend (NetworkResponse) -> T): T {
         val context = currentCoroutineContext()
         val entry = context[Entry]
+        if (entry != null && entry.again) {
+            entry.again = false
+            return again(request, entry, block)
+        }
         val key = entry?.name ?: request.url
         return network.executeRequest(request) { response ->
             storing.take(key) {
@@ -749,8 +772,67 @@ private class Storing(private val network: NetworkClient) : NetworkClient {
                         context[Load]?.stored(key, version)
                     }
                 }
+                // A 304 the loader made nothing of went unstored: it asks again.
+                if (result == null && response.code == NOT_MODIFIED && request.headers[REVALIDATION] != null) entry?.again = true
                 result
             }
+        }
+    }
+
+    /**
+     * The loader asking again for the whole image after a 304 it could not
+     * store: the server has said the copy held stands. An answer that is no
+     * image, as [StaleIfError] takes one, or none at all, is answered with
+     * the copy held, read from disk in the copy's turn as a 200 giving it, so
+     * the loader draws that rather than failing; a failing server's stand-in
+     * covers only the asking after the copy. A refusal fails the load as one,
+     * numbered as [executeRequest] numbers it, and an image is drawn as it
+     * came. The loader stores none of them, so the copy keeps its lifetime
+     * and its number, and stays due. The answer is read whole before the turn
+     * is taken, so a load reading the held copy does not wait on its bytes.
+     */
+    private suspend fun <T> again(request: NetworkRequest, entry: Entry, block: suspend (NetworkResponse) -> T): T {
+        val key = entry.name
+        val (response, length) = try {
+            network.executeRequest(request) { response ->
+                val bytes = Buffer()
+                response.body?.writeTo(bytes)
+                response.copy(body = NetworkResponseBody(bytes)) to bytes.size
+            }
+        } catch (e: IOException) {
+            // One the caller gave up on is not answered.
+            currentCoroutineContext().ensureActive()
+            return storing.take(key) { block(held(entry) ?: throw e) }
+        }
+        return storing.take(key) {
+            if (response.code in REFUSALS) {
+                supersede(entry, key)
+                throw HttpException(response)
+            }
+            block(if (image(response.code, response.headers["Content-Type"], length)) response else held(entry) ?: response)
+        }
+    }
+
+    /**
+     * The copy held under [entry]'s key, read whole, as a 200 giving it; null
+     * if none is held, it is no image, or it cannot be read.
+     */
+    @OptIn(InternalCoilApi::class)
+    private fun held(entry: Entry): NetworkResponse? {
+        val cache = entry.disk ?: return null
+        return try {
+            cache.openSnapshot(entry.name)?.use { snapshot ->
+                val described = cache.fileSystem.read(snapshot.metadata) { CacheNetworkResponse.readFrom(this) }
+                val bytes = Buffer()
+                cache.fileSystem.read(snapshot.data) { readAll(bytes) }
+                if (!image(described.code, described.headers["Content-Type"], bytes.size)) return null
+                NetworkResponse(headers = described.headers, body = NetworkResponseBody(bytes))
+            }
+        } catch (_: IOException) {
+            null
+        } catch (_: IllegalArgumentException) {
+            // A description cut short or garbled.
+            null
         }
     }
 
@@ -798,7 +880,8 @@ private class Storing(private val network: NetworkClient) : NetworkClient {
  * them ([Storing]). One of up to [LIMIT] bytes, an avatar's worth, is read
  * into memory, a larger one into a file, so no answer is held in memory whole
  * however large a server makes it. The mark is taken off before the request
- * leaves.
+ * leaves. The loader asking again for the whole image after a 304 it could
+ * not store carries no mark: [Storing] covers that.
  */
 class StaleIfError(private val now: () -> Long = System::currentTimeMillis) : Interceptor {
     override fun intercept(chain: Interceptor.Chain): Response {
@@ -816,7 +899,7 @@ class StaleIfError(private val now: () -> Long = System::currentTimeMillis) : In
         // Read whole, a 2xx's length is exact: one with no bytes, stored
         // over the copy, would leave it empty, to be removed and asked for
         // whole of a server that has just answered with nothing.
-        if (response.code in 200..299 && !page(response.header("Content-Type")) && response.body.contentLength() != 0L) return response
+        if (image(response.code, response.header("Content-Type"), response.body.contentLength())) return response
         if (response.code == NOT_MODIFIED || response.code in REFUSALS) return response
         response.close()
         return held(request)
@@ -869,3 +952,11 @@ class StaleIfError(private val now: () -> Long = System::currentTimeMillis) : In
  * answers with it.
  */
 private fun page(type: String?): Boolean = type?.trim()?.startsWith("text/html", ignoreCase = true) == true
+
+/**
+ * Whether an answer of [code], typed [type] and [length] bytes long (-1 for
+ * a length not known), can be an image: a 2xx with bytes that is no web page.
+ * Any other but a refusal is a failure the copy held covers ([StaleIfError],
+ * [Storing]).
+ */
+private fun image(code: Int, type: String?, length: Long): Boolean = code in 200..299 && !page(type) && length != 0L

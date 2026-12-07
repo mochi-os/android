@@ -168,13 +168,17 @@ interface AccountApi {
     @GET("settings/-/user/account/methods")
     suspend fun getMethods(): Response<MethodsResponse>
 
-    /** Set one method's state. Gated on step-up re-authentication. */
+    /**
+     * Set one method's state. Gated on step-up re-authentication: sent to
+     * [pinned]'s server, the one that issued the proof, or to none.
+     */
     @FormUrlEncoded
     @POST("settings/-/user/account/methods/set")
     suspend fun configureMethod(
         @Field("token") token: String,
         @Field("method") method: String,
         @Field("state") state: String,
+        @Tag pinned: Pinned,
     ): Response<OkResponse>
 
     // Passkeys
@@ -205,22 +209,29 @@ interface AccountApi {
         @Field("name") name: String,
     ): Response<OkResponse>
 
-    /** Delete a passkey. Gated on step-up re-authentication. */
+    /**
+     * Delete a passkey. Gated on step-up re-authentication: sent to
+     * [pinned]'s server, the one that issued the proof, or to none.
+     */
     @FormUrlEncoded
     @POST("settings/-/user/account/passkey/delete")
     suspend fun deletePasskey(
         @Field("token") token: String,
         @Field("id") id: String,
+        @Tag pinned: Pinned,
     ): Response<OkResponse>
 
     // TOTP
     @GET("settings/-/user/account/totp")
     suspend fun getTotp(): Response<TotpStatus>
 
-    /** Begin authenticator enrolment. Gated on step-up re-authentication. */
+    /**
+     * Begin authenticator enrolment. Gated on step-up re-authentication:
+     * sent to [pinned]'s server, the one that issued the proof, or to none.
+     */
     @FormUrlEncoded
     @POST("settings/-/user/account/totp/setup")
-    suspend fun setupTotp(@Field("token") token: String): Response<TotpSetupResponse>
+    suspend fun setupTotp(@Field("token") token: String, @Tag pinned: Pinned): Response<TotpSetupResponse>
 
     /** Confirm enrolment (returns ok) or re-verify as a step-up factor
      *  (returns token/remaining). */
@@ -228,28 +239,40 @@ interface AccountApi {
     @POST("settings/-/user/account/totp/verify")
     suspend fun verifyTotp(@Field("code") code: String): Response<StepUpResponse>
 
+    /**
+     * Turn the authenticator off. Gated on step-up re-authentication: sent
+     * to [pinned]'s server, the one that issued the proof, or to none.
+     */
     @FormUrlEncoded
     @POST("settings/-/user/account/totp/disable")
-    suspend fun disableTotp(@Field("token") token: String): Response<OkResponse>
+    suspend fun disableTotp(@Field("token") token: String, @Tag pinned: Pinned): Response<OkResponse>
 
     // Recovery codes
     @GET("settings/-/user/account/recovery")
     suspend fun recoveryCount(): Response<RecoveryCountResponse>
 
+    /**
+     * Make a new set of recovery codes. Gated on step-up re-authentication:
+     * sent to [pinned]'s server, the one that issued the proof, or to none.
+     */
     @FormUrlEncoded
     @POST("settings/-/user/account/recovery/generate")
-    suspend fun generateRecovery(@Field("token") token: String): Response<RecoveryGenerateResponse>
+    suspend fun generateRecovery(@Field("token") token: String, @Tag pinned: Pinned): Response<RecoveryGenerateResponse>
 
     // OAuth identities
     @GET("settings/-/user/account/oauth")
     suspend fun listOAuth(): Response<OAuthIdentitiesResponse>
 
-    /** Unlink an OAuth provider. Gated on step-up re-authentication. */
+    /**
+     * Unlink an OAuth provider. Gated on step-up re-authentication: sent to
+     * [pinned]'s server, the one that issued the proof, or to none.
+     */
     @FormUrlEncoded
     @POST("settings/-/user/account/oauth/unlink")
     suspend fun unlinkOAuth(
         @Field("token") token: String,
         @Field("provider") provider: String,
+        @Tag pinned: Pinned,
     ): Response<OkResponse>
 
     /** Close the user's own account (soft delete + grace period). Gated on

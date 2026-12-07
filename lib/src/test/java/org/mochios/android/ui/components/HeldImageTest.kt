@@ -312,6 +312,40 @@ class HeldImageTest {
         assertEquals("first", drawn(result))
     }
 
+    /**
+     * An image drawn without a held load, its copy past its lifetime and held
+     * open by another view as its server says it stands, so the 304 is not
+     * stored: what the load gives once the loader's asking again for the
+     * whole image is answered with [again].
+     */
+    private fun unstored(again: MockResponse): ImageResult {
+        seed()
+        offset = 400_000
+        answers += MockResponse().setResponseCode(304).addHeader("ETag", "\"a\"")
+        answers += again
+        val held = loader.diskCache!!.openSnapshot(address)!!
+        return try {
+            bounded { loader.execute(ImageRequest.Builder(context).data(address).build()) }
+        } finally {
+            held.close()
+        }
+    }
+
+    // A friend's server that went offline as it was asked.
+    @Test
+    fun `an image not drawn held shows its copy when the asking again after an unstored 304 fails`() {
+        val result = unstored(MockResponse().setResponseCode(502))
+        assertEquals("THE POINT: the copy held, not an error", "first", drawn(result))
+        assertEquals("asked again without the copy's validator", listOf("-", "\"a\"", "-"), seen.toList())
+    }
+
+    // The person removed their avatar as its server was asked.
+    @Test
+    fun `an image not drawn held is refused when the asking again after an unstored 304 is refused`() {
+        val result = unstored(MockResponse().setResponseCode(404))
+        assertTrue("THE POINT", result is ErrorResult && RevalidatingCacheStrategy.refusal(result.throwable))
+    }
+
     // The connection dropped as a new image came: it says nothing of the
     // image held.
     @Test

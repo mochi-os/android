@@ -639,6 +639,65 @@ class RevalidatingCacheStrategyTest {
         assertTrue("THE POINT: the copy held is due still", RevalidatingCacheStrategy.overdue(key))
     }
 
+    /** [path]'s image held, as answered on the frozen clock at 0; the number of the answer noted for it. */
+    private fun seeded(path: String): Long {
+        clock = 0
+        answers += answer("first", "\"a\"")
+        assertEquals("first", bounded { load(path, through = frozen) })
+        return Load().apply { read(address(path)) }.version!!.number
+    }
+
+    /**
+     * A load of [path], its copy past its lifetime and held open as its
+     * server says it stands, so the 304 is not stored, the loader's asking
+     * again for the whole image answered with [again]: what it drew, or why
+     * it failed.
+     */
+    private fun unstored(path: String, again: MockResponse): Result<String> {
+        clock = 400_000
+        answers += MockResponse().setResponseCode(304).addHeader("ETag", "\"a\"")
+        answers += again
+        val held = loader.diskCache!!.openSnapshot(address(path))!!
+        return try {
+            runCatching { bounded { load(path, through = frozen) } }
+        } finally {
+            held.close()
+        }
+    }
+
+    // As above, the server failing the asking again: the loader checks no
+    // status of what it is answered then, and a friend's server that has
+    // gone offline answers its avatar 502 through ours.
+    @Test
+    fun `a failing answer to the asking again after a 304 the disk cannot take draws the copy held`() {
+        val failures = listOf(
+            "/people/again-failed/-/avatar" to MockResponse().setResponseCode(502),
+            "/people/again-dropped/-/avatar" to MockResponse().setSocketPolicy(SocketPolicy.DISCONNECT_AFTER_REQUEST),
+            "/people/again-page/-/avatar" to MockResponse().setBody("<html>Sign in</html>").addHeader("Content-Type", "text/html"),
+            "/people/again-empty/-/avatar" to answer("", "\"b\""),
+        )
+        for ((path, failure) in failures) {
+            val key = address(path)
+            val number = seeded(path)
+            val drawn = unstored(path, failure)
+            assertEquals("THE POINT: $path draws the copy held", "first", drawn.getOrNull())
+            assertEquals("asked again without the copy's validator", listOf("$path -", "$path \"a\"", "$path -"), seen.takeLast(3))
+            assertTrue("$path: the copy held is due still", RevalidatingCacheStrategy.overdue(key))
+            assertEquals("$path: and no answer is noted for it", number, Load().apply { read(key) }.version!!.number)
+        }
+    }
+
+    // The person removed their avatar as its copy was held open.
+    @Test
+    fun `a refusal of the asking again after a 304 the disk cannot take fails the load as one`() {
+        val path = "/people/again-refused/-/avatar"
+        val key = address(path)
+        val number = seeded(path)
+        val asked = unstored(path, MockResponse().setResponseCode(404))
+        assertTrue("THE POINT: refused", RevalidatingCacheStrategy.refusal(asked.exceptionOrNull()))
+        assertTrue("noted, so no image read before it stands", Load().apply { read(key) }.version!!.number > number)
+    }
+
     @Test
     fun `a copy with no lifetime never falls due`() {
         answers += answer("bytes", "\"x\"", control = null)

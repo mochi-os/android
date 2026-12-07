@@ -10,6 +10,7 @@ import android.os.Looper
 import androidx.lifecycle.viewModelScope
 import com.google.gson.Gson
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import okhttp3.OkHttpClient
 import okhttp3.mockwebserver.Dispatcher
@@ -18,6 +19,8 @@ import okhttp3.mockwebserver.MockWebServer
 import okhttp3.mockwebserver.RecordedRequest
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -119,14 +122,26 @@ class BootstrapStagesTest {
         server.shutdown()
     }
 
-    private fun until(done: () -> Boolean) {
-        val deadline = System.currentTimeMillis() + 5_000
+    private fun until(seconds: Int = 5, done: () -> Boolean) {
+        val deadline = System.currentTimeMillis() + seconds * 1_000L
         while (!done()) {
             shadowOf(Looper.getMainLooper()).idleFor(50, TimeUnit.MILLISECONDS)
             check(System.currentTimeMillis() < deadline) { "timed out at ${model.stage.value}" }
             Thread.sleep(10)
         }
     }
+
+    /** Let what is queued run until [done], or [seconds] have passed. */
+    private fun idle(seconds: Int = 5, done: () -> Boolean) {
+        val deadline = System.currentTimeMillis() + seconds * 1_000L
+        while (!done() && System.currentTimeMillis() < deadline) {
+            shadowOf(Looper.getMainLooper()).idleFor(50, TimeUnit.MILLISECONDS)
+            Thread.sleep(10)
+        }
+    }
+
+    /** The session held. */
+    private fun held(): String? = runBlocking { session.currentToken.first() }
 
     @Test
     fun `a session with no identity goes to making one, not into the app`() {
@@ -143,6 +158,56 @@ class BootstrapStagesTest {
         until { model.stage.value is AuthStage.NeedsIdentity }
         runBlocking { session.clearAll() }
         until { model.stage.value is AuthStage.NeedsLogin }
+    }
+
+    @Test
+    fun `abandoning the identity signs out the session it was entered for`() {
+        identity = "null"
+        model.start("feeds")
+        until { model.stage.value is AuthStage.NeedsIdentity }
+        model.abandonIdentity()
+        idle { model.stage.value is AuthStage.NeedsLogin }
+        assertNull("THE POINT: signed out", held())
+        assertEquals("the stage follows the session", AuthStage.NeedsLogin(), model.stage.value)
+    }
+
+    // Another account taken up while the identity stage was up was signed
+    // out in the half-made account's place: its session, and its row with
+    // its synced contacts and calendars.
+    @Test
+    fun `abandoning the identity after another account is taken up leaves that account signed in`() {
+        identity = "null"
+        model.start("feeds")
+        until { model.stage.value is AuthStage.NeedsIdentity }
+        val base = server.url("/").toString().trimEnd('/')
+        MochiAccount.upsert(context, "B", "B", "", base, null, "sb")
+        runBlocking { assertTrue(session.saveSession("sb", "B", base)) }
+        model.abandonIdentity()
+        idle(2) { held() != "sb" && MochiAccount.byIdentity(context, "B") == null }
+        assertEquals("THE POINT: B's session stays", "sb", held())
+        assertNotNull("THE POINT: and its account", MochiAccount.byIdentity(context, "B"))
+    }
+
+    // The identity stage entered by the retry of a mint that could not reach
+    // the server, rather than by the start itself.
+    @Test
+    fun `abandoning the identity a remint found missing signs its session out`() {
+        val refusing = AtomicBoolean(false)
+        server.dispatcher = object : Dispatcher() {
+            override fun dispatch(request: RecordedRequest): MockResponse = when {
+                request.path == "/_/token" && refusing.get() ->
+                    MockResponse().setResponseCode(403).setBody("""{"error": "identity_required"}""")
+                else -> MockResponse().setResponseCode(500).setBody("""{"error": "down"}""")
+            }
+        }
+        model.start("feeds")
+        until { model.stage.value is AuthStage.Ready }
+        refusing.set(true)
+        // Retried five seconds on.
+        until(15) { model.stage.value is AuthStage.NeedsIdentity }
+        model.abandonIdentity()
+        idle { held() == null }
+        assertNull("THE POINT: signed out", held())
     }
 
     @Test

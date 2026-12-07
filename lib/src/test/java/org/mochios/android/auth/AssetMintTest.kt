@@ -7,9 +7,12 @@ package org.mochios.android.auth
 
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
 import okhttp3.OkHttpClient
 import okhttp3.mockwebserver.Dispatcher
 import okhttp3.mockwebserver.MockResponse
@@ -23,14 +26,18 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.mochios.android.api.ApiException
 import org.mochios.android.i18n.FakeKeystore
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
+import java.io.IOException
 import java.util.Base64
 import java.util.concurrent.ConcurrentLinkedQueue
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicReference
 import kotlin.coroutines.CoroutineContext
 
@@ -372,5 +379,63 @@ class AssetMintTest {
         runBlocking { session.clearAll() }
         assertNull(runBlocking { auth.asset("feeds") })
         assertEquals(0, server.requestCount)
+    }
+
+    // Handed back as a failure, a mint whose caller was cancelled read as a
+    // server not reached, and the caller went on as though it had not been
+    // cancelled: a start to its cached token and a retry, push to the
+    // transport it last held.
+    @Test
+    fun `a mint whose caller is cancelled ends in the cancellation, not in a failure handed back`() {
+        val asked = CountDownLatch(1)
+        val answer = CountDownLatch(1)
+        server.dispatcher = object : Dispatcher() {
+            override fun dispatch(request: RecordedRequest): MockResponse {
+                asked.countDown()
+                answer.await(5, TimeUnit.SECONDS)
+                return MockResponse().setBody("""{"token": "${jwt(365L * 86400, "app")}"}""")
+            }
+        }
+        try {
+            val handed = AtomicReference<Result<String>>()
+            val minting = CoroutineScope(Dispatchers.IO).launch { handed.set(auth.fetchToken("feeds", fresh = true)) }
+            check(asked.await(5, TimeUnit.SECONDS)) { "the mint was never asked" }
+            runBlocking { withTimeout(5_000) { minting.cancelAndJoin() } }
+            assertNull("THE POINT: nothing handed back", handed.get())
+        } finally {
+            answer.countDown()
+        }
+    }
+
+    /** How [mint] ended: a token, a failure handed back by its kind, or thrown. */
+    private fun ended(mint: suspend () -> Result<String>): String =
+        try {
+            when (runBlocking { mint() }.exceptionOrNull()) {
+                null -> "a token"
+                is ApiException -> "a refusal handed back"
+                is IOException -> "a server not reached handed back"
+                else -> "another failure handed back"
+            }
+        } catch (_: Exception) {
+            "thrown"
+        }
+
+    // CONTROL: a mint that fails otherwise is handed back as a failure, as
+    // its callers go on without the token.
+    @Test
+    fun `a mint that fails is handed back as a failure`() {
+        server.enqueue(MockResponse().setResponseCode(500).setBody("""{"error": "x"}"""))
+        val closed = MockWebServer().apply { start() }
+        val nowhere = closed.url("/")
+        closed.shutdown()
+        val retrofit = Retrofit.Builder()
+            .baseUrl(nowhere)
+            .addConverterFactory(GsonConverterFactory.create())
+            .build()
+        val unreached = AuthRepository(retrofit.create(AuthApi::class.java), retrofit.create(TokenApi::class.java), session)
+        assertEquals(
+            listOf("a refusal handed back", "a server not reached handed back"),
+            listOf(ended { auth.fetchToken("feeds", fresh = true) }, ended { unreached.fetchToken("feeds", fresh = true) }),
+        )
     }
 }

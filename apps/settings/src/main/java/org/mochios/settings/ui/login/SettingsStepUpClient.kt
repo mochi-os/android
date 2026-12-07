@@ -53,9 +53,11 @@ class SettingsStepUpClient @Inject constructor(
     /**
      * The origin of the server that issued [token], as the step-up answer
      * carrying it names it ([originOf]), or null for a proof this client was
-     * not answered with. A proof is that server's alone: a change that
-     * finishes on one server ([LoginViewModel.registerPasskey]) sends it
-     * there only when it is that server's own.
+     * not answered with. A proof is that server's alone: a change carrying
+     * it is held to that server ([Pinned]) and refused unsent once another
+     * is chosen, and one that finishes on the server that began it
+     * ([LoginViewModel.registerPasskey]) sends it there only when it is that
+     * server's own.
      */
     fun issuer(token: String): String? = proof?.takeIf { held -> held.token == token }?.origin
 

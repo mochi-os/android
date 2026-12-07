@@ -192,9 +192,9 @@ class AccountSwitchTest {
         }
     }
 
-    /** Let what is queued run until [done], or five seconds have passed. */
-    private fun idle(done: () -> Boolean) {
-        val deadline = System.currentTimeMillis() + 5_000
+    /** Let what is queued run until [done], or [seconds] have passed. */
+    private fun idle(seconds: Int = 5, done: () -> Boolean) {
+        val deadline = System.currentTimeMillis() + seconds * 1_000L
         while (!done() && System.currentTimeMillis() < deadline) {
             shadowOf(Looper.getMainLooper()).idleFor(50, TimeUnit.MILLISECONDS)
             Thread.sleep(10)
@@ -550,6 +550,37 @@ class AccountSwitchTest {
         until(15) { mints.get() >= 2 }
         settle()
         assertEquals("THE POINT", "sb", runBlocking { session.currentToken.first() })
+    }
+
+    // A remint whose mint the session was replaced during went on retrying,
+    // each mint then for the session in its place, whose own start mints.
+    @Test
+    fun `a remint whose session is replaced as it mints mints no more`() {
+        val mints = AtomicInteger()
+        // The app's own mints; the preferences' warm-up mints its own token.
+        minting = { request ->
+            when {
+                !request.body.readUtf8().contains("\"feeds\"") -> MockResponse().setBody("""{"token": "t"}""")
+                else -> when (mints.incrementAndGet()) {
+                    1 -> MockResponse().setResponseCode(500).setBody("""{"error": "unreachable"}""")
+                    2 -> {
+                        // B is taken up as the retry's mint is answered.
+                        runBlocking { session.saveSession("sb", "B", base) }
+                        MockResponse().setBody("""{"token": "t"}""")
+                    }
+                    else -> MockResponse().setBody("""{"token": "t"}""")
+                }
+            }
+        }
+        model.start("feeds")
+        until { ready(1) }
+        // Retried five seconds on.
+        until(15) { mints.get() >= 2 }
+        // Were it retried again, it would be ten seconds on.
+        idle(13) { mints.get() > 2 }
+        assertEquals("THE POINT: no mint after the one replaced", 2, mints.get())
+        assertEquals("sb", runBlocking { session.currentToken.first() })
+        assertNull("the retry's token was refused as the session's replacement's", runBlocking { session.getToken("feeds") })
     }
 
     /**

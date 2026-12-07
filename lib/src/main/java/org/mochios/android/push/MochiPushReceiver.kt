@@ -68,59 +68,87 @@ class MochiPushReceiver : MessagingReceiver() {
         val pendingResult = goAsync()
         CoroutineScope(Dispatchers.IO).launch {
             try {
-                val deps = deps(context)
-                val server = deps.sessionManager().getServerUrlBlocking()
-                // When the distributor's endpoint is on our own Mochi server,
-                // send the path-only form so the server can take its in-process
-                // WebSocket fast-path instead of POSTing RFC 8030 back to itself
-                // (which would hit the still-stubbed inbound endpoint and 501).
-                val endpointToSend = collapseLocalEndpoint(endpoint.url, server)
-                // Which server the user is on stays out of a release log.
-                Log.i(TAG, "register: local=${endpointToSend != endpoint.url}")
-                if (BuildConfig.DEBUG) {
-                    Log.d(TAG, "register: endpoint host=${endpointHost(endpoint.url)} server=$server")
-                }
-                // The distributor re-announces the endpoint on every register
-                // call, and PushTransport registers on every resume; post it only
-                // when the server has not already accepted or refused it for
-                // the account signed in, which the token below is minted for.
-                val identity = deps.sessionManager().getBoundIdentity().orEmpty()
-                val credential = RegistrationMemo.fingerprint(identity, endpointToSend, keys.auth, keys.pubKey)
-                val store = RegistrationStore(context)
-                val now = System.currentTimeMillis()
-                val verdict = RegistrationMemo.judge(
-                    now, server, PushTransport.TRANSPORT_UNIFIEDPUSH, credential, store.last(), store.refusal()
-                )
-                if (verdict != RegistrationMemo.Verdict.REGISTER) {
-                    Log.i(TAG, "register: endpoint already ${verdict.name.lowercase()}; not re-posting")
-                    return@launch
-                }
-                val answer = postPushRegister(
-                    deps.okHttpClient(),
-                    deps.authRepository(),
-                    server = server,
-                    label = DeviceName.resolve(context),
-                    auth = keys.auth,
-                    p256dh = keys.pubKey,
-                    endpoint = endpointToSend,
-                    device = deps.deviceStore().id(),
-                )
-                val registration = Registration(server, PushTransport.TRANSPORT_UNIFIEDPUSH, credential, now)
-                when {
-                    answer == null -> {}
-                    answer.accepted -> {
-                        store.success(registration)
-                        if (answer.account != null) deps.pushAccountStore().store(instance, answer.account)
-                    }
-                    answer.refused -> {
-                        store.refuse(registration)
-                        Log.w(TAG, "/notifications/-/push/register refused ${answer.code}; not retrying for a day")
-                    }
-                }
+                register(context, deps(context), instance, endpoint.url, keys.auth, keys.pubKey)
             } catch (e: Exception) {
                 Log.w(TAG, "Failed to register endpoint with Mochi server: ${e.message}")
             } finally {
                 pendingResult.finish()
+            }
+        }
+    }
+
+    /**
+     * Register [url], the endpoint the distributor announced for [instance],
+     * with its Web Push keys [auth] and [p256dh], on the server held, for the
+     * account bound: posted with that account's token, and the push account
+     * the server answers kept under it.
+     *
+     * An endpoint announced for any other account is not posted, and nothing
+     * is kept: the account switched away from stays registered with the
+     * distributor, and a re-announcement of its endpoint, posted with the
+     * bound account's token, would register it to that account and keep that
+     * account's push account under the other's instance, which the other's
+     * sign-out then removes. The other registers again when it is next bound
+     * ([PushTransport]).
+     */
+    internal suspend fun register(
+        context: Context,
+        deps: PushEntryPoint,
+        instance: String,
+        url: String,
+        auth: String,
+        p256dh: String,
+    ) {
+        val identity = deps.sessionManager().getBoundIdentity().orEmpty()
+        if (identity.isBlank() || instance != identity) {
+            Log.i(TAG, "register: endpoint announced for an account not bound; not posting")
+            return
+        }
+        val server = deps.sessionManager().getServerUrlBlocking()
+        // When the distributor's endpoint is on our own Mochi server,
+        // send the path-only form so the server can take its in-process
+        // WebSocket fast-path instead of POSTing RFC 8030 back to itself
+        // (which would hit the still-stubbed inbound endpoint and 501).
+        val endpointToSend = collapseLocalEndpoint(url, server)
+        // Which server the user is on stays out of a release log.
+        Log.i(TAG, "register: local=${endpointToSend != url}")
+        if (BuildConfig.DEBUG) {
+            Log.d(TAG, "register: endpoint host=${endpointHost(url)} server=$server")
+        }
+        // The distributor re-announces the endpoint on every register
+        // call, and PushTransport registers on every resume; post it only
+        // when the server has not already accepted or refused it for
+        // the account signed in, which the token below is minted for.
+        val credential = RegistrationMemo.fingerprint(identity, endpointToSend, auth, p256dh)
+        val store = RegistrationStore(context)
+        val now = System.currentTimeMillis()
+        val verdict = RegistrationMemo.judge(
+            now, server, PushTransport.TRANSPORT_UNIFIEDPUSH, credential, store.last(), store.refusal()
+        )
+        if (verdict != RegistrationMemo.Verdict.REGISTER) {
+            Log.i(TAG, "register: endpoint already ${verdict.name.lowercase()}; not re-posting")
+            return
+        }
+        val answer = postPushRegister(
+            deps.okHttpClient(),
+            deps.authRepository(),
+            server = server,
+            label = DeviceName.resolve(context),
+            auth = auth,
+            p256dh = p256dh,
+            endpoint = endpointToSend,
+            device = deps.deviceStore().id(),
+        )
+        val registration = Registration(server, PushTransport.TRANSPORT_UNIFIEDPUSH, credential, now)
+        when {
+            answer == null -> {}
+            answer.accepted -> {
+                store.success(registration)
+                if (answer.account != null) deps.pushAccountStore().store(instance, answer.account)
+            }
+            answer.refused -> {
+                store.refuse(registration)
+                Log.w(TAG, "/notifications/-/push/register refused ${answer.code}; not retrying for a day")
             }
         }
     }

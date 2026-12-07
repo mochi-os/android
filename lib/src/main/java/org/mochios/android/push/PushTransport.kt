@@ -9,6 +9,7 @@ import android.content.Context
 import android.os.SystemClock
 import android.util.Log
 import dagger.hilt.android.EntryPointAccessors
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
@@ -103,6 +104,11 @@ object PushTransport {
             .authRepository()
         val setup = try {
             fetchSetup(authRepository, client, server)
+        } catch (e: CancellationException) {
+            // A configure cancelled as its token is minted ends there: taken
+            // as a server not reached, it would go on to start the cached
+            // transport.
+            throw e
         } catch (e: Exception) {
             Log.w(TAG, "fetchSetup failed: ${e.javaClass.simpleName}: ${e.message}", e)
             null

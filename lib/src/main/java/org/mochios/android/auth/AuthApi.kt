@@ -179,11 +179,16 @@ interface AuthApi {
         @Body body: OAuthBeginRequest
     ): Response<OAuthBeginResponse>
 
+    /**
+     * A link's begin, carrying a step-up proof: sent to [pinned]'s server,
+     * the one that issued the proof, or to none.
+     */
     @POST("_/auth/oauth/{provider}/begin")
     suspend fun oauthBeginAuthorised(
         @retrofit2.http.Path("provider") provider: String,
         @retrofit2.http.Header("Authorization") authorization: String,
-        @Body body: OAuthBeginRequest
+        @Body body: OAuthBeginRequest,
+        @Tag pinned: Pinned,
     ): Response<OAuthBeginResponse>
 
     @POST("_/auth/oauth/exchange")

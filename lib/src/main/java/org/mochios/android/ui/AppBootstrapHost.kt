@@ -102,7 +102,10 @@ fun AppBootstrapHost(
             }
         }
 
-        is AuthStage.NeedsIdentity -> IdentityStage(onCreated = viewModel::onAuthSuccess)
+        is AuthStage.NeedsIdentity -> IdentityStage(
+            onCreated = viewModel::onAuthSuccess,
+            onAbandon = viewModel::abandonIdentity,
+        )
 
         is AuthStage.NeedsReactivation -> ReactivationScreen(
             purge = s.purge,
@@ -160,10 +163,12 @@ private fun Loading() {
 /**
  * Identity creation for an account signed in without one, as the sign-in
  * flow's own step shows it. [onCreated] runs once the identity is made;
- * abandoning it signs the account out, and the stage follows the session.
+ * [onAbandon] signs out the session the stage was entered for
+ * ([AppBootstrapViewModel.abandonIdentity]), and the stage follows the
+ * session. The sign-in flow's form starts afresh either way.
  */
 @Composable
-private fun IdentityStage(onCreated: () -> Unit) {
+private fun IdentityStage(onCreated: () -> Unit, onAbandon: () -> Unit) {
     val viewModel: AuthViewModel = hiltViewModel()
     val state by viewModel.uiState.collectAsState()
     LaunchedEffect(state.authComplete) {
@@ -177,7 +182,10 @@ private fun IdentityStage(onCreated: () -> Unit) {
         onUpdateName = viewModel::updateIdentityName,
         onUpdatePrivacy = viewModel::updateIdentityPrivacy,
         onCreate = viewModel::createIdentity,
-        onAbandon = viewModel::abandonIdentity,
+        onAbandon = {
+            onAbandon()
+            viewModel.resetForLogin()
+        },
     )
 }
 

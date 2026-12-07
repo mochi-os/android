@@ -159,6 +159,15 @@ class LoginViewModel @Inject constructor(
 
     private fun requestStepUp(run: suspend (String) -> Unit) = stepUp.request(run = run)
 
+    /**
+     * What holds a request carrying the step-up proof [token] to the server
+     * that issued it ([SettingsStepUpClient.issuer]): the proof is that
+     * server's alone, so once another is chosen the request is refused
+     * unsent ([Pinned.Refused]), as it is at once for a proof whose issuer
+     * is not known.
+     */
+    private fun pin(token: String): Pinned = Pinned(stepUpClient.issuer(token) ?: throw Pinned.Refused())
+
     /** Whether the server administrator has turned [method] off: the server
      *  refuses to enrol it then, so no step-up is spent on asking. */
     private fun turnedOff(method: String): Boolean =
@@ -167,9 +176,10 @@ class LoginViewModel @Inject constructor(
     // ---------- Login methods (tri-state) ----------
 
     fun setMethodState(method: String, state: String) = requestStepUp { token ->
+        val pinned = pin(token)
         _uiState.value = _uiState.value.copy(methodBusy = true)
         try {
-            api.configureMethod(token, method, state).unwrapRaw()
+            api.configureMethod(token, method, state, pinned).unwrapRaw()
             refresh()
         } finally {
             _uiState.value = _uiState.value.copy(methodBusy = false)
@@ -211,7 +221,7 @@ class LoginViewModel @Inject constructor(
     }
 
     fun deletePasskey(id: String) = requestStepUp { token ->
-        api.deletePasskey(token, id).unwrapRaw()
+        api.deletePasskey(token, id, pin(token)).unwrapRaw()
         refresh()
     }
 
@@ -220,7 +230,7 @@ class LoginViewModel @Inject constructor(
     fun beginTotpSetup() {
         if (turnedOff("totp")) return
         requestStepUp { token ->
-            _newTotpSetup.value = api.setupTotp(token).unwrapRaw()
+            _newTotpSetup.value = api.setupTotp(token, pin(token)).unwrapRaw()
         }
     }
 
@@ -239,7 +249,7 @@ class LoginViewModel @Inject constructor(
     }
 
     fun disableTotp() = requestStepUp { token ->
-        api.disableTotp(token).unwrapRaw()
+        api.disableTotp(token, pin(token)).unwrapRaw()
         _uiState.value = _uiState.value.copy(totpEnabled = false)
     }
 
@@ -248,7 +258,7 @@ class LoginViewModel @Inject constructor(
     fun generateRecovery() {
         if (turnedOff("recovery")) return
         requestStepUp { token ->
-            val codes = api.generateRecovery(token).unwrapRaw().codes
+            val codes = api.generateRecovery(token, pin(token)).unwrapRaw().codes
             _newRecoveryCodes.value = codes
             _uiState.value = _uiState.value.copy(recoveryCount = codes.size)
         }
@@ -265,6 +275,7 @@ class LoginViewModel @Inject constructor(
     // step-up proof exactly as unlinking does. Core requires the proof on the
     // begin request; without it the link is refused.
     fun linkOAuth(provider: String) = requestStepUp { proof ->
+        val pinned = pin(proof)
         val token = sessionManager.getToken("settings")
             ?: throw RuntimeException("no settings token to authorise OAuth link")
         // The verifier is held for the exchange step: core writes the link only
@@ -278,6 +289,7 @@ class LoginViewModel @Inject constructor(
             challenge = challenge,
             bearerToken = token,
             stepUpToken = proof,
+            issuer = pinned.origin,
         )
         // Recorded only once the server has answered, and in one write with
         // the nonce: a verifier left behind by a failed /begin is exactly what
@@ -314,7 +326,7 @@ class LoginViewModel @Inject constructor(
     }
 
     fun unlinkOAuth(provider: String) = requestStepUp { token ->
-        api.unlinkOAuth(token, provider).unwrapRaw()
+        api.unlinkOAuth(token, provider, pin(token)).unwrapRaw()
         refresh()
     }
 

@@ -174,6 +174,10 @@ class AuthRepository @Inject constructor(
      * to, and the generation alone moves only once the replacing session's
      * write has landed, after which the mint may have gone out with the
      * session before.
+     *
+     * A mint whose caller is cancelled throws the cancellation rather than
+     * fail: handed back as a failure, it reads as a server not reached, and
+     * the caller goes on as though it had not been cancelled.
      */
     suspend fun fetchToken(app: String, fresh: Boolean = false): Result<String> {
         if (!fresh) {
@@ -188,7 +192,7 @@ class AuthRepository @Inject constructor(
             if (!sessionManager.keepToken(app, response.token, moment)) throw Replaced()
             hold(app, moment, response.asset)
             response.token
-        }
+        }.onFailure { e -> if (e is CancellationException) throw e }
     }
 
     /**
@@ -346,6 +350,10 @@ class AuthRepository @Inject constructor(
      * Any app's Bearer works - JWT verification is core-level. The link is
      * written at [exchangeOAuthLink], not at the callback, so hold the verifier
      * and nonce.
+     *
+     * Sent to [issuer], the server that issued the step-up proof
+     * [stepUpToken], or not at all once another server is held
+     * ([Pinned.Refused]): the proof is that server's alone.
      */
     suspend fun beginOAuthLink(
         provider: String,
@@ -354,6 +362,7 @@ class AuthRepository @Inject constructor(
         challenge: String,
         bearerToken: String,
         stepUpToken: String,
+        issuer: String,
     ): OAuthBeginResponse {
         return authApi.oauthBeginAuthorised(
             provider,
@@ -365,7 +374,8 @@ class AuthRepository @Inject constructor(
                 link = true,
                 target = target,
                 token = stepUpToken,
-            )
+            ),
+            Pinned(issuer),
         ).unwrapRaw()
     }
 
