@@ -58,7 +58,8 @@ class LinkRouteTest {
     @Test
     fun `a listing's view and its moderation log are routes of their own`() {
         assertEquals("staff/listings/view/l1", StaffApp.listing("l1"))
-        assertNull(StaffApp.listing("a/b"))
+        assertEquals("staff/listings/view/a%2Fb", StaffApp.listing("a/b"))
+        assertNull(StaffApp.listing(".."))
         assertEquals("staff/moderation?listing=l1", StaffApp.moderation("l1"))
     }
 }

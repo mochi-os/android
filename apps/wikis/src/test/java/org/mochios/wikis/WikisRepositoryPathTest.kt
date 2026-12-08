@@ -28,7 +28,8 @@ import retrofit2.converter.gson.GsonConverterFactory
 /**
  * A wiki, page or tag is one segment of the request path. A link in a page's
  * body becomes a slug, so one written `home/delete` would otherwise reach the
- * page's delete action with the reader's token.
+ * page's delete action with the reader's token: its slash is escaped, and the
+ * server keeps an escaped slash inside its segment.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
@@ -65,15 +66,25 @@ class WikisRepositoryPathTest {
     }
 
     @Test
-    fun `a slug that is more than one segment is answered as not found and never sent`() {
-        refused { repository.getPage("abcdefghi", "home/delete") }
-        refused { repository.deletePage("abcdefghi", "home/delete") }
+    fun `a slug no segment can carry is answered as not found and never sent`() {
         refused { repository.getPage("abcdefghi", "..") }
+        refused { repository.deletePage("abcdefghi", "..") }
         refused { repository.getPage("abcdefghi", ".") }
         refused { repository.getPage("abcdefghi", "") }
-        refused { repository.getPagesForTag("abcdefghi", "news/../delete") }
-        refused { repository.getInfo("abcdefghi/-/delete") }
+        refused { repository.getPagesForTag("abcdefghi", "..") }
+        refused { repository.getInfo("..") }
         assertEquals(0, server.requestCount)
+    }
+
+    @Test
+    fun `a slug with a slash is sent as one escaped segment`() = runBlocking {
+        repeat(3) { server.enqueue(MockResponse().setResponseCode(404)) }
+        runCatching { repository.getPage("abcdefghi", "home/delete") }
+        runCatching { repository.getPagesForTag("abcdefghi", "news/../delete") }
+        runCatching { repository.getInfo("abcdefghi/-/delete") }
+        assertEquals("/wikis/abcdefghi/-/pages/home%2Fdelete", server.takeRequest().path)
+        assertTrue(server.takeRequest().path!!.contains("/news%2F..%2Fdelete"))
+        assertTrue(server.takeRequest().path!!.startsWith("/wikis/abcdefghi%2F-%2Fdelete/"))
     }
 
     @Test
@@ -93,8 +104,10 @@ class WikisRepositoryPathTest {
         val body = repository.attachmentFile("abcdefghi", "a?1 b")
         assertEquals("the bytes", body.use { it.string() })
         assertEquals("/wikis/abcdefghi/-/attachments/a%3F1%20b", server.takeRequest().path)
-        refused { repository.attachmentFile("abcdefghi", "a/../delete") }
         refused { repository.attachmentFile("abcdefghi", "..") }
         assertEquals(1, server.requestCount)
+        server.enqueue(MockResponse().setResponseCode(404))
+        runCatching { repository.attachmentFile("abcdefghi", "a/../delete") }
+        assertEquals("/wikis/abcdefghi/-/attachments/a%2F..%2Fdelete", server.takeRequest().path)
     }
 }

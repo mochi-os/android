@@ -12,7 +12,8 @@ import org.junit.Test
 /**
  * A person's id reaches the phone from their server, and an image request
  * carries the session and the token of whatever app its path names: the id is
- * escaped as one segment, and one no segment can carry has no address.
+ * escaped as one segment, which the server keeps whole, and one no segment can
+ * carry has no address.
  */
 class PersonAvatarPathTest {
 
@@ -23,7 +24,7 @@ class PersonAvatarPathTest {
 
     @Test
     fun `an id cannot point the avatar at another action`() {
-        assertNull(personAvatarPath("x/-/delete?"))
+        assertEquals("/people/x%2F-%2Fdelete%3F/-/avatar", personAvatarPath("x/-/delete?")?.address)
         assertNull(personAvatarPath(".."))
         assertNull(personAvatarPath("."))
         assertEquals("/people/a%3Fb/-/avatar", personAvatarPath("a?b")?.address)
@@ -35,7 +36,7 @@ class PersonAvatarPathTest {
         assertEquals("/people/p1/-/banner?v=a%3Fb%26c", personAsset("p1", "banner", "a?b&c")?.address)
         assertEquals("/people/a%3Fb/-/favicon?v=v2", personAsset("a?b", "favicon", "v2")?.address)
         // A version no segment can carry is left off; none is no version.
-        assertEquals("/people/p1/-/avatar", personAsset("p1", "avatar", "x/-/delete?")?.address)
+        assertEquals("/people/p1/-/avatar?v=x%2F-%2Fdelete%3F", personAsset("p1", "avatar", "x/-/delete?")?.address)
         assertEquals("/people/p1/-/avatar", personAsset("p1", "avatar", "..")?.address)
         assertEquals("/people/p1/-/avatar", personAsset("p1", "avatar", "")?.address)
         assertEquals("/people/p1/-/avatar", personAsset("p1", "avatar")?.address)
@@ -43,9 +44,10 @@ class PersonAvatarPathTest {
 
     @Test
     fun `an id cannot point an image at another action`() {
-        for (id in listOf("x/-/delete?", "..", ".", "", "  ", null)) {
+        for (id in listOf("..", ".", "", "  ", null)) {
             assertNull(personAsset(id, "banner", "v1"))
         }
+        assertEquals("/people/x%2F-%2Fdelete%3F/-/banner?v=v1", personAsset("x/-/delete?", "banner", "v1")?.address)
     }
 
     @Test

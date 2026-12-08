@@ -68,7 +68,7 @@ class AttachmentAddressesTest {
     // An action, a slash, both dot segments, one to escape and a plain id.
     private val images = listOf("x/-/delete?", "a/b", "..", ".", "a?b", "a1").map(::image)
 
-    private val address = Regex("/projects/x1/-/attachments/(a1|a%3Fb)(/thumbnail|/preview)?")
+    private val address = Regex("/projects/x1/-/attachments/(a1|a%3Fb|x%2F-%2Fdelete%3F|a%2Fb)(/thumbnail|/preview)?")
 
     private fun shown(content: @Composable () -> Unit): List<String> {
         rule.setContent { Column { content() } }
@@ -89,6 +89,8 @@ class AttachmentAddressesTest {
         assertTrue("every request is an escaped address: $requests", requests.all { address.matches(it) })
         assertTrue("the plain id was asked for: $requests", requests.any { it.startsWith("/projects/x1/-/attachments/a1") })
         assertTrue("the escaped id was asked for: $requests", requests.any { it.startsWith("/projects/x1/-/attachments/a%3Fb") })
+        // The server keeps an escaped slash inside its segment.
+        assertTrue("the slashed id was asked for: $requests", requests.any { it.startsWith("/projects/x1/-/attachments/x%2F-%2Fdelete%3F") })
     }
 
     @Test

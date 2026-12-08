@@ -75,10 +75,11 @@ class ChatAvatarsTest {
     // session, to whatever action the path then names.
     @Test
     fun `a message id cannot point the avatar at another action`() {
-        val hostile = listOf("../../people/-/x", "m1?x=1").map { ChatMessage(id = it, member = "ann", name = "ann", body = "Hi") }
-        // The server decodes the path before it routes, so a slash gets no
-        // address at all, and the sender's next message stands in.
-        assertEquals(mapOf("ann" to "/chat/c1/-/m1%3Fx%3D1/asset/avatar"), messageAvatars(hostile, "c1").mapValues { it.value.address })
+        // The server keeps an escaped slash inside its segment.
+        val climb = listOf("../../people/-/x").map { ChatMessage(id = it, member = "ann", name = "ann", body = "Hi") }
+        assertEquals(mapOf("ann" to "/chat/c1/-/..%2F..%2Fpeople%2F-%2Fx/asset/avatar"), messageAvatars(climb, "c1").mapValues { it.value.address })
+        val query = listOf("m1?x=1").map { ChatMessage(id = it, member = "ann", name = "ann", body = "Hi") }
+        assertEquals(mapOf("ann" to "/chat/c1/-/m1%3Fx%3D1/asset/avatar"), messageAvatars(query, "c1").mapValues { it.value.address })
     }
 
     // The URL resolves "." and ".." away, escaped or not.

@@ -50,10 +50,16 @@ data class Chat(
 /**
  * A member's avatar through the chat app's own person-asset proxy, which can
  * serve a member whose person entity lives on another server; the direct
- * people route cannot. Null when the id, a peer's, cannot be one segment of
- * the address ([segment]).
+ * people route cannot. The route serves a Mochi identity, by its id or
+ * fingerprint, so a person on another network has no address and shows their
+ * initials.
  */
-fun personAvatarUrl(person: String): OwnedAddress? = segment(person)?.let { id -> OwnedAddress.of("/chat/-/person/$id/asset/avatar") }
+fun personAvatarUrl(person: String): OwnedAddress? =
+    if (PERSON.matches(person)) segment(person)?.let { id -> OwnedAddress.of("/chat/-/person/$id/asset/avatar") } else null
+
+// An entity id or a fingerprint, with or without its display hyphens: the
+// shapes core's person routes accept (`valid()` in core/server/utilities.go).
+private val PERSON = Regex("""[0-9A-Za-z_]{49,51}|[0-9A-Za-z]{9}|[0-9A-Za-z]{3}-[0-9A-Za-z]{3}-[0-9A-Za-z]{3}""")
 
 data class ChatMember(
     val id: String = "",

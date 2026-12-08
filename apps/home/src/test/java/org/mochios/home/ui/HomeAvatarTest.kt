@@ -11,8 +11,8 @@ import org.junit.Test
 
 /**
  * The image request for the user's avatar carries the session and the token of
- * whatever app its path names, so the identity is escaped as one segment, and
- * one no segment can carry has no avatar.
+ * whatever app its path names, so the identity is escaped as one segment,
+ * which the server keeps whole, and one no segment can carry has no avatar.
  */
 class HomeAvatarTest {
 
@@ -23,7 +23,7 @@ class HomeAvatarTest {
 
     @Test
     fun `an identity cannot point the avatar at another action`() {
-        assertNull(avatar("x/-/delete?"))
+        assertEquals("/people/x%2F-%2Fdelete%3F/-/avatar", avatar("x/-/delete?")?.address)
         assertNull(avatar(".."))
         assertNull(avatar(""))
         assertEquals("/people/a%3Fb/-/avatar", avatar("a?b")?.address)

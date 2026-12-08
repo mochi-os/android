@@ -40,7 +40,8 @@ import java.util.concurrent.ConcurrentLinkedQueue
  * The server files a peer's attachment only under a 32-character id, so no
  * hostile one reaches the phone today; the address still escapes the id as one
  * segment, since an image request carries the session and the token of
- * whatever app its path names. An id no segment can carry asks for nothing.
+ * whatever app its path names; the server keeps an escaped slash inside its
+ * segment. An id no segment can carry asks for nothing.
  */
 @OptIn(DelicateCoilApi::class)
 @RunWith(RobolectricTestRunner::class)
@@ -77,7 +78,9 @@ class ChatAttachmentsTest {
 
     private val message = ChatMessage(id = "m1", member = "ann", name = "ann", body = "Look", attachments = images)
 
-    private val address = Regex("/chat/c1/-/attachments/(a1|a2%3Fx%3D1|a3%23z)(/thumbnail|/preview)?")
+    private val escaped = listOf("..%2F..%2F..%2F..%2Fpeople%2F-%2Fx%3Fy%3D1", "a%2Fb", "a2%3Fx%3D1", "a1", "a3%23z")
+
+    private val address = Regex("/chat/c1/-/attachments/(${escaped.joinToString("|") { Regex.escape(it) }})(/thumbnail|/preview)?")
 
     private fun shown(content: @Composable () -> Unit): List<String> {
         rule.setContent { Column { content() } }
@@ -93,12 +96,14 @@ class ChatAttachmentsTest {
     // NullRequestData; any of them is an attachment shown broken.
     private fun blank(request: String) = request.isEmpty() || request == "/" || "NullRequestData" in request
 
-    // No attachment without an address is on screen, and a plain one is.
+    // No attachment without an address is on screen, and a plain or slashed one is.
     private fun assertHidden() {
-        for (name in images.take(4).map { it.name }) {
+        for (name in images.filter { it.id == ".." || it.id == "." }.map { it.name }) {
             rule.onAllNodes(hasText(name) or hasContentDescription(name), useUnmergedTree = true).assertCountEquals(0)
         }
-        assertTrue(rule.onAllNodes(hasText("a1.png") or hasContentDescription("a1.png"), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty())
+        for (name in listOf("a1.png", "a/b.png")) {
+            assertTrue(name, rule.onAllNodes(hasText(name) or hasContentDescription(name), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty())
+        }
     }
 
     /** Every attachment request is a plain one's escaped address, and each was asked for. */
@@ -108,12 +113,13 @@ class ChatAttachmentsTest {
         assertTrue("every request is an escaped address: $attachments", attachments.all { address.matches(it) })
         assertTrue("the plain id was asked for: $attachments", attachments.any { it.startsWith("/chat/c1/-/attachments/a1") })
         assertTrue("the escaped id was asked for: $attachments", attachments.any { it.startsWith("/chat/c1/-/attachments/a2%3Fx%3D1") })
+        assertTrue("the slashed id was asked for: $attachments", attachments.any { it.startsWith("/chat/c1/-/attachments/a%2Fb") })
     }
 
     @Test
     fun `an attachment no segment can carry is left out`() {
-        assertEquals(listOf("a2?x=1", "a1", "a3#z"), messageAttachments("c1", images).map { it.id })
-        assertEquals(emptyList<String>(), messageAttachments("../c1", images).map { it.id })
+        assertEquals(listOf("../../../../people/-/x?y=1", "a/b", "a2?x=1", "a1", "a3#z"), messageAttachments("c1", images).map { it.id })
+        assertEquals(emptyList<String>(), messageAttachments("..", images).map { it.id })
     }
 
     @Test

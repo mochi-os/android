@@ -134,8 +134,7 @@ class WikiAvatarsTest {
         // Revision and comment ids reach the phone from other servers; a slash
         // or a dot segment left in one would send the image request, with the
         // session, to whatever action the path then names.
-        // The server decodes the path before it routes, so an id holding a
-        // slash has the placeholder and no request at all.
+        // The server keeps an escaped slash inside its segment.
         val pathed = "../../w1/-/delete"
         inWiki {
             PageHistoryBody(
@@ -148,13 +147,18 @@ class WikiAvatarsTest {
                 currentUserId = null, isOwner = false, onStartReply = { _, _ -> }, onEdit = null, onDelete = null, avatars = emptyMap(),
             )
         }
-        settled(2)
+        settled(4)
         // Long enough for any other row's request to have been made.
         rule.mainClock.advanceTimeBy(1_000)
         Thread.sleep(300)
         rule.waitForIdle()
         assertEquals(
-            listOf("/wikis/w1/-/comment/c1%23y/asset/avatar", "/wikis/w1/-/revision/r1%3Fx%3D/asset/avatar"),
+            listOf(
+                "/wikis/w1/-/comment/..%2F..%2Fw1%2F-%2Fdelete/asset/avatar",
+                "/wikis/w1/-/comment/c1%23y/asset/avatar",
+                "/wikis/w1/-/revision/..%2F..%2Fw1%2F-%2Fdelete/asset/avatar",
+                "/wikis/w1/-/revision/r1%3Fx%3D/asset/avatar",
+            ),
             loaded.toSet().sorted(),
         )
     }

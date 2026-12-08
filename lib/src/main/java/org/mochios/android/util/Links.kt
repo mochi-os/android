@@ -87,14 +87,15 @@ fun profileUri(url: String): Uri? = if (isProfileUrl(url)) Uri.parse(url) else n
  * [id], a peer's, escaped as one segment of an address on the user's server,
  * or null when no segment can carry it. An image request carries the session
  * and the token of the app its path names, so a slash or a question mark left
- * in an id would point it at another action, of any app. A slash cannot be
- * escaped away: the server decodes the path before it routes, so an escaped
- * one divides it again. Escaping leaves a dot alone, and the URL resolves "."
- * and ".." away whether escaped or not; an empty id would name the parent.
- * Everything else but RFC 3986's unreserved characters is escaped, as UTF-8.
+ * in an id would point it at another action, of any app. Escaped, a slash
+ * stays in its segment: the server splits the escaped path before it decodes
+ * each segment, so a fediverse author's web address is one segment. Escaping
+ * leaves a dot alone, and the URL resolves "." and ".." away whether escaped
+ * or not; an empty id would name the parent. Everything else but RFC 3986's
+ * unreserved characters is escaped, as UTF-8.
  */
 fun segment(id: String): String? {
-    if (id.isEmpty() || id == "." || id == ".." || '/' in id) return null
+    if (id.isEmpty() || id == "." || id == "..") return null
     return buildString {
         for (byte in id.toByteArray(Charsets.UTF_8)) {
             val code = byte.toInt() and 0xff

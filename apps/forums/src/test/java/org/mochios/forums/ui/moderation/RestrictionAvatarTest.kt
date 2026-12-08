@@ -23,7 +23,7 @@ class RestrictionAvatarTest {
 
     @Test
     fun `a user's id cannot point the avatar at another action`() {
-        assertNull(restrictionAvatar("f1", "x/-/delete?"))
+        assertEquals("/forums/f1/-/moderation/x%2F-%2Fdelete%3F/asset/avatar", restrictionAvatar("f1", "x/-/delete?")?.address)
         assertNull(restrictionAvatar("f1", ".."))
         assertNull(restrictionAvatar("f1", ""))
         assertEquals("/forums/f1/-/moderation/a%3Fb/asset/avatar", restrictionAvatar("f1", "a?b")?.address)
@@ -31,7 +31,7 @@ class RestrictionAvatarTest {
 
     @Test
     fun `a forum's id cannot point the avatar at another action`() {
-        assertNull(restrictionAvatar("x/-/delete?", "u1"))
+        assertEquals("/forums/x%2F-%2Fdelete%3F/-/moderation/u1/asset/avatar", restrictionAvatar("x/-/delete?", "u1")?.address)
         assertNull(restrictionAvatar("..", "u1"))
         assertEquals("/forums/a%3Fb/-/moderation/u1/asset/avatar", restrictionAvatar("a?b", "u1")?.address)
     }

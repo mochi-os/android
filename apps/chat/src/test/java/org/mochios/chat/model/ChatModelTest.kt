@@ -11,6 +11,8 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Test
 
+private const val PERSON = "1TestEntityAbcdefghijkmnopqrstuvwxyz23456789ABCDEF"
+
 class ChatModelTest {
 
     /** `-/list` answers `unread` per chat; the model must not drop it. */
@@ -43,21 +45,24 @@ class ChatModelTest {
 
     @Test
     fun `a member avatar goes through the chat app's person-asset proxy`() {
-        val url = personAvatarUrl("p1")
-        assertEquals("/chat/-/person/p1/asset/avatar", url?.address)
+        val url = personAvatarUrl(PERSON)
+        assertEquals("/chat/-/person/$PERSON/asset/avatar", url?.address)
         // The direct people route cannot serve a member whose person entity
         // lives on another server.
         assertFalse(url!!.address.startsWith("/people/"))
+        assertEquals("/chat/-/person/abc123XYZ/asset/avatar", personAvatarUrl("abc123XYZ")?.address)
+        assertEquals("/chat/-/person/abc-123-XYZ/asset/avatar", personAvatarUrl("abc-123-XYZ")?.address)
     }
 
     // A member's id reaches the phone from their server, and the image request
-    // carries the session and the token of whatever app its path names.
+    // carries the session and the token of whatever app its path names. The
+    // route serves a Mochi identity only, so a person on another network, whose
+    // id the escaped path would carry whole, is asked for nothing either.
     @Test
-    fun `a member's id cannot point the avatar at another action`() {
-        assertNull(personAvatarUrl("x/-/delete?"))
-        assertNull(personAvatarUrl(".."))
-        assertNull(personAvatarUrl(""))
-        assertEquals("/chat/-/person/a%3Fb/asset/avatar", personAvatarUrl("a?b")?.address)
+    fun `a member who is not a Mochi identity has no avatar address`() {
+        for (id in listOf("x/-/delete?", "..", "", "a?b", "https://lemmy.world/u/ann", "did:plc:abc", "@ann:matrix.org")) {
+            assertNull(id, personAvatarUrl(id))
+        }
     }
 
     /** The settings list and the chat's heading order members as the web does. */

@@ -114,6 +114,7 @@ class ListingViewTest {
         assertEquals("/staff/-/listings/photo?listing=l1&photo=p1&size=thumbnail", thumbnail.address)
         assertEquals(true, owned(thumbnail.address))
         assertEquals("/staff/-/listings/photo?listing=l1&photo=p1", listingPhotoAddress("l1", "p1")!!.address)
-        assertNull(listingPhotoAddress("l1", "../p1"))
+        assertEquals("/staff/-/listings/photo?listing=l1&photo=..%2Fp1", listingPhotoAddress("l1", "../p1")!!.address)
+        assertNull(listingPhotoAddress("l1", ".."))
     }
 }

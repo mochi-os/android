@@ -22,17 +22,19 @@ import org.mochios.people.ui.person.bannerUrlFor as personBanner
 /**
  * A person's id and image versions reach the phone from their server, and an
  * image request carries the session and the token of whatever app its path
- * names. An id no segment can carry has no image; a version none can carry is
- * left off the address.
+ * names. Each is escaped as one segment, which the server keeps whole; an id no
+ * segment can carry has no image, and a version none can carry is left off the
+ * address.
  */
 class ImageAddressesTest {
 
-    private val hostile = listOf("x/-/delete?", "..", ".")
+    private val hostile = listOf("..", ".")
 
     @Test
     fun `an invitation's avatar is the person's own`() {
         assertEquals("/people/p1/-/avatar", inviteAvatar(FriendInvite(id = "p1"))?.address)
         assertEquals("/people/a%3Fb/-/avatar", inviteAvatar(FriendInvite(id = "a?b"))?.address)
+        assertEquals("/people/x%2F-%2Fdelete%3F/-/avatar", inviteAvatar(FriendInvite(id = "x/-/delete?"))?.address)
         for (id in hostile) assertNull(inviteAvatar(FriendInvite(id = id)))
     }
 
@@ -64,14 +66,18 @@ class ImageAddressesTest {
         assertEquals("/people/a%3Fb/-/avatar?v=v1", personAvatar(info)?.address)
         assertEquals("/people/a%3Fb/-/banner?v=v2", contactBanner(info, User())?.address)
         assertEquals("/people/a%3Fb/-/favicon?v=v2", imageUrl("a?b", "favicon", "v2")?.address)
+        val slashed = PersonInformation(id = "x/-/delete?", avatar = "v1", banner = "v2")
+        assertEquals("/people/x%2F-%2Fdelete%3F/-/avatar?v=v1", personAvatar(slashed)?.address)
+        assertEquals("/people/x%2F-%2Fdelete%3F/-/banner?v=v2", contactBanner(slashed, User())?.address)
+        assertEquals("/people/x%2F-%2Fdelete%3F/-/avatar", contactAvatar(PersonInformation(), User(id = "x/-/delete?"))?.address)
     }
 
     @Test
     fun `a version is escaped, and one no segment can carry is left off`() {
         val info = PersonInformation(id = "p1", avatar = "x/-/delete?", banner = "a?b&c")
-        assertEquals("/people/p1/-/avatar", personAvatar(info)?.address)
+        assertEquals("/people/p1/-/avatar?v=x%2F-%2Fdelete%3F", personAvatar(info)?.address)
         assertEquals("/people/p1/-/banner?v=a%3Fb%26c", personBanner(info)?.address)
-        assertEquals("/people/p1/-/avatar", contactAvatar(info, User())?.address)
+        assertEquals("/people/p1/-/avatar?v=x%2F-%2Fdelete%3F", contactAvatar(info, User())?.address)
         assertEquals("/people/p1/-/banner?v=a%3Fb%26c", contactBanner(info, User())?.address)
         assertEquals("/people/p1/-/avatar", avatarPath("p1", "..")?.address)
         assertEquals("/people/p1/-/banner?v=a%3Fb%26c", imageUrl("p1", "banner", "a?b&c")?.address)

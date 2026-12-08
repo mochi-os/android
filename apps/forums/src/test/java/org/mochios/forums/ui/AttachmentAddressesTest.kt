@@ -41,8 +41,9 @@ import java.util.concurrent.ConcurrentLinkedQueue
 /**
  * Attachment ids reach the phone from the forum's owner, in a remote view, and
  * an image request carries the session and the token of whatever app its path
- * names. Each address is built from the ids escaped as one segment; an id no
- * segment can carry has no image and asks for nothing.
+ * names. Each address is built from the ids escaped as one segment, which the
+ * server keeps whole; an id no segment can carry has no image and asks for
+ * nothing.
  */
 @OptIn(DelicateCoilApi::class)
 @RunWith(RobolectricTestRunner::class)
@@ -77,7 +78,9 @@ class AttachmentAddressesTest {
     // A path, a slash, both dot segments, a plain id and two to escape.
     private val images = listOf("../../../../people/-/x?y=1", "a/b", "..", ".", "a2?x=1", "a1", "a3#z").map(::image)
 
-    private val address = Regex("/forums/f1/-/attachments/(a1|a2%3Fx%3D1|a3%23z)(/thumbnail|/preview)?")
+    private val escaped = listOf("..%2F..%2F..%2F..%2Fpeople%2F-%2Fx%3Fy%3D1", "..%2F..%2Fpeople%2F-%2Fx", "a%2Fb", "a2%3Fx%3D1", "a1", "a3%23z")
+
+    private val address = Regex("/forums/f1/-/attachments/(${escaped.joinToString("|") { Regex.escape(it) }})(/thumbnail|/preview)?")
 
     private fun shown(content: @Composable () -> Unit): List<String> {
         rule.setContent { Column { content() } }
@@ -93,12 +96,14 @@ class AttachmentAddressesTest {
     // NullRequestData; any of them is an attachment shown broken.
     private fun blank(request: String) = request.isEmpty() || request == "/" || "NullRequestData" in request
 
-    // No attachment without an address is on screen, and a plain one is.
+    // No attachment without an address is on screen, and a plain or slashed one is.
     private fun assertHidden() {
-        for (name in images.take(4).map { it.name }) {
+        for (name in images.filter { it.id == ".." || it.id == "." }.map { it.name }) {
             rule.onAllNodes(hasText(name) or hasContentDescription(name), useUnmergedTree = true).assertCountEquals(0)
         }
-        assertTrue(rule.onAllNodes(hasText("a1.png") or hasContentDescription("a1.png"), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty())
+        for (name in listOf("a1.png", "a/b.png")) {
+            assertTrue(name, rule.onAllNodes(hasText(name) or hasContentDescription(name), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty())
+        }
     }
 
     /** Every attachment request is a plain one's escaped address, and each was asked for. */
@@ -108,6 +113,7 @@ class AttachmentAddressesTest {
         assertTrue("every request is an escaped address: $attachments", attachments.all { address.matches(it) })
         assertTrue("the plain id was asked for: $attachments", attachments.any { it.startsWith("/forums/f1/-/attachments/a1") })
         assertTrue("the escaped id was asked for: $attachments", attachments.any { it.startsWith("/forums/f1/-/attachments/a2%3Fx%3D1") })
+        assertTrue("the slashed id was asked for: $attachments", attachments.any { it.startsWith("/forums/f1/-/attachments/a%2Fb") })
     }
 
     @Test

@@ -24,12 +24,14 @@ class AssetAddressesTest {
 
     @Test
     fun `a photo id cannot point the address at another action`() {
-        for (hostile in listOf("x/-/delete?", "..", "")) {
+        for (hostile in listOf("..", ".", "")) {
             assertNull(photoAddress(hostile))
             assertNull(photoAddress(hostile, "thumbnail"))
             assertNull(photoAddress(hostile, "thumbnail", owned = true))
         }
         assertEquals("/market/-/photo/a%3Fb/thumbnail", photoAddress("a?b", "thumbnail")?.address)
+        // The server keeps an escaped slash inside its segment.
+        assertEquals("/market/-/photo/owned/x%2F-%2Fdelete%3F/thumbnail", photoAddress("x/-/delete?", "thumbnail", owned = true)?.address)
     }
 
     @Test
@@ -39,7 +41,7 @@ class AssetAddressesTest {
 
     @Test
     fun `a user id cannot point the avatar at another action`() {
-        assertNull(userAvatarUrl("x/-/delete?"))
+        assertEquals("/market/-/user/x%2F-%2Fdelete%3F/asset/avatar", userAvatarUrl("x/-/delete?")?.address)
         assertNull(userAvatarUrl(".."))
         assertNull(userAvatarUrl(""))
         assertEquals("/market/-/user/a%3Fb/asset/avatar", userAvatarUrl("a?b")?.address)

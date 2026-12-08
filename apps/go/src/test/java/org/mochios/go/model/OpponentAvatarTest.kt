@@ -23,10 +23,13 @@ class OpponentAvatarTest {
 
     @Test
     fun `an id cannot point the avatar at another action`() {
-        for (hostile in listOf("x/-/delete?", "..", "")) {
+        for (hostile in listOf("..", ".", "")) {
             assertNull(opponentAvatarUrl("g1", hostile))
             assertNull(opponentAvatarUrl(hostile, "u1"))
         }
+        // The server keeps an escaped slash inside its segment.
+        assertEquals("/go/g1/-/user/x%2F-%2Fdelete%3F/asset/avatar", opponentAvatarUrl("g1", "x/-/delete?")?.address)
+        assertEquals("/go/..%2Fdelete/-/user/u1/asset/avatar", opponentAvatarUrl("../delete", "u1")?.address)
         assertEquals("/go/g1/-/user/a%3Fb/asset/avatar", opponentAvatarUrl("g1", "a?b")?.address)
         assertEquals("/go/a%3Fb/-/user/u1/asset/avatar", opponentAvatarUrl("a?b", "u1")?.address)
     }

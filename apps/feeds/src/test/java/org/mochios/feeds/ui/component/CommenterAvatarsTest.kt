@@ -55,10 +55,10 @@ class CommenterAvatarsTest {
     @Test
     fun `an id a peer chose cannot point the avatar at another action`() {
         assertEquals("/feeds/f1/-/p1%3Fx%3D1/c1%23y/asset/avatar", commentAvatar("f1", "p1?x=1", "c1#y")?.address)
-        // The server decodes the path before it routes, so no escaping keeps a
-        // slash from dividing it.
-        assertNull(commentAvatar("f1", "../../people/-/x", "c1"))
-        assertNull(commentAvatar("f1", "p1", "members/someone"))
+        // The server keeps an escaped slash inside its segment.
+        assertEquals("/feeds/f1/-/..%2F..%2Fpeople%2F-%2Fx/c1/asset/avatar", commentAvatar("f1", "../../people/-/x", "c1")?.address)
+        assertEquals("/feeds/f1/-/p1/members%2Fsomeone/asset/avatar", commentAvatar("f1", "p1", "members/someone")?.address)
+        assertNull(commentAvatar("f1", "p1", ".."))
     }
 
     // The URL resolves "." and ".." away, escaped or not: p1/../asset/avatar

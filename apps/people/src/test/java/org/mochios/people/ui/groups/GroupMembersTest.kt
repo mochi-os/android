@@ -58,7 +58,9 @@ class GroupMembersTest {
 
     @Test
     fun `a member id that cannot be one segment of the address has no avatar`() {
-        assertNull(memberAvatar(GroupMember(member = "../settings", name = "Mallory")))
+        assertNull(memberAvatar(GroupMember(member = "..", name = "Mallory")))
+        // The server keeps an escaped slash inside its segment.
+        assertEquals("/people/..%2Fsettings/-/avatar", memberAvatar(GroupMember(member = "../settings", name = "Mallory"))?.address)
         assertNull(memberAvatar(GroupMember(member = "", name = "Nobody")))
     }
 

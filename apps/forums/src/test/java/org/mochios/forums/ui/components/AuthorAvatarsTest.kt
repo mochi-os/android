@@ -68,17 +68,19 @@ class AuthorAvatarsTest {
     @Test
     fun `a post id a peer chose cannot point the avatar at another action`() {
         assertEquals("/forums/f1/-/p1%3Fx%3D1/asset/avatar", postAvatar("f1", "p1?x=1")?.address)
-        // The server decodes the path before it routes, so no escaping keeps a
-        // slash from dividing it: members/<user> would reach the members route.
-        assertNull(postAvatar("f1", "../../people/-/x"))
-        assertNull(postAvatar("f1", "members/someone"))
+        // The server keeps an escaped slash inside its segment, so
+        // members/<user> cannot reach the members route.
+        assertEquals("/forums/f1/-/..%2F..%2Fpeople%2F-%2Fx/asset/avatar", postAvatar("f1", "../../people/-/x")?.address)
+        assertEquals("/forums/f1/-/members%2Fsomeone/asset/avatar", postAvatar("f1", "members/someone")?.address)
+        assertNull(postAvatar("f1", ".."))
     }
 
     @Test
     fun `a comment id a peer chose cannot point the avatar at another action`() {
         assertEquals("/forums/f1/-/p%3F/y%3Fz/asset/avatar", commentAvatar("f1", "p?", "y?z")?.address)
-        assertNull(commentAvatar("f1", "../p", "c1"))
-        assertNull(commentAvatar("f1", "p1", "moderation/someone"))
+        assertEquals("/forums/f1/-/..%2Fp/c1/asset/avatar", commentAvatar("f1", "../p", "c1")?.address)
+        assertEquals("/forums/f1/-/p1/moderation%2Fsomeone/asset/avatar", commentAvatar("f1", "p1", "moderation/someone")?.address)
+        assertNull(commentAvatar("f1", "p1", "."))
     }
 
     // The URL resolves "." and ".." away, escaped or not: f1/-/../asset/avatar

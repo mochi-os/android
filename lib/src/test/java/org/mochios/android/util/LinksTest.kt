@@ -88,13 +88,14 @@ class LinksTest {
         assertEquals("Az09-._~", segment("Az09-._~"))
     }
 
-    // The server decodes the path before it routes, so an escaped slash would
-    // divide it again: ../../people/-/remove reaches people's action.
+    // The server splits the escaped path before it decodes each segment, so an
+    // escaped slash stays in its segment: ../../people/-/remove names nothing.
     @Test
-    fun `no segment carries a slash`() {
-        assertNull(segment("../../people/-/remove?x=1"))
-        assertNull(segment("members/someone"))
-        assertNull(segment("/"))
+    fun `a segment keeps a slash inside itself`() {
+        assertEquals("..%2F..%2Fpeople%2F-%2Fremove%3Fx%3D1", segment("../../people/-/remove?x=1"))
+        assertEquals("members%2Fsomeone", segment("members/someone"))
+        assertEquals("%2F", segment("/"))
+        assertEquals("https%3A%2F%2Fexample.org%2Fusers%2Fu", segment("https://example.org/users/u"))
     }
 
     // Escaping leaves a dot alone and the URL resolves dot segments away, so
@@ -119,8 +120,11 @@ class LinksTest {
     // whatever app the path names.
     @Test
     fun `an attachment id cannot point the address at another action`() {
-        assertNull(attachmentAddress("feeds", "f1", "../../../../people/-/x?y=1"))
-        assertNull(attachmentAddress("feeds", "f1", "a/b"))
+        assertEquals(
+            "/feeds/f1/-/attachments/..%2F..%2F..%2F..%2Fpeople%2F-%2Fx%3Fy%3D1",
+            attachmentAddress("feeds", "f1", "../../../../people/-/x?y=1")?.address,
+        )
+        assertEquals("/feeds/f1/-/attachments/a%2Fb", attachmentAddress("feeds", "f1", "a/b")?.address)
         assertNull(attachmentAddress("feeds", "f1", ".."))
         assertNull(attachmentAddress("feeds", "f1", "."))
         assertNull(attachmentAddress("feeds", "f1", ""))
@@ -130,7 +134,7 @@ class LinksTest {
 
     @Test
     fun `an entity id cannot point the address at another action`() {
-        assertNull(attachmentAddress("feeds", "../people", "a1"))
+        assertEquals("/feeds/..%2Fpeople/-/attachments/a1", attachmentAddress("feeds", "../people", "a1")?.address)
         assertNull(attachmentAddress("feeds", "..", "a1"))
         assertNull(attachmentAddress("feeds", "", "a1"))
         assertEquals("/feeds/f%3Fx/-/attachments/a1", attachmentAddress("feeds", "f?x", "a1")?.address)
@@ -141,9 +145,9 @@ class LinksTest {
         val plain = Attachment(id = "a1")
         val pathed = Attachment(id = "../../people/-/x")
         val dotted = Attachment(id = "..")
-        val given = Attachment(id = "../x", url = "/feeds/f1/-/attachments/a9")
-        assertEquals(listOf(plain, given), addressed(listOf(plain, pathed, dotted, given), "feeds", "f1"))
-        assertEquals(listOf(given), addressed(listOf(plain, pathed, given), "feeds", "../f1"))
+        val given = Attachment(id = "..", url = "/feeds/f1/-/attachments/a9")
+        assertEquals(listOf(plain, pathed, given), addressed(listOf(plain, pathed, dotted, given), "feeds", "f1"))
+        assertEquals(listOf(given), addressed(listOf(plain, pathed, given), "feeds", ".."))
     }
 
     // An attachment's address from the server is promoted to the app's own

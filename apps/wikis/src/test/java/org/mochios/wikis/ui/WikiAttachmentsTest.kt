@@ -98,8 +98,8 @@ class WikiAttachmentsTest {
         assertNull(wiki.resolveAttachmentUrl("attachments/.."))
         assertNull(wiki.resolveAttachmentUrl("-/attachments/."))
         assertNull(wiki.resolveAttachmentUrl("/other/-/attachments/../x"))
-        // An escape in the id is escaped again: the server decodes the path
-        // once, so "%2F" would otherwise divide it.
+        // An escape in the id is escaped again, so the id stays the text the
+        // link names.
         assertEquals("${base}attachments/a%252F", wiki.resolveAttachmentUrl("/other/-/attachments/a%2F"))
         assertEquals("${base}attachments/a%252E%252E", wiki.resolveAttachmentUrl("/other/-/attachments/a%2E%2E"))
     }
@@ -143,7 +143,9 @@ class WikiAttachmentsTest {
     // A path, a slash, both dot segments, a plain id and two to escape.
     private val images = listOf("../../../../settings/-/x?y=1", "a/b", "..", ".", "a2?x=1", "a1", "a3#z").map(::image)
 
-    private val address = Regex("/wikis/w1/-/attachments/(a1|a2%3Fx%3D1|a3%23z)(/thumbnail|/preview)?")
+    private val escaped = listOf("..%2F..%2F..%2F..%2Fsettings%2F-%2Fx%3Fy%3D1", "a%2Fb", "a2%3Fx%3D1", "a1", "a3%23z")
+
+    private val address = Regex("/wikis/w1/-/attachments/(${escaped.joinToString("|") { Regex.escape(it) }})(/thumbnail|/preview)?")
 
     private fun shown(content: @Composable () -> Unit): List<String> {
         rule.setContent {
@@ -161,16 +163,18 @@ class WikiAttachmentsTest {
     // NullRequestData; any of them is an attachment shown broken.
     private fun blank(request: String) = request.isEmpty() || request == "/" || "NullRequestData" in request
 
-    // No attachment without an address is on screen, and a plain one is. The
+    // No attachment without an address is on screen, and a plain or slashed one is. The
     // gallery a comment draws its images with puts a failed image's reason in
     // its place, and no image loads here, so there the plain one is known to
     // be shown by its request alone (assertEscaped).
     private fun assertHidden(named: Boolean = true) {
-        for (name in images.take(4).map { it.name }) {
+        for (name in images.filter { it.id == ".." || it.id == "." }.map { it.name }) {
             rule.onAllNodes(hasText(name) or hasContentDescription(name), useUnmergedTree = true).assertCountEquals(0)
         }
         if (named) {
-            assertTrue(rule.onAllNodes(hasText("a1.png") or hasContentDescription("a1.png"), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty())
+            for (name in listOf("a1.png", "a/b.png")) {
+                assertTrue(name, rule.onAllNodes(hasText(name) or hasContentDescription(name), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty())
+            }
         }
     }
 
@@ -182,6 +186,8 @@ class WikiAttachmentsTest {
         // Server-relative, so the loader sends them as the wiki's own (#222).
         assertTrue("the plain id was asked for: $attachments", attachments.any { it.startsWith("/wikis/w1/-/attachments/a1") })
         assertTrue("the escaped id was asked for: $attachments", attachments.any { it.startsWith("/wikis/w1/-/attachments/a2%3Fx%3D1") })
+        // The server keeps an escaped slash inside its segment.
+        assertTrue("the slashed id was asked for: $attachments", attachments.any { it.startsWith("/wikis/w1/-/attachments/a%2Fb") })
     }
 
     @Test

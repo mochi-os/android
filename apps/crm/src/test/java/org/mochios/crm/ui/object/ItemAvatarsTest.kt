@@ -47,19 +47,22 @@ class ItemAvatarsTest {
     // carries the session and the token of whatever app its path names.
     @Test
     fun `an id cannot point an avatar at another action`() {
-        for (hostile in listOf("x/-/delete?", "..", "")) {
+        for (hostile in listOf("..", ".", "")) {
             assertNull(commentAvatar("x1", hostile))
             assertNull(activityAvatar("x1", hostile))
             assertNull(commentAvatar(hostile, "c1"))
             assertNull(activityAvatar(hostile, "a1"))
         }
         assertEquals("/crm/x1/-/comment/a%3Fb/asset/avatar", commentAvatar("x1", "a?b")?.address)
+        // The server keeps an escaped slash inside its segment.
+        assertEquals("/crm/x1/-/comment/x%2F-%2Fdelete%3F/asset/avatar", commentAvatar("x1", "x/-/delete?")?.address)
+        assertEquals("/crm/x%2F-%2Fdelete%3F/-/activity/a1/asset/avatar", activityAvatar("x/-/delete?", "a1")?.address)
         assertEquals("/crm/a%3Fb/-/activity/a1/asset/avatar", activityAvatar("a?b", "a1")?.address)
     }
 
     @Test
     fun `a commenter whose first comment has no address gets their next one's`() {
-        val comments = listOf(by("x/-/delete?", "bob"), by("c2", "bob"))
+        val comments = listOf(by("..", "bob"), by("c2", "bob"))
         assertEquals(mapOf("bob" to "/crm/x1/-/comment/c2/asset/avatar"), commentAvatars(comments, "x1").mapValues { it.value.address })
     }
 }
