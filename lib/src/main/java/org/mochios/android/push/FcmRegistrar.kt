@@ -104,24 +104,52 @@ object FcmRegistrar {
         client: OkHttpClient,
         server: String,
         installationId: String,
+    ): Outcome = registerFor(
+        EntryPointAccessors.fromApplication(context.applicationContext, PushEntryPoint::class.java),
+        context,
+        client,
+        server,
+        installationId,
+    )
+
+    /**
+     * [registerWith] for the account bound as it begins, with [deps]: the
+     * push account the server answers is kept under that account, never
+     * under one bound by the time the answer comes, whose sign-out would
+     * then remove it while the account it belongs to found nothing to
+     * remove. Switched away from as the installation was posted, or with the
+     * session another's ([holds]), the account keeps neither the push
+     * account nor the memo of its registration, which would stand while
+     * another account is bound. It registers again when it is next bound.
+     */
+    internal suspend fun registerFor(
+        deps: PushEntryPoint,
+        context: Context,
+        client: OkHttpClient,
+        server: String,
+        installationId: String,
+        keys: () -> FcmKeys.Public? = { publicKeys(context) },
     ): Outcome {
-        val deps = EntryPointAccessors
-            .fromApplication(context.applicationContext, PushEntryPoint::class.java)
+        val sessions = deps.sessionManager()
+        val identity = sessions.getBoundIdentity().orEmpty()
         return registerWith(
             context,
             client,
             server,
             installationId,
-            identity = deps.sessionManager().getBoundIdentity().orEmpty(),
+            identity = identity,
             token = { deps.authRepository().fetchToken("notifications").getOrNull() },
             device = { deps.deviceStore().id() },
             accepted = { account ->
                 // Keep the account id: sign-out hands it to
                 // `/notifications/-/accounts/remove` so the server stops pushing to
                 // this device. Keyed by identity, matching the UnifiedPush path.
-                val identity = deps.sessionManager().getBoundIdentity().orEmpty()
                 if (identity.isNotBlank()) deps.pushAccountStore().store(identity, account)
             },
+            // An installation registered with no account bound has no push
+            // account to keep, and its memo names no account.
+            current = { identity.isBlank() || sessions.holds(identity) },
+            keys = keys,
         )
     }
 
@@ -129,7 +157,11 @@ object FcmRegistrar {
      * [registerLocked] with its dependencies given: [identity] is the account
      * signed in, which [token] mints the notifications app token for, [device]
      * is this phone's device id, [accepted] keeps the push account id the
-     * server answers with, and [keys] gives this device's Web Push keys.
+     * server answers with, [current] says once the server has answered
+     * whether [identity] is still the account signed in, and [keys] gives
+     * this device's Web Push keys. An answer [current] says came for an
+     * account signed in no longer is kept neither by [accepted] nor in the
+     * memo; the outcome is still what the server said.
      *
      * A device without keys does not register: the server would send its
      * notifications through Google in the clear. [Outcome.FAILED] sends the
@@ -145,6 +177,7 @@ object FcmRegistrar {
         token: suspend () -> String?,
         device: () -> String,
         accepted: suspend (String) -> Unit,
+        current: suspend () -> Boolean = { true },
         keys: () -> FcmKeys.Public? = { publicKeys(context) },
     ): Outcome {
         val held = keys() ?: run {
@@ -185,17 +218,21 @@ object FcmRegistrar {
                 keys = held,
             )
             val registration = Registration(server, PushTransport.TRANSPORT_FCM, credential, now)
+            val kept = current()
+            if (!kept) Log.i(TAG, "The account signed in changed as the FCM installation was posted; not keeping the answer")
             when {
                 answer.accepted -> {
-                    answer.account?.let { account -> accepted(account) }
-                    store.success(registration)
+                    if (kept) {
+                        answer.account?.let { account -> accepted(account) }
+                        store.success(registration)
+                    }
                     Log.i(TAG, "Registered FCM installation")
                     Outcome.REGISTERED
                 }
                 answer.refused -> {
                     // Ours to fix, not to retry: an ID the server will not take,
                     // or a wire format this build no longer shares with it.
-                    store.refuse(registration)
+                    if (kept) store.refuse(registration)
                     Log.w(TAG, "/notifications/-/push/register/fcm refused ${answer.code}; not retrying for a day")
                     Outcome.REFUSED
                 }

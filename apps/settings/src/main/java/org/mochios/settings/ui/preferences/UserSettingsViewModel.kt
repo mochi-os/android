@@ -70,6 +70,8 @@ class UserSettingsViewModel @Inject constructor(
                     isLoading = false,
                     values = preferences.rawPreferences(),
                 )
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 _uiState.value = _uiState.value.copy(isLoading = false, error = e.toMochiError())
             }

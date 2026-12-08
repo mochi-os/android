@@ -32,6 +32,7 @@ import org.mochios.android.push.DeviceStore
 import org.mochios.android.websocket.MochiWebSocket
 import org.mochios.android.websocket.SocketSession
 import org.mochios.settings.api.NotificationPrefsApi
+import org.mochios.settings.ui.Hold
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
@@ -47,7 +48,8 @@ import java.util.concurrent.atomic.AtomicInteger
  * Reading notifications on the Notifications screen, as the web has it: a row
  * shows read on the tap, before the server answers, and goes back to unread
  * if the server refuses, with the error shown. The server's frames are applied
- * to the list where they can be, and fetch it where they cannot.
+ * to the list where they can be, and fetch it where they cannot. A screen left
+ * as a change goes shows nothing of it.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
@@ -86,11 +88,15 @@ class NotificationsReadTest {
     /** The server's ends of the open sockets, to send frames down. */
     private val sockets = ConcurrentLinkedQueue<WebSocket>()
 
+    /** The request whose answer is held back while the screen is left, if any. */
+    @Volatile private var hold: Hold? = null
+
     @Before
     fun begin() {
         server = MockWebServer()
         server.dispatcher = object : Dispatcher() {
             override fun dispatch(request: RecordedRequest): MockResponse {
+                hold?.pass(request.path.orEmpty().substringBefore("?"))
                 return when (request.path.orEmpty().substringBefore("?")) {
                     "/notifications/-/list" -> {
                         // The rows answered and whether the answer is held are
@@ -114,6 +120,7 @@ class NotificationsReadTest {
                         answer()
                     }
                     "/notifications/-/count" -> MockResponse().setBody("""{"data": {"count": 0}}""")
+                    "/notifications/-/clear/all" -> MockResponse().setBody("""{"data": {}}""")
                     "/settings/-/notifications/categories" -> {
                         categories.incrementAndGet()
                         MockResponse().setBody("""[{"id": "1", "label": "Normal"}]""")
@@ -142,6 +149,7 @@ class NotificationsReadTest {
     @After
     fun end() {
         gate.countDown()
+        hold?.release()
         socket.disconnectAll()
         server.shutdown()
     }
@@ -535,5 +543,27 @@ class NotificationsReadTest {
         open()
         until { sockets.isNotEmpty() }
         settle()
+    }
+
+    // The screen left as a change goes: the catch around the request took the
+    // cancellation for the server refusing, and showed an error, putting the
+    // topic back in its category.
+    @Test
+    fun `a topic moved as the screen is left shows no error and stays moved`() {
+        listening()
+        until { model.uiState.value.topics.isNotEmpty() }
+        val held = Hold("/settings/-/notifications/topics/set/category").also { hold = it }
+        model.setCategory(model.uiState.value.topics.single(), "2")
+        val (left, after) = held.leave(model) { model.uiState.value }
+        assertEquals("THE POINT: nothing written once left, no error least of all", left, after)
+    }
+
+    @Test
+    fun `notifications cleared as the screen is left show no error`() {
+        listening()
+        val held = Hold("/notifications/-/clear/all").also { hold = it }
+        model.clearAll()
+        val (left, after) = held.leave(model) { model.uiState.value }
+        assertEquals("THE POINT: nothing written once left, no error least of all", left, after)
     }
 }

@@ -23,6 +23,7 @@ import org.mochios.android.files.Downloads
 import org.mochios.android.files.FileStore
 import org.mochios.android.i18n.AppContext
 import org.mochios.settings.api.AccountApi
+import org.mochios.settings.ui.Hold
 import org.mochios.settings.ui.login.SettingsStepUpClient
 import org.mochios.settings.ui.networks.FakeKeystore
 import org.robolectric.RobolectricTestRunner
@@ -38,7 +39,8 @@ import java.util.concurrent.TimeUnit
 /**
  * The account's directory switch moves when tapped, not once the server has
  * answered, takes no second tap while the change goes, and goes back when
- * the server refuses.
+ * the server refuses. A screen left as the account is read or saved shows
+ * nothing of the request it left.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
@@ -54,12 +56,16 @@ class AccountPrivacyTest {
     /** Whether the server refuses the update. */
     @Volatile private var refuse = false
 
+    /** The request whose answer is held back while the screen is left, if any. */
+    @Volatile private var hold: Hold? = null
+
     @Before
     fun begin() {
         server = MockWebServer()
         server.dispatcher = object : Dispatcher() {
             override fun dispatch(request: RecordedRequest): MockResponse {
                 val path = request.path.orEmpty().substringBefore("?").removePrefix("/")
+                hold?.pass(path)
                 return when (path) {
                     "settings/-/user/account/identity" ->
                         json("""{"entity": "e1", "fingerprint": "f1", "username": "ada@example.com", "name": "Ada", "privacy": "public", "role": "user"}""")
@@ -83,6 +89,7 @@ class AccountPrivacyTest {
 
     @After
     fun end() {
+        hold?.release()
         server.shutdown()
     }
 
@@ -98,6 +105,13 @@ class AccountPrivacyTest {
     }
 
     private fun model(): AccountViewModel {
+        val made = opened()
+        until { !made.uiState.value.isLoading && made.uiState.value.identity.username.isNotEmpty() }
+        return made
+    }
+
+    /** The account screen as it opens, its account still being read. */
+    private fun opened(): AccountViewModel {
         val retrofit = Retrofit.Builder()
             .baseUrl(server.url("/"))
             .addConverterFactory(GsonConverterFactory.create())
@@ -105,9 +119,37 @@ class AccountPrivacyTest {
         val api = retrofit.create(AccountApi::class.java)
         val session = SessionManager(context)
         runBlocking { session.clearAll() }
-        val made = AccountViewModel(api, SettingsStepUpClient(api, PasskeyManager(context, SessionManager(context))), Downloads(context, FileStore(context)))
-        until { !made.uiState.value.isLoading && made.uiState.value.identity.username.isNotEmpty() }
-        return made
+        return AccountViewModel(api, SettingsStepUpClient(api, PasskeyManager(context, SessionManager(context))), Downloads(context, FileStore(context)))
+    }
+
+    // The screen left as the account is read or a change is saved: the catch
+    // around the request took the cancellation for the server failing, and
+    // showed an error, putting the switch back.
+    @Test
+    fun `an account read left part way shows no error`() {
+        val held = Hold("settings/-/user/account/identity").also { hold = it }
+        val model = opened()
+        val (left, after) = held.leave(model) { model.uiState.value }
+        assertEquals("THE POINT: nothing written once left, no error least of all", left, after)
+    }
+
+    @Test
+    fun `a name saved as the screen is left shows no error`() {
+        val model = model()
+        val held = Hold("settings/-/user/account/identity/update").also { hold = it }
+        model.updateName("Ada Lovelace")
+        model.saveName()
+        val (left, after) = held.leave(model) { model.uiState.value }
+        assertEquals("THE POINT: nothing written once left, no error least of all", left, after)
+    }
+
+    @Test
+    fun `the directory switch moved as the screen is left shows no error and stays`() {
+        val model = model()
+        val held = Hold("settings/-/user/account/identity/update").also { hold = it }
+        model.setPrivacy("private")
+        val (left, after) = held.leave(model) { model.uiState.value }
+        assertEquals("THE POINT: nothing written once left, no error least of all", left, after)
     }
 
     @Test

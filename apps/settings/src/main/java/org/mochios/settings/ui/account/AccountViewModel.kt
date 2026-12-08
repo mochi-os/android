@@ -204,6 +204,8 @@ class AccountViewModel @Inject constructor(
                     identity = identity,
                     nameDraft = identity.name,
                 )
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 _uiState.value = _uiState.value.copy(isLoading = false, error = e.toMochiError())
             }
@@ -225,6 +227,8 @@ class AccountViewModel @Inject constructor(
                     isSaving = false,
                     identity = _uiState.value.identity.copy(name = name),
                 )
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 _uiState.value = _uiState.value.copy(isSaving = false, error = e.toMochiError())
             }
@@ -248,6 +252,8 @@ class AccountViewModel @Inject constructor(
             try {
                 api.updateIdentity(privacy = privacy).unwrapRaw()
                 _uiState.value = _uiState.value.copy(isSaving = false)
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 _uiState.value = _uiState.value.copy(
                     isSaving = false,

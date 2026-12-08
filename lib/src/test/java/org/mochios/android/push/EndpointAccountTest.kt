@@ -47,6 +47,14 @@ import java.util.concurrent.atomic.AtomicInteger
  * the removal was sent with the bound account's token, and the record of it
  * forgotten before the server answered, so the push account was never
  * removed. It is owed until the account is bound again.
+ *
+ * An account switch keeps the next account's session before it moves the
+ * binding, so in between the binding names the account switched away from
+ * while a token minted is the next account's: neither a registration nor a
+ * removal is posted for the account bound then, nor anything kept for it.
+ * The same holds for an FCM registration's answer, which is kept under the
+ * account it was posted for, and only while that account is still the one
+ * bound and signed in.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
@@ -72,6 +80,9 @@ class EndpointAccountTest {
     /** Runs as a registration is posted, before it is answered. */
     @Volatile private var registering: () -> Unit = {}
 
+    /** Runs once, as the next token is asked for, before the mint begins. */
+    @Volatile private var asking: () -> Unit = {}
+
     /** The status a removal is answered with. */
     @Volatile private var removal = 200
 
@@ -89,14 +100,14 @@ class EndpointAccountTest {
             override fun dispatch(request: RecordedRequest): MockResponse {
                 val token = request.getHeader("Authorization").orEmpty().removePrefix("Bearer ")
                 return when (request.path) {
-                    // The token is the account's bound as it is asked for.
+                    // The token is the account's whose session asks for it.
                     "/_/token" -> {
                         minted.incrementAndGet()
-                        val bound = runBlocking { session.getBoundIdentity() }
+                        val signed = runBlocking { session.occupant().identity }
                         minting()
-                        json("""{"token": "token-$bound", "asset": ""}""")
+                        json("""{"token": "token-$signed", "asset": ""}""")
                     }
-                    "/notifications/-/push/register" -> {
+                    "/notifications/-/push/register", "/notifications/-/push/register/fcm" -> {
                         posted += token
                         asked += "register $token"
                         registering()
@@ -116,9 +127,8 @@ class EndpointAccountTest {
         runBlocking {
             session.clearAll()
             session.setServerUrl(origin())
-            session.saveSession("s1", origin = origin())
-            session.setBoundAccount("B")
         }
+        adopt("B")
         val retrofit = Retrofit.Builder()
             .baseUrl(server.url("/"))
             .addConverterFactory(GsonConverterFactory.create())
@@ -127,7 +137,12 @@ class EndpointAccountTest {
         deps = object : PushEntryPoint {
             override fun sessionManager(): SessionManager = session
             override fun okHttpClient(): OkHttpClient = OkHttpClient()
-            override fun authRepository(): AuthRepository = auth
+            override fun authRepository(): AuthRepository {
+                val hook = asking
+                asking = {}
+                hook()
+                return auth
+            }
             override fun notificationsRepository(): NotificationsRepository = error("not used")
             override fun pushAccountStore(): PushAccountStore = accounts
             override fun deviceStore(): DeviceStore = DeviceStore(context)
@@ -150,8 +165,24 @@ class EndpointAccountTest {
         }
     }
 
-    /** Bind [instance], as the account picker does. */
+    /** Bind [instance], leaving the session held as it is. */
     private fun bind(instance: String) = runBlocking { session.setBoundAccount(instance) }
+
+    /** Keep [instance]'s session, the first half of a switch to it, which binds it after. */
+    private fun enter(instance: String) = runBlocking { session.saveSession("s-$instance", instance, origin()) }
+
+    /** Switch to [instance], as the account picker does: its session kept, then the account bound. */
+    private fun adopt(instance: String) {
+        enter(instance)
+        bind(instance)
+    }
+
+    /** This phone's FCM registration, as the account bound makes it. */
+    private fun install(): FcmRegistrar.Outcome = runBlocking {
+        withTimeout(10_000) {
+            FcmRegistrar.registerFor(deps, context, OkHttpClient(), origin(), "installation", keys = { FcmKeys.Public("auth", "key") })
+        }
+    }
 
     /** The distributor announcing an endpoint for [instance]. */
     private fun announce(instance: String) = runBlocking {
@@ -218,7 +249,7 @@ class EndpointAccountTest {
     fun `an owed removal is settled with the account's own token once it is bound again, before it registers`() {
         accounts.store("A", "old-A")
         retire("A")
-        bind("A")
+        adopt("A")
         announce("A")
         assertEquals(
             "THE POINT: removed with A's token, then registered",
@@ -231,7 +262,7 @@ class EndpointAccountTest {
     // minted holds the next account's token.
     @Test
     fun `an owed removal is not sent once another account is bound as its token is minted`() {
-        bind("A")
+        adopt("A")
         accounts.store("A", "old-A")
         minting = { bind("B") }
         retire("A")
@@ -242,7 +273,7 @@ class EndpointAccountTest {
     // once with its token, and forgotten once the server confirms.
     @Test
     fun `a registration retired for the account bound is removed with its token`() {
-        bind("A")
+        adopt("A")
         accounts.store("A", "old-A")
         retire("A")
         assertEquals(listOf(listOf("remove old-A token-A"), null, emptySet<String>()), owed())
@@ -250,7 +281,7 @@ class EndpointAccountTest {
 
     @Test
     fun `a removal the server does not confirm stays owed, and one it no longer holds is forgotten`() {
-        bind("A")
+        adopt("A")
         accounts.store("A", "old-A")
         removal = 503
         retire("A")
@@ -262,5 +293,79 @@ class EndpointAccountTest {
             listOf(listOf("remove old-A token-A", "remove old-A token-A"), null, emptySet<String>()),
             owed(),
         )
+    }
+
+    // A switch from A to B part way: B's session kept, A still bound. The
+    // binding alone let A's endpoint be posted with B's token, tying A's
+    // endpoint to B on the server.
+    @Test
+    fun `an endpoint announced for the account bound while the next account's session is kept is neither posted nor kept`() {
+        adopt("A")
+        enter("B")
+        announce("A")
+        assertEquals("THE POINT: nothing posted, nothing kept", listOf(emptyList<String>(), null, null, false), left())
+        assertEquals("nor a token minted", 0, minted.get())
+    }
+
+    @Test
+    fun `a registration retired for the account bound while the next account's session is kept is not removed, and stays owed`() {
+        adopt("A")
+        accounts.store("A", "old-A")
+        enter("B")
+        retire("A")
+        assertEquals("THE POINT: nothing asked, and the removal owed", listOf(emptyList<String>(), null, setOf("old-A")), owed())
+        assertEquals("nor a token minted", 0, minted.get())
+    }
+
+    // The switch begins once the account is checked, before the token is
+    // minted: the token is B's, though A is still bound.
+    @Test
+    fun `an endpoint whose next account's session is kept as its token is asked for is neither posted nor kept`() {
+        adopt("A")
+        asking = { enter("B") }
+        announce("A")
+        assertEquals("THE POINT: nothing posted, nothing kept", listOf(emptyList<String>(), null, null, false), left())
+    }
+
+    @Test
+    fun `an owed removal whose next account's session is kept as its token is asked for is not sent`() {
+        adopt("A")
+        accounts.store("A", "old-A")
+        asking = { enter("B") }
+        retire("A")
+        assertEquals("THE POINT: nothing removed, and still owed", listOf(emptyList<String>(), null, setOf("old-A")), owed())
+    }
+
+    @Test
+    fun `an endpoint whose next account's session is kept as it is posted keeps nothing of the answer`() {
+        adopt("A")
+        registering = { enter("B") }
+        announce("A")
+        assertEquals("THE POINT: posted with A's token, and nothing kept", listOf(listOf("token-A"), null, null, false), left())
+    }
+
+    // CONTROL: the FCM registration of the account bound keeps its push
+    // account under it, and the memo.
+    @Test
+    fun `an FCM registration keeps its push account under the account bound`() {
+        assertEquals(FcmRegistrar.Outcome.REGISTERED, install())
+        assertEquals(listOf(listOf("token-B"), null, "push-B", true), left())
+    }
+
+    // The answer was kept under whichever account was bound when it came:
+    // B's push account filed under A, whose sign-out then removed B's push,
+    // while B's own sign-out found nothing to remove.
+    @Test
+    fun `an FCM registration whose account is switched away from as it is posted keeps nothing of the answer`() {
+        registering = { adopt("A") }
+        install()
+        assertEquals("THE POINT: posted with B's token, and nothing kept", listOf(listOf("token-B"), null, null, false), left())
+    }
+
+    @Test
+    fun `an FCM registration whose next account's session is kept as it is posted keeps nothing of the answer`() {
+        registering = { enter("A") }
+        install()
+        assertEquals("THE POINT: posted with B's token, and nothing kept", listOf(listOf("token-B"), null, null, false), left())
     }
 }

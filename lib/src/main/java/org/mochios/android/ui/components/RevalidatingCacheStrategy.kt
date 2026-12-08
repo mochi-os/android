@@ -732,11 +732,11 @@ private class Unheld(private val network: NetworkClient) : NetworkClient {
  * An image answered is noted in that turn once its bytes are stored, as newer
  * than every copy read before it ([Load]), and every image of the copy the
  * loader's memory holds let go of ([Latest]); so is a refusal, whether or not
- * the loader stores it. Any other answer that stores no image is not: one
- * whose bytes break off, of which the loader stores nothing, one with no
- * bytes, one the loader could not store, or a web page. The lifetime an
- * answer gives its copy is kept in that turn too, once the answer is stored
- * ([Lifetime]).
+ * the loader stores it, and one it could not store takes the copy from disk.
+ * Any other answer that stores no image is not: one whose bytes break off, of
+ * which the loader stores nothing, one with no bytes, one the loader could not
+ * store, or a web page. The lifetime an answer gives its copy is kept in that
+ * turn too, once the answer is stored ([Lifetime]).
  *
  * A 304 to an asking after the held copy that the loader could not store,
  * for want of the copy's entry, leaves it nothing to draw: it asks again for
@@ -760,8 +760,15 @@ private class Storing(private val network: NetworkClient) : NetworkClient {
                 } finally {
                     // The loader fails a refusal once it is written, if the
                     // entry takes it: either way, nothing read of the copy
-                    // before it stands.
-                    if (response.code in REFUSALS) supersede(entry, key)
+                    // before it stands. One the entry did not take, as it
+                    // takes none while another load holds the copy open,
+                    // left the copy a 200, to be drawn once more by the next
+                    // held load before its server is asked: it goes from
+                    // disk, as on the asking again ([again]).
+                    if (response.code in REFUSALS) {
+                        if (entry != null && !refused(entry)) runCatching { entry.disk?.remove(key) }
+                        supersede(entry, key)
+                    }
                 }
                 if (written(result)) {
                     lifetime.keep()
@@ -842,6 +849,27 @@ private class Storing(private val network: NetworkClient) : NetworkClient {
         } catch (_: IllegalArgumentException) {
             // A description cut short or garbled.
             null
+        }
+    }
+
+    /**
+     * Whether the copy under [entry]'s key is held as a refusal, as the
+     * loader writes one the entry takes: false when no copy is held, or its
+     * description cannot be read. The loader fails a refusal whether or not
+     * it was written, so what it made of it does not say.
+     */
+    @OptIn(InternalCoilApi::class)
+    private fun refused(entry: Entry): Boolean {
+        val cache = entry.disk ?: return false
+        return try {
+            cache.openSnapshot(entry.name)?.use { snapshot ->
+                cache.fileSystem.read(snapshot.metadata) { CacheNetworkResponse.readFrom(this) }.code in REFUSALS
+            } ?: false
+        } catch (_: IOException) {
+            false
+        } catch (_: IllegalArgumentException) {
+            // A description cut short or garbled.
+            false
         }
     }
 

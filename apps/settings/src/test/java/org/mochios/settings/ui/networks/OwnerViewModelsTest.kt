@@ -6,6 +6,7 @@
 package org.mochios.settings.ui.networks
 
 import android.os.Looper
+import okhttp3.OkHttpClient
 import okhttp3.mockwebserver.Dispatcher
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
@@ -24,6 +25,8 @@ import org.mochios.settings.api.DomainsApi
 import org.mochios.settings.api.NetworksApi
 import org.mochios.settings.api.SessionsApi
 import org.mochios.settings.api.SystemStatusApi
+import org.mochios.settings.ui.Hold
+import org.mochios.settings.ui.Sent
 import org.mochios.settings.ui.handles.SystemHandlesViewModel
 import org.mochios.settings.ui.home.SettingsHomeViewModel
 import org.mochios.settings.ui.login.SettingsStepUpClient
@@ -41,7 +44,10 @@ import java.net.URLDecoder
 import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.TimeUnit
 
-/** The Sessions screen's sign-ins and the Status screen's other networks, against a server. */
+/**
+ * The Sessions screen's sign-ins and the Status screen's other networks,
+ * against a server, and the Status screen left as a request waits.
+ */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
 class OwnerViewModelsTest {
@@ -68,6 +74,12 @@ class OwnerViewModelsTest {
     /** The query of each registry request, in order. */
     private val registry = CopyOnWriteArrayList<Map<String, String>>()
 
+    /** The request whose answer is held back while the screen is left, if any. */
+    @Volatile private var hold: Hold? = null
+
+    /** Every request the client sends, whether or not it reaches the server. */
+    private val sent = Sent()
+
     @Before
     fun begin() {
         AppContext.set(context)
@@ -76,7 +88,9 @@ class OwnerViewModelsTest {
             override fun dispatch(request: RecordedRequest): MockResponse {
                 val path = request.path.orEmpty().substringBefore("?").removePrefix("/")
                 requests += path to request.body.readUtf8()
+                hold?.pass(path)
                 return when (path) {
+                    "settings/-/system/update/install" -> json("""{"ok": true}""")
                     "settings/-/user/account/sessions" -> json(
                         """{"sessions": [], "passwords": [{"hash": "p", "kind": "password", "used": 5}],
                            "signins": [${if (signins > 0) """{"hash": "s", "kind": "signin", "used": 1}""" else ""}]}""",
@@ -117,12 +131,19 @@ class OwnerViewModelsTest {
     }
 
     @After
-    fun end() = server.shutdown()
+    fun end() {
+        hold?.release()
+        server.shutdown()
+    }
 
     private fun json(body: String) = MockResponse().setBody(body).setHeader("Content-Type", "application/json")
 
     private val retrofit by lazy {
-        Retrofit.Builder().baseUrl(server.url("/")).addConverterFactory(GsonConverterFactory.create()).build()
+        Retrofit.Builder()
+            .baseUrl(server.url("/"))
+            .client(OkHttpClient.Builder().addInterceptor(sent).build())
+            .addConverterFactory(GsonConverterFactory.create())
+            .build()
     }
 
     private fun handlesModel() = SystemHandlesViewModel(
@@ -223,6 +244,94 @@ class OwnerViewModelsTest {
         model.stepUp.prove("proof")
         until { requests.any { it.first == "settings/-/system/networks/key/replace" } && model.uiState.value.replacing == null }
         assertEquals(mapOf("domain" to "m.example", "token" to "proof"), form("settings/-/system/networks/key/replace"))
+    }
+
+    private fun statusModel() = SystemStatusViewModel(
+        retrofit.create(SystemStatusApi::class.java),
+        retrofit.create(NetworksApi::class.java),
+        SettingsStepUpClient(retrofit.create(AccountApi::class.java), PasskeyManager(context, SessionManager(context))),
+    )
+
+    /**
+     * The Status screen left as its request for [path] waits, sent as it
+     * opens or, with [ask], by what [ask] does once it has opened: what it
+     * shows and every request sent, as it is left and once the answer has
+     * had time to land.
+     */
+    private fun statusLeft(path: String, ask: ((SystemStatusViewModel) -> Unit)? = null): Pair<List<Any?>, List<Any?>> {
+        val held = Hold(path)
+        if (ask == null) hold = held
+        val model = statusModel()
+        if (ask != null) {
+            until { !model.uiState.value.isLoading }
+            hold = held
+            ask(model)
+        }
+        return held.leave(model) { listOf(model.uiState.value, sent.paths.toList()) }
+    }
+
+    /** An update installed, with the step-up's proof. */
+    private fun install(model: SystemStatusViewModel) {
+        model.installUpdate()
+        model.stepUp.prove("proof")
+    }
+
+    /** A Matrix server key replaced, with the step-up's proof. */
+    private fun replace(model: SystemStatusViewModel) {
+        model.replaceServerKey("m.example")
+        model.stepUp.prove("proof")
+    }
+
+    // The Status screen left as it reads the server: the catch around each
+    // read took the cancellation for the server failing and showed an error,
+    // or, around a read the screen can do without, went on to the next read
+    // and showed what it had.
+    @Test
+    fun `a status read left as it reads the settings shows no error`() {
+        val (left, after) = statusLeft("settings/-/system/settings/list")
+        assertEquals("THE POINT: nothing written or asked once left", left, after)
+    }
+
+    @Test
+    fun `a status read left as it reads the update asks nothing more`() {
+        val (left, after) = statusLeft("settings/-/system/update")
+        assertEquals("THE POINT: nothing written or asked once left", left, after)
+    }
+
+    @Test
+    fun `a status read left as it reads the peers asks nothing more`() {
+        val (left, after) = statusLeft("settings/-/system/peers")
+        assertEquals("THE POINT: nothing written or asked once left", left, after)
+    }
+
+    @Test
+    fun `a status read left as it reads the other networks shows nothing`() {
+        val (left, after) = statusLeft("settings/-/system/networks")
+        assertEquals("THE POINT: nothing written or asked once left", left, after)
+    }
+
+    @Test
+    fun `an update install left as it is sent shows no error`() {
+        val (left, after) = statusLeft("settings/-/system/update/install", ::install)
+        assertEquals("THE POINT: nothing written or asked once left", left, after)
+    }
+
+    @Test
+    fun `an update install left as the update is read again shows nothing`() {
+        val (left, after) = statusLeft("settings/-/system/update", ::install)
+        assertEquals("THE POINT: nothing written or asked once left", left, after)
+    }
+
+    @Test
+    fun `a server key replacement left as it is sent shows no error`() {
+        val (left, after) = statusLeft("settings/-/system/networks/key/replace", ::replace)
+        assertEquals("THE POINT: nothing written or asked once left", left, after)
+    }
+
+    @Test
+    fun `a server key replacement left as the networks are read again shows nothing`() {
+        val (left, after) = statusLeft("settings/-/system/networks", ::replace)
+        assertEquals("THE POINT: nothing written or asked once left", left, after)
     }
 
     @Test

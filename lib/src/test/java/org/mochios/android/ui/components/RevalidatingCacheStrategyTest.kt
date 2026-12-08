@@ -733,6 +733,49 @@ class RevalidatingCacheStrategyTest {
         assertEquals("a newer answer is held as ever", "second", bounded { load(path, reading = Reading(), through = frozen) })
     }
 
+    // As above, refused as it is asked after, where the loader writes a
+    // refusal over the copy when the entry takes it: held open, the entry
+    // took none, and the copy, left a 200, was drawn once more by the next
+    // held load, before its server was asked.
+    @Test
+    fun `a copy refused on asking after it as it is held open is drawn by no held load until a newer answer replaces it`() {
+        val path = "/people/refused-open/-/avatar"
+        val cache = loader.diskCache!!
+        seeded(path)
+        clock = 400_000
+        answers += MockResponse().setResponseCode(404)
+        val held = cache.openSnapshot(address(path))!!
+        try {
+            assertTrue(RevalidatingCacheStrategy.refusal(runCatching { bounded { load(path, through = frozen) } }.exceptionOrNull()))
+            assertEquals("asked after with the copy's validator", "$path \"a\"", seen.last())
+            assertTrue(
+                "THE POINT: no held load draws it, though it is held open still",
+                runCatching { bounded { load(path, reading = Reading(), through = frozen) } }.isFailure,
+            )
+            assertEquals("whoever holds it open reads it still", "first", cache.fileSystem.read(held.data) { readUtf8() })
+        } finally {
+            held.close()
+        }
+        assertNull("its files go once it is let go of", cache.openSnapshot(address(path)))
+        answers += answer("second", "\"b\"")
+        assertEquals("second", bounded { load(path, through = frozen) })
+        assertEquals("a newer answer is held as ever", "second", bounded { load(path, reading = Reading(), through = frozen) })
+    }
+
+    // CONTROL: a refusal the entry takes is held over the copy, as ever, and
+    // no held load draws the copy.
+    @Test
+    fun `a copy refused on asking after it is held as the refusal`() {
+        val path = "/people/refused-stored/-/avatar"
+        val cache = loader.diskCache!!
+        seeded(path)
+        clock = 400_000
+        answers += MockResponse().setResponseCode(404)
+        assertTrue(RevalidatingCacheStrategy.refusal(runCatching { bounded { load(path, through = frozen) } }.exceptionOrNull()))
+        assertNotNull("the refusal is held over the copy", cache.openSnapshot(address(path))?.also { it.close() })
+        assertTrue("and no held load draws the copy", runCatching { bounded { load(path, reading = Reading(), through = frozen) } }.isFailure)
+    }
+
     @Test
     fun `a copy with no lifetime never falls due`() {
         answers += answer("bytes", "\"x\"", control = null)

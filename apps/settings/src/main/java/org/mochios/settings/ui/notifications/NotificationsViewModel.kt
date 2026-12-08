@@ -222,6 +222,8 @@ class NotificationsViewModel @Inject constructor(
                 // the two go out once.
                 refreshLatest()
                 loadPicker(debounce = true)
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 _uiState.value = _uiState.value.copy(topics = before, error = e.toMochiError())
             }
@@ -320,6 +322,8 @@ class NotificationsViewModel @Inject constructor(
                 repository.clearAll()
                 _uiState.value = _uiState.value.copy(items = emptyList(), unreadCount = 0)
                 unread.refreshLatest()
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 _uiState.value = _uiState.value.copy(error = e.toMochiError())
             }

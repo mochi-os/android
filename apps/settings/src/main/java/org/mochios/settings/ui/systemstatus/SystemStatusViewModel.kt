@@ -8,6 +8,7 @@ package org.mochios.settings.ui.systemstatus
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -89,6 +90,8 @@ class SystemStatusViewModel @Inject constructor(
                 // Update is optional — failures here shouldn't blank the page.
                 val update = try {
                     api.getUpdate().bodyOrNull()
+                } catch (e: CancellationException) {
+                    throw e
                 } catch (_: Exception) {
                     null
                 }
@@ -96,6 +99,8 @@ class SystemStatusViewModel @Inject constructor(
                 // (older servers don't expose the endpoint).
                 val peersData = try {
                     api.getPeers().bodyOrNull()
+                } catch (e: CancellationException) {
+                    throw e
                 } catch (_: Exception) {
                     null
                 }
@@ -103,6 +108,8 @@ class SystemStatusViewModel @Inject constructor(
                 // has no such endpoint.
                 val networks = try {
                     networksApi.system().bodyOrNull()
+                } catch (e: CancellationException) {
+                    throw e
                 } catch (_: Exception) {
                     null
                 }
@@ -119,6 +126,8 @@ class SystemStatusViewModel @Inject constructor(
                     network = peersData?.network,
                     counts = peersData?.counts,
                 )
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 _uiState.value = _uiState.value.copy(isLoading = false, error = e.toMochiError())
             }
@@ -133,10 +142,14 @@ class SystemStatusViewModel @Inject constructor(
                 // Re-fetch update info; pending field will surface "Installing X…".
                 val update = try {
                     api.getUpdate().bodyOrNull()
+                } catch (e: CancellationException) {
+                    throw e
                 } catch (_: Exception) {
                     _uiState.value.update
                 }
                 _uiState.value = _uiState.value.copy(isInstalling = false, update = update)
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 _uiState.value = _uiState.value.copy(isInstalling = false, installError = e.toMochiError())
             }
@@ -155,10 +168,14 @@ class SystemStatusViewModel @Inject constructor(
                 _messages.emit(AppContext.get().getString(R.string.system_status_key_replaced))
                 val networks = try {
                     networksApi.system().bodyOrNull()
+                } catch (e: CancellationException) {
+                    throw e
                 } catch (_: Exception) {
                     _uiState.value.networks
                 }
                 _uiState.value = _uiState.value.copy(replacing = null, networks = networks)
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 val error = e.toMochiError()
                 _uiState.value = _uiState.value.copy(replacing = null)

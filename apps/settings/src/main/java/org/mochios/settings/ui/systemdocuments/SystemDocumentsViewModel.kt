@@ -8,6 +8,7 @@ package org.mochios.settings.ui.systemdocuments
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -70,6 +71,8 @@ class SystemDocumentsViewModel @Inject constructor(
                     isLoading = false,
                     documents = data.documents,
                 )
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 _uiState.value = _uiState.value.copy(isLoading = false, error = e.toMochiError())
             }
@@ -97,6 +100,8 @@ class SystemDocumentsViewModel @Inject constructor(
             try {
                 val document = api.get(name, language).unwrapRaw()
                 _uiState.value = _uiState.value.copy(loadingDocument = false, current = document)
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 _uiState.value = _uiState.value.copy(loadingDocument = false, error = e.toMochiError())
             }
@@ -117,6 +122,8 @@ class SystemDocumentsViewModel @Inject constructor(
                     current = document,
                     savedToast = true,
                 )
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 _uiState.value = _uiState.value.copy(
                     savingKey = null,

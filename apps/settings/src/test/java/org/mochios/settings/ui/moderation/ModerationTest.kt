@@ -8,6 +8,8 @@ package org.mochios.settings.ui.moderation
 import android.os.Looper
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.launch
 import okhttp3.mockwebserver.Dispatcher
 import okhttp3.mockwebserver.MockResponse
@@ -35,6 +37,7 @@ import org.mochios.settings.api.SystemBlocks
 import org.mochios.settings.api.SystemHosts
 import org.mochios.settings.api.XmppHealth
 import org.mochios.settings.api.XmppLink
+import org.mochios.settings.ui.Hold
 import org.mochios.settings.ui.login.SettingsStepUpClient
 import org.mochios.settings.ui.login.prove
 import org.mochios.settings.ui.login.proving
@@ -70,6 +73,12 @@ class ModerationTest {
     @Volatile private var resolving: java.util.concurrent.CountDownLatch? = null
     @Volatile private var second = false
 
+    /** The request whose answer is held back while the screen is left, if any. */
+    @Volatile private var leaving: Hold? = null
+
+    /** What collects each view model's messages, cancelled as the test ends. */
+    private val collectors = CopyOnWriteArrayList<Job>()
+
     private val flag = Report(
         id = "r1",
         network = "fediverse",
@@ -87,6 +96,7 @@ class ModerationTest {
             override fun dispatch(request: RecordedRequest): MockResponse {
                 val path = request.path.orEmpty().removePrefix("/")
                 requests += path to request.body.readUtf8()
+                leaving?.pass(path.substringBefore("?"))
                 return when (path.substringBefore("?")) {
                     "settings/-/system/reports/list" -> json(
                         """{"reports": [{"id": "r1", "network": "fediverse", "reporter": {"id": "https://remote.example/actor", "name": "remote.example", "blockable": true, "host": "remote.example"},
@@ -123,7 +133,11 @@ class ModerationTest {
     }
 
     @After
-    fun end() = server.shutdown()
+    fun end() {
+        collectors.forEach { collector -> collector.cancel() }
+        leaving?.release()
+        server.shutdown()
+    }
 
     private fun json(body: String) = MockResponse().setBody(body).setHeader("Content-Type", "application/json")
 
@@ -312,5 +326,56 @@ class ModerationTest {
         assertEquals("r2", form("settings/-/system/reports/resolve")["id"])
         // One at a time, in the order tapped: the second waited for the first's answer.
         assertEquals(listOf("resolve", "resolved", "resolve", "resolved"), order)
+    }
+
+    private fun reportsModel() =
+        SystemReportsViewModel(api, SettingsStepUpClient(retrofit.create(AccountApi::class.java), PasskeyManager(context, SessionManager(context))))
+
+    /** What [messages] tells from now on, until the test ends. */
+    private fun told(messages: SharedFlow<String>): List<String> {
+        val out = CopyOnWriteArrayList<String>()
+        collectors += CoroutineScope(Dispatchers.Unconfined).launch { messages.collect { message -> out += message } }
+        return out
+    }
+
+    // The screen left as it reads the server or a change goes: the catch
+    // around the request took the cancellation for the server failing, and
+    // showed an error or told the change failed.
+    @Test
+    fun `blocks read as the screen is left show no error`() {
+        val held = Hold("settings/-/system/blocks/list").also { leaving = it }
+        val model = SystemBlocksViewModel(api)
+        val (left, after) = held.leave(model) { model.uiState.value }
+        assertEquals("THE POINT: nothing written once left, no error least of all", left, after)
+    }
+
+    @Test
+    fun `a block added as the screen is left tells nothing`() {
+        val model = SystemBlocksViewModel(api)
+        until { !model.uiState.value.isLoading }
+        val said = told(model.messages)
+        val held = Hold("settings/-/system/blocks/add").also { leaving = it }
+        model.block("troll@chat.example")
+        val (left, after) = held.leave(model) { said.toList() }
+        assertEquals("THE POINT: nothing told once left", left, after)
+    }
+
+    @Test
+    fun `reports read as the screen is left show no error`() {
+        val held = Hold("settings/-/system/reports/list").also { leaving = it }
+        val model = reportsModel()
+        val (left, after) = held.leave(model) { model.uiState.value }
+        assertEquals("THE POINT: nothing written once left, no error least of all", left, after)
+    }
+
+    @Test
+    fun `a report dismissed as the screen is left tells nothing`() {
+        val model = reportsModel()
+        until { !model.uiState.value.isLoading }
+        val said = told(model.messages)
+        val held = Hold("settings/-/system/reports/resolve").also { leaving = it }
+        model.dismiss(flag)
+        val (left, after) = held.leave(model) { said.toList() }
+        assertEquals("THE POINT: nothing told once left", left, after)
     }
 }

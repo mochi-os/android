@@ -354,6 +354,30 @@ class HeldImageTest {
         assertTrue(next.asking)
     }
 
+    // The person removed their avatar as another view held its copy open: the
+    // refusal of the asking after it could not be stored over the copy, and
+    // the next view drew the copy once more from disk before its server was
+    // asked.
+    @Test
+    fun `an image refused as another view holds its copy open is not drawn again from disk`() {
+        seed()
+        offset = 400_000
+        answers += MockResponse().setResponseCode(404)
+        val open = loader.diskCache!!.openSnapshot(address)!!
+        val result = try {
+            bounded { loader.execute(ImageRequest.Builder(context).data(address).build()) }
+        } finally {
+            open.close()
+        }
+        assertTrue(result is ErrorResult && RevalidatingCacheStrategy.refusal(result.throwable))
+        assertEquals("asked after with the copy's validator", listOf("-", "\"a\""), seen.toList())
+        val next = held()
+        val (again, quiet) = step(next)
+        assertTrue("THE POINT: nor is the copy drawn again from disk", again is ErrorResult)
+        assertNull("the held load finding no copy is not the caller's to see", quiet)
+        assertTrue(next.asking)
+    }
+
     // The connection dropped as a new image came: it says nothing of the
     // image held.
     @Test

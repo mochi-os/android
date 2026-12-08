@@ -18,6 +18,7 @@ import okhttp3.OkHttpClient
 import okhttp3.Request
 import org.json.JSONObject
 import org.mochios.android.BuildConfig
+import org.mochios.android.auth.SessionManager
 import org.mochios.android.util.isServerOrigin
 import org.unifiedpush.android.connector.MessagingReceiver
 import org.unifiedpush.android.connector.data.PushEndpoint
@@ -91,7 +92,8 @@ class MochiPushReceiver : MessagingReceiver() {
      * sign-out then removes. The other registers again when it is next bound
      * ([PushTransport]). The account is checked again once the token is
      * minted, which an account switched to meanwhile would have minted, and
-     * once the server has answered, before anything is kept.
+     * once the server has answered, before anything is kept. Each check asks
+     * for the session's account as well as the binding ([holds]).
      *
      * The removals the account owes ([PushAccountStore.owe]) are settled
      * first, while it is bound and before a registration that may replace
@@ -106,7 +108,7 @@ class MochiPushReceiver : MessagingReceiver() {
         p256dh: String,
     ) {
         val identity = deps.sessionManager().getBoundIdentity().orEmpty()
-        if (identity.isBlank() || instance != identity) {
+        if (identity.isBlank() || instance != identity || !deps.sessionManager().holds(identity)) {
             Log.i(TAG, "register: endpoint announced for an account not bound; not posting")
             return
         }
@@ -143,7 +145,7 @@ class MochiPushReceiver : MessagingReceiver() {
             return
         }
         val token = deps.authRepository().fetchToken("notifications").getOrNull() ?: return
-        if (deps.sessionManager().getBoundIdentity() != identity) {
+        if (!deps.sessionManager().holds(identity)) {
             Log.i(TAG, "register: the account bound changed as the token was minted; not posting")
             return
         }
@@ -161,7 +163,7 @@ class MochiPushReceiver : MessagingReceiver() {
         // neither the push account answered nor the memo of its registration,
         // which would stand while another account is bound. It registers
         // again when it is next bound.
-        if (deps.sessionManager().getBoundIdentity() != identity) {
+        if (!deps.sessionManager().holds(identity)) {
             Log.i(TAG, "register: the account bound changed as the endpoint was posted; not keeping the answer")
             return
         }
@@ -279,22 +281,22 @@ class MochiPushReceiver : MessagingReceiver() {
 /**
  * Remove from the server held the push accounts [instance] owes removals of
  * ([PushAccountStore.owe]), with a notifications token minted for [instance]:
- * nothing is asked while another account is bound, nor posted once the
- * account bound has changed as the token was minted, since the token is then
- * the other account's. Each is forgotten once the server says it is gone, a
- * 2xx or a 404; any other answer, or none, leaves it owed for the next time
- * [instance] is bound, when this runs again ([MochiPushReceiver.register],
- * [PushTransport.configure]).
+ * nothing is asked while another account is bound or the session is
+ * another's ([holds]), nor posted once either has changed as the token was
+ * minted, since the token is then the other account's. Each is forgotten once
+ * the server says it is gone, a 2xx or a 404; any other answer, or none,
+ * leaves it owed for the next time [instance] is bound, when this runs again
+ * ([MochiPushReceiver.register], [PushTransport.configure]).
  */
 internal suspend fun settleRemovals(deps: PushEntryPoint, instance: String) {
     val sessions = deps.sessionManager()
     val store = deps.pushAccountStore()
     val owed = store.owed(instance)
     if (owed.isEmpty()) return
-    if (instance.isBlank() || sessions.getBoundIdentity() != instance) return
+    if (instance.isBlank() || !sessions.holds(instance)) return
     val server = sessions.getServerUrlBlocking()
     val token = deps.authRepository().fetchToken("notifications").getOrNull() ?: return
-    if (sessions.getBoundIdentity() != instance) return
+    if (!sessions.holds(instance)) return
     for (account in owed) {
         val code = postPushAccountsRemove(deps.okHttpClient(), token, server, account)
         if (code in 200..299 || code == 404) {
@@ -304,6 +306,18 @@ internal suspend fun settleRemovals(deps: PushEntryPoint, instance: String) {
         }
     }
 }
+
+/**
+ * Whether [identity] is the account bound and the account the session held
+ * signs in, the one a token minted now is for. An account switch keeps the
+ * next account's session before it moves the binding
+ * ([SessionManager.saveSession], then [SessionManager.setBoundAccount]): in
+ * between, the binding still names the account switched away from, and push
+ * work for it judged by the binding alone would be done with the next
+ * account's credentials. The binding is read first, as a switch moves it last.
+ */
+internal suspend fun SessionManager.holds(identity: String): Boolean =
+    getBoundIdentity() == identity && occupant().identity == identity
 
 /** Ask [server] to remove push account [accountId] with [token]; answers the status. */
 private fun postPushAccountsRemove(client: OkHttpClient, token: String, server: String, accountId: String): Int {

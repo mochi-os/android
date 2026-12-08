@@ -57,6 +57,8 @@ class DisplayViewModel @Inject constructor(
                     defaultThemeId = preferences.defaultTheme(),
                 )
                 cacheActiveThemeAnchors()
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 _uiState.value = _uiState.value.copy(isLoading = false, error = e.toMochiError())
             }
@@ -112,6 +114,8 @@ class DisplayViewModel @Inject constructor(
                 )
                 cacheActiveThemeAnchors()
                 onSuccess()
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 _uiState.value = _uiState.value.copy(isResetting = false, error = e.toMochiError())
             }

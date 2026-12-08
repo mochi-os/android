@@ -8,6 +8,7 @@ package org.mochios.settings.ui.moderation
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -109,6 +110,8 @@ class SystemReportsViewModel @Inject constructor(
                 if (_uiState.value.state == state) {
                     _uiState.value = _uiState.value.copy(isLoading = false, reports = answer.reports, error = null)
                 }
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 _uiState.value = _uiState.value.copy(isLoading = false, error = e.toMochiError())
             }
@@ -152,6 +155,8 @@ class SystemReportsViewModel @Inject constructor(
                 try {
                     block()
                     _messages.emit(AppContext.get().getString(done))
+                } catch (e: CancellationException) {
+                    throw e
                 } catch (e: Exception) {
                     val error = e.toMochiError()
                     _messages.emit(
