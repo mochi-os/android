@@ -35,6 +35,8 @@ import org.mochios.settings.api.Handle
 import org.mochios.settings.api.NetworkAccount
 import org.mochios.settings.api.NetworksApi
 import org.mochios.settings.ui.login.SettingsStepUpClient
+import org.mochios.settings.ui.login.prove
+import org.mochios.settings.ui.login.proving
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
@@ -99,7 +101,7 @@ class NetworksViewModelTest {
     @Before
     fun begin() {
         server = MockWebServer()
-        server.dispatcher = object : Dispatcher() {
+        server.dispatcher = proving(object : Dispatcher() {
             override fun dispatch(request: RecordedRequest): MockResponse {
                 val path = request.path.orEmpty().substringBefore("?").removePrefix("/")
                 val body = request.body.readUtf8()
@@ -169,7 +171,7 @@ class NetworksViewModelTest {
                     else -> MockResponse().setResponseCode(404)
                 }
             }
-        }
+        })
         server.start()
         AppContext.set(context)
         FakeKeystore.install()
@@ -274,7 +276,7 @@ class NetworksViewModelTest {
         // The key can take the account away, so nothing is sent before the step-up.
         assertTrue(model.stepUp.visible.value)
         assertTrue(sent("settings/-/user/networks/account/keys/recovery").isEmpty())
-        model.stepUp.onVerified("proof")
+        model.stepUp.prove("proof")
         until { model.keysDialog.value?.secret?.isNotEmpty() == true }
         assertEquals(mapOf("id" to "b1", "token" to "proof"), sent("settings/-/user/networks/account/keys/recovery").single())
         // THE POINT: the key is the view model's, which outlives the screen,
@@ -295,7 +297,7 @@ class NetworksViewModelTest {
             confirmed = answer
             val made = sent("settings/-/user/networks/account/keys/recovery").size
             model.recovery(account)
-            model.stepUp.onVerified("proof")
+            model.stepUp.prove("proof")
             until { sent("settings/-/user/networks/account/keys/recovery").size > made && model.uiState.value.busy.isEmpty() }
         }
         make(false)
@@ -384,7 +386,7 @@ class NetworksViewModelTest {
         assertTrue("a cancelled step-up sends nothing", sent(removal).isEmpty())
         assertTrue(model.uiState.value.moving.isEmpty())
         model.remove(account)
-        model.stepUp.onVerified("proof")
+        model.stepUp.prove("proof")
         // THE POINT: once through, the switch moves off at once, before the
         // server answers, and the removal carries the proof.
         assertEquals(mapOf("f1" to false), model.uiState.value.moving)
@@ -419,7 +421,7 @@ class NetworksViewModelTest {
         settle()
         assertTrue("a cancelled step-up sends nothing", sent(path).isEmpty())
         act()
-        model.stepUp.onVerified("proof")
+        model.stepUp.prove("proof")
         until { sent(path).isNotEmpty() && model.uiState.value.busy.isEmpty() }
         return sent(path)
     }
@@ -557,7 +559,7 @@ class NetworksViewModelTest {
         assertTrue(model.stepUp.visible.value)
         settle()
         assertTrue(order.isEmpty())
-        model.stepUp.onVerified("proof")
+        model.stepUp.prove("proof")
         until { model.passwordDialog.value?.password?.isNotEmpty() == true }
         // THE POINT: the home feed is saved, then the password made with the proof.
         assertEquals(listOf("home", "password"), order.toList())
@@ -575,7 +577,7 @@ class NetworksViewModelTest {
         homeRefused = true
         model.openPassword(account)
         model.password(account, "Phone", NetworksViewModel.HOME_NEW)
-        model.stepUp.onVerified("again")
+        model.stepUp.prove("again")
         until { "password" !in model.uiState.value.busy && order.isNotEmpty() }
         settle()
         // THE POINT: a refused home feed stops there; no password is made.
@@ -591,7 +593,7 @@ class NetworksViewModelTest {
         val account = NetworkAccount(id = "b1", type = "bluesky", hosted = true)
         model.openPassword(account)
         model.password(account, "Phone", NetworksViewModel.HOME_NEW)
-        model.stepUp.onVerified("one")
+        model.stepUp.prove("one")
         until { "password" in order && "password" !in model.uiState.value.busy }
         // A new feed names the home it replaces, none, so the server keeps a
         // home an earlier attempt made rather than making another.
@@ -605,7 +607,7 @@ class NetworksViewModelTest {
         assertEquals("n", open.account.home)
         passwordRefused = false
         model.password(open.account, "Phone", null)
-        model.stepUp.onVerified("two")
+        model.stepUp.prove("two")
         until { model.passwordDialog.value?.password?.isNotEmpty() == true }
         assertEquals(1, sent("settings/-/user/networks/account/home").size)
         assertEquals(listOf("one", "two"), sent("settings/-/user/networks/account/password").map { it["token"] })

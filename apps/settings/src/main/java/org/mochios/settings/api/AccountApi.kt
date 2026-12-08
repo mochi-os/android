@@ -279,7 +279,7 @@ interface AccountApi {
      *  step-up re-authentication. Returns the purge timestamp. */
     @FormUrlEncoded
     @POST("settings/-/user/account/close")
-    suspend fun closeAccount(@Field("token") token: String): Response<CloseResponse>
+    suspend fun closeAccount(@Field("token") token: String, @Tag pinned: Pinned): Response<CloseResponse>
 
     /** Starts the restorable backup bundle; gated on step-up. The server waits a
      *  few seconds for it, so a small one comes back ready with its file, a
@@ -292,6 +292,7 @@ interface AccountApi {
     suspend fun exportData(
         @Field("token") token: String,
         @Field("passphrase") passphrase: String,
+        @Tag pinned: Pinned,
     ): Response<ExportResponse>
 
     /** How the export stands, asked again every few seconds while it is built. */

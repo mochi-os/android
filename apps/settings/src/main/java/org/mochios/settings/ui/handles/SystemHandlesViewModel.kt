@@ -59,7 +59,7 @@ data class SystemHandlesUiState(
 @HiltViewModel
 class SystemHandlesViewModel @Inject constructor(
     private val api: NetworksApi,
-    stepUpClient: SettingsStepUpClient,
+    private val stepUpClient: SettingsStepUpClient,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(SystemHandlesUiState())
@@ -72,7 +72,8 @@ class SystemHandlesViewModel @Inject constructor(
      * Step-up gate for a release, which removes a user's accounts on the
      * handle with all they published, as the administrator's other
      * destructive actions are gated. The release itself reports its own
-     * failure; this reports only a failure to start one.
+     * failure; this reports only a failure to start one. The release holds
+     * its proof to the server that issued it ([SettingsStepUpClient.pin]).
      */
     val stepUp = StepUpController(
         client = stepUpClient,
@@ -168,7 +169,7 @@ class SystemHandlesViewModel @Inject constructor(
     /** Release any user's handle once confirmed, behind a step-up whose proof the release spends. */
     fun release(handle: RegistryHandle) = stepUp.request { token ->
         change("${handle.domain}/${handle.name}", R.string.networks_release_failed) {
-            api.releaseAny(handle.name, handle.domain, token).unwrapEmpty()
+            api.releaseAny(handle.name, handle.domain, token, stepUpClient.pin(token)).unwrapEmpty()
             say(R.string.networks_released)
         }
     }

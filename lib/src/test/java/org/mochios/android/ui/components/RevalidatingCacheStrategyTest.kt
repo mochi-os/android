@@ -45,6 +45,7 @@ import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -696,6 +697,40 @@ class RevalidatingCacheStrategyTest {
         val asked = unstored(path, MockResponse().setResponseCode(404))
         assertTrue("THE POINT: refused", RevalidatingCacheStrategy.refusal(asked.exceptionOrNull()))
         assertTrue("noted, so no image read before it stands", Load().apply { read(key) }.version!!.number > number)
+        // The refusal could not be stored over the copy held open: left a
+        // 200, the copy was drawn once more by the next held load, before its
+        // server was asked.
+        assertTrue(
+            "and the copy refused is held no longer",
+            runCatching { bounded { load(path, reading = Reading(), through = frozen) } }.isFailure,
+        )
+    }
+
+    // As above, read by a held load while the copy is still held open, and
+    // once a newer answer is stored.
+    @Test
+    fun `a copy refused as it is held open is drawn by no held load until a newer answer replaces it`() {
+        val path = "/people/again-refused-open/-/avatar"
+        val cache = loader.diskCache!!
+        seeded(path)
+        clock = 400_000
+        answers += MockResponse().setResponseCode(304).addHeader("ETag", "\"a\"")
+        answers += MockResponse().setResponseCode(404)
+        val held = cache.openSnapshot(address(path))!!
+        try {
+            assertTrue(RevalidatingCacheStrategy.refusal(runCatching { bounded { load(path, through = frozen) } }.exceptionOrNull()))
+            assertTrue(
+                "THE POINT: no held load draws it, though it is held open still",
+                runCatching { bounded { load(path, reading = Reading(), through = frozen) } }.isFailure,
+            )
+            assertEquals("whoever holds it open reads it still", "first", cache.fileSystem.read(held.data) { readUtf8() })
+        } finally {
+            held.close()
+        }
+        assertNull("its files go once it is let go of", cache.openSnapshot(address(path)))
+        answers += answer("second", "\"b\"")
+        assertEquals("second", bounded { load(path, through = frozen) })
+        assertEquals("a newer answer is held as ever", "second", bounded { load(path, reading = Reading(), through = frozen) })
     }
 
     @Test

@@ -65,7 +65,7 @@ data class AccountUiState(
 @HiltViewModel
 class AccountViewModel @Inject constructor(
     private val api: AccountApi,
-    stepUpClient: SettingsStepUpClient,
+    private val stepUpClient: SettingsStepUpClient,
     private val downloads: Downloads,
 ) : ViewModel() {
 
@@ -74,7 +74,8 @@ class AccountViewModel @Inject constructor(
 
     /** Step-up gate for closing the account and for building a data export —
      *  both are key-bearing or destructive, so they re-verify the login
-     *  factors. Only one runs at a time. */
+     *  factors. Only one runs at a time, its proof held to the server that
+     *  issued it ([SettingsStepUpClient.pin]). */
     val stepUp = StepUpController(
         client = stepUpClient,
         scope = viewModelScope,
@@ -107,7 +108,7 @@ class AccountViewModel @Inject constructor(
      *  soft-deleted with a grace period and every session is revoked. */
     fun closeAccount() {
         stepUp.request { token ->
-            api.closeAccount(token).unwrapRaw()
+            api.closeAccount(token, stepUpClient.pin(token)).unwrapRaw()
             _closed.emit(Unit)
         }
     }
@@ -120,7 +121,7 @@ class AccountViewModel @Inject constructor(
         val pass = passphrase.trim()
         if (pass.isEmpty()) return
         stepUp.request { stepUpToken ->
-            val answer = api.exportData(stepUpToken, pass).unwrapRaw()
+            val answer = api.exportData(stepUpToken, pass, stepUpClient.pin(stepUpToken)).unwrapRaw()
             val file = answer.file.ifBlank { answer.filename }
             if (answer.state == "building") {
                 _uiState.update { it.copy(export = Export.Building) }

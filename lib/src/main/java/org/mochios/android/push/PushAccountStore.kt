@@ -51,7 +51,38 @@ class PushAccountStore @Inject constructor(
             .apply()
     }
 
+    /**
+     * [instance]'s registration is gone from the distributor: its account id
+     * is owed a removal on the server, held apart from the one a later
+     * registration keeps ([store]), which must not overwrite it. True when
+     * any removal is owed for [instance] afterwards.
+     */
+    @Synchronized
+    fun owe(instance: String): Boolean {
+        val owed = owed(instance)
+        val live = read(instance) ?: return owed.isNotEmpty()
+        prefs.edit()
+            .putStringSet(debt(instance), owed + live)
+            .remove(key(instance))
+            .apply()
+        return true
+    }
+
+    /** The account ids [instance] owes removals of ([owe]). */
+    fun owed(instance: String): Set<String> = prefs.getStringSet(debt(instance), null).orEmpty().toSet()
+
+    /** [accountId], owed by [instance], is gone from the server. */
+    @Synchronized
+    fun settled(instance: String, accountId: String) {
+        val left = owed(instance) - accountId
+        val editor = prefs.edit()
+        if (left.isEmpty()) editor.remove(debt(instance)) else editor.putStringSet(debt(instance), left)
+        editor.apply()
+    }
+
     private fun key(instance: String) = "push_account_id:$instance"
+
+    private fun debt(instance: String) = "push_account_owed:$instance"
 
     private companion object {
         const val PREF_FILE = "mochi_push"

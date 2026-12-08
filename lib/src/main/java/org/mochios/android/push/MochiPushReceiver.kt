@@ -8,6 +8,7 @@ package org.mochios.android.push
 import android.content.Context
 import android.util.Log
 import dagger.hilt.android.EntryPointAccessors
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -17,7 +18,6 @@ import okhttp3.OkHttpClient
 import okhttp3.Request
 import org.json.JSONObject
 import org.mochios.android.BuildConfig
-import org.mochios.android.auth.AuthRepository
 import org.mochios.android.util.isServerOrigin
 import org.unifiedpush.android.connector.MessagingReceiver
 import org.unifiedpush.android.connector.data.PushEndpoint
@@ -89,7 +89,13 @@ class MochiPushReceiver : MessagingReceiver() {
      * bound account's token, would register it to that account and keep that
      * account's push account under the other's instance, which the other's
      * sign-out then removes. The other registers again when it is next bound
-     * ([PushTransport]).
+     * ([PushTransport]). The account is checked again once the token is
+     * minted, which an account switched to meanwhile would have minted, and
+     * once the server has answered, before anything is kept.
+     *
+     * The removals the account owes ([PushAccountStore.owe]) are settled
+     * first, while it is bound and before a registration that may replace
+     * them.
      */
     internal suspend fun register(
         context: Context,
@@ -103,6 +109,13 @@ class MochiPushReceiver : MessagingReceiver() {
         if (identity.isBlank() || instance != identity) {
             Log.i(TAG, "register: endpoint announced for an account not bound; not posting")
             return
+        }
+        try {
+            settleRemovals(deps, instance)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Log.w(TAG, "register: owed push account removals not settled: ${e.message}")
         }
         val server = deps.sessionManager().getServerUrlBlocking()
         // When the distributor's endpoint is on our own Mochi server,
@@ -129,9 +142,14 @@ class MochiPushReceiver : MessagingReceiver() {
             Log.i(TAG, "register: endpoint already ${verdict.name.lowercase()}; not re-posting")
             return
         }
+        val token = deps.authRepository().fetchToken("notifications").getOrNull() ?: return
+        if (deps.sessionManager().getBoundIdentity() != identity) {
+            Log.i(TAG, "register: the account bound changed as the token was minted; not posting")
+            return
+        }
         val answer = postPushRegister(
             deps.okHttpClient(),
-            deps.authRepository(),
+            token,
             server = server,
             label = DeviceName.resolve(context),
             auth = auth,
@@ -139,9 +157,16 @@ class MochiPushReceiver : MessagingReceiver() {
             endpoint = endpointToSend,
             device = deps.deviceStore().id(),
         )
+        // Switched away from as the endpoint was posted, the account keeps
+        // neither the push account answered nor the memo of its registration,
+        // which would stand while another account is bound. It registers
+        // again when it is next bound.
+        if (deps.sessionManager().getBoundIdentity() != identity) {
+            Log.i(TAG, "register: the account bound changed as the endpoint was posted; not keeping the answer")
+            return
+        }
         val registration = Registration(server, PushTransport.TRANSPORT_UNIFIEDPUSH, credential, now)
         when {
-            answer == null -> {}
             answer.accepted -> {
                 store.success(registration)
                 if (answer.account != null) deps.pushAccountStore().store(instance, answer.account)
@@ -159,26 +184,30 @@ class MochiPushReceiver : MessagingReceiver() {
 
     override fun onUnregistered(context: Context, instance: String) {
         Log.i(TAG, "onUnregistered")
-        val store = deps(context).pushAccountStore()
-        val accountId = store.read(instance) ?: return
-        store.clear(instance)
         val pendingResult = goAsync()
         CoroutineScope(Dispatchers.IO).launch {
             try {
-                val deps = deps(context)
-                val server = deps.sessionManager().getServerUrlBlocking()
-                postPushAccountsRemove(
-                    deps.okHttpClient(),
-                    deps.authRepository(),
-                    server,
-                    accountId
-                )
+                unregistered(deps(context), instance)
             } catch (e: Exception) {
                 Log.w(TAG, "Failed to unregister endpoint from Mochi server: ${e.message}")
             } finally {
                 pendingResult.finish()
             }
         }
+    }
+
+    /**
+     * [instance]'s registration is gone from the distributor, so the push
+     * account the server holds for it is owed a removal ([PushAccountStore.owe]),
+     * settled at once while [instance] is the account bound, whose
+     * credentials alone may remove it. Another account bound leaves it owed,
+     * for the next time [instance] is bound ([settleRemovals]): sent with the
+     * bound account's token, the removal would name [instance]'s push account
+     * to an account that does not hold it.
+     */
+    internal suspend fun unregistered(deps: PushEntryPoint, instance: String) {
+        if (!deps.pushAccountStore().owe(instance)) return
+        settleRemovals(deps, instance)
     }
 
     override fun onRegistrationFailed(
@@ -201,18 +230,16 @@ class MochiPushReceiver : MessagingReceiver() {
         deliverPush(context, message.content, instance)
     }
 
-    private suspend fun postPushRegister(
+    private fun postPushRegister(
         client: OkHttpClient,
-        authRepository: AuthRepository,
+        token: String,
         server: String,
         label: String,
         auth: String,
         p256dh: String,
         endpoint: String,
         device: String,
-    ): Answer? {
-        val token =
-            authRepository.fetchToken("notifications").getOrNull() ?: return null
+    ): Answer {
         val url = server.trimEnd('/') + "/notifications/-/push/register"
         val form = FormBody.Builder()
             .add("label", label)
@@ -244,25 +271,48 @@ class MochiPushReceiver : MessagingReceiver() {
         }
     }
 
-    private suspend fun postPushAccountsRemove(
-        client: OkHttpClient,
-        authRepository: AuthRepository,
-        server: String,
-        accountId: String,
-    ) {
-        val token =
-            authRepository.fetchToken("notifications").getOrNull() ?: return
-        val url = server.trimEnd('/') + "/notifications/-/push/accounts/remove"
-        val form = FormBody.Builder().add("id", accountId).build()
-        val request = Request.Builder()
-            .url(url)
-            .header("Authorization", "Bearer $token")
-            .post(form)
-            .build()
-        client.newCall(request).execute().close()
-    }
-
     private companion object {
         const val TAG = "MochiPush"
     }
+}
+
+/**
+ * Remove from the server held the push accounts [instance] owes removals of
+ * ([PushAccountStore.owe]), with a notifications token minted for [instance]:
+ * nothing is asked while another account is bound, nor posted once the
+ * account bound has changed as the token was minted, since the token is then
+ * the other account's. Each is forgotten once the server says it is gone, a
+ * 2xx or a 404; any other answer, or none, leaves it owed for the next time
+ * [instance] is bound, when this runs again ([MochiPushReceiver.register],
+ * [PushTransport.configure]).
+ */
+internal suspend fun settleRemovals(deps: PushEntryPoint, instance: String) {
+    val sessions = deps.sessionManager()
+    val store = deps.pushAccountStore()
+    val owed = store.owed(instance)
+    if (owed.isEmpty()) return
+    if (instance.isBlank() || sessions.getBoundIdentity() != instance) return
+    val server = sessions.getServerUrlBlocking()
+    val token = deps.authRepository().fetchToken("notifications").getOrNull() ?: return
+    if (sessions.getBoundIdentity() != instance) return
+    for (account in owed) {
+        val code = postPushAccountsRemove(deps.okHttpClient(), token, server, account)
+        if (code in 200..299 || code == 404) {
+            store.settled(instance, account)
+        } else {
+            Log.w("MochiPush", "/notifications/-/accounts/remove returned $code; kept for the next time")
+        }
+    }
+}
+
+/** Ask [server] to remove push account [accountId] with [token]; answers the status. */
+private fun postPushAccountsRemove(client: OkHttpClient, token: String, server: String, accountId: String): Int {
+    val url = server.trimEnd('/') + "/notifications/-/accounts/remove"
+    val form = FormBody.Builder().add("id", accountId).build()
+    val request = Request.Builder()
+        .url(url)
+        .header("Authorization", "Bearer $token")
+        .post(form)
+        .build()
+    return client.newCall(request).execute().use { response -> response.code }
 }

@@ -9,6 +9,7 @@ import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
+import org.mochios.android.api.Pinned
 import retrofit2.Response
 import retrofit2.Retrofit
 import retrofit2.http.Field
@@ -16,6 +17,7 @@ import retrofit2.http.FormUrlEncoded
 import retrofit2.http.GET
 import retrofit2.http.POST
 import retrofit2.http.Query
+import retrofit2.http.Tag
 import javax.inject.Singleton
 
 /**
@@ -131,8 +133,10 @@ interface ModerationApi {
         @Field("outcome") outcome: String,
         // The person or server blocked, for an outcome of blocked.
         @Field("target") target: String? = null,
-        // The step-up proof a suspension takes.
+        // The step-up proof a suspension takes, held to the server that
+        // issued it.
         @Field("token") token: String? = null,
+        @Tag pinned: Pinned? = null,
     ): Response<Unit>
 
     @GET("settings/-/system/blocks/list")

@@ -46,6 +46,8 @@ import org.mochios.settings.api.AccountApi
 import org.mochios.settings.api.NetworkAccount
 import org.mochios.settings.api.NetworksApi
 import org.mochios.settings.ui.login.SettingsStepUpClient
+import org.mochios.settings.ui.login.prove
+import org.mochios.settings.ui.login.proving
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
@@ -88,7 +90,7 @@ class NetworksArrivalTest {
     @Before
     fun begin() {
         server = MockWebServer()
-        server.dispatcher = object : Dispatcher() {
+        server.dispatcher = proving(object : Dispatcher() {
             override fun dispatch(request: RecordedRequest): MockResponse =
                 when (request.path.orEmpty().substringBefore("?").removePrefix("/")) {
                     "settings/-/user/networks/account/update" -> {
@@ -113,7 +115,7 @@ class NetworksArrivalTest {
                     "settings/-/user/networks/account/password" -> json("""{"password": "s3cret"}""")
                     else -> MockResponse().setResponseCode(404)
                 }
-        }
+        })
         server.start()
         AppContext.set(context)
         FakeKeystore.install()
@@ -306,7 +308,7 @@ class NetworksArrivalTest {
         val bluesky = NetworkAccount(id = "b1", type = "bluesky", hosted = true, identifier = "alice.a.example")
         model.openKeys(bluesky)
         model.recovery(bluesky)
-        model.stepUp.onVerified("proof")
+        model.stepUp.prove("proof")
         rule.waitUntil(5000) { rule.onAllNodesWithText("deadbeef").fetchSemanticsNodes().isNotEmpty() }
         restoration.emulateSavedInstanceStateRestore()
         // THE POINT: the dialog is open again on the same key.
@@ -316,7 +318,7 @@ class NetworksArrivalTest {
         val xmpp = NetworkAccount(id = "x1", type = "xmpp", hosted = true, identifier = "alice@a.example", domain = "a.example")
         model.openPassword(xmpp)
         model.password(xmpp, "Phone", null)
-        model.stepUp.onVerified("proof")
+        model.stepUp.prove("proof")
         rule.waitUntil(5000) { rule.onAllNodesWithText("s3cret").fetchSemanticsNodes().isNotEmpty() }
         restoration.emulateSavedInstanceStateRestore()
         rule.onNodeWithText("s3cret").assertExists()

@@ -12,6 +12,7 @@ import com.google.firebase.FirebaseOptions
 import com.google.firebase.installations.FirebaseInstallations
 import com.google.firebase.messaging.FirebaseMessaging
 import dagger.hilt.android.EntryPointAccessors
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -70,6 +71,8 @@ object FcmRegistrar {
         val installationId = try {
             FirebaseMessaging.getInstance().awaitRegister()
             FirebaseInstallations.getInstance().awaitId()
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Log.w(TAG, "FCM registration failed: ${e.message}")
             return Outcome.FAILED
@@ -201,6 +204,10 @@ object FcmRegistrar {
                     Outcome.FAILED
                 }
             }
+        } catch (e: CancellationException) {
+            // A registration cancelled as its token is minted ends there:
+            // taken as a failure, its caller would go on to UnifiedPush.
+            throw e
         } catch (e: Exception) {
             Log.w(TAG, "Posting FCM installation to server failed: ${e.message}")
             Outcome.FAILED

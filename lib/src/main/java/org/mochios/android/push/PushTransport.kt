@@ -99,9 +99,19 @@ object PushTransport {
         // itself and the server's last-seen time moves.
         DeviceRegistrar.register(context, client, server)
 
-        val authRepository = EntryPointAccessors
-            .fromApplication(context.applicationContext, PushEntryPoint::class.java)
-            .authRepository()
+        val deps = EntryPointAccessors.fromApplication(context.applicationContext, PushEntryPoint::class.java)
+        // The removals the account bound owes, for a registration retired
+        // while another account was bound, go before either transport
+        // registers it again.
+        try {
+            settleRemovals(deps, sessionManager.getBoundIdentity().orEmpty())
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Log.w(TAG, "owed push account removals not settled: ${e.message}")
+        }
+
+        val authRepository = deps.authRepository()
         val setup = try {
             fetchSetup(authRepository, client, server)
         } catch (e: CancellationException) {

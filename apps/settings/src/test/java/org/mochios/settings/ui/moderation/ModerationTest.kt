@@ -36,6 +36,8 @@ import org.mochios.settings.api.SystemHosts
 import org.mochios.settings.api.XmppHealth
 import org.mochios.settings.api.XmppLink
 import org.mochios.settings.ui.login.SettingsStepUpClient
+import org.mochios.settings.ui.login.prove
+import org.mochios.settings.ui.login.proving
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
@@ -81,7 +83,7 @@ class ModerationTest {
     fun begin() {
         AppContext.set(context)
         server = MockWebServer()
-        server.dispatcher = object : Dispatcher() {
+        server.dispatcher = proving(object : Dispatcher() {
             override fun dispatch(request: RecordedRequest): MockResponse {
                 val path = request.path.orEmpty().removePrefix("/")
                 requests += path to request.body.readUtf8()
@@ -116,7 +118,7 @@ class ModerationTest {
                     else -> MockResponse().setResponseCode(404)
                 }
             }
-        }
+        })
         server.start()
     }
 
@@ -205,7 +207,7 @@ class ModerationTest {
         model.act(flag, ReportAction.Suspend("alice@example.com"))
         assertTrue(model.stepUp.visible.value)
         assertEquals(2, requests.count { it.first == "settings/-/system/reports/resolve" })
-        model.stepUp.onVerified("proof")
+        model.stepUp.prove("proof")
         until { requests.count { it.first == "settings/-/system/reports/resolve" } == 3 && model.uiState.value.busy.isEmpty() }
         assertEquals(mapOf("id" to "r1", "outcome" to "suspended", "token" to "proof"), form("settings/-/system/reports/resolve"))
     }

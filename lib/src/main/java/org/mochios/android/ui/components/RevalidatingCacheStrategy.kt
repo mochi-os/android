@@ -786,10 +786,11 @@ private class Storing(private val network: NetworkClient) : NetworkClient {
      * the copy held, read from disk in the copy's turn as a 200 giving it, so
      * the loader draws that rather than failing; a failing server's stand-in
      * covers only the asking after the copy. A refusal fails the load as one,
-     * numbered as [executeRequest] numbers it, and an image is drawn as it
-     * came. The loader stores none of them, so the copy keeps its lifetime
-     * and its number, and stays due. The answer is read whole before the turn
-     * is taken, so a load reading the held copy does not wait on its bytes.
+     * numbered as [executeRequest] numbers it, and the copy goes from disk,
+     * since no refusal can be stored over it; an image is drawn as it came.
+     * The loader stores none of them, so the copy keeps its lifetime and its
+     * number, and stays due. The answer is read whole before the turn is
+     * taken, so a load reading the held copy does not wait on its bytes.
      */
     private suspend fun <T> again(request: NetworkRequest, entry: Entry, block: suspend (NetworkResponse) -> T): T {
         val key = entry.name
@@ -806,6 +807,14 @@ private class Storing(private val network: NetworkClient) : NetworkClient {
         }
         return storing.take(key) {
             if (response.code in REFUSALS) {
+                // The refusal cannot be stored over the copy either, for want
+                // of the entry that sent the loader here: left a 200, the copy
+                // would be drawn once more by the next held load, before its
+                // server is asked. Removed, it is no copy at once for every
+                // load that opens it, and its files go as whoever holds them
+                // open lets go. Whatever the removal meets, the refusal is
+                // what fails the load.
+                runCatching { entry.disk?.remove(key) }
                 supersede(entry, key)
                 throw HttpException(response)
             }

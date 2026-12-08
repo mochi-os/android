@@ -21,6 +21,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import org.mochios.android.api.MochiError
+import org.mochios.android.api.Pinned
 import org.mochios.android.api.toMochiError
 import org.mochios.android.api.unwrapEmpty
 import org.mochios.android.api.unwrapRaw
@@ -103,7 +104,7 @@ class NetworksViewModel @Inject constructor(
     private val api: NetworksApi,
     private val sessionManager: SessionManager,
     private val authRepository: AuthRepository,
-    stepUpClient: SettingsStepUpClient,
+    private val stepUpClient: SettingsStepUpClient,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(NetworksUiState())
@@ -131,7 +132,8 @@ class NetworksViewModel @Inject constructor(
      * replacement) or cannot be undone by signing in again (a hosted
      * account's removal or move, a handle's release). Each gated action runs
      * as a change, which reports its own failure in its own words; this
-     * reports only a failure to start one.
+     * reports only a failure to start one. Each change holds its proof to
+     * the server that issued it ([SettingsStepUpClient.pin]).
      */
     val stepUp = StepUpController(
         client = stepUpClient,
@@ -214,7 +216,7 @@ class NetworksViewModel @Inject constructor(
      */
     fun release(handle: Handle) = stepUp.request { token ->
         change("release", R.string.networks_release_failed) {
-            api.release(handle.name, handle.domain, token).unwrapEmpty()
+            api.release(handle.name, handle.domain, token, stepUpClient.pin(token)).unwrapEmpty()
             say(R.string.networks_released)
         }
     }
@@ -253,7 +255,7 @@ class NetworksViewModel @Inject constructor(
 
     private fun removal(account: NetworkAccount, token: String?) =
         change(account.id, R.string.networks_remove_failed, moved = false) {
-            api.remove(account.id, token).unwrapEmpty()
+            api.remove(account.id, token, token?.let(stepUpClient::pin)).unwrapEmpty()
             say(R.string.networks_removed)
         }
 
@@ -363,13 +365,14 @@ class NetworksViewModel @Inject constructor(
      * Make [choice] the account's home feed and answer the account as it now
      * stands. A new feed names the home it replaces, the one [account] has,
      * so a retry whose first attempt made one keeps that instead of making
-     * another.
+     * another. A home saved on the way to a step-up's change is held to the
+     * server that issued its proof by [pinned].
      */
-    private suspend fun saveHome(account: NetworkAccount, choice: String): NetworkAccount =
+    private suspend fun saveHome(account: NetworkAccount, choice: String, pinned: Pinned? = null): NetworkAccount =
         if (choice == HOME_NEW) {
-            api.home(account.id, "", create = "true", previous = account.home).unwrapRaw()
+            api.home(account.id, "", create = "true", previous = account.home, pinned = pinned).unwrapRaw()
         } else {
-            api.home(account.id, choice).unwrapRaw()
+            api.home(account.id, choice, pinned = pinned).unwrapRaw()
         }
 
     /**
@@ -379,7 +382,7 @@ class NetworksViewModel @Inject constructor(
      */
     fun move(account: NetworkAccount, address: String, onMoved: () -> Unit) = stepUp.request { token ->
         change("move", R.string.networks_move_failed) {
-            api.move(account.id, address.trim(), token).unwrapRaw()
+            api.move(account.id, address.trim(), token, stepUpClient.pin(token)).unwrapRaw()
             say(R.string.networks_moved)
             onMoved()
         }
@@ -436,7 +439,7 @@ class NetworksViewModel @Inject constructor(
      */
     fun replaceKeys(account: NetworkAccount) = stepUp.request { token ->
         change("keys", R.string.networks_keys_failed) {
-            api.replaceKeys(account.id, token).unwrapEmpty()
+            api.replaceKeys(account.id, token, stepUpClient.pin(token)).unwrapEmpty()
             say(R.string.networks_keys_replaced)
             readKeys(account)
         }
@@ -448,7 +451,7 @@ class NetworksViewModel @Inject constructor(
      */
     fun recovery(account: NetworkAccount) = stepUp.request { token ->
         change("recovery", R.string.networks_recovery_failed) {
-            val made = api.recovery(account.id, token).unwrapRaw()
+            val made = api.recovery(account.id, token, stepUpClient.pin(token)).unwrapRaw()
             keysFor(account) { it.copy(secret = made.secret, unconfirmed = !made.confirmed, offer = false) }
             readKeys(account)
         }
@@ -475,13 +478,15 @@ class NetworksViewModel @Inject constructor(
      * first made the account's home feed, where a Bluesky app's posts land;
      * null leaves it as it is. The home feed the server answers then stands
      * on the dialog's account, so a retry after a failed mint does not ask
-     * for one again.
+     * for one again. Both go to the server that issued the proof, or neither
+     * goes.
      */
     fun password(account: NetworkAccount, device: String, home: String?) = stepUp.request { token ->
         change("password", R.string.networks_password_failed) {
+            val pinned = stepUpClient.pin(token)
             if (home != null) {
                 val homed = try {
-                    saveHome(account, home)
+                    saveHome(account, home, pinned)
                 } catch (e: CancellationException) {
                     throw e
                 } catch (e: Exception) {
@@ -490,7 +495,7 @@ class NetworksViewModel @Inject constructor(
                 }
                 passwordFor(account) { it.copy(account = it.account.copy(home = homed.home)) }
             }
-            val minted = api.password(account.id, device.trim(), token).unwrapRaw().password
+            val minted = api.password(account.id, device.trim(), token, pinned).unwrapRaw().password
             passwordFor(account) { it.copy(password = minted) }
         }
     }

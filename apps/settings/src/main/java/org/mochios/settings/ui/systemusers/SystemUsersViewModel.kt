@@ -85,7 +85,7 @@ internal fun createGated(role: String, stepUp: StepUpController, create: (String
 @HiltViewModel
 class SystemUsersViewModel @Inject constructor(
     private val api: SystemUsersApi,
-    stepUpClient: SettingsStepUpClient,
+    private val stepUpClient: SettingsStepUpClient,
     private val authRepository: AuthRepository,
 ) : ViewModel() {
 
@@ -100,7 +100,8 @@ class SystemUsersViewModel @Inject constructor(
     val messages: SharedFlow<String> = _messages.asSharedFlow()
 
     /** Step-up gate for the administrator mutations: a stolen session must
-     *  re-verify a login factor before it can change the server. */
+     *  re-verify a login factor before it can change the server. Each holds
+     *  its proof to the server that issued it ([SettingsStepUpClient.pin]). */
     val stepUp = StepUpController(
         client = stepUpClient,
         scope = viewModelScope,
@@ -204,7 +205,7 @@ class SystemUsersViewModel @Inject constructor(
                 success = SystemUsersToast.USER_CREATED,
                 fallback = R.string.system_users_toast_create_failed,
                 onDone = onDone,
-            ) { api.create(username, role, token).unwrapRaw() }
+            ) { api.create(username, role, token, token?.let(stepUpClient::pin)).unwrapRaw() }
         }
     }
 
@@ -214,7 +215,7 @@ class SystemUsersViewModel @Inject constructor(
                 success = SystemUsersToast.USER_UPDATED,
                 fallback = R.string.system_users_toast_update_failed,
                 onDone = onDone,
-            ) { api.update(uid, username, role, token).unwrapEmpty() }
+            ) { api.update(uid, username, role, token, stepUpClient.pin(token)).unwrapEmpty() }
         }
     }
 
@@ -224,7 +225,7 @@ class SystemUsersViewModel @Inject constructor(
                 success = SystemUsersToast.USER_DELETED,
                 fallback = R.string.system_users_toast_delete_failed,
                 onDone = onDone,
-            ) { api.delete(uid, token).unwrapRaw() }
+            ) { api.delete(uid, token, stepUpClient.pin(token)).unwrapRaw() }
         }
     }
 
@@ -237,8 +238,9 @@ class SystemUsersViewModel @Inject constructor(
                 fallback = R.string.system_users_toast_status_failed,
                 onDone = onDone,
             ) {
-                if (suspended) api.activate(user.uid, token).unwrapRaw()
-                else api.suspendUser(user.uid, token).unwrapRaw()
+                val pinned = stepUpClient.pin(token)
+                if (suspended) api.activate(user.uid, token, pinned).unwrapRaw()
+                else api.suspendUser(user.uid, token, pinned).unwrapRaw()
             }
         }
     }

@@ -57,14 +57,15 @@ data class SystemStatusUiState(
 class SystemStatusViewModel @Inject constructor(
     private val api: SystemStatusApi,
     private val networksApi: NetworksApi,
-    stepUpClient: SettingsStepUpClient,
+    private val stepUpClient: SettingsStepUpClient,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(SystemStatusUiState())
     val uiState: StateFlow<SystemStatusUiState> = _uiState.asStateFlow()
 
     /** Step-up gate for the administrator mutations: a stolen session must
-     *  re-verify a login factor before it can change the server. */
+     *  re-verify a login factor before it can change the server. Each holds
+     *  its proof to the server that issued it ([SettingsStepUpClient.pin]). */
     val stepUp = StepUpController(
         client = stepUpClient,
         scope = viewModelScope,
@@ -128,7 +129,7 @@ class SystemStatusViewModel @Inject constructor(
         stepUp.request { token ->
             _uiState.value = _uiState.value.copy(isInstalling = true, installError = null)
             try {
-                api.installUpdate(token).unwrapEmpty()
+                api.installUpdate(token, stepUpClient.pin(token)).unwrapEmpty()
                 // Re-fetch update info; pending field will surface "Installing X…".
                 val update = try {
                     api.getUpdate().bodyOrNull()
@@ -150,7 +151,7 @@ class SystemStatusViewModel @Inject constructor(
         stepUp.request { token ->
             _uiState.value = _uiState.value.copy(replacing = domain)
             try {
-                networksApi.replaceServerKey(domain, token).unwrapEmpty()
+                networksApi.replaceServerKey(domain, token, stepUpClient.pin(token)).unwrapEmpty()
                 _messages.emit(AppContext.get().getString(R.string.system_status_key_replaced))
                 val networks = try {
                     networksApi.system().bodyOrNull()

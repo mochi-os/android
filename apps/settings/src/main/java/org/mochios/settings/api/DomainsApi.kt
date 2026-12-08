@@ -10,6 +10,7 @@ import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
+import org.mochios.android.api.Pinned
 import org.mochios.settings.api.SettingsRetrofit
 import retrofit2.Response
 import retrofit2.Retrofit
@@ -18,6 +19,7 @@ import retrofit2.http.FormUrlEncoded
 import retrofit2.http.GET
 import retrofit2.http.POST
 import retrofit2.http.Query
+import retrofit2.http.Tag
 import javax.inject.Singleton
 
 // Mirrors apps/settings/web/src/hooks/use-domains.ts.
@@ -121,12 +123,16 @@ interface DomainsApi {
     @POST("settings/-/domains/create")
     suspend fun createDomain(@Field("domain") domain: String): Response<Unit>
 
-    /** [token] is a step-up proof, spent by this one call. */
+    /**
+     * [token] is a step-up proof, spent by this one call, and held to the
+     * server that issued it by [pinned].
+     */
     @FormUrlEncoded
     @POST("settings/-/domains/delete")
     suspend fun deleteDomain(
         @Field("domain") domain: String,
         @Field("token") token: String,
+        @Tag pinned: Pinned,
     ): Response<Unit>
 
     @FormUrlEncoded
@@ -169,7 +175,10 @@ interface DomainsApi {
         @Field("path") path: String,
     ): Response<Unit>
 
-    /** [token] is a step-up proof, spent by this one call. */
+    /**
+     * [token] is a step-up proof, spent by this one call, and held to the
+     * server that issued it by [pinned].
+     */
     @FormUrlEncoded
     @POST("settings/-/domains/delegation/create")
     suspend fun createDelegation(
@@ -177,6 +186,7 @@ interface DomainsApi {
         @Field("path") path: String,
         @Field("owner") owner: String,
         @Field("token") token: String,
+        @Tag pinned: Pinned,
     ): Response<Unit>
 
     @FormUrlEncoded

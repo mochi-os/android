@@ -10,6 +10,7 @@ import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
+import org.mochios.android.api.Pinned
 import org.mochios.settings.api.SettingsRetrofit
 import retrofit2.Response
 import retrofit2.Retrofit
@@ -17,6 +18,7 @@ import retrofit2.http.Field
 import retrofit2.http.FormUrlEncoded
 import retrofit2.http.GET
 import retrofit2.http.POST
+import retrofit2.http.Tag
 import javax.inject.Singleton
 
 // `-/system/update/install` triggers a Windows self-install and is a no-op
@@ -96,10 +98,12 @@ interface SystemStatusApi {
     @GET("settings/-/system/peers")
     suspend fun getPeers(): Response<SystemPeersData>
 
+    /** [token] is a step-up proof, held to the server that issued it by [pinned]. */
     @FormUrlEncoded
     @POST("settings/-/system/update/install")
     suspend fun installUpdate(
         @Field("token") token: String,
+        @Tag pinned: Pinned,
     ): Response<Unit>
 }
 

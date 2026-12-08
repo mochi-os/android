@@ -29,6 +29,8 @@ import org.mochios.android.i18n.AppContext
 import org.mochios.settings.api.AccountApi
 import org.mochios.settings.api.DomainsApi
 import org.mochios.settings.ui.login.SettingsStepUpClient
+import org.mochios.settings.ui.login.prove
+import org.mochios.settings.ui.login.proving
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
@@ -108,7 +110,7 @@ class DomainsFailuresTest {
     fun begin() {
         AppContext.set(context)
         server = MockWebServer()
-        server.dispatcher = object : Dispatcher() {
+        server.dispatcher = proving(object : Dispatcher() {
             override fun dispatch(request: RecordedRequest): MockResponse =
                 when (val path = request.path.orEmpty().substringBefore("?").removePrefix("/")) {
                     "settings/-/domains/data" -> {
@@ -132,7 +134,7 @@ class DomainsFailuresTest {
                     }
                     else -> MockResponse().setResponseCode(404)
                 }
-        }
+        })
         server.start()
     }
 
@@ -240,7 +242,7 @@ class DomainsFailuresTest {
         assertTrue("a cancelled step-up sends nothing", sent(path).isEmpty())
         val reads = lists.get()
         act()
-        model.stepUp.onVerified("proof")
+        model.stepUp.prove("proof")
         // The list is read again only once the change has gone through.
         until { sent(path).isNotEmpty() && lists.get() > reads }
         return sent(path)
@@ -269,7 +271,7 @@ class DomainsFailuresTest {
         // A refusal says the server's reason and does not say it was made, so its dialog stays.
         gatedRefused = true
         model.createDelegation("a.example", "/blog", "u2") { created++ }
-        model.stepUp.onVerified("again")
+        model.stepUp.prove("again")
         until { messages.isNotEmpty() && model.uiState.value.delegating.isEmpty() }
         assertEquals(listOf("That path is delegated already"), messages)
         assertEquals(1, created)

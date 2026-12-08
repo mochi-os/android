@@ -344,6 +344,14 @@ class HeldImageTest {
     fun `an image not drawn held is refused when the asking again after an unstored 304 is refused`() {
         val result = unstored(MockResponse().setResponseCode(404))
         assertTrue("THE POINT", result is ErrorResult && RevalidatingCacheStrategy.refusal(result.throwable))
+        // The refusal could not be stored over the copy held open: left a
+        // 200, the next view drew it once more from disk before its server
+        // was asked.
+        val next = held()
+        val (again, quiet) = step(next)
+        assertTrue("nor is the copy drawn again from disk", again is ErrorResult)
+        assertNull("the held load finding no copy is not the caller's to see", quiet)
+        assertTrue(next.asking)
     }
 
     // The connection dropped as a new image came: it says nothing of the

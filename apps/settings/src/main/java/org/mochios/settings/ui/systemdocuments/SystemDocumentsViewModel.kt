@@ -44,14 +44,15 @@ data class SystemDocumentsUiState(
 @HiltViewModel
 class SystemDocumentsViewModel @Inject constructor(
     private val api: SystemDocumentsApi,
-    stepUpClient: SettingsStepUpClient,
+    private val stepUpClient: SettingsStepUpClient,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(SystemDocumentsUiState())
     val uiState: StateFlow<SystemDocumentsUiState> = _uiState.asStateFlow()
 
     /** Step-up gate for the administrator mutations: a stolen session must
-     *  re-verify a login factor before it can change the server. */
+     *  re-verify a login factor before it can change the server. Each holds
+     *  its proof to the server that issued it ([SettingsStepUpClient.pin]). */
     val stepUp = StepUpController(
         client = stepUpClient,
         scope = viewModelScope,
@@ -107,7 +108,7 @@ class SystemDocumentsViewModel @Inject constructor(
         stepUp.request { token ->
             _uiState.value = _uiState.value.copy(savingKey = key, saveError = null)
             try {
-                api.set(name, language, body, token).unwrapEmpty()
+                api.set(name, language, body, token, stepUpClient.pin(token)).unwrapEmpty()
                 val data = api.list().unwrapRaw()
                 val document = api.get(name, language).unwrapRaw()
                 _uiState.value = _uiState.value.copy(

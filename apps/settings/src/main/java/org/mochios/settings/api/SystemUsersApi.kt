@@ -10,12 +10,14 @@ import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
+import org.mochios.android.api.Pinned
 import org.mochios.settings.api.SettingsRetrofit
 import retrofit2.Response
 import retrofit2.Retrofit
 import retrofit2.http.Field
 import retrofit2.http.FormUrlEncoded
 import retrofit2.http.POST
+import retrofit2.http.Tag
 import javax.inject.Singleton
 
 // Mirrors apps/settings/web/src/api/system-users.ts. Action handlers live in
@@ -70,10 +72,14 @@ interface SystemUsersApi {
     suspend fun create(
         @Field("username") username: String,
         @Field("role") role: String,
-        // The step-up proof, which creating an administrator takes; omitted
-        // for an ordinary user.
+        // The step-up proof, which creating an administrator takes, held to
+        // the server that issued it; both omitted for an ordinary user.
         @Field("token") token: String?,
+        @Tag pinned: Pinned?,
     ): Response<SystemUser>
+
+    // Each [token] below is a step-up proof, held to the server that issued
+    // it by [pinned].
 
     @FormUrlEncoded
     @POST("settings/-/system/users/update")
@@ -82,19 +88,20 @@ interface SystemUsersApi {
         @Field("username") username: String?,
         @Field("role") role: String?,
         @Field("token") token: String,
+        @Tag pinned: Pinned,
     ): Response<Map<String, Any>>
 
     @FormUrlEncoded
     @POST("settings/-/system/users/delete")
-    suspend fun delete(@Field("uid") uid: String, @Field("token") token: String): Response<Map<String, Any>>
+    suspend fun delete(@Field("uid") uid: String, @Field("token") token: String, @Tag pinned: Pinned): Response<Map<String, Any>>
 
     @FormUrlEncoded
     @POST("settings/-/system/users/suspend")
-    suspend fun suspendUser(@Field("uid") uid: String, @Field("token") token: String): Response<Map<String, Any>>
+    suspend fun suspendUser(@Field("uid") uid: String, @Field("token") token: String, @Tag pinned: Pinned): Response<Map<String, Any>>
 
     @FormUrlEncoded
     @POST("settings/-/system/users/activate")
-    suspend fun activate(@Field("uid") uid: String, @Field("token") token: String): Response<Map<String, Any>>
+    suspend fun activate(@Field("uid") uid: String, @Field("token") token: String, @Tag pinned: Pinned): Response<Map<String, Any>>
 
     @FormUrlEncoded
     @POST("settings/-/system/users/sessions")

@@ -10,6 +10,7 @@ import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
+import org.mochios.android.api.Pinned
 import retrofit2.Response
 import retrofit2.Retrofit
 import retrofit2.http.Field
@@ -18,6 +19,7 @@ import retrofit2.http.FormUrlEncoded
 import retrofit2.http.GET
 import retrofit2.http.POST
 import retrofit2.http.Query
+import retrofit2.http.Tag
 import javax.inject.Singleton
 
 // Mirrors apps/settings/web/src/types/networks.ts: the Networks page's handles
@@ -270,13 +272,17 @@ interface NetworksApi {
         @Field("domain") domain: String,
     ): Response<Unit>
 
-    /** [token] is a step-up proof, spent by this one call. */
+    /**
+     * [token] is a step-up proof, spent by this one call, and held to the
+     * server that issued it by [pinned].
+     */
     @FormUrlEncoded
     @POST("settings/-/user/networks/handle/release")
     suspend fun release(
         @Field("name") name: String,
         @Field("domain") domain: String,
         @Field("token") token: String,
+        @Tag pinned: Pinned,
     ): Response<Unit>
 
     @FormUrlEncoded
@@ -294,14 +300,16 @@ interface NetworksApi {
     suspend fun link(@FieldMap fields: Map<String, String>): Response<LinkAnswer>
 
     /**
-     * [token] is a step-up proof, spent by a hosted account's removal; a
-     * linked account's unlink takes none.
+     * [token] is a step-up proof, spent by a hosted account's removal and
+     * held to the server that issued it by [pinned]; a linked account's
+     * unlink takes neither.
      */
     @FormUrlEncoded
     @POST("settings/-/user/networks/account/remove")
     suspend fun remove(
         @Field("id") id: String,
         @Field("token") token: String? = null,
+        @Tag pinned: Pinned? = null,
     ): Response<Unit>
 
     /**
@@ -329,19 +337,24 @@ interface NetworksApi {
         @Field("aliases") aliases: String,
     ): Response<NetworkAccount>
 
-    /** [token] is a step-up proof, spent by this one call. */
+    /**
+     * [token] is a step-up proof, spent by this one call, and held to the
+     * server that issued it by [pinned].
+     */
     @FormUrlEncoded
     @POST("settings/-/user/networks/account/move")
     suspend fun move(
         @Field("id") id: String,
         @Field("address") address: String,
         @Field("token") token: String,
+        @Tag pinned: Pinned,
     ): Response<NetworkAccount>
 
     /**
      * With [create], a new feed replaces [previous], the home the client last
      * saw ("" for none); a home the account has since been given is kept, so
-     * a retry makes no second feed.
+     * a retry makes no second feed. [pinned] holds a home saved on the way to
+     * a step-up's change to the server that issued its proof.
      */
     @FormUrlEncoded
     @POST("settings/-/user/networks/account/home")
@@ -350,6 +363,7 @@ interface NetworksApi {
         @Field("feed") feed: String,
         @Field("create") create: String? = null,
         @Field("previous") previous: String? = null,
+        @Tag pinned: Pinned? = null,
     ): Response<NetworkAccount>
 
     @FormUrlEncoded
@@ -360,29 +374,41 @@ interface NetworksApi {
     @POST("settings/-/user/networks/account/keys")
     suspend fun keys(@Field("id") id: String): Response<List<AccountKey>>
 
-    /** [token] is a step-up proof, spent by this one call. */
+    /**
+     * [token] is a step-up proof, spent by this one call, and held to the
+     * server that issued it by [pinned].
+     */
     @FormUrlEncoded
     @POST("settings/-/user/networks/account/keys/replace")
     suspend fun replaceKeys(
         @Field("id") id: String,
         @Field("token") token: String,
+        @Tag pinned: Pinned,
     ): Response<Unit>
 
-    /** [token] is a step-up proof, spent by this one call. */
+    /**
+     * [token] is a step-up proof, spent by this one call, and held to the
+     * server that issued it by [pinned].
+     */
     @FormUrlEncoded
     @POST("settings/-/user/networks/account/keys/recovery")
     suspend fun recovery(
         @Field("id") id: String,
         @Field("token") token: String,
+        @Tag pinned: Pinned,
     ): Response<RecoveryKey>
 
-    /** [token] is a step-up proof, spent by this one call. */
+    /**
+     * [token] is a step-up proof, spent by this one call, and held to the
+     * server that issued it by [pinned].
+     */
     @FormUrlEncoded
     @POST("settings/-/user/networks/account/password")
     suspend fun password(
         @Field("id") id: String,
         @Field("name") name: String,
         @Field("token") token: String,
+        @Tag pinned: Pinned,
     ): Response<MintedPassword>
 
     @FormUrlEncoded
@@ -402,11 +428,16 @@ interface NetworksApi {
     @GET("settings/-/system/networks")
     suspend fun system(): Response<SystemNetworks>
 
+    /**
+     * [token] is a step-up proof, spent by this one call, and held to the
+     * server that issued it by [pinned].
+     */
     @FormUrlEncoded
     @POST("settings/-/system/networks/key/replace")
     suspend fun replaceServerKey(
         @Field("domain") domain: String,
         @Field("token") token: String,
+        @Tag pinned: Pinned,
     ): Response<Unit>
 
     @GET("settings/-/system/handles/list")
@@ -416,13 +447,17 @@ interface NetworksApi {
         @Query("offset") offset: Int,
     ): Response<SystemHandles>
 
-    /** [token] is a step-up proof, spent by this one call. */
+    /**
+     * [token] is a step-up proof, spent by this one call, and held to the
+     * server that issued it by [pinned].
+     */
     @FormUrlEncoded
     @POST("settings/-/system/handles/release")
     suspend fun releaseAny(
         @Field("name") name: String,
         @Field("domain") domain: String,
         @Field("token") token: String,
+        @Tag pinned: Pinned,
     ): Response<Unit>
 
     @FormUrlEncoded

@@ -33,6 +33,8 @@ import org.mochios.android.i18n.AppContext
 import org.mochios.settings.R
 import org.mochios.settings.api.AccountApi
 import org.mochios.settings.ui.login.SettingsStepUpClient
+import org.mochios.settings.ui.login.prove
+import org.mochios.settings.ui.login.proving
 import org.mochios.settings.ui.networks.FakeKeystore
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
@@ -71,7 +73,7 @@ class AccountExportTest {
     @Before
     fun begin() {
         server = MockWebServer()
-        server.dispatcher = object : Dispatcher() {
+        server.dispatcher = proving(object : Dispatcher() {
             override fun dispatch(request: RecordedRequest): MockResponse {
                 val path = request.path.orEmpty()
                 return when (path.substringBefore("?")) {
@@ -91,7 +93,7 @@ class AccountExportTest {
                     else -> MockResponse().setResponseCode(404)
                 }
             }
-        }
+        })
         server.start()
         AppContext.set(context)
         FakeKeystore.install()
@@ -154,7 +156,7 @@ class AccountExportTest {
     /** Starts an export as the screen does, and settles its step-up. */
     private fun AccountViewModel.start() {
         exportData("correct horse battery staple")
-        stepUp.onVerified("proof")
+        stepUp.prove("proof")
     }
 
     /** What the view model emits, collected from before the action. */

@@ -65,7 +65,7 @@ data class DomainsUiState(
 @HiltViewModel
 class DomainsViewModel @Inject constructor(
     private val api: DomainsApi,
-    stepUpClient: SettingsStepUpClient,
+    private val stepUpClient: SettingsStepUpClient,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(DomainsUiState())
@@ -79,7 +79,8 @@ class DomainsViewModel @Inject constructor(
      * Step-up gate for a domain's deletion, which stops it serving every
      * route on it, and a delegation's creation, which hands a path of it to
      * another account. Each reports its own failure in its own words; this
-     * reports only a failure to start one.
+     * reports only a failure to start one. Each holds its proof to the
+     * server that issued it ([SettingsStepUpClient.pin]).
      */
     val stepUp = StepUpController(
         client = stepUpClient,
@@ -149,7 +150,7 @@ class DomainsViewModel @Inject constructor(
 
     /** Delete a domain once confirmed, behind a step-up whose proof the deletion spends. */
     fun deleteDomain(name: String) = stepUp.request { token ->
-        mutate(R.string.domain_delete_failed) { api.deleteDomain(name, token).unwrapEmpty() }
+        mutate(R.string.domain_delete_failed) { api.deleteDomain(name, token, stepUpClient.pin(token)).unwrapEmpty() }
     }
 
     /** Look the verification record up, and say what was found, as the web does. */
@@ -238,7 +239,7 @@ class DomainsViewModel @Inject constructor(
         mutate(R.string.domain_delegation_create_failed) {
             _uiState.value = _uiState.value.copy(delegating = _uiState.value.delegating + domain)
             try {
-                api.createDelegation(domain, path, owner, token).unwrapEmpty()
+                api.createDelegation(domain, path, owner, token, stepUpClient.pin(token)).unwrapEmpty()
             } finally {
                 _uiState.value = _uiState.value.copy(delegating = _uiState.value.delegating - domain)
             }

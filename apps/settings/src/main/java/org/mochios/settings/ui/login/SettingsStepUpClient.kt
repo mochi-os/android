@@ -61,6 +61,15 @@ class SettingsStepUpClient @Inject constructor(
      */
     fun issuer(token: String): String? = proof?.takeIf { held -> held.token == token }?.origin
 
+    /**
+     * What holds a request carrying the step-up proof [token] to the server
+     * that issued it ([issuer]): the proof is that server's alone, so once
+     * another is chosen the request is refused unsent ([Pinned.Refused]), as
+     * it is at once for a proof whose issuer is not known. Every change a
+     * step-up gates passes it as its request's `@Tag`.
+     */
+    fun pin(token: String): Pinned = Pinned(issuer(token) ?: throw Pinned.Refused())
+
     /** [answer] as a result, its proof kept with the server that issued it. */
     private fun kept(answer: Response<StepUpResponse>): StepUpResult {
         val result = answer.unwrapRaw().toResult()

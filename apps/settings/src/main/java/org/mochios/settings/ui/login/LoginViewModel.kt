@@ -159,14 +159,7 @@ class LoginViewModel @Inject constructor(
 
     private fun requestStepUp(run: suspend (String) -> Unit) = stepUp.request(run = run)
 
-    /**
-     * What holds a request carrying the step-up proof [token] to the server
-     * that issued it ([SettingsStepUpClient.issuer]): the proof is that
-     * server's alone, so once another is chosen the request is refused
-     * unsent ([Pinned.Refused]), as it is at once for a proof whose issuer
-     * is not known.
-     */
-    private fun pin(token: String): Pinned = Pinned(stepUpClient.issuer(token) ?: throw Pinned.Refused())
+    private fun pin(token: String): Pinned = stepUpClient.pin(token)
 
     /** Whether the server administrator has turned [method] off: the server
      *  refuses to enrol it then, so no step-up is spent on asking. */

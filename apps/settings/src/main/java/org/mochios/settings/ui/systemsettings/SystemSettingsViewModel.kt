@@ -45,7 +45,7 @@ data class SystemSettingsUiState(
 @HiltViewModel
 class SystemSettingsViewModel @Inject constructor(
     private val api: SystemSettingsApi,
-    stepUpClient: SettingsStepUpClient,
+    private val stepUpClient: SettingsStepUpClient,
     private val files: FileStore,
 ) : ViewModel() {
 
@@ -53,7 +53,8 @@ class SystemSettingsViewModel @Inject constructor(
     val uiState: StateFlow<SystemSettingsUiState> = _uiState.asStateFlow()
 
     /** Step-up gate for the administrator mutations: a stolen session must
-     *  re-verify a login factor before it can change the server. */
+     *  re-verify a login factor before it can change the server. Each holds
+     *  its proof to the server that issued it ([SettingsStepUpClient.pin]). */
     val stepUp = StepUpController(
         client = stepUpClient,
         scope = viewModelScope,
@@ -87,7 +88,7 @@ class SystemSettingsViewModel @Inject constructor(
             try {
                 // unwrapEmpty carries the server's translated refusal into
                 // the error, where a bare status code told the user nothing.
-                api.set(name, value, token).unwrapEmpty()
+                api.set(name, value, token, stepUpClient.pin(token)).unwrapEmpty()
                 // Apply locally for snappy UI; refresh to pick up any server-side
                 // normalisation (e.g. trimmed whitespace, default fallback).
                 _uiState.update { state ->

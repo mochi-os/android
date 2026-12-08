@@ -10,6 +10,7 @@ import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
+import org.mochios.android.api.Pinned
 import org.mochios.settings.api.SettingsRetrofit
 import retrofit2.Response
 import retrofit2.Retrofit
@@ -17,6 +18,7 @@ import retrofit2.http.Field
 import retrofit2.http.FormUrlEncoded
 import retrofit2.http.GET
 import retrofit2.http.POST
+import retrofit2.http.Tag
 import javax.inject.Singleton
 
 // Mirrors lib/web's use-system-settings.ts. The web app calls
@@ -66,12 +68,14 @@ interface SystemSettingsApi {
     @GET("settings/-/system/settings/list")
     suspend fun list(): Response<SystemSettingsData>
 
+    /** [token] is a step-up proof, held to the server that issued it by [pinned]. */
     @FormUrlEncoded
     @POST("settings/-/system/settings/set")
     suspend fun set(
         @Field("name") name: String,
         @Field("value") value: String,
         @Field("token") token: String,
+        @Tag pinned: Pinned,
     ): Response<Unit>
 }
 

@@ -33,6 +33,8 @@ import org.mochios.settings.R
 import org.mochios.settings.api.AccountApi
 import org.mochios.settings.api.SystemSettingsApi
 import org.mochios.settings.ui.login.SettingsStepUpClient
+import org.mochios.settings.ui.login.prove
+import org.mochios.settings.ui.login.proving
 import org.mochios.settings.ui.networks.FakeKeystore
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
@@ -72,7 +74,7 @@ class SystemSettingsSaveTest {
     @Before
     fun begin() {
         server = MockWebServer()
-        server.dispatcher = object : Dispatcher() {
+        server.dispatcher = proving(object : Dispatcher() {
             override fun dispatch(request: RecordedRequest): MockResponse =
                 when (request.path.orEmpty().substringBefore("?").removePrefix("/")) {
                     "settings/-/system/settings/list" -> {
@@ -94,7 +96,7 @@ class SystemSettingsSaveTest {
                     }
                     else -> MockResponse().setResponseCode(404)
                 }
-        }
+        })
         server.start()
         AppContext.set(context)
         FakeKeystore.install()
@@ -150,7 +152,7 @@ class SystemSettingsSaveTest {
         refuse = true
         val model = model()
         model.setValue("signup_enabled", "false")
-        model.stepUp.onVerified("proof")
+        model.stepUp.prove("proof")
         until { model.uiState.value.error != null }
         assertNull("THE POINT: the switch goes back", model.uiState.value.pending["signup_enabled"])
         assertEquals("true", model.stored("signup_enabled"))
@@ -164,7 +166,7 @@ class SystemSettingsSaveTest {
         val model = model()
         gate = CountDownLatch(1)
         model.setValue("signup_enabled", "false")
-        model.stepUp.onVerified("proof")
+        model.stepUp.prove("proof")
         until { saved.isNotEmpty() && model.uiState.value.savingName == null }
         assertEquals("false", model.stored("signup_enabled"))
         assertNull(model.uiState.value.pending["signup_enabled"])
@@ -181,7 +183,7 @@ class SystemSettingsSaveTest {
         model.upload("fcm.firebase_config", document)
         until { model.stepUp.visible.value }
         assertEquals("""{"project_id": "p1"}""", model.uiState.value.pending["fcm.firebase_config"])
-        model.stepUp.onVerified("proof")
+        model.stepUp.prove("proof")
         until { saved.isNotEmpty() }
         assertTrue(saved.single().contains("""value={"project_id": "p1"}"""))
     }
@@ -192,7 +194,7 @@ class SystemSettingsSaveTest {
         val model = model()
         rule.setContent { SystemSettingsScreen(onBack = {}, viewModel = model) }
         model.setValue("signup_enabled", "false")
-        model.stepUp.onVerified("proof")
+        model.stepUp.prove("proof")
         rule.waitUntil(5_000) {
             rule.onAllNodesWithText("You must keep at least one way to sign in").fetchSemanticsNodes().isNotEmpty()
         }

@@ -27,6 +27,8 @@ import org.mochios.settings.api.SystemStatusApi
 import org.mochios.settings.ui.handles.SystemHandlesViewModel
 import org.mochios.settings.ui.home.SettingsHomeViewModel
 import org.mochios.settings.ui.login.SettingsStepUpClient
+import org.mochios.settings.ui.login.prove
+import org.mochios.settings.ui.login.proving
 import org.mochios.settings.ui.sessions.SessionsViewModel
 import org.mochios.settings.ui.systemstatus.SystemStatusViewModel
 import org.robolectric.RobolectricTestRunner
@@ -70,7 +72,7 @@ class OwnerViewModelsTest {
     fun begin() {
         AppContext.set(context)
         server = MockWebServer()
-        server.dispatcher = object : Dispatcher() {
+        server.dispatcher = proving(object : Dispatcher() {
             override fun dispatch(request: RecordedRequest): MockResponse {
                 val path = request.path.orEmpty().substringBefore("?").removePrefix("/")
                 requests += path to request.body.readUtf8()
@@ -110,7 +112,7 @@ class OwnerViewModelsTest {
                     else -> MockResponse().setResponseCode(404)
                 }
             }
-        }
+        })
         server.start()
     }
 
@@ -218,7 +220,7 @@ class OwnerViewModelsTest {
         assertEquals("ed25519:a", model.uiState.value.networks?.networks?.get("matrix")?.keys?.single()?.key)
         model.replaceServerKey("m.example")
         assertTrue(model.stepUp.visible.value)
-        model.stepUp.onVerified("proof")
+        model.stepUp.prove("proof")
         until { requests.any { it.first == "settings/-/system/networks/key/replace" } && model.uiState.value.replacing == null }
         assertEquals(mapOf("domain" to "m.example", "token" to "proof"), form("settings/-/system/networks/key/replace"))
     }
@@ -246,10 +248,10 @@ class OwnerViewModelsTest {
         until { !model.uiState.value.isLoading }
         val (first, second) = model.uiState.value.handles.take(2)
         model.release(first)
-        model.stepUp.onVerified("one")
+        model.stepUp.prove("one")
         until { requests.any { it.first == "settings/-/system/handles/release" } }
         model.release(second)
-        model.stepUp.onVerified("two")
+        model.stepUp.prove("two")
         until { model.uiState.value.busy.size == 2 }
         assertEquals(setOf("a.example/name0", "a.example/name1"), model.uiState.value.busy)
         settle()
@@ -270,7 +272,7 @@ class OwnerViewModelsTest {
         assertTrue(model.stepUp.visible.value)
         settle()
         assertTrue(requests.none { it.first == "settings/-/system/handles/release" })
-        model.stepUp.onVerified("proof")
+        model.stepUp.prove("proof")
         until { requests.any { it.first == "settings/-/system/handles/release" } && model.uiState.value.busy.isEmpty() }
         assertEquals(mapOf("name" to "name0", "domain" to "a.example", "token" to "proof"), form("settings/-/system/handles/release"))
     }

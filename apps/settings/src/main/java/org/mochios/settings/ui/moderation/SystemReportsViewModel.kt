@@ -75,7 +75,7 @@ data class SystemReportsUiState(
 @HiltViewModel
 class SystemReportsViewModel @Inject constructor(
     private val api: ModerationApi,
-    stepUpClient: SettingsStepUpClient,
+    private val stepUpClient: SettingsStepUpClient,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(SystemReportsUiState())
@@ -84,7 +84,8 @@ class SystemReportsViewModel @Inject constructor(
     private val _messages = MutableSharedFlow<String>(extraBufferCapacity = 4)
     val messages: SharedFlow<String> = _messages.asSharedFlow()
 
-    /** A suspension is gated by a step-up, as it is on the Users screen. */
+    /** A suspension is gated by a step-up, as it is on the Users screen, its
+     *  proof held to the server that issued it ([SettingsStepUpClient.pin]). */
     val stepUp = StepUpController(
         client = stepUpClient,
         scope = viewModelScope,
@@ -132,7 +133,7 @@ class SystemReportsViewModel @Inject constructor(
             }
             is ReportAction.Suspend -> stepUp.request { token ->
                 change(report.id, R.string.system_users_toast_suspended) {
-                    api.resolve(report.id, "suspended", token = token).unwrapEmpty()
+                    api.resolve(report.id, "suspended", token = token, pinned = stepUpClient.pin(token)).unwrapEmpty()
                 }
             }
         }
