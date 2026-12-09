@@ -415,4 +415,16 @@
     <string name="error_server_changed">سرور در حین انجام این کار تغییر کرد. لطفاً دوباره تلاش کنید.</string>
     <string name="auth_network_server">سرور Mastodon شما</string>
     <string name="auth_network_handle">نام کاربری Bluesky شما</string>
+    <string name="auth_network_finish">برای تکمیل ورود با %1$s، نشانی ایمیل خود را وارد کنید.</string>
+    <string name="auth_oauth_cancelled">ورود لغو شد</string>
+    <string name="auth_oauth_signup_disabled">ساخت حساب جدید در این سرور غیرفعال است</string>
+    <string name="auth_oauth_email_exists">حسابی با این ایمیل از قبل وجود دارد. ابتدا وارد شوید، سپس %1$s را از تنظیمات احراز هویت خود متصل کنید.</string>
+    <string name="auth_oauth_email_unverified">ایمیل %1$s شما تأیید نشده است</string>
+    <string name="auth_oauth_disallowed">حساب شما برای ورود به پسکی نیاز دارد</string>
+    <string name="auth_oauth_already_linked">آن حساب %1$s از پیش به کاربر دیگری پیوند داده شده است</string>
+    <string name="auth_oauth_expired">جلسه ورود منقضی شده است، لطفاً دوباره تلاش کنید</string>
+    <string name="auth_oauth_suspended">حساب شما تعلیق شده است</string>
+    <string name="auth_oauth_unknown_provider">آن ارائه‌دهنده ورود در دسترس نیست</string>
+    <string name="auth_oauth_failed">ورود ناموفق بود، لطفاً دوباره تلاش کنید</string>
+    <string name="auth_oauth_provider">ارائه‌دهنده</string>
 </resources>

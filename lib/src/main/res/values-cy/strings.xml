@@ -424,4 +424,16 @@
     <string name="error_server_changed">Newidiodd y gweinydd tra oedd hyn ar y gweill. Rhowch gynnig arall arni.</string>
     <string name="auth_network_server">Eich gweinydd Mastodon</string>
     <string name="auth_network_handle">Eich enw defnyddiwr Bluesky</string>
+    <string name="auth_network_finish">Rhowch eich cyfeiriad e-bost i orffen mewngofnodi gyda %1$s.</string>
+    <string name="auth_oauth_cancelled">Mewngofnodi wedi\'i ganslo</string>
+    <string name="auth_oauth_signup_disabled">Mae cyfrifon newydd wedi\'u hanalluogi ar y gweinydd hwn</string>
+    <string name="auth_oauth_email_exists">Mae cyfrif gyda\'r e-bost hwnnw eisoes yn bodoli. Mewngofnodwch gyntaf, yna cysylltwch %1$s o\'ch gosodiadau dilysu.</string>
+    <string name="auth_oauth_email_unverified">Nid yw eich e-bost %1$s wedi\'i ddilysu</string>
+    <string name="auth_oauth_disallowed">Mae angen pasallwedd ar eich cyfrif i fewngofnodi</string>
+    <string name="auth_oauth_already_linked">Mae\'r cyfrif %1$s hwnnw eisoes wedi\'i gysylltu â defnyddiwr arall</string>
+    <string name="auth_oauth_expired">Mae\'r sesiwn mewngofnodi wedi dod i ben, rhowch gynnig arall arni</string>
+    <string name="auth_oauth_suspended">Mae eich cyfrif wedi\'i atal</string>
+    <string name="auth_oauth_unknown_provider">Nid yw\'r darparwr mewngofnodi hwnnw ar gael</string>
+    <string name="auth_oauth_failed">Mewngofnodi wedi methu, rhowch gynnig arall arni</string>
+    <string name="auth_oauth_provider">y darparwr</string>
 </resources>

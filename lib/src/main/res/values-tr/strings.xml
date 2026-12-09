@@ -415,4 +415,16 @@
     <string name="error_server_changed">Bu işlem sürerken sunucu değişti. Lütfen tekrar deneyin.</string>
     <string name="auth_network_server">Mastodon sunucun</string>
     <string name="auth_network_handle">Bluesky rumuzun</string>
+    <string name="auth_network_finish">%1$s ile girişi tamamlamak için e-posta adresini gir.</string>
+    <string name="auth_oauth_cancelled">Giriş iptal edildi</string>
+    <string name="auth_oauth_signup_disabled">Bu sunucuda yeni hesaplar devre dışı</string>
+    <string name="auth_oauth_email_exists">Bu e-posta ile zaten bir hesap var. Önce giriş yapın, ardından kimlik doğrulama ayarlarınızdan %1$s bağlantısını yapın.</string>
+    <string name="auth_oauth_email_unverified">%1$s e-postan doğrulanmamış</string>
+    <string name="auth_oauth_disallowed">Hesabın giriş yapmak için bir geçiş anahtarı gerektiriyor</string>
+    <string name="auth_oauth_already_linked">Bu %1$s hesabı zaten başka bir kullanıcıya bağlı</string>
+    <string name="auth_oauth_expired">Oturum süresi doldu, lütfen tekrar deneyin</string>
+    <string name="auth_oauth_suspended">Hesabın askıya alındı</string>
+    <string name="auth_oauth_unknown_provider">Bu giriş sağlayıcısı kullanılamıyor</string>
+    <string name="auth_oauth_failed">Giriş başarısız, lütfen tekrar dene</string>
+    <string name="auth_oauth_provider">sağlayıcı</string>
 </resources>

@@ -415,4 +415,16 @@
     <string name="error_server_changed">ਇਹ ਚੱਲਦੇ ਸਮੇਂ ਸਰਵਰ ਬਦਲ ਗਿਆ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
     <string name="auth_network_server">ਤੁਹਾਡਾ Mastodon ਸਰਵਰ</string>
     <string name="auth_network_handle">ਤੁਹਾਡਾ Bluesky ਉਪਭੋਗਤਾ ਨਾਮ</string>
+    <string name="auth_network_finish">%1$s ਨਾਲ ਸਾਈਨ ਇਨ ਪੂਰਾ ਕਰਨ ਲਈ ਆਪਣਾ ਈਮੇਲ ਪਤਾ ਦਰਜ ਕਰੋ।</string>
+    <string name="auth_oauth_cancelled">ਸਾਈਨ-ਇਨ ਰੱਦ ਕੀਤਾ</string>
+    <string name="auth_oauth_signup_disabled">ਇਸ ਸਰਵਰ \'ਤੇ ਨਵੇਂ ਖਾਤੇ ਅਯੋਗ ਹਨ</string>
+    <string name="auth_oauth_email_exists">ਉਸ ਈਮੇਲ ਨਾਲ ਖਾਤਾ ਪਹਿਲਾਂ ਹੀ ਮੌਜੂਦ ਹੈ। ਪਹਿਲਾਂ ਸਾਈਨ ਇਨ ਕਰੋ, ਫਿਰ ਆਪਣੀਆਂ ਪ੍ਰਮਾਣਿਕਤਾ ਸੈਟਿੰਗਾਂ ਤੋਂ %1$s ਲਿੰਕ ਕਰੋ।</string>
+    <string name="auth_oauth_email_unverified">ਤੁਹਾਡੀ %1$s ਈਮੇਲ ਤਸਦੀਕ ਨਹੀਂ ਹੈ</string>
+    <string name="auth_oauth_disallowed">ਸਾਈਨ ਇਨ ਕਰਨ ਲਈ ਤੁਹਾਡੇ ਖਾਤੇ ਨੂੰ ਪਾਸਕੀ ਦੀ ਲੋੜ ਹੈ</string>
+    <string name="auth_oauth_already_linked">ਉਹ %1$s ਖਾਤਾ ਪਹਿਲਾਂ ਹੀ ਕਿਸੇ ਹੋਰ ਉਪਭੋਗਤਾ ਨਾਲ ਲਿੰਕ ਕੀਤਾ ਹੋਇਆ ਹੈ</string>
+    <string name="auth_oauth_expired">ਲਾਗਇਨ ਸੈਸ਼ਨ ਦੀ ਮਿਆਦ ਪੁੱਗ ਗਈ, ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ</string>
+    <string name="auth_oauth_suspended">ਤੁਹਾਡਾ ਖਾਤਾ ਮੁਅੱਤਲ ਕਰ ਦਿੱਤਾ ਗਿਆ ਹੈ</string>
+    <string name="auth_oauth_unknown_provider">ਉਹ ਸਾਈਨ-ਇਨ ਪ੍ਰਦਾਤਾ ਉਪਲਬਧ ਨਹੀਂ ਹੈ</string>
+    <string name="auth_oauth_failed">ਸਾਈਨ-ਇਨ ਅਸਫਲ, ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ</string>
+    <string name="auth_oauth_provider">ਪ੍ਰਦਾਤਾ</string>
 </resources>

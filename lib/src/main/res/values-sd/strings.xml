@@ -415,4 +415,16 @@
     <string name="error_server_changed">هن عمل دوران سرور تبديل ٿي ويو. مهرباني ڪري ٻيهر ڪوشش ڪريو.</string>
     <string name="auth_network_server">توهان جو Mastodon سرور</string>
     <string name="auth_network_handle">توهان جو Bluesky هينڊل</string>
+    <string name="auth_network_finish">%1$s سان سائن ان مڪمل ڪرڻ لاءِ پنهنجو اي ميل ايڊريس داخل ڪريو.</string>
+    <string name="auth_oauth_cancelled">سائن-ان منسوخ ٿي ويو</string>
+    <string name="auth_oauth_signup_disabled">هن سرور تي نوان اڪائونٽ غير فعال آهن</string>
+    <string name="auth_oauth_email_exists">ان اي ميل سان اڪائونٽ اڳ ۾ ئي موجود آهي. پهرين سائن ان ڪريو، پوءِ پنهنجي تصديق سيٽنگن مان %1$s لنڪ ڪريو.</string>
+    <string name="auth_oauth_email_unverified">توهان جو %1$s اي ميل تصديق ٿيل ناهي</string>
+    <string name="auth_oauth_disallowed">توھان جي اڪائونٽ کي سائن ان ٿيڻ لاءِ ھڪ پاس ڪي گھربل آھي</string>
+    <string name="auth_oauth_already_linked">اھو %1$s اڪائونٽ اڳ ۾ ئي ٻئي صارف سان ڳنڍيل آھي</string>
+    <string name="auth_oauth_expired">لاگ ان سيشن جي ميعاد ختم ٿي وئي، مهرباني ڪري ٻيهر ڪوشش ڪريو</string>
+    <string name="auth_oauth_suspended">توھان جو اڪائونٽ معطل ڪيو ويو آھي</string>
+    <string name="auth_oauth_unknown_provider">اھو سائن-ان فراهم ڪندڙ موجود ناھي</string>
+    <string name="auth_oauth_failed">سائن-ان ناڪام ٿيو، مهرباني ڪري ٻيهر ڪوشش ڪريو</string>
+    <string name="auth_oauth_provider">فراهم ڪندڙ</string>
 </resources>

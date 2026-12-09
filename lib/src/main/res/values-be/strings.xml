@@ -419,4 +419,16 @@
     <string name="error_server_changed">Сервер змяніўся, пакуль гэта выконвалася. Калі ласка, паспрабуйце яшчэ раз.</string>
     <string name="auth_network_server">Ваш сервер Mastodon</string>
     <string name="auth_network_handle">Ваша імя карыстальніка ў Bluesky</string>
+    <string name="auth_network_finish">Увядзіце свой адрас электроннай пошты, каб завяршыць уваход праз %1$s.</string>
+    <string name="auth_oauth_cancelled">Уваход адменены</string>
+    <string name="auth_oauth_signup_disabled">Стварэнне новых акаўнтаў адключана на гэтым сэрверы</string>
+    <string name="auth_oauth_email_exists">Уліковы запіс з такім email ужо існуе. Спачатку ўвайдзіце, потым звяжыце %1$s з налад аўтэнтыфікацыі.</string>
+    <string name="auth_oauth_email_unverified">Ваш email %1$s не пацверджаны</string>
+    <string name="auth_oauth_disallowed">Для ўваходу ў ваш уліковы запіс патрабуецца ключ доступу</string>
+    <string name="auth_oauth_already_linked">Гэты ўліковы запіс %1$s ужо прывязаны да іншага карыстальніка</string>
+    <string name="auth_oauth_expired">Сесія ўваходу састарэла, калі ласка, паспрабуйце яшчэ раз</string>
+    <string name="auth_oauth_suspended">Ваш уліковы запіс прыпынены</string>
+    <string name="auth_oauth_unknown_provider">Гэты правайдэр уваходу недаступны</string>
+    <string name="auth_oauth_failed">Уваход не атрымаўся, паспрабуйце яшчэ раз</string>
+    <string name="auth_oauth_provider">правайдэр</string>
 </resources>

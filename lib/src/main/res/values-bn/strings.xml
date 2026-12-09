@@ -415,4 +415,16 @@
     <string name="error_server_changed">এটি চলাকালীন সার্ভার পরিবর্তিত হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।</string>
     <string name="auth_network_server">আপনার Mastodon সার্ভার</string>
     <string name="auth_network_handle">আপনার Bluesky হ্যান্ডেল</string>
+    <string name="auth_network_finish">%1$s দিয়ে সাইন ইন সম্পন্ন করতে আপনার ইমেল ঠিকানা লিখুন।</string>
+    <string name="auth_oauth_cancelled">সাইন-ইন বাতিল</string>
+    <string name="auth_oauth_signup_disabled">এই সার্ভারে নতুন অ্যাকাউন্ট নিষ্ক্রিয় করা হয়েছে</string>
+    <string name="auth_oauth_email_exists">সেই ইমেলের সাথে একটি অ্যাকাউন্ট ইতিমধ্যে বিদ্যমান। প্রথমে সাইন ইন করুন, তারপর আপনার অথ সেটিংস থেকে %1$s লিঙ্ক করুন।</string>
+    <string name="auth_oauth_email_unverified">আপনার %1$s ইমেল যাচাই করা হয়নি</string>
+    <string name="auth_oauth_disallowed">সাইন ইন করতে আপনার অ্যাকাউন্টের একটি পাসকি প্রয়োজন</string>
+    <string name="auth_oauth_already_linked">সেই %1$s অ্যাকাউন্ট ইতিমধ্যে অন্য একজন ব্যবহারকারীর সাথে লিঙ্ক করা আছে</string>
+    <string name="auth_oauth_expired">লগইন সেশন শেষ হয়েছে, অনুগ্রহ করে আবার চেষ্টা করুন</string>
+    <string name="auth_oauth_suspended">আপনার অ্যাকাউন্ট স্থগিত করা হয়েছে</string>
+    <string name="auth_oauth_unknown_provider">সেই সাইন-ইন প্রদানকারী উপলব্ধ নেই</string>
+    <string name="auth_oauth_failed">সাইন-ইন ব্যর্থ হয়েছে, অনুগ্রহ করে আবার চেষ্টা করুন</string>
+    <string name="auth_oauth_provider">প্রদানকারী</string>
 </resources>

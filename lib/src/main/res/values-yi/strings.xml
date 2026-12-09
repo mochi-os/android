@@ -415,4 +415,16 @@
     <string name="error_server_changed">דער סערווער האָט זיך געביטן בשעת דאָס איז געווען אין גאַנג. ביטע פּרוביר ווידער.</string>
     <string name="auth_network_server">אײַער Mastodon סערווער</string>
     <string name="auth_network_handle">אײַער Bluesky צונאָמען</string>
+    <string name="auth_network_finish">שרײַבט אַרײַן אײַער בליצפּאָסט אַדרעס כּדי צו פֿאַרענדיקן דאָס אַרײַנמעלדן מיט %1$s.</string>
+    <string name="auth_oauth_cancelled">אַרײַנמעלדונג אַנולירט</string>
+    <string name="auth_oauth_signup_disabled">נײַע קאָנטעס זענען אויסגעשלאָסן אויף דעם סערווער</string>
+    <string name="auth_oauth_email_exists">אַ קאָנטע מיט אָט דעם email עקזיסטירט שוין. צייכנט אָן ערשט, און דערנאָך פֿאַרבינדט %1$s פֿון אײַערע אויטענטיפֿיקאַציע־אײַנשטעלונגען.</string>
+    <string name="auth_oauth_email_unverified">אײַער %1$s אי־מייל איז נישט פֿאַריפֿיצירט</string>
+    <string name="auth_oauth_disallowed">אײַער קאָנטע פֿאָדערט אַ פּאַסקיי צו אַרײַנמעלדן זיך</string>
+    <string name="auth_oauth_already_linked">די %1$s קאָנטע איז שוין פֿאַרבונדן צו אַן אַנדער באַניצער</string>
+    <string name="auth_oauth_expired">אַרײַנקום־סעסיע אויסגעלאָפֿן, פּרוּווט נאָך אַ מאָל</string>
+    <string name="auth_oauth_suspended">אײַער קאָנטע איז סוספּענדירט געוואָרן</string>
+    <string name="auth_oauth_unknown_provider">דער אַרײַנמעלדונג־פּראָווײַדער איז נישט פֿאַראַן</string>
+    <string name="auth_oauth_failed">אַרײַנמעלדונג דורכגעפֿאַלן, פּרוּווט נאָך אַ מאָל</string>
+    <string name="auth_oauth_provider">דער פּראָווײַדער</string>
 </resources>

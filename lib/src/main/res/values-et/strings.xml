@@ -415,4 +415,16 @@
     <string name="error_server_changed">Server vahetus selle toimingu ajal. Proovige uuesti.</string>
     <string name="auth_network_server">Sinu Mastodoni server</string>
     <string name="auth_network_handle">Sinu Bluesky kasutajanimi</string>
+    <string name="auth_network_finish">Sisesta oma e-posti aadress, et lõpetada sisselogimine teenusega %1$s.</string>
+    <string name="auth_oauth_cancelled">Sisselogimine tühistatud</string>
+    <string name="auth_oauth_signup_disabled">Uute kontode loomine on selles serveris keelatud</string>
+    <string name="auth_oauth_email_exists">Selle e-posti aadressiga konto on juba olemas. Logi esmalt sisse, seejärel seo %1$s oma autentimisseadetes.</string>
+    <string name="auth_oauth_email_unverified">Sinu %1$s e-post pole kontrollitud</string>
+    <string name="auth_oauth_disallowed">Sinu konto vajab sisselogimiseks pääsuvõtit</string>
+    <string name="auth_oauth_already_linked">See %1$s konto on juba lingitud teise kasutajaga</string>
+    <string name="auth_oauth_expired">Sisselogimissessioon aegus, palun proovi uuesti</string>
+    <string name="auth_oauth_suspended">Sinu konto on peatatud</string>
+    <string name="auth_oauth_unknown_provider">See sisselogimispakkuja pole saadaval</string>
+    <string name="auth_oauth_failed">Sisselogimine ebaõnnestus, palun proovi uuesti</string>
+    <string name="auth_oauth_provider">teenusepakkuja</string>
 </resources>

@@ -419,4 +419,16 @@
     <string name="error_server_changed">השרת הוחלף בזמן שהפעולה התבצעה. נסו שוב.</string>
     <string name="auth_network_server">שרת ה-Mastodon שלך</string>
     <string name="auth_network_handle">שם המשתמש שלך ב-Bluesky</string>
+    <string name="auth_network_finish">יש להזין את כתובת האימייל שלך כדי להשלים את ההתחברות עם %1$s.</string>
+    <string name="auth_oauth_cancelled">ההתחברות בוטלה</string>
+    <string name="auth_oauth_signup_disabled">חשבונות חדשים מושבתים בשרת זה</string>
+    <string name="auth_oauth_email_exists">כבר קיים חשבון עם כתובת המייל הזו. התחבר תחילה, ולאחר מכן קשר את %1$s מהגדרות האימות שלך.</string>
+    <string name="auth_oauth_email_unverified">האימייל שלך ב-%1$s לא אומת</string>
+    <string name="auth_oauth_disallowed">החשבון שלך דורש מפתח גישה להתחברות</string>
+    <string name="auth_oauth_already_linked">חשבון %1$s זה כבר מקושר למשתמש אחר</string>
+    <string name="auth_oauth_expired">פג תוקף ההתחברות, נסה שוב</string>
+    <string name="auth_oauth_suspended">החשבון שלך הושעה</string>
+    <string name="auth_oauth_unknown_provider">ספק ההתחברות הזה אינו זמין</string>
+    <string name="auth_oauth_failed">ההתחברות נכשלה, נסה שוב</string>
+    <string name="auth_oauth_provider">הספק</string>
 </resources>

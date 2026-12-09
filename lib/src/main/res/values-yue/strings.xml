@@ -414,4 +414,16 @@
     <string name="notification_channel_settings">設定通知</string>
     <string name="error_passkey_site">呢個伺服器要求咗屬於另一個網站嘅通行密鑰</string>
     <string name="error_server_changed">處理期間伺服器改咗。請再試一次。</string>
+    <string name="auth_network_finish">輸入你嘅電郵地址，完成用 %1$s 登入。</string>
+    <string name="auth_oauth_cancelled">已取消登入</string>
+    <string name="auth_oauth_signup_disabled">呢個伺服器已停用新帳戶</string>
+    <string name="auth_oauth_email_exists">已經有帳戶用緊呢個電郵。請先登入，再喺驗證設定度連結 %1$s。</string>
+    <string name="auth_oauth_email_unverified">你嘅 %1$s 電郵未經驗證</string>
+    <string name="auth_oauth_disallowed">你嘅帳戶要用通行密鑰先可以登入</string>
+    <string name="auth_oauth_already_linked">呢個 %1$s 帳戶已經連結咗另一個用戶</string>
+    <string name="auth_oauth_expired">登入工作階段已過期，請再試一次</string>
+    <string name="auth_oauth_suspended">你嘅帳戶已被暫停</string>
+    <string name="auth_oauth_unknown_provider">呢個登入提供者用唔到</string>
+    <string name="auth_oauth_failed">登入失敗，請再試一次</string>
+    <string name="auth_oauth_provider">提供者</string>
 </resources>

@@ -415,4 +415,16 @@
     <string name="error_server_changed">Bu proses gedərkən server dəyişdi. Zəhmət olmasa yenidən cəhd edin.</string>
     <string name="auth_network_server">Mastodon serveriniz</string>
     <string name="auth_network_handle">Bluesky istifadəçi adınız</string>
+    <string name="auth_network_finish">%1$s ilə girişi tamamlamaq üçün e-poçt ünvanınızı daxil edin.</string>
+    <string name="auth_oauth_cancelled">Daxilolma ləğv edildi</string>
+    <string name="auth_oauth_signup_disabled">Bu serverdə yeni hesablar deaktiv edilib</string>
+    <string name="auth_oauth_email_exists">Bu e-poçt ünvanı ilə hesab artıq mövcuddur. Əvvəlcə daxil olun, sonra auth parametrlərinizdən %1$s əlaqələndirin.</string>
+    <string name="auth_oauth_email_unverified">%1$s e-poçtunuz təsdiqlənməyib</string>
+    <string name="auth_oauth_disallowed">Daxil olmaq üçün hesabınız giriş açarı tələb edir</string>
+    <string name="auth_oauth_already_linked">Bu %1$s hesabı artıq başqa istifadəçi ilə əlaqələndirilib</string>
+    <string name="auth_oauth_expired">Giriş sessiyasının vaxtı bitdi, yenidən cəhd edin</string>
+    <string name="auth_oauth_suspended">Hesabınız dayandırılıb</string>
+    <string name="auth_oauth_unknown_provider">Bu daxilolma provayderi əlçatan deyil</string>
+    <string name="auth_oauth_failed">Daxilolma uğursuz oldu, yenidən cəhd edin</string>
+    <string name="auth_oauth_provider">provayder</string>
 </resources>

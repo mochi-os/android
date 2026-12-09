@@ -415,4 +415,16 @@
     <string name="error_server_changed">Սերվերը փոխվեց, մինչ սա ընթացքի մեջ էր։ Խնդրում ենք նորից փորձել։</string>
     <string name="auth_network_server">Ձեր Mastodon սերվերը</string>
     <string name="auth_network_handle">Ձեր Bluesky օգտանունը</string>
+    <string name="auth_network_finish">Մուտքագրեք ձեր էլ․ փոստի հասցեն՝ %1$s-ով մուտքն ավարտելու համար։</string>
+    <string name="auth_oauth_cancelled">Մուտքը չեղարկվեց</string>
+    <string name="auth_oauth_signup_disabled">Այս սերվերում նոր հաշիվները անջատված են</string>
+    <string name="auth_oauth_email_exists">Այդ էլփոստով հաշիվ արդեն գոյություն ունի։ Նախ մուտք գործեք, ապա կապեք %1$s-ը ձեր նույնականացման կարգավորումներից։</string>
+    <string name="auth_oauth_email_unverified">Ձեր %1$s էլ. փոստը ստուգված չէ</string>
+    <string name="auth_oauth_disallowed">Ձեր հաշիվը պահանջում է անցաբանալի մուտք գործելու համար</string>
+    <string name="auth_oauth_already_linked">Այդ %1$s հաշիվն արդեն կապակցված է մեկ այլ օգտատիրոջ հետ</string>
+    <string name="auth_oauth_expired">Մուտքի նստաշրջանի ժամկետը սպառվել է, խնդրում ենք կրկին փորձել</string>
+    <string name="auth_oauth_suspended">Ձեր հաշիվը կասեցվել է</string>
+    <string name="auth_oauth_unknown_provider">Այդ մուտքի մատակարարը մատչելի չէ</string>
+    <string name="auth_oauth_failed">Մուտքը ձախողվեց, խնդրում ենք կրկին փորձել</string>
+    <string name="auth_oauth_provider">մատակարարը</string>
 </resources>

@@ -415,4 +415,16 @@
     <string name="error_server_changed">Der Server wurde gewechselt, während dies lief. Bitte versuchen Sie es erneut.</string>
     <string name="auth_network_server">Ihr Mastodon-Server</string>
     <string name="auth_network_handle">Ihr Bluesky-Handle</string>
+    <string name="auth_network_finish">Geben Sie Ihre E-Mail-Adresse ein, um die Anmeldung mit %1$s abzuschließen.</string>
+    <string name="auth_oauth_cancelled">Anmeldung abgebrochen</string>
+    <string name="auth_oauth_signup_disabled">Neue Konten sind auf diesem Server deaktiviert</string>
+    <string name="auth_oauth_email_exists">Es existiert bereits ein Konto mit dieser E-Mail. Melden Sie sich zuerst an und verknüpfen Sie dann %1$s in Ihren Auth-Einstellungen.</string>
+    <string name="auth_oauth_email_unverified">Ihre %1$s-E-Mail ist nicht verifiziert</string>
+    <string name="auth_oauth_disallowed">Ihr Konto erfordert einen Passkey für die Anmeldung</string>
+    <string name="auth_oauth_already_linked">Dieses %1$s-Konto ist bereits mit einem anderen Benutzer verknüpft</string>
+    <string name="auth_oauth_expired">Anmeldesitzung abgelaufen, bitte erneut versuchen</string>
+    <string name="auth_oauth_suspended">Ihr Konto wurde gesperrt</string>
+    <string name="auth_oauth_unknown_provider">Dieser Anmeldeanbieter ist nicht verfügbar</string>
+    <string name="auth_oauth_failed">Anmeldung fehlgeschlagen, bitte erneut versuchen</string>
+    <string name="auth_oauth_provider">der Anbieter</string>
 </resources>

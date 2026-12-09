@@ -415,4 +415,16 @@
     <string name="error_server_changed">لە کاتی ئەنجامدانی ئەمەدا ڕاژەکار گۆڕدرا. تکایە دووبارە هەوڵ بدەرەوە.</string>
     <string name="auth_network_server">ڕاژەکارەکەت لە Mastodon</string>
     <string name="auth_network_handle">ناوی بەکارهێنەرەکەت لە Bluesky</string>
+    <string name="auth_network_finish">ناونیشانی ئیمەیڵەکەت بنووسە بۆ تەواوکردنی چوونەژوورەوە بە %1$s.</string>
+    <string name="auth_oauth_cancelled">چوونەژوورەوە هەڵوەشایەوە</string>
+    <string name="auth_oauth_signup_disabled">هەژمارە نوێیەکان لەسەر ئەم سێرڤەرە ناچالاکن</string>
+    <string name="auth_oauth_email_exists">هەژمارێک بەو ئیمەیڵە پێشتر هەیە. سەرەتا بچۆ ژوورەوە، پاشان %1$s پەیوەست بکە لە ڕێکخستنی ناسنامەی هەژمارەکەتدا.</string>
+    <string name="auth_oauth_email_unverified">ئیمەیڵی %1$s-ی تۆ پشتڕاست نەکراوەتەوە</string>
+    <string name="auth_oauth_disallowed">هەژمارت پێویستی بە پاسکی هەیە بۆ چوونەژوورەوە</string>
+    <string name="auth_oauth_already_linked">ئەو هەژماری %1$s پێشتر بەستراوەتەوە بە بەکارهێنەرێکی تر</string>
+    <string name="auth_oauth_expired">نشستی چوونەژوورەوە بەسەرچووە، تکایە دووبارە هەوڵبدەوە</string>
+    <string name="auth_oauth_suspended">هەژمارت ڕاگیراوە</string>
+    <string name="auth_oauth_unknown_provider">ئەو دابینکەری چوونەژوورەوە بەردەست نییە</string>
+    <string name="auth_oauth_failed">چوونەژوورەوە سەرکەوتوو نەبوو، تکایە دووبارە هەوڵبدەرەوە</string>
+    <string name="auth_oauth_provider">دابینکەر</string>
 </resources>

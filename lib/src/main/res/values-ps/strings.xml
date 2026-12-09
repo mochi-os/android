@@ -415,4 +415,16 @@
     <string name="error_server_changed">د دې کار په جریان کې سرور بدل شو. مهرباني وکړئ بیا هڅه وکړئ.</string>
     <string name="auth_network_server">ستاسو د Mastodon سرور</string>
     <string name="auth_network_handle">ستاسو د Bluesky مستعار نوم</string>
+    <string name="auth_network_finish">خپله د بریښنالیک پته ولیکئ ترڅو د %1$s له لارې ننوتل بشپړ کړئ.</string>
+    <string name="auth_oauth_cancelled">ننوتل لغوه شو</string>
+    <string name="auth_oauth_signup_disabled">په دې سرور کې نوي حسابونه غیر فعال دي</string>
+    <string name="auth_oauth_email_exists">د دې بریښنالیک سره حساب دمخه شتون لري. لومړی ننوځئ، بیا د خپلو پیژندنې ترتیباتو څخه %1$s لینک کړئ.</string>
+    <string name="auth_oauth_email_unverified">ستاسو %1$s ایمیل تصدیق شوی نه دی</string>
+    <string name="auth_oauth_disallowed">ستاسو حساب د ننوتلو لپاره پاسکي ته اړتیا لري</string>
+    <string name="auth_oauth_already_linked">هغه %1$s حساب دمخه له بل کاروونکي سره وصل دی</string>
+    <string name="auth_oauth_expired">د لاګ ان سیشن ختم شو، مهرباني وکړئ بیا هڅه وکړئ</string>
+    <string name="auth_oauth_suspended">ستاسو حساب ودرول شو</string>
+    <string name="auth_oauth_unknown_provider">د ننوتلو هغه چمتو کوونکی شتون نه لري</string>
+    <string name="auth_oauth_failed">ننوتل ناکام شو، مهرباني وکړئ بیا هڅه وکړئ</string>
+    <string name="auth_oauth_provider">چمتو کوونکی</string>
 </resources>

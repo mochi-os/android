@@ -415,4 +415,16 @@
     <string name="error_server_changed">हे सुरू असताना सर्व्हर बदलला. कृपया पुन्हा प्रयत्न करा.</string>
     <string name="auth_network_server">तुमचा Mastodon सर्व्हर</string>
     <string name="auth_network_handle">तुमचे Bluesky वापरकर्तानाव</string>
+    <string name="auth_network_finish">%1$s सह साइन इन पूर्ण करण्यासाठी तुमचा ईमेल पत्ता प्रविष्ट करा.</string>
+    <string name="auth_oauth_cancelled">साइन-इन रद्द</string>
+    <string name="auth_oauth_signup_disabled">या सर्व्हरवर नवीन खाती अक्षम आहेत</string>
+    <string name="auth_oauth_email_exists">त्या ईमेलसह एक खाते आधीच अस्तित्वात आहे. प्रथम साइन इन करा, नंतर तुमच्या ऑथ सेटिंग्जमधून %1$s लिंक करा.</string>
+    <string name="auth_oauth_email_unverified">तुमचा %1$s ईमेल पडताळला नाही</string>
+    <string name="auth_oauth_disallowed">साइन इन करण्यासाठी तुमच्या खात्याला पासकी आवश्यक आहे</string>
+    <string name="auth_oauth_already_linked">ते %1$s खाते आधीच दुसऱ्या वापरकर्त्याशी लिंक केलेले आहे</string>
+    <string name="auth_oauth_expired">लॉगिन सेशन संपले, कृपया पुन्हा प्रयत्न करा</string>
+    <string name="auth_oauth_suspended">तुमचे खाते निलंबित केले आहे</string>
+    <string name="auth_oauth_unknown_provider">तो साइन-इन प्रदाता उपलब्ध नाही</string>
+    <string name="auth_oauth_failed">साइन-इन अयशस्वी, कृपया पुन्हा प्रयत्न करा</string>
+    <string name="auth_oauth_provider">प्रदाता</string>
 </resources>

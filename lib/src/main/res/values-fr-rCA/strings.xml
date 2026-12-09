@@ -65,4 +65,6 @@
     <string name="field_type_number">Numéro</string>
     <string name="field_type_checklist">Liste de vérification</string>
     <string name="share_chat">Envoyer dans un clavardage</string>
+    <string name="auth_oauth_email_exists">Un compte avec ce courriel existe déjà. Connectez-vous d\'abord, puis liez %1$s depuis vos paramètres d\'authentification.</string>
+    <string name="auth_oauth_email_unverified">Votre courriel %1$s n\'est pas vérifié</string>
 </resources>

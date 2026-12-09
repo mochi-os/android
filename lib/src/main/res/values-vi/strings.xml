@@ -416,4 +416,16 @@
     <string name="error_server_changed">Máy chủ đã thay đổi trong khi thao tác này đang diễn ra. Vui lòng thử lại.</string>
     <string name="auth_network_server">Máy chủ Mastodon của bạn</string>
     <string name="auth_network_handle">Biệt danh Bluesky của bạn</string>
+    <string name="auth_network_finish">Nhập địa chỉ email của bạn để hoàn tất đăng nhập bằng %1$s.</string>
+    <string name="auth_oauth_cancelled">Đã hủy đăng nhập</string>
+    <string name="auth_oauth_signup_disabled">Tài khoản mới đã bị tắt trên máy chủ này</string>
+    <string name="auth_oauth_email_exists">Đã có tài khoản với email đó. Hãy đăng nhập trước, sau đó liên kết %1$s từ cài đặt xác thực.</string>
+    <string name="auth_oauth_email_unverified">Email %1$s của bạn chưa được xác minh</string>
+    <string name="auth_oauth_disallowed">Tài khoản của bạn yêu cầu mã khóa để đăng nhập</string>
+    <string name="auth_oauth_already_linked">Tài khoản %1$s đó đã được liên kết với người dùng khác</string>
+    <string name="auth_oauth_expired">Phiên đăng nhập đã hết hạn, vui lòng thử lại</string>
+    <string name="auth_oauth_suspended">Tài khoản của bạn đã bị tạm ngừng</string>
+    <string name="auth_oauth_unknown_provider">Nhà cung cấp đăng nhập đó không khả dụng</string>
+    <string name="auth_oauth_failed">Đăng nhập thất bại, vui lòng thử lại</string>
+    <string name="auth_oauth_provider">nhà cung cấp</string>
 </resources>

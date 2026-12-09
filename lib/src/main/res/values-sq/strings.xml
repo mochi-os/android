@@ -415,4 +415,16 @@
     <string name="error_server_changed">Serveri u ndryshua ndërsa kjo ishte në vazhdim. Ju lutemi provoni përsëri.</string>
     <string name="auth_network_server">Serveri yt Mastodon</string>
     <string name="auth_network_handle">Pseudonimi yt në Bluesky</string>
+    <string name="auth_network_finish">Fut adresën tënde të email-it për të përfunduar hyrjen me %1$s.</string>
+    <string name="auth_oauth_cancelled">Hyrja u anulua</string>
+    <string name="auth_oauth_signup_disabled">Llogaritë e reja janë çaktivizuar në këtë server</string>
+    <string name="auth_oauth_email_exists">Një llogari me atë email ekziston tashmë. Hyr së pari, pastaj lidh %1$s nga cilësimet e tua të autentikimit.</string>
+    <string name="auth_oauth_email_unverified">Email-i yt %1$s nuk është i verifikuar</string>
+    <string name="auth_oauth_disallowed">Llogaria jote kërkon një kyç për të hyrë</string>
+    <string name="auth_oauth_already_linked">Ajo llogari %1$s është lidhur tashmë me një përdorues tjetër</string>
+    <string name="auth_oauth_expired">Sesioni i kyçjes skadoi, ju lutemi provoni përsëri</string>
+    <string name="auth_oauth_suspended">Llogaria jote është pezulluar</string>
+    <string name="auth_oauth_unknown_provider">Ai ofrues hyrjeje nuk është i disponueshëm</string>
+    <string name="auth_oauth_failed">Hyrja dështoi, ju lutemi provoni përsëri</string>
+    <string name="auth_oauth_provider">ofruesi</string>
 </resources>

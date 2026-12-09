@@ -419,4 +419,16 @@
     <string name="error_server_changed">Dh\'atharraich am frithealaiche fhad \'s a bha seo a\' dol air adhart. Feuch ris a-rithist.</string>
     <string name="auth_network_server">Am frithealaiche Mastodon agad</string>
     <string name="auth_network_handle">An t-ainm-cleachdaiche Bluesky agad</string>
+    <string name="auth_network_finish">Cuir a-steach an seòladh puist-d agad gus crìoch a chur air clàradh a-steach le %1$s.</string>
+    <string name="auth_oauth_cancelled">Chaidh sgur dhen t-soidhnigeadh a-steach</string>
+    <string name="auth_oauth_signup_disabled">Tha cunntasan ùra à comas air an fhrithealaiche seo</string>
+    <string name="auth_oauth_email_exists">Tha cunntas leis a\' phost-d sin ann mar-thà. Clàraich a-steach an toiseach, an uair sin ceangail %1$s bho roghainnean dearbhachaidh agad.</string>
+    <string name="auth_oauth_email_unverified">Chan eil am post-d %1$s agad dearbhte</string>
+    <string name="auth_oauth_disallowed">Tha pasgair a dhìth air a\' chunntas agad airson soidhnigeadh a-steach</string>
+    <string name="auth_oauth_already_linked">Tha an cunntas %1$s sin ceangailte ri cleachdaiche eile mu thràth</string>
+    <string name="auth_oauth_expired">Tha seisean a\' chlàraidh seachad, feuch ris a-rithist</string>
+    <string name="auth_oauth_suspended">Chaidh an cunntas agad a chur an cois</string>
+    <string name="auth_oauth_unknown_provider">Chan eil am solaraiche soidhnigidh sin ri làimh</string>
+    <string name="auth_oauth_failed">Dh\'fhàillig an soidhnigeadh a-steach, feuch a-rithist</string>
+    <string name="auth_oauth_provider">an solaraiche</string>
 </resources>

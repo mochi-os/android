@@ -415,4 +415,16 @@
     <string name="error_server_changed">O servidor cambiou mentres isto estaba en curso. Téntao de novo.</string>
     <string name="auth_network_server">O teu servidor de Mastodon</string>
     <string name="auth_network_handle">O teu identificador de Bluesky</string>
+    <string name="auth_network_finish">Introduce o teu enderezo de correo electrónico para rematar de iniciar sesión con %1$s.</string>
+    <string name="auth_oauth_cancelled">Inicio de sesión cancelado</string>
+    <string name="auth_oauth_signup_disabled">As contas novas están desactivadas neste servidor</string>
+    <string name="auth_oauth_email_exists">Xa existe unha conta con ese correo electrónico. Inicia sesión primeiro e despois vincula %1$s desde a configuración de autenticación.</string>
+    <string name="auth_oauth_email_unverified">O teu correo electrónico %1$s non está verificado</string>
+    <string name="auth_oauth_disallowed">A túa conta require unha chave de acceso para iniciar sesión</string>
+    <string name="auth_oauth_already_linked">Esa conta de %1$s xa está vinculada a outro usuario</string>
+    <string name="auth_oauth_expired">A sesión de inicio caducou, téntao de novo</string>
+    <string name="auth_oauth_suspended">A túa conta foi suspendida</string>
+    <string name="auth_oauth_unknown_provider">Ese provedor de inicio de sesión non está dispoñible</string>
+    <string name="auth_oauth_failed">Erro ao iniciar sesión, téntao de novo</string>
+    <string name="auth_oauth_provider">o provedor</string>
 </resources>

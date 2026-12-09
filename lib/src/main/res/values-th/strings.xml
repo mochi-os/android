@@ -415,4 +415,16 @@
     <string name="error_server_changed">เซิร์ฟเวอร์เปลี่ยนไปขณะที่กำลังดำเนินการนี้ โปรดลองอีกครั้ง</string>
     <string name="auth_network_server">เซิร์ฟเวอร์ Mastodon ของคุณ</string>
     <string name="auth_network_handle">ชื่อแฝง Bluesky ของคุณ</string>
+    <string name="auth_network_finish">ป้อนที่อยู่อีเมลของคุณเพื่อเข้าสู่ระบบด้วย %1$s ให้เสร็จสิ้น</string>
+    <string name="auth_oauth_cancelled">ยกเลิกการเข้าสู่ระบบ</string>
+    <string name="auth_oauth_signup_disabled">บัญชีใหม่ถูกปิดใช้งานบนเซิร์ฟเวอร์นี้</string>
+    <string name="auth_oauth_email_exists">บัญชีที่มีอีเมลนั้นมีอยู่แล้ว เข้าสู่ระบบก่อน จากนั้นเชื่อม %1$s จากการตั้งค่าการตรวจสอบสิทธิ์ของคุณ</string>
+    <string name="auth_oauth_email_unverified">อีเมล %1$s ของคุณยังไม่ได้รับการยืนยัน</string>
+    <string name="auth_oauth_disallowed">บัญชีของคุณต้องมีพาสคีย์เพื่อเข้าสู่ระบบ</string>
+    <string name="auth_oauth_already_linked">บัญชี %1$s นั้นเชื่อมโยงกับผู้ใช้อื่นแล้ว</string>
+    <string name="auth_oauth_expired">เซสชันการเข้าสู่ระบบหมดอายุ โปรดลองอีกครั้ง</string>
+    <string name="auth_oauth_suspended">บัญชีของคุณถูกระงับ</string>
+    <string name="auth_oauth_unknown_provider">ผู้ให้บริการการเข้าสู่ระบบนั้นไม่พร้อมใช้งาน</string>
+    <string name="auth_oauth_failed">เข้าสู่ระบบล้มเหลว โปรดลองอีกครั้ง</string>
+    <string name="auth_oauth_provider">ผู้ให้บริการ</string>
 </resources>

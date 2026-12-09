@@ -26,6 +26,7 @@ import org.mochios.android.auth.MethodsResponse
 import org.mochios.android.auth.OAuthPkce
 import org.mochios.android.auth.PasskeyManager
 import org.mochios.android.auth.SessionManager
+import org.mochios.android.util.providerName
 import javax.inject.Inject
 
 data class AuthUiState(
@@ -59,7 +60,10 @@ data class AuthUiState(
     val networkValue: String = "",
     /** The network a sign-in left waiting on the login that follows, once,
      *  for the flow to go to the email step; cleared by [AuthViewModel.consumeNetworkPending]. */
-    val networkPending: String? = null
+    val networkPending: String? = null,
+    /** The network whose pending identity the next login joins, for as long as
+     *  its token is held; the email step says so. Null when none is held. */
+    val networkHeld: String? = null
 ) {
     /** Whether the primary button shows its spinner, rather than a method button. */
     val primaryLoading: Boolean
@@ -109,7 +113,7 @@ class AuthViewModel @Inject constructor(
                     sessionManager.clearOAuthReturn()
                     _uiState.value = _uiState.value.copy(
                         isLoading = false,
-                        error = MochiError.Local(R.string.stepup_error_oauth)
+                        error = oauthRefusal(error, oauthProvider)
                     )
                 } else if (code != null) {
                     sessionManager.clearOAuthReturn()
@@ -188,6 +192,7 @@ class AuthViewModel @Inject constructor(
             networkPrompt = null,
             networkValue = "",
             networkPending = null,
+            networkHeld = null,
             email = "",
             beginResult = null,
             codeSent = false,
@@ -478,13 +483,15 @@ class AuthViewModel @Inject constructor(
 
     /**
      * Begin signing in with [provider]. A Mastodon or Bluesky account first
-     * asks for its server or handle ([networkAsks]), and begins once that is
-     * given ([confirmNetworkPrompt]).
+     * asks for its server or handle ([networkAsks]), offering the one its
+     * last sign-in on this server began with ([NetworkStore]), and begins
+     * once that is given ([confirmNetworkPrompt]).
      */
     fun startOAuth(provider: String, scheme: String) {
         if (networkAsks(provider) != null) {
             networkScheme = scheme
-            _uiState.value = _uiState.value.copy(networkPrompt = provider, networkValue = "", error = null)
+            val remembered = NetworkStore.get(AppContext.get(), sessionManager.server.value, provider)
+            _uiState.value = _uiState.value.copy(networkPrompt = provider, networkValue = remembered, error = null)
             return
         }
         beginOAuth(provider, scheme)
@@ -515,6 +522,8 @@ class AuthViewModel @Inject constructor(
 
     private fun beginOAuth(provider: String, scheme: String, server: String? = null, handle: String? = null) {
         oauthProvider = provider
+        // The Mochi server the sign-in begins on, which keeps what it began with.
+        val origin = sessionManager.server.value
         viewModelScope.launch {
             _uiState.value = _uiState.value.copy(
                 isLoading = true,
@@ -529,6 +538,8 @@ class AuthViewModel @Inject constructor(
                 // verifier left by a failed /begin satisfies the ceremony check
                 // with no nonce to disagree.
                 sessionManager.saveOAuthVerifier(verifier, begun.nonce)
+                // Offered again the next time, once the server has begun with it.
+                (server ?: handle)?.let { NetworkStore.set(AppContext.get(), origin, provider, it) }
                 _uiState.value = _uiState.value.copy(
                     isLoading = false,
                     oauthLaunchUrl = begun.url
@@ -591,7 +602,7 @@ class AuthViewModel @Inject constructor(
             is AuthResult.Success -> {
                 // The login spent the pending identity it carried.
                 networkToken = null
-                _uiState.value = _uiState.value.copy(authComplete = true)
+                _uiState.value = _uiState.value.copy(authComplete = true, networkHeld = null)
             }
             is AuthResult.NeedsIdentity -> {
                 networkToken = null
@@ -601,7 +612,8 @@ class AuthViewModel @Inject constructor(
                 identifying = occupant.session?.takeIf { occupant.identity == null }
                 _uiState.value = _uiState.value.copy(
                     isLoading = false,
-                    needsIdentity = true
+                    needsIdentity = true,
+                    networkHeld = null
                 )
             }
             is AuthResult.NeedsMfa -> {
@@ -618,7 +630,8 @@ class AuthViewModel @Inject constructor(
                 _uiState.value = _uiState.value.copy(
                     isLoading = false,
                     busyMethod = null,
-                    networkPending = result.network
+                    networkPending = result.network,
+                    networkHeld = result.network
                 )
             }
         }
@@ -633,6 +646,29 @@ fun networkAsks(provider: String): NetworkAsks? = when (provider) {
     "mastodon" -> NetworkAsks.SERVER
     "bluesky" -> NetworkAsks.HANDLE
     else -> null
+}
+
+/**
+ * Why a sign-in through a provider was refused, from the code core's return
+ * carries, as the web's login page says it. [provider] is the one the sign-in
+ * began with, named where the message names one; "the provider" stands in
+ * where the app no longer knows it. A code with no message of its own, as
+ * `provider_error` and `server_error`, gets the general one.
+ */
+fun oauthRefusal(code: String, provider: String?): MochiError {
+    val name = { provider?.let(::providerName) ?: AppContext.get().getString(R.string.auth_oauth_provider) }
+    return when (code) {
+        "access_denied" -> MochiError.Local(R.string.auth_oauth_cancelled)
+        "signup_disabled" -> MochiError.Local(R.string.auth_oauth_signup_disabled)
+        "email_exists" -> MochiError.Local(R.string.auth_oauth_email_exists, listOf(name()))
+        "email_unverified" -> MochiError.Local(R.string.auth_oauth_email_unverified, listOf(name()))
+        "oauth_disallowed" -> MochiError.Local(R.string.auth_oauth_disallowed)
+        "already_linked" -> MochiError.Local(R.string.auth_oauth_already_linked, listOf(name()))
+        "state_invalid" -> MochiError.Local(R.string.auth_oauth_expired)
+        "suspended" -> MochiError.Local(R.string.auth_oauth_suspended)
+        "unknown_provider" -> MochiError.Local(R.string.auth_oauth_unknown_provider)
+        else -> MochiError.Local(R.string.auth_oauth_failed)
+    }
 }
 
 /**

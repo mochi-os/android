@@ -415,4 +415,16 @@
     <string name="error_server_changed">Bu dowam edýärkä serwer üýtgedi. Täzeden synanyşyň.</string>
     <string name="auth_network_server">Mastodon serweriň</string>
     <string name="auth_network_handle">Bluesky lakamyň</string>
+    <string name="auth_network_finish">%1$s arkaly girişi tamamlamak üçin e-poçta salgyňy giriz.</string>
+    <string name="auth_oauth_cancelled">Giriş ýatyryldy</string>
+    <string name="auth_oauth_signup_disabled">Bu serwerde täze hasaplar öçürilen</string>
+    <string name="auth_oauth_email_exists">Şol e-poçta bilen hasap eýýäm bar. Ilki giriň, soňra autentifikasiýa sazlamalaryndan %1$s baglanyşdyryň.</string>
+    <string name="auth_oauth_email_unverified">%1$s e-poçtaň tassyklanmadyk</string>
+    <string name="auth_oauth_disallowed">Hasabyň girmek üçin geçiş açaryny talap edýär</string>
+    <string name="auth_oauth_already_linked">%1$s hasaby eýýäm başga ulanyja baglanyşdyrylan</string>
+    <string name="auth_oauth_expired">Giriş sessiýasynyň möhleti gutardy, täzeden synanyşyň</string>
+    <string name="auth_oauth_suspended">Hasabyň togtadyldy</string>
+    <string name="auth_oauth_unknown_provider">Bu giriş üpjün edijisi elýeterli däl</string>
+    <string name="auth_oauth_failed">Giriş şowsuz boldy, gaýtadan synanyş</string>
+    <string name="auth_oauth_provider">üpjün ediji</string>
 </resources>

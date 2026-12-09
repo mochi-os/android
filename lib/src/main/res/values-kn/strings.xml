@@ -415,4 +415,16 @@
     <string name="error_server_changed">ಇದು ನಡೆಯುತ್ತಿರುವಾಗ ಸರ್ವರ್ ಬದಲಾಗಿದೆ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
     <string name="auth_network_server">ನಿಮ್ಮ Mastodon ಸರ್ವರ್</string>
     <string name="auth_network_handle">ನಿಮ್ಮ Bluesky ಬಳಕೆದಾರಹೆಸರು</string>
+    <string name="auth_network_finish">%1$s ಮೂಲಕ ಸೈನ್ ಇನ್ ಪೂರ್ಣಗೊಳಿಸಲು ನಿಮ್ಮ ಇಮೇಲ್ ವಿಳಾಸವನ್ನು ನಮೂದಿಸಿ.</string>
+    <string name="auth_oauth_cancelled">ಸೈನ್-ಇನ್ ರದ್ದುಗೊಳಿಸಲಾಗಿದೆ</string>
+    <string name="auth_oauth_signup_disabled">ಈ ಸರ್ವರ್‌ನಲ್ಲಿ ಹೊಸ ಖಾತೆಗಳನ್ನು ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಲಾಗಿದೆ</string>
+    <string name="auth_oauth_email_exists">ಆ ಇಮೇಲ್‌ನೊಂದಿಗೆ ಖಾತೆ ಈಗಾಗಲೇ ಇದೆ. ಮೊದಲು ಸೈನ್ ಇನ್ ಮಾಡಿ, ನಂತರ ನಿಮ್ಮ ದೃಢೀಕರಣ ಸೆಟ್ಟಿಂಗ್‌ಗಳಿಂದ %1$s ಲಿಂಕ್ ಮಾಡಿ.</string>
+    <string name="auth_oauth_email_unverified">ನಿಮ್ಮ %1$s ಇಮೇಲ್ ಪರಿಶೀಲಿಸಲಾಗಿಲ್ಲ</string>
+    <string name="auth_oauth_disallowed">ಸೈನ್ ಇನ್ ಮಾಡಲು ನಿಮ್ಮ ಖಾತೆಗೆ ಪಾಸ್‌ಕೀ ಅಗತ್ಯವಿದೆ</string>
+    <string name="auth_oauth_already_linked">ಆ %1$s ಖಾತೆ ಈಗಾಗಲೇ ಮತ್ತೊಬ್ಬ ಬಳಕೆದಾರರೊಂದಿಗೆ ಲಿಂಕ್ ಆಗಿದೆ</string>
+    <string name="auth_oauth_expired">ಲಾಗಿನ್ ಅವಧಿ ಮುಗಿದಿದೆ, ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ</string>
+    <string name="auth_oauth_suspended">ನಿಮ್ಮ ಖಾತೆಯನ್ನು ಅಮಾನತುಗೊಳಿಸಲಾಗಿದೆ</string>
+    <string name="auth_oauth_unknown_provider">ಆ ಸೈನ್-ಇನ್ ಪೂರೈಕೆದಾರ ಲಭ್ಯವಿಲ್ಲ</string>
+    <string name="auth_oauth_failed">ಸೈನ್-ಇನ್ ವಿಫಲವಾಯಿತು, ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ</string>
+    <string name="auth_oauth_provider">ಪೂರೈಕೆದಾರ</string>
 </resources>

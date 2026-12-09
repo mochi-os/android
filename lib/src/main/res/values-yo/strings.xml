@@ -415,4 +415,16 @@
     <string name="error_server_changed">Olupin yípadà nígbà tí èyí ń lọ lọ́wọ́. Jọ̀wọ́ gbìyànjú lẹ́ẹ̀kan sí i.</string>
     <string name="auth_network_server">Sáfà Mastodon rẹ</string>
     <string name="auth_network_handle">Ìnagijẹ Bluesky rẹ</string>
+    <string name="auth_network_finish">Tẹ àdírẹ́sì email rẹ láti parí wíwọlé pẹ̀lú %1$s.</string>
+    <string name="auth_oauth_cancelled">Ìwọlé fagilé</string>
+    <string name="auth_oauth_signup_disabled">A ti pa àwọn àkàǹtì tuntun lórí olùpèsè yìí</string>
+    <string name="auth_oauth_email_exists">Àkàǹtì pẹ̀lú ímẹ́ìlì yẹn ti wà tẹ́lẹ̀. Wọlé ní àkọ́kọ́, lẹ́yìn náà so %1$s pọ̀ láti ètò auth rẹ.</string>
+    <string name="auth_oauth_email_unverified">Ímẹ́ìlì %1$s rẹ kò tíì jẹ́ ìfìdímúlẹ̀</string>
+    <string name="auth_oauth_disallowed">Àkàǹtì rẹ nílò kọ́kọ́rọ́-ìwọlé láti wọlé</string>
+    <string name="auth_oauth_already_linked">Àkàǹtì %1$s yẹn ti so pọ̀ pẹ̀lú olùṣàmúlò míràn tẹ́lẹ̀</string>
+    <string name="auth_oauth_expired">Ìpàdé ìwọlé ti pari, jọ̀wọ́ gbìyànjú lẹ́ẹ̀kan sí i</string>
+    <string name="auth_oauth_suspended">A ti dáwọ́ àkàǹtì rẹ dúró</string>
+    <string name="auth_oauth_unknown_provider">Olùpèsè ìwọlé yẹn kò sí</string>
+    <string name="auth_oauth_failed">Ìwọlé kùnà, jọ̀wọ́ gbìyànjú lẹ́ẹ̀kan sí i</string>
+    <string name="auth_oauth_provider">olùpèsè</string>
 </resources>

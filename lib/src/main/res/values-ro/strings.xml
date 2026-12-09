@@ -417,4 +417,16 @@
     <string name="error_server_changed">Serverul s-a schimbat în timp ce operațiunea era în curs. Încearcă din nou.</string>
     <string name="auth_network_server">Serverul tău Mastodon</string>
     <string name="auth_network_handle">Pseudonimul tău Bluesky</string>
+    <string name="auth_network_finish">Introdu adresa de email pentru a finaliza autentificarea cu %1$s.</string>
+    <string name="auth_oauth_cancelled">Conectare anulată</string>
+    <string name="auth_oauth_signup_disabled">Conturile noi sunt dezactivate pe acest server</string>
+    <string name="auth_oauth_email_exists">Există deja un cont cu acel email. Autentifică-te mai întâi, apoi conectează %1$s din setările de autentificare.</string>
+    <string name="auth_oauth_email_unverified">Email-ul tău %1$s nu este verificat</string>
+    <string name="auth_oauth_disallowed">Contul tău necesită o cheie de acces pentru a te conecta</string>
+    <string name="auth_oauth_already_linked">Acel cont %1$s este deja conectat la alt utilizator</string>
+    <string name="auth_oauth_expired">Sesiunea de autentificare a expirat, încearcă din nou</string>
+    <string name="auth_oauth_suspended">Contul tău a fost suspendat</string>
+    <string name="auth_oauth_unknown_provider">Acel furnizor de conectare nu este disponibil</string>
+    <string name="auth_oauth_failed">Conectarea a eșuat, încearcă din nou</string>
+    <string name="auth_oauth_provider">furnizorul</string>
 </resources>

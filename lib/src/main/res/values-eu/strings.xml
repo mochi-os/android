@@ -415,4 +415,16 @@
     <string name="error_server_changed">Zerbitzaria aldatu egin da hau abian zegoen bitartean. Saiatu berriro.</string>
     <string name="auth_network_server">Zure Mastodon zerbitzaria</string>
     <string name="auth_network_handle">Zure Bluesky erabiltzaile-izena</string>
+    <string name="auth_network_finish">Idatzi zure helbide elektronikoa %1$s bidezko saio-hasiera amaitzeko.</string>
+    <string name="auth_oauth_cancelled">Saio-hasiera bertan behera utzi da</string>
+    <string name="auth_oauth_signup_disabled">Kontu berriak desgaituta daude zerbitzari honetan</string>
+    <string name="auth_oauth_email_exists">Helbide elektroniko horrekin kontu bat dago jada. Hasi saioa lehenik, eta gero estekatu %1$s zure autentifikazio ezarpenetatik.</string>
+    <string name="auth_oauth_email_unverified">Zure %1$s helbide elektronikoa ez dago egiaztatuta</string>
+    <string name="auth_oauth_disallowed">Zure kontuak sarbide-gako bat eskatzen du saioa hasteko</string>
+    <string name="auth_oauth_already_linked">%1$s kontu hori beste erabiltzaile bati lotuta dago jada</string>
+    <string name="auth_oauth_expired">Saio-hasterako saioa iraungita, saiatu berriro</string>
+    <string name="auth_oauth_suspended">Zure kontua eten da</string>
+    <string name="auth_oauth_unknown_provider">Saio-hasierako hornitzaile hori ez dago eskuragarri</string>
+    <string name="auth_oauth_failed">Saio-hasierak huts egin du, saiatu berriro</string>
+    <string name="auth_oauth_provider">hornitzailea</string>
 </resources>

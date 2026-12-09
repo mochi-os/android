@@ -415,4 +415,16 @@
     <string name="error_server_changed">ఇది జరుగుతున్నప్పుడు సర్వర్ మారింది. దయచేసి మళ్లీ ప్రయత్నించండి.</string>
     <string name="auth_network_server">మీ Mastodon సర్వర్</string>
     <string name="auth_network_handle">మీ Bluesky హ్యాండిల్</string>
+    <string name="auth_network_finish">%1$s తో సైన్ ఇన్ పూర్తి చేయడానికి మీ ఇమెయిల్ చిరునామాను నమోదు చేయండి.</string>
+    <string name="auth_oauth_cancelled">సైన్-ఇన్ రద్దు చేయబడింది</string>
+    <string name="auth_oauth_signup_disabled">ఈ సర్వర్‌లో కొత్త ఖాతాలు నిలిపివేయబడ్డాయి</string>
+    <string name="auth_oauth_email_exists">ఆ ఇమెయిల్‌తో ఖాతా ఇప్పటికే ఉంది. ముందుగా సైన్ ఇన్ చేసి, ఆపై మీ ప్రామాణీకరణ సెట్టింగ్‌ల నుండి %1$sని లింక్ చేయండి.</string>
+    <string name="auth_oauth_email_unverified">మీ %1$s ఇమెయిల్ ధృవీకరించబడలేదు</string>
+    <string name="auth_oauth_disallowed">సైన్ ఇన్ చేయడానికి మీ ఖాతాకు పాస్‌కీ అవసరం</string>
+    <string name="auth_oauth_already_linked">ఆ %1$s ఖాతా ఇప్పటికే మరొక వినియోగదారుతో లింక్ చేయబడింది</string>
+    <string name="auth_oauth_expired">లాగిన్ సెషన్ గడువు ముగిసింది, దయచేసి మళ్లీ ప్రయత్నించండి</string>
+    <string name="auth_oauth_suspended">మీ ఖాతా సస్పెండ్ చేయబడింది</string>
+    <string name="auth_oauth_unknown_provider">ఆ సైన్-ఇన్ ప్రొవైడర్ అందుబాటులో లేదు</string>
+    <string name="auth_oauth_failed">సైన్-ఇన్ విఫలమైంది, దయచేసి మళ్లీ ప్రయత్నించండి</string>
+    <string name="auth_oauth_provider">ప్రొవైడర్</string>
 </resources>

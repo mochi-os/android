@@ -415,4 +415,16 @@
     <string name="error_server_changed">Nagbago ang server habang isinasagawa ito. Pakisubukang muli.</string>
     <string name="auth_network_server">Ang iyong Mastodon server</string>
     <string name="auth_network_handle">Ang palayaw mo sa Bluesky</string>
+    <string name="auth_network_finish">Ilagay ang iyong email address para tapusin ang pag-sign in gamit ang %1$s.</string>
+    <string name="auth_oauth_cancelled">Kinansela ang sign-in</string>
+    <string name="auth_oauth_signup_disabled">Naka-disable ang mga bagong account sa server na ito</string>
+    <string name="auth_oauth_email_exists">May account na nagamit na ang email na iyan. Mag-sign in muna, pagkatapos i-link ang %1$s mula sa iyong auth settings.</string>
+    <string name="auth_oauth_email_unverified">Hindi pa naka-verify ang iyong %1$s email</string>
+    <string name="auth_oauth_disallowed">Kailangan ng passkey ng iyong account para mag-sign in</string>
+    <string name="auth_oauth_already_linked">Naka-link na sa ibang user ang %1$s account na iyan</string>
+    <string name="auth_oauth_expired">Nag-expire na ang login session, subukan muli</string>
+    <string name="auth_oauth_suspended">Naka-suspend ang iyong account</string>
+    <string name="auth_oauth_unknown_provider">Hindi available ang sign-in provider na iyan</string>
+    <string name="auth_oauth_failed">Nabigo ang sign-in, subukan muli</string>
+    <string name="auth_oauth_provider">ang provider</string>
 </resources>

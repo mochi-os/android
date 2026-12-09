@@ -415,4 +415,16 @@
     <string name="error_server_changed">A kiszolgáló megváltozott, miközben ez folyamatban volt. Próbálja újra.</string>
     <string name="auth_network_server">Az Ön Mastodon-kiszolgálója</string>
     <string name="auth_network_handle">Az Ön Bluesky-felhasználóneve</string>
+    <string name="auth_network_finish">Adja meg az e-mail-címét, hogy befejezze a bejelentkezést ezzel: %1$s.</string>
+    <string name="auth_oauth_cancelled">Bejelentkezés megszakítva</string>
+    <string name="auth_oauth_signup_disabled">Ezen a kiszolgálón az új fiókok le vannak tiltva</string>
+    <string name="auth_oauth_email_exists">Már létezik fiók ezzel az e-mail-címmel. Először jelentkezzen be, majd csatolja %1$s-t az auth beállításokban.</string>
+    <string name="auth_oauth_email_unverified">A %1$s-e-mail nincs ellenőrizve</string>
+    <string name="auth_oauth_disallowed">A bejelentkezéshez a fiók hozzáférési kulcsot igényel</string>
+    <string name="auth_oauth_already_linked">Ez a(z) %1$s fiók már egy másik felhasználóhoz van csatolva</string>
+    <string name="auth_oauth_expired">A bejelentkezési munkamenet lejárt, próbálja újra</string>
+    <string name="auth_oauth_suspended">A fiókja fel lett függesztve</string>
+    <string name="auth_oauth_unknown_provider">Ez a bejelentkezési szolgáltató nem érhető el</string>
+    <string name="auth_oauth_failed">A bejelentkezés sikertelen, próbálja újra</string>
+    <string name="auth_oauth_provider">a szolgáltató</string>
 </resources>

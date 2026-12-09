@@ -418,4 +418,16 @@
     <string name="error_server_changed">Server se změnil, zatímco tato akce probíhala. Zkuste to prosím znovu.</string>
     <string name="auth_network_server">Váš server Mastodon</string>
     <string name="auth_network_handle">Vaše uživatelské jméno na Bluesky</string>
+    <string name="auth_network_finish">Zadejte svou e-mailovou adresu a dokončete přihlášení přes %1$s.</string>
+    <string name="auth_oauth_cancelled">Přihlášení zrušeno</string>
+    <string name="auth_oauth_signup_disabled">Nové účty jsou na tomto serveru zakázány</string>
+    <string name="auth_oauth_email_exists">Účet s tímto e-mailem již existuje. Nejprve se přihlaste, poté propojte %1$s z nastavení ověřování.</string>
+    <string name="auth_oauth_email_unverified">Váš e-mail %1$s není ověřen</string>
+    <string name="auth_oauth_disallowed">Váš účet vyžaduje k přihlášení přístupový klíč</string>
+    <string name="auth_oauth_already_linked">Tento účet %1$s je již propojen s jiným uživatelem</string>
+    <string name="auth_oauth_expired">Přihlašovací relace vypršela, zkuste to prosím znovu</string>
+    <string name="auth_oauth_suspended">Váš účet byl pozastaven</string>
+    <string name="auth_oauth_unknown_provider">Tento poskytovatel přihlášení není k dispozici</string>
+    <string name="auth_oauth_failed">Přihlášení selhalo, zkuste to prosím znovu</string>
+    <string name="auth_oauth_provider">poskytovatel</string>
 </resources>

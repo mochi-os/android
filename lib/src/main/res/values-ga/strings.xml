@@ -421,4 +421,16 @@
     <string name="error_server_changed">Athraíodh an freastalaí agus é seo ar siúl. Bain triail eile as.</string>
     <string name="auth_network_server">Do fhreastalaí Mastodon</string>
     <string name="auth_network_handle">D\'ainm úsáideora Bluesky</string>
+    <string name="auth_network_finish">Cuir isteach do sheoladh ríomhphoist chun síniú isteach le %1$s a chríochnú.</string>
+    <string name="auth_oauth_cancelled">Cuireadh sínigh isteach ar ceal</string>
+    <string name="auth_oauth_signup_disabled">Tá cuntais nua díchumasaithe ar an bhfreastalaí seo</string>
+    <string name="auth_oauth_email_exists">Tá cuntas ann cheana leis an seoladh ríomhphoist sin. Sínigh isteach ar dtús, ansin nasc %1$s ó na socruithe fíordheimhnithe agat.</string>
+    <string name="auth_oauth_email_unverified">Níl do ríomhphost %1$s fíoraithe</string>
+    <string name="auth_oauth_disallowed">Tá pasluiche de dhíth ar do chuntas chun síniú isteach</string>
+    <string name="auth_oauth_already_linked">Tá an cuntas %1$s sin ceangailte cheana le húsáideoir eile</string>
+    <string name="auth_oauth_expired">Tá an seisiún logála isteach imithe in éag, bain triail eile as</string>
+    <string name="auth_oauth_suspended">Cuireadh do chuntas ar fionraí</string>
+    <string name="auth_oauth_unknown_provider">Níl an soláthraí sín-isteach sin ar fáil</string>
+    <string name="auth_oauth_failed">Theip ar shínigh isteach, déan iarracht arís le do thoil</string>
+    <string name="auth_oauth_provider">an soláthraí</string>
 </resources>

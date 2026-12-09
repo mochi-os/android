@@ -415,4 +415,16 @@
     <string name="error_server_changed">Servern byttes medan detta pågick. Försök igen.</string>
     <string name="auth_network_server">Din Mastodon-server</string>
     <string name="auth_network_handle">Ditt Bluesky-alias</string>
+    <string name="auth_network_finish">Ange din e-postadress för att slutföra inloggningen med %1$s.</string>
+    <string name="auth_oauth_cancelled">Inloggning avbruten</string>
+    <string name="auth_oauth_signup_disabled">Nya konton är inaktiverade på denna server</string>
+    <string name="auth_oauth_email_exists">Ett konto med den e-postadressen finns redan. Logga in först, koppla sedan %1$s från dina auth-inställningar.</string>
+    <string name="auth_oauth_email_unverified">Din %1$s-e-post är inte verifierad</string>
+    <string name="auth_oauth_disallowed">Ditt konto kräver en nyckel för att logga in</string>
+    <string name="auth_oauth_already_linked">Det %1$s-kontot är redan kopplat till en annan användare</string>
+    <string name="auth_oauth_expired">Inloggningssessionen har gått ut, försök igen</string>
+    <string name="auth_oauth_suspended">Ditt konto har stängts av</string>
+    <string name="auth_oauth_unknown_provider">Den inloggningsleverantören är inte tillgänglig</string>
+    <string name="auth_oauth_failed">Inloggning misslyckades, försök igen</string>
+    <string name="auth_oauth_provider">leverantören</string>
 </resources>

@@ -416,4 +416,16 @@
     <string name="error_server_changed">Bu jarayon davom etayotganda server o\'zgardi. Iltimos, qaytadan urinib ko\'ring.</string>
     <string name="auth_network_server">Mastodon serveringiz</string>
     <string name="auth_network_handle">Bluesky taxallusingiz</string>
+    <string name="auth_network_finish">%1$s orqali kirishni yakunlash uchun email manzilingizni kiriting.</string>
+    <string name="auth_oauth_cancelled">Kirish bekor qilindi</string>
+    <string name="auth_oauth_signup_disabled">Bu serverda yangi hisoblar oʻchirilgan</string>
+    <string name="auth_oauth_email_exists">Bu email bilan hisob allaqachon mavjud. Avval kiring, soʻngra autentifikatsiya sozlamalaridan %1$s ni bogʻlang.</string>
+    <string name="auth_oauth_email_unverified">Sizning %1$s email tasdiqlanmagan</string>
+    <string name="auth_oauth_disallowed">Hisobingizga kirish uchun kirish kaliti talab qilinadi</string>
+    <string name="auth_oauth_already_linked">Bu %1$s hisobi allaqachon boshqa foydalanuvchiga bogʻlangan</string>
+    <string name="auth_oauth_expired">Kirish sessiyasi muddati tugadi, iltimos qayta urinib koʻring</string>
+    <string name="auth_oauth_suspended">Hisobingiz toʻxtatib qoʻyildi</string>
+    <string name="auth_oauth_unknown_provider">Bu kirish provayderi mavjud emas</string>
+    <string name="auth_oauth_failed">Kirish amalga oshmadi, qayta urinib koʻring</string>
+    <string name="auth_oauth_provider">provayder</string>
 </resources>

@@ -415,4 +415,16 @@
     <string name="error_server_changed">Aka lurasiskäna ukhaxa servidorax mayjt\'ayatawa. Wasitat yant\'am.</string>
     <string name="auth_network_server">Mastodon servidorama</string>
     <string name="auth_network_handle">Bluesky apnaqiri sutima</string>
+    <string name="auth_network_finish">Email dirección qillqt\'am %1$s ukamp mantañ tukuyañataki.</string>
+    <string name="auth_oauth_cancelled">Mantañax jaytata</string>
+    <string name="auth_oauth_signup_disabled">Aka servidoranx machaqa cuentanakax desactivatawa</string>
+    <string name="auth_oauth_email_exists">Mä cuenta uka emailampix utjxiwa. Nayraqat mantaña, ukat %1$s chinjañ auth wakichawimanxata.</string>
+    <string name="auth_oauth_email_unverified">%1$s emailamax janiw chiqanchatäkiti</string>
+    <string name="auth_oauth_disallowed">Cuentamax mantañatakix mä mantañ llawiw wakisi</string>
+    <string name="auth_oauth_already_linked">Uka %1$s cuentax yaqha apnaqirimp chinutäxiwa</string>
+    <string name="auth_oauth_expired">Mantaña sesión tukusxata, mayampi yant\'am</string>
+    <string name="auth_oauth_suspended">Cuentamax sayt\'ayatawa</string>
+    <string name="auth_oauth_unknown_provider">Uka mantañ proveedorx janiw utjkiti</string>
+    <string name="auth_oauth_failed">Mantañax pantjawayi, wasitat yant\'am</string>
+    <string name="auth_oauth_provider">proveedor</string>
 </resources>

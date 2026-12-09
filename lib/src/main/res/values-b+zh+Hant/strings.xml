@@ -415,4 +415,16 @@
     <string name="error_server_changed">處理期間伺服器已變更。請再試一次。</string>
     <string name="auth_network_server">您的 Mastodon 伺服器</string>
     <string name="auth_network_handle">您的 Bluesky 帳號代碼</string>
+    <string name="auth_network_finish">請輸入您的電子郵件地址，以完成透過 %1$s 登入。</string>
+    <string name="auth_oauth_cancelled">已取消登入</string>
+    <string name="auth_oauth_signup_disabled">此伺服器已停用新帳號</string>
+    <string name="auth_oauth_email_exists">該電子郵件已存在帳號。請先登入，然後從驗證設定中連結 %1$s。</string>
+    <string name="auth_oauth_email_unverified">您的 %1$s 電郵未經驗證</string>
+    <string name="auth_oauth_disallowed">您的帳號需要通行密鑰才能登入</string>
+    <string name="auth_oauth_already_linked">該 %1$s 帳號已連結到其他使用者</string>
+    <string name="auth_oauth_expired">登入工作階段已過期，請重試</string>
+    <string name="auth_oauth_suspended">您的帳號已被暫停</string>
+    <string name="auth_oauth_unknown_provider">該登入提供者不可用</string>
+    <string name="auth_oauth_failed">登入失敗，請重試</string>
+    <string name="auth_oauth_provider">提供者</string>
 </resources>

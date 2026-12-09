@@ -415,4 +415,16 @@
     <string name="error_server_changed">Palvelin vaihtui tämän ollessa kesken. Yritä uudelleen.</string>
     <string name="auth_network_server">Mastodon-palvelimesi</string>
     <string name="auth_network_handle">Bluesky-käyttäjätunnuksesi</string>
+    <string name="auth_network_finish">Viimeistele kirjautuminen palvelulla %1$s antamalla sähköpostiosoitteesi.</string>
+    <string name="auth_oauth_cancelled">Kirjautuminen peruttu</string>
+    <string name="auth_oauth_signup_disabled">Uudet tilit on poistettu käytöstä tällä palvelimella</string>
+    <string name="auth_oauth_email_exists">Tällä sähköpostilla on jo tili. Kirjaudu ensin sisään, ja yhdistä sitten %1$s tunnistautumisasetuksissa.</string>
+    <string name="auth_oauth_email_unverified">%1$s-sähköpostiasi ei ole vahvistettu</string>
+    <string name="auth_oauth_disallowed">Tilisi vaatii avainkoodin kirjautumiseen</string>
+    <string name="auth_oauth_already_linked">Kyseinen %1$s-tili on jo linkitetty toiseen käyttäjään</string>
+    <string name="auth_oauth_expired">Kirjautumisistunto vanhentui, yritä uudelleen</string>
+    <string name="auth_oauth_suspended">Tilisi on jäädytetty</string>
+    <string name="auth_oauth_unknown_provider">Tätä kirjautumistarjoajaa ei ole saatavilla</string>
+    <string name="auth_oauth_failed">Kirjautuminen epäonnistui, yritä uudelleen</string>
+    <string name="auth_oauth_provider">tarjoaja</string>
 </resources>

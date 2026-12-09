@@ -422,4 +422,16 @@
     <string name="error_server_changed">Is-server inbidel waqt li dan kien għaddej. Jekk jogħġbok erġa\' pprova.</string>
     <string name="auth_network_server">Is-server Mastodon tiegħek</string>
     <string name="auth_network_handle">L-isem tal-utent tiegħek fuq Bluesky</string>
+    <string name="auth_network_finish">Daħħal l-indirizz tal-email tiegħek biex tlesti d-dħul b\'%1$s.</string>
+    <string name="auth_oauth_cancelled">Dħul ikkanċellat</string>
+    <string name="auth_oauth_signup_disabled">Kontijiet ġodda huma diżabilitati fuq dan is-server</string>
+    <string name="auth_oauth_email_exists">Diġà jeżisti kont b\'dak l-email. Idħol l-ewwel, imbagħad illinkja %1$s mis-settings tal-awtentikazzjoni tiegħek.</string>
+    <string name="auth_oauth_email_unverified">L-email tiegħek %1$s mhux ivverifikat</string>
+    <string name="auth_oauth_disallowed">Il-kont tiegħek jeħtieġ ċavetta tal-aċċess biex tidħol</string>
+    <string name="auth_oauth_already_linked">Dak il-kont %1$s diġà huwa konness ma\' utent ieħor</string>
+    <string name="auth_oauth_expired">Is-sessjoni tal-login skadiet, jekk jogħġbok erġa\' pprova</string>
+    <string name="auth_oauth_suspended">Il-kont tiegħek ġie sospiż</string>
+    <string name="auth_oauth_unknown_provider">Dak il-fornitur tad-dħul mhux disponibbli</string>
+    <string name="auth_oauth_failed">Dħul falla, jekk jogħġbok erġa\' pprova</string>
+    <string name="auth_oauth_provider">il-fornitur</string>
 </resources>

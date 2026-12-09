@@ -415,4 +415,16 @@
     <string name="error_server_changed">De server is gewijzigd terwijl dit bezig was. Probeer het opnieuw.</string>
     <string name="auth_network_server">Je Mastodon-server</string>
     <string name="auth_network_handle">Je Bluesky-gebruikersnaam</string>
+    <string name="auth_network_finish">Voer je e-mailadres in om het inloggen met %1$s te voltooien.</string>
+    <string name="auth_oauth_cancelled">Inloggen geannuleerd</string>
+    <string name="auth_oauth_signup_disabled">Nieuwe accounts zijn uitgeschakeld op deze server</string>
+    <string name="auth_oauth_email_exists">Er bestaat al een account met dat e-mailadres. Log eerst in en koppel daarna %1$s via je auth-instellingen.</string>
+    <string name="auth_oauth_email_unverified">Je %1$s-e-mailadres is niet geverifieerd</string>
+    <string name="auth_oauth_disallowed">Je account vereist een toegangssleutel om in te loggen</string>
+    <string name="auth_oauth_already_linked">Dat %1$s-account is al gekoppeld aan een andere gebruiker</string>
+    <string name="auth_oauth_expired">Inlogsessie verlopen, probeer het opnieuw</string>
+    <string name="auth_oauth_suspended">Je account is geschorst</string>
+    <string name="auth_oauth_unknown_provider">Die inlogprovider is niet beschikbaar</string>
+    <string name="auth_oauth_failed">Inloggen mislukt, probeer het opnieuw</string>
+    <string name="auth_oauth_provider">de provider</string>
 </resources>

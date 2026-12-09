@@ -73,6 +73,16 @@ fun EmailEntryScreen(
             fontWeight = FontWeight.Bold
         )
         Spacer(modifier = Modifier.height(32.dp))
+        // A Mastodon or Bluesky account nobody holds yet waits on the login
+        // made here, which joins it to the user it proves.
+        uiState.networkHeld?.let { network ->
+            Text(
+                text = stringResource(R.string.auth_network_finish, providerName(network)),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            Spacer(modifier = Modifier.height(16.dp))
+        }
         InitialMethods(
             uiState = uiState,
             onUpdateEmail = onUpdateEmail,
@@ -640,9 +650,11 @@ fun NetworkPromptDialog(
     )
 }
 
-private fun providerIcon(name: String): Int? = when (name.lowercase()) {
+internal fun providerIcon(name: String): Int? = when (name.lowercase()) {
+    "bluesky" -> R.drawable.ic_provider_bluesky
     "github" -> R.drawable.ic_provider_github
     "google" -> R.drawable.ic_provider_google
+    "mastodon" -> R.drawable.ic_provider_mastodon
     "microsoft" -> R.drawable.ic_provider_microsoft
     "facebook" -> R.drawable.ic_provider_facebook
     "x" -> R.drawable.ic_provider_x

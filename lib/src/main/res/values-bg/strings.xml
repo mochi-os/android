@@ -415,4 +415,16 @@
     <string name="error_server_changed">Сървърът беше сменен, докато това се изпълняваше. Моля, опитайте отново.</string>
     <string name="auth_network_server">Вашият Mastodon сървър</string>
     <string name="auth_network_handle">Вашето потребителско име в Bluesky</string>
+    <string name="auth_network_finish">Въведете имейл адреса си, за да завършите влизането с %1$s.</string>
+    <string name="auth_oauth_cancelled">Влизането е отменено</string>
+    <string name="auth_oauth_signup_disabled">Новите акаунти са изключени на този сървър</string>
+    <string name="auth_oauth_email_exists">Вече съществува акаунт с този имейл. Първо влезте, след това свържете %1$s от настройките за удостоверяване.</string>
+    <string name="auth_oauth_email_unverified">Вашият %1$s имейл не е потвърден</string>
+    <string name="auth_oauth_disallowed">Вашият профил изисква ключ за достъп, за да влезете</string>
+    <string name="auth_oauth_already_linked">Този %1$s профил вече е свързан с друг потребител</string>
+    <string name="auth_oauth_expired">Сесията за вход е изтекла, моля, опитайте отново</string>
+    <string name="auth_oauth_suspended">Вашият профил беше спрян</string>
+    <string name="auth_oauth_unknown_provider">Този доставчик за вход не е наличен</string>
+    <string name="auth_oauth_failed">Влизането не успя, моля опитайте отново</string>
+    <string name="auth_oauth_provider">доставчикът</string>
 </resources>

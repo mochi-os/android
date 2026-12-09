@@ -415,4 +415,16 @@
     <string name="error_server_changed">Yeroo kun adeemsifamaa jirutti sarvariin jijjiirame. Maaloo irra deebi\'ii yaali.</string>
     <string name="auth_network_server">Sarvarii Mastodon kee</string>
     <string name="auth_network_handle">Maqaa fayyadamaa Bluesky kee</string>
+    <string name="auth_network_finish">Seensa %1$s fayyadamuun xumuruuf teessoo imeelii kee galchi.</string>
+    <string name="auth_oauth_cancelled">Galaa\'iinsi haqameera</string>
+    <string name="auth_oauth_signup_disabled">Akkaawuntii haaraan sarvarii kana irratti dhaamfameera</string>
+    <string name="auth_oauth_email_exists">Akkaawuntiin imeelii kana waliin duraan jira. Duraan seenii, ergasii qindaa\'ina seensaa keessaa %1$s hidhi.</string>
+    <string name="auth_oauth_email_unverified">Iimeeliin %1$s keessan hin mirkanaa\'amne</string>
+    <string name="auth_oauth_disallowed">Akkaawuntiin keessan galaa\'uuf passkey barbaada</string>
+    <string name="auth_oauth_already_linked">Akkaawuntiin %1$s sun fayyadamaa biraatti hidhameera</string>
+    <string name="auth_oauth_expired">Sessen galmaa\'uu yeroon dhumate, maaloo deebi\'ii yaali</string>
+    <string name="auth_oauth_suspended">Akkaawuntiin keessan hidhameera</string>
+    <string name="auth_oauth_unknown_provider">Kennaan galaa\'iinsa sun hin jiru</string>
+    <string name="auth_oauth_failed">Galaa\'iinsi hin milkoofne, mee deebi\'aa yaali</string>
+    <string name="auth_oauth_provider">kennaa</string>
 </resources>

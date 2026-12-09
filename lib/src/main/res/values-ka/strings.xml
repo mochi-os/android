@@ -415,4 +415,16 @@
     <string name="error_server_changed">სერვერი შეიცვალა, სანამ ეს მიმდინარეობდა. გთხოვთ, სცადოთ ხელახლა.</string>
     <string name="auth_network_server">თქვენი Mastodon სერვერი</string>
     <string name="auth_network_handle">თქვენი Bluesky მომხმარებლის სახელი</string>
+    <string name="auth_network_finish">შეიყვანეთ თქვენი ელფოსტის მისამართი, რომ დაასრულოთ შესვლა %1$s-ით.</string>
+    <string name="auth_oauth_cancelled">შესვლა გაუქმდა</string>
+    <string name="auth_oauth_signup_disabled">ახალი ანგარიშები გამორთულია ამ სერვერზე</string>
+    <string name="auth_oauth_email_exists">ანგარიში ამ ელფოსტით უკვე არსებობს. ჯერ შედით, შემდეგ დააკავშირეთ %1$s თქვენი ავთენტიფიკაციის პარამეტრებიდან.</string>
+    <string name="auth_oauth_email_unverified">თქვენი %1$s ელფოსტა არ არის დადასტურებული</string>
+    <string name="auth_oauth_disallowed">თქვენს ანგარიშს შესასვლელად წვდომის გასაღები სჭირდება</string>
+    <string name="auth_oauth_already_linked">ეს %1$s ანგარიში უკვე დაკავშირებულია სხვა მომხმარებელთან</string>
+    <string name="auth_oauth_expired">შესვლის სესიის ვადა გავიდა, გთხოვთ, სცადოთ ხელახლა</string>
+    <string name="auth_oauth_suspended">თქვენი ანგარიში შეჩერებულია</string>
+    <string name="auth_oauth_unknown_provider">ეს შესვლის პროვაიდერი მიუწვდომელია</string>
+    <string name="auth_oauth_failed">შესვლა ვერ მოხერხდა, გთხოვთ სცადოთ თავიდან</string>
+    <string name="auth_oauth_provider">პროვაიდერი</string>
 </resources>

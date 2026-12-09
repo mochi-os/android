@@ -423,4 +423,16 @@
     <string name="error_server_changed">تغيّر الخادم أثناء تنفيذ هذه العملية. يرجى المحاولة مرة أخرى.</string>
     <string name="auth_network_server">خادم Mastodon الخاص بك</string>
     <string name="auth_network_handle">معرّفك على Bluesky</string>
+    <string name="auth_network_finish">أدخل عنوان بريدك الإلكتروني لإكمال تسجيل الدخول باستخدام %1$s.</string>
+    <string name="auth_oauth_cancelled">تم إلغاء تسجيل الدخول</string>
+    <string name="auth_oauth_signup_disabled">الحسابات الجديدة معطلة على هذا الخادم</string>
+    <string name="auth_oauth_email_exists">يوجد حساب بهذا البريد الإلكتروني بالفعل. سجل الدخول أولاً، ثم اربط %1$s من إعدادات المصادقة.</string>
+    <string name="auth_oauth_email_unverified">بريدك الإلكتروني لـ %1$s غير محقق</string>
+    <string name="auth_oauth_disallowed">يتطلب حسابك مفتاح مرور لتسجيل الدخول</string>
+    <string name="auth_oauth_already_linked">حساب %1$s مرتبط بالفعل بمستخدم آخر</string>
+    <string name="auth_oauth_expired">انتهت جلسة تسجيل الدخول، يرجى المحاولة مرة أخرى</string>
+    <string name="auth_oauth_suspended">تم تعليق حسابك</string>
+    <string name="auth_oauth_unknown_provider">موفر تسجيل الدخول هذا غير متوفر</string>
+    <string name="auth_oauth_failed">فشل تسجيل الدخول، يرجى المحاولة مرة أخرى</string>
+    <string name="auth_oauth_provider">المزود</string>
 </resources>

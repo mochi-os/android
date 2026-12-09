@@ -415,4 +415,16 @@
     <string name="error_server_changed">Mohendaha oñemoambue ko mba\'e ojejapo aja. Eha\'ã jey.</string>
     <string name="auth_network_server">Nde mohendaha Mastodon</string>
     <string name="auth_network_handle">Nde puruhára réra Bluesky-pe</string>
+    <string name="auth_network_finish">Emoinge nde ñanduti veve kundaharape emohu\'ã hag̃ua jeike %1$s rupive.</string>
+    <string name="auth_oauth_cancelled">Jeike ojeheja</string>
+    <string name="auth_oauth_signup_disabled">Mba\'ete pyahu oñembotýma ko mohendahápe</string>
+    <string name="auth_oauth_email_exists">Peteĩ mba\'ete upe email reheve oĩma. Eike raẽ, upéi embojuaju %1$s ne auth ñembohekogui.</string>
+    <string name="auth_oauth_email_unverified">Ne %1$s email ndojehechajeýi</string>
+    <string name="auth_oauth_disallowed">Nde mba\'ete oikotevẽ jeike rape eike haguã</string>
+    <string name="auth_oauth_already_linked">Pe %1$s mba\'ete ojoajúma ambue puruhára ndive</string>
+    <string name="auth_oauth_expired">Jeike sesión opáma, eha\'ã jey</string>
+    <string name="auth_oauth_suspended">Nde mba\'ete oñembopytu\'u</string>
+    <string name="auth_oauth_unknown_provider">Upe jeike proveedor ndaipóri</string>
+    <string name="auth_oauth_failed">Jeike ndoikói, eha\'ã jey</string>
+    <string name="auth_oauth_provider">proveedor</string>
 </resources>

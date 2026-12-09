@@ -414,4 +414,16 @@
     <string name="error_server_changed">ម៉ាស៊ីនមេបានផ្លាស់ប្ដូរ ខណៈពេលដែលកំពុងដំណើរការនេះ។ សូមព្យាយាមម្ដងទៀត។</string>
     <string name="auth_network_server">ម៉ាស៊ីនមេ Mastodon របស់អ្នក</string>
     <string name="auth_network_handle">ឈ្មោះអ្នកប្រើ Bluesky របស់អ្នក</string>
+    <string name="auth_network_finish">បញ្ចូលអាសយដ្ឋានអ៊ីមែលរបស់អ្នក ដើម្បីបញ្ចប់ការចូលជាមួយ %1$s។</string>
+    <string name="auth_oauth_cancelled">បានបោះបង់ការចូល</string>
+    <string name="auth_oauth_signup_disabled">គណនីថ្មីត្រូវបានបិទនៅលើម៉ាស៊ីនមេនេះ</string>
+    <string name="auth_oauth_email_exists">គណនីដែលមានអ៊ីមែលនោះមានរួចហើយ។ សូមចូលជាមុនសិន បន្ទាប់មកភ្ជាប់ %1$s ពីការកំណត់ការផ្ទៀងផ្ទាត់របស់អ្នក។</string>
+    <string name="auth_oauth_email_unverified">អ៊ីមែល %1$s របស់អ្នកមិនបានផ្ទៀងផ្ទាត់</string>
+    <string name="auth_oauth_disallowed">គណនីរបស់អ្នកត្រូវការកូនសោចូលដើម្បីចូល</string>
+    <string name="auth_oauth_already_linked">គណនី %1$s នោះត្រូវបានភ្ជាប់ទៅអ្នកប្រើប្រាស់ផ្សេងទៀតរួចហើយ</string>
+    <string name="auth_oauth_expired">វគ្គចូលបានផុតកំណត់ សូមព្យាយាមម្ដងទៀត</string>
+    <string name="auth_oauth_suspended">គណនីរបស់អ្នកត្រូវបានផ្អាក</string>
+    <string name="auth_oauth_unknown_provider">អ្នកផ្តល់សេវាចូលនោះមិនអាចប្រើបាន</string>
+    <string name="auth_oauth_failed">ការចូលបរាជ័យ សូមព្យាយាមម្តងទៀត</string>
+    <string name="auth_oauth_provider">អ្នកផ្តល់សេវា</string>
 </resources>

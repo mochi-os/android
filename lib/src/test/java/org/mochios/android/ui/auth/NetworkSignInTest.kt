@@ -29,6 +29,7 @@ import org.mochios.android.auth.OAuthPkce
 import org.mochios.android.auth.PasskeyManager
 import org.mochios.android.auth.SessionManager
 import org.mochios.android.auth.TokenApi
+import org.mochios.android.i18n.AppContext
 import org.mochios.android.i18n.FakeKeystore
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
@@ -55,6 +56,7 @@ class NetworkSignInTest {
 
     @Before
     fun begin() {
+        AppContext.set(context)
         FakeKeystore.install()
         server = MockWebServer()
         server.start()
@@ -198,10 +200,12 @@ class NetworkSignInTest {
         assertNull("no session is kept", runBlocking { session.currentToken.first() })
         model.consumeNetworkPending()
         assertNull(model.uiState.value.networkPending)
+        assertEquals("THE POINT: the email step names the network while its token is held", "mastodon", model.uiState.value.networkHeld)
 
         val login = body(verify())
         assertEquals("THE POINT: the login carries the pending identity's token", "pending-token", login.get("network")?.asString)
         assertTrue(model.uiState.value.authComplete)
+        assertNull("THE POINT: a spent token is named no more", model.uiState.value.networkHeld)
 
         // Spent by the login: the next carries none.
         assertFalse("THE POINT: a spent token is not sent again", body(verify()).has("network"))
@@ -223,7 +227,62 @@ class NetworkSignInTest {
         until { model.uiState.value.error != null }
 
         // The flow starting again drops it.
+        assertEquals("CONTROL: held until the restart", "mastodon", model.uiState.value.networkHeld)
         model.resetForLogin()
+        assertNull("THE POINT: a restarted flow names no network", model.uiState.value.networkHeld)
         assertFalse("THE POINT: a restarted flow carries no token", body(verify()).has("network"))
+    }
+
+    @Test
+    fun `a login that leads to the identity step spends the token`() {
+        returnFrom("""{"pending": true, "network": "bluesky", "token": "pending-token"}""")
+        until { model.uiState.value.networkPending != null }
+        model.consumeNetworkPending()
+        assertEquals("bluesky", model.uiState.value.networkHeld)
+
+        server.enqueue(MockResponse().addHeader("Set-Cookie", "session=signed; Path=/").setBody("""{"has_identity": false}"""))
+        model.updateCode("123456")
+        model.verifyCode()
+        assertEquals("the login carries the token", "pending-token", body(take()).get("network")?.asString)
+        until { model.uiState.value.needsIdentity }
+        assertNull("THE POINT: the identity step names no network", model.uiState.value.networkHeld)
+    }
+
+    @Test
+    fun `the server or handle a sign-in began with is offered the next time, on this server`() {
+        model.startOAuth("mastodon", "mochi")
+        assertEquals("CONTROL: nothing is offered before a sign-in began", "", model.uiState.value.networkValue)
+        model.dismissNetworkPrompt()
+
+        beginNetwork("mastodon", " mastodon.example ")
+        beginNetwork("bluesky", "alice.bsky.social")
+
+        model.startOAuth("mastodon", "mochi")
+        assertEquals("THE POINT: the server Mastodon began with, trimmed", "mastodon.example", model.uiState.value.networkValue)
+        model.dismissNetworkPrompt()
+        model.startOAuth("bluesky", "mochi")
+        assertEquals("THE POINT: the handle Bluesky began with, kept apart", "alice.bsky.social", model.uiState.value.networkValue)
+        model.dismissNetworkPrompt()
+
+        // A begin the server refuses is not kept.
+        model.startOAuth("mastodon", "mochi")
+        model.updateNetworkValue("refused.example")
+        server.enqueue(MockResponse().setResponseCode(400).setBody("""{"error": "invalid_server", "message": "No such server"}"""))
+        model.confirmNetworkPrompt()
+        take()
+        until { model.uiState.value.error != null && !model.uiState.value.isLoading }
+        model.startOAuth("mastodon", "mochi")
+        assertEquals("THE POINT: a refused begin keeps the one before", "mastodon.example", model.uiState.value.networkValue)
+        model.dismissNetworkPrompt()
+
+        // Another Mochi server offers what was begun there, and this one's comes back with it.
+        val here = session.server.value
+        runBlocking { session.setServerUrl("https://other.example") }
+        model.startOAuth("mastodon", "mochi")
+        assertEquals("THE POINT: another Mochi server's prompt is its own", "", model.uiState.value.networkValue)
+        model.dismissNetworkPrompt()
+        runBlocking { session.setServerUrl(here) }
+        model.startOAuth("mastodon", "mochi")
+        assertEquals("mastodon.example", model.uiState.value.networkValue)
     }
 }

@@ -59,4 +59,13 @@
     <string name="field_type_enumerated">Opgesomd</string>
     <string name="auth_network_server">Uw Mastodon-server</string>
     <string name="auth_network_handle">Uw Bluesky-gebruikersnaam</string>
+    <string name="auth_network_finish">Voer uw e-mailadres in om het inloggen met %1$s te voltooien.</string>
+    <string name="auth_oauth_cancelled">Aanmelden geannuleerd</string>
+    <string name="auth_oauth_email_exists">Er bestaat al een account met dit e-mailadres. Log eerst in en koppel daarna %1$s via uw auth-instellingen.</string>
+    <string name="auth_oauth_email_unverified">Uw %1$s-e-mailadres is niet geverifieerd</string>
+    <string name="auth_oauth_disallowed">Uw account vereist een toegangssleutel om in te loggen</string>
+    <string name="auth_oauth_expired">Aanmeldsessie verlopen, probeer opnieuw</string>
+    <string name="auth_oauth_suspended">Uw account is geschorst</string>
+    <string name="auth_oauth_unknown_provider">Die aanmeldprovider is niet beschikbaar</string>
+    <string name="auth_oauth_failed">Aanmelden mislukt, probeer opnieuw</string>
 </resources>

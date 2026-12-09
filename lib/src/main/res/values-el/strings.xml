@@ -415,4 +415,16 @@
     <string name="error_server_changed">Ο διακομιστής άλλαξε ενώ αυτό βρισκόταν σε εξέλιξη. Δοκιμάστε ξανά.</string>
     <string name="auth_network_server">Ο διακομιστής σας Mastodon</string>
     <string name="auth_network_handle">Το όνομα χρήστη σας στο Bluesky</string>
+    <string name="auth_network_finish">Εισαγάγετε τη διεύθυνση email σας για να ολοκληρώσετε τη σύνδεση με %1$s.</string>
+    <string name="auth_oauth_cancelled">Η σύνδεση ακυρώθηκε</string>
+    <string name="auth_oauth_signup_disabled">Οι νέοι λογαριασμοί είναι απενεργοποιημένοι σε αυτόν τον διακομιστή</string>
+    <string name="auth_oauth_email_exists">Υπάρχει ήδη λογαριασμός με αυτό το email. Συνδεθείτε πρώτα, στη συνέχεια συνδέστε %1$s από τις ρυθμίσεις ταυτοποίησης.</string>
+    <string name="auth_oauth_email_unverified">Το email σας στο %1$s δεν έχει επαληθευτεί</string>
+    <string name="auth_oauth_disallowed">Ο λογαριασμός σας απαιτεί κλειδί πρόσβασης για σύνδεση</string>
+    <string name="auth_oauth_already_linked">Αυτός ο λογαριασμός %1$s είναι ήδη συνδεδεμένος με άλλο χρήστη</string>
+    <string name="auth_oauth_expired">Η συνεδρία σύνδεσης έληξε, δοκιμάστε ξανά</string>
+    <string name="auth_oauth_suspended">Ο λογαριασμός σας έχει ανασταλεί</string>
+    <string name="auth_oauth_unknown_provider">Αυτός ο πάροχος σύνδεσης δεν είναι διαθέσιμος</string>
+    <string name="auth_oauth_failed">Η σύνδεση απέτυχε, δοκιμάστε ξανά</string>
+    <string name="auth_oauth_provider">ο πάροχος</string>
 </resources>

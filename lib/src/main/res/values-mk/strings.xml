@@ -415,4 +415,16 @@
     <string name="error_server_changed">Серверот беше променет додека ова беше во тек. Обидете се повторно.</string>
     <string name="auth_network_server">Вашиот Mastodon сервер</string>
     <string name="auth_network_handle">Вашето корисничко име на Bluesky</string>
+    <string name="auth_network_finish">Внесете ја вашата адреса за е-пошта за да ја завршите најавата со %1$s.</string>
+    <string name="auth_oauth_cancelled">Најавата е откажана</string>
+    <string name="auth_oauth_signup_disabled">Новите сметки се оневозможени на овој сервер</string>
+    <string name="auth_oauth_email_exists">Веќе постои сметка со таа е-пошта. Прво најави се, потоа поврзи го %1$s од твоите поставки за автентикација.</string>
+    <string name="auth_oauth_email_unverified">Вашата %1$s е-пошта не е потврдена</string>
+    <string name="auth_oauth_disallowed">Вашата сметка бара клуч за пристап за најава</string>
+    <string name="auth_oauth_already_linked">Таа %1$s сметка веќе е поврзана со друг корисник</string>
+    <string name="auth_oauth_expired">Сесијата за најава истече, обидете се повторно</string>
+    <string name="auth_oauth_suspended">Вашата сметка е суспендирана</string>
+    <string name="auth_oauth_unknown_provider">Тој провајдер за најава не е достапен</string>
+    <string name="auth_oauth_failed">Најавата не успеа, обидете се повторно</string>
+    <string name="auth_oauth_provider">провајдерот</string>
 </resources>

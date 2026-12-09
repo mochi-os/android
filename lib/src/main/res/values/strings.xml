@@ -43,6 +43,19 @@
     <string name="auth_lost_access_recovery">Lost access? Use a recovery code</string>
     <string name="auth_network_server">Your Mastodon server</string>
     <string name="auth_network_handle">Your Bluesky handle</string>
+    <string name="auth_network_finish">Enter your email address to finish signing in with %1$s.</string>
+    <!-- Why a sign-in through a provider was refused; %1$s is the provider's name, or auth_oauth_provider. -->
+    <string name="auth_oauth_cancelled">Sign-in cancelled</string>
+    <string name="auth_oauth_signup_disabled">New accounts are disabled on this server</string>
+    <string name="auth_oauth_email_exists">An account with that email already exists. Sign in first, then link %1$s from your auth settings.</string>
+    <string name="auth_oauth_email_unverified">Your %1$s email is not verified</string>
+    <string name="auth_oauth_disallowed">Your account requires a passkey to sign in</string>
+    <string name="auth_oauth_already_linked">That %1$s account is already linked to another user</string>
+    <string name="auth_oauth_expired">Login session expired, please try again</string>
+    <string name="auth_oauth_suspended">Your account has been suspended</string>
+    <string name="auth_oauth_unknown_provider">That sign-in provider is not available</string>
+    <string name="auth_oauth_failed">Sign-in failed, please try again</string>
+    <string name="auth_oauth_provider">the provider</string>
 
     <!-- Auth: identity creation -->
     <string name="auth_create_identity_title">Create your identity</string>

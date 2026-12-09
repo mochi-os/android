@@ -415,4 +415,16 @@
     <string name="error_server_changed">Server robah nalika ieu nuju lumangsung. Mangga cobian deui.</string>
     <string name="auth_network_server">Server Mastodon anjeun</string>
     <string name="auth_network_handle">Landihan Bluesky anjeun</string>
+    <string name="auth_network_finish">Lebetkeun alamat surélék anjeun pikeun ngaréngsékeun asup ku %1$s.</string>
+    <string name="auth_oauth_cancelled">Asup dibatalkeun</string>
+    <string name="auth_oauth_signup_disabled">Akun anyar dipareuman dina server ieu</string>
+    <string name="auth_oauth_email_exists">Akun jeung email éta geus aya. Asup heula, terus hubungkeun %1$s ti setélan auth anjeun.</string>
+    <string name="auth_oauth_email_unverified">Email %1$s anjeun tacan diverifikasi</string>
+    <string name="auth_oauth_disallowed">Akun anjeun peryogi konci akses pikeun asup</string>
+    <string name="auth_oauth_already_linked">Akun %1$s éta tos ditalikeun ka pamaké séjén</string>
+    <string name="auth_oauth_expired">Sési asup geus béak, mangga cobian deui</string>
+    <string name="auth_oauth_suspended">Akun anjeun tos ditunda</string>
+    <string name="auth_oauth_unknown_provider">Panyadia asup éta henteu sayogi</string>
+    <string name="auth_oauth_failed">Asup gagal, mangga cobian deui</string>
+    <string name="auth_oauth_provider">panyadia</string>
 </resources>

@@ -415,4 +415,16 @@
     <string name="error_server_changed">Tenaren vart bytt medan dette pågjekk. Prøv igjen.</string>
     <string name="auth_network_server">Mastodon-tenaren din</string>
     <string name="auth_network_handle">Bluesky-brukarnamnet ditt</string>
+    <string name="auth_network_finish">Skriv inn e-postadressa di for å fullføre innlogginga med %1$s.</string>
+    <string name="auth_oauth_cancelled">Innlogging avbroten</string>
+    <string name="auth_oauth_signup_disabled">Nye kontoar er deaktiverte på denne tenaren</string>
+    <string name="auth_oauth_email_exists">Det finst allereie ein konto med den e-postadressa. Logg inn fyrst, og kople deretter %1$s frå autentiseringsinnstillingane dine.</string>
+    <string name="auth_oauth_email_unverified">%1$s-e-posten din er ikkje stadfesta</string>
+    <string name="auth_oauth_disallowed">Kontoen din krev ein tilgangsnøkkel for å logge inn</string>
+    <string name="auth_oauth_already_linked">Den %1$s-kontoen er allereie kopla til ein annan brukar</string>
+    <string name="auth_oauth_expired">Innloggingsøkta er utgått, prøv igjen</string>
+    <string name="auth_oauth_suspended">Kontoen din er suspendert</string>
+    <string name="auth_oauth_unknown_provider">Den innloggingsleverandøren er ikkje tilgjengeleg</string>
+    <string name="auth_oauth_failed">Innlogging mislukkast, prøv igjen</string>
+    <string name="auth_oauth_provider">leverandøren</string>
 </resources>

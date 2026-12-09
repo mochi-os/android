@@ -415,4 +415,16 @@
     <string name="error_server_changed">Skipt var um þjón á meðan þetta var í gangi. Reyndu aftur.</string>
     <string name="auth_network_server">Mastodon-þjónninn þinn</string>
     <string name="auth_network_handle">Bluesky-notandanafnið þitt</string>
+    <string name="auth_network_finish">Sláðu inn netfangið þitt til að ljúka innskráningu með %1$s.</string>
+    <string name="auth_oauth_cancelled">Innskráning hætt við</string>
+    <string name="auth_oauth_signup_disabled">Nýir reikningar eru óvirkir á þessum þjóni</string>
+    <string name="auth_oauth_email_exists">Það er þegar reikningur með þessu netfangi. Skráðu þig fyrst inn og tengdu síðan %1$s úr auðkenningarstillingunum þínum.</string>
+    <string name="auth_oauth_email_unverified">%1$s-tölvupósturinn þinn er ekki staðfestur</string>
+    <string name="auth_oauth_disallowed">Reikningurinn þinn þarf aðgangslykil til að skrá sig inn</string>
+    <string name="auth_oauth_already_linked">Sá %1$s-reikningur er þegar tengdur öðrum notanda</string>
+    <string name="auth_oauth_expired">Innskráningarlotan rann út, reyndu aftur</string>
+    <string name="auth_oauth_suspended">Reikningurinn þinn hefur verið settur í bið</string>
+    <string name="auth_oauth_unknown_provider">Sá innskráningarþjónustuveitandi er ekki í boði</string>
+    <string name="auth_oauth_failed">Innskráning mistókst, reyndu aftur</string>
+    <string name="auth_oauth_provider">þjónustuveitandinn</string>
 </resources>

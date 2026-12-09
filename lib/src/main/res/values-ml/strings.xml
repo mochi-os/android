@@ -415,4 +415,16 @@
     <string name="error_server_changed">ഇത് നടന്നുകൊണ്ടിരിക്കെ സെർവർ മാറി. ദയവായി വീണ്ടും ശ്രമിക്കുക.</string>
     <string name="auth_network_server">നിങ്ങളുടെ Mastodon സെർവർ</string>
     <string name="auth_network_handle">നിങ്ങളുടെ Bluesky ഉപയോക്തൃനാമം</string>
+    <string name="auth_network_finish">%1$s ഉപയോഗിച്ച് സൈൻ ഇൻ പൂർത്തിയാക്കാൻ നിങ്ങളുടെ ഇമെയിൽ വിലാസം നൽകുക.</string>
+    <string name="auth_oauth_cancelled">സൈൻ-ഇൻ റദ്ദാക്കി</string>
+    <string name="auth_oauth_signup_disabled">ഈ സെർവറിൽ പുതിയ അക്കൗണ്ടുകൾ പ്രവർത്തനരഹിതമാക്കിയിരിക്കുന്നു</string>
+    <string name="auth_oauth_email_exists">ആ ഇമെയിലുള്ള ഒരു അക്കൗണ്ട് ഇതിനകം നിലവിലുണ്ട്. ആദ്യം സൈൻ ഇൻ ചെയ്യുക, പിന്നെ നിങ്ങളുടെ പ്രാമാണീകരണ ക്രമീകരണങ്ങളിൽ നിന്ന് %1$s ലിങ്ക് ചെയ്യുക.</string>
+    <string name="auth_oauth_email_unverified">നിങ്ങളുടെ %1$s ഇമെയിൽ പരിശോധിച്ചിട്ടില്ല</string>
+    <string name="auth_oauth_disallowed">സൈൻ ഇൻ ചെയ്യാൻ നിങ്ങളുടെ അക്കൗണ്ടിന് ഒരു പാസ്കീ ആവശ്യമാണ്</string>
+    <string name="auth_oauth_already_linked">ആ %1$s അക്കൗണ്ട് ഇതിനകം മറ്റൊരു ഉപയോക്താവുമായി ലിങ്ക് ചെയ്തിരിക്കുന്നു</string>
+    <string name="auth_oauth_expired">ലോഗിൻ സെഷൻ കാലഹരണപ്പെട്ടു, ദയവായി വീണ്ടും ശ്രമിക്കുക</string>
+    <string name="auth_oauth_suspended">നിങ്ങളുടെ അക്കൗണ്ട് സസ്പെൻഡ് ചെയ്തു</string>
+    <string name="auth_oauth_unknown_provider">ആ സൈൻ-ഇൻ ദാതാവ് ലഭ്യമല്ല</string>
+    <string name="auth_oauth_failed">സൈൻ-ഇൻ പരാജയപ്പെട്ടു, ദയവായി വീണ്ടും ശ്രമിക്കുക</string>
+    <string name="auth_oauth_provider">ദാതാവ്</string>
 </resources>

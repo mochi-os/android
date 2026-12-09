@@ -415,4 +415,16 @@
     <string name="error_server_changed">Энэ үйлдэл явагдаж байх үед сервер солигдсон. Дахин оролдоно уу.</string>
     <string name="auth_network_server">Таны Mastodon сервер</string>
     <string name="auth_network_handle">Таны Bluesky хэрэглэгчийн нэр</string>
+    <string name="auth_network_finish">%1$s ашиглан нэвтрэлтийг дуусгахын тулд имэйл хаягаа оруулна уу.</string>
+    <string name="auth_oauth_cancelled">Нэвтрэлт цуцлагдсан</string>
+    <string name="auth_oauth_signup_disabled">Энэ серверт шинэ бүртгэл идэвхгүй байна</string>
+    <string name="auth_oauth_email_exists">Энэ имэйлтэй бүртгэл аль хэдийн байна. Эхлээд нэвтэрч, дараа нь нэвтрэлтийн тохиргооноос %1$s-г холбоно уу.</string>
+    <string name="auth_oauth_email_unverified">Таны %1$s имэйл баталгаажаагүй байна</string>
+    <string name="auth_oauth_disallowed">Таны данс нэвтрэхэд нэвтрэх түлхүүр шаардаж байна</string>
+    <string name="auth_oauth_already_linked">Тэр %1$s данс өөр хэрэглэгчтэй холбогдсон байна</string>
+    <string name="auth_oauth_expired">Нэвтрэх сешн дууссан, дахин оролдоно уу</string>
+    <string name="auth_oauth_suspended">Таны данс түр зогсоосон</string>
+    <string name="auth_oauth_unknown_provider">Тэр нэвтрэх үйлчилгээ боломжгүй байна</string>
+    <string name="auth_oauth_failed">Нэвтрэлт амжилтгүй боллоо, дахин оролдоно уу</string>
+    <string name="auth_oauth_provider">үйлчилгээ үзүүлэгч</string>
 </resources>

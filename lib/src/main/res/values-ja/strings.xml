@@ -415,4 +415,16 @@
     <string name="error_server_changed">処理中にサーバーが変更されました。もう一度お試しください。</string>
     <string name="auth_network_server">Mastodon のサーバー</string>
     <string name="auth_network_handle">Bluesky のハンドル</string>
+    <string name="auth_network_finish">%1$s でのサインインを完了するには、メールアドレスを入力してください。</string>
+    <string name="auth_oauth_cancelled">サインインがキャンセルされました</string>
+    <string name="auth_oauth_signup_disabled">このサーバーでは新規アカウントが無効になっています</string>
+    <string name="auth_oauth_email_exists">そのメールアドレスのアカウントは既に存在します。先にサインインしてから、認証設定から %1$s を連携してください。</string>
+    <string name="auth_oauth_email_unverified">%1$s のメールアドレスは認証されていません</string>
+    <string name="auth_oauth_disallowed">サインインにはパスキーが必要です</string>
+    <string name="auth_oauth_already_linked">その %1$s アカウントは既に別のユーザーに連携されています</string>
+    <string name="auth_oauth_expired">ログインセッションが期限切れです。もう一度お試しください</string>
+    <string name="auth_oauth_suspended">アカウントが停止されました</string>
+    <string name="auth_oauth_unknown_provider">そのサインインプロバイダーは利用できません</string>
+    <string name="auth_oauth_failed">サインインに失敗しました。もう一度お試しください</string>
+    <string name="auth_oauth_provider">プロバイダー</string>
 </resources>

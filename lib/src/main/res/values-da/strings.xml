@@ -417,4 +417,16 @@
     <string name="error_server_changed">Serveren blev skiftet, mens dette var i gang. Prøv igen.</string>
     <string name="auth_network_server">Din Mastodon-server</string>
     <string name="auth_network_handle">Dit Bluesky-brugernavn</string>
+    <string name="auth_network_finish">Indtast din e-mailadresse for at fuldføre login med %1$s.</string>
+    <string name="auth_oauth_cancelled">Login annulleret</string>
+    <string name="auth_oauth_signup_disabled">Nye konti er deaktiveret på denne server</string>
+    <string name="auth_oauth_email_exists">En konto med den e-mail findes allerede. Log ind først, og link derefter %1$s fra dine auth-indstillinger.</string>
+    <string name="auth_oauth_email_unverified">Din %1$s-e-mail er ikke verificeret</string>
+    <string name="auth_oauth_disallowed">Din konto kræver en adgangsnøgle for at logge ind</string>
+    <string name="auth_oauth_already_linked">Den %1$s-konto er allerede knyttet til en anden bruger</string>
+    <string name="auth_oauth_expired">Login-sessionen er udløbet, prøv venligst igen</string>
+    <string name="auth_oauth_suspended">Din konto er blevet suspenderet</string>
+    <string name="auth_oauth_unknown_provider">Den login-udbyder er ikke tilgængelig</string>
+    <string name="auth_oauth_failed">Login mislykkedes, prøv venligst igen</string>
+    <string name="auth_oauth_provider">udbyderen</string>
 </resources>

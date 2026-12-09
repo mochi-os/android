@@ -415,4 +415,16 @@
     <string name="error_server_changed">Pelayan bertukar semasa proses ini sedang berjalan. Sila cuba lagi.</string>
     <string name="auth_network_server">Pelayan Mastodon anda</string>
     <string name="auth_network_handle">Nama pengguna Bluesky anda</string>
+    <string name="auth_network_finish">Masukkan alamat e-mel anda untuk melengkapkan log masuk dengan %1$s.</string>
+    <string name="auth_oauth_cancelled">Log masuk dibatalkan</string>
+    <string name="auth_oauth_signup_disabled">Akaun baharu dilumpuhkan di pelayan ini</string>
+    <string name="auth_oauth_email_exists">Akaun dengan e-mel tersebut sudah wujud. Log masuk dahulu, kemudian pautkan %1$s daripada tetapan auth anda.</string>
+    <string name="auth_oauth_email_unverified">E-mel %1$s anda tidak disahkan</string>
+    <string name="auth_oauth_disallowed">Akaun anda memerlukan kunci laluan untuk log masuk</string>
+    <string name="auth_oauth_already_linked">Akaun %1$s itu sudah dipautkan kepada pengguna lain</string>
+    <string name="auth_oauth_expired">Sesi log masuk tamat tempoh, sila cuba lagi</string>
+    <string name="auth_oauth_suspended">Akaun anda telah digantung</string>
+    <string name="auth_oauth_unknown_provider">Penyedia log masuk itu tidak tersedia</string>
+    <string name="auth_oauth_failed">Log masuk gagal, sila cuba lagi</string>
+    <string name="auth_oauth_provider">penyedia</string>
 </resources>

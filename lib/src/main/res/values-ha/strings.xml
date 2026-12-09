@@ -415,4 +415,16 @@
     <string name="error_server_changed">Sabar ta canza yayin da wannan ke gudana. Don Allah a sake gwadawa.</string>
     <string name="auth_network_server">Sabar Mastodon ɗinka</string>
     <string name="auth_network_handle">Sunan mai amfaninka na Bluesky</string>
+    <string name="auth_network_finish">Shigar da adireshin imel ɗinka don kammala shiga da %1$s.</string>
+    <string name="auth_oauth_cancelled">An soke shiga</string>
+    <string name="auth_oauth_signup_disabled">An kashe sabbin asusu a wannan sabar</string>
+    <string name="auth_oauth_email_exists">Akwai asusu da wannan imel. Da farko shiga, sai a haɗa %1$s daga saitunan auth ɗin ka.</string>
+    <string name="auth_oauth_email_unverified">Imel ɗinka na %1$s ba a tantance ba</string>
+    <string name="auth_oauth_disallowed">Asusunka yana buƙatar maɓallin shiga don shiga</string>
+    <string name="auth_oauth_already_linked">Wannan asusu na %1$s an riga an haɗa shi da wani mai amfani</string>
+    <string name="auth_oauth_expired">Zaman shigar ya ƙare, don Allah a sake gwadawa</string>
+    <string name="auth_oauth_suspended">An dakatar da asusunka</string>
+    <string name="auth_oauth_unknown_provider">Wannan mai bayar da shiga ba ya samuwa</string>
+    <string name="auth_oauth_failed">Shiga ya gaza, don Allah a sake gwadawa</string>
+    <string name="auth_oauth_provider">mai bayarwa</string>
 </resources>

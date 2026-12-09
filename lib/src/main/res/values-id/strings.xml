@@ -415,4 +415,16 @@
     <string name="error_server_changed">Server berubah saat proses ini berlangsung. Silakan coba lagi.</string>
     <string name="auth_network_server">Server Mastodon Anda</string>
     <string name="auth_network_handle">Nama pengguna Bluesky Anda</string>
+    <string name="auth_network_finish">Masukkan alamat email Anda untuk menyelesaikan proses masuk dengan %1$s.</string>
+    <string name="auth_oauth_cancelled">Login dibatalkan</string>
+    <string name="auth_oauth_signup_disabled">Akun baru dinonaktifkan di server ini</string>
+    <string name="auth_oauth_email_exists">Akun dengan email tersebut sudah ada. Masuk dulu, lalu tautkan %1$s dari pengaturan auth Anda.</string>
+    <string name="auth_oauth_email_unverified">Email %1$s Anda belum diverifikasi</string>
+    <string name="auth_oauth_disallowed">Akun Anda memerlukan kunci sandi untuk masuk</string>
+    <string name="auth_oauth_already_linked">Akun %1$s tersebut sudah ditautkan ke pengguna lain</string>
+    <string name="auth_oauth_expired">Sesi login kedaluwarsa, coba lagi</string>
+    <string name="auth_oauth_suspended">Akun Anda telah ditangguhkan</string>
+    <string name="auth_oauth_unknown_provider">Penyedia login tersebut tidak tersedia</string>
+    <string name="auth_oauth_failed">Login gagal, coba lagi</string>
+    <string name="auth_oauth_provider">penyedia</string>
 </resources>

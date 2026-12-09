@@ -415,4 +415,16 @@
     <string name="error_server_changed">આ ચાલુ હતું ત્યારે સર્વર બદલાઈ ગયું. કૃપા કરીને ફરી પ્રયાસ કરો.</string>
     <string name="auth_network_server">તમારું Mastodon સર્વર</string>
     <string name="auth_network_handle">તમારું Bluesky હેન્ડલ</string>
+    <string name="auth_network_finish">%1$s વડે સાઇન ઇન પૂર્ણ કરવા માટે તમારું ઇમેઇલ સરનામું દાખલ કરો.</string>
+    <string name="auth_oauth_cancelled">સાઇન-ઇન રદ કર્યું</string>
+    <string name="auth_oauth_signup_disabled">આ સર્વર પર નવા ખાતા અક્ષમ છે</string>
+    <string name="auth_oauth_email_exists">આ ઈમેલ સાથેનું ખાતું પહેલેથી જ અસ્તિત્વમાં છે. પહેલા સાઇન ઇન કરો, પછી તમારા પ્રમાણીકરણ સેટિંગ્સમાંથી %1$s લિંક કરો.</string>
+    <string name="auth_oauth_email_unverified">તમારો %1$s ઈમેલ ચકાસાયેલ નથી</string>
+    <string name="auth_oauth_disallowed">તમારા ખાતાને સાઇન ઇન કરવા પાસકીની જરૂર છે</string>
+    <string name="auth_oauth_already_linked">તે %1$s ખાતું પહેલેથી જ બીજા વપરાશકર્તા સાથે લિંક થયેલ છે</string>
+    <string name="auth_oauth_expired">લૉગિન સત્ર સમાપ્ત થયું, કૃપા કરીને ફરી પ્રયત્ન કરો</string>
+    <string name="auth_oauth_suspended">તમારું ખાતું સસ્પેન્ડ કરવામાં આવ્યું છે</string>
+    <string name="auth_oauth_unknown_provider">તે સાઇન-ઇન પ્રદાતા ઉપલબ્ધ નથી</string>
+    <string name="auth_oauth_failed">સાઇન-ઇન નિષ્ફળ થયું, કૃપા કરીને ફરી પ્રયત્ન કરો</string>
+    <string name="auth_oauth_provider">પ્રદાતા</string>
 </resources>

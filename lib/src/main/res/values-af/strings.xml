@@ -417,4 +417,16 @@
     <string name="error_server_changed">Die bediener het verander terwyl dit aan die gang was. Probeer asseblief weer.</string>
     <string name="auth_network_server">Jou Mastodon-bediener</string>
     <string name="auth_network_handle">Jou Bluesky-gebruikersnaam</string>
+    <string name="auth_network_finish">Voer jou e-posadres in om die aanmelding met %1$s te voltooi.</string>
+    <string name="auth_oauth_cancelled">Aanmelding gekanselleer</string>
+    <string name="auth_oauth_signup_disabled">Nuwe rekeninge is gedeaktiveer op hierdie bediener</string>
+    <string name="auth_oauth_email_exists">\'n Rekening met daardie e-pos bestaan reeds. Meld eers aan, koppel dan %1$s vanuit jou stawingsinstellings.</string>
+    <string name="auth_oauth_email_unverified">Jou %1$s-e-pos is nie geverifieer nie</string>
+    <string name="auth_oauth_disallowed">Jou rekening vereis \'n toegangsleutel om aan te meld</string>
+    <string name="auth_oauth_already_linked">Daardie %1$s-rekening is reeds aan \'n ander gebruiker gekoppel</string>
+    <string name="auth_oauth_expired">Aanmeldsessie het verstryk, probeer asseblief weer</string>
+    <string name="auth_oauth_suspended">Jou rekening is opgeskort</string>
+    <string name="auth_oauth_unknown_provider">Daardie aanmeldingverskaffer is nie beskikbaar nie</string>
+    <string name="auth_oauth_failed">Aanmelding het misluk, probeer asseblief weer</string>
+    <string name="auth_oauth_provider">die verskaffer</string>
 </resources>

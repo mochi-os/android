@@ -419,4 +419,16 @@
     <string name="error_server_changed">Strežnik se je zamenjal, medtem ko je to potekalo. Poskusite znova.</string>
     <string name="auth_network_server">Vaš strežnik Mastodon</string>
     <string name="auth_network_handle">Vaš vzdevek Bluesky</string>
+    <string name="auth_network_finish">Vnesite svoj e-poštni naslov, da dokončate prijavo prek %1$s.</string>
+    <string name="auth_oauth_cancelled">Prijava preklicana</string>
+    <string name="auth_oauth_signup_disabled">Novi računi so na tem strežniku onemogočeni</string>
+    <string name="auth_oauth_email_exists">Račun s tem e-poštnim naslovom že obstaja. Najprej se prijavite, nato povežite %1$s iz nastavitev avtentikacije.</string>
+    <string name="auth_oauth_email_unverified">Tvoja e-pošta %1$s ni preverjena</string>
+    <string name="auth_oauth_disallowed">Tvoj račun za prijavo zahteva geslo-ključ</string>
+    <string name="auth_oauth_already_linked">Račun %1$s je že povezan z drugim uporabnikom</string>
+    <string name="auth_oauth_expired">Seja prijave je potekla, poskusite znova</string>
+    <string name="auth_oauth_suspended">Tvoj račun je bil začasno ustavljen</string>
+    <string name="auth_oauth_unknown_provider">Ta ponudnik prijave ni na voljo</string>
+    <string name="auth_oauth_failed">Prijava ni uspela, poskusi znova</string>
+    <string name="auth_oauth_provider">ponudnik</string>
 </resources>

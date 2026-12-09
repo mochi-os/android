@@ -414,4 +414,16 @@
     <string name="error_server_changed">Sèvè a chanje pandan sa t ap fèt. Tanpri eseye ankò.</string>
     <string name="auth_network_server">Sèvè Mastodon ou</string>
     <string name="auth_network_handle">Non itilizatè Bluesky ou</string>
+    <string name="auth_network_finish">Antre adrès imèl ou pou fini konekte ak %1$s.</string>
+    <string name="auth_oauth_cancelled">Konekte anile</string>
+    <string name="auth_oauth_signup_disabled">Nouvo kont yo dezaktive sou sèvè sa a</string>
+    <string name="auth_oauth_email_exists">Yon kont ak imèl sa a deja egziste. Konekte dabò, epi lye %1$s nan paramèt otantifikasyon ou yo.</string>
+    <string name="auth_oauth_email_unverified">Imèl %1$s ou pa verifye</string>
+    <string name="auth_oauth_disallowed">Kont ou mande yon kle aksè pou konekte</string>
+    <string name="auth_oauth_already_linked">Kont %1$s sa deja konekte ak yon lòt itilizatè</string>
+    <string name="auth_oauth_expired">Sesyon login ekspire, tanpri eseye ankò</string>
+    <string name="auth_oauth_suspended">Kont ou sispann</string>
+    <string name="auth_oauth_unknown_provider">Founisè koneksyon sa pa disponib</string>
+    <string name="auth_oauth_failed">Koneksyon echwe, tanpri eseye ankò</string>
+    <string name="auth_oauth_provider">founisè a</string>
 </resources>

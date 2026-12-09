@@ -415,4 +415,16 @@
     <string name="error_server_changed">Ҳангоми иҷрои ин амал сервер иваз шуд. Лутфан, аз нав кӯшиш кунед.</string>
     <string name="auth_network_server">Сервери Mastodon-и шумо</string>
     <string name="auth_network_handle">Тахаллуси Bluesky-и шумо</string>
+    <string name="auth_network_finish">Барои анҷом додани воридшавӣ бо %1$s суроғаи почтаи электронии худро ворид кунед.</string>
+    <string name="auth_oauth_cancelled">Воридшавӣ бекор карда шуд</string>
+    <string name="auth_oauth_signup_disabled">Ҳисобҳои нав дар ин сервер ғайрифаъол шудаанд</string>
+    <string name="auth_oauth_email_exists">Ҳисоб бо ин почтаи электронӣ аллакай вуҷуд дорад. Аввал ворид шавед, баъд %1$s-ро аз танзимоти аутентификатсия пайваст кунед.</string>
+    <string name="auth_oauth_email_unverified">Почтаи электронии %1$s-и шумо тасдиқ нашудааст</string>
+    <string name="auth_oauth_disallowed">Ҳисоби шумо барои воридшавӣ калиди дастрасӣ талаб мекунад</string>
+    <string name="auth_oauth_already_linked">Он ҳисоби %1$s аллакай ба корбари дигар пайваст карда шудааст</string>
+    <string name="auth_oauth_expired">Ҷаласаи воридшавӣ ба охир расид, лутфан боз кӯшиш кунед</string>
+    <string name="auth_oauth_suspended">Ҳисоби шумо боздошта шудааст</string>
+    <string name="auth_oauth_unknown_provider">Он провайдери воридшавӣ дастрас нест</string>
+    <string name="auth_oauth_failed">Воридшавӣ ноком шуд, лутфан дубора кӯшиш кунед</string>
+    <string name="auth_oauth_provider">провайдер</string>
 </resources>

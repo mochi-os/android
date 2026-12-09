@@ -415,4 +415,16 @@
     <string name="error_server_changed">اس عمل کے دوران سرور تبدیل ہو گیا۔ براہ کرم دوبارہ کوشش کریں۔</string>
     <string name="auth_network_server">آپ کا Mastodon سرور</string>
     <string name="auth_network_handle">آپ کا Bluesky ہینڈل</string>
+    <string name="auth_network_finish">%1$s کے ساتھ سائن ان مکمل کرنے کے لیے اپنا ای میل ایڈریس درج کریں۔</string>
+    <string name="auth_oauth_cancelled">سائن ان منسوخ کر دیا گیا</string>
+    <string name="auth_oauth_signup_disabled">اس سرور پر نئے اکاؤنٹس غیر فعال ہیں</string>
+    <string name="auth_oauth_email_exists">اس ای میل کے ساتھ ایک اکاؤنٹ پہلے سے موجود ہے۔ پہلے سائن ان کریں، پھر اپنی تصدیق کی ترتیبات سے %1$s کو لنک کریں۔</string>
+    <string name="auth_oauth_email_unverified">آپ کا %1$s ای میل تصدیق شدہ نہیں ہے</string>
+    <string name="auth_oauth_disallowed">سائن ان کرنے کے لیے آپ کے اکاؤنٹ کو پاس کی کی ضرورت ہے</string>
+    <string name="auth_oauth_already_linked">یہ %1$s اکاؤنٹ پہلے سے کسی دوسرے صارف کے ساتھ منسلک ہے</string>
+    <string name="auth_oauth_expired">لاگ ان سیشن ختم ہو گیا، براہ کرم دوبارہ کوشش کریں</string>
+    <string name="auth_oauth_suspended">آپ کا اکاؤنٹ معطل کر دیا گیا ہے</string>
+    <string name="auth_oauth_unknown_provider">یہ سائن ان فراہم کنندہ دستیاب نہیں ہے</string>
+    <string name="auth_oauth_failed">سائن ان ناکام، براہ کرم دوبارہ کوشش کریں</string>
+    <string name="auth_oauth_provider">فراہم کنندہ</string>
 </resources>

@@ -419,4 +419,16 @@
     <string name="error_server_changed">Сервер змінився, поки це виконувалося. Спробуйте ще раз.</string>
     <string name="auth_network_server">Ваш сервер Mastodon</string>
     <string name="auth_network_handle">Ваш псевдонім Bluesky</string>
+    <string name="auth_network_finish">Введіть свою електронну адресу, щоб завершити вхід через %1$s.</string>
+    <string name="auth_oauth_cancelled">Вхід скасовано</string>
+    <string name="auth_oauth_signup_disabled">На цьому сервері створення нових облікових записів вимкнено</string>
+    <string name="auth_oauth_email_exists">Обліковий запис із цією електронною поштою вже існує. Спочатку ввійдіть, потім зв\'яжіть %1$s в налаштуваннях авторизації.</string>
+    <string name="auth_oauth_email_unverified">Ваш email %1$s не підтверджено</string>
+    <string name="auth_oauth_disallowed">Для входу в обліковий запис потрібен ключ доступу</string>
+    <string name="auth_oauth_already_linked">Цей обліковий запис %1$s вже прив\'язаний до іншого користувача</string>
+    <string name="auth_oauth_expired">Сеанс увійшов, спробуйте ще раз</string>
+    <string name="auth_oauth_suspended">Ваш обліковий запис заблоковано</string>
+    <string name="auth_oauth_unknown_provider">Цей провайдер входу недоступний</string>
+    <string name="auth_oauth_failed">Не вдалося увійти, спробуйте ще раз</string>
+    <string name="auth_oauth_provider">провайдер</string>
 </resources>

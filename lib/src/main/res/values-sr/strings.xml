@@ -417,4 +417,16 @@
     <string name="error_server_changed">Сервер је промењен док је ово било у току. Покушајте поново.</string>
     <string name="auth_network_server">Твој Mastodon сервер</string>
     <string name="auth_network_handle">Твој Bluesky надимак</string>
+    <string name="auth_network_finish">Унеси своју адресу е-поште да довршиш пријаву преко %1$s.</string>
+    <string name="auth_oauth_cancelled">Пријава отказана</string>
+    <string name="auth_oauth_signup_disabled">Нови налози су онемогућени на овом серверу</string>
+    <string name="auth_oauth_email_exists">Налог са том е-поштом већ постоји. Прво се пријавите, затим повежите %1$s из подешавања аутентификације.</string>
+    <string name="auth_oauth_email_unverified">Твоја %1$s адреса е-поште није верификована</string>
+    <string name="auth_oauth_disallowed">Твој налог захтева приступни кључ за пријаву</string>
+    <string name="auth_oauth_already_linked">Тај %1$s налог је већ повезан са другим корисником</string>
+    <string name="auth_oauth_expired">Сесија пријаве истекла, покушајте поново</string>
+    <string name="auth_oauth_suspended">Твој налог је суспендован</string>
+    <string name="auth_oauth_unknown_provider">Тај провајдер пријаве није доступан</string>
+    <string name="auth_oauth_failed">Пријава није успела, покушај поново</string>
+    <string name="auth_oauth_provider">провајдер</string>
 </resources>

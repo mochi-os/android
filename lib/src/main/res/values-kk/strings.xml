@@ -416,4 +416,16 @@
     <string name="error_server_changed">Бұл орындалып жатқанда сервер ауысты. Қайталап көріңіз.</string>
     <string name="auth_network_server">Mastodon серверіңіз</string>
     <string name="auth_network_handle">Bluesky пайдаланушы атыңыз</string>
+    <string name="auth_network_finish">%1$s арқылы кіруді аяқтау үшін электрондық пошта мекенжайыңызды енгізіңіз.</string>
+    <string name="auth_oauth_cancelled">Кіру болдырылмады</string>
+    <string name="auth_oauth_signup_disabled">Бұл серверде жаңа тіркелгілер өшірілген</string>
+    <string name="auth_oauth_email_exists">Бұл электрондық пошта мекенжайымен тіркелгі бар. Алдымен кіріңіз, содан кейін аутентификация параметрлерінен %1$s байланыстырыңыз.</string>
+    <string name="auth_oauth_email_unverified">Сіздің %1$s электрондық поштаңыз тексерілмеген</string>
+    <string name="auth_oauth_disallowed">Есептік жазбаңызға кіру үшін кіру кілті қажет</string>
+    <string name="auth_oauth_already_linked">Бұл %1$s есептік жазбасы басқа пайдаланушыға байланған</string>
+    <string name="auth_oauth_expired">Кіру сеансының мерзімі бітті, қайталап көріңіз</string>
+    <string name="auth_oauth_suspended">Есептік жазбаңыз тоқтатылды</string>
+    <string name="auth_oauth_unknown_provider">Бұл кіру провайдері қол жетімді емес</string>
+    <string name="auth_oauth_failed">Кіру сәтсіз аяқталды, қайталап көріңіз</string>
+    <string name="auth_oauth_provider">провайдер</string>
 </resources>

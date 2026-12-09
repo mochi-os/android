@@ -417,4 +417,16 @@
     <string name="error_server_changed">Serveris tika nomainīts, kamēr šī darbība notika. Lūdzu, mēģiniet vēlreiz.</string>
     <string name="auth_network_server">Jūsu Mastodon serveris</string>
     <string name="auth_network_handle">Jūsu Bluesky lietotājvārds</string>
+    <string name="auth_network_finish">Ievadiet savu e-pasta adresi, lai pabeigtu pierakstīšanos ar %1$s.</string>
+    <string name="auth_oauth_cancelled">Pierakstīšanās atcelta</string>
+    <string name="auth_oauth_signup_disabled">Jauni konti šajā serverī ir atspējoti</string>
+    <string name="auth_oauth_email_exists">Konts ar šo e-pasta adresi jau eksistē. Vispirms pierakstieties un saistiet %1$s no autentifikācijas iestatījumiem.</string>
+    <string name="auth_oauth_email_unverified">Jūsu %1$s e-pasts nav verificēts</string>
+    <string name="auth_oauth_disallowed">Jūsu kontam ir nepieciešama piekļuves atslēga, lai pierakstītos</string>
+    <string name="auth_oauth_already_linked">Šis %1$s konts jau ir saistīts ar citu lietotāju</string>
+    <string name="auth_oauth_expired">Pierakstīšanās sesija beigusies, lūdzu, mēģiniet vēlreiz</string>
+    <string name="auth_oauth_suspended">Jūsu konts ir apturēts</string>
+    <string name="auth_oauth_unknown_provider">Šis pierakstīšanās pakalpojumu sniedzējs nav pieejams</string>
+    <string name="auth_oauth_failed">Pierakstīšanās neizdevās, mēģiniet vēlreiz</string>
+    <string name="auth_oauth_provider">pakalpojuma sniedzējs</string>
 </resources>

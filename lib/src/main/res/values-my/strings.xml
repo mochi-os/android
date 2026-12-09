@@ -414,4 +414,16 @@
     <string name="error_server_changed">ဤလုပ်ဆောင်ချက် လုပ်ဆောင်နေစဉ် ဆာဗာ ပြောင်းသွားပါသည်။ ကျေးဇူးပြု၍ ထပ်စမ်းကြည့်ပါ။</string>
     <string name="auth_network_server">သင်၏ Mastodon ဆာဗာ</string>
     <string name="auth_network_handle">သင်၏ Bluesky သုံးစွဲသူအမည်</string>
+    <string name="auth_network_finish">%1$s ဖြင့် ဝင်ရောက်ခြင်းကို အပြီးသတ်ရန် သင်၏ အီးမေးလ်လိပ်စာကို ထည့်ပါ။</string>
+    <string name="auth_oauth_cancelled">ဝင်ရောက်ခြင်း ရပ်ဆိုင်းပြီး</string>
+    <string name="auth_oauth_signup_disabled">ဤဆာဗာတွင် အကောင့်အသစ်များ ပိတ်ထားသည်</string>
+    <string name="auth_oauth_email_exists">ထို အီးမေးလ် ဖြင့် အကောင့်တစ်ခု ရှိပြီးဖြစ်သည်။ အရင် အကောင့်ဝင်ပြီး အထောက်အထားစိစစ်ခြင်း ဆက်တင်များမှ %1$s ကို ချိတ်ဆက်ပါ။</string>
+    <string name="auth_oauth_email_unverified">သင်၏ %1$s အီးမေးလ်ကို အတည်ပြုမထားပါ</string>
+    <string name="auth_oauth_disallowed">သင့်အကောင့်သည် ဝင်ရောက်ရန် ဝင်ရောက်ခွင့်သော့ လိုအပ်သည်</string>
+    <string name="auth_oauth_already_linked">ထို %1$s အကောင့်ကို အခြားသုံးစွဲသူနှင့် ချိတ်ဆက်ထားပြီးဖြစ်သည်</string>
+    <string name="auth_oauth_expired">ဝင်ရောက်မှု စက်ရှင် သက်တမ်းကုန်ပြီ၊ ထပ်ကြိုးစားပါ</string>
+    <string name="auth_oauth_suspended">သင့်အကောင့်ကို ဆိုင်းငံ့ထားသည်</string>
+    <string name="auth_oauth_unknown_provider">ထို ဝင်ရောက်ရေး ဝန်ဆောင်မှု မရရှိနိုင်ပါ</string>
+    <string name="auth_oauth_failed">ဝင်ရောက်ခြင်း မအောင်မြင်ပါ၊ ထပ်ကြိုးစားပါ</string>
+    <string name="auth_oauth_provider">ဝန်ဆောင်မှုပေးသူ</string>
 </resources>

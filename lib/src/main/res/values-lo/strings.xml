@@ -414,4 +414,16 @@
     <string name="error_server_changed">ເຊີບເວີຖືກປ່ຽນໃນຂະນະທີ່ກຳລັງດຳເນີນການນີ້. ກະລຸນາລອງອີກຄັ້ງ.</string>
     <string name="auth_network_server">ເຊີບເວີ Mastodon ຂອງທ່ານ</string>
     <string name="auth_network_handle">ຊື່ຜູ້ໃຊ້ Bluesky ຂອງທ່ານ</string>
+    <string name="auth_network_finish">ປ້ອນທີ່ຢູ່ອີເມວຂອງທ່ານເພື່ອເຂົ້າສູ່ລະບົບດ້ວຍ %1$s ໃຫ້ສຳເລັດ.</string>
+    <string name="auth_oauth_cancelled">ການເຂົ້າສູ່ລະບົບຖືກຍົກເລີກ</string>
+    <string name="auth_oauth_signup_disabled">ບັນຊີໃໝ່ຖືກປິດໃນເຊີບເວີນີ້</string>
+    <string name="auth_oauth_email_exists">ບັນຊີດ້ວຍອີເມວນັ້ນມີຢູ່ແລ້ວ. ເຂົ້າສູ່ລະບົບກ່ອນ, ຈາກນັ້ນເຊື່ອມຕໍ່ %1$s ຈາກການຕັ້ງຄ່າການພິສູດຢືນຢັນຂອງທ່ານ.</string>
+    <string name="auth_oauth_email_unverified">ອີເມວ %1$s ຂອງທ່ານຍັງບໍ່ໄດ້ຢືນຢັນ</string>
+    <string name="auth_oauth_disallowed">ບັນຊີຂອງທ່ານຕ້ອງການກະແຈຜ່ານເພື່ອເຂົ້າສູ່ລະບົບ</string>
+    <string name="auth_oauth_already_linked">ບັນຊີ %1$s ນັ້ນຖືກເຊື່ອມໂຍງກັບຜູ້ໃຊ້ອື່ນແລ້ວ</string>
+    <string name="auth_oauth_expired">ເຊດຊັນເຂົ້າສູ່ລະບົບໝົດອາຍຸ, ກະລຸນາລອງໃໝ່</string>
+    <string name="auth_oauth_suspended">ບັນຊີຂອງທ່ານຖືກໂຈະແລ້ວ</string>
+    <string name="auth_oauth_unknown_provider">ຜູ້ໃຫ້ບໍລິການເຂົ້າສູ່ລະບົບນັ້ນບໍ່ມີໃຫ້ບໍລິການ</string>
+    <string name="auth_oauth_failed">ການເຂົ້າສູ່ລະບົບລົ້ມເຫຼວ, ກະລຸນາລອງອີກຄັ້ງ</string>
+    <string name="auth_oauth_provider">ຜູ້ໃຫ້ບໍລິການ</string>
 </resources>

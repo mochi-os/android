@@ -415,4 +415,16 @@
     <string name="error_server_changed">Dema ku ev di pêvajoyê de bû, server hate guhertin. Ji kerema xwe dîsa biceribîne.</string>
     <string name="auth_network_server">Servera te ya Mastodon</string>
     <string name="auth_network_handle">Navê bikarhêner ê te yê Bluesky</string>
+    <string name="auth_network_finish">Ji bo ku têketina bi %1$s temam bikî, navnîşana e-nameya xwe binivîse.</string>
+    <string name="auth_oauth_cancelled">Têketin betal bû</string>
+    <string name="auth_oauth_signup_disabled">Hesabên nû li ser vê serverê neçalak in</string>
+    <string name="auth_oauth_email_exists">Hesabek bi wê e-nameyê jixwe heye. Pêşî têkeve, paşê %1$s ji mîhengên xwe yên Auth ve girêbide.</string>
+    <string name="auth_oauth_email_unverified">E-nameya te ya %1$s nehatiye verifîkirin</string>
+    <string name="auth_oauth_disallowed">Hesabê te ji bo têketinê pêwîstiya passkey-yê heye</string>
+    <string name="auth_oauth_already_linked">Hesabê %1$s jixwe bi bikarhênerekî din ve girêdayî ye</string>
+    <string name="auth_oauth_expired">Danîştina têketinê derbas bû, ji kerema xwe dîsa biceribîne</string>
+    <string name="auth_oauth_suspended">Hesabê te hat sekinandin</string>
+    <string name="auth_oauth_unknown_provider">Ew pêşkêşvanê têketinê ne berdest e</string>
+    <string name="auth_oauth_failed">Têketin têk çû, ji kerema xwe dîsa biceribîne</string>
+    <string name="auth_oauth_provider">pêşkêşvan</string>
 </resources>

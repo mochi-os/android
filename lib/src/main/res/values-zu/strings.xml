@@ -415,4 +415,16 @@
     <string name="error_server_changed">Iseva ishintshile ngesikhathi lokhu kuqhubeka. Sicela uzame futhi.</string>
     <string name="auth_network_server">Iseva yakho ye-Mastodon</string>
     <string name="auth_network_handle">Isidlaliso sakho se-Bluesky</string>
+    <string name="auth_network_finish">Faka ikheli lakho le-imeyili ukuze uqedele ukungena nge-%1$s.</string>
+    <string name="auth_oauth_cancelled">Ukungena kuhoxisiwe</string>
+    <string name="auth_oauth_signup_disabled">Ama-akhawunti amasha avalwa kule seva</string>
+    <string name="auth_oauth_email_exists">I-akhawunti ene-imeyili leyo isikhona. Ngena kuqala, bese uxhumanisa i-%1$s kusukela kuzilungiselelo zakho ze-auth.</string>
+    <string name="auth_oauth_email_unverified">I-imeyili yakho ye-%1$s ayiqinisekiswanga</string>
+    <string name="auth_oauth_disallowed">I-akhawunti yakho idinga ukhiye wokungena ukuze ungene</string>
+    <string name="auth_oauth_already_linked">Lelo akhawunti ye-%1$s isixhumaniswe nomunye umsebenzisi</string>
+    <string name="auth_oauth_expired">Iseshini yokungena iphelelwe, sicela uzame futhi</string>
+    <string name="auth_oauth_suspended">I-akhawunti yakho imisiwe</string>
+    <string name="auth_oauth_unknown_provider">Lowo mhlinzeki wokungena akatholakali</string>
+    <string name="auth_oauth_failed">Ukungena kuhlulekile, sicela uzame futhi</string>
+    <string name="auth_oauth_provider">umhlinzeki</string>
 </resources>

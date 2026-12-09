@@ -133,4 +133,16 @@
     <string name="error_server_changed">O servidor mudou enquanto isso estava em andamento. Tente novamente.</string>
     <string name="auth_network_server">Seu servidor Mastodon</string>
     <string name="auth_network_handle">Seu identificador do Bluesky</string>
+    <string name="auth_network_finish">Digite seu endereço de e-mail para concluir o login com %1$s.</string>
+    <string name="auth_oauth_cancelled">Login cancelado</string>
+    <string name="auth_oauth_signup_disabled">Novas contas estão desabilitadas neste servidor</string>
+    <string name="auth_oauth_email_exists">Já existe uma conta com esse e-mail. Faça login primeiro e depois vincule %1$s nas configurações de autenticação.</string>
+    <string name="auth_oauth_email_unverified">Seu e-mail %1$s não está verificado</string>
+    <string name="auth_oauth_disallowed">Sua conta requer uma chave de acesso para fazer login</string>
+    <string name="auth_oauth_already_linked">Essa conta %1$s já está vinculada a outro usuário</string>
+    <string name="auth_oauth_expired">A sessão de login expirou, tente novamente</string>
+    <string name="auth_oauth_suspended">Sua conta foi suspensa</string>
+    <string name="auth_oauth_unknown_provider">Esse provedor de login não está disponível</string>
+    <string name="auth_oauth_failed">O login falhou, tente novamente</string>
+    <string name="auth_oauth_provider">o provedor</string>
 </resources>

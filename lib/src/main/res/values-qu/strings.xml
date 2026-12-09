@@ -415,4 +415,16 @@
     <string name="error_server_changed">Kayqa ruwakuchkaptin servidorqa hukchasqa karqan. Kutimanta ruway.</string>
     <string name="auth_network_server">Mastodon servidorniyki</string>
     <string name="auth_network_handle">Bluesky identificadorniyki</string>
+    <string name="auth_network_finish">Email direccionniykita qillqay, %1$s-wan yaykuyta tukunaykipaq.</string>
+    <string name="auth_oauth_cancelled">Yaykuy chinkachisqa</string>
+    <string name="auth_oauth_signup_disabled">Kay servidorpi musuq cuentakuna desactivasqa kachkan</string>
+    <string name="auth_oauth_email_exists">Chay email-niyuq cuenta ñam kanña. Ñawpaqta yaykuy, chaymanta %1$s-ta autenticación wakichiykunaykipi t\'inkiy.</string>
+    <string name="auth_oauth_email_unverified">%1$s emailniyki mana takyachisqachu</string>
+    <string name="auth_oauth_disallowed">Cuentaykiqa yaykunapaq yaykuna llaveta necesitan</string>
+    <string name="auth_oauth_already_linked">Chay %1$s cuentaqa huk apaykachaqman t\'inkisqaña</string>
+    <string name="auth_oauth_expired">Yaykuy sesión tukukurqun, kutimanta ruway</string>
+    <string name="auth_oauth_suspended">Cuentaykiqa sayachisqa</string>
+    <string name="auth_oauth_unknown_provider">Chay yaykuy proveedorqa mana kanchu</string>
+    <string name="auth_oauth_failed">Yaykuy mana atikurqanchu, ama hina kaspa kutimanta ruway</string>
+    <string name="auth_oauth_provider">proveedor</string>
 </resources>

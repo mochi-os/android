@@ -415,4 +415,16 @@
     <string name="error_server_changed">Seva ilibadilika wakati hili likiendelea. Tafadhali jaribu tena.</string>
     <string name="auth_network_server">Seva yako ya Mastodon</string>
     <string name="auth_network_handle">Jina lako la utani la Bluesky</string>
+    <string name="auth_network_finish">Weka anwani yako ya barua pepe ili kukamilisha kuingia kwa %1$s.</string>
+    <string name="auth_oauth_cancelled">Kuingia kumeghairiwa</string>
+    <string name="auth_oauth_signup_disabled">Akaunti mpya zimezimwa kwenye seva hii</string>
+    <string name="auth_oauth_email_exists">Akaunti yenye barua pepe hiyo tayari ipo. Ingia kwanza, kisha unganisha %1$s kutoka mipangilio ya auth.</string>
+    <string name="auth_oauth_email_unverified">Barua pepe yako ya %1$s haijahakikiwa</string>
+    <string name="auth_oauth_disallowed">Akaunti yako inahitaji pasiki ili kuingia</string>
+    <string name="auth_oauth_already_linked">Akaunti hiyo ya %1$s tayari imeunganishwa na mtumiaji mwingine</string>
+    <string name="auth_oauth_expired">Kipindi cha kuingia kimeisha, tafadhali jaribu tena</string>
+    <string name="auth_oauth_suspended">Akaunti yako imesimamishwa</string>
+    <string name="auth_oauth_unknown_provider">Mtoa huduma huyo wa kuingia hapatikani</string>
+    <string name="auth_oauth_failed">Kuingia kumeshindikana, tafadhali jaribu tena</string>
+    <string name="auth_oauth_provider">mtoa huduma</string>
 </resources>

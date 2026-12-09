@@ -414,4 +414,16 @@
     <string name="error_server_changed">Server diganti nalika iki lagi mlaku. Coba maneh.</string>
     <string name="auth_network_server">Server Mastodon sampéyan</string>
     <string name="auth_network_handle">Jeneng panganggo Bluesky sampéyan</string>
+    <string name="auth_network_finish">Lebokaké alamat email sampéyan kanggo ngrampungaké mlebu nganggo %1$s.</string>
+    <string name="auth_oauth_cancelled">Mlebu dibatalaké</string>
+    <string name="auth_oauth_signup_disabled">Akun anyar dipateni ing server iki</string>
+    <string name="auth_oauth_email_exists">Akun karo email iku wis ana. Mlebu dhisik, banjur sambungaké %1$s saka setèlan auth sampéyan.</string>
+    <string name="auth_oauth_email_unverified">Email %1$s-mu durung diverifikasi</string>
+    <string name="auth_oauth_disallowed">Akunmu butuh passkey kanggo mlebu</string>
+    <string name="auth_oauth_already_linked">Akun %1$s kuwi wis ditautaké menyang panganggo liya</string>
+    <string name="auth_oauth_expired">Sesi login wis kadaluwarsa, coba manèh</string>
+    <string name="auth_oauth_suspended">Akunmu wis disetop</string>
+    <string name="auth_oauth_unknown_provider">Panyedhiya mlebu kuwi ora kasedhiya</string>
+    <string name="auth_oauth_failed">Mlebu gagal, coba manèh</string>
+    <string name="auth_oauth_provider">panyedhiya</string>
 </resources>

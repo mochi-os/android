@@ -415,4 +415,16 @@
     <string name="error_server_changed">මෙය සිදු වෙමින් පවතින අතරතුර සේවාදායකය වෙනස් විය. නැවත උත්සාහ කරන්න.</string>
     <string name="auth_network_server">ඔබගේ Mastodon සේවාදායකය</string>
     <string name="auth_network_handle">ඔබගේ Bluesky අන්වර්ථ නාමය</string>
+    <string name="auth_network_finish">%1$s සමඟ පුරනය වීම අවසන් කිරීමට ඔබගේ ඊමේල් ලිපිනය ඇතුළු කරන්න.</string>
+    <string name="auth_oauth_cancelled">පිවිසුම අවලංගු කරන ලදී</string>
+    <string name="auth_oauth_signup_disabled">මෙම සේවාදායකයේ නව ගිණුම් අක්‍රිය කර ඇත</string>
+    <string name="auth_oauth_email_exists">එම ඊමේල් සහිත ගිණුමක් දැනටමත් පවතී. පළමුව පුරනය වන්න, ඉන්පසු ඔබේ සත්‍යාපන සැකසුම් වලින් %1$s සම්බන්ධ කරන්න.</string>
+    <string name="auth_oauth_email_unverified">ඔබේ %1$s ඊමේල් සත්‍යාපනය කර නැත</string>
+    <string name="auth_oauth_disallowed">පිවිසීමට ඔබේ ගිණුමට මුරයතුරක් අවශ්‍ය වේ</string>
+    <string name="auth_oauth_already_linked">එම %1$s ගිණුම දැනටමත් වෙනත් පරිශීලකයෙකු සමඟ සම්බන්ධ කර ඇත</string>
+    <string name="auth_oauth_expired">පිවිසුම් සැසිය කල් ඉකුත් වී ඇත, කරුණාකර නැවත උත්සාහ කරන්න</string>
+    <string name="auth_oauth_suspended">ඔබේ ගිණුම අත්හිටුවා ඇත</string>
+    <string name="auth_oauth_unknown_provider">එම පිවිසුම් සැපයුම්කරු නොමැත</string>
+    <string name="auth_oauth_failed">පිවිසුම අසාර්ථකයි, කරුණාකර නැවත උත්සාහ කරන්න</string>
+    <string name="auth_oauth_provider">සැපයුම්කරු</string>
 </resources>
