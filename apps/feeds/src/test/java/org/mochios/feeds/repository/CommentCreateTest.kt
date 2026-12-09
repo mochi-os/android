@@ -10,6 +10,7 @@ import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -64,5 +65,30 @@ class CommentCreateTest {
         )
         val id = repository.createComment(feedId = "f1", postId = "p1", body = "Hello", files = emptyList())
         assertEquals("THE POINT: the new comment's id, as the server sends it", "c9", id)
+    }
+
+    // A create carries the id it is made under, so a resend after a lost
+    // answer finds what the first made (Resend).
+    @Test
+    fun `a comment is sent under the id it is given`() = runBlocking {
+        server.enqueue(MockResponse().setBody("""{"data": {"id": "c9", "post": "p1"}}"""))
+        repository.createComment(feedId = "f1", postId = "p1", body = "Hello", files = emptyList(), id = "a".repeat(32))
+        val sent = server.takeRequest().body.readUtf8()
+        assertTrue("THE POINT: the id goes with the comment", sent.contains("name=\"id\"") && sent.contains("a".repeat(32)))
+    }
+
+    @Test
+    fun `a post is sent under the id it is given`() = runBlocking {
+        server.enqueue(MockResponse().setBody("""{"data": {"id": "p9", "unsent": []}}"""))
+        repository.createPostFromUris(feedId = "f1", body = "Hello", uris = emptyList(), id = "b".repeat(32))
+        val sent = server.takeRequest().body.readUtf8()
+        assertTrue("THE POINT: the id goes with the post", sent.contains("name=\"id\"") && sent.contains("b".repeat(32)))
+    }
+
+    @Test
+    fun `a create given no id sends none`() = runBlocking {
+        server.enqueue(MockResponse().setBody("""{"data": {"id": "c9", "post": "p1"}}"""))
+        repository.createComment(feedId = "f1", postId = "p1", body = "Hello", files = emptyList())
+        assertTrue(!server.takeRequest().body.readUtf8().contains("name=\"id\""))
     }
 }

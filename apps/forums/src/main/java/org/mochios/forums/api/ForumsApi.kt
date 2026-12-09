@@ -398,6 +398,9 @@ interface ForumsApi {
         @Part("url") url: RequestBody? = null,
         @Part("sensitive") sensitive: RequestBody? = null,
         @Part("language") language: RequestBody? = null,
+        // The id the post is made under (Resend): sent again with the same
+        // content, the server answers with the post the first send made.
+        @Part("id") id: RequestBody? = null,
     ): Response<ApiResponse<CreatePostResponse>>
 
     @GET("{forumId}/-/{postId}")
@@ -517,7 +520,9 @@ interface ForumsApi {
         @Part("parent") parent: RequestBody?,
         // Anchors a top-level comment to one of the post's own attachments.
         @Part("attachment") attachment: RequestBody?,
-        @Part files: List<MultipartBody.Part>
+        @Part files: List<MultipartBody.Part>,
+        // The id the comment is made under (Resend), as for a post.
+        @Part("id") id: RequestBody? = null,
     ): Response<ApiResponse<CreateCommentResponse>>
 
     @POST("{forumId}/-/{postId}/{commentId}/vote/{vote}")

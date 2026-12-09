@@ -10,6 +10,7 @@ import androidx.annotation.StringRes
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.google.gson.Gson
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
@@ -27,6 +28,7 @@ import org.mochios.android.auth.SessionManager
 import org.mochios.android.files.Upload
 import org.mochios.android.files.UploadTracker
 import org.mochios.android.util.REFRESH_DEBOUNCE
+import org.mochios.android.util.Resend
 import org.mochios.android.util.UndoChain
 import org.mochios.android.model.WebSocketEvent
 import org.mochios.android.websocket.MochiWebSocket
@@ -113,6 +115,10 @@ class PostViewModel @Inject constructor(
     val errors: SharedFlow<MochiError> = _errors.asSharedFlow()
 
     private val commentTracker = UploadTracker()
+
+    // A comment whose answer was lost was most likely made: the same comment
+    // sent again goes under the same id, and the server answers with it.
+    private val resend = Resend()
 
     /** The files of the comment being sent, for the composer. */
     val commentUpload: StateFlow<Upload?> = commentTracker.state
@@ -378,6 +384,7 @@ class PostViewModel @Inject constructor(
             try {
                 val parent = _uiState.value.replyTo?.id
                 val uris = _commentAttachments.value
+                val sent = Gson().toJson(listOf(forumId, postId, parent, trimmed, uris.map { it.toString() }, anchor))
                 commentTracker.track(uris) {
                     repository.createCommentFromUris(
                         forumId = forumId,
@@ -387,7 +394,11 @@ class PostViewModel @Inject constructor(
                         uris = uris,
                         attachment = anchor,
                         tracker = commentTracker,
+                        // Shown already, the comment the id names was made:
+                        // the same comment sent again is a new one.
+                        id = resend.id(sent) { held -> findComment(_uiState.value.comments, held) != null },
                     )
+                    resend.done(sent)
                     _commentAttachments.value = emptyList()
                     _uiState.value = _uiState.value.copy(replyTo = null)
                     onSent()

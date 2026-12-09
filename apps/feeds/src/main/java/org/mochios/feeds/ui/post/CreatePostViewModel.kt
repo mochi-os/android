@@ -10,6 +10,7 @@ import android.net.Uri
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.google.gson.Gson
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
@@ -25,6 +26,7 @@ import org.mochios.android.files.UploadTracker
 import org.mochios.android.model.Attachment
 import org.mochios.android.model.PlaceData
 import org.mochios.android.util.NaturalCompare
+import org.mochios.android.util.Resend
 import org.mochios.feeds.R
 import org.mochios.android.i18n.LanguageStore
 import org.mochios.feeds.model.Feed
@@ -144,6 +146,10 @@ class CreatePostViewModel @Inject constructor(
     val isPosting: StateFlow<Boolean> = _isPosting.asStateFlow()
 
     private val tracker = UploadTracker()
+
+    // A post whose answer was lost was most likely made: the same post sent
+    // again goes under the same id, and the server answers with it.
+    private val resend = Resend()
 
     /** The new files of the post being sent, while they go. */
     val upload: StateFlow<Upload?> = tracker.state
@@ -484,27 +490,38 @@ class CreatePostViewModel @Inject constructor(
                     }
                 } else {
                     val uris = _attachments.value
+                    val captions = uris.map { _newCaptions.value[it] ?: "" }
+                    val poll = _poll.value?.let { draft ->
+                        PollInput(
+                            options = draft.options.map { it.trim() },
+                            multiple = draft.multiple,
+                            duration = draft.duration,
+                        )
+                    }
+                    val sent = Gson().toJson(
+                        listOf(
+                            feedId, bodyText, uris.map { it.toString() }, captions,
+                            _checkin.value, _travellingOrigin.value, _travellingDestination.value,
+                            _accounts.value, features, poll,
+                        ),
+                    )
                     _unsent.value = tracker.track(uris) {
                         repository.createPostFromUris(
                             feedId = feedId,
                             body = bodyText,
                             uris = uris,
-                            captions = uris.map { _newCaptions.value[it] ?: "" },
+                            captions = captions,
                             checkin = _checkin.value,
                             travellingOrigin = _travellingOrigin.value,
                             travellingDestination = _travellingDestination.value,
                             tracker = tracker,
                             accounts = _accounts.value,
                             features = features,
-                            poll = _poll.value?.let { draft ->
-                                PollInput(
-                                    options = draft.options.map { it.trim() },
-                                    multiple = draft.multiple,
-                                    duration = draft.duration,
-                                )
-                            },
+                            poll = poll,
+                            id = resend.id(sent),
                         )
                     }
+                    resend.done(sent)
                 }
                 _postSuccess.value = true
             } catch (e: Exception) {

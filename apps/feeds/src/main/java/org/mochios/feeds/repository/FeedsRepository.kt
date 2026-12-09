@@ -637,10 +637,16 @@ class FeedsRepository @Inject constructor(
         accounts: List<String>? = null,
         features: PostFeatures? = null,
         poll: PollInput? = null,
+        // The id the post is made under (Resend): sent again with the same
+        // content, the server answers with the post the first send made.
+        id: String? = null,
     ): List<String> {
         val files = fileStore.cacheFiles(uris)
         try {
             val multipartBody = buildPostBody(feedId, body, checkin, travellingOrigin, travellingDestination)
+            if (id != null) {
+                multipartBody.addFormDataPart("id", id)
+            }
             for (file in files) {
                 multipartBody.addPart(fileStore.filePart("files", file, tracker = tracker))
             }
@@ -845,6 +851,8 @@ class FeedsRepository @Inject constructor(
         files: List<Uri>,
         attachment: String? = null,
         tracker: UploadTracker? = null,
+        // The id the comment is made under (Resend), as for a post.
+        id: String? = null,
     ): String {
         val cachedFiles = fileStore.cacheFiles(files)
         return try {
@@ -853,6 +861,9 @@ class FeedsRepository @Inject constructor(
                 .addFormDataPart("feed", feedId)
                 .addFormDataPart("post", postId)
                 .addFormDataPart("body", body)
+            if (id != null) {
+                builder.addFormDataPart("id", id)
+            }
             if (parent != null) {
                 builder.addFormDataPart("parent", parent)
             } else if (!attachment.isNullOrEmpty()) {

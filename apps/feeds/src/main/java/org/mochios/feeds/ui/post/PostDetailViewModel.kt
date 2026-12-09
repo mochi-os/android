@@ -9,6 +9,7 @@ import android.net.Uri
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.google.gson.Gson
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
@@ -25,9 +26,11 @@ import org.mochios.android.files.UploadTracker
 import org.mochios.android.ui.components.quote
 import org.mochios.android.ui.components.quoteInto
 import org.mochios.android.util.REFRESH_DEBOUNCE
+import org.mochios.android.util.Resend
 import org.mochios.android.util.UndoChain
 import org.mochios.android.websocket.MochiWebSocket
 import org.mochios.android.websocket.REOPEN
+import org.mochios.android.model.Comment
 import org.mochios.android.model.WebSocketEvent
 import org.mochios.feeds.R
 import org.mochios.feeds.model.Permissions
@@ -104,6 +107,10 @@ class PostDetailViewModel @Inject constructor(
     val isSendingComment: StateFlow<Boolean> = _isSendingComment.asStateFlow()
 
     private val commentTracker = UploadTracker()
+
+    // A comment whose answer was lost was most likely made: the same comment
+    // sent again goes under the same id, and the server answers with it.
+    private val resend = Resend()
 
     /** The files of the comment being sent, for the composer. */
     val commentUpload: StateFlow<Upload?> = commentTracker.state
@@ -296,16 +303,22 @@ class PostDetailViewModel @Inject constructor(
             _actionError.value = null
             try {
                 val files = _commentAttachments.value
+                val parent = _replyingTo.value
+                val sent = Gson().toJson(listOf(feedId, postId, parent, body, files.map { it.toString() }, anchor))
                 commentTracker.track(files) {
                     repository.createComment(
                         feedId = feedId,
                         postId = postId,
                         body = body,
-                        parent = _replyingTo.value,
+                        parent = parent,
                         files = files,
                         attachment = anchor,
                         tracker = commentTracker,
+                        // Shown already, the comment the id names was made:
+                        // the same comment sent again is a new one.
+                        id = resend.id(sent) { held -> shows(_post.value?.comments.orEmpty(), held) },
                     )
+                    resend.done(sent)
                     _commentText.value = ""
                     replyQuote = ""
                     _commentAttachments.value = emptyList()
@@ -641,3 +654,7 @@ private val FRAMES = setOf(
     "react/post", "react/comment", "post/edit",
     "tag/add", "tag/remove",
 )
+
+/** Whether a comment, or a reply at any depth, has [id]. */
+private fun shows(comments: List<Comment>, id: String): Boolean =
+    comments.any { it.id == id || shows(it.children, id) }

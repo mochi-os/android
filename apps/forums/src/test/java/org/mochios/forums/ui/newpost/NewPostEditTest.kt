@@ -61,6 +61,9 @@ class NewPostEditTest {
     /** Whether the server refuses to read the post. */
     @Volatile private var down = false
 
+    /** How many new posts the server fails before taking one. */
+    @Volatile private var lost = 0
+
     /** Each request's path and body. */
     private val requests = ConcurrentLinkedQueue<Pair<String, String>>()
 
@@ -85,6 +88,13 @@ class NewPostEditTest {
                             )
                         }
                     "/forums/f1/-/p1/edit" -> ok("{}")
+                    "/forums/-/post/create" ->
+                        if (lost > 0) {
+                            lost -= 1
+                            MockResponse().setResponseCode(502).setBody("""{"error": "Lost"}""")
+                        } else {
+                            ok("""{"id": "p2", "forum": "f1"}""")
+                        }
                     "/forums/f1/-/members/search" ->
                         MockResponse().setResponseCode(403).setBody("""{"error": "Not allowed"}""")
                     else -> MockResponse().setResponseCode(404)
@@ -140,6 +150,40 @@ class NewPostEditTest {
         Regex("name=\"$name\"\\r\\n(?:[^\\r\\n]+\\r\\n)*\\r\\n([^\\r]*)\\r\\n").find(body)?.groupValues?.get(1)
 
     private fun edit() = NewPostViewModel(SavedStateHandle(mapOf("forumId" to "f1", "postId" to "p1")), repository)
+
+    // A post whose answer was lost was most likely made: sent again, it goes
+    // under the same id, so the server answers with it, not a second.
+    @Test
+    fun `a new post sent again after a failed send goes under the same id`() {
+        lost = 1
+        val model = NewPostViewModel(SavedStateHandle(mapOf("forumId" to "f1")), repository)
+        model.setTitle("A title")
+        model.setBody("A body")
+        model.submit()
+        until { model.uiState.value.error != null }
+        settle()
+        model.submit()
+        until { model.uiState.value.postSuccess }
+        val ids = requests.filter { it.first == "/forums/-/post/create" }.map { part(it.second, "id") }
+        assertEquals("two sends", 2, ids.size)
+        assertTrue("an id went with the post", ids[0].orEmpty().matches(Regex("^[0-9a-f]{32}$")))
+        assertEquals("THE POINT: the resend carries the first send's id", ids[0], ids[1])
+    }
+
+    @Test
+    fun `a new post sent again once the first is taken goes under a new id`() {
+        val model = NewPostViewModel(SavedStateHandle(mapOf("forumId" to "f1")), repository)
+        model.setTitle("A title")
+        model.setBody("A body")
+        model.submit()
+        until { model.uiState.value.postSuccess }
+        settle()
+        model.submit()
+        until { requests.count { it.first == "/forums/-/post/create" } == 2 }
+        settle()
+        val ids = requests.filter { it.first == "/forums/-/post/create" }.map { part(it.second, "id") }
+        assertTrue("THE POINT: the second is a post of its own", ids[0] != ids[1])
+    }
 
     @Test
     fun `an edit whose post failed to come sends nothing`() {

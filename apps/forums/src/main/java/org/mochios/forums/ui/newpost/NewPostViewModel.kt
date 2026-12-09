@@ -9,6 +9,7 @@ import android.net.Uri
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.google.gson.Gson
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -21,6 +22,7 @@ import org.mochios.android.files.Upload
 import org.mochios.android.files.UploadTracker
 import org.mochios.android.model.Attachment
 import org.mochios.android.ui.components.MentionSuggestion
+import org.mochios.android.util.Resend
 import org.mochios.forums.R
 import org.mochios.forums.model.Destination
 import org.mochios.forums.model.Post
@@ -79,6 +81,10 @@ class NewPostViewModel @Inject constructor(
     val uiState: StateFlow<NewPostUiState> = _uiState.asStateFlow()
 
     private val tracker = UploadTracker()
+
+    // A post whose answer was lost was most likely made: the same post sent
+    // again goes under the same id, and the server answers with it.
+    private val resend = Resend()
 
     /** The new files of the post being sent, while they go. */
     val upload: StateFlow<Upload?> = tracker.state
@@ -316,17 +322,21 @@ class NewPostViewModel @Inject constructor(
                     )
                 } else {
                     val uris = _attachments.value
+                    val captions = uris.map { _newCaptions.value[it] ?: "" }
+                    val sent = Gson().toJson(listOf(forumId, title, body, uris.map { it.toString() }, captions, marks))
                     val r = tracker.track(uris) {
                         repository.createPostFromUris(
                             forumId = forumId,
                             title = title,
                             body = body,
                             uris = uris,
-                            captions = uris.map { _newCaptions.value[it] ?: "" },
+                            captions = captions,
                             tracker = tracker,
                             marks = marks,
+                            id = resend.id(sent),
                         )
                     }
+                    resend.done(sent)
                     _uiState.value = _uiState.value.copy(
                         isPosting = false,
                         postSuccess = true,

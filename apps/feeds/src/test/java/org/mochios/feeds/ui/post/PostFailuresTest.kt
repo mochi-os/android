@@ -20,6 +20,7 @@ import okhttp3.mockwebserver.RecordedRequest
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -66,6 +67,21 @@ class PostFailuresTest {
     /** When the server holds the post pinned; 0 for not. */
     @Volatile private var pinned = 0L
 
+    /** The id of a comment the server shows on the post, if any. */
+    @Volatile private var shown: String? = null
+
+    /** How many comment sends the server fails before taking one. */
+    private val commentFailures = AtomicInteger()
+
+    /** How many post sends the server fails before taking one. */
+    private val postFailures = AtomicInteger()
+
+    /** The id each post send carried, in order. */
+    private val postIds = java.util.concurrent.ConcurrentLinkedQueue<String>()
+
+    /** The id each comment send carried, in order. */
+    private val commentIds = java.util.concurrent.ConcurrentLinkedQueue<String>()
+
     /** How many times each path was asked for. */
     private val counts = ConcurrentHashMap<String, AtomicInteger>()
 
@@ -80,11 +96,34 @@ class PostFailuresTest {
                 val path = request.path.orEmpty().substringBefore("?")
                 counts.getOrPut(path) { AtomicInteger() }.incrementAndGet()
                 return when (path) {
-                    "/feeds/f1/-/p1" -> ok("""{"posts": [{"id": "p1", "feed": "f1", "pinned": $pinned}], "permissions": {}}""")
+                    "/feeds/f1/-/p1" -> {
+                        val comments = shown?.let { """[{"id": "$it", "body": "Hello"}]""" } ?: "[]"
+                        ok("""{"posts": [{"id": "p1", "feed": "f1", "pinned": $pinned, "comments": $comments}], "permissions": {}}""")
+                    }
                     "/feeds/f1/-/p1/pin" -> {
                         gate.await(5, TimeUnit.SECONDS)
                         pinned = 1_700_000_000L
                         ok("""{"post": "p1", "pinned": $pinned}""")
+                    }
+                    "/feeds/f1/-/p1/comment/create" -> {
+                        val sent = request.body.readUtf8()
+                        // The id part's own value: the line after its headers.
+                        val part = Regex("name=\"id\"[^\\r\\n]*\\r\\n(?:[^\\r\\n]+\\r\\n)*\\r\\n([^\\r\\n]*)")
+                        commentIds.add(part.find(sent)?.groupValues?.get(1).orEmpty())
+                        if (commentFailures.getAndDecrement() > 0) {
+                            MockResponse().setResponseCode(502).setBody("""{"error": "Lost"}""")
+                        } else {
+                            ok("""{"id": "c1", "post": "p1"}""")
+                        }
+                    }
+                    "/feeds/f1/-/post/create" -> {
+                        val part = Regex("name=\"id\"[^\\r\\n]*\\r\\n(?:[^\\r\\n]+\\r\\n)*\\r\\n([^\\r\\n]*)")
+                        postIds.add(part.find(request.body.readUtf8())?.groupValues?.get(1).orEmpty())
+                        if (postFailures.getAndDecrement() > 0) {
+                            MockResponse().setResponseCode(502).setBody("""{"error": "Lost"}""")
+                        } else {
+                            ok("""{"id": "p2"}""")
+                        }
                     }
                     "/feeds/f1/-/members/search" ->
                         MockResponse().setResponseCode(403).setBody("""{"error": "Not allowed"}""")
@@ -206,11 +245,113 @@ class PostFailuresTest {
         assertEquals("the server's pin stands", 1_700_000_000L, model.post.value!!.pinned)
     }
 
+    // A comment whose answer was lost was most likely made: sent again, it
+    // goes under the same id, so the server answers with it, not a second.
+    @Test
+    fun `a comment sent again after a failed send goes under the same id`() {
+        val model = page()
+        commentFailures.set(1)
+        model.setCommentText("Hello")
+        model.sendComment()
+        until { model.actionError.value != null }
+        settle()
+        model.sendComment()
+        until { commentIds.size == 2 }
+        settle()
+        val (first, second) = commentIds.toList()
+        assertTrue("an id went with the comment", first.matches(Regex("^[0-9a-f]{32}$")))
+        assertEquals("THE POINT: the resend carries the first send's id", first, second)
+    }
+
+    // Taken, the comment is done with: the same words sent again are a new
+    // comment, meant.
+    @Test
+    fun `a comment sent again once the first is taken goes under a new id`() {
+        val model = page()
+        model.setCommentText("Hello")
+        model.sendComment()
+        until { commentIds.size == 1 && !model.isSendingComment.value }
+        settle()
+        model.setCommentText("Hello")
+        model.sendComment()
+        until { commentIds.size == 2 }
+        settle()
+        val (first, second) = commentIds.toList()
+        assertTrue("an id went with the comment", first.matches(Regex("^[0-9a-f]{32}$")))
+        assertTrue("THE POINT: the second is a comment of its own", first != second)
+    }
+
+    // Shown on the post, the first was made though its answer was lost: the
+    // same words sent now are a second comment, meant.
+    @Test
+    fun `a comment sent again once the first shows goes under a new id`() {
+        val model = page()
+        commentFailures.set(1)
+        model.setCommentText("Hello")
+        model.sendComment()
+        until { model.actionError.value != null }
+        settle()
+        val first = commentIds.single()
+        shown = first
+        live.getValue("f1").send("""{"type": "comment/create", "feed": "f1", "post": "p1"}""")
+        until { model.post.value?.comments.orEmpty().any { it.id == first } }
+        settle()
+        model.sendComment()
+        until { commentIds.size == 2 }
+        settle()
+        assertTrue("THE POINT: the second is a comment of its own", commentIds.last() != first)
+    }
+
     @Test
     fun `a refused mention search reaches the field instead of reading as no one found`() {
         val model = page()
         val failure = runCatching { runBlocking { model.searchMembers("al") } }.exceptionOrNull()
         assertNotNull("THE POINT: the comment field's search refusal is thrown", failure)
+    }
+
+    /** Sends "Hello" from [composer] and waits until it is answered. */
+    private fun post(composer: CreatePostViewModel) {
+        val before = postIds.size
+        composer.setBody("Hello")
+        composer.createPost()
+        until { postIds.size == before + 1 && !composer.isPosting.value }
+        settle()
+    }
+
+    /** The composer for f1, done with what it reads as it opens. */
+    private fun composer(): CreatePostViewModel {
+        val composer = CreatePostViewModel(SavedStateHandle(mapOf("feedId" to "f1")), repository, context)
+        settle()
+        return composer
+    }
+
+    /** Whether the composer's last send was taken, as the server answered it. */
+    private fun taken(composer: CreatePostViewModel) = composer.postSuccess.value && composer.error.value == null
+
+    // A post whose answer was lost was most likely made: sent again, it goes
+    // under the same id, so the server answers with it, not a second.
+    @Test
+    fun `a post sent again after a failed send goes under the same id`() {
+        val composer = composer()
+        postFailures.set(1)
+        post(composer)
+        post(composer)
+        // CONTROL: the resend was taken.
+        assertTrue(taken(composer))
+        val (first, second) = postIds.toList()
+        assertTrue("an id went with the post", first.matches(Regex("^[0-9a-f]{32}$")))
+        assertEquals("THE POINT: the resend carries the first send's id", first, second)
+    }
+
+    @Test
+    fun `a post sent again once the first is taken goes under a new id`() {
+        val composer = composer()
+        post(composer)
+        // CONTROL: the first was taken.
+        assertTrue(taken(composer))
+        post(composer)
+        val (first, second) = postIds.toList()
+        assertTrue("THE POINT: the second is a post of its own", first != second)
     }
 
     @Test

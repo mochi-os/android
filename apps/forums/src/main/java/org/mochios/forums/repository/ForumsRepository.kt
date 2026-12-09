@@ -280,6 +280,8 @@ class ForumsRepository @Inject constructor(
         captions: List<String> = emptyList(),
         tracker: UploadTracker? = null,
         marks: PostMarks = PostMarks(),
+        // The id the post is made under (Resend).
+        id: String? = null,
     ): CreatePostResponse {
         val files = fileStore.cacheFiles(uris)
         try {
@@ -296,6 +298,7 @@ class ForumsRepository @Inject constructor(
                 url = marks.url?.takeIf { it.isNotEmpty() }?.toRequestBody(text),
                 sensitive = if (marks.sensitive == true) "1".toRequestBody(text) else null,
                 language = marks.language?.takeIf { it.isNotEmpty() }?.toRequestBody(text),
+                id = id?.toRequestBody(text),
             ).unwrap()
             _postCreated.tryEmit(forumId)
             return response
@@ -377,6 +380,8 @@ class ForumsRepository @Inject constructor(
         uris: List<android.net.Uri>,
         attachment: String? = null,
         tracker: UploadTracker? = null,
+        // The id the comment is made under (Resend).
+        id: String? = null,
     ): CreateCommentResponse {
         val files = fileStore.cacheFiles(uris)
         try {
@@ -390,6 +395,7 @@ class ForumsRepository @Inject constructor(
                 parent = parent?.toRequestBody(text),
                 attachment = if (parent == null) attachment?.takeIf { it.isNotEmpty() }?.toRequestBody(text) else null,
                 files = parts,
+                id = id?.toRequestBody(text),
             ).unwrap()
         } finally {
             fileStore.deleteAll(files)
