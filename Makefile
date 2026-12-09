@@ -11,19 +11,25 @@
 # and a grep for it returns empty, which ships mochi-.apk and a versions.json
 # with no version in it. Digits and dots alone, read once, and handed to the
 # sub-makes: the value is pasted into commands run with the release keys and
-# the SSH agent, and `committed` and `release-publish` refuse any other.
+# the SSH agent, and `snapshot` and `release-publish` refuse any other.
 version := $(shell sed -n 's/^val mochiVersion = "\([0-9][0-9.]*\)"$$/\1/p' app/build.gradle.kts 2>/dev/null)
 
-# The release's own tree: HEAD's files with the mochiVersion bump, exported
-# beside the build sandbox's caches, where no other build sees it, and built
-# there with a Gradle home only release builds write (BWRAP_GRADLE=release)
-# and an empty Android home. Every other Android build writes this checkout's
-# build outputs and the sandbox's lasting Gradle home, where an init script, a
-# patched Gradle or a lint rule jar would run in this build and be signed into
-# its APK. A tree already exported for this commit and version is built again
-# as it is, so a build cut off part-way carries on where it stopped; the
-# release removes it once the APK is staged.
+# The release's own tree: the working tree's files as `snapshot` records them,
+# exported beside the build sandbox's caches, where no other build sees it, and
+# built there with a Gradle home only release builds write
+# (BWRAP_GRADLE=release) and an empty Android home. Every other Android build
+# writes this checkout's build outputs and the sandbox's lasting Gradle home,
+# where an init script, a patched Gradle or a lint rule jar would run in this
+# build and be signed into its APK. A tree already exported for the same files
+# and version is built again as it is, so a build cut off part-way carries on
+# where it stopped; the release removes it once the APK is staged.
 tree = $(HOME)/.cache/bwrap/android-release
+
+# What `snapshot` found the release built from: the commit it pinned, and the
+# files that differ from HEAD beyond the mochiVersion bump. In this user's
+# runtime directory, which no sandboxed build sees, and kept after the release
+# for its report.
+record = $(or $(XDG_RUNTIME_DIR),/run/user/$(shell id -u))/mochi-android-release.txt
 
 # The release APK `assembleRelease` produces: unsigned, as the build sandbox
 # shows gradle no keystore.
@@ -66,7 +72,7 @@ packages = ../../packages/android
 generated := $(shell date +%s)
 key = $(HOME)/.config/mochi/update-signing.key
 
-.PHONY: all apk clean committed locales release release-publish sign verification
+.PHONY: all apk clean locales release release-publish sign snapshot verification
 
 all: apk
 
@@ -88,15 +94,16 @@ bounded = --no-daemon --max-workers=3 -Pkotlin.compiler.execution.strategy=in-pr
 # `sign` signs it outside. heavy.py holds the build to its 11 GB, in line with
 # every session's heavy jobs, and timeout to an hour, counted from the start
 # of the build rather than of the wait.
-apk: committed
-	@commit=$$(git rev-parse HEAD) && stamp="$$commit $(version)" && \
+apk: snapshot
+	@source=$$(git rev-parse --verify -q "refs/releases/$(version)^{tree}") || \
+	    { echo ">>> refs/releases/$(version) names no tree to build: not releasing"; exit 1; }; \
+	stamp="$$source $(version)"; \
 	if [ "$$(cat $(tree).source 2>/dev/null)" != "$$stamp" ]; then \
 	    chmod -R u+rwx $(tree) 2>/dev/null; rm -rf $(tree) $(tree).source $(tree).tar && mkdir -p $(tree) && \
-	    git archive --format=tar -o $(tree).tar "$$commit" && tar -x -f $(tree).tar -C $(tree) && rm -f $(tree).tar && \
-	    sed -i 's/^val mochiVersion = "[0-9][0-9.]*"$$/val mochiVersion = "$(version)"/' $(tree)/app/build.gradle.kts && \
+	    git archive --format=tar -o $(tree).tar "$$source" && tar -x -f $(tree).tar -C $(tree) && rm -f $(tree).tar && \
 	    grep -qx 'val mochiVersion = "$(version)"' $(tree)/app/build.gradle.kts && \
 	    echo "$$stamp" > $(tree).source || \
-	    { echo ">>> HEAD $$commit could not be exported to $(tree) at version $(version)"; exit 1; }; \
+	    { echo ">>> tree $$source could not be exported to $(tree) at version $(version)"; exit 1; }; \
 	fi
 	cd $(tree) && BWRAP_GRADLE=release python3 $(heavy) 11 --name android-release -- timeout 3600 $(sandbox) ./gradlew $(bounded) :app:assembleRelease
 
@@ -127,17 +134,39 @@ sign: apk
 	    test "$$digest" = "$(certificate)" || \
 	    { echo ">>> $(apk) is signed by '$$digest', not the release certificate $(certificate)"; exit 1; }
 
-# A release is built from the commit at HEAD, exported into the release's own
-# tree, so a change not committed would not ship, and a release cut from a
-# tree that differs would claim work it lacks. The one difference allowed is
-# the mochiVersion bump /android-release makes in app/build.gradle.kts before
-# it builds, which the export takes. Ignored files never reach the export.
-committed:
+# A release is built from the working tree, as core's is: committed or not,
+# tracked or new, every file .gitignore does not name. The tree is written to
+# git as a commit on HEAD (HEAD itself when nothing differs) and pinned under
+# refs/releases/<version>, so `git show refs/releases/<version>` gives what
+# shipped and gc keeps it. It is written through a copy of the index, so only
+# changed files are hashed and the checkout's own index is left as it was. The
+# copy keeps the index's time: git rereads an entry no older than its index, and
+# a copy stamped now would let a same-size edit made in that second pass as HEAD's.
+# Every file that differs from HEAD beyond the mochiVersion bump ships with no
+# commit describing it, so the record names each one; `release` prints the
+# record again once gradle's output is past.
+snapshot:
 	@case "$(version)" in "" | *[!0-9.]*) echo ">>> app/build.gradle.kts declares no mochiVersion of digits and dots: not releasing"; exit 1;; esac
-	@changes=$$(git status --porcelain=v1 --untracked-files=all | grep -v '^[ M][ M] app/build.gradle.kts$$'); \
-	if [ -n "$$changes" ]; then echo ">>> clients/android differs from HEAD: not releasing"; echo "$$changes"; exit 1; fi; \
-	if git diff -U0 HEAD -- app/build.gradle.kts | grep -E '^[-+]' | grep -vE '^(\+\+\+|---) ' | grep -qvE '^[-+]val mochiVersion = "[0-9.]+"$$'; then \
-	    echo ">>> app/build.gradle.kts differs from HEAD in more than mochiVersion: not releasing"; exit 1; fi
+	@scratch=$$(mktemp -d) && trap 'rm -rf "$$scratch"' EXIT && \
+	cp -p "$$(git rev-parse --git-path index)" "$$scratch/index" && \
+	GIT_INDEX_FILE="$$scratch/index" git add -A && \
+	source=$$(GIT_INDEX_FILE="$$scratch/index" git write-tree) && head=$$(git rev-parse --verify HEAD) || \
+	    { echo ">>> the working tree could not be recorded: not releasing"; exit 1; }; \
+	if [ "$$source" = "$$(git rev-parse "$$head^{tree}")" ]; then \
+	    pinned=$$head; state="clean at $$(git rev-parse --short=12 $$head) (refs/releases/$(version))"; \
+	else \
+	    pinned=$$(git commit-tree "$$source" -p "$$head" -m "Android release $(version), built from the working tree") || \
+	        { echo ">>> the working tree could not be recorded: not releasing"; exit 1; }; \
+	    state="dirty, built from $$(git rev-parse --short=12 $$pinned) (HEAD $$(git rev-parse --short=12 $$head); git show refs/releases/$(version) for what shipped)"; \
+	fi; \
+	git update-ref refs/releases/$(version) "$$pinned" || exit 1; \
+	changes=$$(git diff --name-status --no-renames "$$head" "$$pinned"); \
+	if ! git diff -U0 "$$head" "$$pinned" -- app/build.gradle.kts | grep -E '^[-+]' | grep -vE '^(\+\+\+|---) ' | grep -qvE '^[-+]val mochiVersion = "[0-9.]+"$$'; then \
+	    changes=$$(printf '%s\n' "$$changes" | grep -v '^M	app/build.gradle.kts$$'); fi; \
+	{ echo ">>> tree: $$state"; \
+	  if [ -n "$$changes" ]; then \
+	      echo ">>> WARNING: uncommitted changes beyond the version bump will ship with no commit describing them:"; \
+	      printf '%s\n' "$$changes" | sed 's/^/>>>     /'; fi; } | tee $(record)
 
 # The portable form of the catalogue gate: no JVM, no Android SDK, no CI service.
 # Same script the gradle task and the lint workflow call, so there is one set of
@@ -184,13 +213,13 @@ clean:
 # Release
 # --------------------------------------------------------------------------
 
-# Refuse a tree that differs from HEAD, build the APK in the sandbox and sign
-# it outside, stage it into the published packages tree with a matching
-# versions.json, then publish to yuzu. Target the root@yuzu SSH alias with its
-# pinned key - NOT packages.mochi-os.org, whose address has moved between hosts
-# and presents a host key that fails strict checking. The check runs first and
-# alone: a prerequisite beside the build could run beside it under -j.
-release: committed
+# Record the working tree, build the APK from it in the sandbox and sign it
+# outside, stage it into the published packages tree with a matching
+# versions.json, then publish to yuzu, and print the record once more. Target
+# the root@yuzu SSH alias with its pinned key - NOT packages.mochi-os.org,
+# whose address has moved between hosts and presents a host key that fails
+# strict checking.
+release:
 	$(MAKE) --no-print-directory sign version=$(version)
 	mkdir -p $(packages)
 	# The version-stamped name must be immutable: the updater resumes a partial
@@ -219,6 +248,7 @@ release: committed
 	rm -rf $(signed)
 	chmod -R u+rwx $(tree) 2>/dev/null; rm -rf $(tree) $(tree).source
 	$(MAKE) --no-print-directory release-publish version=$(version)
+	@cat $(record)
 
 # The package host's copy of the tree. A variable so the tests can point the
 # upload at a local directory.
