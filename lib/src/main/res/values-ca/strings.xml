@@ -415,4 +415,6 @@
     <string name="notification_channel_settings">Notificacions de Configuració</string>
     <string name="error_passkey_site">Aquest servidor ha demanat una clau d\'accés que pertany a un altre lloc</string>
     <string name="error_server_changed">El servidor ha canviat mentre això estava en curs. Torneu-ho a provar.</string>
+    <string name="auth_network_server">El teu servidor de Mastodon</string>
+    <string name="auth_network_handle">El teu identificador de Bluesky</string>
 </resources>

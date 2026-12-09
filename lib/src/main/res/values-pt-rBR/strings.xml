@@ -131,4 +131,6 @@
     <string name="field_type_checkbox">Caixa de seleção</string>
     <string name="notification_channel_settings">Notificações de Configurações</string>
     <string name="error_server_changed">O servidor mudou enquanto isso estava em andamento. Tente novamente.</string>
+    <string name="auth_network_server">Seu servidor Mastodon</string>
+    <string name="auth_network_handle">Seu identificador do Bluesky</string>
 </resources>

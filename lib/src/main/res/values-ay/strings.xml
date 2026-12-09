@@ -413,4 +413,6 @@
     <string name="notification_channel_settings">Wakichawinaka yatiyawinaka</string>
     <string name="error_passkey_site">Aka servidorax yaqha sitio ukankir mantañ llawi mayiwa</string>
     <string name="error_server_changed">Aka lurasiskäna ukhaxa servidorax mayjt\'ayatawa. Wasitat yant\'am.</string>
+    <string name="auth_network_server">Mastodon servidorama</string>
+    <string name="auth_network_handle">Bluesky apnaqiri sutima</string>
 </resources>

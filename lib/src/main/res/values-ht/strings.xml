@@ -412,4 +412,6 @@
     <string name="notification_channel_settings">Notifikasyon Paramèt</string>
     <string name="error_passkey_site">Sèvè sa a mande yon kle aksè ki pou yon lòt sit</string>
     <string name="error_server_changed">Sèvè a chanje pandan sa t ap fèt. Tanpri eseye ankò.</string>
+    <string name="auth_network_server">Sèvè Mastodon ou</string>
+    <string name="auth_network_handle">Non itilizatè Bluesky ou</string>
 </resources>

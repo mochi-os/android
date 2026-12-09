@@ -413,4 +413,6 @@
     <string name="notification_channel_settings">设置通知</string>
     <string name="error_passkey_site">此服务器请求了属于另一个网站的通行密钥</string>
     <string name="error_server_changed">处理期间服务器已更改。请重试。</string>
+    <string name="auth_network_server">您的 Mastodon 服务器</string>
+    <string name="auth_network_handle">您的 Bluesky 用户识别符</string>
 </resources>

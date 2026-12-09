@@ -413,4 +413,6 @@
     <string name="notification_channel_settings">සැකසුම් දැනුම්දීම්</string>
     <string name="error_passkey_site">මෙම සේවාදායකය වෙනත් අඩවියකට අයත් මුරයතුරක් ඉල්ලුවේය</string>
     <string name="error_server_changed">මෙය සිදු වෙමින් පවතින අතරතුර සේවාදායකය වෙනස් විය. නැවත උත්සාහ කරන්න.</string>
+    <string name="auth_network_server">ඔබගේ Mastodon සේවාදායකය</string>
+    <string name="auth_network_handle">ඔබගේ Bluesky අන්වර්ථ නාමය</string>
 </resources>

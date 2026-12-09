@@ -413,4 +413,6 @@
     <string name="notification_channel_settings">सेटिङहरूका सूचनाहरू</string>
     <string name="error_passkey_site">यो सर्भरले अर्को साइटको पासकी माग्यो</string>
     <string name="error_server_changed">यो चलिरहेको बेला सर्भर परिवर्तन भयो। कृपया फेरि प्रयास गर्नुहोस्।</string>
+    <string name="auth_network_server">तपाईंको Mastodon सर्भर</string>
+    <string name="auth_network_handle">तपाईंको Bluesky प्रयोगकर्ता नाम</string>
 </resources>

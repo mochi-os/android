@@ -412,4 +412,6 @@
     <string name="notification_channel_settings">ການແຈ້ງເຕືອນການຕັ້ງຄ່າ</string>
     <string name="error_passkey_site">ເຊີບເວີນີ້ຂໍກະແຈຜ່ານທີ່ເປັນຂອງເວັບໄຊອື່ນ</string>
     <string name="error_server_changed">ເຊີບເວີຖືກປ່ຽນໃນຂະນະທີ່ກຳລັງດຳເນີນການນີ້. ກະລຸນາລອງອີກຄັ້ງ.</string>
+    <string name="auth_network_server">ເຊີບເວີ Mastodon ຂອງທ່ານ</string>
+    <string name="auth_network_handle">ຊື່ຜູ້ໃຊ້ Bluesky ຂອງທ່ານ</string>
 </resources>

@@ -413,4 +413,6 @@
     <string name="notification_channel_settings">Известувања од поставките</string>
     <string name="error_passkey_site">Овој сервер побара клуч за пристап што припаѓа на друга страница</string>
     <string name="error_server_changed">Серверот беше променет додека ова беше во тек. Обидете се повторно.</string>
+    <string name="auth_network_server">Вашиот Mastodon сервер</string>
+    <string name="auth_network_handle">Вашето корисничко име на Bluesky</string>
 </resources>

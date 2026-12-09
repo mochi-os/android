@@ -413,4 +413,6 @@
     <string name="notification_channel_settings">Arifa za Mipangilio</string>
     <string name="error_passkey_site">Seva hii iliomba pasiki ya tovuti nyingine</string>
     <string name="error_server_changed">Seva ilibadilika wakati hili likiendelea. Tafadhali jaribu tena.</string>
+    <string name="auth_network_server">Seva yako ya Mastodon</string>
+    <string name="auth_network_handle">Jina lako la utani la Bluesky</string>
 </resources>

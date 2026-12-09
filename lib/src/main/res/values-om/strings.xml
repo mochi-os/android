@@ -413,4 +413,6 @@
     <string name="notification_channel_settings">Beeksisaalee Qindaa\'inootaa</string>
     <string name="error_passkey_site">Sarvariin kun passkey marsariitii biroo kan ta\'e gaafate</string>
     <string name="error_server_changed">Yeroo kun adeemsifamaa jirutti sarvariin jijjiirame. Maaloo irra deebi\'ii yaali.</string>
+    <string name="auth_network_server">Sarvarii Mastodon kee</string>
+    <string name="auth_network_handle">Maqaa fayyadamaa Bluesky kee</string>
 </resources>

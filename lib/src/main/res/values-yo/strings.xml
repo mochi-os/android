@@ -413,4 +413,6 @@
     <string name="notification_channel_settings">Àwọn ìfìtọ́nisí ìṣètò</string>
     <string name="error_passkey_site">Olupin yìí béèrè kọ́kọ́rọ́-ìwọlé tí ó jẹ́ ti ojúlé mìíràn</string>
     <string name="error_server_changed">Olupin yípadà nígbà tí èyí ń lọ lọ́wọ́. Jọ̀wọ́ gbìyànjú lẹ́ẹ̀kan sí i.</string>
+    <string name="auth_network_server">Sáfà Mastodon rẹ</string>
+    <string name="auth_network_handle">Ìnagijẹ Bluesky rẹ</string>
 </resources>

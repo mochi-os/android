@@ -413,4 +413,6 @@
     <string name="notification_channel_settings">Ayarlar bildirimleri</string>
     <string name="error_passkey_site">Bu sunucu başka bir siteye ait bir geçiş anahtarı istedi</string>
     <string name="error_server_changed">Bu işlem sürerken sunucu değişti. Lütfen tekrar deneyin.</string>
+    <string name="auth_network_server">Mastodon sunucun</string>
+    <string name="auth_network_handle">Bluesky rumuzun</string>
 </resources>

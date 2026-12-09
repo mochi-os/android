@@ -419,4 +419,6 @@
     <string name="notification_channel_settings">Fógraí Socruithe</string>
     <string name="error_passkey_site">D\'iarr an freastalaí seo pasluiche a bhaineann le suíomh eile</string>
     <string name="error_server_changed">Athraíodh an freastalaí agus é seo ar siúl. Bain triail eile as.</string>
+    <string name="auth_network_server">Do fhreastalaí Mastodon</string>
+    <string name="auth_network_handle">D\'ainm úsáideora Bluesky</string>
 </resources>

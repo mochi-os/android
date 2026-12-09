@@ -51,7 +51,15 @@ data class AuthUiState(
     val oauthLaunchUrl: String? = null,
     /** The method button whose action [isLoading] tracks: `email`, `passkey` or an OAuth
      *  provider. Null when it tracks the screen's primary button. */
-    val busyMethod: String? = null
+    val busyMethod: String? = null,
+    /** The network provider asking for its account's server or handle
+     *  ([networkAsks]) before its sign-in begins; null when none is. */
+    val networkPrompt: String? = null,
+    /** What is typed into [networkPrompt]'s field. */
+    val networkValue: String = "",
+    /** The network a sign-in left waiting on the login that follows, once,
+     *  for the flow to go to the email step; cleared by [AuthViewModel.consumeNetworkPending]. */
+    val networkPending: String? = null
 ) {
     /** Whether the primary button shows its spinner, rather than a method button. */
     val primaryLoading: Boolean
@@ -69,6 +77,17 @@ class AuthViewModel @Inject constructor(
     val uiState: StateFlow<AuthUiState> = _uiState.asStateFlow()
 
     private var oauthProvider: String? = null
+
+    /** The deep-link scheme the network provider asking ([AuthUiState.networkPrompt]) begins with. */
+    private var networkScheme: String? = null
+
+    /**
+     * The token of the pending identity a sign-in with a Mastodon or Bluesky
+     * account left ([AuthResult.Pending]): every login that follows carries
+     * it, so the one that proves a user joins the identity to them. Dropped
+     * once a login is made, which spends it, and as the flow restarts.
+     */
+    private var networkToken: String? = null
 
     /**
      * The session the identity step is shown for: the one the sign-in that
@@ -163,7 +182,12 @@ class AuthViewModel @Inject constructor(
      */
     fun resetForLogin() {
         identifying = null
+        networkToken = null
+        networkScheme = null
         _uiState.value = _uiState.value.copy(
+            networkPrompt = null,
+            networkValue = "",
+            networkPending = null,
             email = "",
             beginResult = null,
             codeSent = false,
@@ -328,7 +352,7 @@ class AuthViewModel @Inject constructor(
         viewModelScope.launch {
             _uiState.value = _uiState.value.copy(isLoading = true, busyMethod = null, error = null)
             try {
-                handleAuthResult(authRepository.verifyCode(code))
+                handleAuthResult(authRepository.verifyCode(code, networkToken))
             } catch (e: Exception) {
                 _uiState.value = _uiState.value.copy(
                     isLoading = false,
@@ -346,7 +370,7 @@ class AuthViewModel @Inject constructor(
             _uiState.value = _uiState.value.copy(isLoading = true, busyMethod = null, error = null)
             try {
                 handleAuthResult(
-                    authRepository.verifyTotp(_uiState.value.email.trim(), code)
+                    authRepository.verifyTotp(_uiState.value.email.trim(), code, networkToken)
                 )
             } catch (e: Exception) {
                 _uiState.value = _uiState.value.copy(
@@ -365,7 +389,7 @@ class AuthViewModel @Inject constructor(
         viewModelScope.launch {
             _uiState.value = _uiState.value.copy(isLoading = true, busyMethod = null, error = null)
             try {
-                handleAuthResult(authRepository.completeMfa(partial, emailCode, totpCode))
+                handleAuthResult(authRepository.completeMfa(partial, emailCode, totpCode, networkToken))
             } catch (e: Exception) {
                 _uiState.value = _uiState.value.copy(
                     isLoading = false,
@@ -396,7 +420,8 @@ class AuthViewModel @Inject constructor(
                         type = credential.type,
                         clientDataJSON = credential.clientDataJSON,
                         authenticatorData = credential.authenticatorData,
-                        signature = credential.signature
+                        signature = credential.signature,
+                        network = networkToken
                     )
                 )
             } catch (e: Exception) {
@@ -416,7 +441,7 @@ class AuthViewModel @Inject constructor(
             _uiState.value = _uiState.value.copy(isLoading = true, busyMethod = null, error = null)
             try {
                 handleAuthResult(
-                    authRepository.verifyRecoveryCode(_uiState.value.email.trim(), code)
+                    authRepository.verifyRecoveryCode(_uiState.value.email.trim(), code, networkToken)
                 )
             } catch (e: Exception) {
                 _uiState.value = _uiState.value.copy(
@@ -451,7 +476,44 @@ class AuthViewModel @Inject constructor(
         }
     }
 
+    /**
+     * Begin signing in with [provider]. A Mastodon or Bluesky account first
+     * asks for its server or handle ([networkAsks]), and begins once that is
+     * given ([confirmNetworkPrompt]).
+     */
     fun startOAuth(provider: String, scheme: String) {
+        if (networkAsks(provider) != null) {
+            networkScheme = scheme
+            _uiState.value = _uiState.value.copy(networkPrompt = provider, networkValue = "", error = null)
+            return
+        }
+        beginOAuth(provider, scheme)
+    }
+
+    fun updateNetworkValue(value: String) {
+        _uiState.value = _uiState.value.copy(networkValue = value, error = null)
+    }
+
+    fun dismissNetworkPrompt() {
+        networkScheme = null
+        _uiState.value = _uiState.value.copy(networkPrompt = null, networkValue = "")
+    }
+
+    /** Begin the sign-in the network prompt asked for, with what was typed. */
+    fun confirmNetworkPrompt() {
+        val provider = _uiState.value.networkPrompt ?: return
+        val scheme = networkScheme ?: return
+        val value = _uiState.value.networkValue.trim()
+        if (value.isEmpty()) return
+        dismissNetworkPrompt()
+        when (networkAsks(provider)) {
+            NetworkAsks.SERVER -> beginOAuth(provider, scheme, server = value)
+            NetworkAsks.HANDLE -> beginOAuth(provider, scheme, handle = value)
+            null -> Unit
+        }
+    }
+
+    private fun beginOAuth(provider: String, scheme: String, server: String? = null, handle: String? = null) {
         oauthProvider = provider
         viewModelScope.launch {
             _uiState.value = _uiState.value.copy(
@@ -462,7 +524,7 @@ class AuthViewModel @Inject constructor(
             try {
                 val verifier = OAuthPkce.generateVerifier()
                 val challenge = OAuthPkce.challengeFor(verifier)
-                val begun = authRepository.beginOAuth(provider, scheme, challenge)
+                val begun = authRepository.beginOAuth(provider, scheme, challenge, server, handle)
                 // Record verifier and nonce only once the server answers: a
                 // verifier left by a failed /begin satisfies the ceremony check
                 // with no nonce to disagree.
@@ -493,6 +555,11 @@ class AuthViewModel @Inject constructor(
         _uiState.value = _uiState.value.copy(authComplete = false)
     }
 
+    /** Clear the one-shot [AuthUiState.networkPending] once the flow is at the email step. */
+    fun consumeNetworkPending() {
+        _uiState.value = _uiState.value.copy(networkPending = null)
+    }
+
     private fun completeOAuth(code: String) {
         viewModelScope.launch {
             _uiState.value = _uiState.value.copy(
@@ -509,7 +576,7 @@ class AuthViewModel @Inject constructor(
                     )
                     return@launch
                 }
-                handleAuthResult(authRepository.exchangeOAuth(code, verifier))
+                handleAuthResult(authRepository.exchangeOAuth(code, verifier, networkToken))
             } catch (e: Exception) {
                 _uiState.value = _uiState.value.copy(
                     isLoading = false,
@@ -522,9 +589,12 @@ class AuthViewModel @Inject constructor(
     private suspend fun handleAuthResult(result: AuthResult) {
         when (result) {
             is AuthResult.Success -> {
+                // The login spent the pending identity it carried.
+                networkToken = null
                 _uiState.value = _uiState.value.copy(authComplete = true)
             }
             is AuthResult.NeedsIdentity -> {
+                networkToken = null
                 // Read before the step opens, so a session put in place while
                 // it is open is never taken for the one it is shown for.
                 val occupant = sessionManager.occupant()
@@ -541,8 +611,28 @@ class AuthViewModel @Inject constructor(
                     mfaRemaining = result.remaining
                 )
             }
+            is AuthResult.Pending -> {
+                // Nobody is signed in: the account waits on the login the
+                // email step makes, which carries the token to join it.
+                networkToken = result.token
+                _uiState.value = _uiState.value.copy(
+                    isLoading = false,
+                    busyMethod = null,
+                    networkPending = result.network
+                )
+            }
         }
     }
+}
+
+/** What a network provider asks for before its sign-in can begin. */
+enum class NetworkAsks { SERVER, HANDLE }
+
+/** Mastodon asks for the account's server, Bluesky for its handle; the other providers ask nothing. */
+fun networkAsks(provider: String): NetworkAsks? = when (provider) {
+    "mastodon" -> NetworkAsks.SERVER
+    "bluesky" -> NetworkAsks.HANDLE
+    else -> null
 }
 
 /**

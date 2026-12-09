@@ -413,4 +413,6 @@
     <string name="notification_channel_settings">அமைப்புகள் அறிவிப்புகள்</string>
     <string name="error_passkey_site">இந்த சேவையகம் வேறொரு தளத்தின் கடவுக்குறியைக் கேட்டது</string>
     <string name="error_server_changed">இது நடந்துகொண்டிருந்தபோது சேவையகம் மாறியது. மீண்டும் முயற்சிக்கவும்.</string>
+    <string name="auth_network_server">உங்கள் Mastodon சர்வர்</string>
+    <string name="auth_network_handle">உங்கள் Bluesky புனைப்பெயர்</string>
 </resources>

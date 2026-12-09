@@ -412,4 +412,6 @@
     <string name="notification_channel_settings">Notifikasi Setelan</string>
     <string name="error_passkey_site">Server iki njaluk passkey sing kagungane situs liya</string>
     <string name="error_server_changed">Server diganti nalika iki lagi mlaku. Coba maneh.</string>
+    <string name="auth_network_server">Server Mastodon sampéyan</string>
+    <string name="auth_network_handle">Jeneng panganggo Bluesky sampéyan</string>
 </resources>

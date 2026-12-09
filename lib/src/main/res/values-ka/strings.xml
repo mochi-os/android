@@ -413,4 +413,6 @@
     <string name="notification_channel_settings">პარამეტრების შეტყობინებები</string>
     <string name="error_passkey_site">ამ სერვერმა მოითხოვა სხვა საიტის წვდომის გასაღები</string>
     <string name="error_server_changed">სერვერი შეიცვალა, სანამ ეს მიმდინარეობდა. გთხოვთ, სცადოთ ხელახლა.</string>
+    <string name="auth_network_server">თქვენი Mastodon სერვერი</string>
+    <string name="auth_network_handle">თქვენი Bluesky მომხმარებლის სახელი</string>
 </resources>

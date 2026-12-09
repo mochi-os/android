@@ -413,4 +413,6 @@
     <string name="notification_channel_settings">Ειδοποιήσεις ρυθμίσεων</string>
     <string name="error_passkey_site">Αυτός ο διακομιστής ζήτησε κλειδί πρόσβασης που ανήκει σε άλλον ιστότοπο</string>
     <string name="error_server_changed">Ο διακομιστής άλλαξε ενώ αυτό βρισκόταν σε εξέλιξη. Δοκιμάστε ξανά.</string>
+    <string name="auth_network_server">Ο διακομιστής σας Mastodon</string>
+    <string name="auth_network_handle">Το όνομα χρήστη σας στο Bluesky</string>
 </resources>

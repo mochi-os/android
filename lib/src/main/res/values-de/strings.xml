@@ -413,4 +413,6 @@
     <string name="notification_channel_settings">Einstellungen-Benachrichtigungen</string>
     <string name="error_passkey_site">Dieser Server hat einen Passkey angefordert, der zu einer anderen Website gehört</string>
     <string name="error_server_changed">Der Server wurde gewechselt, während dies lief. Bitte versuchen Sie es erneut.</string>
+    <string name="auth_network_server">Ihr Mastodon-Server</string>
+    <string name="auth_network_handle">Ihr Bluesky-Handle</string>
 </resources>

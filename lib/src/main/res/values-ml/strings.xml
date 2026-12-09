@@ -413,4 +413,6 @@
     <string name="notification_channel_settings">ക്രമീകരണങ്ങളുടെ അറിയിപ്പുകൾ</string>
     <string name="error_passkey_site">ഈ സെർവർ മറ്റൊരു സൈറ്റിന്റെ പാസ്കീ ആവശ്യപ്പെട്ടു</string>
     <string name="error_server_changed">ഇത് നടന്നുകൊണ്ടിരിക്കെ സെർവർ മാറി. ദയവായി വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="auth_network_server">നിങ്ങളുടെ Mastodon സെർവർ</string>
+    <string name="auth_network_handle">നിങ്ങളുടെ Bluesky ഉപയോക്തൃനാമം</string>
 </resources>

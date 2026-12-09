@@ -414,4 +414,6 @@
     <string name="notification_channel_settings">Notificações das Definições</string>
     <string name="error_passkey_site">Este servidor pediu uma chave de acesso que pertence a outro site</string>
     <string name="error_server_changed">O servidor mudou enquanto isto decorria. Tente novamente.</string>
+    <string name="auth_network_server">O seu servidor Mastodon</string>
+    <string name="auth_network_handle">O seu identificador Bluesky</string>
 </resources>

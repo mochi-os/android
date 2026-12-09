@@ -413,4 +413,6 @@
     <string name="notification_channel_settings">ಸೆಟ್ಟಿಂಗ್‌ಗಳ ಅಧಿಸೂಚನೆಗಳು</string>
     <string name="error_passkey_site">ಈ ಸರ್ವರ್ ಬೇರೊಂದು ಸೈಟ್‌ಗೆ ಸೇರಿದ ಪಾಸ್‌ಕೀ ಕೇಳಿದೆ</string>
     <string name="error_server_changed">ಇದು ನಡೆಯುತ್ತಿರುವಾಗ ಸರ್ವರ್ ಬದಲಾಗಿದೆ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="auth_network_server">ನಿಮ್ಮ Mastodon ಸರ್ವರ್</string>
+    <string name="auth_network_handle">ನಿಮ್ಮ Bluesky ಬಳಕೆದಾರಹೆಸರು</string>
 </resources>

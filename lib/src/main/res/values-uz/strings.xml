@@ -414,4 +414,6 @@
     <string name="notification_channel_settings">Sozlamalar bildirishnomalari</string>
     <string name="error_passkey_site">Bu server boshqa saytga tegishli kirish kalitini so\'radi</string>
     <string name="error_server_changed">Bu jarayon davom etayotganda server o\'zgardi. Iltimos, qaytadan urinib ko\'ring.</string>
+    <string name="auth_network_server">Mastodon serveringiz</string>
+    <string name="auth_network_handle">Bluesky taxallusingiz</string>
 </resources>

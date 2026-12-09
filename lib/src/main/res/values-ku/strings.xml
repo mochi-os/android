@@ -413,4 +413,6 @@
     <string name="notification_channel_settings">Agahdariyên Mîhengan</string>
     <string name="error_passkey_site">Vê serverê passkeyeke ku aîdî malpereke din e xwest</string>
     <string name="error_server_changed">Dema ku ev di pêvajoyê de bû, server hate guhertin. Ji kerema xwe dîsa biceribîne.</string>
+    <string name="auth_network_server">Servera te ya Mastodon</string>
+    <string name="auth_network_handle">Navê bikarhêner ê te yê Bluesky</string>
 </resources>

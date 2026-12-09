@@ -415,4 +415,6 @@
     <string name="notification_channel_settings">Iestatījumu paziņojumi</string>
     <string name="error_passkey_site">Šis serveris pieprasīja piekļuves atslēgu, kas pieder citai vietnei</string>
     <string name="error_server_changed">Serveris tika nomainīts, kamēr šī darbība notika. Lūdzu, mēģiniet vēlreiz.</string>
+    <string name="auth_network_server">Jūsu Mastodon serveris</string>
+    <string name="auth_network_handle">Jūsu Bluesky lietotājvārds</string>
 </resources>

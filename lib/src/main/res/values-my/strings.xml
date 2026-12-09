@@ -412,4 +412,6 @@
     <string name="notification_channel_settings">ဆက်တင်များ အကြောင်းကြားချက်များ</string>
     <string name="error_passkey_site">ဤဆာဗာသည် အခြားဆိုက်တစ်ခု၏ ဝင်ရောက်ခွင့်သော့ကို တောင်းခဲ့သည်</string>
     <string name="error_server_changed">ဤလုပ်ဆောင်ချက် လုပ်ဆောင်နေစဉ် ဆာဗာ ပြောင်းသွားပါသည်။ ကျေးဇူးပြု၍ ထပ်စမ်းကြည့်ပါ။</string>
+    <string name="auth_network_server">သင်၏ Mastodon ဆာဗာ</string>
+    <string name="auth_network_handle">သင်၏ Bluesky သုံးစွဲသူအမည်</string>
 </resources>

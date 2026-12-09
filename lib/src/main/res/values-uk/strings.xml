@@ -417,4 +417,6 @@
     <string name="notification_channel_settings">Сповіщення налаштувань</string>
     <string name="error_passkey_site">Цей сервер запросив ключ доступу, що належить іншому сайту</string>
     <string name="error_server_changed">Сервер змінився, поки це виконувалося. Спробуйте ще раз.</string>
+    <string name="auth_network_server">Ваш сервер Mastodon</string>
+    <string name="auth_network_handle">Ваш псевдонім Bluesky</string>
 </resources>

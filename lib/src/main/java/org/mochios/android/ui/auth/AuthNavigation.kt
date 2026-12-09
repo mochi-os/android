@@ -82,6 +82,26 @@ fun AuthNavigation(
         }
     }
 
+    // A sign-in with a Mastodon or Bluesky account nobody holds yet finishes
+    // at the email step, whose login joins the account to the user it proves.
+    LaunchedEffect(uiState.networkPending) {
+        if (uiState.networkPending != null) {
+            if (navController.currentDestination?.route != "login" &&
+                navController.popBackStack("login", inclusive = false)
+            ) {
+                viewModel.backToEmailEntry()
+            }
+            viewModel.consumeNetworkPending()
+        }
+    }
+
+    NetworkPromptDialog(
+        uiState = uiState,
+        onUpdateValue = viewModel::updateNetworkValue,
+        onConfirm = viewModel::confirmNetworkPrompt,
+        onDismiss = viewModel::dismissNetworkPrompt,
+    )
+
     LaunchedEffect(uiState.serverValidated) {
         if (uiState.serverValidated) {
             navController.navigate("login") {

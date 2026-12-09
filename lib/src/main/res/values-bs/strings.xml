@@ -415,4 +415,6 @@
     <string name="notification_channel_settings">Obavještenja postavki</string>
     <string name="error_passkey_site">Ovaj server je zatražio pristupni ključ koji pripada drugoj stranici</string>
     <string name="error_server_changed">Server je promijenjen dok je ovo bilo u toku. Molimo pokušajte ponovo.</string>
+    <string name="auth_network_server">Vaš Mastodon server</string>
+    <string name="auth_network_handle">Vaše Bluesky korisničko ime</string>
 </resources>

@@ -413,4 +413,6 @@
     <string name="notification_channel_settings">اعلان‌های تنظیمات</string>
     <string name="error_passkey_site">این سرور پسکی‌ای را درخواست کرد که متعلق به سایت دیگری است</string>
     <string name="error_server_changed">سرور در حین انجام این کار تغییر کرد. لطفاً دوباره تلاش کنید.</string>
+    <string name="auth_network_server">سرور Mastodon شما</string>
+    <string name="auth_network_handle">نام کاربری Bluesky شما</string>
 </resources>

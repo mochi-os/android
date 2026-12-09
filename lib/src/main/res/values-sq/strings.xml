@@ -413,4 +413,6 @@
     <string name="notification_channel_settings">Njoftimet e Cilësimeve</string>
     <string name="error_passkey_site">Ky server kërkoi një kyç që i përket një sajti tjetër</string>
     <string name="error_server_changed">Serveri u ndryshua ndërsa kjo ishte në vazhdim. Ju lutemi provoni përsëri.</string>
+    <string name="auth_network_server">Serveri yt Mastodon</string>
+    <string name="auth_network_handle">Pseudonimi yt në Bluesky</string>
 </resources>

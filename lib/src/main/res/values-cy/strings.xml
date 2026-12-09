@@ -422,4 +422,6 @@
     <string name="notification_channel_settings">Hysbysiadau Gosodiadau</string>
     <string name="error_passkey_site">Gofynnodd y gweinydd hwn am basallwedd sy\'n perthyn i wefan arall</string>
     <string name="error_server_changed">Newidiodd y gweinydd tra oedd hyn ar y gweill. Rhowch gynnig arall arni.</string>
+    <string name="auth_network_server">Eich gweinydd Mastodon</string>
+    <string name="auth_network_handle">Eich enw defnyddiwr Bluesky</string>
 </resources>

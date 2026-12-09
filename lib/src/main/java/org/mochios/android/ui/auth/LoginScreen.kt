@@ -47,6 +47,7 @@ import androidx.compose.ui.unit.dp
 import org.mochios.android.R
 import org.mochios.android.api.userMessage
 import org.mochios.android.ui.components.CodeInputBoxes
+import org.mochios.android.ui.components.MochiAlertDialog
 import org.mochios.android.ui.components.MochiButton
 import org.mochios.android.ui.components.MochiIconButton
 import org.mochios.android.ui.components.MochiOutlinedButton
@@ -589,6 +590,54 @@ private fun MethodButton(
             Text(text)
         }
     }
+}
+
+/**
+ * What a Mastodon or Bluesky sign-in asks before it begins: the account's
+ * server, or its handle ([networkAsks]). Shown while [AuthUiState.networkPrompt]
+ * names the provider.
+ */
+@Composable
+fun NetworkPromptDialog(
+    uiState: AuthUiState,
+    onUpdateValue: (String) -> Unit,
+    onConfirm: () -> Unit,
+    onDismiss: () -> Unit,
+) {
+    val provider = uiState.networkPrompt ?: return
+    val asks = networkAsks(provider) ?: return
+    MochiAlertDialog(
+        onDismissRequest = onDismiss,
+        title = providerName(provider),
+        content = {
+            MochiTextField(
+                value = uiState.networkValue,
+                onValueChange = onUpdateValue,
+                label = {
+                    Text(
+                        stringResource(
+                            when (asks) {
+                                NetworkAsks.SERVER -> R.string.auth_network_server
+                                NetworkAsks.HANDLE -> R.string.auth_network_handle
+                            }
+                        )
+                    )
+                },
+                singleLine = true,
+                keyboardOptions = KeyboardOptions(
+                    keyboardType = KeyboardType.Uri,
+                    autoCorrectEnabled = false,
+                    imeAction = ImeAction.Go
+                ),
+                keyboardActions = KeyboardActions(onGo = { onConfirm() }),
+                modifier = Modifier.fillMaxWidth()
+            )
+        },
+        confirmText = stringResource(R.string.common_continue),
+        onConfirm = onConfirm,
+        confirmEnabled = uiState.networkValue.isNotBlank(),
+        dismissText = stringResource(R.string.common_cancel),
+    )
 }
 
 private fun providerIcon(name: String): Int? = when (name.lowercase()) {

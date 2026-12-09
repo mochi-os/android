@@ -41,6 +41,8 @@
     <string name="auth_log_in">Log in</string>
     <string name="auth_back">Back</string>
     <string name="auth_lost_access_recovery">Lost access? Use a recovery code</string>
+    <string name="auth_network_server">Your Mastodon server</string>
+    <string name="auth_network_handle">Your Bluesky handle</string>
 
     <!-- Auth: identity creation -->
     <string name="auth_create_identity_title">Create your identity</string>

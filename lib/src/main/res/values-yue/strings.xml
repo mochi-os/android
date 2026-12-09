@@ -88,6 +88,8 @@
     <string name="auth_log_in">登入</string>
     <string name="auth_back">返回</string>
     <string name="auth_lost_access_recovery">無法存取？使用復原碼</string>
+    <string name="auth_network_server">你嘅 Mastodon 伺服器</string>
+    <string name="auth_network_handle">你嘅 Bluesky 帳號代碼</string>
     <string name="auth_create_identity_title">建立你嘅身份</string>
     <string name="auth_create_identity_subtitle">為你喺呢個伺服器上嘅身份揀個名</string>
     <string name="auth_privacy_public_description">列入用戶目錄，其他人可以搵到你。</string>

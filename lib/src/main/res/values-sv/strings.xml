@@ -413,4 +413,6 @@
     <string name="notification_channel_settings">Inställningsaviseringar</string>
     <string name="error_passkey_site">Den här servern bad om en nyckel som tillhör en annan webbplats</string>
     <string name="error_server_changed">Servern byttes medan detta pågick. Försök igen.</string>
+    <string name="auth_network_server">Din Mastodon-server</string>
+    <string name="auth_network_handle">Ditt Bluesky-alias</string>
 </resources>

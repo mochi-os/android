@@ -413,4 +413,6 @@
     <string name="notification_channel_settings">Pemberitahuan Tetapan</string>
     <string name="error_passkey_site">Pelayan ini meminta kunci laluan milik tapak lain</string>
     <string name="error_server_changed">Pelayan bertukar semasa proses ini sedang berjalan. Sila cuba lagi.</string>
+    <string name="auth_network_server">Pelayan Mastodon anda</string>
+    <string name="auth_network_handle">Nama pengguna Bluesky anda</string>
 </resources>

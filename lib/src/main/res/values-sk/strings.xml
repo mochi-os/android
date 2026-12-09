@@ -417,4 +417,6 @@
     <string name="notification_channel_settings">Notifikácie nastavení</string>
     <string name="error_passkey_site">Tento server požiadal o prístupový kľúč, ktorý patrí inej stránke</string>
     <string name="error_server_changed">Server sa zmenil, kým táto akcia prebiehala. Skúste to znova.</string>
+    <string name="auth_network_server">Váš server Mastodon</string>
+    <string name="auth_network_handle">Vaša prezývka Bluesky</string>
 </resources>

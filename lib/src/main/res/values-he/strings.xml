@@ -417,4 +417,6 @@
     <string name="notification_channel_settings">התראות הגדרות</string>
     <string name="error_passkey_site">השרת הזה ביקש מפתח גישה ששייך לאתר אחר</string>
     <string name="error_server_changed">השרת הוחלף בזמן שהפעולה התבצעה. נסו שוב.</string>
+    <string name="auth_network_server">שרת ה-Mastodon שלך</string>
+    <string name="auth_network_handle">שם המשתמש שלך ב-Bluesky</string>
 </resources>

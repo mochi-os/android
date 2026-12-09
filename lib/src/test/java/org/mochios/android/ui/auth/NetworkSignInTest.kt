@@ -1,0 +1,229 @@
+// Copyright © 2026 Mochisoft OÜ
+// SPDX-License-Identifier: AGPL-3.0-only
+// This file is part of Mochi, licensed under the GNU AGPL v3 with the
+// Mochi Application Interface Exception - see license.txt and license-exception.md.
+
+package org.mochios.android.ui.auth
+
+import android.accounts.AccountManager
+import android.os.Looper
+import com.google.gson.JsonObject
+import com.google.gson.JsonParser
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
+import okhttp3.mockwebserver.MockResponse
+import okhttp3.mockwebserver.MockWebServer
+import okhttp3.mockwebserver.RecordedRequest
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.mochios.android.account.MochiAccount
+import org.mochios.android.auth.AuthApi
+import org.mochios.android.auth.AuthRepository
+import org.mochios.android.auth.OAuthPkce
+import org.mochios.android.auth.PasskeyManager
+import org.mochios.android.auth.SessionManager
+import org.mochios.android.auth.TokenApi
+import org.mochios.android.i18n.FakeKeystore
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
+import org.robolectric.annotation.Config
+import retrofit2.Retrofit
+import retrofit2.converter.gson.GsonConverterFactory
+import java.util.concurrent.TimeUnit
+
+/**
+ * Signing in with a Mastodon or Bluesky account: the provider asks for the
+ * account's server or handle before anything is begun; the begin carries it
+ * with the mobile mode, the app's scheme and its PKCE challenge; and an
+ * account nobody holds yet leads to the email step, whose login carries the
+ * pending identity's token so it joins the user the login proves.
+ */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35], shadows = [ShadowCleartextPolicy::class])
+class NetworkSignInTest {
+    private val context = RuntimeEnvironment.getApplication()
+    private lateinit var server: MockWebServer
+    private lateinit var session: SessionManager
+    private lateinit var model: AuthViewModel
+
+    @Before
+    fun begin() {
+        FakeKeystore.install()
+        server = MockWebServer()
+        server.start()
+        ShadowCleartextPolicy.hosts = setOf(server.hostName)
+        shadowOf(AccountManager.get(context)).addAuthenticator(MochiAccount.TYPE)
+        session = SessionManager(context)
+        runBlocking { session.clearAll() }
+        val retrofit = Retrofit.Builder()
+            .baseUrl(server.url("/"))
+            .addConverterFactory(GsonConverterFactory.create())
+            .build()
+        val repository = AuthRepository(retrofit.create(AuthApi::class.java), retrofit.create(TokenApi::class.java), session)
+        model = AuthViewModel(repository, session, PasskeyManager(context, SessionManager(context)))
+        server.enqueue(MockResponse().setBody("""{"email": true, "oauth": {"mastodon": true, "bluesky": true, "google": true}}"""))
+        model.updateServerUrl(server.url("/").toString().trimEnd('/'))
+        model.validateServer()
+        until { model.uiState.value.serverValidated }
+        server.takeRequest(5, TimeUnit.SECONDS)
+    }
+
+    @After
+    fun end() {
+        ShadowCleartextPolicy.hosts = emptySet()
+        server.shutdown()
+    }
+
+    private fun until(done: () -> Boolean) {
+        val deadline = System.currentTimeMillis() + 5_000
+        while (!done()) {
+            shadowOf(Looper.getMainLooper()).idle()
+            check(System.currentTimeMillis() < deadline) { "timed out at ${model.uiState.value}" }
+            Thread.sleep(10)
+        }
+    }
+
+    /** The next request the app makes, letting the main thread run meanwhile. */
+    private fun take(): RecordedRequest {
+        val deadline = System.currentTimeMillis() + 5_000
+        while (true) {
+            server.takeRequest(10, TimeUnit.MILLISECONDS)?.let { return it }
+            shadowOf(Looper.getMainLooper()).idle()
+            check(System.currentTimeMillis() < deadline) { "no request was made, at ${model.uiState.value}" }
+        }
+    }
+
+    private fun body(request: RecordedRequest): JsonObject = JsonParser.parseString(request.body.readUtf8()).asJsonObject
+
+    /** Wait for the begin to answer the consent's address, and take it as the screen does. */
+    private fun launched() {
+        until { model.uiState.value.oauthLaunchUrl != null && !model.uiState.value.isLoading }
+        model.consumeOAuthLaunchUrl()
+    }
+
+    /** Ask [provider] for [value] and begin, answering the begin; the begin's request. */
+    private fun beginNetwork(provider: String, value: String): RecordedRequest {
+        model.startOAuth(provider, "mochi")
+        model.updateNetworkValue(value)
+        server.enqueue(MockResponse().setBody("""{"url": "https://consent.example/authorize", "nonce": "n1"}"""))
+        model.confirmNetworkPrompt()
+        val request = take()
+        launched()
+        return request
+    }
+
+    /** Begin a Mastodon sign-in and return to the app with an exchange answering [answer]. */
+    private fun returnFrom(answer: String): RecordedRequest {
+        beginNetwork("mastodon", "mastodon.example")
+        server.enqueue(MockResponse().setBody(answer))
+        runBlocking { session.setOAuthReturn("exchange-1", null) }
+        return take()
+    }
+
+    /** Verify an emailed code, the server answering a signed-in account; the request. */
+    private fun verify(): RecordedRequest {
+        server.enqueue(MockResponse().addHeader("Set-Cookie", "session=signed; Path=/").setBody("""{"has_identity": true}"""))
+        model.consumeAuthComplete()
+        model.updateCode("123456")
+        model.verifyCode()
+        val request = take()
+        until { model.uiState.value.authComplete || model.uiState.value.error != null }
+        return request
+    }
+
+    @Test
+    fun `a network provider asks for its server or handle before it begins`() {
+        model.startOAuth("mastodon", "mochi")
+        assertEquals("THE POINT: Mastodon asks", "mastodon", model.uiState.value.networkPrompt)
+        assertEquals(NetworkAsks.SERVER, networkAsks("mastodon"))
+        shadowOf(Looper.getMainLooper()).idle()
+        assertNull("THE POINT: nothing is begun before it is answered", server.takeRequest(200, TimeUnit.MILLISECONDS))
+        model.dismissNetworkPrompt()
+        assertNull(model.uiState.value.networkPrompt)
+
+        model.startOAuth("bluesky", "mochi")
+        assertEquals("THE POINT: Bluesky asks", "bluesky", model.uiState.value.networkPrompt)
+        assertEquals(NetworkAsks.HANDLE, networkAsks("bluesky"))
+        // Nothing typed begins nothing.
+        model.confirmNetworkPrompt()
+        shadowOf(Looper.getMainLooper()).idle()
+        assertNull(server.takeRequest(200, TimeUnit.MILLISECONDS))
+        model.dismissNetworkPrompt()
+
+        // CONTROL: another provider asks nothing and begins at once.
+        server.enqueue(MockResponse().setBody("""{"url": "https://accounts.example/authorize", "nonce": "n1"}"""))
+        model.startOAuth("google", "mochi")
+        assertNull(model.uiState.value.networkPrompt)
+        val request = take()
+        assertEquals("/_/auth/oauth/google/begin", request.path)
+        val sent = body(request)
+        assertFalse(sent.has("server") || sent.has("handle"))
+    }
+
+    @Test
+    fun `the begin carries the server or handle with the mode, scheme and challenge`() {
+        val mastodon = beginNetwork("mastodon", " mastodon.example ")
+        assertEquals("/_/auth/oauth/mastodon/begin", mastodon.path)
+        val sent = body(mastodon)
+        assertEquals("THE POINT: the server, trimmed", "mastodon.example", sent.get("server")?.asString)
+        assertFalse("a Mastodon sign-in names no handle", sent.has("handle"))
+        assertEquals("THE POINT: the mobile mode", "mobile", sent.get("mode")?.asString)
+        assertEquals("THE POINT: the app's scheme", "mochi", sent.get("scheme")?.asString)
+        val verifier = runBlocking { session.consumeOAuthVerifier() }
+        assertEquals("THE POINT: the challenge of the verifier held", OAuthPkce.challengeFor(checkNotNull(verifier)), sent.get("challenge")?.asString)
+        assertNull("the prompt closes", model.uiState.value.networkPrompt)
+
+        val bluesky = body(beginNetwork("bluesky", "alice.bsky.social"))
+        assertEquals("THE POINT: the handle", "alice.bsky.social", bluesky.get("handle")?.asString)
+        assertFalse("a Bluesky sign-in names no server", bluesky.has("server"))
+        assertEquals("mobile", bluesky.get("mode")?.asString)
+    }
+
+    @Test
+    fun `an account nobody holds leads to the email step, whose login carries its token`() {
+        val exchange = body(returnFrom("""{"pending": true, "network": "mastodon", "token": "pending-token"}"""))
+        assertEquals("exchange-1", exchange.get("code")?.asString)
+        assertFalse("CONTROL: no token is held before the return", exchange.has("network"))
+        until { model.uiState.value.networkPending != null }
+        assertEquals("THE POINT: the email step, for the Mastodon account", "mastodon", model.uiState.value.networkPending)
+        assertFalse("nobody is signed in", model.uiState.value.authComplete)
+        assertFalse(model.uiState.value.isLoading)
+        assertNull("no session is kept", runBlocking { session.currentToken.first() })
+        model.consumeNetworkPending()
+        assertNull(model.uiState.value.networkPending)
+
+        val login = body(verify())
+        assertEquals("THE POINT: the login carries the pending identity's token", "pending-token", login.get("network")?.asString)
+        assertTrue(model.uiState.value.authComplete)
+
+        // Spent by the login: the next carries none.
+        assertFalse("THE POINT: a spent token is not sent again", body(verify()).has("network"))
+    }
+
+    @Test
+    fun `the token rides on another provider's exchange, and a restart drops it`() {
+        returnFrom("""{"pending": true, "network": "mastodon", "token": "pending-token"}""")
+        until { model.uiState.value.networkPending != null }
+
+        // Signing in with another provider instead carries it on the exchange.
+        server.enqueue(MockResponse().setBody("""{"url": "https://accounts.example/authorize", "nonce": "n2"}"""))
+        model.startOAuth("google", "mochi")
+        take()
+        launched()
+        server.enqueue(MockResponse().setResponseCode(401).setBody("""{"error": "exchange_verifier_mismatch"}"""))
+        runBlocking { session.setOAuthReturn("exchange-2", null) }
+        assertEquals("THE POINT: the exchange carries the token", "pending-token", body(take()).get("network")?.asString)
+        until { model.uiState.value.error != null }
+
+        // The flow starting again drops it.
+        model.resetForLogin()
+        assertFalse("THE POINT: a restarted flow carries no token", body(verify()).has("network"))
+    }
+}

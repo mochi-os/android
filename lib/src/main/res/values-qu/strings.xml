@@ -413,4 +413,6 @@
     <string name="notification_channel_settings">Wakichiykuna willaykuna</string>
     <string name="error_passkey_site">Kay servidorqa huk sitiopa yaykuna llaventa mañakurqa</string>
     <string name="error_server_changed">Kayqa ruwakuchkaptin servidorqa hukchasqa karqan. Kutimanta ruway.</string>
+    <string name="auth_network_server">Mastodon servidorniyki</string>
+    <string name="auth_network_handle">Bluesky identificadorniyki</string>
 </resources>

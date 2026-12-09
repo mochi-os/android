@@ -413,4 +413,6 @@
     <string name="notification_channel_settings">సెట్టింగ్‌ల నోటిఫికేషన్‌లు</string>
     <string name="error_passkey_site">ఈ సర్వర్ వేరే సైట్‌కు చెందిన పాస్‌కీని అడిగింది</string>
     <string name="error_server_changed">ఇది జరుగుతున్నప్పుడు సర్వర్ మారింది. దయచేసి మళ్లీ ప్రయత్నించండి.</string>
+    <string name="auth_network_server">మీ Mastodon సర్వర్</string>
+    <string name="auth_network_handle">మీ Bluesky హ్యాండిల్</string>
 </resources>

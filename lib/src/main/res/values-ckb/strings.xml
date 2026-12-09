@@ -413,4 +413,6 @@
     <string name="notification_channel_settings">ئاگادارکردنەوەکانی ڕێکخستنەکان</string>
     <string name="error_passkey_site">ئەم ڕاژەکارە داوای پاسکییەکی کرد کە هی ماڵپەڕێکی ترە</string>
     <string name="error_server_changed">لە کاتی ئەنجامدانی ئەمەدا ڕاژەکار گۆڕدرا. تکایە دووبارە هەوڵ بدەرەوە.</string>
+    <string name="auth_network_server">ڕاژەکارەکەت لە Mastodon</string>
+    <string name="auth_network_handle">ناوی بەکارهێنەرەکەت لە Bluesky</string>
 </resources>

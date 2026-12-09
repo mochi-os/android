@@ -413,4 +413,6 @@
     <string name="notification_channel_settings">સેટિંગ્સ સૂચનાઓ</string>
     <string name="error_passkey_site">આ સર્વરે બીજી સાઇટની પાસકી માંગી</string>
     <string name="error_server_changed">આ ચાલુ હતું ત્યારે સર્વર બદલાઈ ગયું. કૃપા કરીને ફરી પ્રયાસ કરો.</string>
+    <string name="auth_network_server">તમારું Mastodon સર્વર</string>
+    <string name="auth_network_handle">તમારું Bluesky હેન્ડલ</string>
 </resources>

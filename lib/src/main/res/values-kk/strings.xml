@@ -414,4 +414,6 @@
     <string name="notification_channel_settings">Параметрлер хабарландырулары</string>
     <string name="error_passkey_site">Бұл сервер басқа сайтқа тиесілі кіру кілтін сұрады</string>
     <string name="error_server_changed">Бұл орындалып жатқанда сервер ауысты. Қайталап көріңіз.</string>
+    <string name="auth_network_server">Mastodon серверіңіз</string>
+    <string name="auth_network_handle">Bluesky пайдаланушы атыңыз</string>
 </resources>

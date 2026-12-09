@@ -413,4 +413,6 @@
     <string name="notification_channel_settings">Asetusten ilmoitukset</string>
     <string name="error_passkey_site">Tämä palvelin pyysi avainkoodia, joka kuuluu toiselle sivustolle</string>
     <string name="error_server_changed">Palvelin vaihtui tämän ollessa kesken. Yritä uudelleen.</string>
+    <string name="auth_network_server">Mastodon-palvelimesi</string>
+    <string name="auth_network_handle">Bluesky-käyttäjätunnuksesi</string>
 </resources>

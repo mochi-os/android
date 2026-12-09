@@ -413,4 +413,6 @@
     <string name="notification_channel_settings">Béwara Setélan</string>
     <string name="error_passkey_site">Server ieu ménta konci akses milik situs séjén</string>
     <string name="error_server_changed">Server robah nalika ieu nuju lumangsung. Mangga cobian deui.</string>
+    <string name="auth_network_server">Server Mastodon anjeun</string>
+    <string name="auth_network_handle">Landihan Bluesky anjeun</string>
 </resources>

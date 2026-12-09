@@ -420,4 +420,6 @@
     <string name="notification_channel_settings">Notifiki tal-Issettjar</string>
     <string name="error_passkey_site">Dan is-server talab ċavetta tal-aċċess li tappartjeni lil sit ieħor</string>
     <string name="error_server_changed">Is-server inbidel waqt li dan kien għaddej. Jekk jogħġbok erġa\' pprova.</string>
+    <string name="auth_network_server">Is-server Mastodon tiegħek</string>
+    <string name="auth_network_handle">L-isem tal-utent tiegħek fuq Bluesky</string>
 </resources>

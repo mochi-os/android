@@ -413,4 +413,6 @@
     <string name="notification_channel_settings">Ezarpenen jakinarazpenak</string>
     <string name="error_passkey_site">Zerbitzari honek beste gune bati dagokion sarbide-gako bat eskatu du</string>
     <string name="error_server_changed">Zerbitzaria aldatu egin da hau abian zegoen bitartean. Saiatu berriro.</string>
+    <string name="auth_network_server">Zure Mastodon zerbitzaria</string>
+    <string name="auth_network_handle">Zure Bluesky erabiltzaile-izena</string>
 </resources>

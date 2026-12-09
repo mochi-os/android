@@ -413,4 +413,6 @@
     <string name="notification_channel_settings">Известия от настройките</string>
     <string name="error_passkey_site">Този сървър поиска ключ за достъп, който принадлежи на друг сайт</string>
     <string name="error_server_changed">Сървърът беше сменен, докато това се изпълняваше. Моля, опитайте отново.</string>
+    <string name="auth_network_server">Вашият Mastodon сървър</string>
+    <string name="auth_network_handle">Вашето потребителско име в Bluesky</string>
 </resources>

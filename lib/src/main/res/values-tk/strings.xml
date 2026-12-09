@@ -413,4 +413,6 @@
     <string name="notification_channel_settings">Sazlamalar bildirişleri</string>
     <string name="error_passkey_site">Bu serwer başga saýta degişli geçiş açaryny sorady</string>
     <string name="error_server_changed">Bu dowam edýärkä serwer üýtgedi. Täzeden synanyşyň.</string>
+    <string name="auth_network_server">Mastodon serweriň</string>
+    <string name="auth_network_handle">Bluesky lakamyň</string>
 </resources>

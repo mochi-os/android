@@ -413,4 +413,6 @@
     <string name="notification_channel_settings">Կարգավորումների ծանուցումներ</string>
     <string name="error_passkey_site">Այս սերվերը խնդրեց մեկ այլ կայքի անցաբանալի</string>
     <string name="error_server_changed">Սերվերը փոխվեց, մինչ սա ընթացքի մեջ էր։ Խնդրում ենք նորից փորձել։</string>
+    <string name="auth_network_server">Ձեր Mastodon սերվերը</string>
+    <string name="auth_network_handle">Ձեր Bluesky օգտանունը</string>
 </resources>

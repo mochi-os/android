@@ -421,4 +421,6 @@
     <string name="notification_channel_settings">إشعارات الإعدادات</string>
     <string name="error_passkey_site">طلب هذا الخادم مفتاح مرور يخص موقعًا آخر</string>
     <string name="error_server_changed">تغيّر الخادم أثناء تنفيذ هذه العملية. يرجى المحاولة مرة أخرى.</string>
+    <string name="auth_network_server">خادم Mastodon الخاص بك</string>
+    <string name="auth_network_handle">معرّفك على Bluesky</string>
 </resources>

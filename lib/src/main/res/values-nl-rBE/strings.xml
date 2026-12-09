@@ -57,4 +57,6 @@
     <string name="tags_interest_down">Minder zoals dit tonen</string>
     <string name="game_chat_move_played_you">U speelde %1$s</string>
     <string name="field_type_enumerated">Opgesomd</string>
+    <string name="auth_network_server">Uw Mastodon-server</string>
+    <string name="auth_network_handle">Uw Bluesky-gebruikersnaam</string>
 </resources>

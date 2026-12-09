@@ -413,4 +413,6 @@
     <string name="notification_channel_settings">Sanarwar saituna</string>
     <string name="error_passkey_site">Wannan sabar ta nemi maɓallin shiga na wani shafin</string>
     <string name="error_server_changed">Sabar ta canza yayin da wannan ke gudana. Don Allah a sake gwadawa.</string>
+    <string name="auth_network_server">Sabar Mastodon ɗinka</string>
+    <string name="auth_network_handle">Sunan mai amfaninka na Bluesky</string>
 </resources>

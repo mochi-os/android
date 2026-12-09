@@ -413,4 +413,6 @@
     <string name="notification_channel_settings">מעלדונגען פֿון אײַנשטעלונגען</string>
     <string name="error_passkey_site">דער סערווער האָט געבעטן אַ פּאַסקיי וואָס געהערט צו אַן אַנדער זייטל</string>
     <string name="error_server_changed">דער סערווער האָט זיך געביטן בשעת דאָס איז געווען אין גאַנג. ביטע פּרוביר ווידער.</string>
+    <string name="auth_network_server">אײַער Mastodon סערווער</string>
+    <string name="auth_network_handle">אײַער Bluesky צונאָמען</string>
 </resources>

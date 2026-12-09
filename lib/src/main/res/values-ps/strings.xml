@@ -413,4 +413,6 @@
     <string name="notification_channel_settings">د تنظیماتو خبرتیاوې</string>
     <string name="error_passkey_site">دې سرور د بل سایټ پاسکي وغوښته</string>
     <string name="error_server_changed">د دې کار په جریان کې سرور بدل شو. مهرباني وکړئ بیا هڅه وکړئ.</string>
+    <string name="auth_network_server">ستاسو د Mastodon سرور</string>
+    <string name="auth_network_handle">ستاسو د Bluesky مستعار نوم</string>
 </resources>

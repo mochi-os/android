@@ -413,4 +413,6 @@
     <string name="notification_channel_settings">Notifikasi Pengaturan</string>
     <string name="error_passkey_site">Server ini meminta kunci sandi milik situs lain</string>
     <string name="error_server_changed">Server berubah saat proses ini berlangsung. Silakan coba lagi.</string>
+    <string name="auth_network_server">Server Mastodon Anda</string>
+    <string name="auth_network_handle">Nama pengguna Bluesky Anda</string>
 </resources>

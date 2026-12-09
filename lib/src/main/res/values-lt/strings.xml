@@ -417,4 +417,6 @@
     <string name="notification_channel_settings">Nustatymų pranešimai</string>
     <string name="error_passkey_site">Šis serveris paprašė slaptarakčio, priklausančio kitai svetainei</string>
     <string name="error_server_changed">Serveris pasikeitė, kol tai vyko. Bandykite dar kartą.</string>
+    <string name="auth_network_server">Jūsų Mastodon serveris</string>
+    <string name="auth_network_handle">Jūsų Bluesky vartotojo vardas</string>
 </resources>

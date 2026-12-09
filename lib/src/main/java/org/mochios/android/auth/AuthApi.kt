@@ -29,7 +29,16 @@ data class VerifyResponse(
     val name: String? = null,
     val mfa: Boolean? = null,
     val partial: String? = null,
-    val remaining: List<String>? = null
+    val remaining: List<String>? = null,
+    /**
+     * An exchange's answer for a sign-in with a Mastodon or Bluesky account
+     * nobody holds yet: [network] names the network, and [token] the pending
+     * identity, which the login that follows carries so it joins the user it
+     * proves. No session is made.
+     */
+    val pending: Boolean? = null,
+    val network: String? = null,
+    val token: String? = null
 )
 
 data class PasskeyBeginResponse(
@@ -84,7 +93,11 @@ data class OAuthBeginRequest(
     val target: String = "",
     /** Step-up re-authentication proof, required by the server when [link] is
      *  true and ignored otherwise (signing in is not a credential change). */
-    val token: String = ""
+    val token: String = "",
+    /** The account's server, for a sign-in with a Mastodon account. */
+    val server: String? = null,
+    /** The account's handle, for a sign-in with a Bluesky account. */
+    val handle: String? = null
 )
 
 data class OAuthBeginResponse(
@@ -99,7 +112,9 @@ data class OAuthBeginResponse(
 
 data class OAuthExchangeRequest(
     val code: String,
-    val verifier: String
+    val verifier: String,
+    /** A pending network identity's token, for a sign-in to join ([VerifyResponse.token]). */
+    val network: String? = null
 )
 
 /** What the exchange returns for a LINK ceremony: the provider now attached. */
@@ -113,21 +128,25 @@ data class OAuthGrantResponse(
     val account: String = ""
 )
 
-// Request bodies
+// Request bodies. A login's [network] is the token of a pending network
+// identity ([VerifyResponse.token]), which the login joins to the user it
+// proves; null when the app holds none.
 data class EmailRequest(val email: String)
-data class CodeRequest(val code: String)
-data class TotpRequest(val email: String, val code: String)
+data class CodeRequest(val code: String, val network: String? = null)
+data class TotpRequest(val email: String, val code: String, val network: String? = null)
 data class MfaRequest(
     val partial: String,
     @SerializedName("email_code") val emailCode: String? = null,
-    @SerializedName("totp_code") val totpCode: String? = null
+    @SerializedName("totp_code") val totpCode: String? = null,
+    val network: String? = null
 )
 data class PasskeyFinishRequest(
     val ceremony: String,
     val id: String,
     val rawId: String,
     val type: String,
-    val response: PasskeyResponseData
+    val response: PasskeyResponseData,
+    val network: String? = null
 )
 data class PasskeyResponseData(
     val clientDataJSON: String,
@@ -135,7 +154,7 @@ data class PasskeyResponseData(
     val signature: String
 )
 data class IdentityRequest(val name: String, val privacy: String = "public")
-data class RecoveryRequest(val username: String, val code: String)
+data class RecoveryRequest(val username: String, val code: String, val network: String? = null)
 
 interface AuthApi {
 

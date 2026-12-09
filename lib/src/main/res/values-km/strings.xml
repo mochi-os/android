@@ -412,4 +412,6 @@
     <string name="notification_channel_settings">ការជូនដំណឹងពីការកំណត់</string>
     <string name="error_passkey_site">ម៉ាស៊ីនមេនេះបានស្នើសុំកូនសោចូលដែលជារបស់គេហទំព័រផ្សេង</string>
     <string name="error_server_changed">ម៉ាស៊ីនមេបានផ្លាស់ប្ដូរ ខណៈពេលដែលកំពុងដំណើរការនេះ។ សូមព្យាយាមម្ដងទៀត។</string>
+    <string name="auth_network_server">ម៉ាស៊ីនមេ Mastodon របស់អ្នក</string>
+    <string name="auth_network_handle">ឈ្មោះអ្នកប្រើ Bluesky របស់អ្នក</string>
 </resources>

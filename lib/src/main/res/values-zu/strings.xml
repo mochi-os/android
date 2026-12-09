@@ -413,4 +413,6 @@
     <string name="notification_channel_settings">Izaziso zezilungiselelo</string>
     <string name="error_passkey_site">Le seva icele ukhiye wokungena wesinye isayithi</string>
     <string name="error_server_changed">Iseva ishintshile ngesikhathi lokhu kuqhubeka. Sicela uzame futhi.</string>
+    <string name="auth_network_server">Iseva yakho ye-Mastodon</string>
+    <string name="auth_network_handle">Isidlaliso sakho se-Bluesky</string>
 </resources>
