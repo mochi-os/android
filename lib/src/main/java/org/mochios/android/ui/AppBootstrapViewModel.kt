@@ -42,9 +42,11 @@ import org.mochios.android.i18n.LanguageStore
 import org.mochios.android.i18n.LocaleHelper
 import org.mochios.android.i18n.PreferencesManager
 import org.mochios.android.notifications.NotificationsUnreadStore
+import org.mochios.android.push.Departure
 import org.mochios.android.push.PushService
 import org.mochios.android.push.PushTransport
 import org.mochios.android.push.RegistrationStore
+import org.mochios.android.util.catching
 import org.mochios.android.util.serverOrigin
 import org.mochios.android.websocket.MochiWebSocket
 import javax.inject.Inject
@@ -105,13 +107,14 @@ class AppBootstrapViewModel internal constructor(
     private val unreadStore: NotificationsUnreadStore,
     private val context: Context,
     private val teardown: suspend (Context) -> Unit = { app -> PushTransport.tearDown(app) },
-    private val retire: suspend (Context) -> Unit,
+    private val retire: suspend (Departure) -> Unit,
 ) : ViewModel() {
 
     /**
-     * [retire] drops the device's push account from the server at sign-out
-     * ([PushService.removeAccount]); a test holds it, to leave the app while
-     * a sign-out waits on the server. [teardown] stops the device's push once
+     * [retire] drops the push accounts of the account signing out from its
+     * server ([PushService.removeAccount]); a test holds it, to leave the app
+     * while a sign-out waits on the server, or hears which account, session
+     * and server it was handed. [teardown] stops the device's push once
      * no session is held ([PushTransport.tearDown]); a test hears whether it
      * ran. The UnifiedPush registration of each account taken off the phone
      * is retired by [SessionManager], whichever sign-out takes it.
@@ -123,7 +126,10 @@ class AppBootstrapViewModel internal constructor(
         webSocket: MochiWebSocket,
         unreadStore: NotificationsUnreadStore,
         @ApplicationContext context: Context,
-    ) : this(sessionManager, authRepository, preferencesManager, webSocket, unreadStore, context, retire = { app -> PushService.removeAccount(app) })
+    ) : this(
+        sessionManager, authRepository, preferencesManager, webSocket, unreadStore, context,
+        retire = { departure -> PushService.removeAccount(context, departure) },
+    )
 
     private val _stage = MutableStateFlow<AuthStage>(AuthStage.Booting)
     val stage: StateFlow<AuthStage> = _stage.asStateFlow()
@@ -334,15 +340,21 @@ class AppBootstrapViewModel internal constructor(
         val occupant = sessionManager.occupant()
         captured.complete(occupant.session)
         val identity = occupant.identity?.takeIf { it.isNotBlank() }
+        // The server the session is for, read between two reads of the
+        // session: another server chosen drops the session before it is
+        // held, so the same session found again was held on the server read.
+        // Otherwise none is known, and nothing is sent.
+        val server = sessionManager.server.value.takeIf { sessionManager.occupant().session == occupant.session }
         // Stop the notifications poller + websocket first: otherwise the
         // socket keeps reconnect-looping and the unread-count call 401s
         // once the session cookie is dropped.
         unreadStore.stop()
         webSocket.disconnectAll()
-        // Drop the device's push account server-side while the session can
+        // Drop the account's push accounts server-side while its session can
         // still mint a notifications token — once the session is cleared
         // the call would 401 and the server would keep pushing to this device.
-        retire(context)
+        // The account is the session's, as is its server, not the one bound.
+        retire(Departure(identity, occupant.session, server))
         // Another session put in place while the sign-out waited is
         // another account's: that one stays, with the push it set up,
         // and only the account signed out goes, unless it is the one
@@ -481,11 +493,10 @@ class AppBootstrapViewModel internal constructor(
             mint = { authRepository.fetchToken(appName, fresh = true) },
             // One `_/identity` fetch, shared with publishAccount below.
             identity = {
-                runCatching { authRepository.getIdentityInfo() }
-                    .onFailure { e ->
-                        // Abandoned after a 401 or an unreachable mint: not a failure.
-                        if (e !is CancellationException) Log.w(TAG, "getIdentityInfo failed at bootstrap", e)
-                    }
+                // Abandoned after a 401 or an unreachable mint, the read is
+                // cancelled, which is no failure: it is thrown on, not logged.
+                catching { authRepository.getIdentityInfo() }
+                    .onFailure { e -> Log.w(TAG, "getIdentityInfo failed at bootstrap", e) }
                     .getOrNull()
             },
             // The preferences, the theme among them, are a best-effort warm-up.
@@ -776,7 +787,7 @@ internal suspend fun startup(
     identity: suspend () -> IdentityInfo?,
     preferences: suspend () -> Unit,
 ): Startup = coroutineScope {
-    val warm = async { runCatching { preferences() } }
+    val warm = async { catching { preferences() } }
     val read = async { identity() }
     val result = mint()
     val failure = result.exceptionOrNull()

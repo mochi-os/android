@@ -19,8 +19,10 @@ import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
 import org.json.JSONObject
 import org.mochios.android.BuildConfig
+import org.mochios.android.api.Pinned
 import org.mochios.android.auth.AuthRepository
 import org.mochios.android.auth.SessionManager
+import org.mochios.android.util.catching
 
 /**
  * Server-driven transport selection: `/notifications/-/push/setup` answers
@@ -164,7 +166,9 @@ object PushTransport {
             val outcome = if (firebaseConfig == null) FcmRegistrar.Outcome.FAILED
             else FcmRegistrar.connect(context, client, server, firebaseConfig)
             when (outcome) {
-                FcmRegistrar.Outcome.REGISTERED, FcmRegistrar.Outcome.FRESH -> {
+                // UNBOUND: FCM is up, and the account is registered once one
+                // is bound, by the configure that follows the binding.
+                FcmRegistrar.Outcome.REGISTERED, FcmRegistrar.Outcome.FRESH, FcmRegistrar.Outcome.UNBOUND -> {
                     recordTransport(context, server, TRANSPORT_FCM)
                     // No UnifiedPush distributor, and no status notification, while
                     // on FCM.
@@ -216,7 +220,7 @@ object PushTransport {
             Log.i(TAG, "tearDown(): stopping push service and unregistering FCM")
             runCatching { PushService.stop(context) }
                 .onFailure { Log.w(TAG, "PushService.stop failed: ${it.message}") }
-            runCatching { FcmRegistrar.disconnect(context) }
+            catching { FcmRegistrar.disconnect(context) }
                 .onFailure { Log.w(TAG, "FcmRegistrar.disconnect failed: ${it.message}") }
             // The next sign-in registers afresh whatever the memo held.
             RegistrationStore(context).clear()
@@ -228,7 +232,9 @@ object PushTransport {
         sessionManager: SessionManager,
         dropFcm: Boolean,
     ) {
-        if (dropFcm) runCatching { FcmRegistrar.disconnect(context) }
+        // A configure cancelled as FCM is let go goes no further: neither the
+        // push service nor a registration is started for it.
+        if (dropFcm) catching { FcmRegistrar.disconnect(context) }
         PushService.start(context)
         // MochiPushClient.register needs a stable instance; with no bound
         // identity yet, skip it - PushService is running and the next bootstrap
@@ -261,7 +267,13 @@ object PushTransport {
             .apply()
     }
 
-    private suspend fun fetchSetup(
+    /**
+     * [server]'s push setup, asked with the notifications token of the
+     * session held. Held to [server] ([Pinned]): the token is its account's,
+     * and the shared client would send it to whichever server is chosen by
+     * then, so another chosen meanwhile has the request refused unsent.
+     */
+    internal suspend fun fetchSetup(
         authRepository: AuthRepository,
         client: OkHttpClient,
         server: String,
@@ -274,6 +286,7 @@ object PushTransport {
             .url(url)
             .header("Authorization", "Bearer $appToken")
             .post(JSONObject().toString().toRequestBody("application/json".toMediaType()))
+            .tag(Pinned::class.java, Pinned(server))
             .build()
         client.newCall(request).execute().use { resp ->
             if (!resp.isSuccessful) {

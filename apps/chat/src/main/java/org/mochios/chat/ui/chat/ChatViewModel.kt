@@ -41,6 +41,7 @@ import org.mochios.android.push.VisibleEntity
 import org.mochios.android.ui.components.LastViewedStore
 import org.mochios.android.util.REFRESH_DEBOUNCE
 import org.mochios.android.util.SEARCH_DEBOUNCE
+import org.mochios.android.util.catching
 import org.mochios.android.util.mergeNewest
 import org.mochios.android.websocket.MochiWebSocket
 import org.mochios.android.websocket.REOPEN
@@ -653,12 +654,14 @@ class ChatViewModel @Inject constructor(
                 // Offer friends without an existing 1-on-1 chat as destinations
                 // (those with one already appear in the chats list) — matching
                 // web. Forwarding to a friend creates the chat server-side.
-                val friends = runCatching {
+                val friends = catching {
                     repository.getNewChatData().friends.filter { it.chat.isEmpty() }
                 }.getOrDefault(emptyList())
                 _uiState.value = _uiState.value.copy(
                     forwardChats = chats, forwardFriends = friends, forwardLoading = false,
                 )
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 _uiState.value = _uiState.value.copy(forwardLoading = false).failed(e.toMochiError())
             }

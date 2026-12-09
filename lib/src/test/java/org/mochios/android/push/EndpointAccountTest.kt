@@ -54,7 +54,8 @@ import java.util.concurrent.atomic.AtomicInteger
  * removal is posted for the account bound then, nor anything kept for it.
  * The same holds for an FCM registration's answer, which is kept under the
  * account it was posted for, and only while that account is still the one
- * bound and signed in.
+ * bound and signed in. With no account bound, an FCM registration is not
+ * posted at all.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
@@ -350,6 +351,16 @@ class EndpointAccountTest {
     fun `an FCM registration keeps its push account under the account bound`() {
         assertEquals(FcmRegistrar.Outcome.REGISTERED, install())
         assertEquals(listOf(listOf("token-B"), null, "push-B", true), left())
+    }
+
+    // Posted with no account bound, the registration made the session's
+    // account a push account no sign-out knew to remove: nothing was kept.
+    @Test
+    fun `an FCM registration with no account bound posts nothing`() {
+        runBlocking { session.unbind("B", null) }
+        assertEquals("THE POINT", FcmRegistrar.Outcome.UNBOUND, install())
+        assertEquals("THE POINT: nothing posted, nothing kept", listOf(emptyList<String>(), null, null, false), left())
+        assertEquals("nor a token minted", 0, minted.get())
     }
 
     // The answer was kept under whichever account was bound when it came:

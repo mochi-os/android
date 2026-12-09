@@ -13,6 +13,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.google.gson.Gson
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -28,6 +29,7 @@ import org.mochios.android.api.MochiError
 import org.mochios.android.api.toMochiError
 import org.mochios.android.files.Upload
 import org.mochios.android.files.UploadTracker
+import org.mochios.android.util.catching
 import org.mochios.market.R
 import org.mochios.market.lib.minorToMajorText
 import org.mochios.market.lib.toMinorUnits
@@ -194,13 +196,13 @@ class EditListingViewModel @Inject constructor(
             _state.value = _state.value.copy(isLoading = true, error = null)
             try {
                 val categories = repository.listCategories()
-                val stripe = runCatching { repository.stripeStatus() }.getOrNull()
+                val stripe = catching { repository.stripeStatus() }.getOrNull()
                 // The server's per-currency minimums gate publishing; the
                 // compiled-in table is only the fallback while they are unknown.
-                val fees = runCatching { repository.getFees() }.getOrNull()
+                val fees = catching { repository.getFees() }.getOrNull()
                 // Shipping options name regions by code; without the server's
                 // list the editor offers the platform's countries.
-                val regions = runCatching { repository.shippingRegions() }.getOrNull()
+                val regions = catching { repository.shippingRegions() }.getOrNull()
                 if (isNew) {
                     _state.value = _state.value.copy(
                         isLoading = false,
@@ -220,7 +222,7 @@ class EditListingViewModel @Inject constructor(
                     // The owner route: the public list answers 404 for a draft
                     // or moderation-held listing, which hid every photo but the
                     // cover from the seller who uploaded them.
-                    val photos = runCatching {
+                    val photos = catching {
                         repository.listOwnedPhotos(initialId).sortedBy { it.rank }
                     }.getOrElse { listOfNotNull(detail.listing.photo) }
                     val loaded = fromListing(
@@ -236,6 +238,8 @@ class EditListingViewModel @Inject constructor(
                     val relisted = repository.takeRelisted(initialId)
                     _state.value = if (relisted == null) loaded else relistedInto(loaded, relisted)
                 }
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 _state.value = _state.value.copy(
                     isLoading = false,

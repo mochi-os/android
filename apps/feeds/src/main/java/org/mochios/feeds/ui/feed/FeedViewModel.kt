@@ -31,6 +31,7 @@ import org.mochios.android.util.REFRESH_DEBOUNCE
 import org.mochios.android.util.REOPEN_GRACE
 import org.mochios.android.util.UndoChain
 import org.mochios.android.util.appendDistinct
+import org.mochios.android.util.catching
 import org.mochios.android.util.mergeReload
 import org.mochios.android.websocket.MochiWebSocket
 import org.mochios.android.websocket.REOPEN
@@ -743,7 +744,7 @@ class FeedViewModel @Inject constructor(
             restore = {
                 if (_currentSort.value == sort) {
                     _currentSort.value = previous
-                    if (saved) viewModelScope.launch { runCatching { saveSort(previous) } }
+                    if (saved) viewModelScope.launch { catching { saveSort(previous) } }
                 }
             },
         )

@@ -10,6 +10,7 @@ import android.content.Context
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -23,6 +24,7 @@ import org.mochios.android.auth.SessionManager
 import org.mochios.android.auth.ShellApi
 import org.mochios.android.auth.shellRequest
 import org.mochios.android.R
+import org.mochios.android.util.catching
 import java.time.DayOfWeek
 import java.time.temporal.WeekFields
 import java.util.Locale
@@ -205,7 +207,7 @@ class PreferencesManager @Inject internal constructor(
                     return
                 }
                 scope.launch {
-                    if (sessionManager.isAuthenticated.first()) runCatching { refresh() }
+                    if (sessionManager.isAuthenticated.first()) catching { refresh() }
                 }
             }
         })
@@ -218,7 +220,7 @@ class PreferencesManager @Inject internal constructor(
         // depend on the report, and in series the two cost every cold start an
         // extra round trip. Failure is fine: the server then keeps whatever it
         // last heard.
-        launch { runCatching { shellApi.boot(shellRequest()) } }
+        launch { catching { shellApi.boot(shellRequest()) } }
         read()
     }
 
@@ -228,6 +230,8 @@ class PreferencesManager @Inject internal constructor(
             ?: return
         val resp = try {
             api.getPreferences("Bearer $token")
+        } catch (e: CancellationException) {
+            throw e
         } catch (_: Exception) {
             return
         }

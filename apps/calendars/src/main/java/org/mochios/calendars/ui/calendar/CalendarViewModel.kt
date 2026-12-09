@@ -36,6 +36,7 @@ import org.mochios.android.files.UploadTracker
 import org.mochios.android.ui.components.LastViewedStore
 import org.mochios.android.util.NaturalCompare
 import org.mochios.android.util.Zones
+import org.mochios.android.util.catching
 import org.mochios.android.files.PendingExport
 import org.mochios.calendars.R
 import org.mochios.calendars.di.Viewer
@@ -487,7 +488,7 @@ class CalendarViewModel @Inject constructor(
             return
         }
         viewModelScope.launch {
-            val stored = runCatching { repository.getEvent(event) }.getOrNull()
+            val stored = catching { repository.getEvent(event) }.getOrNull()
             if (stored == null || stored.calendar !in _uiState.value.hidden) {
                 pending = null
                 return@launch
@@ -588,7 +589,7 @@ class CalendarViewModel @Inject constructor(
         val first = if (reset) 0 else state.earliest
         val last = if (reset) 0 else state.latest
         val bounding = async {
-            runCatching { repository.eventBounds(shown) }.getOrDefault(Bounds())
+            catching { repository.eventBounds(shown) }.getOrDefault(Bounds())
         }
         val requests = (first..last).map { index ->
             async {
@@ -1730,7 +1731,7 @@ class CalendarViewModel @Inject constructor(
         _importing.value = Tally(calendar = calendar.id, name = calendar.name)
         viewModelScope.launch {
             // The name it is staged under when its provider gives none.
-            val file = runCatching { repository.stageFile(uri, "calendar.ics") }.getOrNull()
+            val file = catching { repository.stageFile(uri, "calendar.ics") }.getOrNull()
             if (file == null) {
                 _importing.value = null
                 _events.tryEmit(CalendarEvent.Unreadable)

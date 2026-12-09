@@ -70,6 +70,7 @@ import org.mochios.android.ui.components.MochiIconButton
 import org.mochios.android.ui.components.MochiOutlinedButton
 import org.mochios.android.ui.components.MochiTextField
 import org.mochios.android.share.ShareSheet
+import org.mochios.android.util.catching
 import org.mochios.market.R
 import org.mochios.market.lib.formatPrice
 import org.mochios.market.model.Currency
@@ -258,7 +259,7 @@ fun MyListingsScreen(
         var checked by remember(candidate.id) { mutableStateOf(draft) }
         LaunchedEffect(candidate.id) {
             if (!draft) {
-                removal = runCatching { marketRepo.listingRemovalCheck(candidate.id) }.getOrNull()
+                removal = catching { marketRepo.listingRemovalCheck(candidate.id) }.getOrNull()
                 checked = true
             }
         }

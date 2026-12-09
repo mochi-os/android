@@ -8,6 +8,7 @@ package org.mochios.android.push
 import android.content.ContextWrapper
 import android.content.SharedPreferences
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -69,5 +70,28 @@ class PushAccountStoreTest {
         check(!owing.isAlive && !keeping.isAlive) { "the retirement or the answer never ended" }
         assertEquals("THE POINT: the answer kept is held", "new", store.read("interleaved"))
         assertEquals("and the one retired is owed its removal", setOf("old"), store.owed("interleaved"))
+    }
+
+    // A removal confirmed for one push account forgot the one a registration
+    // had kept in its place meanwhile.
+    @Test
+    fun `a push account is forgotten as removed only while it is the one held`() {
+        val store = PushAccountStore(context)
+        store.store("A", "new")
+        store.clear("A", "old")
+        assertEquals("THE POINT: another held is kept", "new", store.read("A"))
+        store.clear("A", "new")
+        assertNull("the one removed is forgotten", store.read("A"))
+    }
+
+    @Test
+    fun `the instances listed are those holding a push account`() {
+        val store = PushAccountStore(context)
+        store.store("A", "push-A")
+        store.store("B", "push-B")
+        store.owe("B")
+        store.store("C", "push-C")
+        store.clear("C")
+        assertEquals("THE POINT: neither one owing alone nor one cleared", setOf("A"), store.instances())
     }
 }

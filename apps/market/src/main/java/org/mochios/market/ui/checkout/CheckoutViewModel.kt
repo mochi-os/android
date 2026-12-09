@@ -10,6 +10,7 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -20,6 +21,7 @@ import kotlinx.coroutines.launch
 import org.mochios.android.api.MochiError
 import org.mochios.android.api.toMochiError
 import org.mochios.android.api.userMessage
+import org.mochios.android.util.catching
 import org.mochios.market.R
 import org.mochios.market.lib.cheapestFor
 import org.mochios.market.lib.currencyDecimals
@@ -164,8 +166,8 @@ class CheckoutViewModel @Inject constructor(
                 // The regions say which options cover the buyer's country, and
                 // the account holds the buyer's saved address; neither is
                 // needed to check out, so either may fail quietly.
-                val regions = runCatching { repository.shippingRegions() }.getOrNull()
-                val account = runCatching { repository.getAccount() }.getOrNull()
+                val regions = catching { repository.shippingRegions() }.getOrNull()
+                val account = catching { repository.getAccount() }.getOrNull()
                 val delivery = preselectDelivery(detail.listing, detail.shipping)
                 // Seed the pay-what-you-want field with the listing minimum: an
                 // empty field skips the client-side amount check and the server
@@ -188,6 +190,8 @@ class CheckoutViewModel @Inject constructor(
                     amountText = amountSeed,
                 )
                 _uiState.value = if (account != null && !loaded.addressTouched) seeded(loaded, account) else loaded
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 _uiState.value = _uiState.value.copy(
                     isLoading = false,

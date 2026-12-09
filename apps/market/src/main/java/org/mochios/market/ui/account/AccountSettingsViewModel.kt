@@ -18,6 +18,7 @@ import kotlinx.coroutines.launch
 import org.mochios.android.api.MochiError
 import org.mochios.android.api.toMochiError
 import org.mochios.android.model.PlaceData
+import org.mochios.android.util.catching
 import org.mochios.market.lib.ParsedLocation
 import org.mochios.market.lib.parseLocation
 import org.mochios.market.model.Account
@@ -98,7 +99,7 @@ class AccountSettingsViewModel @Inject constructor(
     /** The country list the address picks from. Best-effort: the platform's stands in. */
     private fun loadRegions() {
         viewModelScope.launch {
-            val regions = runCatching { repo.shippingRegions() }.getOrNull() ?: return@launch
+            val regions = catching { repo.shippingRegions() }.getOrNull() ?: return@launch
             _state.value = _state.value.copy(regions = regions)
         }
     }

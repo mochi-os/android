@@ -35,6 +35,7 @@ import org.mochios.android.ui.components.LoadState
 import org.mochios.android.ui.components.SaveStatus
 import org.mochios.android.util.REFRESH_DEBOUNCE
 import org.mochios.android.util.UnsavedEdits
+import org.mochios.android.util.catching
 import org.mochios.android.websocket.MochiWebSocket
 import org.mochios.android.websocket.REOPEN
 import org.mochios.projects.model.Activity
@@ -425,7 +426,7 @@ class ObjectDetailViewModel @Inject constructor(
                         repository.createComment(projectId, objectId, content, parent, files, tracker)
                         // Fetched before the upload ends, so the comment takes
                         // the place of the files in flight.
-                        val comments = runCatching {
+                        val comments = catching {
                             repository.getComments(projectId, objectId)
                         }.getOrNull()
                         if (objectId == currentObjectId) {
@@ -438,6 +439,8 @@ class ObjectDetailViewModel @Inject constructor(
                     } finally {
                         repository.discardStaged(files)
                     }
+                } catch (e: CancellationException) {
+                    throw e
                 } catch (e: Exception) {
                     _actionFailed.tryEmit(e.toMochiError())
                 }
@@ -750,7 +753,7 @@ class ObjectDetailViewModel @Inject constructor(
                         repository.createAttachment(projectId, objectId, files, tracker)
                         // Fetched before the upload ends, so the files go from
                         // in flight to the gallery with nothing blank between.
-                        val attachments = runCatching {
+                        val attachments = catching {
                             repository.getAttachments(projectId, objectId)
                         }.getOrNull()
                         if (objectId == currentObjectId) {
@@ -763,6 +766,8 @@ class ObjectDetailViewModel @Inject constructor(
                     } finally {
                         repository.discardStaged(files)
                     }
+                } catch (e: CancellationException) {
+                    throw e
                 } catch (e: Exception) {
                     _actionFailed.tryEmit(e.toMochiError())
                 }

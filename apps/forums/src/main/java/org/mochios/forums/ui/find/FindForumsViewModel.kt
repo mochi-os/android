@@ -22,6 +22,7 @@ import kotlinx.coroutines.launch
 import org.mochios.android.api.MochiError
 import org.mochios.android.api.toMochiError
 import org.mochios.android.util.SEARCH_DEBOUNCE
+import org.mochios.android.util.catching
 import org.mochios.forums.repository.ForumsRepository
 import javax.inject.Inject
 
@@ -216,7 +217,7 @@ class FindForumsViewModel @Inject constructor(
         server: String?,
         peer: String? = null,
     ): Result<String> {
-        val first = runCatching { repository.subscribe(target, server, peer) }
+        val first = catching { repository.subscribe(target, server, peer) }
         first.getOrNull()?.let { landingId -> return Result.success(landingId) }
 
         val error = first.exceptionOrNull()!!.toMochiError()
@@ -226,7 +227,7 @@ class FindForumsViewModel @Inject constructor(
 
         // The home-server hint was unreachable; let the local server fall back to
         // general peer discovery.
-        return runCatching { repository.subscribe(target, null, peer) }
+        return catching { repository.subscribe(target, null, peer) }
             .mapCatching { landingId -> landingId }
             .recoverCatching { retryError -> throw retryError.toMochiError() }
     }

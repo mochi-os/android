@@ -275,7 +275,8 @@ class RevalidatingCacheStrategyTest {
         answers += MockResponse().setResponseCode(404)
         assertTrue(runCatching { fetch("/people/p/-/avatar") }.isFailure)
         assertEquals(3, seen.size)
-        offset = 0
+        // Past the moment in which the loads waiting on the refusal take it.
+        offset = 2 * RevalidatingCacheStrategy.MOMENT
 
         // Asked afresh, without the validator, every time: a failing server's
         // stand-in 304 would have made the refused copy current again.
@@ -776,6 +777,76 @@ class RevalidatingCacheStrategyTest {
         assertTrue("and no held load draws the copy", runCatching { bounded { load(path, reading = Reading(), through = frozen) } }.isFailure)
     }
 
+    /**
+     * Loads of [path]'s copy past its lifetime, asking at once, as a
+     * thread's comments by one author do: the first to ask is refused, and
+     * the others, if they ask again, are answered [failure]. What each load
+     * gave, and what was asked of the server once the copy was held.
+     */
+    private fun waiting(path: String, failure: () -> MockResponse): Pair<List<Result<String>>, List<String>> {
+        seeded(path)
+        val before = seen.size
+        clock = 400_000
+        answers += MockResponse().setResponseCode(403).setHeadersDelay(300, TimeUnit.MILLISECONDS)
+        repeat(3) { answers += failure() }
+        val asked = bounded { List(4) { async { runCatching { load(path, through = frozen) } } }.awaitAll() }
+        return asked to seen.drop(before)
+    }
+
+    /** How a load ended: failed as a refusal, failed otherwise, or what it drew. */
+    private fun ended(result: Result<String>): String = result.fold(
+        onSuccess = { text -> "drew $text" },
+        onFailure = { error -> if (RevalidatingCacheStrategy.refusal(error)) "refused" else "failed: $error" },
+    )
+
+    // The author made their avatar private as the thread opened: the loads
+    // waiting on the first one's refusal each asked again, unvalidated, and
+    // one whose server then failed failed as the failure, so its view drew
+    // the copy refused.
+    @Test
+    fun `loads waiting on a refusal take it rather than each asking again when its server fails`() {
+        val path = "/people/refused-failing/-/avatar"
+        val (asked, requests) = waiting(path) { MockResponse().setResponseCode(502) }
+        assertEquals(
+            "THE POINT: asked once, each load failing as the refusal",
+            listOf("$path \"a\"") to List(asked.size) { "refused" },
+            requests to asked.map { result -> ended(result) },
+        )
+    }
+
+    // As above, the connection dropping.
+    @Test
+    fun `loads waiting on a refusal take it rather than each asking again when the connection drops`() {
+        val path = "/people/refused-dropped/-/avatar"
+        val (asked, requests) = waiting(path) { MockResponse().setSocketPolicy(SocketPolicy.DISCONNECT_AFTER_REQUEST) }
+        assertEquals(
+            "THE POINT: asked once, each load failing as the refusal",
+            listOf("$path \"a\"") to List(asked.size) { "refused" },
+            requests to asked.map { result -> ended(result) },
+        )
+    }
+
+    // As above, a load asking after the refused copy a while after the
+    // refusal: its server failing, the load failed as the failure.
+    @Test
+    fun `a refused copy asked after afresh fails as the refusal when its server fails`() {
+        val path = "/people/refused-later/-/avatar"
+        seeded(path)
+        clock = 400_000
+        answers += MockResponse().setResponseCode(403)
+        assertTrue(RevalidatingCacheStrategy.refusal(runCatching { bounded { load(path, through = frozen) } }.exceptionOrNull()))
+        for (code in listOf(429, 500, 502, 503)) {
+            clock += 2 * RevalidatingCacheStrategy.MOMENT
+            answers += MockResponse().setResponseCode(code)
+            val asked = runCatching { bounded { load(path, through = frozen) } }
+            assertEquals("asked afresh", "$path -", seen.last())
+            assertEquals("THE POINT: $code fails the load as the refusal", "refused", ended(asked))
+        }
+        assertTrue("the refusal is held still", runCatching { bounded { load(path, reading = Reading(), through = frozen) } }.isFailure)
+        answers += answer("back", "\"b\"")
+        assertEquals("and the entry takes the next answer", "back", bounded { load(path, through = frozen) })
+    }
+
     @Test
     fun `a copy with no lifetime never falls due`() {
         answers += answer("bytes", "\"x\"", control = null)
@@ -794,7 +865,8 @@ class RevalidatingCacheStrategyTest {
         offset = 400_000
         answers += MockResponse().setResponseCode(404)
         assertTrue(runCatching { fetch("/people/p/-/avatar") }.isFailure)
-        offset = 0
+        // Past the moment in which the loads waiting on the refusal take it.
+        offset = 2 * RevalidatingCacheStrategy.MOMENT
         assertTrue("THE POINT: however recently it was refused", RevalidatingCacheStrategy.overdue(key))
 
         answers += answer("again", "\"b\"")
@@ -986,7 +1058,8 @@ class RevalidatingCacheStrategyTest {
         answers += MockResponse().setResponseCode(404)
         assertTrue(runCatching { fetch(path) }.isFailure)
 
-        offset = 0
+        // Past the moment in which the loads waiting on the refusal take it.
+        offset = 2 * RevalidatingCacheStrategy.MOMENT
         answers += MockResponse().setResponseCode(304)
         val asked = runCatching { fetch(path) }
         assertTrue("THE POINT: not drawn", asked.isFailure)
@@ -1496,7 +1569,9 @@ class RevalidatingCacheStrategyTest {
         answers += MockResponse().setResponseCode(404)
         assertTrue(runCatching { fetch(path) }.isFailure)
         assertTrue("a refused copy is due", RevalidatingCacheStrategy.overdue(key))
-        // Asked afresh, unmarked, as a refused copy is.
+        // Asked afresh, unmarked, as a refused copy is past the moment in
+        // which the loads waiting on its refusal take it.
+        offset = 2 * RevalidatingCacheStrategy.MOMENT
         answers += MockResponse().setBody("<html>Sign in</html>").addHeader("Content-Type", "text/html")
         fetch(path)
         assertEquals("asked afresh", "$path -", seen.last())

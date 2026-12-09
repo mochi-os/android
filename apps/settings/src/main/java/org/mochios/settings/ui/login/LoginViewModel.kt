@@ -24,6 +24,7 @@ import org.mochios.android.auth.OAuthPkce
 import org.mochios.android.auth.PasskeyManager
 import org.mochios.android.auth.SessionManager
 import org.mochios.android.util.NaturalCompare
+import org.mochios.android.util.catching
 import org.mochios.android.util.originOf
 import org.mochios.android.util.sameServer
 import org.mochios.settings.R
@@ -129,7 +130,7 @@ class LoginViewModel @Inject constructor(
                     .sortedWith(compareBy(NaturalCompare) { it.provider })
                 // Server-configured OAuth providers (best-effort: a failure
                 // here shouldn't blank the whole security page).
-                val oauthProviders = runCatching {
+                val oauthProviders = catching {
                     authRepository.getAvailableMethods().oauth
                         .filterValues { it }
                         .keys

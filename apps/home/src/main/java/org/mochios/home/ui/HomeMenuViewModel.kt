@@ -25,6 +25,7 @@ import org.mochios.android.i18n.AppContext
 import org.mochios.android.notifications.MochiNotification
 import org.mochios.android.notifications.NotificationCategory
 import org.mochios.android.notifications.NotificationTopic
+import org.mochios.android.util.catching
 import org.mochios.home.R
 import org.mochios.home.repository.MenuSource
 import javax.inject.Inject
@@ -84,7 +85,7 @@ class HomeMenuViewModel @Inject constructor(
         viewModelScope.launch {
             // Who the device holds draws the avatar at once, offline too, until
             // the server answers.
-            runCatching { source.held() }.getOrNull()?.let { person ->
+            catching { source.held() }.getOrNull()?.let { person ->
                 _state.update { it.copy(name = person.name, identity = person.identity) }
             }
             identify()
@@ -103,7 +104,7 @@ class HomeMenuViewModel @Inject constructor(
 
     /** Who is signed in, from the server, then their accent. */
     private suspend fun identify() {
-        runCatching { source.person() }.onSuccess { person ->
+        catching { source.person() }.onSuccess { person ->
             known = true
             _state.update { it.copy(name = person.name, identity = person.identity) }
         }
@@ -113,7 +114,7 @@ class HomeMenuViewModel @Inject constructor(
     private suspend fun accent() {
         val identity = _state.value.identity
         if (identity.isBlank()) return
-        runCatching { source.accent(identity) }.onSuccess { accent ->
+        catching { source.accent(identity) }.onSuccess { accent ->
             _state.update { it.copy(accent = accent) }
         }
     }

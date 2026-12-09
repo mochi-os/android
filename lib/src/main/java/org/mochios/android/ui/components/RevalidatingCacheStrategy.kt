@@ -167,9 +167,9 @@ private class Released(
  * loader's fetchers, which share its disk cache: loads asking together each
  * held the copy open, so none could store its answer. Each takes its turn in
  * full, so one that follows an answer finds that answer stored, and a copy
- * the server has just answered for is not asked after again by the loads
- * waiting on it ([RevalidatingCacheStrategy.MOMENT]). A load that only reads
- * the held copy ([RevalidatingCacheStrategy.Reading]) runs at once.
+ * the server has just answered for, or refused, is not asked after again by
+ * the loads waiting on it ([RevalidatingCacheStrategy.MOMENT]). A load that
+ * only reads the held copy ([RevalidatingCacheStrategy.Reading]) runs at once.
  */
 @OptIn(ExperimentalCoilApi::class)
 private object Sharing : ConcurrentRequestStrategy {
@@ -515,6 +515,11 @@ class RevalidatingCacheStrategy(
             schedule(key, control, cacheResponse.responseMillis)
             return CacheStrategy.ReadResult(cacheResponse)
         }
+        // A refusal the server gave a moment ago stands too, for the loads
+        // that waited on it, each failing as the refusal: asking again, one
+        // whose server then failed would be taken for a failure that says
+        // nothing of the image, and draw the copy refused ([HeldImage]).
+        if (cacheResponse.code in REFUSALS && answered in 0L until MOMENT) return CacheStrategy.ReadResult(cacheResponse)
         // A refused copy is asked after afresh and unmarked: a failing
         // server's stand-in 304 ([StaleIfError]) must not make it current
         // again.
@@ -572,10 +577,25 @@ class RevalidatingCacheStrategy(
         // as refused: written nothing, the loader would keep its hold on the
         // entry for as long as the app runs, and no later answer could be
         // stored over it. Either way the load fails, which leaves the copy due
-        // for every view ([Released]).
+        // for every view ([Released]). A refusal is held as of when it came,
+        // so the loads that waited on it take it (see read). Any other failure
+        // says nothing of a copy held as a refusal: the load fails as the
+        // refusal it still is, before anything is written, so the entry is let
+        // go of as it was. Failed with the failure's status, it would draw the
+        // copy refused, as after a failure that leaves the image standing
+        // ([HeldImage]).
         if (networkResponse.code !in 200..299) {
             if (cacheResponse == null) return CacheStrategy.WriteResult(networkResponse.copy(body = null))
-            if (networkResponse.code in REFUSALS) return CacheStrategy.WriteResult(cacheResponse.copy(code = networkResponse.code))
+            if (networkResponse.code in REFUSALS) {
+                return CacheStrategy.WriteResult(
+                    cacheResponse.copy(
+                        code = networkResponse.code,
+                        requestMillis = networkResponse.requestMillis,
+                        responseMillis = networkResponse.responseMillis,
+                    )
+                )
+            }
+            if (cacheResponse.code in REFUSALS) throw HttpException(NetworkResponse(code = cacheResponse.code))
             return CacheStrategy.WriteResult(cacheResponse)
         }
         // A web page, such as the sign-in page a network's portal answers
@@ -632,7 +652,7 @@ class RevalidatingCacheStrategy(
     }
 
     companion object {
-        /** How long, in ms, a copy just answered for stands whatever its lifetime. */
+        /** How long, in ms, a copy just answered for, or refused, stands whatever its lifetime. */
         internal const val MOMENT = 1_000L
 
         /** How many copies' due times are kept. */

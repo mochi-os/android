@@ -19,6 +19,7 @@ import org.mochios.android.api.toMochiError
 import org.mochios.android.ui.components.LoadState
 import org.mochios.android.util.Paging
 import org.mochios.android.util.append
+import org.mochios.android.util.catching
 import org.mochios.market.model.Bid
 import org.mochios.market.model.Order
 import org.mochios.market.repository.MarketRepository
@@ -58,7 +59,7 @@ class MyPurchasesViewModel @Inject constructor(
             try {
                 val ordersResponse = repository.listPurchases(page = 1, limit = PAGE_SIZE)
                 // Win-bid strip — best effort, surfaces empty on failure.
-                val wonBids = runCatching {
+                val wonBids = catching {
                     repository.myBids(status = "won").bids
                 }.getOrDefault(emptyList())
                 _uiState.value = _uiState.value.copy(

@@ -565,6 +565,22 @@ class EventComponentsTest {
         assertEquals(listOf("create", "delete copy"), steps)
     }
 
+    // The copy's taking back was cut short by the editor being left, and the
+    // series' failure was thrown in its place: the editor said that failure
+    // over a screen no longer there.
+    @Test
+    fun `a move cancelled while its copy is taken back throws the cancellation`() = runBlocking {
+        val cancellation = kotlinx.coroutines.CancellationException("left")
+        val thrown = runCatching {
+            moveOccurrence(
+                create = { "copy" },
+                exclude = { throw IllegalStateException("changed") },
+                delete = { throw cancellation },
+            )
+        }.exceptionOrNull()
+        assertTrue("THE POINT: the cancellation, not the series' failure: $thrown", thrown === cancellation)
+    }
+
     @Test
     fun `excluding an occurrence adds an EXDATE and drops its override`() {
         val tree = excluded(listOf(master(), override()), NEXT)

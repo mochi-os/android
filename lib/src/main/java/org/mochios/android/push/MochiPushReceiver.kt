@@ -12,10 +12,14 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.suspendCancellableCoroutine
+import okhttp3.Call
+import okhttp3.Callback
 import okhttp3.FormBody
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.OkHttpClient
 import okhttp3.Request
+import okhttp3.Response
 import org.json.JSONObject
 import org.mochios.android.BuildConfig
 import org.mochios.android.api.Pinned
@@ -24,6 +28,9 @@ import org.mochios.android.util.isServerOrigin
 import org.unifiedpush.android.connector.MessagingReceiver
 import org.unifiedpush.android.connector.data.PushEndpoint
 import org.unifiedpush.android.connector.data.PushMessage
+import java.io.IOException
+import kotlin.coroutines.resume
+import kotlin.coroutines.resumeWithException
 
 /**
  * Path only when [endpointUrl] is on [server]'s own origin, so the server takes
@@ -303,11 +310,30 @@ internal suspend fun settleRemovals(deps: PushEntryPoint, instance: String) {
     if (instance.isBlank() || !sessions.holds(instance)) return
     val server = sessions.getServerUrlBlocking()
     val token = deps.authRepository().fetchToken("notifications").getOrNull() ?: return
-    for (account in owed) {
-        if (!sessions.holds(instance)) return
-        val code = postPushAccountsRemove(deps.okHttpClient(), token, server, account)
+    removeEach(deps.okHttpClient(), token, server, owed, proceed = { sessions.holds(instance) }) { account ->
+        store.settled(instance, account)
+    }
+}
+
+/**
+ * Ask [server] to remove each push account of [accounts] with [token], while
+ * [proceed] holds before each, and tell [gone] of each the server says is
+ * gone: a 2xx, or a 404 for one it no longer holds. Any other answer, or
+ * none, leaves it for the next time.
+ */
+internal suspend fun removeEach(
+    client: OkHttpClient,
+    token: String,
+    server: String,
+    accounts: Collection<String>,
+    proceed: suspend () -> Boolean = { true },
+    gone: (String) -> Unit,
+) {
+    for (account in accounts) {
+        if (!proceed()) return
+        val code = postPushAccountsRemove(client, token, server, account)
         if (code in 200..299 || code == 404) {
-            store.settled(instance, account)
+            gone(account)
         } else {
             Log.w("MochiPush", "/notifications/-/accounts/remove returned $code; kept for the next time")
         }
@@ -329,8 +355,10 @@ internal suspend fun SessionManager.holds(identity: String): Boolean =
 /**
  * Ask [server] to remove push account [accountId] with [token]; answers the
  * status. Held to [server] ([Pinned]): refused unsent once another is chosen.
+ * A caller cancelled as it waits cancels the request, and hears the
+ * cancellation rather than an answer.
  */
-private fun postPushAccountsRemove(client: OkHttpClient, token: String, server: String, accountId: String): Int {
+private suspend fun postPushAccountsRemove(client: OkHttpClient, token: String, server: String, accountId: String): Int {
     val url = server.trimEnd('/') + "/notifications/-/accounts/remove"
     val form = FormBody.Builder().add("id", accountId).build()
     val request = Request.Builder()
@@ -339,5 +367,13 @@ private fun postPushAccountsRemove(client: OkHttpClient, token: String, server: 
         .tag(Pinned::class.java, Pinned(server))
         .post(form)
         .build()
-    return client.newCall(request).execute().use { response -> response.code }
+    val call = client.newCall(request)
+    return suspendCancellableCoroutine { continuation ->
+        continuation.invokeOnCancellation { call.cancel() }
+        call.enqueue(object : Callback {
+            override fun onFailure(call: Call, e: IOException) = continuation.resumeWithException(e)
+
+            override fun onResponse(call: Call, response: Response) = response.use { continuation.resume(it.code) }
+        })
+    }
 }

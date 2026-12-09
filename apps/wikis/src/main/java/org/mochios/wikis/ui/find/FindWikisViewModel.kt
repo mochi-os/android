@@ -20,6 +20,7 @@ import kotlinx.coroutines.launch
 import org.mochios.android.api.MochiError
 import org.mochios.android.api.toMochiError
 import org.mochios.android.util.SEARCH_DEBOUNCE
+import org.mochios.android.util.catching
 import org.mochios.wikis.model.DirectoryEntry
 import org.mochios.wikis.model.Recommendation
 import org.mochios.wikis.repository.WikisRepository
@@ -174,7 +175,7 @@ class FindWikisViewModel @Inject constructor(
         if (target.isBlank()) return
         viewModelScope.launch {
             _uiState.value = _uiState.value.copy(pendingId = target)
-            val first = runCatching { repository.joinWiki(target, server, peer) }
+            val first = catching { repository.joinWiki(target, server, peer) }
             val result = first.fold(
                 onSuccess = { it },
                 onFailure = { err ->
@@ -182,7 +183,7 @@ class FindWikisViewModel @Inject constructor(
                     // Retry without server hint on 502 (matches web).
                     if (server != null && mochiError is MochiError.ServerError && mochiError.code == 502) {
                         _events.send(FindEvent.SubscribeRetried(target))
-                        runCatching { repository.joinWiki(target, null, peer) }.getOrElse { retryErr ->
+                        catching { repository.joinWiki(target, null, peer) }.getOrElse { retryErr ->
                             // The event carries the message; keeping it in the
                             // state too would snackbar it twice.
                             _uiState.value = _uiState.value.copy(pendingId = null)

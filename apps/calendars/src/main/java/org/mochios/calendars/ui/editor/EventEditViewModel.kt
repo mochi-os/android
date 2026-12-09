@@ -11,6 +11,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
@@ -29,6 +30,7 @@ import org.mochios.android.sync.CalendarsMapping
 import org.mochios.android.sync.EventComponent
 import org.mochios.android.util.NaturalCompare
 import org.mochios.android.util.Zones
+import org.mochios.android.util.catching
 import org.mochios.android.util.descriptionText
 import org.mochios.calendars.model.Calendar
 import org.mochios.calendars.model.Event
@@ -207,7 +209,7 @@ class EventEditViewModel @Inject constructor(
 
     /** Reads the user's preferences, keeping them for later; null when they cannot be read. */
     private suspend fun read(): Preferences? =
-        runCatching { repository.getPreferences() }.getOrNull()?.also { preferences = it }
+        catching { repository.getPreferences() }.getOrNull()?.also { preferences = it }
 
     /** How the editor was opened, which Retry does again after a failure to load. */
     private var opening: () -> Unit = {}
@@ -821,6 +823,8 @@ class EventEditViewModel @Inject constructor(
                     // written, and the editor stays open on the form as typed;
                     // the save leaving made asks before the change is dropped.
                     _uiState.value = _uiState.value.copy(isSaving = false, immovable = true, discarding = closing)
+                } catch (e: CancellationException) {
+                    throw e
                 } catch (e: Exception) {
                     _uiState.value = _uiState.value.copy(isSaving = false, error = e.toMochiError())
                 }

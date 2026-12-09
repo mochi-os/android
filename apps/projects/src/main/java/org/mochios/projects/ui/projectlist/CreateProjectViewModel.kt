@@ -25,6 +25,7 @@ import org.mochios.android.api.toMochiError
 import org.mochios.android.files.Upload
 import org.mochios.android.files.UploadTracker
 import org.mochios.android.util.NaturalCompare
+import org.mochios.android.util.catching
 import org.mochios.android.util.slugify
 import org.mochios.projects.model.Project
 import org.mochios.projects.model.Template
@@ -188,6 +189,8 @@ class CreateProjectViewModel @Inject constructor(
                     // on the empty-project placeholder.
                     createdProjectId = newProjectId.takeIf { id -> id.isNotBlank() }
                 )
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 _uiState.value = _uiState.value.copy(
                     isCreating = false,
@@ -220,7 +223,7 @@ class CreateProjectViewModel @Inject constructor(
         } catch (e: Exception) {
             // delete rejects a fingerprint, so roll back with the canonical id
             // — see ProjectSettingsViewModel.entityId().
-            runCatching { repository.deleteProject(created.id.ifEmpty { projectId }) }
+            catching { repository.deleteProject(created.id.ifEmpty { projectId }) }
             throw e
         }
     }

@@ -57,6 +57,24 @@ class PushAccountStore @Inject constructor(
     }
 
     /**
+     * Forget [instance]'s account id if it is still [accountId], the one the
+     * server has dropped: an id a registration kept meanwhile is another push
+     * account, which the server still holds.
+     */
+    @Synchronized
+    fun clear(instance: String, accountId: String) {
+        if (read(instance) == accountId) clear(instance)
+    }
+
+    /** The instances holding an account id ([store]), owed removals aside. */
+    @Synchronized
+    fun instances(): Set<String> = prefs.all.keys
+        .filter { name -> name.startsWith(PREFIX) }
+        .map { name -> name.removePrefix(PREFIX) }
+        .filter { instance -> read(instance) != null }
+        .toSet()
+
+    /**
      * [instance]'s registration is gone from the distributor: its account id
      * is owed a removal on the server, held apart from the one a later
      * registration keeps ([store]), which must not overwrite it. True when
@@ -86,11 +104,12 @@ class PushAccountStore @Inject constructor(
         editor.apply()
     }
 
-    private fun key(instance: String) = "push_account_id:$instance"
+    private fun key(instance: String) = "$PREFIX$instance"
 
     private fun debt(instance: String) = "push_account_owed:$instance"
 
     private companion object {
         const val PREF_FILE = "mochi_push"
+        const val PREFIX = "push_account_id:"
     }
 }

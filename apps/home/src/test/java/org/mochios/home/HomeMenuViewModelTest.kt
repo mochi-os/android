@@ -6,6 +6,9 @@
 package org.mochios.home
 
 import android.os.Looper
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.ViewModelStore
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -54,6 +57,11 @@ class HomeMenuViewModelTest {
         val styled = mutableListOf<String>()
         var personFails = false
         var held: Person? = null
+        /** How many times the server has been asked who is signed in. */
+        var asked = 0
+        /** Set, the device's account, then the server, answer only once it completes. */
+        var holding: CompletableDeferred<Person?>? = null
+        var asking: CompletableDeferred<Person>? = null
 
         override fun follow() {
             followed = true
@@ -62,10 +70,12 @@ class HomeMenuViewModelTest {
             recounts++
         }
         override suspend fun person(): Person {
+            asked++
+            asking?.let { return it.await() }
             if (personFails) throw RuntimeException("offline")
             return Person("p1", "Ada")
         }
-        override suspend fun held() = held
+        override suspend fun held() = holding?.await() ?: held
         override suspend fun accent(identity: String): String? {
             styled += identity
             if (styleFails) throw RuntimeException("HTTP 502")
@@ -98,6 +108,41 @@ class HomeMenuViewModelTest {
     }
 
     private fun settle() = shadowOf(Looper.getMainLooper()).idle()
+
+    /** Clears [model], as leaving the home screen does: its scope is cancelled, with whatever it waits on. */
+    private fun clear(model: ViewModel) {
+        val store = ViewModelStore()
+        ViewModelProvider(store, object : ViewModelProvider.Factory {
+            @Suppress("UNCHECKED_CAST")
+            override fun <T : ViewModel> create(modelClass: Class<T>): T = model as T
+        })[model.javaClass]
+        store.clear()
+        settle()
+    }
+
+    // Each read's cancellation was taken for a failed read, and the start
+    // went on to the next request as the screen was left.
+    @Test
+    fun `a start left while the device's account is read asks the server nothing`() {
+        val source = Source().apply { holding = CompletableDeferred() }
+        val model = model(source)
+        clear(model)
+        assertEquals("THE POINT: no request once left", 0, source.asked)
+        assertEquals("", model.state.value.identity)
+    }
+
+    @Test
+    fun `a start left while the server is asked who is signed in reads no accent`() {
+        val source = Source().apply {
+            held = Person("p1", "Ada on this phone")
+            asking = CompletableDeferred()
+        }
+        val model = model(source)
+        assertEquals(1, source.asked)
+        clear(model)
+        assertEquals("THE POINT: no request once left", emptyList<String>(), source.styled)
+        assertEquals("Ada on this phone", model.state.value.name)
+    }
 
     @Test
     fun `it follows the count and knows who is signed in`() {

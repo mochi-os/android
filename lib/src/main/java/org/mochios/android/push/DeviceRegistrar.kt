@@ -11,6 +11,7 @@ import dagger.hilt.android.EntryPointAccessors
 import okhttp3.FormBody
 import okhttp3.OkHttpClient
 import okhttp3.Request
+import org.mochios.android.api.Pinned
 
 /**
  * Registers this device with the server, or refreshes its name: the server
@@ -24,9 +25,19 @@ object DeviceRegistrar {
 
     /** True when the server accepted the registration. Failure is logged only:
      *  push registration goes ahead unbound and the next configure heals it. */
-    suspend fun register(context: Context, client: OkHttpClient, server: String): Boolean {
-        val deps = EntryPointAccessors
-            .fromApplication(context.applicationContext, PushEntryPoint::class.java)
+    suspend fun register(context: Context, client: OkHttpClient, server: String): Boolean = register(
+        EntryPointAccessors.fromApplication(context.applicationContext, PushEntryPoint::class.java),
+        context,
+        client,
+        server,
+    )
+
+    /**
+     * [register] with [deps]. Held to [server] ([Pinned]): the token is its
+     * account's, and the shared client would send it to whichever server is
+     * chosen by then, so another chosen meanwhile has it refused unsent.
+     */
+    internal suspend fun register(deps: PushEntryPoint, context: Context, client: OkHttpClient, server: String): Boolean {
         val token = deps.authRepository().fetchToken("notifications").getOrNull()
         if (token == null) {
             Log.w(TAG, "register: could not mint notifications app token")
@@ -40,6 +51,7 @@ object DeviceRegistrar {
             .header("Authorization", "Bearer $token")
             .header("Device", deps.deviceStore().id())
             .post(form)
+            .tag(Pinned::class.java, Pinned(server))
             .build()
         return try {
             client.newCall(request).execute().use { resp ->

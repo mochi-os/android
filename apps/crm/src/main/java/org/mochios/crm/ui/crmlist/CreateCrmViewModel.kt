@@ -11,6 +11,7 @@ import androidx.lifecycle.viewModelScope
 import com.google.gson.JsonObject
 import com.google.gson.JsonParser
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -19,6 +20,7 @@ import org.mochios.android.api.MochiError
 import org.mochios.android.api.toMochiError
 import org.mochios.android.files.Upload
 import org.mochios.android.files.UploadTracker
+import org.mochios.android.util.catching
 import org.mochios.crm.model.Crm
 import org.mochios.crm.repository.CrmsRepository
 import javax.inject.Inject
@@ -157,6 +159,8 @@ class CreateCrmViewModel @Inject constructor(
                     // land on the empty-CRM placeholder.
                     createdCrmId = newCrmId.takeIf { id -> id.isNotBlank() }
                 )
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 _uiState.value = _uiState.value.copy(
                     isCreating = false,
@@ -193,7 +197,7 @@ class CreateCrmViewModel @Inject constructor(
         } catch (e: Exception) {
             // delete rejects a fingerprint, so roll back with the canonical id
             // — see CrmSettingsViewModel.entityId().
-            runCatching { repository.deleteCrm(created.id.ifEmpty { crmId }) }
+            catching { repository.deleteCrm(created.id.ifEmpty { crmId }) }
             throw e
         }
     }

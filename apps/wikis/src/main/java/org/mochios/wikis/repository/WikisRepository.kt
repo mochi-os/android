@@ -23,6 +23,7 @@ import org.mochios.android.files.FileRepository
 import org.mochios.android.files.FileStore
 import org.mochios.android.files.UploadTracker
 import org.mochios.android.launcher.Shortcuts
+import org.mochios.android.util.catching
 import org.mochios.android.util.segment
 import org.mochios.wikis.api.WikisApi
 import org.mochios.wikis.model.RssTokenResponse
@@ -136,7 +137,7 @@ class WikisRepository @Inject constructor(
             // entry from, so the sidebar and list screen would not show the new
             // wiki until something else reloaded them. A failure here costs the
             // caller nothing - the wiki itself already exists.
-            runCatching { getClassInfo() }
+            catching { getClassInfo() }
             CreateWikiResult(
                 id = r.id,
                 fingerprint = r.fingerprint,
@@ -176,7 +177,7 @@ class WikisRepository @Inject constructor(
             // again - the join response carries no page count or timestamp to
             // append one from. A failure here costs the caller nothing: the
             // subscribe itself already succeeded.
-            runCatching { getClassInfo() }
+            catching { getClassInfo() }
             JoinWikiResult(
                 id = r.id,
                 fingerprint = r.fingerprint,

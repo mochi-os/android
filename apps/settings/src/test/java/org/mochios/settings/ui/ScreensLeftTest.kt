@@ -33,6 +33,7 @@ import org.mochios.settings.api.NotificationPrefsApi
 import org.mochios.settings.api.SystemDocumentsApi
 import org.mochios.settings.ui.display.DisplayViewModel
 import org.mochios.settings.ui.document.DocumentViewModel
+import org.mochios.settings.ui.login.LoginViewModel
 import org.mochios.settings.ui.login.SettingsStepUpClient
 import org.mochios.settings.ui.login.prove
 import org.mochios.settings.ui.login.proving
@@ -89,6 +90,12 @@ class ScreensLeftTest {
                     "settings/-/notifications/categories" -> json("[]")
                     "settings/-/notifications/categories/create" -> json("{}")
                     "settings/-/document/get" -> json("""{"name": "terms", "body": "Terms"}""")
+                    "settings/-/user/account/methods" -> json("""{"methods": {"email": {"state": "allowed", "system": "allowed", "available": true}}}""")
+                    "settings/-/user/account/passkeys" -> json("""{"passkeys": []}""")
+                    "settings/-/user/account/totp" -> json("""{"enabled": false}""")
+                    "settings/-/user/account/recovery" -> json("""{"count": 0}""")
+                    "settings/-/user/account/oauth" -> json("""{"identities": []}""")
+                    "_/auth/methods" -> json("""{"oauth": {"github": true}}""")
                     else -> MockResponse().setResponseCode(404)
                 }
             }
@@ -211,6 +218,23 @@ class ScreensLeftTest {
         val model = UserSettingsViewModel(preferences(), retrofit.create(LanguagesApi::class.java))
         val (left, after) = hold.leave(model) { model.uiState.value }
         assertEquals("THE POINT: nothing written once left, no error least of all", left, after)
+    }
+
+    // The providers' read is best-effort: its cancellation was taken for a
+    // failed read, and the page was shown loaded once left.
+    @Test
+    fun `login methods left while the server's providers are read show nothing of them`() {
+        val hold = held("_/auth/methods")
+        val session = SessionManager(context)
+        val model = LoginViewModel(
+            retrofit.create(AccountApi::class.java),
+            PasskeyManager(context, session),
+            AuthRepository(retrofit.create(AuthApi::class.java), retrofit.create(TokenApi::class.java), session),
+            session,
+            stepUpClient(),
+        )
+        val (left, after) = hold.leave(model) { model.uiState.value }
+        assertEquals("THE POINT: nothing written once left", left, after)
     }
 
     @Test

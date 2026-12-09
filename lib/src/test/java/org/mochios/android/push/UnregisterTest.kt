@@ -10,6 +10,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import okhttp3.OkHttpClient
 import okhttp3.mockwebserver.Dispatcher
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
@@ -19,24 +20,24 @@ import org.junit.Assert.assertFalse
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.mochios.android.auth.AuthRepository
 import org.mochios.android.auth.SessionManager
 import org.mochios.android.i18n.FakeKeystore
-import org.mochios.android.notifications.NotificationsApi
 import org.mochios.android.notifications.NotificationsRepository
+import org.mochios.android.websocket.MochiWebSocket
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
-import retrofit2.Retrofit
-import retrofit2.converter.gson.GsonConverterFactory
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicBoolean
 
 /**
- * Sign-out drops the server's push account for the signed-in identity before
- * it retires the UnifiedPush registration made for it, which is the instance
- * PushTransport registered; which instance is retired is the sign-out's, and
- * its tests are [org.mochios.android.ui.AccountSwitchTest]'s.
+ * Sign-out drops the server's push accounts of the account its session signs
+ * in before it retires the UnifiedPush registration made for it, which is the
+ * instance PushTransport registered; which instance is retired is the
+ * sign-out's, and its tests are [org.mochios.android.ui.AccountSwitchTest]'s
+ * and [RetirementTest]'s.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
@@ -61,6 +62,9 @@ class UnregisterTest {
         val server = MockWebServer()
         server.dispatcher = object : Dispatcher() {
             override fun dispatch(request: RecordedRequest): MockResponse {
+                if (request.path == "/_/token") {
+                    return MockResponse().setHeader("Content-Type", "application/json").setBody("""{"token": "t", "asset": ""}""")
+                }
                 asked.countDown()
                 answer.await(5, TimeUnit.SECONDS)
                 return MockResponse().setBody("""{"data": {}}""")
@@ -68,16 +72,21 @@ class UnregisterTest {
         }
         server.start()
         try {
-            val api = Retrofit.Builder()
-                .baseUrl(server.url("/notifications/"))
-                .addConverterFactory(GsonConverterFactory.create())
-                .build()
-                .create(NotificationsApi::class.java)
+            val origin = server.url("/").toString().trimEnd('/')
             val store = PushAccountStore(context).apply { store("i1", "account1") }
             runBlocking { sessions.setBoundAccount("i1") }
+            val deps = object : PushEntryPoint {
+                override fun sessionManager(): SessionManager = sessions
+                override fun okHttpClient(): OkHttpClient = error("not used")
+                override fun authRepository(): AuthRepository = error("not used")
+                override fun notificationsRepository(): NotificationsRepository = error("not used")
+                override fun pushAccountStore(): PushAccountStore = store
+                override fun deviceStore(): DeviceStore = error("not used")
+                override fun webSocket(): MochiWebSocket = error("not used")
+            }
             val went = AtomicBoolean(false)
             val removing = CoroutineScope(Dispatchers.IO).launch {
-                PushService.removeAccount(sessions, store, NotificationsRepository(api))
+                PushService.removeAccount(deps, Departure("i1", "s1", origin))
                 went.set(true)
             }
             check(asked.await(5, TimeUnit.SECONDS)) { "the removal was never asked" }

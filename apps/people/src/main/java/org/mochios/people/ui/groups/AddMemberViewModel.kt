@@ -21,6 +21,7 @@ import org.mochios.android.api.MochiError
 import org.mochios.android.api.toMochiError
 import org.mochios.android.util.NaturalCompare
 import org.mochios.android.util.SEARCH_DEBOUNCE
+import org.mochios.android.util.catching
 import org.mochios.people.model.Group
 import org.mochios.people.model.GroupMemberType
 import org.mochios.people.model.LocalUser
@@ -86,7 +87,7 @@ class AddMemberViewModel @Inject constructor(
     private fun loadExisting() {
         if (groupId.isBlank()) return
         viewModelScope.launch {
-            val detail = runCatching { repository.getGroup(groupId) }.getOrNull() ?: return@launch
+            val detail = catching { repository.getGroup(groupId) }.getOrNull() ?: return@launch
             excluded = detail.members.map { member -> member.member }.toSet() + groupId
         }
     }
@@ -115,7 +116,7 @@ class AddMemberViewModel @Inject constructor(
                     .map { user -> SearchResult(user.id, user.name, GroupMemberType.USER) }
 
                 val needle = query.trim().lowercase()
-                val groups = runCatching { repository.listGroups() }
+                val groups = catching { repository.listGroups() }
                     .getOrDefault(emptyList<Group>())
                     .filter { group ->
                         group.id !in excluded && group.name.lowercase().contains(needle)

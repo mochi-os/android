@@ -25,6 +25,7 @@ import org.mochios.android.api.MochiError
 import org.mochios.android.api.toMochiError
 import org.mochios.android.api.userMessage
 import org.mochios.android.util.AttachmentOpener
+import org.mochios.android.util.catching
 import org.mochios.market.model.Asset
 import org.mochios.market.model.AssetDownload
 import org.mochios.market.R
@@ -83,7 +84,7 @@ class PurchaseDetailViewModel @Inject constructor(
             _uiState.value = _uiState.value.copy(isLoading = true, error = null)
             try {
                 val detail = repository.getOrder(orderId)
-                val audit = runCatching {
+                val audit = catching {
                     repository.auditObject(kind = "order", objectId = orderId).audit
                 }.getOrDefault(emptyList())
                 _uiState.value = _uiState.value.copy(

@@ -17,6 +17,7 @@ import org.mochios.android.api.MochiError
 import org.mochios.android.api.toMochiError
 import org.mochios.android.api.unwrapRaw
 import org.mochios.android.i18n.PreferencesManager
+import org.mochios.android.util.catching
 import org.mochios.settings.api.LanguagesApi
 import javax.inject.Inject
 
@@ -55,7 +56,7 @@ class UserSettingsViewModel @Inject constructor(
      */
     private fun loadLanguages() {
         viewModelScope.launch {
-            val installed = runCatching { languagesApi.list().unwrapRaw().languages }
+            val installed = catching { languagesApi.list().unwrapRaw().languages }
                 .getOrDefault(emptyList())
             _uiState.value = _uiState.value.copy(languages = installed)
         }

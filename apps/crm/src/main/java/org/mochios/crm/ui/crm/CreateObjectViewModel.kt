@@ -21,6 +21,7 @@ import org.mochios.android.files.Upload
 import org.mochios.android.files.UploadTracker
 import org.mochios.android.model.Attachment
 import org.mochios.android.model.User
+import org.mochios.android.util.catching
 import org.mochios.crm.lib.ActiveViewStore
 import org.mochios.crm.model.CrmDetails
 import org.mochios.crm.model.CrmObject
@@ -134,7 +135,7 @@ class CreateObjectViewModel @Inject constructor(
             try {
                 val details = repository.getCrmInfo(crmId)
                 val objects = repository.getObjects(crmId)
-                val people = runCatching { repository.getPeople(crmId) }
+                val people = catching { repository.getPeople(crmId) }
                     .getOrDefault(emptyList())
                 val copied = copyOf?.let { id -> repository.getAttachments(crmId, id) }.orEmpty()
                 val remembered = activeViewStore.get(crmId)
@@ -152,6 +153,8 @@ class CreateObjectViewModel @Inject constructor(
                     copiesSeeded = true
                     _form.value = _form.value.copy(copies = copied)
                 }
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 _uiState.value = _uiState.value.copy(
                     isLoading = false,

@@ -46,6 +46,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
@@ -70,6 +71,7 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import java.io.File
 import java.util.concurrent.Executors
+import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicReference
 import kotlin.coroutines.CoroutineContext
@@ -121,16 +123,36 @@ class HeldImageTest {
         return DiskCache.Builder().directory(directory.toOkioPath()).maxSizeBytes(1L shl 20).build()
     }
 
-    /** The image loader as the app builds it, on [disk]. */
-    private fun built(disk: DiskCache): ImageLoader = ImageLoader.Builder(context)
-        .diskCache { disk }
-        .memoryCache { Latest(MemoryCache.Builder().maxSizePercent(context).build()) }
-        .components {
-            add(Versioning)
-            add(imageFetcher(now = { System.currentTimeMillis() + offset }) { OkHttpClient.Builder().retryOnConnectionFailure(false).build() })
-            add(Reader)
-        }
-        .build()
+    /** The clock a [frozen][built] loader reads, which moves only when a test moves it. */
+    @Volatile private var clock = 0L
+
+    /**
+     * The image loader as the app builds it, on [disk]. [frozen], it reads
+     * [clock], and its answers, a failing server's stand-ins among them, are
+     * stamped on it too: however long loads take, no time passes.
+     */
+    private fun built(disk: DiskCache, frozen: Boolean = false): ImageLoader {
+        val now: () -> Long = if (frozen) ({ clock }) else ({ System.currentTimeMillis() + offset })
+        return ImageLoader.Builder(context)
+            .diskCache { disk }
+            .memoryCache { Latest(MemoryCache.Builder().maxSizePercent(context).build()) }
+            .components {
+                add(Versioning)
+                add(
+                    imageFetcher(now = now) {
+                        OkHttpClient.Builder().retryOnConnectionFailure(false).apply {
+                            if (frozen) {
+                                addInterceptor { chain ->
+                                    chain.proceed(chain.request()).newBuilder().sentRequestAtMillis(clock).receivedResponseAtMillis(clock).build()
+                                }
+                            }
+                        }.build()
+                    }
+                )
+                add(Reader)
+            }
+            .build()
+    }
 
     /**
      * Decodes the bytes as text, closing them as a decoder does: an open
@@ -614,6 +636,93 @@ class HeldImageTest {
         val (result, told) = step(held())
         assertTrue("THE POINT: not drawn from memory", result is ErrorResult)
         assertNull(told)
+    }
+
+    /**
+     * Views of the avatar, as on a thread's comments by one author, each
+     * drawing its copy past its lifetime and then asking its server at once,
+     * on a loader whose clock stands still. The first view's load to ask is
+     * refused; the others, if they ask again, are answered [failure]. What
+     * each view's load gives, and what its caller is told.
+     */
+    private fun siblings(failure: () -> MockResponse): List<Pair<ImageResult, AsyncImagePainter.State?>> {
+        loader = built(disk("held-siblings-test"), frozen = true)
+        seed()
+        clock = 400_000
+        val views = List(4) { held() }
+        for (view in views) {
+            assertEquals("first", drawn(step(view).first))
+            assertTrue(view.asking)
+        }
+        answers += MockResponse().setResponseCode(403).setHeadersDelay(300, TimeUnit.MILLISECONDS)
+        repeat(views.size - 1) { answers += failure() }
+        return bounded { views.map { view -> async { advance(view) } }.awaitAll() }
+    }
+
+    /**
+     * How a view's load ended, as its caller is told: failed as a refusal,
+     * failed otherwise, or drawn; and what the view draws.
+     */
+    private fun ended(told: Pair<ImageResult, AsyncImagePainter.State?>): String {
+        val (result, state) = told
+        val load = when {
+            result !is ErrorResult -> "drawn"
+            RevalidatingCacheStrategy.refusal(result.throwable) -> "refused"
+            else -> "failed: ${result.throwable}"
+        }
+        val drawing = when {
+            state == null -> "untold"
+            state.painter == null -> "drawing nothing"
+            else -> "drawing its copy"
+        }
+        return "$load, $drawing"
+    }
+
+    // The author made their avatar private as the thread opened: the views
+    // waiting on the first one's refusal each asked again, unvalidated, and
+    // one whose server then failed drew the copy refused.
+    @Test
+    fun `views of an image refused as they ask draw nothing and ask no more when its server fails`() {
+        val told = siblings { MockResponse().setResponseCode(502) }
+        assertEquals(
+            "THE POINT: asked once for all of them, each view failing as the refusal and drawing nothing",
+            listOf("-", "\"a\"") to List(told.size) { "refused, drawing nothing" },
+            seen.toList() to told.map { view -> ended(view) },
+        )
+    }
+
+    // As above, the connection dropping.
+    @Test
+    fun `views of an image refused as they ask draw nothing and ask no more when the connection drops`() {
+        val told = siblings { MockResponse().setSocketPolicy(okhttp3.mockwebserver.SocketPolicy.DISCONNECT_AFTER_REQUEST) }
+        assertEquals(
+            "THE POINT: asked once for all of them, each view failing as the refusal and drawing nothing",
+            listOf("-", "\"a\"") to List(told.size) { "refused, drawing nothing" },
+            seen.toList() to told.map { view -> ended(view) },
+        )
+    }
+
+    // A view whose load asks a while after another view's was refused: its
+    // server failing, the failure was taken for one that says nothing of the
+    // image, and the copy refused stayed drawn.
+    @Test
+    fun `a view of an image refused a while before draws nothing when its server fails`() {
+        loader = built(disk("held-refused-later-test"), frozen = true)
+        seed()
+        clock = 400_000
+        val first = held()
+        val later = held()
+        assertEquals("first", drawn(step(first).first))
+        assertEquals("first", drawn(step(later).first))
+        answers += MockResponse().setResponseCode(403)
+        assertEquals("refused, drawing nothing", ended(step(first)))
+        for (code in listOf(429, 502)) {
+            clock += 2 * RevalidatingCacheStrategy.MOMENT
+            answers += MockResponse().setResponseCode(code)
+            val told = step(later)
+            assertEquals("asked afresh", "-", seen.last())
+            assertEquals("THE POINT: $code fails the load as the refusal, drawing nothing", "refused, drawing nothing", ended(told))
+        }
     }
 
     // An own avatar, filed under the account that fetched it rather than its
@@ -1149,6 +1258,8 @@ class HeldImageTest {
         until(WAIT) { runCatching { rule.onNodeWithContentDescription("photo").assertHasClickAction() }.isSuccess }
         assertEquals(listOf("/people/p/-/avatar", "/people/p/-/fallback"), paths.toList())
 
+        // Past the moment in which the loads waiting on the refusals take them.
+        offset = 2 * RevalidatingCacheStrategy.MOMENT
         answers += answer("first", "\"a\"")
         rule.onNodeWithContentDescription("photo").performClick()
         until(WAIT) { paths.size == 3 }

@@ -46,10 +46,8 @@ import org.mochios.android.api.ApiClient
 import org.mochios.android.api.foreignClient
 import org.mochios.android.api.ApiException
 import org.mochios.android.api.unwrapRaw
-import org.mochios.android.auth.SessionManager
 import org.mochios.android.auth.Token
 import org.mochios.android.auth.TokenApi
-import org.mochios.android.notifications.NotificationsRepository
 import org.mochios.android.util.isServerOrigin
 import org.mochios.android.model.WebSocketEvent
 import org.mochios.android.websocket.Mint
@@ -70,6 +68,15 @@ class PushService : Service() {
     lateinit var webSocket: MochiWebSocket
     @Inject
     lateinit var gson: Gson
+    @Inject
+    lateinit var accountStore: PushAccountStore
+
+    // The UnifiedPush instances of accounts whose rows have gone. The bound
+    // account's sign-out retires its own ([SessionManager]); one switched
+    // away from, its row removed elsewhere, has nothing else to.
+    private val strays by lazy {
+        Strays(accountStore) { identity -> MochiPushClient.unregister(applicationContext, identity) }
+    }
 
     // One client for every account's server. Never the injected shared one:
     // that carries the bound-server retarget, so a drain or ack meant for
@@ -158,7 +165,8 @@ class PushService : Service() {
     /**
      * Multiplex subscriptions across the current Mochi identities: connect new
      * ones, drop vanished ones, and open again those signed in afresh - a
-     * channel whose session died waits for exactly that. Safe to call
+     * channel whose session died waits for exactly that. The UnifiedPush
+     * instance of each identity vanished is retired ([Strays]). Safe to call
      * concurrently and reentrantly.
      */
     private fun reconcile(accounts: List<MochiAccount.Snapshot>) {
@@ -167,6 +175,7 @@ class PushService : Service() {
             channels.release(identity)
             credentials.remove(identity)
         }
+        strays.reconcile(accounts)
         if (accounts.isEmpty()) {
             Log.w(TAG, "No Mochi accounts; idle until one is added")
             return
@@ -430,46 +439,72 @@ class PushService : Service() {
             context.stopService(Intent(context, PushService::class.java))
         }
 
+        // Sign-outs' requests, held to the server each names: never the
+        // shared client, which sends to whichever server is chosen by then.
+        private val foreign: OkHttpClient by lazy { foreignClient().build() }
+
         /**
-         * Drop this device's push account server-side so delivery stops after
-         * sign-out. Call before clearing the session - the request needs a
-         * notifications app token. Failures are logged and swallowed.
+         * Drop the push accounts of [departure]'s account from its server so
+         * delivery stops after it signs out. Call before clearing the session:
+         * the requests need a notifications token minted from it. Failures
+         * are logged and swallowed.
          */
-        suspend fun removeAccount(context: android.content.Context) {
+        internal suspend fun removeAccount(context: android.content.Context, departure: Departure) {
             val deps = EntryPointAccessors.fromApplication(
                 context.applicationContext,
                 PushEntryPoint::class.java
             )
-            removeAccount(deps.sessionManager(), deps.pushAccountStore(), deps.notificationsRepository())
+            removeAccount(deps, departure)
         }
 
         /**
-         * [removeAccount] over the bound identity [sessions] names, the
-         * account ids [store] holds and the server [notifications] reaches. A
-         * cancelled removal throws, as the caller was cancelled: swallowed
-         * with the failures, the caller went on as though it had ended and
-         * stopped at its next suspension, part way through the sign-out.
+         * [removeAccount] with [deps]. The push account the store holds for
+         * the account and those it owes removals of ([PushAccountStore.owe])
+         * are removed on the account's own server, with a notifications token
+         * minted from its own session ([mintPushToken]), on a client that
+         * sends each request to the server it names: neither the account
+         * bound, nor the server or the token held by then, may be another's,
+         * and core answers a removal of a push account the caller does not
+         * hold as done. Each is forgotten once the server says it is gone,
+         * the one held only while it is still the one held
+         * ([PushAccountStore.clear]). Nothing is asked for an account not
+         * known, or a session or server not read. A cancelled removal throws,
+         * as the caller was cancelled: swallowed with the failures, the
+         * caller went on as though it had ended and stopped at its next
+         * suspension, part way through the sign-out.
          */
-        internal suspend fun removeAccount(
-            sessions: SessionManager,
-            store: PushAccountStore,
-            notifications: NotificationsRepository,
-        ) {
-            val identity = sessions.getBoundIdentity().orEmpty()
-            if (identity.isBlank()) return
-            val accountId = store.read(identity) ?: return
-            runCatching { notifications.removeAccount(accountId) }
-                .onSuccess {
-                    Log.i(TAG, "Removed push account $accountId")
-                    store.clear(identity)
+        internal suspend fun removeAccount(deps: PushEntryPoint, departure: Departure) {
+            val identity = departure.identity?.takeIf { known -> known.isNotBlank() } ?: return
+            val session = departure.session ?: return
+            val server = departure.server ?: return
+            val store = deps.pushAccountStore()
+            val accounts = listOfNotNull(store.read(identity)) + store.owed(identity)
+            if (accounts.isEmpty()) return
+            try {
+                val token = mintPushToken(foreign, ApiClient.provideGson(), server, session)
+                if (token.isBlank()) {
+                    Log.w(TAG, "No notifications token; push accounts not removed")
+                    return
                 }
-                .onFailure { e ->
-                    if (e is CancellationException) throw e
-                    Log.w(TAG, "accounts/remove failed: ${e.message}")
+                removeEach(foreign, token, server, accounts) { account ->
+                    store.clear(identity, account)
+                    store.settled(identity, account)
                 }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.w(TAG, "accounts/remove failed: ${e.message}")
+            }
         }
     }
 }
+
+/**
+ * The account a sign-out takes: the identity its session signs in, the
+ * session, and the server that session is for. Not a data class: the session
+ * is a credential, and a printed departure would show it.
+ */
+internal class Departure(val identity: String?, val session: String?, val server: String?)
 
 /**
  * [server]'s notifications token for the account whose session cookie is
@@ -695,6 +730,38 @@ internal class Channels(private val drop: (PushChannel) -> Unit) {
             slots.values.mapNotNull { slot -> slot.channel }.also { slots.clear() }
         }
         held.forEach(drop)
+    }
+}
+
+/**
+ * The UnifiedPush instances of accounts whose rows have gone from the phone,
+ * each retired ([unregister]) as the lists of the phone's accounts
+ * ([reconcile]) show it gone: one listed before and not now, and, for a row
+ * removed while the app was not running, which no list shows leaving, one
+ * holding a push account in [store] with no row. Its push account is owed a removal
+ * ([PushAccountStore.owe]), settled should it be signed in again, so it is
+ * retired once. Left, a distributor other than Mochi's own would go on
+ * decrypting and showing what the server still pushes to an account signed
+ * out. An account listed again under another session, signed in again, is
+ * not gone.
+ */
+internal class Strays(
+    private val store: PushAccountStore,
+    private val unregister: (String) -> Unit,
+) {
+    private var listed: Set<String> = emptySet()
+
+    /** Retire the instance of each account gone from [accounts], the rows on the phone now. */
+    @Synchronized
+    fun reconcile(accounts: List<MochiAccount.Snapshot>) {
+        val present = accounts.mapTo(HashSet()) { account -> account.identity }
+        val gone = (listed + store.instances()) - present
+        listed = present
+        for (identity in gone) {
+            Log.i(PushService.TAG, "An account's row is gone; retiring its UnifiedPush instance")
+            store.owe(identity)
+            unregister(identity)
+        }
     }
 }
 

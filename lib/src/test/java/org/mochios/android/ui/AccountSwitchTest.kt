@@ -58,6 +58,7 @@ import org.mochios.android.i18n.PreferencesManager
 import org.mochios.android.notifications.NotificationsApi
 import org.mochios.android.notifications.NotificationsRepository
 import org.mochios.android.notifications.NotificationsUnreadStore
+import org.mochios.android.push.Departure
 import org.mochios.android.push.FcmKeys
 import org.mochios.android.push.FcmRegistrar
 import org.mochios.android.push.PushTransport
@@ -819,6 +820,51 @@ class AccountSwitchTest {
         assertNull(runBlocking { session.currentToken.first() })
         assertEquals("THE POINT: A stays on the phone", "sa", MochiAccount.byIdentity(context, "A")?.session)
         assertTrue("THE POINT: and keeps its push", unregistered.isEmpty())
+    }
+
+    /** A view model whose sign-out hands [departed] the account whose push accounts it removes. */
+    private fun hearing(departed: CompletableDeferred<Departure>): AppBootstrapViewModel {
+        model.viewModelScope.cancel()
+        return AppBootstrapViewModel(session, auth, preferences, socket, store, context, teardown = { }) { departure ->
+            departed.complete(departure)
+        }
+    }
+
+    // The sign-out removed the push account of the account bound, through
+    // whichever server was held as the removal was sent.
+    @Test
+    fun `a sign-out removes the push accounts of the account its session signs in, on that session's server`() {
+        val departed = CompletableDeferred<Departure>()
+        model = hearing(departed)
+        model.start("feeds")
+        until { ready(1) }
+        model.logout()
+        until { departed.isCompleted }
+        val departure = runBlocking { departed.await() }
+        assertEquals("THE POINT: A's", "A", departure.identity)
+        assertEquals("THE POINT: with A's session", "sa", departure.session)
+        assertEquals("THE POINT: on its server", base, departure.server)
+    }
+
+    // A sign-in whose identity read failed keeps the binding of the account
+    // before it: its sign-out removed that account's push account, with a
+    // token for the session signing out.
+    @Test
+    fun `a sign-out after an identity read that failed removes no push account of the account before it`() {
+        val departed = CompletableDeferred<Departure>()
+        model = hearing(departed)
+        model.start("feeds")
+        until { ready(1) }
+        answering = false
+        runBlocking { session.saveSession("sb", origin = base) }
+        model.onAuthSuccess()
+        until { ready(2) }
+        assertEquals("the account before stays bound", "A", runBlocking { session.getBoundIdentity() })
+        model.logout()
+        until { departed.isCompleted }
+        val departure = runBlocking { departed.await() }
+        assertNull("THE POINT: no account is named", departure.identity)
+        assertEquals("sb", departure.session)
     }
 
     // An accounts change heard as a sign-out waited on the server took up the

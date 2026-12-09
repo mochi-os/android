@@ -27,6 +27,7 @@ import org.mochios.android.api.userMessage
 import org.mochios.android.auth.AuthRepository
 import org.mochios.android.i18n.AppContext
 import org.mochios.android.util.SEARCH_DEBOUNCE
+import org.mochios.android.util.catching
 import org.mochios.settings.R
 import org.mochios.settings.api.SystemUser
 import org.mochios.settings.api.SystemUserSession
@@ -117,7 +118,7 @@ class SystemUsersViewModel @Inject constructor(
 
     private fun loadCurrentUser() {
         viewModelScope.launch {
-            runCatching { authRepository.getIdentityInfo().identity }
+            catching { authRepository.getIdentityInfo().identity }
                 .onSuccess { identity ->
                     _uiState.value = _uiState.value.copy(currentUsername = identity.email)
                 }

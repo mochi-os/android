@@ -10,6 +10,7 @@ import org.mochios.android.sync.EventComponent
 import org.mochios.android.sync.EventProperty
 import org.mochios.android.sync.property
 import org.mochios.android.util.Zones
+import org.mochios.android.util.catching
 import org.mochios.android.util.descriptionText
 import org.mochios.calendars.model.Hours
 import org.mochios.calendars.model.Instance
@@ -2612,7 +2613,7 @@ suspend fun <T> moveOccurrence(
     try {
         exclude()
     } catch (e: Exception) {
-        runCatching { delete(created) }
+        catching { delete(created) }
         throw e
     }
     return created

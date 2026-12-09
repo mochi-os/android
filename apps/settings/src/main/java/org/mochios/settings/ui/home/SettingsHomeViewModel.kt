@@ -12,6 +12,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import org.mochios.android.util.catching
 import org.mochios.settings.api.DomainsApi
 import org.mochios.settings.api.NetworksApi
 import javax.inject.Inject
@@ -62,7 +63,7 @@ class SettingsHomeViewModel @Inject constructor(
      *  session, with nothing to retry it. The two reads go out together. */
     fun refresh() {
         viewModelScope.launch {
-            runCatching {
+            catching {
                 val resp = domainsApi.getDomains()
                 val data = resp.body()
                 if (resp.isSuccessful && data != null) {
@@ -74,7 +75,7 @@ class SettingsHomeViewModel @Inject constructor(
             }
         }
         viewModelScope.launch {
-            runCatching {
+            catching {
                 offered()?.let { offered -> _state.value = _state.value.copy(hasNetworks = offered) }
             }
         }

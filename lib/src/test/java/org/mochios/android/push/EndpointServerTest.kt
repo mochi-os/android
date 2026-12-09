@@ -14,6 +14,7 @@ import okhttp3.mockwebserver.MockWebServer
 import okhttp3.mockwebserver.RecordedRequest
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -38,13 +39,14 @@ import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.atomic.AtomicBoolean
 
 /**
- * A UnifiedPush endpoint's registration and the push account removals an
- * account owes are posted with that account's notifications token through the
- * shared client, which sends each request to whichever server is chosen as it
- * goes. Another server chosen after the account was asked after had the token
- * sent there, which could replay it to the account's own server as the
- * account. Each goes to the server its token is for or to none, and the
- * removals stop once another account is taken up.
+ * A UnifiedPush endpoint's registration, an FCM installation's, this device's,
+ * the push setup asked for and the push account removals an account owes are
+ * posted with that account's notifications token through the shared client,
+ * which sends each request to whichever server is chosen as it goes. Another
+ * server chosen after the account was asked after had the token sent there,
+ * which could replay it to the account's own server as the account. Each goes
+ * to the server its token is for or to none, and the removals stop once
+ * another account is taken up.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
@@ -85,6 +87,18 @@ class EndpointServerTest {
                     asked += "$name:register $token"
                     answering()
                     json("""{"data": {"id": "push-${token.removePrefix("token-")}"}}""")
+                }
+                "/notifications/-/push/register/fcm" -> {
+                    asked += "$name:fcm $token"
+                    json("""{"data": {"id": "fcm-${token.removePrefix("token-")}"}}""")
+                }
+                "/notifications/-/device/register" -> {
+                    asked += "$name:device $token"
+                    json("{}")
+                }
+                "/notifications/-/push/setup" -> {
+                    asked += "$name:setup $token"
+                    json("""{"data": {"transport": "unifiedpush"}}""")
                 }
                 else -> MockResponse().setResponseCode(404)
             }
@@ -254,5 +268,72 @@ class EndpointServerTest {
         assertTrue("refused unsent", thrown is Pinned.Refused)
         assertNull("nothing kept", accounts.read("A"))
         assertNull(RegistrationStore(context).last())
+    }
+
+    /** This phone's FCM registration, as A makes it on its server. */
+    private fun install(): FcmRegistrar.Outcome = runBlocking {
+        withTimeout(10_000) {
+            FcmRegistrar.registerFor(deps, context, deps.okHttpClient(), here(), "installation", keys = { FcmKeys.Public("auth", "key") })
+        }
+    }
+
+    /** This device's registration, as push's configure makes it on A's server. */
+    private fun device(): Boolean = runBlocking {
+        withTimeout(10_000) { DeviceRegistrar.register(deps, context, deps.okHttpClient(), here()) }
+    }
+
+    /** A's server's push setup, as push's configure asks for it; what asking threw, if anything. */
+    private fun setup(): Result<String?> = runCatching {
+        runBlocking {
+            withTimeout(10_000) { PushTransport.fetchSetup(deps.authRepository(), deps.okHttpClient(), here())?.optString("transport") }
+        }
+    }
+
+    // CONTROL: nothing switches, and the installation reaches A's server.
+    @Test
+    fun `an FCM registration is posted to the account's server with its token`() {
+        assertEquals(FcmRegistrar.Outcome.REGISTERED, install())
+        assertEquals(listOf("here:fcm token-A"), asked.toList())
+        assertEquals("fcm-A", accounts.read("A"))
+    }
+
+    @Test
+    fun `an FCM registration is posted to no server chosen as it sets out`() {
+        sending = once { move() }
+        val outcome = install()
+        assertEquals("THE POINT: neither server is asked", emptyList<String>(), asked.toList())
+        assertEquals("refused unsent", FcmRegistrar.Outcome.FAILED, outcome)
+        assertNull("nothing kept", accounts.read("A"))
+        assertNull(RegistrationStore(context).last())
+    }
+
+    // CONTROL: nothing switches, and the device reaches A's server.
+    @Test
+    fun `a device registration is posted to the account's server with its token`() {
+        assertTrue(device())
+        assertEquals(listOf("here:device token-A"), asked.toList())
+    }
+
+    @Test
+    fun `a device registration is posted to no server chosen as it sets out`() {
+        sending = once { move() }
+        val accepted = device()
+        assertEquals("THE POINT: neither server is asked", emptyList<String>(), asked.toList())
+        assertFalse("refused unsent", accepted)
+    }
+
+    // CONTROL: nothing switches, and the setup is asked of A's server.
+    @Test
+    fun `push setup is asked of the account's server with its token`() {
+        assertEquals("unifiedpush", setup().getOrThrow())
+        assertEquals(listOf("here:setup token-A"), asked.toList())
+    }
+
+    @Test
+    fun `push setup is asked of no server chosen as it sets out`() {
+        sending = once { move() }
+        val thrown = setup().exceptionOrNull()
+        assertEquals("THE POINT: neither server is asked", emptyList<String>(), asked.toList())
+        assertTrue("refused unsent", thrown is Pinned.Refused)
     }
 }

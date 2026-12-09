@@ -26,6 +26,7 @@ import org.mochios.android.files.Upload
 import org.mochios.android.files.UploadTracker
 import org.mochios.android.model.Attachment
 import org.mochios.android.model.User
+import org.mochios.android.util.catching
 import org.mochios.projects.lib.ActiveViewStore
 import org.mochios.projects.model.Person
 import org.mochios.projects.model.ProjectDetails
@@ -176,7 +177,7 @@ class CreateObjectViewModel @Inject constructor(
             try {
                 val details = repository.getProjectInfo(projectId)
                 val objects = repository.getObjects(projectId)
-                val people = runCatching { repository.getPeople(projectId) }
+                val people = catching { repository.getPeople(projectId) }
                     .getOrDefault(emptyList())
                 val copied = copyOf?.let { id -> repository.getAttachments(projectId, id) }.orEmpty()
                 val remembered = activeViewStore.get(projectId)
@@ -190,6 +191,8 @@ class CreateObjectViewModel @Inject constructor(
                     copied = copied,
                     isLoading = false,
                 )
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 _uiState.value = _uiState.value.copy(
                     isLoading = false,

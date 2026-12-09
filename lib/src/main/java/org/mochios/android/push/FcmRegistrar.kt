@@ -21,6 +21,7 @@ import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
 import org.json.JSONObject
+import org.mochios.android.api.Pinned
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
 
@@ -41,10 +42,12 @@ object FcmRegistrar {
 
     /**
      * How a registration ended. FRESH and REFUSED made no request: the memo
-     * answered. FAILED is transient (Firebase, network, a 5xx) and carries no
-     * memo, so the next configure tries again.
+     * answered. UNBOUND made none either: no account was bound to register
+     * for, and the configure once one is registers it. FAILED is transient
+     * (Firebase, network, a 5xx) and carries no memo, so the next configure
+     * tries again.
      */
-    enum class Outcome { REGISTERED, FRESH, REFUSED, FAILED }
+    enum class Outcome { REGISTERED, FRESH, UNBOUND, REFUSED, FAILED }
 
     data class FirebaseConfig(
         val projectId: String,
@@ -121,6 +124,11 @@ object FcmRegistrar {
      * session another's ([holds]), the account keeps neither the push
      * account nor the memo of its registration, which would stand while
      * another account is bound. It registers again when it is next bound.
+     *
+     * With no account bound nothing is posted ([Outcome.UNBOUND]), as
+     * UnifiedPush registers nothing then ([PushTransport]): the server would
+     * hold a push account for the session's account that no account's
+     * sign-out knows to remove. The configure once one is bound registers it.
      */
     internal suspend fun registerFor(
         deps: PushEntryPoint,
@@ -132,6 +140,10 @@ object FcmRegistrar {
     ): Outcome {
         val sessions = deps.sessionManager()
         val identity = sessions.getBoundIdentity().orEmpty()
+        if (identity.isBlank()) {
+            Log.i(TAG, "No account bound; not registering the FCM installation yet")
+            return Outcome.UNBOUND
+        }
         return registerWith(
             context,
             client,
@@ -144,11 +156,9 @@ object FcmRegistrar {
                 // Keep the account id: sign-out hands it to
                 // `/notifications/-/accounts/remove` so the server stops pushing to
                 // this device. Keyed by identity, matching the UnifiedPush path.
-                if (identity.isNotBlank()) deps.pushAccountStore().store(identity, account)
+                deps.pushAccountStore().store(identity, account)
             },
-            // An installation registered with no account bound has no push
-            // account to keep, and its memo names no account.
-            current = { identity.isBlank() || sessions.holds(identity) },
+            current = { sessions.holds(identity) },
             keys = keys,
         )
     }
@@ -281,6 +291,8 @@ object FcmRegistrar {
         }
         try {
             FirebaseMessaging.getInstance().awaitUnregister()
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Log.w(TAG, "FCM unregister failed: ${e.message}")
         }
@@ -328,7 +340,11 @@ object FcmRegistrar {
                 .addOnFailureListener { error -> cont.resumeWithException(error) }
         }
 
-    /** The status the server answered, with the push account id when it accepted. */
+    /**
+     * The status the server answered, with the push account id when it
+     * accepted. Held to [server] ([Pinned]): the token is its account's, and
+     * the shared client would send it to whichever server is chosen by then.
+     */
     private fun postRegisterFcm(
         client: OkHttpClient,
         server: String,
@@ -338,7 +354,6 @@ object FcmRegistrar {
         device: String,
         keys: FcmKeys.Public,
     ): Answer {
-        val url = server.trimEnd('/') + "/notifications/-/push/register/fcm"
         // The FID goes in `token` as well as `installation`: FCM's send API
         // accepts an FID in its `token` field while it moves to `fid`, so a
         // server that still sends by token keeps delivering.
@@ -352,6 +367,7 @@ object FcmRegistrar {
             .put("auth", keys.auth)
             .put("p256dh", keys.p256dh)
         val body = json.toString().toRequestBody("application/json".toMediaType())
+        val url = server.trimEnd('/') + "/notifications/-/push/register/fcm"
         // The Device header binds the push account to this device, so a later
         // registration from the same phone replaces it rather than adding to it.
         val request = Request.Builder()
@@ -359,6 +375,7 @@ object FcmRegistrar {
             .header("Authorization", "Bearer $appToken")
             .header("Device", device)
             .post(body)
+            .tag(Pinned::class.java, Pinned(server))
             .build()
         client.newCall(request).execute().use { resp ->
             if (!resp.isSuccessful) return Answer(resp.code, null)
