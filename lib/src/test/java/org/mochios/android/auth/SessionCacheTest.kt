@@ -12,6 +12,7 @@ import coil3.SingletonImageLoader
 import coil3.asImage
 import coil3.disk.DiskCache
 import coil3.memory.MemoryCache
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.async
@@ -19,6 +20,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
 import kotlinx.coroutines.withTimeoutOrNull
 import okhttp3.Cookie
@@ -35,6 +37,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNotSame
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
@@ -56,6 +59,7 @@ import java.io.File
 import java.security.KeyStore
 import java.util.concurrent.ConcurrentLinkedQueue
 import java.util.concurrent.atomic.AtomicInteger
+import java.util.concurrent.atomic.AtomicReference
 import kotlin.coroutines.CoroutineContext
 
 /**
@@ -78,17 +82,21 @@ class SessionCacheTest {
     /** [identity] on the server, as [SessionManager.account] names it. */
     private fun account(identity: String) = "$identity ${origin()}"
 
+    /** Each account [session] took off the phone, in order, as its listener heard it. */
+    private val removed = ConcurrentLinkedQueue<String>()
+
     @Before
     fun begin() {
         FakeKeystore.install()
         server = MockWebServer()
         server.start()
-        session = SessionManager(context)
+        session = SessionManager(context) { identity -> removed += identity }
         runBlocking {
             session.clearAll()
             session.setServerUrl(server.url("/").toString())
             session.saveSession("first", origin = origin())
         }
+        removed.clear()
         client = OkHttpClient.Builder().cookieJar(session.cookieJar).build()
         images = ImageLoader.Builder(context)
             .memoryCache { MemoryCache.Builder().maxSizeBytes(1 shl 20).build() }
@@ -443,10 +451,10 @@ class SessionCacheTest {
         runBlocking { session.saveSession("s3", origin = origin()) }
         assertEquals("it may be bob's", false, runBlocking { session.dropAccount("bob") })
         assertNotNull(MochiAccount.byIdentity(context, "bob"))
-        val dropped = mutableListOf<String>()
-        assertEquals(true, runBlocking { session.bindSession("s3", "carol") { account -> dropped += account } })
+        assertTrue("not yet gone", removed.isEmpty())
+        assertEquals(true, runBlocking { session.bindSession("s3", "carol") })
         assertNull("THE POINT", MochiAccount.byIdentity(context, "bob"))
-        assertEquals("THE POINT: the caller hears it", listOf("bob"), dropped)
+        assertEquals("THE POINT: the listener hears it", listOf("bob"), removed.toList())
         assertNull("and its binding", runBlocking { session.getBoundIdentity() })
         assertEquals("s3", runBlocking { session.currentToken.first() })
     }
@@ -456,10 +464,9 @@ class SessionCacheTest {
         bob()
         runBlocking { session.saveSession("s3", origin = origin()) }
         assertEquals(false, runBlocking { session.dropAccount("bob") })
-        val dropped = mutableListOf<String>()
-        assertEquals(true, runBlocking { session.bindSession("s3", "bob") { account -> dropped += account } })
+        assertEquals(true, runBlocking { session.bindSession("s3", "bob") })
         assertEquals("THE POINT: signed in again", "s2", MochiAccount.byIdentity(context, "bob")?.session)
-        assertTrue(dropped.isEmpty())
+        assertTrue(removed.isEmpty())
         // Remembered no longer: a later session of another's leaves it.
         runBlocking { session.saveSession("s4", origin = origin()) }
         assertEquals(true, runBlocking { session.bindSession("s4", "carol") })
@@ -503,6 +510,198 @@ class SessionCacheTest {
         runBlocking { session.setBoundAccount("alice") }
         assertEquals("one not known to be another's goes", true, runBlocking { session.clearIfBound("alice") })
         assertNull(runBlocking { session.currentToken.first() })
+    }
+
+    // A sign-out that waited to learn whose the session held was left the
+    // binding naming the account signed out: once that session was dropped,
+    // a start finding none took the account up again with its sealed session.
+    @Test
+    fun `an account signed out as an unknown session is held is no longer bound`() {
+        bob()
+        runBlocking { session.saveSession("s3", origin = origin()) }
+        assertEquals("it may be bob's", false, runBlocking { session.dropAccount("bob") })
+        assertNull("THE POINT", runBlocking { session.getBoundIdentity() })
+        assertEquals("its row waits", "s2", MochiAccount.byIdentity(context, "bob")?.session)
+    }
+
+    // A sign-in refused before it was bound dropped its session alone: the
+    // account signed out as it was held stayed on the phone, its sealed
+    // session live, for the next start to sign in with again.
+    @Test
+    fun `an account signed out as an unknown session is held goes when that session is dropped`() {
+        bob()
+        runBlocking { session.saveSession("s3", origin = origin()) }
+        assertEquals(false, runBlocking { session.dropAccount("bob") })
+        assertEquals(true, runBlocking { session.dropSession("s3") })
+        assertNull("THE POINT", MochiAccount.byIdentity(context, "bob"))
+        assertEquals("THE POINT: the listener hears it", listOf("bob"), removed.toList())
+        // Listed no longer: bob, signed in on the phone again, stays as another account is bound.
+        MochiAccount.upsert(context, "bob", "Bob", "", origin(), null, "s5")
+        runBlocking { session.saveSession("s4", origin = origin()) }
+        assertEquals(true, runBlocking { session.bindSession("s4", "carol") })
+        assertEquals("THE POINT: forgotten once gone", "s5", MochiAccount.byIdentity(context, "bob")?.session)
+    }
+
+    // An account signed out as an unknown session was held, then taken up
+    // again, was still listed as leaving: the next binding of another
+    // account took it off the phone, though it had been signed in again.
+    @Test
+    fun `an account taken up again is no longer leaving`() {
+        bob()
+        runBlocking { session.saveSession("s3", origin = origin()) }
+        assertEquals(false, runBlocking { session.dropAccount("bob") })
+        // Bob picked again: taking an account up keeps its session, naming it.
+        runBlocking { session.saveSession("s2", "bob", origin()) }
+        // Then another signs in, and is bound.
+        runBlocking { session.saveSession("s4", origin = origin()) }
+        assertEquals(true, runBlocking { session.bindSession("s4", "carol") })
+        assertEquals("THE POINT", "s2", MochiAccount.byIdentity(context, "bob")?.session)
+        assertTrue(removed.isEmpty())
+    }
+
+    // Only the app's own sign-out retired the UnifiedPush registration of an
+    // account it took off the phone: a 401, a sign-out elsewhere or any other
+    // took the account and left its registration with the distributor, which
+    // went on showing what the account's server pushed.
+    @Test
+    fun `a sign-out on a 401 tells the listener of each account it takes`() {
+        bob()
+        runBlocking { session.saveSession("s3", origin = origin()) }
+        assertEquals(false, runBlocking { session.dropAccount("bob") })
+        assertEquals(true, runBlocking { session.clearIfHeld("s3") })
+        assertNull(MochiAccount.byIdentity(context, "bob"))
+        assertEquals("THE POINT", listOf("bob"), removed.toList())
+    }
+
+    @Test
+    fun `a sign-out elsewhere tells the listener of the account it takes`() {
+        bob()
+        assertEquals(true, runBlocking { session.clearIfBound("bob") })
+        assertNull(MochiAccount.byIdentity(context, "bob"))
+        assertEquals("THE POINT", listOf("bob"), removed.toList())
+    }
+
+    // The account bound left the phone (its row removed in the system's
+    // settings) while a session not yet known to be its was held: the
+    // sign-out took the session but told no one of the account, so its
+    // UnifiedPush registration stayed with the distributor.
+    @Test
+    fun `a sign-out elsewhere tells the listener of the account bound though the session held is not known to be its`() {
+        bob()
+        runBlocking { session.saveSession("s3", origin = origin()) }
+        MochiAccount.remove(context, "bob")
+        assertEquals(true, runBlocking { session.clearIfBound("bob") })
+        assertEquals("THE POINT", listOf("bob"), removed.toList())
+    }
+
+    // An account signed out as an unknown session was held stayed listed
+    // when another server was chosen, which dropped that session: its row
+    // and sealed session stayed, to be offered and signed in with again.
+    @Test
+    fun `an account signed out as an unknown session is held goes when another server is chosen`() {
+        bob()
+        runBlocking { session.saveSession("s3", origin = origin()) }
+        assertEquals(false, runBlocking { session.dropAccount("bob") })
+        runBlocking { session.setServerUrl("https://elsewhere.example") }
+        assertNull("THE POINT", MochiAccount.byIdentity(context, "bob"))
+        assertEquals("THE POINT: the listener hears it", listOf("bob"), removed.toList())
+    }
+
+    @Test
+    fun `a sign-out of whatever is held tells the listener of the account it takes`() {
+        bob()
+        runBlocking { session.clearAll() }
+        assertNull(MochiAccount.byIdentity(context, "bob"))
+        assertEquals("THE POINT", listOf("bob"), removed.toList())
+    }
+
+    // A session kept by a release that recorded no identity with it, signed
+    // out before its identity was read: no account went with it, and the one
+    // it signs in stayed on the phone, offered to be signed in with again.
+    @Test
+    fun `a session kept before identities were recorded signs its account out`() {
+        shadowOf(AccountManager.get(context)).addAuthenticator(MochiAccount.TYPE)
+        // As an earlier release left it: the session, the binding, and the
+        // account's row holding the session, with no identity recorded.
+        runBlocking {
+            session.saveSession("s2", origin = origin())
+            session.setBoundAccount("bob")
+        }
+        MochiAccount.upsert(context, "bob", "Bob", "", origin(), null, "s2")
+        assertEquals("THE POINT: whose it is", "bob", runBlocking { session.occupant().identity })
+        assertEquals("THE POINT", setOf("bob"), runBlocking { session.signOut("s2") })
+        assertNull(MochiAccount.byIdentity(context, "bob"))
+        assertEquals(listOf("bob"), removed.toList())
+    }
+
+    // Push's teardown waits for a configure in flight, whose requests and
+    // Firebase calls can take minutes, and every session kept waited for all
+    // of it: a sign-in could be neither cancelled nor move the screen on.
+    @Test
+    fun `a session is kept once vacant's work has had its time, and the work goes on`() {
+        runBlocking { session.clearAll() }
+        val started = CompletableDeferred<Unit>()
+        val release = CompletableDeferred<Unit>()
+        val finished = CompletableDeferred<Unit>()
+        val vacating = CoroutineScope(Dispatchers.IO).async {
+            session.vacant(patience = 300) {
+                started.complete(Unit)
+                release.await()
+                finished.complete(Unit)
+            }
+        }
+        try {
+            runBlocking { withTimeout(5_000) { started.await() } }
+            // Waited for apart: a session kept cannot be cancelled.
+            val keeping = CoroutineScope(Dispatchers.IO).async { session.saveSession("s2", origin = origin()) }
+            val kept = runBlocking { withTimeoutOrNull(10_000) { keeping.await() } }
+            assertEquals("THE POINT: kept as the work goes on", true, kept)
+            assertFalse(finished.isCompleted)
+            assertEquals(true, runBlocking { withTimeout(5_000) { vacating.await() } })
+        } finally {
+            release.complete(Unit)
+        }
+        runBlocking { withTimeoutOrNull(5_000) { finished.await() } }
+        assertTrue("THE POINT: the work, let go, goes on to its end", finished.isCompleted)
+    }
+
+    // Started on a dispatcher of its own, vacant's work could still be
+    // waiting to run when the wait ended, and whatever it was to queue for,
+    // a sign-in let through then could queue for first.
+    @Test
+    fun `vacant's work starts on the caller's thread before the wait`() {
+        runBlocking { session.clearAll() }
+        val ran = AtomicReference<Thread?>()
+        val release = CompletableDeferred<Unit>()
+        try {
+            val caller = runBlocking {
+                session.vacant(patience = 0) {
+                    ran.set(Thread.currentThread())
+                    release.await()
+                }
+                Thread.currentThread()
+            }
+            assertSame("THE POINT", caller, ran.get())
+        } finally {
+            release.complete(Unit)
+        }
+    }
+
+    // Started on the caller's thread in a scope already on IO, the work's own
+    // move to IO was taken as made: push's teardown ran its file and Firebase
+    // calls on the main thread a sign-out runs on.
+    @Test
+    fun `vacant's work that moves to IO leaves the caller's thread`() {
+        runBlocking { session.clearAll() }
+        val ran = AtomicReference<Thread?>()
+        val caller = runBlocking {
+            session.vacant(patience = 10_000) {
+                withContext(Dispatchers.IO) { ran.set(Thread.currentThread()) }
+            }
+            Thread.currentThread()
+        }
+        assertNotNull(ran.get())
+        assertNotSame("THE POINT", caller, ran.get())
     }
 
     // The store can take an edit and still hand a caller cancelled as it

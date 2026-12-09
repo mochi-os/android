@@ -168,8 +168,12 @@ class SystemHandlesViewModel @Inject constructor(
 
     /** Release any user's handle once confirmed, behind a step-up whose proof the release spends. */
     fun release(handle: RegistryHandle) = stepUp.request { token ->
+        // Pinned as the proof is handed over: the release may wait its turn,
+        // and another step-up proven meanwhile replaces the proof the client
+        // knows ([SettingsStepUpClient.pin]).
+        val pinned = stepUpClient.pin(token)
         change("${handle.domain}/${handle.name}", R.string.networks_release_failed) {
-            api.releaseAny(handle.name, handle.domain, token, stepUpClient.pin(token)).unwrapEmpty()
+            api.releaseAny(handle.name, handle.domain, token, pinned).unwrapEmpty()
             say(R.string.networks_released)
         }
     }

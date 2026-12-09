@@ -764,9 +764,15 @@ private class Storing(private val network: NetworkClient) : NetworkClient {
                     // takes none while another load holds the copy open,
                     // left the copy a 200, to be drawn once more by the next
                     // held load before its server is asked: it goes from
-                    // disk, as on the asking again ([again]).
+                    // disk, as on the asking again ([again]). Whatever the
+                    // disk meets, as a cache closed meanwhile throws, the
+                    // copy's images still go from memory, and the refusal is
+                    // what fails the load: a copy that cannot be read is
+                    // taken as not held as the refusal, and removed.
                     if (response.code in REFUSALS) {
-                        if (entry != null && !refused(entry)) runCatching { entry.disk?.remove(key) }
+                        if (entry != null && !runCatching { refused(entry) }.getOrDefault(false)) {
+                            runCatching { entry.disk?.remove(key) }
+                        }
                         supersede(entry, key)
                     }
                 }

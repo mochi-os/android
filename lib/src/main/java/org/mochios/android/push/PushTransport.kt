@@ -40,8 +40,10 @@ object PushTransport {
 
     // Serialises configure(): MainActivity calls it from both LaunchedEffect
     // and onResume on cold start, and concurrent callers race on
-    // FirebaseApp.initializeApp().
-    private val configureMutex = kotlinx.coroutines.sync.Mutex()
+    // FirebaseApp.initializeApp(). Fair, so tearDown() and configure() run in
+    // the order they asked. Internal for a test to stand in for a configure
+    // in flight.
+    internal val configureMutex = kotlinx.coroutines.sync.Mutex()
 
     /**
      * Fetch the server's push transport choice and apply it. Idempotent —
@@ -55,25 +57,27 @@ object PushTransport {
         configureMutex.withLock {
             val key = sessionManager.getServerUrlBlocking() + "|" +
                 sessionManager.getBoundIdentity().orEmpty()
-            val last = configured
-            if (last != null && last.key == key &&
-                SystemClock.elapsedRealtime() - last.at < RECONFIGURE_GAP
-            ) {
-                return@withLock
-            }
+            if (!due(key)) return@withLock
             configureLocked(context, sessionManager, client)
             configured = Configured(key, SystemClock.elapsedRealtime())
         }
     }
 
+    /** Whether a [configure] for [key] is due: none for it has finished within [RECONFIGURE_GAP], nor a [tearDown] since. */
+    internal fun due(key: String): Boolean {
+        val last = configured ?: return true
+        return last.key != key || SystemClock.elapsedRealtime() - last.at >= RECONFIGURE_GAP
+    }
+
     /** A finished [configure]: for which server and account, and when. */
-    private class Configured(val key: String, val at: Long)
+    internal class Configured(val key: String, val at: Long)
 
     /** The last finished [configure], which a call for the same server and
      *  account within [RECONFIGURE_GAP] skips: launch asks twice, once on
-     *  signing in and once on resume. */
+     *  signing in and once on resume. A [tearDown] forgets it. Internal for a
+     *  test to stand in for a configure just finished. */
     @Volatile
-    private var configured: Configured? = null
+    internal var configured: Configured? = null
 
     /** How long, in ms, a finished [configure] stands for the same account. */
     private const val RECONFIGURE_GAP = 10_000L
@@ -195,9 +199,20 @@ object PushTransport {
      * FCM. Clear the session first - Firebase re-registers on the next start
      * and fires onRegistered, which only skips re-registering while no session
      * is active.
+     *
+     * Queued for the lock [configure] takes before anything else, with no
+     * suspension before it: started undispatched, as
+     * [SessionManager.vacant] starts it, it holds the lock or is queued for
+     * it by the time it first suspends, and the lock is granted in the order
+     * asked. A sign-in let through while it still waits, behind a configure
+     * in flight, has its own configure queued behind it, so the push set up
+     * for the sign-in comes after the teardown and is not taken by it. The
+     * last configure is forgotten, so that one is not skipped as already made
+     * when the account signed in is the one configured just before.
      */
-    suspend fun tearDown(context: Context) = withContext(Dispatchers.IO) {
-        configureMutex.withLock {
+    suspend fun tearDown(context: Context) = configureMutex.withLock {
+        configured = null
+        withContext(Dispatchers.IO) {
             Log.i(TAG, "tearDown(): stopping push service and unregistering FCM")
             runCatching { PushService.stop(context) }
                 .onFailure { Log.w(TAG, "PushService.stop failed: ${it.message}") }

@@ -133,7 +133,9 @@ class NetworksViewModel @Inject constructor(
      * account's removal or move, a handle's release). Each gated action runs
      * as a change, which reports its own failure in its own words; this
      * reports only a failure to start one. Each change holds its proof to
-     * the server that issued it ([SettingsStepUpClient.pin]).
+     * the server that issued it ([SettingsStepUpClient.pin]), pinned as the
+     * proof is handed over rather than when the change's turn comes: another
+     * step-up proven while it waits replaces the proof the client knows.
      */
     val stepUp = StepUpController(
         client = stepUpClient,
@@ -215,8 +217,9 @@ class NetworksViewModel @Inject constructor(
      * followers.
      */
     fun release(handle: Handle) = stepUp.request { token ->
+        val pinned = stepUpClient.pin(token)
         change("release", R.string.networks_release_failed) {
-            api.release(handle.name, handle.domain, token, stepUpClient.pin(token)).unwrapEmpty()
+            api.release(handle.name, handle.domain, token, pinned).unwrapEmpty()
             say(R.string.networks_released)
         }
     }
@@ -250,12 +253,16 @@ class NetworksViewModel @Inject constructor(
      * linked one's unlink leaves all that on its server and takes none.
      */
     fun remove(account: NetworkAccount) {
-        if (account.hosted) stepUp.request { token -> removal(account, token) } else removal(account, null)
+        if (account.hosted) {
+            stepUp.request { token -> removal(account, token, stepUpClient.pin(token)) }
+        } else {
+            removal(account, null, null)
+        }
     }
 
-    private fun removal(account: NetworkAccount, token: String?) =
+    private fun removal(account: NetworkAccount, token: String?, pinned: Pinned?) =
         change(account.id, R.string.networks_remove_failed, moved = false) {
-            api.remove(account.id, token, token?.let(stepUpClient::pin)).unwrapEmpty()
+            api.remove(account.id, token, pinned).unwrapEmpty()
             say(R.string.networks_removed)
         }
 
@@ -381,8 +388,9 @@ class NetworksViewModel @Inject constructor(
      * leaves [onMoved] uncalled, so the dialog stays open.
      */
     fun move(account: NetworkAccount, address: String, onMoved: () -> Unit) = stepUp.request { token ->
+        val pinned = stepUpClient.pin(token)
         change("move", R.string.networks_move_failed) {
-            api.move(account.id, address.trim(), token, stepUpClient.pin(token)).unwrapRaw()
+            api.move(account.id, address.trim(), token, pinned).unwrapRaw()
             say(R.string.networks_moved)
             onMoved()
         }
@@ -438,8 +446,9 @@ class NetworksViewModel @Inject constructor(
      * account is known by elsewhere.
      */
     fun replaceKeys(account: NetworkAccount) = stepUp.request { token ->
+        val pinned = stepUpClient.pin(token)
         change("keys", R.string.networks_keys_failed) {
-            api.replaceKeys(account.id, token, stepUpClient.pin(token)).unwrapEmpty()
+            api.replaceKeys(account.id, token, pinned).unwrapEmpty()
             say(R.string.networks_keys_replaced)
             readKeys(account)
         }
@@ -450,8 +459,9 @@ class NetworksViewModel @Inject constructor(
      * away: its private half goes into the open Keys dialog and nowhere else.
      */
     fun recovery(account: NetworkAccount) = stepUp.request { token ->
+        val pinned = stepUpClient.pin(token)
         change("recovery", R.string.networks_recovery_failed) {
-            val made = api.recovery(account.id, token, stepUpClient.pin(token)).unwrapRaw()
+            val made = api.recovery(account.id, token, pinned).unwrapRaw()
             keysFor(account) { it.copy(secret = made.secret, unconfirmed = !made.confirmed, offer = false) }
             readKeys(account)
         }
@@ -482,8 +492,8 @@ class NetworksViewModel @Inject constructor(
      * goes.
      */
     fun password(account: NetworkAccount, device: String, home: String?) = stepUp.request { token ->
+        val pinned = stepUpClient.pin(token)
         change("password", R.string.networks_password_failed) {
-            val pinned = stepUpClient.pin(token)
             if (home != null) {
                 val homed = try {
                     saveHome(account, home, pinned)

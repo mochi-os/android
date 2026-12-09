@@ -18,6 +18,7 @@ import okhttp3.OkHttpClient
 import okhttp3.Request
 import org.json.JSONObject
 import org.mochios.android.BuildConfig
+import org.mochios.android.api.Pinned
 import org.mochios.android.auth.SessionManager
 import org.mochios.android.util.isServerOrigin
 import org.unifiedpush.android.connector.MessagingReceiver
@@ -251,11 +252,14 @@ class MochiPushReceiver : MessagingReceiver() {
             .build()
         // The Device header binds the push account to this device, so a later
         // registration from the same phone replaces it rather than adding to it.
+        // Held to [server]: the token is its account's, and the shared client
+        // would send it to whichever server is chosen by then.
         val request = Request.Builder()
             .url(url)
+            .post(form)
             .header("Authorization", "Bearer $token")
             .header("Device", device)
-            .post(form)
+            .tag(Pinned::class.java, Pinned(server))
             .build()
         client.newCall(request).execute().use { resp ->
             if (!resp.isSuccessful) {
@@ -283,9 +287,12 @@ class MochiPushReceiver : MessagingReceiver() {
  * ([PushAccountStore.owe]), with a notifications token minted for [instance]:
  * nothing is asked while another account is bound or the session is
  * another's ([holds]), nor posted once either has changed as the token was
- * minted, since the token is then the other account's. Each is forgotten once
- * the server says it is gone, a 2xx or a 404; any other answer, or none,
- * leaves it owed for the next time [instance] is bound, when this runs again
+ * minted, since the token is then the other account's. Each removal asks
+ * again before it is posted, as another account may be switched to while the
+ * last was, and goes to that server or nowhere ([Pinned]): the token is
+ * [instance]'s on that server alone. Each is forgotten once the server says
+ * it is gone, a 2xx or a 404; any other answer, or none, leaves it owed for
+ * the next time [instance] is bound, when this runs again
  * ([MochiPushReceiver.register], [PushTransport.configure]).
  */
 internal suspend fun settleRemovals(deps: PushEntryPoint, instance: String) {
@@ -296,8 +303,8 @@ internal suspend fun settleRemovals(deps: PushEntryPoint, instance: String) {
     if (instance.isBlank() || !sessions.holds(instance)) return
     val server = sessions.getServerUrlBlocking()
     val token = deps.authRepository().fetchToken("notifications").getOrNull() ?: return
-    if (!sessions.holds(instance)) return
     for (account in owed) {
+        if (!sessions.holds(instance)) return
         val code = postPushAccountsRemove(deps.okHttpClient(), token, server, account)
         if (code in 200..299 || code == 404) {
             store.settled(instance, account)
@@ -319,13 +326,17 @@ internal suspend fun settleRemovals(deps: PushEntryPoint, instance: String) {
 internal suspend fun SessionManager.holds(identity: String): Boolean =
     getBoundIdentity() == identity && occupant().identity == identity
 
-/** Ask [server] to remove push account [accountId] with [token]; answers the status. */
+/**
+ * Ask [server] to remove push account [accountId] with [token]; answers the
+ * status. Held to [server] ([Pinned]): refused unsent once another is chosen.
+ */
 private fun postPushAccountsRemove(client: OkHttpClient, token: String, server: String, accountId: String): Int {
     val url = server.trimEnd('/') + "/notifications/-/accounts/remove"
     val form = FormBody.Builder().add("id", accountId).build()
     val request = Request.Builder()
         .url(url)
         .header("Authorization", "Bearer $token")
+        .tag(Pinned::class.java, Pinned(server))
         .post(form)
         .build()
     return client.newCall(request).execute().use { response -> response.code }

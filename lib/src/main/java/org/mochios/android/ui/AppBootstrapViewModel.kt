@@ -42,7 +42,6 @@ import org.mochios.android.i18n.LanguageStore
 import org.mochios.android.i18n.LocaleHelper
 import org.mochios.android.i18n.PreferencesManager
 import org.mochios.android.notifications.NotificationsUnreadStore
-import org.mochios.android.push.MochiPushClient
 import org.mochios.android.push.PushService
 import org.mochios.android.push.PushTransport
 import org.mochios.android.push.RegistrationStore
@@ -105,7 +104,6 @@ class AppBootstrapViewModel internal constructor(
     private val webSocket: MochiWebSocket,
     private val unreadStore: NotificationsUnreadStore,
     private val context: Context,
-    private val unregister: (Context, String) -> Unit = { app, instance -> MochiPushClient.unregister(app, instance) },
     private val teardown: suspend (Context) -> Unit = { app -> PushTransport.tearDown(app) },
     private val retire: suspend (Context) -> Unit,
 ) : ViewModel() {
@@ -113,10 +111,10 @@ class AppBootstrapViewModel internal constructor(
     /**
      * [retire] drops the device's push account from the server at sign-out
      * ([PushService.removeAccount]); a test holds it, to leave the app while
-     * a sign-out waits on the server. [unregister] retires an identity's
-     * UnifiedPush registration ([MochiPushClient.unregister]); a test hears
-     * which. [teardown] stops the device's push once no session is held
-     * ([PushTransport.tearDown]); a test hears whether it ran.
+     * a sign-out waits on the server. [teardown] stops the device's push once
+     * no session is held ([PushTransport.tearDown]); a test hears whether it
+     * ran. The UnifiedPush registration of each account taken off the phone
+     * is retired by [SessionManager], whichever sign-out takes it.
      */
     @Inject constructor(
         sessionManager: SessionManager,
@@ -350,13 +348,14 @@ class AppBootstrapViewModel internal constructor(
         // and only the account signed out goes, unless it is the one
         // signed in again. One whose account is not yet known leaves the
         // account signed out to go once it is ([SessionManager.dropAccount]).
-        val gone = sessionManager.signOut(occupant.session)
-            ?: setOfNotNull(identity?.takeIf { sessionManager.dropAccount(it) })
-        // Retire the UnifiedPush instance too: removeAccount drops the
-        // server-side push account, but without this the distributor keeps
-        // the local registration and its endpoint, and the next sign-in
-        // registers a second one. The accounts signed out alone.
-        for (account in gone) unregister(context, account)
+        // Each account that goes has its UnifiedPush instance retired as it
+        // does ([SessionManager]): removeAccount drops the server-side push
+        // account, but without that the distributor keeps the local
+        // registration and its endpoint, and the next sign-in registers a
+        // second one.
+        if (sessionManager.signOut(occupant.session) == null) {
+            identity?.let { sessionManager.dropAccount(it) }
+        }
         // The device's push goes whenever no session is left, whoever
         // cleared it: a 401 to retire's request clears it before the
         // clearing above can, and so does another server chosen while
@@ -366,7 +365,9 @@ class AppBootstrapViewModel internal constructor(
         // Firebase re-registers after unregister() and fires onRegistered,
         // which only skips re-registering while no session is active. A
         // sign-in waits for the teardown, which would otherwise take the
-        // push it sets up.
+        // push it sets up, for a few seconds at most: one let through
+        // while the teardown still waits on a configure in flight has its
+        // own configure queued behind the teardown ([SessionManager.vacant]).
         if (!sessionManager.vacant { teardown(context) }) {
             // A session put in place while the sign-out waited keeps
             // its push, but not the memo of the registration posted:
@@ -669,7 +670,7 @@ class AppBootstrapViewModel internal constructor(
             // first's.
             // An account signed out while this session's account was not yet
             // known goes as it is learnt, and its push with it.
-            if (!sessionManager.bindSession(session, identity.identity) { gone -> unregister(context, gone) }) {
+            if (!sessionManager.bindSession(session, identity.identity)) {
                 Log.w(TAG, "The session answers for another account than it was kept for; not publishing it")
                 return@withContext null
             }

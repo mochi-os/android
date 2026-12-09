@@ -66,7 +66,9 @@ class SettingsStepUpClient @Inject constructor(
      * that issued it ([issuer]): the proof is that server's alone, so once
      * another is chosen the request is refused unsent ([Pinned.Refused]), as
      * it is at once for a proof whose issuer is not known. Every change a
-     * step-up gates passes it as its request's `@Tag`.
+     * step-up gates passes it as its request's `@Tag`, taken as the proof is
+     * handed over: [issuer] knows only the latest proof, so a change waiting
+     * its turn behind others would find it replaced by another step-up's.
      */
     fun pin(token: String): Pinned = Pinned(issuer(token) ?: throw Pinned.Refused())
 

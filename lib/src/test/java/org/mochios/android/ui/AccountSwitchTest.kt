@@ -8,6 +8,7 @@ package org.mochios.android.ui
 import android.accounts.AccountManager
 import android.content.Context
 import android.os.Looper
+import android.os.SystemClock
 import androidx.lifecycle.viewModelScope
 import coil3.ImageLoader
 import coil3.SingletonImageLoader
@@ -15,6 +16,7 @@ import coil3.memory.MemoryCache
 import com.google.gson.Gson
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.first
@@ -112,6 +114,13 @@ class AccountSwitchTest {
     @Volatile
     private var answering = true
 
+    /** Each account taken off the phone whose UnifiedPush registration was retired, in order. */
+    private val unregistered = CopyOnWriteArrayList<String>()
+
+    /** Runs as an account is taken off the phone, once it has been heard. */
+    @Volatile
+    private var removing: (String) -> Unit = {}
+
     @Before
     fun begin() {
         FakeKeystore.install()
@@ -149,12 +158,16 @@ class AccountSwitchTest {
         }
         server.start()
         base = server.url("/").toString().trimEnd('/')
-        session = SessionManager(context)
+        session = SessionManager(context) { identity ->
+            unregistered += identity
+            removing(identity)
+        }
         runBlocking {
             session.clearAll()
             session.setServerUrl(base)
             session.saveSession("sa", origin = base)
         }
+        unregistered.clear()
         val retrofit = Retrofit.Builder()
             .baseUrl(server.url("/"))
             .client(OkHttpClient.Builder().addInterceptor(serverInterceptor { session.server.value }).cookieJar(session.cookieJar).build())
@@ -233,11 +246,10 @@ class AccountSwitchTest {
     private fun waiting(
         asked: CompletableDeferred<Unit>,
         answered: CompletableDeferred<Unit>,
-        unregister: (Context, String) -> Unit = { _, _ -> },
         teardown: suspend (Context) -> Unit = { },
     ): AppBootstrapViewModel {
         model.viewModelScope.cancel()
-        return AppBootstrapViewModel(session, auth, preferences, socket, store, context, unregister = unregister, teardown = teardown) {
+        return AppBootstrapViewModel(session, auth, preferences, socket, store, context, teardown = teardown) {
             asked.complete(Unit)
             answered.await()
         }
@@ -486,9 +498,8 @@ class AccountSwitchTest {
     fun `an account signed in as another's sign-out waits on the server stays signed in`() {
         val asked = CompletableDeferred<Unit>()
         val answered = CompletableDeferred<Unit>()
-        val unregistered = CopyOnWriteArrayList<String>()
         model.viewModelScope.cancel()
-        model = AppBootstrapViewModel(session, auth, preferences, socket, store, context, unregister = { _, instance -> unregistered += instance }) {
+        model = AppBootstrapViewModel(session, auth, preferences, socket, store, context) {
             asked.complete(Unit)
             answered.await()
         }
@@ -737,8 +748,7 @@ class AccountSwitchTest {
     fun `an account signed in again as its sign-out waits on the server keeps its row`() {
         val asked = CompletableDeferred<Unit>()
         val answered = CompletableDeferred<Unit>()
-        val unregistered = CopyOnWriteArrayList<String>()
-        model = waiting(asked, answered, unregister = { _, instance -> unregistered += instance })
+        model = waiting(asked, answered)
         model.start("feeds")
         until { ready(1) }
         assertNotNull(MochiAccount.byIdentity(context, "A"))
@@ -763,8 +773,7 @@ class AccountSwitchTest {
     fun `an account signed out as another signs in goes once the other is known`() {
         val asked = CompletableDeferred<Unit>()
         val answered = CompletableDeferred<Unit>()
-        val unregistered = CopyOnWriteArrayList<String>()
-        model = waiting(asked, answered, unregister = { _, instance -> unregistered += instance })
+        model = waiting(asked, answered)
         model.start("feeds")
         until { ready(1) }
         // Cleared as the sign-out ends.
@@ -791,12 +800,10 @@ class AccountSwitchTest {
     // push.
     @Test
     fun `a sign-out after an identity read that failed leaves the account before it on the phone`() {
-        val unregistered = CopyOnWriteArrayList<String>()
         val torn = CompletableDeferred<Unit>()
         model.viewModelScope.cancel()
         model = AppBootstrapViewModel(
             session, auth, preferences, socket, store, context,
-            unregister = { _, instance -> unregistered += instance },
             teardown = { torn.complete(Unit) },
         ) { }
         model.start("feeds")
@@ -841,14 +848,14 @@ class AccountSwitchTest {
     fun `a sign-in landing as a sign-out ends keeps its push`() {
         val torn = AtomicInteger()
         val landed = AtomicBoolean(false)
+        // Heard once the session is cleared, before push is torn down.
+        removing = { _ ->
+            runBlocking { session.saveSession("sb", origin = base) }
+            landed.set(true)
+        }
         model.viewModelScope.cancel()
         model = AppBootstrapViewModel(
             session, auth, preferences, socket, store, context,
-            // Heard once the session is cleared, before push is torn down.
-            unregister = { _, _ ->
-                runBlocking { session.saveSession("sb", origin = base) }
-                landed.set(true)
-            },
             teardown = { torn.incrementAndGet() },
         ) { }
         model.start("feeds")
@@ -887,6 +894,167 @@ class AccountSwitchTest {
         idle { during.get() != "unread" && signed.isCompleted }
         assertNull("THE POINT: no session is kept as push is torn down", during.get())
         assertEquals("the sign-in lands once it is", "sb", runBlocking { session.currentToken.first() })
+    }
+
+    // Push's teardown waits for a configure in flight, whose requests and
+    // Firebase calls can take minutes, and a sign-in waited for all of it,
+    // where it could be neither cancelled nor move the screen on.
+    @Test
+    fun `a sign-in is held off by push's teardown for a few seconds at most`() {
+        val tearing = CompletableDeferred<Unit>()
+        val release = CompletableDeferred<Unit>()
+        val torn = AtomicBoolean(false)
+        model.viewModelScope.cancel()
+        model = AppBootstrapViewModel(
+            session, auth, preferences, socket, store, context,
+            teardown = {
+                tearing.complete(Unit)
+                release.await()
+                torn.set(true)
+            },
+        ) { }
+        model.start("feeds")
+        until { ready(1) }
+        model.logout()
+        until { tearing.isCompleted }
+        val signed = AtomicBoolean(false)
+        thread {
+            runBlocking { session.saveSession("sb", origin = base) }
+            signed.set(true)
+        }
+        try {
+            // Past the patience on the clock, which the sign-in alone waits out.
+            idle(seconds = 20) { signed.get() }
+            assertTrue("THE POINT: the sign-in lands as the teardown goes on", signed.get())
+            assertFalse(torn.get())
+            assertEquals("sb", runBlocking { session.currentToken.first() })
+        } finally {
+            release.complete(Unit)
+        }
+        idle { torn.get() }
+        assertTrue("THE POINT: the teardown, let go, goes on to its end", torn.get())
+    }
+
+    // Push's teardown switched threads before it asked for the lock every
+    // configure takes: a sign-in let through as it did could have its
+    // configure take the lock first, and its push taken by the teardown after.
+    @Test
+    fun `push's teardown holds the configure lock before it first suspends`() {
+        check(!PushTransport.configureMutex.isLocked)
+        val held = AtomicBoolean(false)
+        runBlocking {
+            val tearing = launch(start = CoroutineStart.UNDISPATCHED) { PushTransport.tearDown(context) }
+            held.set(PushTransport.configureMutex.isLocked)
+            withTimeout(10_000) { tearing.join() }
+        }
+        assertTrue("THE POINT", held.get())
+        assertFalse(PushTransport.configureMutex.isLocked)
+    }
+
+    // A configure that finished just before a sign-out's teardown, for the
+    // account then signed in again, had the sign-in's own configure skipped
+    // as already made: push stayed off until a resume ten seconds on.
+    @Test
+    fun `push's teardown forgets the configure before it`() {
+        val key = "$base|A"
+        try {
+            PushTransport.configured = PushTransport.Configured(key, SystemClock.elapsedRealtime())
+            assertFalse("the configure just made stands", PushTransport.due(key))
+            runBlocking { withTimeout(10_000) { PushTransport.tearDown(context) } }
+            assertTrue("THE POINT", PushTransport.due(key))
+        } finally {
+            PushTransport.configured = null
+        }
+    }
+
+    // A sign-in refused before it was bound, as the account signed out while
+    // it was held waited to learn whose it was: the account stayed on the
+    // phone, still bound, and the next start signed it back in.
+    @Test
+    fun `an account signed out as another signs in is not signed in again once the other is refused`() {
+        // Y is the phone's for another server.
+        MochiAccount.upsert(context, "Y", "Y", "", "https://elsewhere.example", null, "sy-there")
+        val asked = CompletableDeferred<Unit>()
+        val answered = CompletableDeferred<Unit>()
+        model = waiting(asked, answered)
+        model.start("feeds")
+        until { ready(1) }
+        // Cleared as the sign-out ends.
+        RegistrationStore(context).success(Registration(base, PushTransport.TRANSPORT_FCM, "credential", System.currentTimeMillis()))
+        model.logout()
+        until { asked.isCompleted }
+        // Y signs in here on the screen the sign-out left up.
+        runBlocking { session.saveSession("sy", origin = base) }
+        answered.complete(Unit)
+        idle { RegistrationStore(context).last() == null }
+        settle()
+        assertNotNull("the session may be A's", MochiAccount.byIdentity(context, "A"))
+        model.onAuthSuccess()
+        until { runBlocking { session.currentToken.first() } == null }
+        settle()
+        // The next start.
+        model.viewModelScope.cancel()
+        model = AppBootstrapViewModel(session, auth, preferences, socket, store, context) { }
+        model.start("feeds")
+        until { decided() }
+        settle()
+        assertNull("THE POINT: A is not signed in again", runBlocking { session.currentToken.first() })
+        assertNull("THE POINT: nor left on the phone", MochiAccount.byIdentity(context, "A"))
+        assertEquals("THE POINT: and its push is retired", listOf("A"), unregistered.toList())
+    }
+
+    // A start refused with a 401 signed out its session and the account
+    // signed out while it was held, but left that account's UnifiedPush
+    // registration with the distributor: only the app's own sign-out retired it.
+    @Test
+    fun `an account signed out as another signs in has its push retired when the other's start is refused`() {
+        val asked = CompletableDeferred<Unit>()
+        val answered = CompletableDeferred<Unit>()
+        model = waiting(asked, answered)
+        model.start("feeds")
+        until { ready(1) }
+        // Cleared as the sign-out ends.
+        RegistrationStore(context).success(Registration(base, PushTransport.TRANSPORT_FCM, "credential", System.currentTimeMillis()))
+        model.logout()
+        until { asked.isCompleted }
+        runBlocking { session.saveSession("sb", origin = base) }
+        answered.complete(Unit)
+        idle { RegistrationStore(context).last() == null }
+        settle()
+        assertTrue(unregistered.isEmpty())
+        // B's session has ended on the server.
+        minting = { _ -> MockResponse().setResponseCode(401).setBody("""{"error": "authentication_required"}""") }
+        model.onAuthSuccess()
+        until { runBlocking { session.currentToken.first() } == null }
+        settle()
+        assertNull(MochiAccount.byIdentity(context, "A"))
+        assertEquals("THE POINT", listOf("A"), unregistered.toList())
+    }
+
+    // A session kept by an earlier release, which recorded no identity with
+    // it, signed out as another account signed in: the sign-out could not
+    // tell whose it was, and its account stayed on the phone.
+    @Test
+    fun `an account whose session predates recorded identities is signed out though another signs in as it waits`() {
+        val asked = CompletableDeferred<Unit>()
+        val answered = CompletableDeferred<Unit>()
+        model = waiting(asked, answered)
+        model.start("feeds")
+        until { ready(1) }
+        assertEquals("sa", MochiAccount.byIdentity(context, "A")?.session)
+        // As an earlier release left A's session: no identity recorded with it.
+        runBlocking { session.saveSession("sa", origin = base) }
+        model.logout()
+        until { asked.isCompleted }
+        runBlocking { session.saveSession("sb", origin = base) }
+        answered.complete(Unit)
+        settle()
+        model.onAuthSuccess()
+        until { ready(2) }
+        settle()
+        assertEquals("B", runBlocking { session.getBoundIdentity() })
+        assertNull("THE POINT", MochiAccount.byIdentity(context, "A"))
+        assertEquals(listOf("A"), unregistered.toList())
     }
 
     // Another app signed the account bound out, and another account was taken

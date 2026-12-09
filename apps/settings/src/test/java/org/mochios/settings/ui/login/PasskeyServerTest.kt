@@ -336,6 +336,41 @@ class PasskeyServerTest {
         assertEquals("refused unsent, and said so", changed, error)
     }
 
+    // Another step-up proven, on another screen, as the options were asked
+    // for: the client knows only the latest proof, and the registration,
+    // asking whose its own was only once the options came, was refused as
+    // though the server had changed.
+    @Test
+    fun `adding a passkey is not refused for another step-up proven as its options are asked for`() {
+        // Each proof named as its code, so the two differ.
+        near.dispatcher = proving(answering("here"))
+        val model = model()
+        switching = { runBlocking { withTimeout(5_000) { model.stepUp.client.verifyEmail("another") } } }
+        model.registerPasskey("Work key", "Passkey")
+        val proof = runBlocking { withTimeout(5_000) { model.stepUp.client.verifyEmail("first") } }.token!!
+        model.stepUp.onVerified(proof)
+        until { model.uiState.value.error != null || requests.any { request -> request.endsWith(":settings/-/user/account/passkey/register/finish") } }
+        assertNull("THE POINT: not refused", model.uiState.value.error)
+        assertEquals(
+            "added where it began",
+            listOf("settings/-/user/account/passkey/register/begin", "settings/-/user/account/passkey/register/finish"),
+            ceremonies("here"),
+        )
+    }
+
+    // Its proof's server taken as the proof is handed over, another server
+    // chosen as the options are asked for, naming its own site: the options
+    // are that server's, the proof the first's, and the finish is refused.
+    @Test
+    fun `adding a passkey sends no server chosen as its options are asked for another's proof`() {
+        named = "127.0.0.1"
+        switching = { move() }
+        val error = register()
+        assertEquals("THE POINT: the other server is sent no finish", listOf("settings/-/user/account/passkey/register/begin"), ceremonies("there"))
+        assertEquals("nor is the passkey asked for", 0, credentials.asked.get())
+        assertEquals("refused unsent, and said so", changed, error)
+    }
+
     /** A change a step-up gates: what it is, the path it posts the proof to, and how it is asked for. */
     private class Gated(val name: String, val path: String, val ask: (LoginViewModel) -> Unit)
 

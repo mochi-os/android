@@ -185,6 +185,10 @@ class LoginViewModel @Inject constructor(
     fun registerPasskey(name: String, fallback: String) {
         if (turnedOff("passkey")) return
         requestStepUp { token ->
+            // Taken as the proof is handed over: the client knows only the
+            // latest proof, which another step-up proven while the options
+            // are asked for would replace ([SettingsStepUpClient.pin]).
+            val issuer = stepUpClient.issuer(token)
             val answer = api.beginPasskeyRegister()
             val begin = answer.unwrapRaw()
             if (begin.ceremony.isBlank()) throw RuntimeException("missing ceremony")
@@ -195,7 +199,6 @@ class LoginViewModel @Inject constructor(
             // it must be that server's own: one issued by the server held
             // before another was chosen is refused unsent, before the
             // passkey is asked for.
-            val issuer = stepUpClient.issuer(token)
             if (issuer == null || !sameServer(issuer, origin)) throw Pinned.Refused()
             val credentialJson = passkeyManager.register(begin.options, origin)
             val finishName = passkeyRegisterName(name, fallback)

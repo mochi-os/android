@@ -70,6 +70,7 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import java.io.File
 import java.util.concurrent.Executors
+import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicReference
 import kotlin.coroutines.CoroutineContext
 import kotlin.coroutines.EmptyCoroutineContext
@@ -109,19 +110,27 @@ class HeldImageTest {
             }
         }
         server.start()
-        val directory = File(context.cacheDir, "held-test").also { it.deleteRecursively() }
-        loader = ImageLoader.Builder(context)
-            .diskCache { DiskCache.Builder().directory(directory.toOkioPath()).maxSizeBytes(1L shl 20).build() }
-            .memoryCache { Latest(MemoryCache.Builder().maxSizePercent(context).build()) }
-            .components {
-                add(Versioning)
-                add(imageFetcher(now = { System.currentTimeMillis() + offset }) { OkHttpClient.Builder().retryOnConnectionFailure(false).build() })
-                add(Reader)
-            }
-            .build()
+        loader = built(disk("held-test"))
         SingletonImageLoader.setUnsafe(loader)
         Reader.hold.set(null)
     }
+
+    /** An empty disk cache in the app's cache directory [name]. */
+    private fun disk(name: String): DiskCache {
+        val directory = File(context.cacheDir, name).also { it.deleteRecursively() }
+        return DiskCache.Builder().directory(directory.toOkioPath()).maxSizeBytes(1L shl 20).build()
+    }
+
+    /** The image loader as the app builds it, on [disk]. */
+    private fun built(disk: DiskCache): ImageLoader = ImageLoader.Builder(context)
+        .diskCache { disk }
+        .memoryCache { Latest(MemoryCache.Builder().maxSizePercent(context).build()) }
+        .components {
+            add(Versioning)
+            add(imageFetcher(now = { System.currentTimeMillis() + offset }) { OkHttpClient.Builder().retryOnConnectionFailure(false).build() })
+            add(Reader)
+        }
+        .build()
 
     /**
      * Decodes the bytes as text, closing them as a decoder does: an open
@@ -541,6 +550,44 @@ class HeldImageTest {
         assertTrue("THE POINT: not drawn from memory", result is ErrorResult)
         assertNull("the held load failing is not the caller's to see", told)
         assertTrue(large.asking)
+    }
+
+    // As above, the disk cache closed as the list's avatar is refused: the
+    // copy read then threw, which took the refusal's place, so the list drew
+    // its copy still, and the copy's images were not let go of, so the
+    // profile drew its own from memory.
+    @Test
+    fun `a refusal whose copy cannot be read from disk fails the load as one and lets go of the copy in memory`() {
+        val closed = AtomicBoolean(false)
+        val real = disk("held-closed-test")
+        loader = built(object : DiskCache by real {
+            override fun openSnapshot(key: String): DiskCache.Snapshot? {
+                check(!closed.getAndSet(false)) { "cache is closed" }
+                return real.openSnapshot(key)
+            }
+        })
+        seed()
+        assertEquals("first", drawn(step(sized("small")).first))
+        assertEquals("first", drawn(step(sized("large")).first))
+        offset = 400_000
+        val small = sized("small")
+        val (fromMemory, _) = step(small)
+        assertEquals(DataSource.MEMORY_CACHE, (fromMemory as SuccessResult).dataSource)
+        assertTrue(small.asking)
+        answers += MockResponse().setResponseCode(404)
+        answering = { closed.set(true) }
+        val (result, told) = step(small)
+        answering = {}
+        assertFalse("the copy's read after the refusal failed", closed.get())
+        assertTrue("THE POINT: the refusal fails the load", result is ErrorResult && RevalidatingCacheStrategy.refusal(result.throwable))
+        assertTrue(told is AsyncImagePainter.State.Error)
+        assertNull("THE POINT: drawing nothing", told!!.painter)
+
+        forget(address)
+        val large = sized("large")
+        val (other, quiet) = step(large)
+        assertTrue("THE POINT: the other size is not drawn from memory", other is ErrorResult)
+        assertNull("the held load failing is not the caller's to see", quiet)
     }
 
     // The same avatar in two views, past its lifetime: one view's held copy

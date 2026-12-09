@@ -44,6 +44,7 @@ import org.mochios.settings.api.Handle
 import org.mochios.settings.api.ModerationApi
 import org.mochios.settings.api.NetworkAccount
 import org.mochios.settings.api.NetworksApi
+import org.mochios.settings.api.RegistryAccount
 import org.mochios.settings.api.RegistryHandle
 import org.mochios.settings.api.Report
 import org.mochios.settings.api.SystemDocumentsApi
@@ -70,6 +71,7 @@ import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import java.net.InetAddress
 import java.util.concurrent.CopyOnWriteArrayList
+import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 
 /**
@@ -277,7 +279,9 @@ class GatedServerTest {
         until { !model.uiState.value.isLoading }
         val out = said(model.messages)
         ask(model)
-        return Asked(model.stepUp) { out }
+        // A proof refused as it is handed over fails the step-up, which this
+        // screen tells as its error.
+        return Asked(model.stepUp) { out + listOfNotNull(model.uiState.value.error?.userMessage()) }
     }
 
     private fun handles(ask: (SystemHandlesViewModel) -> Unit): Asked {
@@ -439,6 +443,140 @@ class GatedServerTest {
         assertEquals(
             "THE POINT: neither server is sent the change, and the user is told the server changed",
             gated.associate { change -> change.name to Sent(true, emptyList(), emptyList()) },
+            sent,
+        )
+    }
+
+    /** Lets through the change holding its screen's queue ([holding]): a new one for each attempt. */
+    @Volatile private var hold = CountDownLatch(0)
+
+    /**
+     * [inner], with each emailed code proven by a proof named as the code is
+     * ([proving]), and a change whose body names "held" answered only once
+     * [hold] lets it through, and not recorded: it holds its screen's queue.
+     */
+    private fun holding(inner: Dispatcher): Dispatcher = proving(object : Dispatcher() {
+        override fun dispatch(request: RecordedRequest): MockResponse {
+            if (request.method == "POST" && "held" in request.body.clone().readUtf8()) {
+                hold.await(10, TimeUnit.SECONDS)
+                return json("""{"ok": true}""")
+            }
+            return inner.dispatch(request)
+        }
+    })
+
+    /**
+     * The changes a step-up gates that wait their turn behind a change under
+     * way: each asked for once a change holding its screen's queue is.
+     */
+    private val queued = listOf(
+        Gated("a handle released", listOf("settings/-/user/networks/handle/release")) {
+            networks { model ->
+                model.block("held@b.example") {}
+                model.release(Handle(name = "alice", domain = "a.example"))
+            }
+        },
+        Gated("a hosted account removed", listOf("settings/-/user/networks/account/remove")) {
+            networks { model ->
+                model.block("held@b.example") {}
+                model.remove(fediverse)
+            }
+        },
+        Gated("an account moved", listOf("settings/-/user/networks/account/move")) {
+            networks { model ->
+                model.block("held@b.example") {}
+                model.move(fediverse, "@alice@b.example") {}
+            }
+        },
+        Gated("an account's keys replaced", listOf("settings/-/user/networks/account/keys/replace")) {
+            networks { model ->
+                model.block("held@b.example") {}
+                model.replaceKeys(fediverse)
+            }
+        },
+        Gated("a recovery key made", listOf("settings/-/user/networks/account/keys/recovery")) {
+            networks { model ->
+                model.block("held@b.example") {}
+                model.recovery(bluesky)
+            }
+        },
+        Gated("a password minted, its home feed saved first", listOf("settings/-/user/networks/account/home", "settings/-/user/networks/account/password")) {
+            networks { model ->
+                model.block("held@b.example") {}
+                model.openPassword(bluesky)
+                model.password(bluesky, "Phone", "n")
+            }
+        },
+        Gated("any user's handle released", listOf("settings/-/system/handles/release")) {
+            handles { model ->
+                model.takedown(RegistryAccount(id = "held", did = "held"), true)
+                model.release(RegistryHandle(domain = "a.example", name = "alice"))
+            }
+        },
+        Gated("a reported user suspended", listOf("settings/-/system/reports/resolve")) {
+            reports { model ->
+                model.dismiss(Report(id = "held"))
+                model.act(Report(id = "r1"), ReportAction.Suspend("alice@example.com"))
+            }
+        },
+    )
+
+    /**
+     * Asks for [change] on a fresh view model, on [here], behind a change
+     * holding its screen's queue; proves the step-up with an emailed code and
+     * hands the proof over, as the dialog would; runs [meanwhile] while the
+     * change waits its turn; then lets the held change through.
+     */
+    private fun waited(change: Gated, meanwhile: (StepUpController) -> Unit): Sent {
+        collectors.forEach { collector -> collector.cancel() }
+        models.clear()
+        back()
+        near.dispatcher = holding(answering("here"))
+        far.dispatcher = holding(answering("there"))
+        hold = CountDownLatch(1)
+        try {
+            val asked = change.ask()
+            assertTrue("${change.name}: a step-up is asked for", asked.stepUp.visible.value)
+            val handed = runBlocking { withTimeout(5_000) { asked.stepUp.client.verifyEmail("first") } }.token!!
+            val from = posts.size
+            asked.stepUp.onVerified(handed)
+            meanwhile(asked.stepUp)
+            hold.countDown()
+            until { changed in asked.told() || posts.drop(from).any { post -> post.endsWith(":${change.paths.last()}") } }
+            val sent = posts.drop(from).filter { post -> post.substringAfter(':') in changes }
+            return Sent(
+                changed in asked.told(),
+                sent.filter { post -> post.startsWith("here:") }.map { post -> post.substringAfter(':') },
+                sent.filter { post -> post.startsWith("there:") }.map { post -> post.substringAfter(':') },
+            )
+        } finally {
+            hold.countDown()
+        }
+    }
+
+    // Another change's step-up proven while this one waited its turn: the
+    // client knows only the latest proof, and the change, pinned only once
+    // its turn came, was refused as though the server had changed.
+    @Test
+    fun `a change a step-up gates waiting its turn is sent though another step-up is proven meanwhile`() {
+        val sent = queued.associate { change ->
+            change.name to waited(change) { stepUp -> runBlocking { withTimeout(5_000) { stepUp.client.verifyEmail("second") } } }
+        }
+        assertEquals(
+            "THE POINT: each change reaches the server that issued its proof, and nothing is said of the server changing",
+            queued.associate { change -> change.name to Sent(false, change.paths, emptyList()) },
+            sent,
+        )
+    }
+
+    // Pinned as the proof is handed over, a change waiting its turn is still
+    // held to the server that issued it.
+    @Test
+    fun `a change a step-up gates waiting its turn sends no server chosen meanwhile the proof`() {
+        val sent = queued.associate { change -> change.name to waited(change) { move() } }
+        assertEquals(
+            "THE POINT: neither server is sent the change, and the user is told the server changed",
+            queued.associate { change -> change.name to Sent(true, emptyList(), emptyList()) },
             sent,
         )
     }

@@ -14,7 +14,10 @@ import javax.inject.Singleton
  * Local record of the push account id the server minted for this device - the
  * `accounts.id` uid `/notifications/-/accounts/remove` takes, not the identity.
  * Keyed by UnifiedPush instance (the bound identity), so two identities keep
- * separate ids.
+ * separate ids. Every change takes the store's lock: an id kept while a
+ * retirement moves the one before it to the removals owed ([owe]) would
+ * otherwise be erased with it, neither held nor owed, so no sign-out could
+ * remove it.
  */
 @Singleton
 class PushAccountStore @Inject constructor(
@@ -26,6 +29,7 @@ class PushAccountStore @Inject constructor(
     }
 
     /** Remember the account id the server returned for [instance]. */
+    @Synchronized
     fun store(instance: String, accountId: String) {
         prefs.edit()
             .putString(key(instance), accountId)
@@ -45,6 +49,7 @@ class PushAccountStore @Inject constructor(
     }
 
     /** Forget [instance]'s account id after the server has dropped it. */
+    @Synchronized
     fun clear(instance: String) {
         prefs.edit()
             .remove(key(instance))
@@ -69,6 +74,7 @@ class PushAccountStore @Inject constructor(
     }
 
     /** The account ids [instance] owes removals of ([owe]). */
+    @Synchronized
     fun owed(instance: String): Set<String> = prefs.getStringSet(debt(instance), null).orEmpty().toSet()
 
     /** [accountId], owed by [instance], is gone from the server. */

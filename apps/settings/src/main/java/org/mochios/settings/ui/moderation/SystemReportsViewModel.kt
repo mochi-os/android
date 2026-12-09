@@ -135,8 +135,12 @@ class SystemReportsViewModel @Inject constructor(
                 api.resolve(report.id, "blocked", target = action.host).unwrapEmpty()
             }
             is ReportAction.Suspend -> stepUp.request { token ->
+                // Pinned as the proof is handed over: the suspension may wait
+                // its turn, and another step-up proven meanwhile replaces the
+                // proof the client knows ([SettingsStepUpClient.pin]).
+                val pinned = stepUpClient.pin(token)
                 change(report.id, R.string.system_users_toast_suspended) {
-                    api.resolve(report.id, "suspended", token = token, pinned = stepUpClient.pin(token)).unwrapEmpty()
+                    api.resolve(report.id, "suspended", token = token, pinned = pinned).unwrapEmpty()
                 }
             }
         }
