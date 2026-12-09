@@ -426,5 +426,7 @@
     <string name="auth_oauth_suspended">Nde mba\'ete oñembopytu\'u</string>
     <string name="auth_oauth_unknown_provider">Upe jeike proveedor ndaipóri</string>
     <string name="auth_oauth_failed">Jeike ndoikói, eha\'ã jey</string>
-    <string name="auth_oauth_provider">proveedor</string>
+    <string name="auth_oauth_email_exists_unnamed">Peteĩ mba\'ete upe email reheve oĩma. Eike raẽ, upéi embojuaju pe mba\'ete reiporuva\'ekue ne auth ñembohekogui.</string>
+    <string name="auth_oauth_email_unverified_unnamed">Upe mba\'ete email ndojehechajeýi</string>
+    <string name="auth_oauth_already_linked_unnamed">Pe mba\'ete ojoajúma ambue puruhára ndive</string>
 </resources>

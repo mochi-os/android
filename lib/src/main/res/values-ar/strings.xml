@@ -434,5 +434,7 @@
     <string name="auth_oauth_suspended">تم تعليق حسابك</string>
     <string name="auth_oauth_unknown_provider">موفر تسجيل الدخول هذا غير متوفر</string>
     <string name="auth_oauth_failed">فشل تسجيل الدخول، يرجى المحاولة مرة أخرى</string>
-    <string name="auth_oauth_provider">المزود</string>
+    <string name="auth_oauth_email_exists_unnamed">يوجد حساب بهذا البريد الإلكتروني بالفعل. سجل الدخول أولاً، ثم اربط الحساب الذي استخدمته من إعدادات المصادقة.</string>
+    <string name="auth_oauth_email_unverified_unnamed">البريد الإلكتروني لهذا الحساب غير محقق</string>
+    <string name="auth_oauth_already_linked_unnamed">هذا الحساب مرتبط بالفعل بمستخدم آخر</string>
 </resources>

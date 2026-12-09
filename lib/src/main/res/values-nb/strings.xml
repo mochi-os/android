@@ -426,5 +426,7 @@
     <string name="auth_oauth_suspended">Kontoen din er suspendert</string>
     <string name="auth_oauth_unknown_provider">Den påloggingsleverandøren er ikke tilgjengelig</string>
     <string name="auth_oauth_failed">Pålogging mislyktes, prøv igjen</string>
-    <string name="auth_oauth_provider">leverandøren</string>
+    <string name="auth_oauth_email_exists_unnamed">En konto med den e-posten finnes allerede. Logg inn først, og koble deretter til kontoen du brukte, fra auth-innstillingene.</string>
+    <string name="auth_oauth_email_unverified_unnamed">E-posten på den kontoen er ikke verifisert</string>
+    <string name="auth_oauth_already_linked_unnamed">Den kontoen er allerede koblet til en annen bruker</string>
 </resources>

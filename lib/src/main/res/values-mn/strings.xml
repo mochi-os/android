@@ -426,5 +426,7 @@
     <string name="auth_oauth_suspended">Таны данс түр зогсоосон</string>
     <string name="auth_oauth_unknown_provider">Тэр нэвтрэх үйлчилгээ боломжгүй байна</string>
     <string name="auth_oauth_failed">Нэвтрэлт амжилтгүй боллоо, дахин оролдоно уу</string>
-    <string name="auth_oauth_provider">үйлчилгээ үзүүлэгч</string>
+    <string name="auth_oauth_email_exists_unnamed">Энэ имэйлтэй бүртгэл аль хэдийн байна. Эхлээд нэвтэрч, дараа нь нэвтрэлтийн тохиргооноос ашигласан бүртгэлээ холбоно уу.</string>
+    <string name="auth_oauth_email_unverified_unnamed">Тэр бүртгэлийн имэйл баталгаажаагүй байна</string>
+    <string name="auth_oauth_already_linked_unnamed">Тэр данс өөр хэрэглэгчтэй холбогдсон байна</string>
 </resources>

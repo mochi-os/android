@@ -426,5 +426,7 @@
     <string name="auth_oauth_suspended">Ο λογαριασμός σας έχει ανασταλεί</string>
     <string name="auth_oauth_unknown_provider">Αυτός ο πάροχος σύνδεσης δεν είναι διαθέσιμος</string>
     <string name="auth_oauth_failed">Η σύνδεση απέτυχε, δοκιμάστε ξανά</string>
-    <string name="auth_oauth_provider">ο πάροχος</string>
+    <string name="auth_oauth_email_exists_unnamed">Υπάρχει ήδη λογαριασμός με αυτό το email. Συνδεθείτε πρώτα, στη συνέχεια συνδέστε τον λογαριασμό που χρησιμοποιήσατε από τις ρυθμίσεις ταυτοποίησης.</string>
+    <string name="auth_oauth_email_unverified_unnamed">Το email αυτού του λογαριασμού δεν έχει επαληθευτεί</string>
+    <string name="auth_oauth_already_linked_unnamed">Αυτός ο λογαριασμός είναι ήδη συνδεδεμένος με άλλον χρήστη</string>
 </resources>

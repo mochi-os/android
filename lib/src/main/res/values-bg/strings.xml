@@ -426,5 +426,7 @@
     <string name="auth_oauth_suspended">Вашият профил беше спрян</string>
     <string name="auth_oauth_unknown_provider">Този доставчик за вход не е наличен</string>
     <string name="auth_oauth_failed">Влизането не успя, моля опитайте отново</string>
-    <string name="auth_oauth_provider">доставчикът</string>
+    <string name="auth_oauth_email_exists_unnamed">Вече съществува акаунт с този имейл. Първо влезте, след това свържете акаунта, който използвахте, от настройките за удостоверяване.</string>
+    <string name="auth_oauth_email_unverified_unnamed">Имейлът на този акаунт не е потвърден</string>
+    <string name="auth_oauth_already_linked_unnamed">Този профил вече е свързан с друг потребител</string>
 </resources>

@@ -432,5 +432,7 @@
     <string name="auth_oauth_suspended">Cuireadh do chuntas ar fionraí</string>
     <string name="auth_oauth_unknown_provider">Níl an soláthraí sín-isteach sin ar fáil</string>
     <string name="auth_oauth_failed">Theip ar shínigh isteach, déan iarracht arís le do thoil</string>
-    <string name="auth_oauth_provider">an soláthraí</string>
+    <string name="auth_oauth_email_exists_unnamed">Tá cuntas ann cheana leis an seoladh ríomhphoist sin. Sínigh isteach ar dtús, ansin nasc an cuntas a d\'úsáid tú ó na socruithe fíordheimhnithe agat.</string>
+    <string name="auth_oauth_email_unverified_unnamed">Níl an ríomhphost ar an gcuntas sin fíoraithe</string>
+    <string name="auth_oauth_already_linked_unnamed">Tá an cuntas sin ceangailte cheana le húsáideoir eile</string>
 </resources>

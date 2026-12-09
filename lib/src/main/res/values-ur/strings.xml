@@ -426,5 +426,7 @@
     <string name="auth_oauth_suspended">آپ کا اکاؤنٹ معطل کر دیا گیا ہے</string>
     <string name="auth_oauth_unknown_provider">یہ سائن ان فراہم کنندہ دستیاب نہیں ہے</string>
     <string name="auth_oauth_failed">سائن ان ناکام، براہ کرم دوبارہ کوشش کریں</string>
-    <string name="auth_oauth_provider">فراہم کنندہ</string>
+    <string name="auth_oauth_email_exists_unnamed">اس ای میل کے ساتھ ایک اکاؤنٹ پہلے سے موجود ہے۔ پہلے سائن ان کریں، پھر اپنی تصدیق کی ترتیبات سے وہ اکاؤنٹ لنک کریں جو آپ نے استعمال کیا تھا۔</string>
+    <string name="auth_oauth_email_unverified_unnamed">اس اکاؤنٹ کا ای میل تصدیق شدہ نہیں ہے</string>
+    <string name="auth_oauth_already_linked_unnamed">وہ اکاؤنٹ پہلے سے کسی اور صارف سے منسلک ہے</string>
 </resources>

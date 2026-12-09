@@ -428,5 +428,7 @@
     <string name="auth_oauth_suspended">Din konto er blevet suspenderet</string>
     <string name="auth_oauth_unknown_provider">Den login-udbyder er ikke tilgængelig</string>
     <string name="auth_oauth_failed">Login mislykkedes, prøv venligst igen</string>
-    <string name="auth_oauth_provider">udbyderen</string>
+    <string name="auth_oauth_email_exists_unnamed">En konto med den e-mail findes allerede. Log ind først, og link derefter den konto, du brugte, fra dine auth-indstillinger.</string>
+    <string name="auth_oauth_email_unverified_unnamed">E-mailen på den konto er ikke verificeret</string>
+    <string name="auth_oauth_already_linked_unnamed">Den konto er allerede tilknyttet en anden bruger</string>
 </resources>

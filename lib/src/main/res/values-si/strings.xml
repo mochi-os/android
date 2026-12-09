@@ -426,5 +426,7 @@
     <string name="auth_oauth_suspended">ඔබේ ගිණුම අත්හිටුවා ඇත</string>
     <string name="auth_oauth_unknown_provider">එම පිවිසුම් සැපයුම්කරු නොමැත</string>
     <string name="auth_oauth_failed">පිවිසුම අසාර්ථකයි, කරුණාකර නැවත උත්සාහ කරන්න</string>
-    <string name="auth_oauth_provider">සැපයුම්කරු</string>
+    <string name="auth_oauth_email_exists_unnamed">එම ඊමේල් සහිත ගිණුමක් දැනටමත් පවතී. පළමුව පුරනය වන්න, ඉන්පසු ඔබේ සත්‍යාපන සැකසුම් වලින් ඔබ භාවිත කළ ගිණුම සම්බන්ධ කරන්න.</string>
+    <string name="auth_oauth_email_unverified_unnamed">එම ගිණුමේ ඊමේල් සත්‍යාපනය කර නැත</string>
+    <string name="auth_oauth_already_linked_unnamed">එම ගිණුම දැනටමත් වෙනත් පරිශීලකයෙකුට සම්බන්ධ කර ඇත</string>
 </resources>

@@ -426,5 +426,7 @@
     <string name="auth_oauth_suspended">A fiókja fel lett függesztve</string>
     <string name="auth_oauth_unknown_provider">Ez a bejelentkezési szolgáltató nem érhető el</string>
     <string name="auth_oauth_failed">A bejelentkezés sikertelen, próbálja újra</string>
-    <string name="auth_oauth_provider">a szolgáltató</string>
+    <string name="auth_oauth_email_exists_unnamed">Már létezik fiók ezzel az e-mail-címmel. Először jelentkezzen be, majd csatolja a használt fiókot az auth beállításokban.</string>
+    <string name="auth_oauth_email_unverified_unnamed">A fiók e-mail-címe nincs ellenőrizve</string>
+    <string name="auth_oauth_already_linked_unnamed">Ez a fiók már egy másik felhasználóhoz van társítva</string>
 </resources>

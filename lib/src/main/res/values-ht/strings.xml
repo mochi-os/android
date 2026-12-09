@@ -425,5 +425,7 @@
     <string name="auth_oauth_suspended">Kont ou sispann</string>
     <string name="auth_oauth_unknown_provider">Founisè koneksyon sa pa disponib</string>
     <string name="auth_oauth_failed">Koneksyon echwe, tanpri eseye ankò</string>
-    <string name="auth_oauth_provider">founisè a</string>
+    <string name="auth_oauth_email_exists_unnamed">Yon kont ak imèl sa a deja egziste. Konekte dabò, epi lye kont ou te itilize a nan paramèt otantifikasyon ou yo.</string>
+    <string name="auth_oauth_email_unverified_unnamed">Imèl kont sa a pa verifye</string>
+    <string name="auth_oauth_already_linked_unnamed">Kont sa deja konekte ak yon lòt itilizatè</string>
 </resources>

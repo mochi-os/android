@@ -426,5 +426,7 @@
     <string name="auth_oauth_suspended">حساب شما تعلیق شده است</string>
     <string name="auth_oauth_unknown_provider">آن ارائه‌دهنده ورود در دسترس نیست</string>
     <string name="auth_oauth_failed">ورود ناموفق بود، لطفاً دوباره تلاش کنید</string>
-    <string name="auth_oauth_provider">ارائه‌دهنده</string>
+    <string name="auth_oauth_email_exists_unnamed">حسابی با این ایمیل از قبل وجود دارد. ابتدا وارد شوید، سپس حسابی را که استفاده کردید از تنظیمات احراز هویت خود متصل کنید.</string>
+    <string name="auth_oauth_email_unverified_unnamed">ایمیل آن حساب تأیید نشده است</string>
+    <string name="auth_oauth_already_linked_unnamed">آن حساب از پیش به کاربر دیگری پیوند داده شده است</string>
 </resources>

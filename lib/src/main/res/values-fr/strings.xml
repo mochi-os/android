@@ -427,5 +427,7 @@
     <string name="auth_oauth_suspended">Votre compte a été suspendu</string>
     <string name="auth_oauth_unknown_provider">Ce fournisseur de connexion n\'est pas disponible</string>
     <string name="auth_oauth_failed">Échec de la connexion, veuillez réessayer</string>
-    <string name="auth_oauth_provider">le fournisseur</string>
+    <string name="auth_oauth_email_exists_unnamed">Un compte avec cet e-mail existe déjà. Connectez-vous d\'abord, puis liez le compte que vous avez utilisé depuis vos paramètres d\'authentification.</string>
+    <string name="auth_oauth_email_unverified_unnamed">L\'e-mail de ce compte n\'est pas vérifié</string>
+    <string name="auth_oauth_already_linked_unnamed">Ce compte est déjà lié à un autre utilisateur</string>
 </resources>

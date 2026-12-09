@@ -435,5 +435,7 @@
     <string name="auth_oauth_suspended">Mae eich cyfrif wedi\'i atal</string>
     <string name="auth_oauth_unknown_provider">Nid yw\'r darparwr mewngofnodi hwnnw ar gael</string>
     <string name="auth_oauth_failed">Mewngofnodi wedi methu, rhowch gynnig arall arni</string>
-    <string name="auth_oauth_provider">y darparwr</string>
+    <string name="auth_oauth_email_exists_unnamed">Mae cyfrif gyda\'r e-bost hwnnw eisoes yn bodoli. Mewngofnodwch gyntaf, yna cysylltwch y cyfrif a ddefnyddiwyd gennych o\'ch gosodiadau dilysu.</string>
+    <string name="auth_oauth_email_unverified_unnamed">Nid yw\'r e-bost ar y cyfrif hwnnw wedi\'i ddilysu</string>
+    <string name="auth_oauth_already_linked_unnamed">Mae\'r cyfrif hwnnw eisoes wedi\'i gysylltu â defnyddiwr arall</string>
 </resources>

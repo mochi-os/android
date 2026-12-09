@@ -428,5 +428,7 @@
     <string name="auth_oauth_suspended">Vaš račun je suspendiran</string>
     <string name="auth_oauth_unknown_provider">Taj pružatelj prijave nije dostupan</string>
     <string name="auth_oauth_failed">Prijava nije uspjela, pokušajte ponovno</string>
-    <string name="auth_oauth_provider">pružatelj</string>
+    <string name="auth_oauth_email_exists_unnamed">Račun s tom e-poštom već postoji. Prvo se prijavite, zatim povežite račun koji ste koristili iz svojih postavki autentifikacije.</string>
+    <string name="auth_oauth_email_unverified_unnamed">E-pošta tog računa nije provjerena</string>
+    <string name="auth_oauth_already_linked_unnamed">Taj račun je već povezan s drugim korisnikom</string>
 </resources>

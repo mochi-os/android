@@ -426,5 +426,7 @@
     <string name="auth_oauth_suspended">Llogaria jote është pezulluar</string>
     <string name="auth_oauth_unknown_provider">Ai ofrues hyrjeje nuk është i disponueshëm</string>
     <string name="auth_oauth_failed">Hyrja dështoi, ju lutemi provoni përsëri</string>
-    <string name="auth_oauth_provider">ofruesi</string>
+    <string name="auth_oauth_email_exists_unnamed">Një llogari me atë email ekziston tashmë. Hyr së pari, pastaj lidh llogarinë që përdore nga cilësimet e tua të autentikimit.</string>
+    <string name="auth_oauth_email_unverified_unnamed">Email-i i asaj llogarie nuk është i verifikuar</string>
+    <string name="auth_oauth_already_linked_unnamed">Ajo llogari është lidhur tashmë me një përdorues tjetër</string>
 </resources>

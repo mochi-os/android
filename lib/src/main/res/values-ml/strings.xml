@@ -426,5 +426,7 @@
     <string name="auth_oauth_suspended">നിങ്ങളുടെ അക്കൗണ്ട് സസ്പെൻഡ് ചെയ്തു</string>
     <string name="auth_oauth_unknown_provider">ആ സൈൻ-ഇൻ ദാതാവ് ലഭ്യമല്ല</string>
     <string name="auth_oauth_failed">സൈൻ-ഇൻ പരാജയപ്പെട്ടു, ദയവായി വീണ്ടും ശ്രമിക്കുക</string>
-    <string name="auth_oauth_provider">ദാതാവ്</string>
+    <string name="auth_oauth_email_exists_unnamed">ആ ഇമെയിലുള്ള ഒരു അക്കൗണ്ട് ഇതിനകം നിലവിലുണ്ട്. ആദ്യം സൈൻ ഇൻ ചെയ്യുക, പിന്നെ നിങ്ങളുടെ പ്രാമാണീകരണ ക്രമീകരണങ്ങളിൽ നിന്ന് നിങ്ങൾ ഉപയോഗിച്ച അക്കൗണ്ട് ലിങ്ക് ചെയ്യുക.</string>
+    <string name="auth_oauth_email_unverified_unnamed">ആ അക്കൗണ്ടിന്റെ ഇമെയിൽ പരിശോധിച്ചിട്ടില്ല</string>
+    <string name="auth_oauth_already_linked_unnamed">ആ അക്കൗണ്ട് ഇതിനകം മറ്റൊരു ഉപയോക്താവുമായി ലിങ്ക് ചെയ്തിരിക്കുന്നു</string>
 </resources>

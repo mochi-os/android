@@ -426,5 +426,7 @@
     <string name="auth_oauth_suspended">మీ ఖాతా సస్పెండ్ చేయబడింది</string>
     <string name="auth_oauth_unknown_provider">ఆ సైన్-ఇన్ ప్రొవైడర్ అందుబాటులో లేదు</string>
     <string name="auth_oauth_failed">సైన్-ఇన్ విఫలమైంది, దయచేసి మళ్లీ ప్రయత్నించండి</string>
-    <string name="auth_oauth_provider">ప్రొవైడర్</string>
+    <string name="auth_oauth_email_exists_unnamed">ఆ ఇమెయిల్‌తో ఖాతా ఇప్పటికే ఉంది. ముందుగా సైన్ ఇన్ చేసి, ఆపై మీ ప్రామాణీకరణ సెట్టింగ్‌ల నుండి మీరు ఉపయోగించిన ఖాతాను లింక్ చేయండి.</string>
+    <string name="auth_oauth_email_unverified_unnamed">ఆ ఖాతా ఇమెయిల్ ధృవీకరించబడలేదు</string>
+    <string name="auth_oauth_already_linked_unnamed">ఆ ఖాతా ఇప్పటికే మరొక యూజర్‌కు లింక్ చేయబడింది</string>
 </resources>

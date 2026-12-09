@@ -426,5 +426,7 @@
     <string name="auth_oauth_suspended">Akun Anda telah ditangguhkan</string>
     <string name="auth_oauth_unknown_provider">Penyedia login tersebut tidak tersedia</string>
     <string name="auth_oauth_failed">Login gagal, coba lagi</string>
-    <string name="auth_oauth_provider">penyedia</string>
+    <string name="auth_oauth_email_exists_unnamed">Akun dengan email tersebut sudah ada. Masuk dulu, lalu tautkan akun yang Anda gunakan dari pengaturan auth Anda.</string>
+    <string name="auth_oauth_email_unverified_unnamed">Email pada akun tersebut belum diverifikasi</string>
+    <string name="auth_oauth_already_linked_unnamed">Akun tersebut sudah ditautkan ke pengguna lain</string>
 </resources>

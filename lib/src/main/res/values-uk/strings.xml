@@ -430,5 +430,7 @@
     <string name="auth_oauth_suspended">Ваш обліковий запис заблоковано</string>
     <string name="auth_oauth_unknown_provider">Цей провайдер входу недоступний</string>
     <string name="auth_oauth_failed">Не вдалося увійти, спробуйте ще раз</string>
-    <string name="auth_oauth_provider">провайдер</string>
+    <string name="auth_oauth_email_exists_unnamed">Обліковий запис із цією електронною поштою вже існує. Спочатку ввійдіть, потім зв\'яжіть використаний обліковий запис в налаштуваннях авторизації.</string>
+    <string name="auth_oauth_email_unverified_unnamed">Email цього облікового запису не підтверджено</string>
+    <string name="auth_oauth_already_linked_unnamed">Цей обліковий запис уже привʼязано до іншого користувача</string>
 </resources>

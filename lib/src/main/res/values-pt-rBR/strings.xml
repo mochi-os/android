@@ -144,5 +144,6 @@
     <string name="auth_oauth_suspended">Sua conta foi suspensa</string>
     <string name="auth_oauth_unknown_provider">Esse provedor de login não está disponível</string>
     <string name="auth_oauth_failed">O login falhou, tente novamente</string>
-    <string name="auth_oauth_provider">o provedor</string>
+    <string name="auth_oauth_email_exists_unnamed">Já existe uma conta com esse e-mail. Faça login primeiro e depois vincule a conta que você usou nas configurações de autenticação.</string>
+    <string name="auth_oauth_already_linked_unnamed">Essa conta já está vinculada a outro usuário</string>
 </resources>

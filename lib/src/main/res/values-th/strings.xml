@@ -426,5 +426,7 @@
     <string name="auth_oauth_suspended">บัญชีของคุณถูกระงับ</string>
     <string name="auth_oauth_unknown_provider">ผู้ให้บริการการเข้าสู่ระบบนั้นไม่พร้อมใช้งาน</string>
     <string name="auth_oauth_failed">เข้าสู่ระบบล้มเหลว โปรดลองอีกครั้ง</string>
-    <string name="auth_oauth_provider">ผู้ให้บริการ</string>
+    <string name="auth_oauth_email_exists_unnamed">บัญชีที่มีอีเมลนั้นมีอยู่แล้ว เข้าสู่ระบบก่อน จากนั้นเชื่อมบัญชีที่คุณใช้ จากการตั้งค่าการตรวจสอบสิทธิ์ของคุณ</string>
+    <string name="auth_oauth_email_unverified_unnamed">อีเมลของบัญชีนั้นยังไม่ได้รับการยืนยัน</string>
+    <string name="auth_oauth_already_linked_unnamed">บัญชีนั้นเชื่อมโยงกับผู้ใช้คนอื่นอยู่แล้ว</string>
 </resources>

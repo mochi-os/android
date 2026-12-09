@@ -426,5 +426,7 @@
     <string name="auth_oauth_suspended">Hasabyň togtadyldy</string>
     <string name="auth_oauth_unknown_provider">Bu giriş üpjün edijisi elýeterli däl</string>
     <string name="auth_oauth_failed">Giriş şowsuz boldy, gaýtadan synanyş</string>
-    <string name="auth_oauth_provider">üpjün ediji</string>
+    <string name="auth_oauth_email_exists_unnamed">Şol e-poçta bilen hasap eýýäm bar. Ilki giriň, soňra autentifikasiýa sazlamalaryndan ulanan hasabyňyzy baglanyşdyryň.</string>
+    <string name="auth_oauth_email_unverified_unnamed">Şol hasabyň e-poçtasy tassyklanmadyk</string>
+    <string name="auth_oauth_already_linked_unnamed">Bu hasap eýýäm başga ulanyja baglanyşdyrylan</string>
 </resources>

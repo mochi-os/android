@@ -430,5 +430,7 @@
     <string name="auth_oauth_suspended">Twoje konto zostało zawieszone</string>
     <string name="auth_oauth_unknown_provider">Ten dostawca logowania jest niedostępny</string>
     <string name="auth_oauth_failed">Logowanie nie powiodło się, spróbuj ponownie</string>
-    <string name="auth_oauth_provider">dostawca</string>
+    <string name="auth_oauth_email_exists_unnamed">Konto z tym e-mailem już istnieje. Zaloguj się najpierw, a następnie połącz użyte konto z ustawień uwierzytelniania.</string>
+    <string name="auth_oauth_email_unverified_unnamed">E-mail tego konta nie został zweryfikowany</string>
+    <string name="auth_oauth_already_linked_unnamed">To konto jest już powiązane z innym użytkownikiem</string>
 </resources>

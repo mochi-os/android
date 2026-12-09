@@ -7,8 +7,10 @@ package org.mochios.android.ui.auth
 
 import android.accounts.AccountManager
 import android.os.Looper
+import androidx.lifecycle.viewModelScope
 import com.google.gson.JsonObject
 import com.google.gson.JsonParser
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import okhttp3.mockwebserver.MockResponse
@@ -79,6 +81,9 @@ class NetworkSignInTest {
 
     @After
     fun end() {
+        // Left running, the model would follow the session store the next test
+        // shares, and take that test's sign-in return and verifier.
+        model.viewModelScope.cancel()
         ShadowCleartextPolicy.hosts = emptySet()
         server.shutdown()
     }

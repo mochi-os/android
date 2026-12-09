@@ -426,5 +426,7 @@
     <string name="auth_oauth_suspended">Hesabın askıya alındı</string>
     <string name="auth_oauth_unknown_provider">Bu giriş sağlayıcısı kullanılamıyor</string>
     <string name="auth_oauth_failed">Giriş başarısız, lütfen tekrar dene</string>
-    <string name="auth_oauth_provider">sağlayıcı</string>
+    <string name="auth_oauth_email_exists_unnamed">Bu e-posta ile zaten bir hesap var. Önce giriş yapın, ardından kimlik doğrulama ayarlarınızdan kullandığınız hesabı bağlayın.</string>
+    <string name="auth_oauth_email_unverified_unnamed">O hesabın e-postası doğrulanmamış</string>
+    <string name="auth_oauth_already_linked_unnamed">Bu hesap zaten başka bir kullanıcıya bağlı</string>
 </resources>

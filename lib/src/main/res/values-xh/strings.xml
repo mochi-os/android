@@ -426,5 +426,7 @@
     <string name="auth_oauth_suspended">I-akhawunti yakho inqunyanyisiwe</string>
     <string name="auth_oauth_unknown_provider">Loo mboneleli wokungena akafumaneki</string>
     <string name="auth_oauth_failed">Ukungena kuyahluleka, nceda uzame kwakhona</string>
-    <string name="auth_oauth_provider">umboneleli</string>
+    <string name="auth_oauth_email_exists_unnamed">I-akhawunti ene-imeyile leyo sele ikhona. Ngena kuqala, emva koko udibanise i-akhawunti oyisebenzisileyo kwii-setingi zakho ze-auth.</string>
+    <string name="auth_oauth_email_unverified_unnamed">I-imeyile yaloo akhawunti ayiqinisekiswanga</string>
+    <string name="auth_oauth_already_linked_unnamed">Loo akhawunti sele inxulunyaniswe nomnye umsebenzisi</string>
 </resources>

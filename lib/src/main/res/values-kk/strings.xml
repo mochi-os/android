@@ -427,5 +427,7 @@
     <string name="auth_oauth_suspended">Есептік жазбаңыз тоқтатылды</string>
     <string name="auth_oauth_unknown_provider">Бұл кіру провайдері қол жетімді емес</string>
     <string name="auth_oauth_failed">Кіру сәтсіз аяқталды, қайталап көріңіз</string>
-    <string name="auth_oauth_provider">провайдер</string>
+    <string name="auth_oauth_email_exists_unnamed">Бұл электрондық пошта мекенжайымен тіркелгі бар. Алдымен кіріңіз, содан кейін аутентификация параметрлерінен пайдаланған тіркелгіңізді байланыстырыңыз.</string>
+    <string name="auth_oauth_email_unverified_unnamed">Ол тіркелгінің электрондық поштасы тексерілмеген</string>
+    <string name="auth_oauth_already_linked_unnamed">Бұл есептік жазба басқа пайдаланушыға байланған</string>
 </resources>

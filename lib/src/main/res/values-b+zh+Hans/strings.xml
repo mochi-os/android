@@ -426,5 +426,7 @@
     <string name="auth_oauth_suspended">您的账号已被暂停</string>
     <string name="auth_oauth_unknown_provider">该登录提供商不可用</string>
     <string name="auth_oauth_failed">登录失败，请重试</string>
-    <string name="auth_oauth_provider">提供商</string>
+    <string name="auth_oauth_email_exists_unnamed">该邮箱已存在账号。请先登录，然后从认证设置中关联您所使用的账号。</string>
+    <string name="auth_oauth_email_unverified_unnamed">该账号的邮箱未经验证</string>
+    <string name="auth_oauth_already_linked_unnamed">该账户已关联到其他用户</string>
 </resources>

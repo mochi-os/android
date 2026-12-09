@@ -425,5 +425,7 @@
     <string name="auth_oauth_suspended">Akunmu wis disetop</string>
     <string name="auth_oauth_unknown_provider">Panyedhiya mlebu kuwi ora kasedhiya</string>
     <string name="auth_oauth_failed">Mlebu gagal, coba manèh</string>
-    <string name="auth_oauth_provider">panyedhiya</string>
+    <string name="auth_oauth_email_exists_unnamed">Akun karo email iku wis ana. Mlebu dhisik, banjur sambungaké akun sing sampéyan gunakaké saka setèlan auth sampéyan.</string>
+    <string name="auth_oauth_email_unverified_unnamed">Email ing akun kuwi durung diverifikasi</string>
+    <string name="auth_oauth_already_linked_unnamed">Akun kuwi wis ditautaké menyang panganggo liya</string>
 </resources>

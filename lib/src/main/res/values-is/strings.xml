@@ -426,5 +426,7 @@
     <string name="auth_oauth_suspended">Reikningurinn þinn hefur verið settur í bið</string>
     <string name="auth_oauth_unknown_provider">Sá innskráningarþjónustuveitandi er ekki í boði</string>
     <string name="auth_oauth_failed">Innskráning mistókst, reyndu aftur</string>
-    <string name="auth_oauth_provider">þjónustuveitandinn</string>
+    <string name="auth_oauth_email_exists_unnamed">Það er þegar reikningur með þessu netfangi. Skráðu þig fyrst inn og tengdu síðan reikninginn sem þú notaðir úr auðkenningarstillingunum þínum.</string>
+    <string name="auth_oauth_email_unverified_unnamed">Netfang þess reiknings er ekki staðfest</string>
+    <string name="auth_oauth_already_linked_unnamed">Sá reikningur er nú þegar tengdur öðrum notanda</string>
 </resources>

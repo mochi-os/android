@@ -430,5 +430,7 @@
     <string name="auth_oauth_suspended">Ваш уліковы запіс прыпынены</string>
     <string name="auth_oauth_unknown_provider">Гэты правайдэр уваходу недаступны</string>
     <string name="auth_oauth_failed">Уваход не атрымаўся, паспрабуйце яшчэ раз</string>
-    <string name="auth_oauth_provider">правайдэр</string>
+    <string name="auth_oauth_email_exists_unnamed">Уліковы запіс з такім email ужо існуе. Спачатку ўвайдзіце, потым звяжыце ўліковы запіс, які вы выкарыстоўвалі, з налад аўтэнтыфікацыі.</string>
+    <string name="auth_oauth_email_unverified_unnamed">Email гэтага ўліковага запісу не пацверджаны</string>
+    <string name="auth_oauth_already_linked_unnamed">Гэты ўліковы запіс ужо прывязаны да іншага карыстальніка</string>
 </resources>

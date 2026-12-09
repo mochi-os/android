@@ -430,5 +430,7 @@
     <string name="auth_oauth_suspended">Tvoj račun je bil začasno ustavljen</string>
     <string name="auth_oauth_unknown_provider">Ta ponudnik prijave ni na voljo</string>
     <string name="auth_oauth_failed">Prijava ni uspela, poskusi znova</string>
-    <string name="auth_oauth_provider">ponudnik</string>
+    <string name="auth_oauth_email_exists_unnamed">Račun s tem e-poštnim naslovom že obstaja. Najprej se prijavite, nato povežite račun, ki ste ga uporabili, iz nastavitev avtentikacije.</string>
+    <string name="auth_oauth_email_unverified_unnamed">E-pošta tega računa ni preverjena</string>
+    <string name="auth_oauth_already_linked_unnamed">Ta račun je že povezan z drugim uporabnikom</string>
 </resources>

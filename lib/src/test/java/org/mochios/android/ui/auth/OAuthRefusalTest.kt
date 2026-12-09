@@ -7,6 +7,8 @@ package org.mochios.android.ui.auth
 
 import android.accounts.AccountManager
 import android.os.Looper
+import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.runBlocking
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
@@ -38,7 +40,8 @@ import java.util.concurrent.TimeUnit
  * A sign-in through a provider that core refuses comes back to the app with
  * the refusal's code, and the sign-in screen says why, as the web's login page
  * does: each code its own message, naming the provider the sign-in began with
- * where the message names one, and a code it does not know the general one.
+ * where the message names one and saying it without a provider where the app
+ * no longer knows it, and a code it does not know the general one.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35], shadows = [ShadowCleartextPolicy::class])
@@ -73,6 +76,9 @@ class OAuthRefusalTest {
 
     @After
     fun end() {
+        // Left running, the model would follow the session store the next test
+        // shares, and take that test's sign-in return and verifier.
+        model.viewModelScope.cancel()
         ShadowCleartextPolicy.hosts = emptySet()
         server.shutdown()
     }
@@ -155,13 +161,37 @@ class OAuthRefusalTest {
     }
 
     @Test
-    fun `a refusal for a sign-in this screen did not begin names the provider in words`() {
+    fun `a refusal for a sign-in this screen did not begin says it without naming a provider`() {
         // As after the app's process ended while the consent was open: the
         // ceremony is kept, but not which provider it was with.
-        assertEquals(
-            "THE POINT: \"the provider\", not a key or nothing",
-            "An account with that email already exists. Sign in first, then link the provider from your auth settings.",
-            refused("email_exists"),
+        val said = mapOf(
+            "email_exists" to "An account with that email already exists. Sign in first, then link the account you used from your auth settings.",
+            "email_unverified" to "The email on that account is not verified",
+            "already_linked" to "That account is already linked to another user",
         )
+        for ((code, message) in said) {
+            assertEquals("THE POINT: $code in a sentence of its own", message, refused(code))
+        }
+    }
+
+    @Test
+    fun `a refusal names the provider it is given and stands nothing in for one it is not`() {
+        val named = mapOf(
+            "email_exists" to "An account with that email already exists. Sign in first, then link GitHub from your auth settings.",
+            "email_unverified" to "Your GitHub email is not verified",
+            "already_linked" to "That GitHub account is already linked to another user",
+        )
+        for ((code, message) in named) {
+            assertEquals("THE POINT: $code names GitHub", message, oauthRefusal(code, "github").userMessage())
+        }
+        val codes = listOf(
+            "access_denied", "signup_disabled", "email_exists", "email_unverified", "oauth_disallowed",
+            "already_linked", "state_invalid", "suspended", "unknown_provider", "provider_error", "server_error",
+        )
+        for (code in codes) {
+            val message = oauthRefusal(code, null).userMessage()
+            assertFalse("THE POINT: $code says \"$message\"", message.contains("the provider", ignoreCase = true))
+            assertFalse("THE POINT: $code says \"$message\"", message.contains("%1"))
+        }
     }
 }

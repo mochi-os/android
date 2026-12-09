@@ -428,5 +428,7 @@
     <string name="auth_oauth_suspended">El teu compte ha estat suspès</string>
     <string name="auth_oauth_unknown_provider">Aquest proveïdor d\'inici de sessió no està disponible</string>
     <string name="auth_oauth_failed">L\'inici de sessió ha fallat, torna-ho a provar</string>
-    <string name="auth_oauth_provider">el proveïdor</string>
+    <string name="auth_oauth_email_exists_unnamed">Ja existeix un compte amb aquest correu. Inicia sessió primer i, després, vincula el compte que has fet servir des de la configuració d\'autenticació.</string>
+    <string name="auth_oauth_email_unverified_unnamed">El correu d\'aquest compte no està verificat</string>
+    <string name="auth_oauth_already_linked_unnamed">Aquest compte ja està vinculat a un altre usuari</string>
 </resources>

@@ -426,5 +426,7 @@
     <string name="auth_oauth_suspended">אײַער קאָנטע איז סוספּענדירט געוואָרן</string>
     <string name="auth_oauth_unknown_provider">דער אַרײַנמעלדונג־פּראָווײַדער איז נישט פֿאַראַן</string>
     <string name="auth_oauth_failed">אַרײַנמעלדונג דורכגעפֿאַלן, פּרוּווט נאָך אַ מאָל</string>
-    <string name="auth_oauth_provider">דער פּראָווײַדער</string>
+    <string name="auth_oauth_email_exists_unnamed">אַ קאָנטע מיט אָט דעם email עקזיסטירט שוין. צייכנט אָן ערשט, און דערנאָך פֿאַרבינדט די קאָנטע וואָס איר האָט גענוצט פֿון אײַערע אויטענטיפֿיקאַציע־אײַנשטעלונגען.</string>
+    <string name="auth_oauth_email_unverified_unnamed">דער אי־מייל פֿון יענער קאָנטע איז נישט פֿאַריפֿיצירט</string>
+    <string name="auth_oauth_already_linked_unnamed">די קאָנטע איז שוין פֿאַרבונדן צו אַן אַנדער באַניצער</string>
 </resources>

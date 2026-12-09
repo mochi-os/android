@@ -426,5 +426,7 @@
     <string name="auth_oauth_suspended">Ҳисоби шумо боздошта шудааст</string>
     <string name="auth_oauth_unknown_provider">Он провайдери воридшавӣ дастрас нест</string>
     <string name="auth_oauth_failed">Воридшавӣ ноком шуд, лутфан дубора кӯшиш кунед</string>
-    <string name="auth_oauth_provider">провайдер</string>
+    <string name="auth_oauth_email_exists_unnamed">Ҳисоб бо ин почтаи электронӣ аллакай вуҷуд дорад. Аввал ворид шавед, баъд ҳисоберо, ки истифода бурдед, аз танзимоти аутентификатсия пайваст кунед.</string>
+    <string name="auth_oauth_email_unverified_unnamed">Почтаи электронии он ҳисоб тасдиқ нашудааст</string>
+    <string name="auth_oauth_already_linked_unnamed">Он ҳисоб аллакай ба корбари дигар пайваст карда шудааст</string>
 </resources>

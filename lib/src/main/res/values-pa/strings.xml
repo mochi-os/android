@@ -426,5 +426,7 @@
     <string name="auth_oauth_suspended">ਤੁਹਾਡਾ ਖਾਤਾ ਮੁਅੱਤਲ ਕਰ ਦਿੱਤਾ ਗਿਆ ਹੈ</string>
     <string name="auth_oauth_unknown_provider">ਉਹ ਸਾਈਨ-ਇਨ ਪ੍ਰਦਾਤਾ ਉਪਲਬਧ ਨਹੀਂ ਹੈ</string>
     <string name="auth_oauth_failed">ਸਾਈਨ-ਇਨ ਅਸਫਲ, ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ</string>
-    <string name="auth_oauth_provider">ਪ੍ਰਦਾਤਾ</string>
+    <string name="auth_oauth_email_exists_unnamed">ਉਸ ਈਮੇਲ ਨਾਲ ਖਾਤਾ ਪਹਿਲਾਂ ਹੀ ਮੌਜੂਦ ਹੈ। ਪਹਿਲਾਂ ਸਾਈਨ ਇਨ ਕਰੋ, ਫਿਰ ਆਪਣੀਆਂ ਪ੍ਰਮਾਣਿਕਤਾ ਸੈਟਿੰਗਾਂ ਤੋਂ ਉਹ ਖਾਤਾ ਲਿੰਕ ਕਰੋ ਜੋ ਤੁਸੀਂ ਵਰਤਿਆ ਸੀ।</string>
+    <string name="auth_oauth_email_unverified_unnamed">ਉਸ ਖਾਤੇ ਦੀ ਈਮੇਲ ਤਸਦੀਕ ਨਹੀਂ ਹੈ</string>
+    <string name="auth_oauth_already_linked_unnamed">ਉਹ ਖਾਤਾ ਪਹਿਲਾਂ ਹੀ ਕਿਸੇ ਹੋਰ ਉਪਭੋਗਤਾ ਨਾਲ ਜੁੜਿਆ ਹੋਇਆ ਹੈ</string>
 </resources>

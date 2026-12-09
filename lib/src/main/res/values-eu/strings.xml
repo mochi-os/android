@@ -426,5 +426,7 @@
     <string name="auth_oauth_suspended">Zure kontua eten da</string>
     <string name="auth_oauth_unknown_provider">Saio-hasierako hornitzaile hori ez dago eskuragarri</string>
     <string name="auth_oauth_failed">Saio-hasierak huts egin du, saiatu berriro</string>
-    <string name="auth_oauth_provider">hornitzailea</string>
+    <string name="auth_oauth_email_exists_unnamed">Helbide elektroniko horrekin kontu bat dago jada. Hasi saioa lehenik, eta gero estekatu erabili duzun kontua zure autentifikazio ezarpenetatik.</string>
+    <string name="auth_oauth_email_unverified_unnamed">Kontu horren helbide elektronikoa ez dago egiaztatuta</string>
+    <string name="auth_oauth_already_linked_unnamed">Kontu hori beste erabiltzaile bati lotuta dago jada</string>
 </resources>

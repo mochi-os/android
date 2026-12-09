@@ -426,5 +426,7 @@
     <string name="auth_oauth_suspended">Ditt konto har stängts av</string>
     <string name="auth_oauth_unknown_provider">Den inloggningsleverantören är inte tillgänglig</string>
     <string name="auth_oauth_failed">Inloggning misslyckades, försök igen</string>
-    <string name="auth_oauth_provider">leverantören</string>
+    <string name="auth_oauth_email_exists_unnamed">Ett konto med den e-postadressen finns redan. Logga in först, koppla sedan kontot du använde från dina auth-inställningar.</string>
+    <string name="auth_oauth_email_unverified_unnamed">E-postadressen för det kontot är inte verifierad</string>
+    <string name="auth_oauth_already_linked_unnamed">Det kontot är redan kopplat till en annan användare</string>
 </resources>

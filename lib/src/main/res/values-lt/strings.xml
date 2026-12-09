@@ -430,5 +430,7 @@
     <string name="auth_oauth_suspended">Jūsų paskyra buvo sustabdyta</string>
     <string name="auth_oauth_unknown_provider">Šis prisijungimo teikėjas neprieinamas</string>
     <string name="auth_oauth_failed">Prisijungti nepavyko, bandykite dar kartą</string>
-    <string name="auth_oauth_provider">teikėjas</string>
+    <string name="auth_oauth_email_exists_unnamed">Paskyra su tuo el. pašto adresu jau egzistuoja. Pirma prisijunkite, tada susiekite naudotą paskyrą iš autentifikavimo nustatymų.</string>
+    <string name="auth_oauth_email_unverified_unnamed">Tos paskyros el. paštas nepatvirtintas</string>
+    <string name="auth_oauth_already_linked_unnamed">Ši paskyra jau susieta su kitu vartotoju</string>
 </resources>

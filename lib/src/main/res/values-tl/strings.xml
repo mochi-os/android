@@ -426,5 +426,7 @@
     <string name="auth_oauth_suspended">Naka-suspend ang iyong account</string>
     <string name="auth_oauth_unknown_provider">Hindi available ang sign-in provider na iyan</string>
     <string name="auth_oauth_failed">Nabigo ang sign-in, subukan muli</string>
-    <string name="auth_oauth_provider">ang provider</string>
+    <string name="auth_oauth_email_exists_unnamed">May account na nagamit na ang email na iyan. Mag-sign in muna, pagkatapos i-link ang account na ginamit mo mula sa iyong auth settings.</string>
+    <string name="auth_oauth_email_unverified_unnamed">Hindi pa naka-verify ang email ng account na iyon</string>
+    <string name="auth_oauth_already_linked_unnamed">Naka-link na ang account na iyon sa ibang user</string>
 </resources>

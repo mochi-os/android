@@ -426,5 +426,7 @@
     <string name="auth_oauth_suspended">Cuentaykiqa sayachisqa</string>
     <string name="auth_oauth_unknown_provider">Chay yaykuy proveedorqa mana kanchu</string>
     <string name="auth_oauth_failed">Yaykuy mana atikurqanchu, ama hina kaspa kutimanta ruway</string>
-    <string name="auth_oauth_provider">proveedor</string>
+    <string name="auth_oauth_email_exists_unnamed">Chay email-niyuq cuenta ñam kanña. Ñawpaqta yaykuy, chaymanta llamk\'achisqayki cuentata autenticación wakichiykunaykipi t\'inkiy.</string>
+    <string name="auth_oauth_email_unverified_unnamed">Chay cuentapa emailninqa mana takyachisqachu</string>
+    <string name="auth_oauth_already_linked_unnamed">Chay cuentaqa huk apaykachaqman t\'inkisqaña</string>
 </resources>

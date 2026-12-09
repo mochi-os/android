@@ -7,6 +7,8 @@ package org.mochios.android.ui.auth
 
 import android.os.Looper
 import android.security.NetworkSecurityPolicy
+import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.cancel
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
 import org.junit.After
@@ -71,6 +73,7 @@ class ServerAddressTest {
 
     private val context = RuntimeEnvironment.getApplication()
     private lateinit var server: MockWebServer
+    private val models = mutableListOf<AuthViewModel>()
 
     @Before
     fun begin() {
@@ -81,6 +84,10 @@ class ServerAddressTest {
 
     @After
     fun end() {
+        // Left running, a model would follow the session store the next test
+        // shares, and take that test's sign-in return and verifier.
+        models.forEach { it.viewModelScope.cancel() }
+        models.clear()
         ShadowCleartextPolicy.hosts = emptySet()
         server.shutdown()
     }
@@ -92,7 +99,7 @@ class ServerAddressTest {
             .build()
         val session = SessionManager(context)
         val repository = AuthRepository(retrofit.create(AuthApi::class.java), retrofit.create(TokenApi::class.java), session)
-        return AuthViewModel(repository, session, PasskeyManager(context, SessionManager(context)))
+        return AuthViewModel(repository, session, PasskeyManager(context, SessionManager(context))).also { models += it }
     }
 
     /** Check the server at [url], and wait for the answer. */

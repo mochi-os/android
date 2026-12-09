@@ -651,19 +651,26 @@ fun networkAsks(provider: String): NetworkAsks? = when (provider) {
 /**
  * Why a sign-in through a provider was refused, from the code core's return
  * carries, as the web's login page says it. [provider] is the one the sign-in
- * began with, named where the message names one; "the provider" stands in
- * where the app no longer knows it. A code with no message of its own, as
- * `provider_error` and `server_error`, gets the general one.
+ * began with, named where the message names one; where the app no longer
+ * knows it, the message has a sentence of its own that names none. A code
+ * with no message of its own, as `provider_error` and `server_error`, gets the
+ * general one.
  */
 fun oauthRefusal(code: String, provider: String?): MochiError {
-    val name = { provider?.let(::providerName) ?: AppContext.get().getString(R.string.auth_oauth_provider) }
+    val name = provider?.let(::providerName)
     return when (code) {
         "access_denied" -> MochiError.Local(R.string.auth_oauth_cancelled)
         "signup_disabled" -> MochiError.Local(R.string.auth_oauth_signup_disabled)
-        "email_exists" -> MochiError.Local(R.string.auth_oauth_email_exists, listOf(name()))
-        "email_unverified" -> MochiError.Local(R.string.auth_oauth_email_unverified, listOf(name()))
+        "email_exists" ->
+            if (name != null) MochiError.Local(R.string.auth_oauth_email_exists, listOf(name))
+            else MochiError.Local(R.string.auth_oauth_email_exists_unnamed)
+        "email_unverified" ->
+            if (name != null) MochiError.Local(R.string.auth_oauth_email_unverified, listOf(name))
+            else MochiError.Local(R.string.auth_oauth_email_unverified_unnamed)
         "oauth_disallowed" -> MochiError.Local(R.string.auth_oauth_disallowed)
-        "already_linked" -> MochiError.Local(R.string.auth_oauth_already_linked, listOf(name()))
+        "already_linked" ->
+            if (name != null) MochiError.Local(R.string.auth_oauth_already_linked, listOf(name))
+            else MochiError.Local(R.string.auth_oauth_already_linked_unnamed)
         "state_invalid" -> MochiError.Local(R.string.auth_oauth_expired)
         "suspended" -> MochiError.Local(R.string.auth_oauth_suspended)
         "unknown_provider" -> MochiError.Local(R.string.auth_oauth_unknown_provider)

@@ -426,5 +426,7 @@
     <string name="auth_oauth_suspended">ستاسو حساب ودرول شو</string>
     <string name="auth_oauth_unknown_provider">د ننوتلو هغه چمتو کوونکی شتون نه لري</string>
     <string name="auth_oauth_failed">ننوتل ناکام شو، مهرباني وکړئ بیا هڅه وکړئ</string>
-    <string name="auth_oauth_provider">چمتو کوونکی</string>
+    <string name="auth_oauth_email_exists_unnamed">د دې بریښنالیک سره حساب دمخه شتون لري. لومړی ننوځئ، بیا د خپلو پیژندنې ترتیباتو څخه هغه حساب لینک کړئ چې تاسو کارولی و.</string>
+    <string name="auth_oauth_email_unverified_unnamed">د هغه حساب بریښنالیک تصدیق شوی نه دی</string>
+    <string name="auth_oauth_already_linked_unnamed">هغه حساب دمخه له بل کاروونکي سره وصل دی</string>
 </resources>

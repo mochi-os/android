@@ -426,5 +426,7 @@
     <string name="auth_oauth_suspended">Akaunti yako imesimamishwa</string>
     <string name="auth_oauth_unknown_provider">Mtoa huduma huyo wa kuingia hapatikani</string>
     <string name="auth_oauth_failed">Kuingia kumeshindikana, tafadhali jaribu tena</string>
-    <string name="auth_oauth_provider">mtoa huduma</string>
+    <string name="auth_oauth_email_exists_unnamed">Akaunti yenye barua pepe hiyo tayari ipo. Ingia kwanza, kisha unganisha akaunti uliyotumia kutoka mipangilio ya auth.</string>
+    <string name="auth_oauth_email_unverified_unnamed">Barua pepe ya akaunti hiyo haijahakikiwa</string>
+    <string name="auth_oauth_already_linked_unnamed">Akaunti hiyo tayari imeunganishwa na mtumiaji mwingine</string>
 </resources>

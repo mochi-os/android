@@ -430,5 +430,7 @@
     <string name="auth_oauth_suspended">החשבון שלך הושעה</string>
     <string name="auth_oauth_unknown_provider">ספק ההתחברות הזה אינו זמין</string>
     <string name="auth_oauth_failed">ההתחברות נכשלה, נסה שוב</string>
-    <string name="auth_oauth_provider">הספק</string>
+    <string name="auth_oauth_email_exists_unnamed">כבר קיים חשבון עם כתובת המייל הזו. התחבר תחילה, ולאחר מכן קשר את החשבון שבו השתמשת מהגדרות האימות שלך.</string>
+    <string name="auth_oauth_email_unverified_unnamed">האימייל של החשבון הזה לא אומת</string>
+    <string name="auth_oauth_already_linked_unnamed">החשבון הזה כבר מקושר למשתמש אחר</string>
 </resources>

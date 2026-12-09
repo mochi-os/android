@@ -430,5 +430,7 @@
     <string name="auth_oauth_suspended">Váš účet bol pozastavený</string>
     <string name="auth_oauth_unknown_provider">Tento poskytovateľ prihlásenia nie je dostupný</string>
     <string name="auth_oauth_failed">Prihlásenie zlyhalo, skúste to znova</string>
-    <string name="auth_oauth_provider">poskytovateľ</string>
+    <string name="auth_oauth_email_exists_unnamed">Účet s týmto e-mailom už existuje. Najprv sa prihláste a potom prepojte použitý účet z nastavení autentifikácie.</string>
+    <string name="auth_oauth_email_unverified_unnamed">E-mail tohto účtu nie je overený</string>
+    <string name="auth_oauth_already_linked_unnamed">Tento účet je už prepojený s iným používateľom</string>
 </resources>

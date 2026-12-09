@@ -426,5 +426,7 @@
     <string name="auth_oauth_suspended">आपके खाता निलंबित कर दिहल गइल बा</string>
     <string name="auth_oauth_unknown_provider">ऊ साइन-इन प्रदाता उपलब्ध नइखे</string>
     <string name="auth_oauth_failed">साइन-इन विफल भइल, कृपया फेर से कोशिश करीं</string>
-    <string name="auth_oauth_provider">प्रदाता</string>
+    <string name="auth_oauth_email_exists_unnamed">ओह ईमेल वाला खाता पहिले से बा। पहिले साइन इन करीं, फिर आपन प्रमाणीकरण सेटिंग से ऊ खाता जोड़ीं जवना के रउआ इस्तेमाल कइलीं।</string>
+    <string name="auth_oauth_email_unverified_unnamed">ओह खाता के ईमेल सत्यापित नइखे</string>
+    <string name="auth_oauth_already_linked_unnamed">ऊ खाता पहिले से दूसरा उपयोगकर्ता से जुड़ल बा</string>
 </resources>

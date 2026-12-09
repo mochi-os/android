@@ -427,5 +427,7 @@
     <string name="auth_oauth_suspended">A sua conta foi suspensa</string>
     <string name="auth_oauth_unknown_provider">Esse fornecedor de início de sessão não está disponível</string>
     <string name="auth_oauth_failed">O início de sessão falhou, tente novamente</string>
-    <string name="auth_oauth_provider">o fornecedor</string>
+    <string name="auth_oauth_email_exists_unnamed">Já existe uma conta com esse e-mail. Inicie sessão primeiro e depois associe a conta que utilizou a partir das suas definições de autenticação.</string>
+    <string name="auth_oauth_email_unverified_unnamed">O e-mail dessa conta não está verificado</string>
+    <string name="auth_oauth_already_linked_unnamed">Essa conta já está ligada a outro utilizador</string>
 </resources>

@@ -426,5 +426,7 @@
     <string name="auth_oauth_suspended">توھان جو اڪائونٽ معطل ڪيو ويو آھي</string>
     <string name="auth_oauth_unknown_provider">اھو سائن-ان فراهم ڪندڙ موجود ناھي</string>
     <string name="auth_oauth_failed">سائن-ان ناڪام ٿيو، مهرباني ڪري ٻيهر ڪوشش ڪريو</string>
-    <string name="auth_oauth_provider">فراهم ڪندڙ</string>
+    <string name="auth_oauth_email_exists_unnamed">ان اي ميل سان اڪائونٽ اڳ ۾ ئي موجود آهي. پهرين سائن ان ڪريو، پوءِ پنهنجي تصديق سيٽنگن مان اهو اڪائونٽ لنڪ ڪريو جيڪو توهان استعمال ڪيو.</string>
+    <string name="auth_oauth_email_unverified_unnamed">ان اڪائونٽ جو اي ميل تصديق ٿيل ناهي</string>
+    <string name="auth_oauth_already_linked_unnamed">اھو اڪائونٽ اڳ ۾ ئي ٻئي صارف سان ڳنڍيل آھي</string>
 </resources>

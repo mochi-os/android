@@ -426,5 +426,7 @@
     <string name="auth_oauth_suspended">Вашата сметка е суспендирана</string>
     <string name="auth_oauth_unknown_provider">Тој провајдер за најава не е достапен</string>
     <string name="auth_oauth_failed">Најавата не успеа, обидете се повторно</string>
-    <string name="auth_oauth_provider">провајдерот</string>
+    <string name="auth_oauth_email_exists_unnamed">Веќе постои сметка со таа е-пошта. Прво најави се, потоа поврзи ја сметката што ја користеше од твоите поставки за автентикација.</string>
+    <string name="auth_oauth_email_unverified_unnamed">Е-поштата на таа сметка не е потврдена</string>
+    <string name="auth_oauth_already_linked_unnamed">Таа сметка веќе е поврзана со друг корисник</string>
 </resources>

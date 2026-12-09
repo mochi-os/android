@@ -86,4 +86,7 @@
     <string name="auth_oauth_disallowed">您的賬戶需要通行密鑰才能登入</string>
     <string name="auth_oauth_already_linked">該 %1$s 帳戶已關聯至另一用戶</string>
     <string name="auth_oauth_suspended">您的賬戶已被停權</string>
+    <string name="auth_oauth_email_exists_unnamed">該電郵已有賬戶存在。請先登入，然後從驗證設定中關聯您所使用的賬戶。</string>
+    <string name="auth_oauth_email_unverified_unnamed">該賬戶的電郵未經驗證</string>
+    <string name="auth_oauth_already_linked_unnamed">該帳戶已關聯至另一用戶</string>
 </resources>

@@ -426,5 +426,7 @@
     <string name="auth_oauth_suspended">Tilisi on jäädytetty</string>
     <string name="auth_oauth_unknown_provider">Tätä kirjautumistarjoajaa ei ole saatavilla</string>
     <string name="auth_oauth_failed">Kirjautuminen epäonnistui, yritä uudelleen</string>
-    <string name="auth_oauth_provider">tarjoaja</string>
+    <string name="auth_oauth_email_exists_unnamed">Tällä sähköpostilla on jo tili. Kirjaudu ensin sisään, ja yhdistä sitten käyttämäsi tili tunnistautumisasetuksissa.</string>
+    <string name="auth_oauth_email_unverified_unnamed">Sen tilin sähköpostia ei ole vahvistettu</string>
+    <string name="auth_oauth_already_linked_unnamed">Tili on jo liitetty toiseen käyttäjään</string>
 </resources>

@@ -426,5 +426,7 @@
     <string name="auth_oauth_suspended">Akun anjeun tos ditunda</string>
     <string name="auth_oauth_unknown_provider">Panyadia asup éta henteu sayogi</string>
     <string name="auth_oauth_failed">Asup gagal, mangga cobian deui</string>
-    <string name="auth_oauth_provider">panyadia</string>
+    <string name="auth_oauth_email_exists_unnamed">Akun jeung email éta geus aya. Asup heula, terus hubungkeun akun anu anjeun anggo ti setélan auth anjeun.</string>
+    <string name="auth_oauth_email_unverified_unnamed">Email dina akun éta tacan diverifikasi</string>
+    <string name="auth_oauth_already_linked_unnamed">Akun éta tos ditalikeun ka pamaké séjén</string>
 </resources>

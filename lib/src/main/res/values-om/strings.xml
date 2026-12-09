@@ -426,5 +426,7 @@
     <string name="auth_oauth_suspended">Akkaawuntiin keessan hidhameera</string>
     <string name="auth_oauth_unknown_provider">Kennaan galaa\'iinsa sun hin jiru</string>
     <string name="auth_oauth_failed">Galaa\'iinsi hin milkoofne, mee deebi\'aa yaali</string>
-    <string name="auth_oauth_provider">kennaa</string>
+    <string name="auth_oauth_email_exists_unnamed">Akkaawuntiin imeelii kana waliin duraan jira. Duraan seenii, ergasii qindaa\'ina seensaa keessaa akkaawuntii itti fayyadamte hidhi.</string>
+    <string name="auth_oauth_email_unverified_unnamed">Iimeeliin akkaawuntii sanaa hin mirkanaa\'amne</string>
+    <string name="auth_oauth_already_linked_unnamed">Akkaawuntiin sun fayyadamaa biraatti hidhameera</string>
 </resources>

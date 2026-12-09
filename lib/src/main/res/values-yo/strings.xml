@@ -426,5 +426,7 @@
     <string name="auth_oauth_suspended">A ti dáwọ́ àkàǹtì rẹ dúró</string>
     <string name="auth_oauth_unknown_provider">Olùpèsè ìwọlé yẹn kò sí</string>
     <string name="auth_oauth_failed">Ìwọlé kùnà, jọ̀wọ́ gbìyànjú lẹ́ẹ̀kan sí i</string>
-    <string name="auth_oauth_provider">olùpèsè</string>
+    <string name="auth_oauth_email_exists_unnamed">Àkàǹtì pẹ̀lú ímẹ́ìlì yẹn ti wà tẹ́lẹ̀. Wọlé ní àkọ́kọ́, lẹ́yìn náà so àkàǹtì tí o lò pọ̀ láti ètò auth rẹ.</string>
+    <string name="auth_oauth_email_unverified_unnamed">Ímẹ́ìlì àkàǹtì yẹn kò tíì jẹ́ ìfìdímúlẹ̀</string>
+    <string name="auth_oauth_already_linked_unnamed">Àkàǹtì yẹn ti so pọ̀ pẹ̀lú olùṣàmúlò míràn tẹ́lẹ̀</string>
 </resources>

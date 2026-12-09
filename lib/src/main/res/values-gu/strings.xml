@@ -426,5 +426,7 @@
     <string name="auth_oauth_suspended">તમારું ખાતું સસ્પેન્ડ કરવામાં આવ્યું છે</string>
     <string name="auth_oauth_unknown_provider">તે સાઇન-ઇન પ્રદાતા ઉપલબ્ધ નથી</string>
     <string name="auth_oauth_failed">સાઇન-ઇન નિષ્ફળ થયું, કૃપા કરીને ફરી પ્રયત્ન કરો</string>
-    <string name="auth_oauth_provider">પ્રદાતા</string>
+    <string name="auth_oauth_email_exists_unnamed">આ ઈમેલ સાથેનું ખાતું પહેલેથી જ અસ્તિત્વમાં છે. પહેલા સાઇન ઇન કરો, પછી તમારા પ્રમાણીકરણ સેટિંગ્સમાંથી તમે ઉપયોગમાં લીધેલું ખાતું લિંક કરો.</string>
+    <string name="auth_oauth_email_unverified_unnamed">તે ખાતાનો ઈમેલ ચકાસાયેલ નથી</string>
+    <string name="auth_oauth_already_linked_unnamed">તે ખાતું પહેલેથી જ બીજા વપરાશકર્તા સાથે જોડાયેલું છે</string>
 </resources>

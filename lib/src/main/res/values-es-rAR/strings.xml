@@ -111,4 +111,5 @@
     <string name="devices_done">Listo</string>
     <string name="field_type_checklist">Lista de verificación</string>
     <string name="error_server_changed">El servidor cambió mientras esto estaba en curso. Probá de nuevo.</string>
+    <string name="auth_oauth_email_exists_unnamed">Ya existe una cuenta con ese correo. Iniciá sesión primero y después vinculá la cuenta que usaste desde la configuración de autenticación.</string>
 </resources>

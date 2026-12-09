@@ -433,5 +433,7 @@
     <string name="auth_oauth_suspended">Il-kont tiegħek ġie sospiż</string>
     <string name="auth_oauth_unknown_provider">Dak il-fornitur tad-dħul mhux disponibbli</string>
     <string name="auth_oauth_failed">Dħul falla, jekk jogħġbok erġa\' pprova</string>
-    <string name="auth_oauth_provider">il-fornitur</string>
+    <string name="auth_oauth_email_exists_unnamed">Diġà jeżisti kont b\'dak l-email. Idħol l-ewwel, imbagħad illinkja l-kont li użajt mis-settings tal-awtentikazzjoni tiegħek.</string>
+    <string name="auth_oauth_email_unverified_unnamed">L-email ta\' dak il-kont mhux ivverifikat</string>
+    <string name="auth_oauth_already_linked_unnamed">Dak il-kont diġà huwa konness ma\' utent ieħor</string>
 </resources>

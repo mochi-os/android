@@ -428,5 +428,7 @@
     <string name="auth_oauth_suspended">Contul tău a fost suspendat</string>
     <string name="auth_oauth_unknown_provider">Acel furnizor de conectare nu este disponibil</string>
     <string name="auth_oauth_failed">Conectarea a eșuat, încearcă din nou</string>
-    <string name="auth_oauth_provider">furnizorul</string>
+    <string name="auth_oauth_email_exists_unnamed">Există deja un cont cu acel email. Autentifică-te mai întâi, apoi conectează contul pe care l-ai folosit din setările de autentificare.</string>
+    <string name="auth_oauth_email_unverified_unnamed">Email-ul acelui cont nu este verificat</string>
+    <string name="auth_oauth_already_linked_unnamed">Acel cont este deja conectat la alt utilizator</string>
 </resources>

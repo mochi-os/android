@@ -427,5 +427,7 @@
     <string name="auth_oauth_suspended">Hisobingiz toʻxtatib qoʻyildi</string>
     <string name="auth_oauth_unknown_provider">Bu kirish provayderi mavjud emas</string>
     <string name="auth_oauth_failed">Kirish amalga oshmadi, qayta urinib koʻring</string>
-    <string name="auth_oauth_provider">provayder</string>
+    <string name="auth_oauth_email_exists_unnamed">Bu email bilan hisob allaqachon mavjud. Avval kiring, soʻngra autentifikatsiya sozlamalaridan foydalangan hisobingizni bogʻlang.</string>
+    <string name="auth_oauth_email_unverified_unnamed">Oʻsha hisobning emaili tasdiqlanmagan</string>
+    <string name="auth_oauth_already_linked_unnamed">Bu hisob allaqachon boshqa foydalanuvchiga bogʻlangan</string>
 </resources>

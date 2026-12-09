@@ -426,5 +426,7 @@
     <string name="auth_oauth_suspended">アカウントが停止されました</string>
     <string name="auth_oauth_unknown_provider">そのサインインプロバイダーは利用できません</string>
     <string name="auth_oauth_failed">サインインに失敗しました。もう一度お試しください</string>
-    <string name="auth_oauth_provider">プロバイダー</string>
+    <string name="auth_oauth_email_exists_unnamed">そのメールアドレスのアカウントは既に存在します。先にサインインしてから、認証設定から使用したアカウントを連携してください。</string>
+    <string name="auth_oauth_email_unverified_unnamed">そのアカウントのメールアドレスは認証されていません</string>
+    <string name="auth_oauth_already_linked_unnamed">そのアカウントはすでに別のユーザーにリンクされています</string>
 </resources>

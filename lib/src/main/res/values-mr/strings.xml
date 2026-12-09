@@ -426,5 +426,7 @@
     <string name="auth_oauth_suspended">तुमचे खाते निलंबित केले आहे</string>
     <string name="auth_oauth_unknown_provider">तो साइन-इन प्रदाता उपलब्ध नाही</string>
     <string name="auth_oauth_failed">साइन-इन अयशस्वी, कृपया पुन्हा प्रयत्न करा</string>
-    <string name="auth_oauth_provider">प्रदाता</string>
+    <string name="auth_oauth_email_exists_unnamed">त्या ईमेलसह एक खाते आधीच अस्तित्वात आहे. प्रथम साइन इन करा, नंतर तुमच्या ऑथ सेटिंग्जमधून तुम्ही वापरलेले खाते लिंक करा.</string>
+    <string name="auth_oauth_email_unverified_unnamed">त्या खात्याचा ईमेल पडताळला नाही</string>
+    <string name="auth_oauth_already_linked_unnamed">ते खाते आधीच दुसऱ्या वापरकर्त्याशी लिंक केले आहे</string>
 </resources>

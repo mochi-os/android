@@ -67,4 +67,6 @@
     <string name="share_chat">Envoyer dans un clavardage</string>
     <string name="auth_oauth_email_exists">Un compte avec ce courriel existe déjà. Connectez-vous d\'abord, puis liez %1$s depuis vos paramètres d\'authentification.</string>
     <string name="auth_oauth_email_unverified">Votre courriel %1$s n\'est pas vérifié</string>
+    <string name="auth_oauth_email_exists_unnamed">Un compte avec ce courriel existe déjà. Connectez-vous d\'abord, puis liez le compte que vous avez utilisé depuis vos paramètres d\'authentification.</string>
+    <string name="auth_oauth_email_unverified_unnamed">Le courriel de ce compte n\'est pas vérifié</string>
 </resources>

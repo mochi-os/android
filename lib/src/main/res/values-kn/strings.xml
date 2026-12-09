@@ -426,5 +426,7 @@
     <string name="auth_oauth_suspended">ನಿಮ್ಮ ಖಾತೆಯನ್ನು ಅಮಾನತುಗೊಳಿಸಲಾಗಿದೆ</string>
     <string name="auth_oauth_unknown_provider">ಆ ಸೈನ್-ಇನ್ ಪೂರೈಕೆದಾರ ಲಭ್ಯವಿಲ್ಲ</string>
     <string name="auth_oauth_failed">ಸೈನ್-ಇನ್ ವಿಫಲವಾಯಿತು, ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ</string>
-    <string name="auth_oauth_provider">ಪೂರೈಕೆದಾರ</string>
+    <string name="auth_oauth_email_exists_unnamed">ಆ ಇಮೇಲ್‌ನೊಂದಿಗೆ ಖಾತೆ ಈಗಾಗಲೇ ಇದೆ. ಮೊದಲು ಸೈನ್ ಇನ್ ಮಾಡಿ, ನಂತರ ನಿಮ್ಮ ದೃಢೀಕರಣ ಸೆಟ್ಟಿಂಗ್‌ಗಳಿಂದ ನೀವು ಬಳಸಿದ ಖಾತೆಯನ್ನು ಲಿಂಕ್ ಮಾಡಿ.</string>
+    <string name="auth_oauth_email_unverified_unnamed">ಆ ಖಾತೆಯ ಇಮೇಲ್ ಪರಿಶೀಲಿಸಲಾಗಿಲ್ಲ</string>
+    <string name="auth_oauth_already_linked_unnamed">ಆ ಖಾತೆ ಈಗಾಗಲೇ ಮತ್ತೊಂದು ಬಳಕೆದಾರರಿಗೆ ಲಿಂಕ್ ಆಗಿದೆ</string>
 </resources>

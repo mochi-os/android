@@ -428,5 +428,7 @@
     <string name="auth_oauth_suspended">Твој налог је суспендован</string>
     <string name="auth_oauth_unknown_provider">Тај провајдер пријаве није доступан</string>
     <string name="auth_oauth_failed">Пријава није успела, покушај поново</string>
-    <string name="auth_oauth_provider">провајдер</string>
+    <string name="auth_oauth_email_exists_unnamed">Налог са том е-поштом већ постоји. Прво се пријавите, затим повежите налог који сте користили из подешавања аутентификације.</string>
+    <string name="auth_oauth_email_unverified_unnamed">Адреса е-поште тог налога није верификована</string>
+    <string name="auth_oauth_already_linked_unnamed">Тај налог је већ повезан са другим корисником</string>
 </resources>

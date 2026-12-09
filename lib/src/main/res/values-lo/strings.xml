@@ -425,5 +425,7 @@
     <string name="auth_oauth_suspended">ບັນຊີຂອງທ່ານຖືກໂຈະແລ້ວ</string>
     <string name="auth_oauth_unknown_provider">ຜູ້ໃຫ້ບໍລິການເຂົ້າສູ່ລະບົບນັ້ນບໍ່ມີໃຫ້ບໍລິການ</string>
     <string name="auth_oauth_failed">ການເຂົ້າສູ່ລະບົບລົ້ມເຫຼວ, ກະລຸນາລອງອີກຄັ້ງ</string>
-    <string name="auth_oauth_provider">ຜູ້ໃຫ້ບໍລິການ</string>
+    <string name="auth_oauth_email_exists_unnamed">ບັນຊີດ້ວຍອີເມວນັ້ນມີຢູ່ແລ້ວ. ເຂົ້າສູ່ລະບົບກ່ອນ, ຈາກນັ້ນເຊື່ອມຕໍ່ບັນຊີທີ່ທ່ານໃຊ້ ຈາກການຕັ້ງຄ່າການພິສູດຢືນຢັນຂອງທ່ານ.</string>
+    <string name="auth_oauth_email_unverified_unnamed">ອີເມວຂອງບັນຊີນັ້ນຍັງບໍ່ໄດ້ຢືນຢັນ</string>
+    <string name="auth_oauth_already_linked_unnamed">ບັນຊີນັ້ນຖືກເຊື່ອມໂຍງກັບຜູ້ໃຊ້ອື່ນແລ້ວ</string>
 </resources>

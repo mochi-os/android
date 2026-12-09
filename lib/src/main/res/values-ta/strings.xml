@@ -426,5 +426,7 @@
     <string name="auth_oauth_suspended">உங்கள் கணக்கு இடைநிறுத்தப்பட்டது</string>
     <string name="auth_oauth_unknown_provider">அந்த உள்நுழைவு வழங்குநர் கிடைக்கவில்லை</string>
     <string name="auth_oauth_failed">உள்நுழைவு தோல்வி, மீண்டும் முயற்சிக்கவும்</string>
-    <string name="auth_oauth_provider">வழங்குநர்</string>
+    <string name="auth_oauth_email_exists_unnamed">அந்த மின்னஞ்சலுடன் கணக்கு ஏற்கனவே உள்ளது. முதலில் உள்நுழைந்து, பின்னர் உங்கள் அங்கீகார அமைப்புகளிலிருந்து நீங்கள் பயன்படுத்திய கணக்கை இணைக்கவும்.</string>
+    <string name="auth_oauth_email_unverified_unnamed">அந்தக் கணக்கின் மின்னஞ்சல் சரிபார்க்கப்படவில்லை</string>
+    <string name="auth_oauth_already_linked_unnamed">அந்த கணக்கு ஏற்கனவே மற்றொரு பயனருடன் இணைக்கப்பட்டுள்ளது</string>
 </resources>

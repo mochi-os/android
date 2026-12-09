@@ -425,5 +425,7 @@
     <string name="auth_oauth_suspended">គណនីរបស់អ្នកត្រូវបានផ្អាក</string>
     <string name="auth_oauth_unknown_provider">អ្នកផ្តល់សេវាចូលនោះមិនអាចប្រើបាន</string>
     <string name="auth_oauth_failed">ការចូលបរាជ័យ សូមព្យាយាមម្តងទៀត</string>
-    <string name="auth_oauth_provider">អ្នកផ្តល់សេវា</string>
+    <string name="auth_oauth_email_exists_unnamed">គណនីដែលមានអ៊ីមែលនោះមានរួចហើយ។ សូមចូលជាមុនសិន បន្ទាប់មកភ្ជាប់គណនីដែលអ្នកបានប្រើ ពីការកំណត់ការផ្ទៀងផ្ទាត់របស់អ្នក។</string>
+    <string name="auth_oauth_email_unverified_unnamed">អ៊ីមែលនៃគណនីនោះមិនបានផ្ទៀងផ្ទាត់</string>
+    <string name="auth_oauth_already_linked_unnamed">គណនីនោះត្រូវបានភ្ជាប់ទៅអ្នកប្រើប្រាស់ផ្សេងទៀតរួចហើយ</string>
 </resources>

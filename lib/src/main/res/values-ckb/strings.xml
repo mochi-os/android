@@ -426,5 +426,7 @@
     <string name="auth_oauth_suspended">هەژمارت ڕاگیراوە</string>
     <string name="auth_oauth_unknown_provider">ئەو دابینکەری چوونەژوورەوە بەردەست نییە</string>
     <string name="auth_oauth_failed">چوونەژوورەوە سەرکەوتوو نەبوو، تکایە دووبارە هەوڵبدەرەوە</string>
-    <string name="auth_oauth_provider">دابینکەر</string>
+    <string name="auth_oauth_email_exists_unnamed">هەژمارێک بەو ئیمەیڵە پێشتر هەیە. سەرەتا بچۆ ژوورەوە، پاشان ئەو هەژمارەی بەکارتهێنا پەیوەست بکە لە ڕێکخستنی ناسنامەی هەژمارەکەتدا.</string>
+    <string name="auth_oauth_email_unverified_unnamed">ئیمەیڵی ئەو هەژمارە پشتڕاست نەکراوەتەوە</string>
+    <string name="auth_oauth_already_linked_unnamed">ئەو هەژمارە پێشتر بەستراوەتەوە بە بەکارهێنەرێکی تر</string>
 </resources>

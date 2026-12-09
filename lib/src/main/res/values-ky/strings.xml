@@ -426,5 +426,7 @@
     <string name="auth_oauth_suspended">Сиздин аккаунт токтотулду</string>
     <string name="auth_oauth_unknown_provider">Бул кирүү провайдери жеткиликтүү эмес</string>
     <string name="auth_oauth_failed">Кирүү ишке ашкан жок, кайра аракет кылыңыз</string>
-    <string name="auth_oauth_provider">провайдер</string>
+    <string name="auth_oauth_email_exists_unnamed">Ошол email менен аккаунт мурунтан бар. Адегенде кириңиз, анан аутентификация жөндөөлөрүңүздөн колдонгон аккаунтуңузду байланыштырыңыз.</string>
+    <string name="auth_oauth_email_unverified_unnamed">Ошол аккаунттун электрондук почтасы текшерилген эмес</string>
+    <string name="auth_oauth_already_linked_unnamed">Бул аккаунт буга чейин башка колдонуучуга байланышкан</string>
 </resources>

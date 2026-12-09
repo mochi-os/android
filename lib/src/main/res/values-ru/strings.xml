@@ -430,5 +430,7 @@
     <string name="auth_oauth_suspended">Ваш аккаунт заблокирован</string>
     <string name="auth_oauth_unknown_provider">Этот провайдер входа недоступен</string>
     <string name="auth_oauth_failed">Не удалось войти, попробуйте снова</string>
-    <string name="auth_oauth_provider">провайдер</string>
+    <string name="auth_oauth_email_exists_unnamed">Аккаунт с таким email уже существует. Сначала войдите, затем привяжите использованный аккаунт из настроек авторизации.</string>
+    <string name="auth_oauth_email_unverified_unnamed">Email этого аккаунта не подтверждён</string>
+    <string name="auth_oauth_already_linked_unnamed">Этот аккаунт уже привязан к другому пользователю</string>
 </resources>

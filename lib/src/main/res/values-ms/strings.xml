@@ -426,5 +426,7 @@
     <string name="auth_oauth_suspended">Akaun anda telah digantung</string>
     <string name="auth_oauth_unknown_provider">Penyedia log masuk itu tidak tersedia</string>
     <string name="auth_oauth_failed">Log masuk gagal, sila cuba lagi</string>
-    <string name="auth_oauth_provider">penyedia</string>
+    <string name="auth_oauth_email_exists_unnamed">Akaun dengan e-mel tersebut sudah wujud. Log masuk dahulu, kemudian pautkan akaun yang anda gunakan daripada tetapan auth anda.</string>
+    <string name="auth_oauth_email_unverified_unnamed">E-mel pada akaun itu tidak disahkan</string>
+    <string name="auth_oauth_already_linked_unnamed">Akaun itu telah dipautkan kepada pengguna lain</string>
 </resources>

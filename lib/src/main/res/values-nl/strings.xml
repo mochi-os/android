@@ -426,5 +426,7 @@
     <string name="auth_oauth_suspended">Je account is geschorst</string>
     <string name="auth_oauth_unknown_provider">Die inlogprovider is niet beschikbaar</string>
     <string name="auth_oauth_failed">Inloggen mislukt, probeer het opnieuw</string>
-    <string name="auth_oauth_provider">de provider</string>
+    <string name="auth_oauth_email_exists_unnamed">Er bestaat al een account met dat e-mailadres. Log eerst in en koppel daarna het account dat je gebruikte via je auth-instellingen.</string>
+    <string name="auth_oauth_email_unverified_unnamed">Het e-mailadres van dat account is niet geverifieerd</string>
+    <string name="auth_oauth_already_linked_unnamed">Dat account is al gekoppeld aan een andere gebruiker</string>
 </resources>

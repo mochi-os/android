@@ -430,5 +430,7 @@
     <string name="auth_oauth_suspended">Chaidh an cunntas agad a chur an cois</string>
     <string name="auth_oauth_unknown_provider">Chan eil am solaraiche soidhnigidh sin ri làimh</string>
     <string name="auth_oauth_failed">Dh\'fhàillig an soidhnigeadh a-steach, feuch a-rithist</string>
-    <string name="auth_oauth_provider">an solaraiche</string>
+    <string name="auth_oauth_email_exists_unnamed">Tha cunntas leis a\' phost-d sin ann mar-thà. Clàraich a-steach an toiseach, an uair sin ceangail an cunntas a chleachd thu bho roghainnean dearbhachaidh agad.</string>
+    <string name="auth_oauth_email_unverified_unnamed">Chan eil am post-d air a\' chunntas sin dearbhte</string>
+    <string name="auth_oauth_already_linked_unnamed">Tha an cunntas sin ceangailte ri cleachdaiche eile mu thràth</string>
 </resources>

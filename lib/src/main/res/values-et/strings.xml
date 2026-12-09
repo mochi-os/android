@@ -426,5 +426,7 @@
     <string name="auth_oauth_suspended">Sinu konto on peatatud</string>
     <string name="auth_oauth_unknown_provider">See sisselogimispakkuja pole saadaval</string>
     <string name="auth_oauth_failed">Sisselogimine ebaõnnestus, palun proovi uuesti</string>
-    <string name="auth_oauth_provider">teenusepakkuja</string>
+    <string name="auth_oauth_email_exists_unnamed">Selle e-posti aadressiga konto on juba olemas. Logi esmalt sisse, seejärel seo kasutatud konto oma autentimisseadetes.</string>
+    <string name="auth_oauth_email_unverified_unnamed">Selle konto e-post pole kontrollitud</string>
+    <string name="auth_oauth_already_linked_unnamed">See konto on juba lingitud teise kasutajaga</string>
 </resources>

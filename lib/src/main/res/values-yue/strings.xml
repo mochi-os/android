@@ -425,5 +425,7 @@
     <string name="auth_oauth_suspended">你嘅帳戶已被暫停</string>
     <string name="auth_oauth_unknown_provider">呢個登入提供者用唔到</string>
     <string name="auth_oauth_failed">登入失敗，請再試一次</string>
-    <string name="auth_oauth_provider">提供者</string>
+    <string name="auth_oauth_email_exists_unnamed">已經有帳戶用緊呢個電郵。請先登入，再喺驗證設定度連結你用過嘅帳戶。</string>
+    <string name="auth_oauth_email_unverified_unnamed">嗰個帳戶嘅電郵未經驗證</string>
+    <string name="auth_oauth_already_linked_unnamed">呢個帳戶已經連結咗另一個用戶</string>
 </resources>

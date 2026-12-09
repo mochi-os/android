@@ -428,5 +428,7 @@
     <string name="auth_oauth_suspended">Jūsu konts ir apturēts</string>
     <string name="auth_oauth_unknown_provider">Šis pierakstīšanās pakalpojumu sniedzējs nav pieejams</string>
     <string name="auth_oauth_failed">Pierakstīšanās neizdevās, mēģiniet vēlreiz</string>
-    <string name="auth_oauth_provider">pakalpojuma sniedzējs</string>
+    <string name="auth_oauth_email_exists_unnamed">Konts ar šo e-pasta adresi jau eksistē. Vispirms pierakstieties un saistiet izmantoto kontu no autentifikācijas iestatījumiem.</string>
+    <string name="auth_oauth_email_unverified_unnamed">Šī konta e-pasts nav verificēts</string>
+    <string name="auth_oauth_already_linked_unnamed">Šis konts jau ir saistīts ar citu lietotāju</string>
 </resources>

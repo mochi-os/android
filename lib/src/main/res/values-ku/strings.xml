@@ -426,5 +426,7 @@
     <string name="auth_oauth_suspended">Hesabê te hat sekinandin</string>
     <string name="auth_oauth_unknown_provider">Ew pêşkêşvanê têketinê ne berdest e</string>
     <string name="auth_oauth_failed">Têketin têk çû, ji kerema xwe dîsa biceribîne</string>
-    <string name="auth_oauth_provider">pêşkêşvan</string>
+    <string name="auth_oauth_email_exists_unnamed">Hesabek bi wê e-nameyê jixwe heye. Pêşî têkeve, paşê hesabê ku te bikar anî ji mîhengên xwe yên Auth ve girêbide.</string>
+    <string name="auth_oauth_email_unverified_unnamed">E-nameya wî hesabî nehatiye verifîkirin</string>
+    <string name="auth_oauth_already_linked_unnamed">Ew hesab jixwe bi bikarhênerekî din ve girêdayî ye</string>
 </resources>

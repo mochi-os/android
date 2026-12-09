@@ -426,5 +426,7 @@
     <string name="auth_oauth_suspended">Ihr Konto wurde gesperrt</string>
     <string name="auth_oauth_unknown_provider">Dieser Anmeldeanbieter ist nicht verfügbar</string>
     <string name="auth_oauth_failed">Anmeldung fehlgeschlagen, bitte erneut versuchen</string>
-    <string name="auth_oauth_provider">der Anbieter</string>
+    <string name="auth_oauth_email_exists_unnamed">Es existiert bereits ein Konto mit dieser E-Mail. Melden Sie sich zuerst an und verknüpfen Sie dann das verwendete Konto in Ihren Auth-Einstellungen.</string>
+    <string name="auth_oauth_email_unverified_unnamed">Die E-Mail dieses Kontos ist nicht verifiziert</string>
+    <string name="auth_oauth_already_linked_unnamed">Dieses Konto ist bereits mit einem anderen Benutzer verknüpft</string>
 </resources>
