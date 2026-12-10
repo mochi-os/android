@@ -690,4 +690,9 @@
     <string name="networks_recovery_unconfirmed">గుర్తింపు డైరెక్టరీ ఈ కీని నిర్ధారించలేదు, కానీ దాన్ని ఉపయోగిస్తూ ఉండవచ్చు. దాన్ని భద్రపరచుకోండి, ఖాతాలో ఇంకా ఏ రికవరీ కీ కనిపించకపోతే తర్వాత మరొకటి సృష్టించండి.</string>
     <string name="networks_restoring">ఇంకా ఇక్కడికి తరలించబడలేదు</string>
     <string name="networks_move_here">ఇక్కడికి తరలించండి</string>
+    <string name="handles_give">హ్యాండిల్ ఇవ్వండి</string>
+    <string name="handles_give_confirm">ఇవ్వండి</string>
+    <string name="handles_given">హ్యాండిల్ ఇవ్వబడింది</string>
+    <string name="handles_give_failed">హ్యాండిల్‌ను ఇవ్వలేకపోయింది</string>
+    <string name="system_status_bluesky_relay">Bluesky రిలే</string>
 </resources>

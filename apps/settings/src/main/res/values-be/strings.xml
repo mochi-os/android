@@ -716,4 +716,9 @@
     <string name="networks_recovery_unconfirmed">Каталог ідэнтычнасцей не пацвердзіў гэты ключ, але можа ім карыстацца. Захавайце яго і пазней стварыце іншы, калі ўліковы запіс усё яшчэ паказвае, што ключа аднаўлення няма.</string>
     <string name="networks_restoring">Яшчэ не перанесены сюды</string>
     <string name="networks_move_here">Перанесці сюды</string>
+    <string name="handles_give">Прызначыць імя карыстальніка</string>
+    <string name="handles_give_confirm">Прызначыць</string>
+    <string name="handles_given">Імя карыстальніка прызначана</string>
+    <string name="handles_give_failed">Не ўдалося прызначыць імя карыстальніка</string>
+    <string name="system_status_bluesky_relay">Рэле Bluesky</string>
 </resources>

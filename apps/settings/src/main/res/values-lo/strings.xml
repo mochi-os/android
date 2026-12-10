@@ -677,4 +677,9 @@
     <string name="networks_recovery_unconfirmed">ລາຍຊື່ຕົວຕົນບໍ່ໄດ້ຢືນຢັນກະແຈນີ້, ແຕ່ອາດກຳລັງໃຊ້ມັນຢູ່. ເກັບມັນໄວ້, ແລະສ້າງອັນອື່ນພາຍຫຼັງ ຖ້າບັນຊີຍັງບໍ່ສະແດງກະແຈກູ້ຄືນ.</string>
     <string name="networks_restoring">ຍັງບໍ່ໄດ້ຍ້າຍມາທີ່ນີ້</string>
     <string name="networks_move_here">ຍ້າຍມາທີ່ນີ້</string>
+    <string name="handles_give">ມອບຊື່ຜູ້ໃຊ້</string>
+    <string name="handles_give_confirm">ມອບ</string>
+    <string name="handles_given">ມອບຊື່ຜູ້ໃຊ້ແລ້ວ</string>
+    <string name="handles_give_failed">ບໍ່ສາມາດມອບຊື່ຜູ້ໃຊ້ໄດ້</string>
+    <string name="system_status_bluesky_relay">ຣີເລ Bluesky</string>
 </resources>

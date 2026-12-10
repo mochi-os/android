@@ -678,4 +678,9 @@
     <string name="networks_recovery_unconfirmed">Diréktori idéntitas henteu ngonfirmasi konci ieu, tapi meureun keur dipaké. Simpen konci ieu, sarta jieun nu séjén engké lamun akun masih teu némbongkeun konci pamulihan.</string>
     <string name="networks_restoring">Can dipindahkeun ka dieu</string>
     <string name="networks_move_here">Pindahkeun ka dieu</string>
+    <string name="handles_give">Pasihan landihan</string>
+    <string name="handles_give_confirm">Pasihan</string>
+    <string name="handles_given">Landihan parantos dipasihkeun</string>
+    <string name="handles_give_failed">Teu bisa masihan landihan</string>
+    <string name="system_status_bluesky_relay">Relay Bluesky</string>
 </resources>

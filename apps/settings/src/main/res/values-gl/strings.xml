@@ -690,4 +690,9 @@
     <string name="networks_recovery_unconfirmed">O directorio de identidades non confirmou esta chave, pero pode que a estea a usar. Gárdaa e crea outra máis adiante se a conta segue sen mostrar ningunha chave de recuperación.</string>
     <string name="networks_restoring">Aínda non se trasladou aquí</string>
     <string name="networks_move_here">Trasladar aquí</string>
+    <string name="handles_give">Asignar un identificador</string>
+    <string name="handles_give_confirm">Asignar</string>
+    <string name="handles_given">Identificador asignado</string>
+    <string name="handles_give_failed">Non se puido asignar o identificador</string>
+    <string name="system_status_bluesky_relay">Repetidor de Bluesky</string>
 </resources>

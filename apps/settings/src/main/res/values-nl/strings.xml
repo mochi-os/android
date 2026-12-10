@@ -690,4 +690,9 @@
     <string name="networks_recovery_unconfirmed">De identiteitsdirectory heeft deze sleutel niet bevestigd, maar gebruikt hem mogelijk wel. Bewaar hem en maak later een andere aan als het account nog steeds geen herstelsleutel toont.</string>
     <string name="networks_restoring">Nog niet hierheen verhuisd</string>
     <string name="networks_move_here">Hierheen verhuizen</string>
+    <string name="handles_give">Gebruikersnaam toekennen</string>
+    <string name="handles_give_confirm">Toekennen</string>
+    <string name="handles_given">Gebruikersnaam toegekend</string>
+    <string name="handles_give_failed">Kan de gebruikersnaam niet toekennen</string>
+    <string name="system_status_bluesky_relay">Bluesky-relais</string>
 </resources>

@@ -689,4 +689,9 @@
     <string name="networks_recovery_unconfirmed">Anyè idantite yo pa konfime kle sa a, men li ka ap sèvi avè l. Kenbe l, epi fè yon lòt pita si kont lan toujou pa montre okenn kle rekiperasyon.</string>
     <string name="networks_restoring">Poko deplase isit la</string>
     <string name="networks_move_here">Deplase isit la</string>
+    <string name="handles_give">Bay yon non itilizatè</string>
+    <string name="handles_give_confirm">Bay</string>
+    <string name="handles_given">Non itilizatè bay</string>
+    <string name="handles_give_failed">Pa t kapab bay non itilizatè a</string>
+    <string name="system_status_bluesky_relay">Relè Bluesky</string>
 </resources>

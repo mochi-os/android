@@ -690,4 +690,9 @@
     <string name="networks_recovery_unconfirmed">የማንነት ማውጫው ይህን ቁልፍ አላረጋገጠም፣ ግን እየተጠቀመበት ሊሆን ይችላል። ያስቀምጡት፣ እና መለያው አሁንም ምንም የመልሶ ማግኛ ቁልፍ ካላሳየ በኋላ ሌላ ይፍጠሩ።</string>
     <string name="networks_restoring">ገና ወደዚህ አልተዛወረም</string>
     <string name="networks_move_here">ወደዚህ አዛውር</string>
+    <string name="handles_give">የተጠቃሚ ስም ይስጡ</string>
+    <string name="handles_give_confirm">ስጥ</string>
+    <string name="handles_given">የተጠቃሚ ስም ተሰጥቷል</string>
+    <string name="handles_give_failed">የተጠቃሚ ስሙን መስጠት አልተቻለም</string>
+    <string name="system_status_bluesky_relay">የBluesky ማስተላለፊያ</string>
 </resources>

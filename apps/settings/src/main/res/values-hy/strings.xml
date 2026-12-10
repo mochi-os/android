@@ -690,4 +690,9 @@
     <string name="networks_recovery_unconfirmed">Ինքնությունների գրացուցակը չհաստատեց այս բանալին, բայց կարող է այն օգտագործել։ Պահեք այն և ավելի ուշ ստեղծեք մեկ ուրիշը, եթե հաշիվը դեռ ցույց չի տալիս վերականգնման բանալի։</string>
     <string name="networks_restoring">Դեռ տեղափոխված չէ այստեղ</string>
     <string name="networks_move_here">Տեղափոխել այստեղ</string>
+    <string name="handles_give">Տրամադրել օգտանուն</string>
+    <string name="handles_give_confirm">Տրամադրել</string>
+    <string name="handles_given">Օգտանունը տրամադրվեց</string>
+    <string name="handles_give_failed">Չհաջողվեց տրամադրել օգտանունը</string>
+    <string name="system_status_bluesky_relay">Bluesky ռելե</string>
 </resources>

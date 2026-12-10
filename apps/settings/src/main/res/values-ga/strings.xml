@@ -729,4 +729,9 @@
     <string name="networks_recovery_unconfirmed">Níor dheimhnigh an t-eolaire aitheantas an eochair seo, ach d\'fhéadfadh sé a bheith á húsáid. Coinnigh í, agus cruthaigh ceann eile níos déanaí mura dtaispeánann an cuntas eochair athshlánaithe fós.</string>
     <string name="networks_restoring">Gan bogadh anseo fós</string>
     <string name="networks_move_here">Bog anseo</string>
+    <string name="handles_give">Tabhair ainm úsáideora</string>
+    <string name="handles_give_confirm">Tabhair</string>
+    <string name="handles_given">Ainm úsáideora tugtha</string>
+    <string name="handles_give_failed">Níorbh fhéidir an t-ainm úsáideora a thabhairt</string>
+    <string name="system_status_bluesky_relay">Athsheachadán Bluesky</string>
 </resources>

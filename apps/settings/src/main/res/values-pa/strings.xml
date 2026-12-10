@@ -690,4 +690,9 @@
     <string name="networks_recovery_unconfirmed">ਪਛਾਣ ਡਾਇਰੈਕਟਰੀ ਨੇ ਇਸ ਕੁੰਜੀ ਦੀ ਪੁਸ਼ਟੀ ਨਹੀਂ ਕੀਤੀ, ਪਰ ਸ਼ਾਇਦ ਇਸ ਦੀ ਵਰਤੋਂ ਕਰ ਰਹੀ ਹੈ। ਇਸ ਨੂੰ ਸੰਭਾਲ ਕੇ ਰੱਖੋ, ਅਤੇ ਜੇ ਖਾਤੇ ਵਿੱਚ ਅਜੇ ਵੀ ਕੋਈ ਰਿਕਵਰੀ ਕੁੰਜੀ ਨਹੀਂ ਦਿਖਦੀ ਤਾਂ ਬਾਅਦ ਵਿੱਚ ਹੋਰ ਬਣਾਓ।</string>
     <string name="networks_restoring">ਅਜੇ ਇੱਥੇ ਨਹੀਂ ਲਿਆਂਦਾ ਗਿਆ</string>
     <string name="networks_move_here">ਇੱਥੇ ਲਿਆਓ</string>
+    <string name="handles_give">ਉਪਭੋਗਤਾ ਨਾਮ ਦਿਓ</string>
+    <string name="handles_give_confirm">ਦਿਓ</string>
+    <string name="handles_given">ਉਪਭੋਗਤਾ ਨਾਮ ਦਿੱਤਾ ਗਿਆ</string>
+    <string name="handles_give_failed">ਉਪਭੋਗਤਾ ਨਾਮ ਨਹੀਂ ਦਿੱਤਾ ਜਾ ਸਕਿਆ</string>
+    <string name="system_status_bluesky_relay">Bluesky ਰਿਲੇ</string>
 </resources>

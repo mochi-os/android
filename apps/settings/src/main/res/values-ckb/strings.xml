@@ -690,4 +690,9 @@
     <string name="networks_recovery_unconfirmed">دایرێکتۆری ناسنامەکان ئەم کلیلەی پشتڕاست نەکردەوە، بەڵام لەوانەیە بەکاری بهێنێت. بیپارێزە، و ئەگەر هەژمارەکە هێشتا هیچ کلیلی گەڕاندنەوە پیشان نادات، دواتر یەکێکی تر دروست بکە.</string>
     <string name="networks_restoring">هێشتا نەگوازراوەتەوە بۆ ئێرە</string>
     <string name="networks_move_here">بگوازەرەوە بۆ ئێرە</string>
+    <string name="handles_give">ناوی بەکارهێنەر بدە</string>
+    <string name="handles_give_confirm">بدە</string>
+    <string name="handles_given">ناوی بەکارهێنەر درا</string>
+    <string name="handles_give_failed">نەتوانرا ناوی بەکارهێنەر بدرێت</string>
+    <string name="system_status_bluesky_relay">ڕاژەکاری گواستنەوەی Bluesky</string>
 </resources>

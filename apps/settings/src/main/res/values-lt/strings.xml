@@ -708,4 +708,9 @@
     <string name="networks_recovery_unconfirmed">Tapatybių katalogas šio rakto nepatvirtino, bet galbūt jį naudoja. Pasilikite jį ir vėliau sukurkite kitą, jei paskyra vis dar nerodo atkūrimo rakto.</string>
     <string name="networks_restoring">Dar neperkelta čia</string>
     <string name="networks_move_here">Perkelti čia</string>
+    <string name="handles_give">Suteikti vartotojo vardą</string>
+    <string name="handles_give_confirm">Suteikti</string>
+    <string name="handles_given">Vartotojo vardas suteiktas</string>
+    <string name="handles_give_failed">Nepavyko suteikti vartotojo vardo</string>
+    <string name="system_status_bluesky_relay">Bluesky perdavimo mazgas</string>
 </resources>

@@ -286,17 +286,17 @@ fun NetworksScreen(
             LaunchedEffect(opened) { handleFor = null }
             return@let
         }
-        // The server names where the account moves: its recorded domain, or
-        // the server's own. None only on a server with no domain, which then
-        // asks with none rather than with a domain it would not move onto.
-        val domain = account.restoring?.domain.orEmpty()
+        // The server names where the account moves where it records one;
+        // where it names none (always for a fediverse account) the user
+        // chooses among the domains they may reserve on.
         HandleDialog(
             initial = account.restoring?.name.orEmpty(),
-            own = offeredHandles(account, data?.accounts.orEmpty(), data?.handles?.handles.orEmpty(), domain),
-            domain = domain,
+            fixed = account.restoring?.domain.orEmpty(),
+            domains = data?.domains.orEmpty(),
+            offered = { domain -> offeredHandles(account, data?.accounts.orEmpty(), data?.handles?.handles.orEmpty(), domain) },
             busy = "handle" in state.busy,
             check = viewModel::available,
-            onMove = { name -> viewModel.handle(account, name, domain) { handleFor = null } },
+            onMove = { name, domain -> viewModel.handle(account, name, domain) { handleFor = null } },
             onDismiss = { handleFor = null },
         )
     }

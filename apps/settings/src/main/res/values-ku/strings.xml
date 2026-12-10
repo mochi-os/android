@@ -690,4 +690,9 @@
     <string name="networks_recovery_unconfirmed">Rêbera nasnameyan ev mifte piştrast nekir, lê dibe ku wê bi kar tîne. Wê biparêze, û heke hesab hîn jî tu mifteya vegerê nîşan nade, paşê yeke din çêke.</string>
     <string name="networks_restoring">Hêj nehatiye vir veguhestin</string>
     <string name="networks_move_here">Veguhezîne vir</string>
+    <string name="handles_give">Navê bikarhêner bide</string>
+    <string name="handles_give_confirm">Bide</string>
+    <string name="handles_given">Navê bikarhêner hat dayîn</string>
+    <string name="handles_give_failed">Navê bikarhêner nehat dayîn</string>
+    <string name="system_status_bluesky_relay">Relêya Bluesky</string>
 </resources>

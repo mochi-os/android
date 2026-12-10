@@ -703,4 +703,9 @@
     <string name="networks_recovery_unconfirmed">Identitāšu katalogs neapstiprināja šo atslēgu, taču, iespējams, to izmanto. Saglabājiet to un vēlāk izveidojiet citu, ja konts joprojām nerāda atkopšanas atslēgu.</string>
     <string name="networks_restoring">Vēl nav pārvietots šurp</string>
     <string name="networks_move_here">Pārvietot šurp</string>
+    <string name="handles_give">Piešķirt lietotājvārdu</string>
+    <string name="handles_give_confirm">Piešķirt</string>
+    <string name="handles_given">Lietotājvārds piešķirts</string>
+    <string name="handles_give_failed">Nevarēja piešķirt lietotājvārdu</string>
+    <string name="system_status_bluesky_relay">Bluesky retranslators</string>
 </resources>

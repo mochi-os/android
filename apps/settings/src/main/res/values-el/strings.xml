@@ -690,4 +690,9 @@
     <string name="networks_recovery_unconfirmed">Ο κατάλογος ταυτοτήτων δεν επιβεβαίωσε αυτό το κλειδί, αλλά ίσως το χρησιμοποιεί. Κρατήστε το και δημιουργήστε άλλο αργότερα, αν ο λογαριασμός εξακολουθεί να μη δείχνει κλειδί ανάκτησης.</string>
     <string name="networks_restoring">Δεν έχει μεταφερθεί ακόμη εδώ</string>
     <string name="networks_move_here">Μεταφορά εδώ</string>
+    <string name="handles_give">Παραχώρηση ονόματος χρήστη</string>
+    <string name="handles_give_confirm">Παραχώρηση</string>
+    <string name="handles_given">Το όνομα χρήστη παραχωρήθηκε</string>
+    <string name="handles_give_failed">Δεν ήταν δυνατή η παραχώρηση του ονόματος χρήστη</string>
+    <string name="system_status_bluesky_relay">Αναμεταδότης Bluesky</string>
 </resources>

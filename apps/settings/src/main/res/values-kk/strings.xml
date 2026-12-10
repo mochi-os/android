@@ -690,4 +690,9 @@
     <string name="networks_recovery_unconfirmed">Сәйкестендіру каталогы бұл кілтті растамады, бірақ оны пайдаланып жатуы мүмкін. Оны сақтап қойыңыз, ал егер тіркелгіде әлі де қалпына келтіру кілті көрсетілмесе, кейінірек басқасын жасаңыз.</string>
     <string name="networks_restoring">Әлі осында көшірілмеген</string>
     <string name="networks_move_here">Осында көшіру</string>
+    <string name="handles_give">Пайдаланушы атын беру</string>
+    <string name="handles_give_confirm">Беру</string>
+    <string name="handles_given">Пайдаланушы аты берілді</string>
+    <string name="handles_give_failed">Пайдаланушы атын беру мүмкін болмады</string>
+    <string name="system_status_bluesky_relay">Bluesky релесі</string>
 </resources>

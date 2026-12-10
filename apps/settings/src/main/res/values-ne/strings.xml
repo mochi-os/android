@@ -690,4 +690,9 @@
     <string name="networks_recovery_unconfirmed">पहिचान निर्देशिकाले यो कुञ्जी पुष्टि गरेन, तर सायद यसलाई प्रयोग गर्दैछ। यसलाई सुरक्षित राख्नुहोस्, र खातामा अझै कुनै रिकभरी कुञ्जी देखिँदैन भने पछि अर्को बनाउनुहोस्।</string>
     <string name="networks_restoring">अझै यहाँ सारिएको छैन</string>
     <string name="networks_move_here">यहाँ सार्नुहोस्</string>
+    <string name="handles_give">प्रयोगकर्ता नाम दिनुहोस्</string>
+    <string name="handles_give_confirm">दिनुहोस्</string>
+    <string name="handles_given">प्रयोगकर्ता नाम दिइयो</string>
+    <string name="handles_give_failed">प्रयोगकर्ता नाम दिन सकिएन</string>
+    <string name="system_status_bluesky_relay">Bluesky रिले</string>
 </resources>

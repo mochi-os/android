@@ -690,4 +690,9 @@
     <string name="networks_recovery_unconfirmed">Die identiteitsgids het hierdie sleutel nie bevestig nie, maar gebruik dit dalk. Hou dit, en maak later nog een as die rekening steeds geen herstelsleutel wys nie.</string>
     <string name="networks_restoring">Nog nie hierheen geskuif nie</string>
     <string name="networks_move_here">Skuif hierheen</string>
+    <string name="handles_give">Ken \'n gebruikersnaam toe</string>
+    <string name="handles_give_confirm">Ken toe</string>
+    <string name="handles_given">Gebruikersnaam toegeken</string>
+    <string name="handles_give_failed">Kon nie die gebruikersnaam toeken nie</string>
+    <string name="system_status_bluesky_relay">Bluesky-relê</string>
 </resources>

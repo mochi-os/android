@@ -137,16 +137,16 @@ private fun uncarded(data: NetworksData): List<NetworkAccount> {
  */
 internal fun communityAccounts(data: NetworksData): List<NetworkAccount> = uncarded(data).filter { it.restoring == null }
 
-/** The restored Bluesky accounts not yet moved here, which no handle's card shows. */
+/** The restored Bluesky and fediverse accounts not yet moved here, which no handle's card shows. */
 internal fun arrivingAccounts(data: NetworksData): List<NetworkAccount> = uncarded(data).filter { it.restoring != null }
 
 /**
- * The user's own handles a restored Bluesky account may be moved here onto:
- * those on its domain with no other Bluesky account on them, that no other
- * restored account would take. The account itself may be the one on its own
- * handle: restored with the address it had, which that handle names. Any
- * other hosted Bluesky account on the handle keeps it, wherever each is
- * listed.
+ * The user's own handles a restored Bluesky or fediverse account may be moved
+ * here onto: those on the domain with no other account of its network on
+ * them, that no other restored account of its network would take. The
+ * account itself may be the one on its own handle: restored with the address
+ * it had, which that handle names. Any other hosted account of its network on
+ * the handle keeps it, wherever each is listed.
  */
 internal fun offeredHandles(
     account: NetworkAccount,
@@ -154,10 +154,10 @@ internal fun offeredHandles(
     handles: List<Handle>,
     domain: String,
 ): List<Handle> {
-    val others = accounts.filter { it.id != account.id }
+    val others = accounts.filter { it.id != account.id && it.type == account.type }
     val awaited = others.mapNotNull { it.restoring?.name }.map(::normaliseHandle)
     return handles
-        .filter { it.kind == "handle" && it.domain == domain && it.name !in awaited && hostedAccount(others, it, "bluesky") == null }
+        .filter { it.kind == "handle" && it.domain == domain && it.name !in awaited && hostedAccount(others, it, account.type) == null }
         .sortedWith(compareBy(NaturalCompare) { it.name })
 }
 

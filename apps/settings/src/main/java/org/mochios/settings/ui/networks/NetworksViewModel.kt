@@ -321,8 +321,9 @@ class NetworksViewModel @Inject constructor(
         }
 
     /**
-     * Move a restored Bluesky account here onto the handle [name] on [domain],
-     * the domain the user was shown: one of the user's own handles, or a free
+     * Move a restored Bluesky or fediverse account here onto the handle
+     * [name] on [domain], the domain the user was shown or chose: one of the
+     * user's own handles, or a free
      * one the server reserves for it. A refusal, as when the account would now
      * go onto another domain, says the server's reason and leaves [onMoved]
      * uncalled.

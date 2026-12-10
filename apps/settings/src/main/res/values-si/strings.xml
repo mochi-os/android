@@ -690,4 +690,9 @@
     <string name="networks_recovery_unconfirmed">අනන්‍යතා නාමාවලිය මෙම යතුර තහවුරු නොකළ නමුත් එය භාවිත කරමින් සිටිය හැක. එය තබාගෙන, ගිණුමේ තවමත් ප්‍රතිසාධන යතුරක් නොපෙන්වයි නම් පසුව තවත් එකක් සාදන්න.</string>
     <string name="networks_restoring">තවම මෙහි ගෙන ආවේ නැත</string>
     <string name="networks_move_here">මෙහි ගෙන එන්න</string>
+    <string name="handles_give">අන්වර්ථ නාමයක් ලබා දෙන්න</string>
+    <string name="handles_give_confirm">ලබා දෙන්න</string>
+    <string name="handles_given">අන්වර්ථ නාමය ලබා දෙන ලදී</string>
+    <string name="handles_give_failed">අන්වර්ථ නාමය ලබා දිය නොහැකි විය</string>
+    <string name="system_status_bluesky_relay">Bluesky රිලේ</string>
 </resources>

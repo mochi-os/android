@@ -716,4 +716,9 @@
     <string name="networks_recovery_unconfirmed">Katalog tożsamości nie potwierdził tego klucza, ale może go używać. Zachowaj go i utwórz później inny, jeśli konto nadal nie pokazuje klucza odzyskiwania.</string>
     <string name="networks_restoring">Jeszcze nie przeniesiono tutaj</string>
     <string name="networks_move_here">Przenieś tutaj</string>
+    <string name="handles_give">Przydziel pseudonim</string>
+    <string name="handles_give_confirm">Przydziel</string>
+    <string name="handles_given">Pseudonim przydzielony</string>
+    <string name="handles_give_failed">Nie udało się przydzielić pseudonimu</string>
+    <string name="system_status_bluesky_relay">Przekaźnik Bluesky</string>
 </resources>

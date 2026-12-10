@@ -198,14 +198,15 @@ class NetworksDialogsTest {
         rule.setContent {
             HandleDialog(
                 initial = "alice",
-                own = emptyList(),
-                domain = "a.example",
+                fixed = "a.example",
+                domains = listOf("a.example"),
+                offered = { emptyList() },
                 busy = false,
                 check = { name, domain ->
                     val free = name == "alicia_y"
                     Result.success(Availability(available = free, reason = if (free) "" else "taken", name = name, domain = domain))
                 },
-                onMove = { moved += it },
+                onMove = { name, _ -> moved += name },
                 onDismiss = {},
             )
         }
@@ -236,16 +237,19 @@ class NetworksDialogsTest {
         rule.setContent {
             HandleDialog(
                 initial = "alice",
-                own = listOf(
-                    Handle(domain = "a.example", name = "alice", kind = "handle"),
-                    Handle(domain = "a.example", name = "alice_x", kind = "handle"),
-                    Handle(domain = "a.example", name = "zoe", kind = "handle"),
-                ),
-                domain = "a.example",
+                fixed = "a.example",
+                domains = listOf("a.example"),
+                offered = {
+                    listOf(
+                        Handle(domain = "a.example", name = "alice", kind = "handle"),
+                        Handle(domain = "a.example", name = "alice_x", kind = "handle"),
+                        Handle(domain = "a.example", name = "zoe", kind = "handle"),
+                    )
+                },
                 busy = busy,
                 // Every name of their own is taken, by them.
                 check = { name, domain -> Result.success(Availability(available = false, reason = "taken", name = name, domain = domain)) },
-                onMove = { moved += it },
+                onMove = { name, _ -> moved += name },
                 onDismiss = { dismissed++ },
             )
         }
@@ -277,6 +281,61 @@ class NetworksDialogsTest {
         move.assertIsNotEnabled()
         back()
         assertEquals(0, dismissed)
+    }
+
+    @Test
+    fun `a restored account the server names no domain for moves onto the domain the user chooses, with their handles there`() {
+        val moved = mutableListOf<Pair<String, String>>()
+        val asked = mutableListOf<String>()
+        rule.setContent {
+            HandleDialog(
+                initial = "alice",
+                fixed = "",
+                domains = listOf("a.example", "b.example"),
+                offered = { domain -> if (domain == "b.example") listOf(Handle(domain = "b.example", name = "zoe", kind = "handle")) else emptyList() },
+                busy = false,
+                check = { name, domain ->
+                    asked += domain
+                    Result.success(Availability(available = true, name = name, domain = domain))
+                },
+                onMove = { name, domain -> moved += name to domain },
+                onDismiss = {},
+            )
+        }
+        // The first the user may reserve on until they choose another, with no
+        // handle of theirs there.
+        rule.waitUntil(5000) { "a.example" in asked }
+        rule.onNode(hasText("zoe") and !hasSetTextAction()).assertDoesNotExist()
+        rule.onNodeWithText("a.example").performClick()
+        rule.onNode(hasText("b.example") and hasClickAction()).performClick()
+        // THE POINT: the handles offered and the move are the chosen domain's.
+        val chip = rule.onNode(hasText("zoe") and hasClickAction() and !hasSetTextAction())
+        chip.performScrollTo().performClick()
+        button(R.string.networks_move_here, R.string.networks_move_here).performClick()
+        assertEquals(listOf("zoe" to "b.example"), moved)
+    }
+
+    @Test
+    fun `a restored account the server names a domain for is shown that domain and offered no other`() {
+        val moved = mutableListOf<Pair<String, String>>()
+        rule.setContent {
+            HandleDialog(
+                initial = "alice",
+                fixed = "own.example",
+                domains = listOf("a.example", "b.example"),
+                offered = { domain -> listOf(Handle(domain = domain, name = "alice", kind = "handle")) },
+                busy = false,
+                check = { name, domain -> Result.success(Availability(available = false, reason = "taken", name = name, domain = domain)) },
+                onMove = { name, domain -> moved += name to domain },
+                onDismiss = {},
+            )
+        }
+        rule.onNode(hasText("@own.example"), useUnmergedTree = true).assertExists()
+        rule.onNodeWithText(text(R.string.networks_domain)).assertDoesNotExist()
+        rule.onNodeWithText("a.example").assertDoesNotExist()
+        // THE POINT: the move names the domain the server named.
+        button(R.string.networks_move_here, R.string.networks_move_here).performClick()
+        assertEquals(listOf("alice" to "own.example"), moved)
     }
 
     @Test

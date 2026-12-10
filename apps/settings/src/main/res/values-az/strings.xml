@@ -690,4 +690,9 @@
     <string name="networks_recovery_unconfirmed">Kimlik kataloqu bu açarı təsdiqləmədi, lakin ondan istifadə edə bilər. Onu saxlayın və hesab hələ də bərpa açarı göstərmirsə, sonra başqasını yaradın.</string>
     <string name="networks_restoring">Hələ bura köçürülməyib</string>
     <string name="networks_move_here">Bura köçür</string>
+    <string name="handles_give">İstifadəçi adı verin</string>
+    <string name="handles_give_confirm">Ver</string>
+    <string name="handles_given">İstifadəçi adı verildi</string>
+    <string name="handles_give_failed">İstifadəçi adı verilə bilmədi</string>
+    <string name="system_status_bluesky_relay">Bluesky relayı</string>
 </resources>

@@ -690,4 +690,9 @@
     <string name="networks_recovery_unconfirmed">ओळख निर्देशिकेने या कीची पुष्टी केली नाही, पण ती कदाचित ती वापरत असेल. ती जपून ठेवा, आणि खात्यात अजूनही कोणतीही रिकव्हरी की दिसत नसल्यास नंतर दुसरी तयार करा.</string>
     <string name="networks_restoring">अद्याप येथे हलवलेले नाही</string>
     <string name="networks_move_here">येथे हलवा</string>
+    <string name="handles_give">वापरकर्तानाव द्या</string>
+    <string name="handles_give_confirm">द्या</string>
+    <string name="handles_given">वापरकर्तानाव दिले</string>
+    <string name="handles_give_failed">वापरकर्तानाव देता आले नाही</string>
+    <string name="system_status_bluesky_relay">Bluesky रिले</string>
 </resources>

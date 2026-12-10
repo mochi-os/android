@@ -690,4 +690,9 @@
     <string name="networks_recovery_unconfirmed">Identitetskatalogen bekräftade inte den här nyckeln, men kanske använder den. Behåll den och skapa en ny senare om kontot fortfarande inte visar någon återställningsnyckel.</string>
     <string name="networks_restoring">Inte flyttat hit ännu</string>
     <string name="networks_move_here">Flytta hit</string>
+    <string name="handles_give">Tilldela ett alias</string>
+    <string name="handles_give_confirm">Tilldela</string>
+    <string name="handles_given">Aliaset har tilldelats</string>
+    <string name="handles_give_failed">Det gick inte att tilldela aliaset</string>
+    <string name="system_status_bluesky_relay">Bluesky-relä</string>
 </resources>

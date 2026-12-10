@@ -690,4 +690,9 @@
     <string name="networks_recovery_unconfirmed">Директориумот на идентитети не го потврди овој клуч, но можеби го користи. Зачувајте го и подоцна создајте друг ако профилот сè уште не прикажува клуч за обновување.</string>
     <string name="networks_restoring">Сè уште не е преместено овде</string>
     <string name="networks_move_here">Премести овде</string>
+    <string name="handles_give">Додели корисничко име</string>
+    <string name="handles_give_confirm">Додели</string>
+    <string name="handles_given">Корисничкото име е доделено</string>
+    <string name="handles_give_failed">Корисничкото име не можеше да се додели</string>
+    <string name="system_status_bluesky_relay">Реле на Bluesky</string>
 </resources>

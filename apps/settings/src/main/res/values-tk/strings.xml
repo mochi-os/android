@@ -690,4 +690,9 @@
     <string name="networks_recovery_unconfirmed">Şahsyýet katalogy bu açary tassyklamady, ýöne ony ulanýan bolmagy mümkin. Ony saklaň we hasapda henizem dikeldiş açary görkezilmese, soňra başgasyny dörediň.</string>
     <string name="networks_restoring">Entek şu ýere geçirilmedi</string>
     <string name="networks_move_here">Şu ýere geçir</string>
+    <string name="handles_give">Lakam bermek</string>
+    <string name="handles_give_confirm">Ber</string>
+    <string name="handles_given">Lakam berildi</string>
+    <string name="handles_give_failed">Lakamy berip bolmady</string>
+    <string name="system_status_bluesky_relay">Bluesky geçirijisi</string>
 </resources>

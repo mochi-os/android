@@ -693,4 +693,9 @@
     <string name="networks_recovery_unconfirmed">La directory delle identità non ha confermato questa chiave, ma potrebbe usarla. Conservala e creane un\'altra più tardi se l\'account continua a non mostrare alcuna chiave di recupero.</string>
     <string name="networks_restoring">Non ancora trasferito qui</string>
     <string name="networks_move_here">Trasferisci qui</string>
+    <string name="handles_give">Assegna un nome utente</string>
+    <string name="handles_give_confirm">Assegna</string>
+    <string name="handles_given">Nome utente assegnato</string>
+    <string name="handles_give_failed">Impossibile assegnare il nome utente</string>
+    <string name="system_status_bluesky_relay">Servizio di inoltro di Bluesky</string>
 </resources>

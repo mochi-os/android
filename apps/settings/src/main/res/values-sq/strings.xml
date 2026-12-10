@@ -690,4 +690,9 @@
     <string name="networks_recovery_unconfirmed">Drejtoria e identiteteve nuk e konfirmoi këtë çelës, por mund ta jetë duke e përdorur. Ruajeni dhe krijoni një tjetër më vonë nëse llogaria ende nuk shfaq asnjë çelës rikuperimi.</string>
     <string name="networks_restoring">Ende nuk është zhvendosur këtu</string>
     <string name="networks_move_here">Zhvendos këtu</string>
+    <string name="handles_give">Cakto një pseudonim</string>
+    <string name="handles_give_confirm">Cakto</string>
+    <string name="handles_given">Pseudonimi u caktua</string>
+    <string name="handles_give_failed">Pseudonimi nuk mund të caktohej</string>
+    <string name="system_status_bluesky_relay">Releja e Bluesky</string>
 </resources>

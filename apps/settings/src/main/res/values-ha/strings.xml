@@ -690,4 +690,9 @@
     <string name="networks_recovery_unconfirmed">Kundin bayanan shaida bai tabbatar da wannan maɓalli ba, amma yana iya yin amfani da shi. Ajiye shi, kuma ka ƙirƙiri wani daga baya idan asusun har yanzu bai nuna maɓallin dawowa ba.</string>
     <string name="networks_restoring">Ba a matsar da shi nan ba tukuna</string>
     <string name="networks_move_here">Matsar da shi nan</string>
+    <string name="handles_give">Ba da sunan mai amfani</string>
+    <string name="handles_give_confirm">Ba da</string>
+    <string name="handles_given">An ba da sunan mai amfani</string>
+    <string name="handles_give_failed">Ba a iya ba da sunan mai amfani ba</string>
+    <string name="system_status_bluesky_relay">Mai watsawa na Bluesky</string>
 </resources>

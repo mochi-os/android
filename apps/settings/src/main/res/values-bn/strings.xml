@@ -690,4 +690,9 @@
     <string name="networks_recovery_unconfirmed">পরিচয় ডিরেক্টরি এই কী নিশ্চিত করেনি, তবে হয়তো এটি ব্যবহার করছে। এটি রেখে দিন, এবং অ্যাকাউন্টে এখনও কোনো রিকভারি কী না দেখালে পরে আরেকটি তৈরি করুন।</string>
     <string name="networks_restoring">এখনও এখানে সরানো হয়নি</string>
     <string name="networks_move_here">এখানে সরান</string>
+    <string name="handles_give">একটি হ্যান্ডেল দিন</string>
+    <string name="handles_give_confirm">দিন</string>
+    <string name="handles_given">হ্যান্ডেল দেওয়া হয়েছে</string>
+    <string name="handles_give_failed">হ্যান্ডেল দেওয়া যায়নি</string>
+    <string name="system_status_bluesky_relay">Bluesky রিলে</string>
 </resources>

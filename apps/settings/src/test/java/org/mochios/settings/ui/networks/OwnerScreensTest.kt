@@ -18,6 +18,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -99,7 +100,7 @@ class OwnerScreensTest {
                 state = "working",
                 certificates = Certificates(issued = 3, limit = 50),
                 budget = Budget(hour = Usage(1, 150), day = Usage(20, 900)),
-                relay = RelayStanding(status = "active", accounts = 2, limit = 10),
+                relay = RelayStanding(host = "a.example", status = "active", accounts = 2, limit = 10),
             ),
             "xmpp" to NetworkState(state = "disabled", rooms = listOf(RoomService(host = "rooms.x.example", state = "unavailable"))),
         ),
@@ -116,10 +117,43 @@ class OwnerScreensTest {
                 text(R.string.system_status_working),
                 text(R.string.system_status_certificates, "3", "50"),
                 text(R.string.system_status_budget, "1", "150", "20", "900"),
-                text(R.string.system_status_relay_active) + ", " + text(R.string.system_status_relay_accounts, "2", "10"),
             ).joinToString(" · "),
         ).assertExists()
+        // The one host an older server sends as relay, under its own title.
+        rule.onNodeWithText(text(R.string.system_status_bluesky_relay)).assertExists()
+        rule.onNodeWithText("a.example").assertExists()
+        rule.onNodeWithText(text(R.string.system_status_relay_active) + ", " + text(R.string.system_status_relay_accounts, "2", "10")).assertExists()
         rule.onNodeWithText(text(R.string.system_status_rooms_unreachable)).assertExists()
+    }
+
+    @Test
+    fun `each host's standing with the relay is shown by host, from a server that sends them all`() {
+        val bluesky = NetworkState(
+            state = "working",
+            relays = listOf(
+                RelayStanding(host = "b.example", status = "idle"),
+                RelayStanding(host = "a.example", status = "active", accounts = 3, limit = 100),
+            ),
+        )
+        rule.setContent {
+            OtherNetworksSections(networks = SystemNetworks(development = true, networks = mapOf("bluesky" to bluesky)), replacing = null, onReplace = {})
+        }
+        // THE POINT: every host, each with its own standing, by host.
+        val a = rule.onNodeWithText("a.example").getBoundsInRoot().top
+        val b = rule.onNodeWithText("b.example").getBoundsInRoot().top
+        assertTrue("a.example at $a, b.example at $b", a < b)
+        rule.onNodeWithText(text(R.string.system_status_relay_active) + ", " + text(R.string.system_status_relay_accounts, "3", "100")).assertExists()
+        rule.onNodeWithText(text(R.string.system_status_relay_idle)).assertExists()
+    }
+
+    @Test
+    fun `no relay standing shows while Bluesky is off`() {
+        val bluesky = NetworkState(state = "disabled", relays = listOf(RelayStanding(host = "a.example", status = "active")))
+        rule.setContent {
+            OtherNetworksSections(networks = SystemNetworks(development = true, networks = mapOf("bluesky" to bluesky)), replacing = null, onReplace = {})
+        }
+        rule.onNodeWithText(text(R.string.system_status_bluesky_relay)).assertDoesNotExist()
+        rule.onNodeWithText("a.example").assertDoesNotExist()
     }
 
     @Test

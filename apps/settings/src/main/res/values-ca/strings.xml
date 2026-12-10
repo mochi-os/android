@@ -693,4 +693,9 @@
     <string name="networks_recovery_unconfirmed">El directori d\'identitats no ha confirmat aquesta clau, però potser l\'està fent servir. Conserveu-la i creeu-ne una altra més endavant si el compte encara no mostra cap clau de recuperació.</string>
     <string name="networks_restoring">Encara no s\'ha traslladat aquí</string>
     <string name="networks_move_here">Trasllada aquí</string>
+    <string name="handles_give">Assigna un identificador</string>
+    <string name="handles_give_confirm">Assigna</string>
+    <string name="handles_given">Identificador assignat</string>
+    <string name="handles_give_failed">No s\'ha pogut assignar l\'identificador</string>
+    <string name="system_status_bluesky_relay">Repetidor de Bluesky</string>
 </resources>

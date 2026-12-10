@@ -33,6 +33,7 @@ import org.mochios.settings.R
 import org.mochios.settings.api.AccountApi
 import org.mochios.settings.api.Handle
 import org.mochios.settings.api.NetworkAccount
+import org.mochios.settings.api.NetworkRestoring
 import org.mochios.settings.api.NetworksApi
 import org.mochios.settings.ui.login.SettingsStepUpClient
 import org.mochios.settings.ui.login.prove
@@ -337,6 +338,32 @@ class NetworksViewModelTest {
         assertEquals(context.getString(R.string.networks_move_failed), move("zoe"))
         // Refused, the dialog stays open.
         assertEquals(1, closed)
+        collecting.cancel()
+    }
+
+    @Test
+    fun `a restored account moves onto the domain the server names, or where it names none the one the user chose`() {
+        val model = model()
+        until { model.uiState.value.data != null }
+        val said = CopyOnWriteArrayList<String>()
+        val collecting = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.Main).launchCollect(model, said)
+        fun move(account: NetworkAccount, domain: String) {
+            val before = said.size
+            model.handle(account, "alice", domain) {}
+            until { said.size > before && model.uiState.value.busy.isEmpty() }
+        }
+        // A Bluesky account the server names its own domain for.
+        move(NetworkAccount(id = "b1", type = "bluesky", hosted = true, restoring = NetworkRestoring(name = "alice", domain = "own.example")), "own.example")
+        // A fediverse account it names none for, on the domain the user chose.
+        move(NetworkAccount(id = "f1", type = "fediverse", hosted = true, restoring = NetworkRestoring(name = "alice")), "b.example")
+        // THE POINT: each move names its domain.
+        assertEquals(
+            listOf(
+                mapOf("id" to "b1", "handle" to "alice", "domain" to "own.example"),
+                mapOf("id" to "f1", "handle" to "alice", "domain" to "b.example"),
+            ),
+            sent("settings/-/user/networks/account/update"),
+        )
         collecting.cancel()
     }
 

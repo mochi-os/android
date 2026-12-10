@@ -690,4 +690,9 @@
     <string name="networks_recovery_unconfirmed">Identiteedikataloog ei kinnitanud seda võtit, kuid võib seda kasutada. Hoidke see alles ja looge hiljem uus, kui konto ei näita ikka veel taastevõtit.</string>
     <string name="networks_restoring">Pole veel siia toodud</string>
     <string name="networks_move_here">Too siia</string>
+    <string name="handles_give">Määra kasutajanimi</string>
+    <string name="handles_give_confirm">Määra</string>
+    <string name="handles_given">Kasutajanimi määratud</string>
+    <string name="handles_give_failed">Kasutajanime määramine ebaõnnestus</string>
+    <string name="system_status_bluesky_relay">Bluesky relee</string>
 </resources>

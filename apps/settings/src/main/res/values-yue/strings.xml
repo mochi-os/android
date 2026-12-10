@@ -576,6 +576,10 @@
     <string name="handles_taken_down_done">帳戶已經下架</string>
     <string name="handles_restored">帳戶已經恢復</string>
     <string name="handles_release_message">「%1$s」同埋佢下面嘅名稱會被釋出，任何人都可以攞嚟用。持有人喺呢啲名稱上嘅帳戶、嗰啲帳戶發佈過嘅所有內容同埋追蹤者都會被移除。</string>
+    <string name="handles_give">指派帳號代碼</string>
+    <string name="handles_give_confirm">指派</string>
+    <string name="handles_given">已經指派帳號代碼</string>
+    <string name="handles_give_failed">指派唔到帳號代碼</string>
     <string name="system_status_other_networks">其他網絡</string>
     <string name="system_status_working">運作正常</string>
     <string name="system_status_disabled">已停用</string>
@@ -592,6 +596,7 @@
     <string name="system_status_relay_banned">中繼已經封鎖咗呢個伺服器</string>
     <string name="system_status_relay_unknown_host">中繼唔認識呢個伺服器</string>
     <string name="system_status_relay_unknown">中繼狀態唔明</string>
+    <string name="system_status_bluesky_relay">Bluesky 中繼</string>
     <string name="system_status_xmpp_rooms">XMPP 聊天室</string>
     <string name="system_status_rooms_unreachable">用唔到 · 佢個名冇指向呢個伺服器</string>
     <string name="system_status_matrix_keys">Matrix 伺服器金鑰</string>

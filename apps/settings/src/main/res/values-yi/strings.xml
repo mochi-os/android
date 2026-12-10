@@ -690,4 +690,9 @@
     <string name="networks_recovery_unconfirmed">דער אידענטיטעט־פֿאַרצייכעניש האָט נישט באַשטעטיקט דעם שליסל, אָבער ער ניצט אים אפֿשר. היט אים אָפּ, און שאַף שפּעטער אַן אַנדערן אויב דער חשבון ווײַזט נאָך אַלץ נישט קיין צוריקשטעל־שליסל.</string>
     <string name="networks_restoring">נאָך נישט אַריבערגעפֿירט אַהער</string>
     <string name="networks_move_here">אַריבערפֿירן אַהער</string>
+    <string name="handles_give">געבן אַ צונאָמען</string>
+    <string name="handles_give_confirm">געבן</string>
+    <string name="handles_given">צונאָמען געגעבן</string>
+    <string name="handles_give_failed">האָט נישט געקאָנט געבן דעם צונאָמען</string>
+    <string name="system_status_bluesky_relay">Bluesky רעלע</string>
 </resources>

@@ -690,4 +690,9 @@
     <string name="networks_recovery_unconfirmed">ഐഡന്റിറ്റി ഡയറക്ടറി ഈ കീ സ്ഥിരീകരിച്ചില്ല, പക്ഷേ അത് ഉപയോഗിക്കുന്നുണ്ടാകാം. ഇത് സൂക്ഷിച്ചുവയ്ക്കുക, അക്കൗണ്ട് ഇപ്പോഴും വീണ്ടെടുക്കൽ കീ ഒന്നും കാണിക്കുന്നില്ലെങ്കിൽ പിന്നീട് മറ്റൊന്ന് സൃഷ്ടിക്കുക.</string>
     <string name="networks_restoring">ഇതുവരെ ഇവിടേക്ക് മാറ്റിയിട്ടില്ല</string>
     <string name="networks_move_here">ഇവിടേക്ക് മാറ്റുക</string>
+    <string name="handles_give">ഉപയോക്തൃനാമം നൽകുക</string>
+    <string name="handles_give_confirm">നൽകുക</string>
+    <string name="handles_given">ഉപയോക്തൃനാമം നൽകി</string>
+    <string name="handles_give_failed">ഉപയോക്തൃനാമം നൽകാൻ കഴിഞ്ഞില്ല</string>
+    <string name="system_status_bluesky_relay">Bluesky റിലേ</string>
 </resources>

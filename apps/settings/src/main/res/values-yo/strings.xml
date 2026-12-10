@@ -678,4 +678,9 @@
     <string name="networks_recovery_unconfirmed">Àkọsílẹ̀ ìdánimọ̀ kò fìdí kọ́kọ́rọ́ yìí múlẹ̀, ṣùgbọ́n ó lè máa lò ó. Pa á mọ́, kí o sì ṣẹ̀dá òmíràn lẹ́yìn náà bí àkọọ́lẹ̀ náà kò bá tíì fi kọ́kọ́rọ́ ìmúpadàbọ̀sípò kankan hàn.</string>
     <string name="networks_restoring">A kò tíì gbé e wá síbí</string>
     <string name="networks_move_here">Gbé wá síbí</string>
+    <string name="handles_give">Fi ìnagijẹ fúnni</string>
+    <string name="handles_give_confirm">Fi fúnni</string>
+    <string name="handles_given">A ti fi ìnagijẹ fúnni</string>
+    <string name="handles_give_failed">Kò lè fi ìnagijẹ náà fúnni</string>
+    <string name="system_status_bluesky_relay">Àfisẹ́ Bluesky</string>
 </resources>

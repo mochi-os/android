@@ -689,4 +689,9 @@
     <string name="networks_recovery_unconfirmed">Феҳристи шахсиятҳо ин калидро тасдиқ накард, аммо шояд онро истифода барад. Онро нигоҳ доред ва агар ҳисоб ҳоло ҳам ягон калиди барқарорсозӣ нишон надиҳад, баъдтар дигареро эҷод кунед.</string>
     <string name="networks_restoring">Ҳанӯз ба ин ҷо интиқол дода нашудааст</string>
     <string name="networks_move_here">Ба ин ҷо интиқол диҳед</string>
+    <string name="handles_give">Додани тахаллус</string>
+    <string name="handles_give_confirm">Додан</string>
+    <string name="handles_given">Тахаллус дода шуд</string>
+    <string name="handles_give_failed">Тахаллусро дода натавонист</string>
+    <string name="system_status_bluesky_relay">Релеи Bluesky</string>
 </resources>

@@ -690,4 +690,9 @@
     <string name="networks_recovery_unconfirmed">ಗುರುತಿನ ಡೈರೆಕ್ಟರಿ ಈ ಕೀಯನ್ನು ದೃಢೀಕರಿಸಲಿಲ್ಲ, ಆದರೆ ಅದನ್ನು ಬಳಸುತ್ತಿರಬಹುದು. ಅದನ್ನು ಇಟ್ಟುಕೊಳ್ಳಿ, ಮತ್ತು ಖಾತೆಯು ಇನ್ನೂ ಯಾವುದೇ ರಿಕವರಿ ಕೀ ತೋರಿಸದಿದ್ದರೆ ನಂತರ ಇನ್ನೊಂದನ್ನು ರಚಿಸಿ.</string>
     <string name="networks_restoring">ಇನ್ನೂ ಇಲ್ಲಿಗೆ ಸರಿಸಲಾಗಿಲ್ಲ</string>
     <string name="networks_move_here">ಇಲ್ಲಿಗೆ ಸರಿಸಿ</string>
+    <string name="handles_give">ಬಳಕೆದಾರಹೆಸರನ್ನು ನೀಡಿ</string>
+    <string name="handles_give_confirm">ನೀಡಿ</string>
+    <string name="handles_given">ಬಳಕೆದಾರಹೆಸರನ್ನು ನೀಡಲಾಗಿದೆ</string>
+    <string name="handles_give_failed">ಬಳಕೆದಾರಹೆಸರನ್ನು ನೀಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ</string>
+    <string name="system_status_bluesky_relay">Bluesky ರಿಲೇ</string>
 </resources>

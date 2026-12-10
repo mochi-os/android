@@ -108,4 +108,5 @@
     <string name="notifications_rss_existing">Toevoegen aan bestaande abonnementen</string>
     <string name="notifications_rss_default">Standaard meldingen versturen</string>
     <string name="notifications_rss_delete_message">Hiermee wordt deze feed definitief verwijderd. RSS-lezers die hem gebruiken, hebben geen toegang meer tot je meldingen.</string>
+    <string name="handles_give_failed">Kon de gebruikersnaam niet toekennen</string>
 </resources>

@@ -690,4 +690,9 @@
     <string name="networks_recovery_unconfirmed">Das Identitätsverzeichnis hat diesen Schlüssel nicht bestätigt, verwendet ihn aber möglicherweise. Bewahren Sie ihn auf und erstellen Sie später einen neuen, wenn das Konto weiterhin keinen Wiederherstellungsschlüssel anzeigt.</string>
     <string name="networks_restoring">Noch nicht hierher umgezogen</string>
     <string name="networks_move_here">Hierher umziehen</string>
+    <string name="handles_give">Handle zuweisen</string>
+    <string name="handles_give_confirm">Zuweisen</string>
+    <string name="handles_given">Handle zugewiesen</string>
+    <string name="handles_give_failed">Handle konnte nicht zugewiesen werden</string>
+    <string name="system_status_bluesky_relay">Bluesky-Relais</string>
 </resources>

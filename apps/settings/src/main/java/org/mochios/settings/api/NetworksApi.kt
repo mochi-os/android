@@ -59,13 +59,14 @@ data class NetworkAccount(
     val labelers: List<String> = emptyList(),
     // A hosted fediverse or Bluesky account's home feed.
     val home: String = "",
-    // A restored Bluesky account, until it is moved here.
+    // A restored Bluesky or fediverse account, until it is moved here.
     val restoring: NetworkRestoring? = null,
 )
 
 /**
- * A restored Bluesky account not yet moved here: the handle it would take, on
- * this server's domain. It moves when the user names its handle.
+ * A restored Bluesky or fediverse account not yet moved here: the handle it
+ * would take and the domain it moves onto, or empty where the user chooses
+ * one. It moves when the user names its handle.
  */
 data class NetworkRestoring(
     val name: String = "",
@@ -193,7 +194,7 @@ data class Certificates(val issued: Int = 0, val limit: Int = 0)
 
 data class Budget(val hour: Usage = Usage(), val day: Usage = Usage())
 
-/** The server's standing with the Bluesky relay. */
+/** A host's standing with the Bluesky relay. */
 data class RelayStanding(
     val host: String = "",
     val status: String = "",
@@ -212,6 +213,12 @@ data class NetworkState(
     val reason: String = "",
     val certificates: Certificates? = null,
     val budget: Budget? = null,
+    /**
+     * The standing with the relay of each host with Bluesky accounts; null
+     * from an older server, which sends [relay] alone. [relay] is the one
+     * entry where there is exactly one.
+     */
+    val relays: List<RelayStanding>? = null,
     val relay: RelayStanding? = null,
     val keys: List<ServerKey> = emptyList(),
     val rooms: List<RoomService> = emptyList(),
@@ -458,6 +465,15 @@ interface NetworksApi {
         @Field("domain") domain: String,
         @Field("token") token: String,
         @Tag pinned: Pinned,
+    ): Response<Unit>
+
+    /** Give a handle to the user [username] names, as if they had reserved it. */
+    @FormUrlEncoded
+    @POST("settings/-/system/handles/give")
+    suspend fun give(
+        @Field("username") username: String,
+        @Field("name") name: String,
+        @Field("domain") domain: String,
     ): Response<Unit>
 
     @FormUrlEncoded

@@ -678,4 +678,9 @@
     <string name="networks_recovery_unconfirmed">Direktori identitas tidak mengonfirmasi kunci ini, tetapi mungkin sedang menggunakannya. Simpan kunci ini, dan buat yang lain nanti jika akun masih tidak menampilkan kunci pemulihan.</string>
     <string name="networks_restoring">Belum dipindahkan ke sini</string>
     <string name="networks_move_here">Pindahkan ke sini</string>
+    <string name="handles_give">Berikan nama pengguna</string>
+    <string name="handles_give_confirm">Berikan</string>
+    <string name="handles_given">Nama pengguna diberikan</string>
+    <string name="handles_give_failed">Tidak dapat memberikan nama pengguna</string>
+    <string name="system_status_bluesky_relay">Relai Bluesky</string>
 </resources>

@@ -239,24 +239,26 @@ class NetworksArrivalTest {
     }
 
     @Test
-    fun `an account a server lists with no domain for its move is offered no other domain's handle`() {
-        // The server names the domain a move goes to, or none only when it
-        // has no domain of its own; a domain the user may reserve on is not
-        // where the move would go.
-        networks = """["bluesky"]"""
+    fun `an account a server lists with no domain for its move moves onto the domain the user may reserve on`() {
+        // The server names no domain for a fediverse account's move: the
+        // user's own domain to reserve on is the one it moves onto, and their
+        // handle there is offered.
+        networks = """["fediverse"]"""
         listed = """"domains": ["a.example"],
-            "handles": {"limit": 1, "counted": 1, "handles": [{"domain": "a.example", "name": "zoe", "kind": "handle", "addresses": {"bluesky": "zoe.a.example"}}]},
-            "accounts": [{"id": "b1", "type": "bluesky", "hosted": true, "identifier": "alice.old.example", "recovery": true,
-                "restoring": {"name": "alice"}}],"""
+            "handles": {"limit": 1, "counted": 1, "handles": [{"domain": "a.example", "name": "zoe", "kind": "handle", "addresses": {"fediverse": "@zoe@a.example"}}]},
+            "accounts": [{"id": "f1", "type": "fediverse", "hosted": true, "identifier": "@alice@old.example",
+                "restoring": {"name": "alice", "domain": ""}}],"""
         open(null)
-        rule.onNodeWithContentDescription(context.getString(R.string.networks_account_actions)).performClick()
+        val actions = context.getString(R.string.networks_account_actions)
+        rule.onNode(hasScrollToNodeAction()).performScrollToNode(hasContentDescription(actions))
+        rule.onNodeWithContentDescription(actions).performClick()
         rule.onNodeWithText(context.getString(R.string.networks_move_here)).performScrollTo().performClick()
-        rule.onNode(isDialog()).assertExists()
-        // THE POINT: neither the other domain's handle nor the domain itself.
-        rule.onNode(hasText("zoe") and hasAnyAncestor(isDialog())).assertDoesNotExist()
-        rule.onNode(hasText("@a.example") and hasAnyAncestor(isDialog()), useUnmergedTree = true).assertDoesNotExist()
-        rule.onNodeWithText(context.getString(org.mochios.android.R.string.common_cancel)).performClick()
-        rule.onNode(isDialog()).assertDoesNotExist()
+        rule.onNode(hasText("@a.example") and hasAnyAncestor(isDialog()), useUnmergedTree = true).assertExists()
+        rule.onNode(hasText("zoe") and hasAnyAncestor(isDialog()) and !hasSetTextAction()).performScrollTo().performClick()
+        rule.onNode(hasText(context.getString(R.string.networks_move_here)) and hasClickAction() and hasAnyAncestor(isDialog())).performClick()
+        rule.waitUntil(5000) { updates.isNotEmpty() && rule.onAllNodes(isDialog()).fetchSemanticsNodes().isEmpty() }
+        // THE POINT: the move names the domain it goes onto.
+        assertEquals(listOf("id=f1&handle=zoe&domain=a.example"), updates.toList())
     }
 
     /** Opens Move here on the restored account, has the server refuse it and then list [after], and waits for the list. */

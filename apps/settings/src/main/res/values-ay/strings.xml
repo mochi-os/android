@@ -689,4 +689,9 @@
     <string name="networks_recovery_unconfirmed">Identidad directoriox janiw aka llave chiqanchkiti, ukampis apnaqaskaspawa. Imxam, ukat cuentax janiw qhispiyaña llave uñacht\'aykaniti ukhaxa, qhipat yaqha luram.</string>
     <string name="networks_restoring">Janïr akar apatäkiti</string>
     <string name="networks_move_here">Akar apanim</string>
+    <string name="handles_give">Mä apnaqiri suti churaña</string>
+    <string name="handles_give_confirm">Churaña</string>
+    <string name="handles_given">Apnaqiri sutix churatawa</string>
+    <string name="handles_give_failed">Janiw apnaqiri suti churañ atkiti</string>
+    <string name="system_status_bluesky_relay">Bluesky relayapa</string>
 </resources>

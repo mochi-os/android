@@ -690,4 +690,9 @@
     <string name="networks_recovery_unconfirmed">د هویتونو لارښود دا کیلي تایید نه کړه، خو کېدای شي چې کاروي یې. ویې ساتئ، او که حساب لا هم د بیا رغونې هېڅ کیلي نه ښيي، وروسته بله جوړه کړئ.</string>
     <string name="networks_restoring">لا دلته نه دی لېږدول شوی</string>
     <string name="networks_move_here">دلته ولېږدوئ</string>
+    <string name="handles_give">مستعار نوم ورکړئ</string>
+    <string name="handles_give_confirm">ورکړئ</string>
+    <string name="handles_given">مستعار نوم ورکړل شو</string>
+    <string name="handles_give_failed">مستعار نوم ورنکړل شو</string>
+    <string name="system_status_bluesky_relay">د Bluesky لېږدوونکی</string>
 </resources>

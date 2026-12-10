@@ -690,4 +690,9 @@
     <string name="networks_recovery_unconfirmed">Hindi kinumpirma ng direktoryo ng pagkakakilanlan ang key na ito, pero maaaring ginagamit nito ito. Itago ito, at gumawa ng isa pa mamaya kung wala pa ring ipinapakitang key sa pagbawi ang account.</string>
     <string name="networks_restoring">Hindi pa nailipat dito</string>
     <string name="networks_move_here">Ilipat dito</string>
+    <string name="handles_give">Magbigay ng palayaw</string>
+    <string name="handles_give_confirm">Ibigay</string>
+    <string name="handles_given">Naibigay ang palayaw</string>
+    <string name="handles_give_failed">Hindi naibigay ang palayaw</string>
+    <string name="system_status_bluesky_relay">Relay ng Bluesky</string>
 </resources>

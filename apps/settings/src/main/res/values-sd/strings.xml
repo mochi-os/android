@@ -690,4 +690,9 @@
     <string name="networks_recovery_unconfirmed">سڃاڻپ ڊائريڪٽري هن ڪنجي جي تصديق نه ڪئي، پر ٿي سگهي ٿو ته ان کي استعمال ڪري رهي هجي. ان کي سنڀالي رکو، ۽ جيڪڏهن کاتي ۾ اڃا به ڪا بحالي ڪنجي نظر نه اچي ته پوءِ ٻي ٺاهيو.</string>
     <string name="networks_restoring">اڃا هتي منتقل نه ٿيو آهي</string>
     <string name="networks_move_here">هتي منتقل ڪريو</string>
+    <string name="handles_give">هينڊل ڏيو</string>
+    <string name="handles_give_confirm">ڏيو</string>
+    <string name="handles_given">هينڊل ڏنو ويو</string>
+    <string name="handles_give_failed">هينڊل ڏئي نه سگهيا</string>
+    <string name="system_status_bluesky_relay">Bluesky ريلي</string>
 </resources>

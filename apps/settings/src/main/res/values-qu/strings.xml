@@ -689,4 +689,9 @@
     <string name="networks_recovery_unconfirmed">Identidad directorioqa manam kay claveta takyachirqanchu, ichaqa llamk\'achichkanmanmi. Waqaychay, hinaspa cuenta manaraq kutichinapaq clave rikuchiptinqa, qhipaman huktawan ruway.</string>
     <string name="networks_restoring">Manaraq kayman astasqachu</string>
     <string name="networks_move_here">Kayman astay</string>
+    <string name="handles_give">Huk identificadorta quy</string>
+    <string name="handles_give_confirm">Quy</string>
+    <string name="handles_given">Identificador qusqa</string>
+    <string name="handles_give_failed">Identificadorta mana quyta atikurqanchu</string>
+    <string name="system_status_bluesky_relay">Bluesky relaynin</string>
 </resources>

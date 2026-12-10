@@ -677,4 +677,9 @@
     <string name="networks_recovery_unconfirmed">အထောက်အထား လမ်းညွှန်က ဤသော့ကို အတည်မပြုခဲ့သော်လည်း အသုံးပြုနေနိုင်ပါသည်။ ၎င်းကို သိမ်းထားပြီး အကောင့်တွင် ပြန်လည်ရယူရေးသော့ မပြသေးပါက နောက်မှ နောက်တစ်ခု ပြုလုပ်ပါ။</string>
     <string name="networks_restoring">ဤနေရာသို့ မရွှေ့ရသေးပါ</string>
     <string name="networks_move_here">ဤနေရာသို့ ရွှေ့ရန်</string>
+    <string name="handles_give">သုံးစွဲသူအမည် ပေးမည်</string>
+    <string name="handles_give_confirm">ပေးမည်</string>
+    <string name="handles_given">သုံးစွဲသူအမည် ပေးပြီး</string>
+    <string name="handles_give_failed">သုံးစွဲသူအမည်ကို ပေး၍ မရပါ</string>
+    <string name="system_status_bluesky_relay">Bluesky ထပ်ဆင့်ပို့ဆာဗာ</string>
 </resources>

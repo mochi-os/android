@@ -198,22 +198,32 @@ internal fun AddNameDialog(
 }
 
 /**
- * Moving a restored Bluesky account here, from [initial], the handle it would
- * take, onto one of [own], the user's handles it may be given, at once, or a
- * free one, reserved for it once confirmed.
+ * Moving a restored Bluesky or fediverse account here, from [initial], the
+ * handle it would take, onto one of the user's handles [offered] gives for
+ * the domain, at once, or a free one, reserved for it once confirmed. The
+ * domain is [fixed] where the server names one, shown and not chosen, else
+ * the one of [domains] the user chooses.
  */
 @Composable
 internal fun HandleDialog(
     initial: String,
-    own: List<Handle>,
-    domain: String,
+    fixed: String,
+    domains: List<String>,
+    offered: (String) -> List<Handle>,
     busy: Boolean,
     check: suspend (String, String) -> Result<Availability>,
-    onMove: (name: String) -> Unit,
+    onMove: (name: String, domain: String) -> Unit,
     onDismiss: () -> Unit,
 ) {
     var name by remember { mutableStateOf(initial) }
     var confirming by remember { mutableStateOf(false) }
+    var picked by remember(domains) { mutableStateOf(domains.firstOrNull().orEmpty()) }
+    var picking by remember { mutableStateOf(false) }
+    // A refused move may name a domain where the dialog opened on none: the
+    // one named wins over the one picked.
+    val domain = fixed.ifEmpty { if (picked in domains) picked else domains.firstOrNull().orEmpty() }
+    val choosing = fixed.isEmpty() && domains.size > 1
+    val own = offered(domain)
     val typed = normaliseHandle(name)
     val mine = own.any { it.name == typed }
     // One of their own needs no check: it is taken, by them.
@@ -230,8 +240,8 @@ internal fun HandleDialog(
                     value = name,
                     onValueChange = { name = it.trim().lowercase() },
                     label = { Text(stringResource(R.string.networks_handle)) },
-                    // Where the account moves onto.
-                    suffix = if (domain.isNotEmpty()) {
+                    // Where the account moves onto, where there is no choice.
+                    suffix = if (domain.isNotEmpty() && !choosing) {
                         { Text("@$domain") }
                     } else {
                         null
@@ -243,6 +253,26 @@ internal fun HandleDialog(
                     ),
                     modifier = Modifier.fillMaxWidth(),
                 )
+                if (choosing) {
+                    MochiDropdownField(
+                        value = domain,
+                        expanded = picking,
+                        onExpandedChange = { picking = it },
+                        label = stringResource(R.string.networks_domain),
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        for (option in domains) {
+                            MochiDropdownMenuItem(
+                                text = { Text(option) },
+                                onClick = {
+                                    picking = false
+                                    picked = option
+                                },
+                                selected = option == domain,
+                            )
+                        }
+                    }
+                }
                 if (own.isNotEmpty()) {
                     FilterChipRow(
                         options = own.map { it.name to it.name },
@@ -260,8 +290,8 @@ internal fun HandleDialog(
             }
         },
         confirmText = stringResource(R.string.networks_move_here),
-        onConfirm = { if (mine) onMove(typed) else confirming = true },
-        confirmEnabled = mine || (result.free() && !checking),
+        onConfirm = { if (mine) onMove(typed, domain) else confirming = true },
+        confirmEnabled = domain.isNotEmpty() && (mine || (result.free() && !checking)),
         confirmLoading = busy,
         dismissText = stringResource(MochiR.string.common_cancel),
         dismissEnabled = !busy,
@@ -273,7 +303,7 @@ internal fun HandleDialog(
             domain = domain,
             onReserve = {
                 confirming = false
-                onMove(typed)
+                onMove(typed, domain)
             },
             onDismiss = { confirming = false },
         )

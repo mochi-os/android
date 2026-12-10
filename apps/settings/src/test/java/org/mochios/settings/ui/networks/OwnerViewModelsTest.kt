@@ -6,6 +6,7 @@
 package org.mochios.settings.ui.networks
 
 import android.os.Looper
+import kotlinx.coroutines.launch
 import okhttp3.OkHttpClient
 import okhttp3.mockwebserver.Dispatcher
 import okhttp3.mockwebserver.MockResponse
@@ -20,6 +21,7 @@ import org.junit.runner.RunWith
 import org.mochios.android.auth.PasskeyManager
 import org.mochios.android.auth.SessionManager
 import org.mochios.android.i18n.AppContext
+import org.mochios.settings.R
 import org.mochios.settings.api.AccountApi
 import org.mochios.settings.api.DomainsApi
 import org.mochios.settings.api.NetworksApi
@@ -64,6 +66,9 @@ class OwnerViewModelsTest {
 
     /** How many handles the registry says the search matches. */
     @Volatile private var matched = 60
+
+    /** Why the server refuses a gift, empty for one it makes. */
+    @Volatile private var refusal = ""
 
     /** Holds the first handle release back until a test lets it go. */
     @Volatile private var releasing: java.util.concurrent.CountDownLatch? = null
@@ -114,6 +119,13 @@ class OwnerViewModelsTest {
                         }
                         order += "released"
                         json("{}")
+                    }
+                    "settings/-/system/handles/give" -> {
+                        if (refusal.isEmpty()) {
+                            json("""{"given": true, "name": "bob", "domain": "a.example"}""")
+                        } else {
+                            json("""{"error": "$refusal"}""").setResponseCode(400)
+                        }
                     }
                     "settings/-/system/handles/list" -> {
                         val query = request.requestUrl!!.let { url -> url.queryParameterNames.associateWith { url.queryParameter(it).orEmpty() } }
@@ -384,6 +396,39 @@ class OwnerViewModelsTest {
         model.stepUp.prove("proof")
         until { requests.any { it.first == "settings/-/system/handles/release" } && model.uiState.value.busy.isEmpty() }
         assertEquals(mapOf("name" to "name0", "domain" to "a.example", "token" to "proof"), form("settings/-/system/handles/release"))
+    }
+
+    @Test
+    fun `a handle is given to the user named and the list read again, or refused in the server's words with the dialog left open`() {
+        val model = handlesModel()
+        until { !model.uiState.value.isLoading }
+        val said = CopyOnWriteArrayList<String>()
+        val collecting = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.Main).launch {
+            model.messages.collect { said += it }
+        }
+        // Subscribed before the first gift: a message emitted with no
+        // collector yet is dropped.
+        shadowOf(Looper.getMainLooper()).idle()
+        var closed = 0
+        fun give(username: String, name: String): String {
+            val before = said.size
+            model.give(username, name, "a.example") { closed++ }
+            until { said.size > before && model.uiState.value.busy.isEmpty() }
+            return said.last()
+        }
+        val reads = registry.size
+        assertEquals(context.getString(R.string.handles_given), give("bob@example.com", "bob"))
+        // THE POINT: the gift names the user, the handle and its domain.
+        assertEquals(mapOf("username" to "bob@example.com", "name" to "bob", "domain" to "a.example"), form("settings/-/system/handles/give"))
+        assertEquals(1, closed)
+        // The registry is read again, to show the handle given.
+        until { registry.size > reads }
+        refusal = "That user is suspended"
+        assertEquals("That user is suspended", give("carol@example.com", "carol"))
+        assertEquals("carol@example.com", form("settings/-/system/handles/give")["username"])
+        // Refused, the dialog stays open.
+        assertEquals(1, closed)
+        collecting.cancel()
     }
 
     @Test

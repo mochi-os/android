@@ -708,4 +708,9 @@
     <string name="networks_recovery_unconfirmed">Adresár identít tento kľúč nepotvrdil, ale možno ho používa. Uschovajte si ho a neskôr vytvorte iný, ak účet stále neukazuje žiadny kľúč na obnovenie.</string>
     <string name="networks_restoring">Zatiaľ nepresunuté sem</string>
     <string name="networks_move_here">Presunúť sem</string>
+    <string name="handles_give">Prideliť prezývku</string>
+    <string name="handles_give_confirm">Prideliť</string>
+    <string name="handles_given">Prezývka pridelená</string>
+    <string name="handles_give_failed">Prezývku sa nepodarilo prideliť</string>
+    <string name="system_status_bluesky_relay">Relé Bluesky</string>
 </resources>

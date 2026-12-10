@@ -690,4 +690,9 @@
     <string name="networks_recovery_unconfirmed">فهرست هویت‌ها این کلید را تأیید نکرد، اما شاید از آن استفاده کند. آن را نگه دارید و اگر حساب هنوز هیچ کلید بازیابی‌ای نشان نمی‌دهد، بعداً کلید دیگری بسازید.</string>
     <string name="networks_restoring">هنوز به اینجا منتقل نشده</string>
     <string name="networks_move_here">انتقال به اینجا</string>
+    <string name="handles_give">اختصاص نام کاربری</string>
+    <string name="handles_give_confirm">اختصاص</string>
+    <string name="handles_given">نام کاربری اختصاص داده شد</string>
+    <string name="handles_give_failed">اختصاص نام کاربری ممکن نشد</string>
+    <string name="system_status_bluesky_relay">رله Bluesky</string>
 </resources>

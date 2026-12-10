@@ -32,6 +32,7 @@ import org.mochios.android.ui.components.MochiOutlinedButton
 import org.mochios.android.util.NaturalCompare
 import org.mochios.settings.R
 import org.mochios.settings.api.NetworkState
+import org.mochios.settings.api.RelayStanding
 import org.mochios.settings.api.SystemNetworks
 import org.mochios.settings.ui.networks.networkLabel
 import org.mochios.android.R as MochiR
@@ -41,7 +42,8 @@ private val NETWORK_ORDER = listOf("fediverse", "bluesky", "matrix", "xmpp")
 
 /**
  * The other networks on the Status screen (the federation plan, phase 10):
- * each network's state, each XMPP domain's room service, and each Matrix
+ * each network's state, each host's standing with the Bluesky relay, each
+ * XMPP domain's room service, and each Matrix
  * domain's signing key, which the owner can replace. Shown only while the
  * server offers the networks.
  */
@@ -60,6 +62,14 @@ internal fun OtherNetworksSections(
         for (name in names) {
             val network = networks.networks.getValue(name)
             NetworkRow(label = networkLabel(name), value = networkValue(network))
+        }
+
+        val relays = blueskyRelays(networks.networks["bluesky"])
+        if (relays.isNotEmpty()) {
+            SectionTitle(stringResource(R.string.system_status_bluesky_relay))
+            for (relay in relays) {
+                NetworkRow(label = relay.host, value = relayValue(relay))
+            }
         }
 
         val rooms = networks.networks["xmpp"]?.rooms.orEmpty().sortedWith(compareBy(NaturalCompare) { it.host })
@@ -120,8 +130,8 @@ internal fun OtherNetworksSections(
 
 /**
  * A network's state in the owner's words, with what it has spent where it
- * reports it: certificates this week, the relay's budget, its standing with
- * the relay.
+ * reports it: certificates this week and the relay's budget. Each host's
+ * standing with the relay has its own section (blueskyRelays).
  */
 @Composable
 internal fun networkValue(network: NetworkState): String {
@@ -150,19 +160,33 @@ internal fun networkValue(network: NetworkState): String {
                 format.formatNumber(it.day.limit),
             )
         }
-        network.relay?.let { relay ->
-            var standing = relayStanding(relay.status)
-            if (relay.limit > 0) {
-                standing += ", " + stringResource(
-                    R.string.system_status_relay_accounts,
-                    format.formatNumber(relay.accounts),
-                    format.formatNumber(relay.limit),
-                )
-            }
-            parts += standing
-        }
     }
     return parts.joinToString(" · ")
+}
+
+/**
+ * The hosts with Bluesky accounts, each with its standing with the relay: all
+ * of them from a server that sends [NetworkState.relays], the one an older
+ * server sends as [NetworkState.relay], none while Bluesky is off.
+ */
+internal fun blueskyRelays(network: NetworkState?): List<RelayStanding> {
+    if (network == null || network.state == "disabled") return emptyList()
+    return (network.relays ?: listOfNotNull(network.relay)).sortedWith(compareBy(NaturalCompare) { it.host })
+}
+
+/** A host's standing with the relay, with how many accounts it admits where it says. */
+@Composable
+internal fun relayValue(relay: RelayStanding): String {
+    val format = LocalFormat.current
+    var standing = relayStanding(relay.status)
+    if (relay.limit > 0) {
+        standing += ", " + stringResource(
+            R.string.system_status_relay_accounts,
+            format.formatNumber(relay.accounts),
+            format.formatNumber(relay.limit),
+        )
+    }
+    return standing
 }
 
 /** Why a network is unavailable; the engines add their own reasons as they are built. */

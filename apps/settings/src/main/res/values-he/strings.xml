@@ -708,4 +708,9 @@
     <string name="networks_recovery_unconfirmed">מדריך הזהויות לא אישר את המפתח הזה, אבל ייתכן שהוא משתמש בו. שמרו אותו, וצרו מפתח אחר מאוחר יותר אם החשבון עדיין לא מציג מפתח שחזור.</string>
     <string name="networks_restoring">עדיין לא הועבר לכאן</string>
     <string name="networks_move_here">העברה לכאן</string>
+    <string name="handles_give">הקצה שם משתמש</string>
+    <string name="handles_give_confirm">הקצה</string>
+    <string name="handles_given">שם המשתמש הוקצה</string>
+    <string name="handles_give_failed">לא ניתן היה להקצות את שם המשתמש</string>
+    <string name="system_status_bluesky_relay">ממסר Bluesky</string>
 </resources>

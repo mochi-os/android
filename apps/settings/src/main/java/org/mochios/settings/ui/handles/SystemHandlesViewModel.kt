@@ -54,7 +54,8 @@ data class SystemHandlesUiState(
 /**
  * The owner's list of every handle with its holder (the federation plan,
  * phase 10), where the owner releases handles, takes names, the protected
- * ones included, and takes a hosted Bluesky account down or restores it.
+ * ones included, gives handles to users, and takes a hosted Bluesky account
+ * down or restores it.
  */
 @HiltViewModel
 class SystemHandlesViewModel @Inject constructor(
@@ -164,6 +165,17 @@ class SystemHandlesViewModel @Inject constructor(
             api.reserve(name, domain).unwrapEmpty()
             say(R.string.networks_reserved)
             onReserved()
+        }
+
+    /**
+     * Give a handle to the user [username] names, as if they had reserved it;
+     * [onGiven] runs once the server has it, to close the dialog.
+     */
+    fun give(username: String, name: String, domain: String, onGiven: () -> Unit) =
+        change("give", R.string.handles_give_failed) {
+            api.give(username, name, domain).unwrapEmpty()
+            say(R.string.handles_given)
+            onGiven()
         }
 
     /** Release any user's handle once confirmed, behind a step-up whose proof the release spends. */

@@ -690,4 +690,9 @@
     <string name="networks_recovery_unconfirmed">Galmeen eenyummaa furtuu kana hin mirkaneessine, garuu fayyadamaa jiraachuu danda\'a. Kuusi, akkasumas herreegni ammallee furtuu deebii hin agarsiisu yoo ta\'e booda kan biraa uumi.</string>
     <string name="networks_restoring">Ammallee as hin geessamne</string>
     <string name="networks_move_here">As geessi</string>
+    <string name="handles_give">Maqaa fayyadamaa kenni</string>
+    <string name="handles_give_confirm">Kenni</string>
+    <string name="handles_given">Maqaan fayyadamaa kennameera</string>
+    <string name="handles_give_failed">Maqaa fayyadamaa kennuu hin dandeenye</string>
+    <string name="system_status_bluesky_relay">Daddabarsaa Bluesky</string>
 </resources>

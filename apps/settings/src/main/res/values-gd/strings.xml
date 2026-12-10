@@ -716,4 +716,9 @@
     <string name="networks_recovery_unconfirmed">Cha do dhearbh an t-eòlaire dhearbh-aithne an iuchair seo, ach dh\'fhaoidte gu bheil e ga cleachdadh. Cùm i, agus cruthaich tè eile às dèidh làimh mur eil an cunntas fhathast a\' sealltainn iuchair aisig.</string>
     <string name="networks_restoring">Cha deach a ghluasad an-seo fhathast</string>
     <string name="networks_move_here">Gluais an-seo</string>
+    <string name="handles_give">Thoir ainm-cleachdaiche</string>
+    <string name="handles_give_confirm">Thoir</string>
+    <string name="handles_given">Ainm-cleachdaiche air a thoirt seachad</string>
+    <string name="handles_give_failed">Cha b\' urrainn an t-ainm-cleachdaiche a thoirt seachad</string>
+    <string name="system_status_bluesky_relay">Ath-sheachadan Bluesky</string>
 </resources>

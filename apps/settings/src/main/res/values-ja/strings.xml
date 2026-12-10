@@ -678,4 +678,9 @@
     <string name="networks_recovery_unconfirmed">ID ディレクトリはこのキーを確認しませんでしたが、使用している可能性があります。キーは保管しておき、アカウントにまだリカバリーキーが表示されない場合は、後で別のキーを作成してください。</string>
     <string name="networks_restoring">まだここに移行していません</string>
     <string name="networks_move_here">ここに移行</string>
+    <string name="handles_give">ハンドルを付与</string>
+    <string name="handles_give_confirm">付与</string>
+    <string name="handles_given">ハンドルを付与しました</string>
+    <string name="handles_give_failed">ハンドルを付与できませんでした</string>
+    <string name="system_status_bluesky_relay">Bluesky リレー</string>
 </resources>

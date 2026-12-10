@@ -690,4 +690,9 @@
     <string name="networks_recovery_unconfirmed">पहचान डायरेक्टरी ने इस कुंजी की पुष्टि नहीं की, लेकिन शायद वह इसका उपयोग कर रही है। इसे सँभालकर रखें, और अगर खाते में अब भी कोई रिकवरी कुंजी नहीं दिखती, तो बाद में दूसरी बनाएँ।</string>
     <string name="networks_restoring">अभी यहाँ नहीं लाया गया</string>
     <string name="networks_move_here">यहाँ लाएँ</string>
+    <string name="handles_give">हैंडल दें</string>
+    <string name="handles_give_confirm">दें</string>
+    <string name="handles_given">हैंडल दिया गया</string>
+    <string name="handles_give_failed">हैंडल नहीं दिया जा सका</string>
+    <string name="system_status_bluesky_relay">Bluesky रिले</string>
 </resources>

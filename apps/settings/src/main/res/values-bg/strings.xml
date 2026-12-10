@@ -690,4 +690,9 @@
     <string name="networks_recovery_unconfirmed">Директорията на самоличностите не потвърди този ключ, но може да го използва. Запазете го и по-късно създайте друг, ако профилът все още показва, че няма ключ за възстановяване.</string>
     <string name="networks_restoring">Все още не е преместен тук</string>
     <string name="networks_move_here">Премести тук</string>
+    <string name="handles_give">Предоставете потребителско име</string>
+    <string name="handles_give_confirm">Предостави</string>
+    <string name="handles_given">Потребителското име е предоставено</string>
+    <string name="handles_give_failed">Потребителското име не можа да бъде предоставено</string>
+    <string name="system_status_bluesky_relay">Реле на Bluesky</string>
 </resources>

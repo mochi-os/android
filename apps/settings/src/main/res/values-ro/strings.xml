@@ -703,4 +703,9 @@
     <string name="networks_recovery_unconfirmed">Directorul de identități nu a confirmat această cheie, dar s-ar putea să o folosească. Păstrați-o și creați alta mai târziu dacă contul tot nu arată nicio cheie de recuperare.</string>
     <string name="networks_restoring">Încă nu a fost mutat aici</string>
     <string name="networks_move_here">Mută aici</string>
+    <string name="handles_give">Atribuie un pseudonim</string>
+    <string name="handles_give_confirm">Atribuie</string>
+    <string name="handles_given">Pseudonim atribuit</string>
+    <string name="handles_give_failed">Pseudonimul nu a putut fi atribuit</string>
+    <string name="system_status_bluesky_relay">Releul Bluesky</string>
 </resources>

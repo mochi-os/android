@@ -18,8 +18,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.MoreHoriz
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.outlined.Block
@@ -47,6 +49,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import org.mochios.android.api.userMessage
@@ -55,6 +59,7 @@ import org.mochios.android.i18n.formatTimestamp
 import org.mochios.android.ui.components.ErrorState
 import org.mochios.android.ui.components.MochiAlertDialog
 import org.mochios.android.ui.components.MochiCard
+import org.mochios.android.ui.components.MochiDropdownField
 import org.mochios.android.ui.components.MochiDropdownMenu
 import org.mochios.android.ui.components.MochiDropdownMenuItem
 import org.mochios.android.ui.components.MochiIconButton
@@ -80,6 +85,7 @@ fun SystemHandlesScreen(
     val snackbar = remember { SnackbarHostState() }
     var releasing by remember { mutableStateOf<RegistryHandle?>(null) }
     var takingDown by remember { mutableStateOf<RegistryAccount?>(null) }
+    var giving by remember { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
         viewModel.messages.collect { snackbar.showSnackbar(it) }
@@ -104,6 +110,13 @@ fun SystemHandlesScreen(
                             Icons.AutoMirrored.Filled.ArrowBack,
                             contentDescription = stringResource(MochiR.string.common_back),
                         )
+                    }
+                },
+                actions = {
+                    if (state.domains.isNotEmpty()) {
+                        MochiIconButton(onClick = { giving = true }) {
+                            Icon(Icons.Default.Add, contentDescription = stringResource(R.string.handles_give))
+                        }
                     }
                 },
             )
@@ -165,6 +178,82 @@ fun SystemHandlesScreen(
             dismissText = stringResource(MochiR.string.common_cancel),
         )
     }
+    if (giving) {
+        GiveDialog(
+            domains = state.domains,
+            busy = "give" in state.busy,
+            onDismiss = { giving = false },
+            onGive = { username, name, domain ->
+                viewModel.give(username, name, domain) { giving = false }
+            },
+        )
+    }
+}
+
+/** Giving a handle to another user, named by the address they sign in with. */
+@Composable
+internal fun GiveDialog(
+    domains: List<String>,
+    busy: Boolean,
+    onDismiss: () -> Unit,
+    onGive: (username: String, name: String, domain: String) -> Unit,
+) {
+    var username by remember { mutableStateOf("") }
+    var name by remember { mutableStateOf("") }
+    var domain by remember(domains) { mutableStateOf(domains.firstOrNull().orEmpty()) }
+    var picking by remember { mutableStateOf(false) }
+    MochiAlertDialog(
+        onDismissRequest = onDismiss,
+        title = stringResource(R.string.handles_give),
+        content = {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                MochiTextField(
+                    value = username,
+                    onValueChange = { username = it },
+                    label = { Text(stringResource(R.string.system_users_email_label)) },
+                    singleLine = true,
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email, autoCorrectEnabled = false),
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                MochiTextField(
+                    value = name,
+                    onValueChange = { name = it.trim().lowercase() },
+                    label = { Text(stringResource(R.string.networks_handle)) },
+                    singleLine = true,
+                    keyboardOptions = KeyboardOptions(
+                        capitalization = KeyboardCapitalization.None,
+                        autoCorrectEnabled = false,
+                    ),
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                if (domains.size > 1) {
+                    MochiDropdownField(
+                        value = domain,
+                        expanded = picking,
+                        onExpandedChange = { picking = it },
+                        label = stringResource(R.string.networks_domain),
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        for (option in domains) {
+                            MochiDropdownMenuItem(
+                                text = { Text(option) },
+                                onClick = {
+                                    picking = false
+                                    domain = option
+                                },
+                                selected = option == domain,
+                            )
+                        }
+                    }
+                }
+            }
+        },
+        confirmText = stringResource(R.string.handles_give_confirm),
+        onConfirm = { onGive(username.trim(), name, domain) },
+        confirmEnabled = username.isNotBlank() && name.isNotEmpty() && domain.isNotEmpty() && !busy,
+        confirmLoading = busy,
+        dismissText = stringResource(MochiR.string.common_cancel),
+    )
 }
 
 /** The chooser, the page of handles the search matches, and the pages. */

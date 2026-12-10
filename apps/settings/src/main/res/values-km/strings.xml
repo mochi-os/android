@@ -677,4 +677,9 @@
     <string name="networks_recovery_unconfirmed">ថតអត្តសញ្ញាណមិនបានបញ្ជាក់កូនសោនេះទេ ប៉ុន្តែប្រហែលជាកំពុងប្រើវា។ សូមរក្សាវាទុក ហើយបង្កើតកូនសោផ្សេងទៀតនៅពេលក្រោយ ប្រសិនបើគណនីនៅតែមិនបង្ហាញកូនសោស្តារ។</string>
     <string name="networks_restoring">មិនទាន់បានផ្លាស់ទីមកទីនេះទេ</string>
     <string name="networks_move_here">ផ្លាស់ទីមកទីនេះ</string>
+    <string name="handles_give">ផ្តល់ឈ្មោះអ្នកប្រើ</string>
+    <string name="handles_give_confirm">ផ្តល់</string>
+    <string name="handles_given">បានផ្តល់ឈ្មោះអ្នកប្រើ</string>
+    <string name="handles_give_failed">មិនអាចផ្តល់ឈ្មោះអ្នកប្រើបានទេ</string>
+    <string name="system_status_bluesky_relay">ម៉ាស៊ីនបញ្ជូនបន្ត Bluesky</string>
 </resources>

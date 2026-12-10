@@ -690,4 +690,9 @@
     <string name="networks_recovery_unconfirmed">Identitetskataloget bekræftede ikke denne nøgle, men bruger den måske. Gem den, og opret en anden senere, hvis kontoen stadig ikke viser nogen gendannelsesnøgle.</string>
     <string name="networks_restoring">Endnu ikke flyttet hertil</string>
     <string name="networks_move_here">Flyt hertil</string>
+    <string name="handles_give">Tildel et brugernavn</string>
+    <string name="handles_give_confirm">Tildel</string>
+    <string name="handles_given">Brugernavn tildelt</string>
+    <string name="handles_give_failed">Kunne ikke tildele brugernavnet</string>
+    <string name="system_status_bluesky_relay">Bluesky-relæ</string>
 </resources>

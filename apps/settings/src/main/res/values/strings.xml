@@ -625,6 +625,10 @@
     <string name="handles_taken_down_done">Account taken down</string>
     <string name="handles_restored">Account restored</string>
     <string name="handles_release_message">\"%1$s\" and the names under it will be freed for anyone to take. The holder\'s accounts on them, everything those published and their followers are removed.</string>
+    <string name="handles_give">Give a handle</string>
+    <string name="handles_give_confirm">Give</string>
+    <string name="handles_given">Handle given</string>
+    <string name="handles_give_failed">Could not give the handle</string>
     <string name="system_status_other_networks">Other networks</string>
     <string name="system_status_working">Working</string>
     <string name="system_status_disabled">Disabled</string>
@@ -641,6 +645,7 @@
     <string name="system_status_relay_banned">Relay has banned this server</string>
     <string name="system_status_relay_unknown_host">Relay does not know this server</string>
     <string name="system_status_relay_unknown">Relay standing unknown</string>
+    <string name="system_status_bluesky_relay">Bluesky relay</string>
     <string name="system_status_xmpp_rooms">XMPP rooms</string>
     <string name="system_status_rooms_unreachable">Unavailable · Its name does not lead to this server</string>
     <string name="system_status_matrix_keys">Matrix server keys</string>
