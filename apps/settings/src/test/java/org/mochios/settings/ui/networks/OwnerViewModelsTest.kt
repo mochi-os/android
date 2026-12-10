@@ -70,6 +70,9 @@ class OwnerViewModelsTest {
     /** Why the server refuses a gift, empty for one it makes. */
     @Volatile private var refusal = ""
 
+    /** Whether the handles list says the core gives handles; null leaves the field out, as a settings app before it did. */
+    @Volatile private var gives: Boolean? = true
+
     /** Holds the first handle release back until a test lets it go. */
     @Volatile private var releasing: java.util.concurrent.CountDownLatch? = null
 
@@ -133,7 +136,8 @@ class OwnerViewModelsTest {
                         val offset = query["offset"]!!.toInt()
                         val page = (offset until minOf(offset + query["limit"]!!.toInt(), matched))
                             .joinToString(",") { """{"domain": "a.example", "name": "name$it"}""" }
-                        json("""{"handles": [$page], "count": $matched, "domains": ["a.example"]}""")
+                        val give = gives?.let { """, "give": $it""" }.orEmpty()
+                        json("""{"handles": [$page], "count": $matched, "domains": ["a.example"]$give}""")
                     }
                     else -> MockResponse().setResponseCode(404)
                 }
@@ -429,6 +433,22 @@ class OwnerViewModelsTest {
         // Refused, the dialog stays open.
         assertEquals(1, closed)
         collecting.cancel()
+    }
+
+    @Test
+    fun `a gift is offered only where the server's core gives handles`() {
+        val model = handlesModel()
+        until { !model.uiState.value.isLoading }
+        assertTrue(model.uiState.value.offering)
+        // THE POINT: a core without mochi.handle.give, and a settings app
+        // that predates the field: no gift offered, the domains still listed.
+        for (answer in listOf(false, null)) {
+            gives = answer
+            val older = handlesModel()
+            until { !older.uiState.value.isLoading }
+            assertTrue("offered with give=$answer", !older.uiState.value.offering)
+            assertEquals(listOf("a.example"), older.uiState.value.domains)
+        }
     }
 
     @Test

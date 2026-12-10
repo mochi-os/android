@@ -47,9 +47,14 @@ data class SystemHandlesUiState(
     val limit: Int = 25,
     val offset: Int = 0,
     val domains: List<String> = emptyList(),
+    /** Whether the server's core can give a handle to another user. */
+    val give: Boolean = false,
     val error: MochiError? = null,
     val busy: Set<String> = emptySet(),
-)
+) {
+    /** Whether the screen offers a gift: the core gives, and there is a domain to give on. */
+    val offering: Boolean get() = give && domains.isNotEmpty()
+}
 
 /**
  * The owner's list of every handle with its holder (the federation plan,
@@ -107,6 +112,7 @@ class SystemHandlesViewModel @Inject constructor(
                     handles = answer.handles,
                     count = answer.count,
                     domains = answer.domains,
+                    give = answer.give,
                     error = null,
                 )
             } catch (e: CancellationException) {

@@ -250,11 +250,16 @@ data class RegistryHandle(
     val accounts: List<RegistryAccount> = emptyList(),
 )
 
-/** A page of the registry a search matches, how many it matches, and the server's domains. */
+/**
+ * A page of the registry a search matches, how many it matches, the server's
+ * domains, and whether its core can give a handle to another user (absent,
+ * so false, from a settings app that predates it).
+ */
 data class SystemHandles(
     val handles: List<RegistryHandle> = emptyList(),
     val count: Int = 0,
     val domains: List<String> = emptyList(),
+    val give: Boolean = false,
 )
 
 interface NetworksApi {

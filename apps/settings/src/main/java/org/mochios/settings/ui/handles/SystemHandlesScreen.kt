@@ -113,7 +113,7 @@ fun SystemHandlesScreen(
                     }
                 },
                 actions = {
-                    if (state.domains.isNotEmpty()) {
+                    if (state.offering) {
                         MochiIconButton(onClick = { giving = true }) {
                             Icon(Icons.Default.Add, contentDescription = stringResource(R.string.handles_give))
                         }
