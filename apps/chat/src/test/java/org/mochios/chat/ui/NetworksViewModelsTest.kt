@@ -726,11 +726,11 @@ class NetworksViewModelsTest {
         val model = VerificationViewModel(repository, socket, context)
         val watch = CoroutineScope(Dispatchers.Main).launch { model.watch() }
         try {
-            until("the first read") { count("/chat/-/encryption/verifications") >= 1 }
+            // Its answer landed, not only its request: the watch sets the open timer from it.
+            until("the first read") { model.uiState.value.verifications.any { it.open } }
             val before = count("/chat/-/encryption/verifications")
             idle(VERIFICATIONS_OPEN + 100)
-            settle()
-            assertTrue("read on the timer", count("/chat/-/encryption/verifications") > before)
+            until("read on the timer") { count("/chat/-/encryption/verifications") > before }
         } finally {
             watch.cancel()
         }
