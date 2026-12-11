@@ -20,6 +20,8 @@ import javax.inject.Inject
 
 data class ForumListUiState(
     val forums: List<Forum> = emptyList(),
+    /** Whether [forums] has been read, so a forum missing from it is not the user's. */
+    val loaded: Boolean = false,
 )
 
 @HiltViewModel
@@ -53,6 +55,7 @@ class ForumListViewModel @Inject constructor(
                 val r = repository.forumsInformation()
                 _uiState.value = _uiState.value.copy(
                     forums = r.forums.sortedWith(compareBy(NaturalCompare) { it.name }),
+                    loaded = true,
                 )
             } catch (e: CancellationException) {
                 throw e

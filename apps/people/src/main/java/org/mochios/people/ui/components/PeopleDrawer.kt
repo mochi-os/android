@@ -18,6 +18,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
@@ -29,6 +30,7 @@ import org.mochios.android.ui.components.DrawerActionRow
 import org.mochios.android.ui.components.DrawerTitle
 import org.mochios.android.ui.components.MochiListDrawer
 import org.mochios.people.R
+import org.mochios.people.ui.router.pickPeopleSection
 import org.mochios.people.ui.sync.ContactsSyncRows
 import org.mochios.android.R as MochiR
 
@@ -75,6 +77,7 @@ fun PeopleDrawer(
     val groups by viewModel.groups.collectAsState()
     val identity by viewModel.identity.collectAsState()
     val scope = rememberCoroutineScope()
+    val context = LocalContext.current
 
     (LocalActivity.current as? LifecycleOwner)?.let { activity ->
         LifecycleEventEffect(Lifecycle.Event.ON_STOP, lifecycleOwner = activity) {
@@ -97,6 +100,7 @@ fun PeopleDrawer(
         selectedId = selectedId,
         onItemClick = { item ->
             scope.launch { drawerState.close() }
+            pickPeopleSection(context, item.id)
             if (item.id != selectedId) {
                 val book = peopleDrawerBook(item.id)
                 val group = peopleDrawerGroup(item.id)

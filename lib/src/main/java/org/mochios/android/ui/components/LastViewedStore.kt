@@ -6,12 +6,15 @@
 package org.mochios.android.ui.components
 
 import android.content.Context
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.platform.LocalContext
 import java.util.concurrent.ConcurrentHashMap
 
 /**
- * Persists the most recently opened item id per feature, so the next launch
- * lands there instead of on a list screen. Values are opaque; [ALL] is the
- * aggregate view.
+ * Persists the item id per feature the next launch lands on instead of a list
+ * screen: for a list app, the one the user last picked in its drawer. Values
+ * are opaque; [ALL] is the aggregate view.
  */
 object LastViewedStore {
 
@@ -27,11 +30,11 @@ object LastViewedStore {
         prefs(context).getString(feature, null)?.takeIf { it.isNotBlank() }
 
     /**
-     * The item a router opens at launch: the one last viewed, or [ALL]. Its
+     * The item a router opens at launch: the one stored, or [none]. Its
      * screen learns from [reopened] that nobody asked for it this time.
      */
-    fun restore(context: Context, feature: String): String {
-        val id = get(context, feature) ?: return ALL
+    fun restore(context: Context, feature: String, none: String = ALL): String {
+        val id = get(context, feature) ?: return none
         reopening[feature] = id
         return id
     }
@@ -46,6 +49,26 @@ object LastViewedStore {
     /** Forget [id], gone from the server, if it is the one stored. */
     fun drop(context: Context, feature: String, id: String) {
         if (get(context, feature) == id) clear(context, feature)
+    }
+
+    /**
+     * Forget the stored item if it is any of [names], one item's names: the
+     * id its screen was opened by, its id, its fingerprint.
+     */
+    fun drop(context: Context, feature: String, names: Iterable<String?>) {
+        names.filterNotNull().filter { name -> name.isNotBlank() }.forEach { name -> drop(context, feature, name) }
+    }
+
+    /**
+     * Whether [id] has gone from the user's items: [notFound] on the server,
+     * or not among [held], the names of the items the user holds once they
+     * are read (null before). [ALL] and no item are never gone.
+     */
+    fun gone(id: String, notFound: Boolean, held: Collection<String>?): Boolean = when {
+        id == ALL || id.isBlank() -> false
+        notFound -> true
+        held == null -> false
+        else -> id !in held
     }
 
     fun set(context: Context, feature: String, id: String) {
@@ -67,4 +90,29 @@ object LastViewedStore {
 
     private fun prefs(context: Context) =
         context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+}
+
+/**
+ * Forgets the item [feature] opens on once [id], on screen, has gone from the
+ * user's items: [missing] from them, or [deleted] while on screen. Each of
+ * [names] is checked, as the item may be stored under any. One the router
+ * reopened and found missing gives way to every item at once ([onAll]), so no
+ * launch lands on it again; one deleted while on screen keeps saying so.
+ */
+@Composable
+fun ForgetGone(
+    feature: String,
+    id: String,
+    missing: Boolean,
+    deleted: Boolean = false,
+    names: () -> List<String?> = { emptyList() },
+    onAll: () -> Unit,
+) {
+    val context = LocalContext.current
+    val reopened = rememberReopened(feature, id)
+    LaunchedEffect(missing, deleted) {
+        if (!missing && !deleted) return@LaunchedEffect
+        LastViewedStore.drop(context, feature, listOf(id) + names())
+        if (missing && reopened && !deleted) onAll()
+    }
 }

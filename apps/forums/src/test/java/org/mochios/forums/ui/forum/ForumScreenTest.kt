@@ -14,6 +14,8 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.LifecycleRegistry
@@ -31,11 +33,13 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mochios.android.auth.SessionManager
+import org.mochios.android.ui.components.LastViewedStore
 import org.mochios.android.files.FileStore
 import org.mochios.forums.api.ForumsApi
 import org.mochios.forums.model.Post
 import org.mochios.forums.repository.ForumsRepository
 import org.mochios.forums.ui.forumlist.ForumListViewModel
+import org.mochios.forums.ui.router.FORUMS_FEATURE
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
@@ -151,5 +155,63 @@ class ForumScreenTest {
             Thread.sleep(20)
         }
         assertEquals("THE POINT: the drawer shows the new name", listOf("Renamed"), drawer.uiState.value.forums.map { forum -> forum.name })
+    }
+
+    /** The forum screen with no forum chosen, its drawer open on the user's forums; [onSelect] hears each forum it moves to. */
+    private fun drawer(onSelect: (String) -> Unit): ForumListViewModel {
+        val context = rule.activity
+        LastViewedStore.forget(context)
+        val api = Retrofit.Builder()
+            .baseUrl(server.url("/forums/"))
+            .addConverterFactory(GsonConverterFactory.create())
+            .build()
+            .create(ForumsApi::class.java)
+        val session = SessionManager(context)
+        runBlocking {
+            session.setServerUrl(server.url("/").toString().trimEnd('/'))
+            session.setBoundAccount("a1")
+        }
+        val drawer = ForumListViewModel(ForumsRepository(api, FileStore(context), context, session))
+        rule.setContent {
+            ForumScreen(
+                forumId = "",
+                onSelectForum = onSelect,
+                onPostClick = { _, _ -> },
+                onNewPost = {},
+                onFindForums = {},
+                onCreateForum = {},
+                onSettings = {},
+                onOpenNotifications = {},
+                listViewModel = drawer,
+            )
+        }
+        wait { drawer.uiState.value.loaded }
+        return drawer
+    }
+
+    @Test
+    fun `a forum picked in the drawer is the one Forums opens on`() {
+        val moved = mutableListOf<String>()
+        val drawer = drawer { id -> moved += id }
+        assertEquals(listOf("Forum"), drawer.uiState.value.forums.map { forum -> forum.name })
+        rule.onNodeWithText("Forum").performClick()
+        rule.waitForIdle()
+        assertEquals("THE POINT: the pick is kept", "fp1", LastViewedStore.get(rule.activity, FORUMS_FEATURE))
+        assertEquals(listOf("fp1"), moved)
+    }
+
+    @Test
+    fun `All forums picked in the drawer is what Forums opens on`() {
+        drawer {}
+        LastViewedStore.set(rule.activity, FORUMS_FEATURE, "fp1")
+        rule.onNodeWithText(rule.activity.getString(org.mochios.forums.R.string.forums_all_forums)).performClick()
+        rule.waitForIdle()
+        assertEquals(LastViewedStore.ALL, LastViewedStore.get(rule.activity, FORUMS_FEATURE))
+    }
+
+    @Test
+    fun `the drawer says when it has read the user's forums`() {
+        assertEquals(false, org.mochios.forums.ui.forumlist.ForumListUiState().loaded)
+        drawer {}
     }
 }

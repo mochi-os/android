@@ -37,6 +37,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -49,6 +50,7 @@ import org.mochios.android.ui.components.MochiTab
 import org.mochios.android.ui.components.MochiTabRow
 import org.mochios.wikis.R
 import org.mochios.wikis.navigation.WikisApp
+import org.mochios.wikis.ui.router.forgetWiki
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -59,6 +61,7 @@ fun WikiSettingsScreen(
     val state by viewModel.uiState.collectAsState()
     val snackbarHostState = remember { SnackbarHostState() }
     val resources = LocalResources.current
+    val context = LocalContext.current
 
     LaunchedEffect(Unit) {
         viewModel.snackbar.collect { msg ->
@@ -141,6 +144,8 @@ fun WikiSettingsScreen(
                     SettingsTabKey.Settings -> SettingsTab(
                         parentViewModel = viewModel,
                         onWikiDeleted = {
+                            // A deleted wiki is no longer the one Wikis opens on.
+                            forgetWiki(context, viewModel.wikiId, state.wiki)
                             navController.navigate(WikisApp.HOME) {
                                 popUpTo(WikisApp.HOME) { inclusive = false }
                             }

@@ -39,6 +39,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -54,6 +55,7 @@ import org.mochios.android.ui.components.SubscriberSettings as SubscriberSetting
 import org.mochios.feeds.R
 import org.mochios.feeds.model.Feed
 import org.mochios.feeds.model.PublishState
+import org.mochios.feeds.ui.router.forgetFeed
 import org.mochios.android.R as MochiR
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -73,6 +75,10 @@ fun FeedSettingsScreen(
     val actionMessage by viewModel.actionMessage.collectAsState()
     val isUnsubscribing by viewModel.isUnsubscribing.collectAsState()
     val aiAccounts by viewModel.aiAccounts.collectAsState()
+
+    // A feed the user has left is no longer the one Feeds opens on.
+    val context = LocalContext.current
+    val left = { forgetFeed(context, viewModel.feedId, viewModel.feedInfo.value) }
 
     // Owners/admins get the full tabbed editor; plain subscribers get a
     // read-only identity card plus an unsubscribe action.
@@ -178,7 +184,12 @@ fun FeedSettingsScreen(
                     SubscriberSettings(
                         feed = info!!,
                         isUnsubscribing = isUnsubscribing,
-                        onUnsubscribe = { viewModel.unsubscribe { onUnsubscribed() } },
+                        onUnsubscribe = {
+                            viewModel.unsubscribe {
+                                left()
+                                onUnsubscribed()
+                            }
+                        },
                     )
                 }
 
@@ -194,7 +205,10 @@ fun FeedSettingsScreen(
                     when (selectedTab) {
                         SettingsTab.General -> GeneralTab(
                             viewModel = viewModel,
-                            onFeedDeleted = onFeedDeleted
+                            onFeedDeleted = {
+                                left()
+                                onFeedDeleted()
+                            }
                         )
                         SettingsTab.Publish -> PublishTab(publishing, onOpenLink)
                         SettingsTab.Access -> AccessTab(viewModel = viewModel)

@@ -28,7 +28,9 @@ data class CrmListUiState(
     val isRefreshing: Boolean = false,
     val error: MochiError? = null,
     val searchQuery: String = "",
-    val showSearch: Boolean = false
+    val showSearch: Boolean = false,
+    /** Whether [crm] has been read, so a CRM missing from it is not the user's. */
+    val loaded: Boolean = false,
 )
 
 @HiltViewModel
@@ -56,6 +58,7 @@ class CrmListViewModel @Inject constructor(
                     .sortedWith(compareBy(NaturalCompare) { it.name })
                 _uiState.value = _uiState.value.copy(
                     crm = crm,
+                    loaded = true,
                     isLoading = false
                 )
             } catch (e: Exception) {
@@ -75,6 +78,7 @@ class CrmListViewModel @Inject constructor(
                     .sortedWith(compareBy(NaturalCompare) { it.name })
                 _uiState.value = _uiState.value.copy(
                     crm = crm,
+                    loaded = true,
                     isRefreshing = false,
                     error = null
                 )

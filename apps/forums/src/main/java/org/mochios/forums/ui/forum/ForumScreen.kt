@@ -117,6 +117,7 @@ import org.mochios.android.ui.components.MochiCard
 import org.mochios.android.ui.components.MochiIconButton
 import org.mochios.android.ui.components.MochiListDrawer
 import org.mochios.android.ui.components.HtmlContent
+import org.mochios.android.ui.components.ForgetGone
 import org.mochios.android.ui.components.LastViewedStore
 import org.mochios.android.ui.components.MochiAlertDialog
 import org.mochios.android.ui.components.MochiDropdownMenu
@@ -145,6 +146,9 @@ import org.mochios.forums.ui.components.SensitiveBadge
 import org.mochios.forums.ui.components.SensitiveCover
 import org.mochios.forums.ui.forumlist.ForumListViewModel
 import org.mochios.forums.ui.router.FORUMS_FEATURE
+import org.mochios.forums.ui.router.forgetForum
+import org.mochios.forums.ui.router.forumMissing
+import org.mochios.forums.ui.router.forumNames
 import org.mochios.android.R as MochiR
 
 /**
@@ -220,6 +224,7 @@ fun ForumScreen(
     )
     val drawerScope = rememberCoroutineScope()
     val listUiState by listViewModel.uiState.collectAsState()
+    val context = LocalContext.current
 
     // The drawer reads its forums again each time the screen comes back: a
     // forum renamed, joined or left elsewhere since. The first resume arrives
@@ -261,6 +266,10 @@ fun ForumScreen(
         selectedId = forumId,
         onItemClick = { item ->
             drawerScope.launch { drawerState.close() }
+            // Picking a forum in the drawer, the one on screen too, makes it
+            // the one Forums opens on; opening one from a notification or a
+            // link does not.
+            LastViewedStore.set(context, FORUMS_FEATURE, item.id)
             if (item.id != forumId) onSelectForum(item.id)
         },
         actions = {
@@ -300,6 +309,7 @@ fun ForumScreen(
             ForumContent(
                 forumId = forumId,
                 forums = listUiState.forums,
+                forumsLoaded = listUiState.loaded,
                 onOpenDrawer = { drawerScope.launch { drawerState.open() } },
                 onPostClick = onPostClick,
                 onNewPost = onNewPost,
@@ -312,6 +322,7 @@ fun ForumScreen(
                     listViewModel.load()
                     onSelectForum(LastViewedStore.ALL)
                 },
+                onAll = { onSelectForum(LastViewedStore.ALL) },
             )
         }
     }
@@ -336,6 +347,7 @@ internal fun holds(forums: List<Forum>, forum: Forum): Boolean = forums.any { he
 private fun ForumContent(
     forumId: String,
     forums: List<Forum>,
+    forumsLoaded: Boolean,
     onOpenDrawer: () -> Unit,
     onPostClick: (String, String) -> Unit,
     onNewPost: (String) -> Unit,
@@ -343,6 +355,7 @@ private fun ForumContent(
     onModeration: (String) -> Unit,
     onOpenNotifications: () -> Unit,
     onUnsubscribed: () -> Unit,
+    onAll: () -> Unit,
     viewModel: ForumViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsState()
@@ -372,11 +385,22 @@ private fun ForumContent(
     val rssClipboardLabel = stringResource(R.string.forums_rss_clipboard_label)
     val rssCopiedMessage = stringResource(R.string.forums_rss_copied)
 
-    // Opened next time the app starts only once it has loaded: a forum that
-    // fails to open would otherwise reopen, and fail, at every start.
-    LaunchedEffect(uiState.loaded) {
-        if (uiState.loaded) LastViewedStore.set(context, FORUMS_FEATURE, forumId)
-    }
+    // The forum Forums opens on, gone from the user's forums since: deleted,
+    // or left on another device. It is forgotten, and one the router reopened
+    // gives way to every forum at once; one deleted while on screen keeps
+    // saying so.
+    ForgetGone(
+        feature = FORUMS_FEATURE,
+        id = forumId,
+        missing = forumMissing(
+            forumId,
+            uiState.error is MochiError.NotFoundError && uiState.posts.isEmpty(),
+            forums.takeIf { forumsLoaded },
+        ),
+        deleted = uiState.gone != null,
+        names = { forumNames(uiState.forum) },
+        onAll = onAll,
+    )
 
     // Silently reload the forum when it returns to the foreground — e.g. after
     // editing the banner in settings — so the change shows without a manual
@@ -401,7 +425,10 @@ private fun ForumContent(
                     copier.copy(event.url, label = rssClipboardLabel, message = rssCopiedMessage)
                 }
 
-                is ForumEvent.Unsubscribed -> onUnsubscribed()
+                is ForumEvent.Unsubscribed -> {
+                    forgetForum(context, forumId, uiState.forum)
+                    onUnsubscribed()
+                }
                 is ForumEvent.RssRevoked -> snackbar.showSnackbar(rssRevokedMessage)
                 is ForumEvent.ShowError -> snackbar.showSnackbar(event.error.userMessage())
                 is ForumEvent.ShowMessage ->

@@ -142,6 +142,7 @@ import org.mochios.android.ui.components.ErrorState
 import org.mochios.android.ui.components.FlipBook
 import org.mochios.android.ui.components.HtmlContent
 import org.mochios.android.ui.components.InlineErrorState
+import org.mochios.android.ui.components.ForgetGone
 import org.mochios.android.ui.components.LastViewedStore
 import org.mochios.android.ui.components.LightboxScreen
 import org.mochios.android.ui.components.LocationMapView
@@ -199,6 +200,10 @@ import org.mochios.feeds.ui.component.toReactionCounts
 import org.mochios.feeds.ui.feedlist.FeedListViewModel
 import org.mochios.feeds.ui.post.PostTagsButton
 import org.mochios.feeds.ui.router.FEEDS_FEATURE
+import org.mochios.feeds.ui.router.feedMissing
+import org.mochios.feeds.ui.router.feedNames
+import org.mochios.feeds.ui.router.forgetFeed
+import org.mochios.feeds.ui.router.pickFeed
 import org.mochios.android.R as MochiR
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -254,6 +259,7 @@ fun FeedScreen(
                 is FeedActionEvent.Unsubscribed -> {
                     pendingUnsubscribe = false
                     Toast.makeText(context, unsubscribedMessage, Toast.LENGTH_SHORT).show()
+                    forgetFeed(context, viewModel.feedId, viewModel.feedInfo.value)
                     onSelectFeed(LastViewedStore.ALL)
                 }
 
@@ -302,7 +308,6 @@ fun FeedScreen(
     }
     LaunchedEffect(viewModel.feedId) {
         if (viewModel.feedId.isNotBlank()) {
-            LastViewedStore.set(context, FEEDS_FEATURE, viewModel.feedId)
             // Mark the feed's notifications read on the server so the bell
             // clears on web / other devices, not just the local tray.
             viewModel.clearNotifications()
@@ -322,6 +327,19 @@ fun FeedScreen(
     val error by viewModel.error.collectAsState()
     val isNotFound by viewModel.isNotFound.collectAsState()
     val gone by viewModel.gone.collectAsState()
+    // The feed Feeds opens on, gone from the user's feeds since: deleted, or
+    // left on another device. It is forgotten, and one the router reopened
+    // gives way to every feed at once, as the web's does; one deleted while
+    // on screen keeps saying so.
+    val drawerLoaded by feedListViewModel.loaded.collectAsState()
+    ForgetGone(
+        feature = FEEDS_FEATURE,
+        id = viewModel.feedId,
+        missing = feedMissing(viewModel.feedId, isNotFound, drawerFeeds.takeIf { drawerLoaded }),
+        deleted = gone != null,
+        names = { feedNames(viewModel.feedInfo.value) },
+        onAll = { onSelectFeed(LastViewedStore.ALL) },
+    )
     val currentSort by viewModel.currentSort.collectAsState()
     val currentTag by viewModel.currentTag.collectAsState()
     val unreadOnly by viewModel.unreadOnly.collectAsState()
@@ -440,6 +458,9 @@ fun FeedScreen(
         selectedId = currentDrawerId,
         onItemClick = { item ->
             drawerScope.launch { drawerState.close() }
+            // Picking a feed in the drawer, the one on screen too, makes it
+            // the one Feeds opens on.
+            pickFeed(context, item.id)
             if (item.id != currentDrawerId) onSelectFeed(item.id)
         },
         actions = {

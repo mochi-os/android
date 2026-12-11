@@ -277,7 +277,8 @@ class WikiListViewModel @Inject constructor(
         _uiState.value = _uiState.value.copy(unsubscribeCandidate = null)
     }
 
-    fun confirmUnsubscribe() {
+    /** Leave the wiki asked about; [left] hears it once the server has. */
+    fun confirmUnsubscribe(left: (WikiInfo) -> Unit = {}) {
         val wiki = _uiState.value.unsubscribeCandidate ?: return
         viewModelScope.launch {
             _uiState.value = _uiState.value.copy(
@@ -287,6 +288,7 @@ class WikiListViewModel @Inject constructor(
             try {
                 repo.unsubscribeWiki(wiki.fingerprint ?: wiki.id)
                 _uiState.value = _uiState.value.copy(unsubscribingId = null)
+                left(wiki)
             } catch (e: Exception) {
                 _uiState.value = _uiState.value.copy(unsubscribingId = null)
                 val message = e.toMochiError().userMessage()

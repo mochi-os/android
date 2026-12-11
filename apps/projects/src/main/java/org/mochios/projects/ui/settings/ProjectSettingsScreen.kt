@@ -34,6 +34,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -45,6 +46,7 @@ import org.mochios.android.ui.components.MochiTabRow
 import org.mochios.android.ui.components.SubscriberSettings as SubscriberSettingsLayout
 import org.mochios.projects.R
 import org.mochios.projects.model.Project
+import org.mochios.projects.ui.router.forgetProject
 import org.mochios.android.R as MochiR
 
 private enum class SettingsTab(val titleRes: Int, val icon: ImageVector) {
@@ -60,6 +62,13 @@ fun ProjectSettingsScreen(
     viewModel: ProjectSettingsViewModel = hiltViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsState()
+    // A project the user has left or deleted is no longer the one Projects
+    // opens on.
+    val context = LocalContext.current
+    val left = {
+        forgetProject(context, viewModel.projectId, uiState.project)
+        onProjectDeleted()
+    }
     var selectedTabKey by rememberSaveable { mutableStateOf(SettingsTab.General.name) }
     val tabs = SettingsTab.entries
     val selectedTab = tabs.firstOrNull { tab -> tab.name == selectedTabKey } ?: SettingsTab.General
@@ -127,7 +136,7 @@ fun ProjectSettingsScreen(
 
                 !canManage -> SubscriberSettings(
                     project = project,
-                    onUnsubscribe = { viewModel.unsubscribe { onProjectDeleted() } }
+                    onUnsubscribe = { viewModel.unsubscribe { left() } }
                 )
 
                 else -> {
@@ -143,7 +152,7 @@ fun ProjectSettingsScreen(
                         SettingsTab.General -> GeneralTab(
                             uiState = uiState,
                             viewModel = viewModel,
-                            onProjectDeleted = onProjectDeleted
+                            onProjectDeleted = left
                         )
                         SettingsTab.Access -> AccessTab(
                             uiState = uiState,

@@ -103,6 +103,7 @@ import org.mochios.android.ui.components.ErrorState
 import org.mochios.android.ui.components.FilterChipRow
 import org.mochios.android.ui.components.FilterSheet
 import org.mochios.android.ui.components.HintBar
+import org.mochios.android.ui.components.ForgetGone
 import org.mochios.android.ui.components.LastViewedStore
 import org.mochios.android.ui.components.MochiAlertDialog
 import org.mochios.android.ui.components.MochiCard
@@ -125,6 +126,8 @@ import org.mochios.projects.ui.`object`.ObjectDetailSheet
 import org.mochios.projects.ui.board.BoardView
 import org.mochios.projects.ui.projectlist.ProjectListViewModel
 import org.mochios.projects.ui.router.PROJECTS_FEATURE
+import org.mochios.projects.ui.router.projectMissing
+import org.mochios.projects.ui.router.projectNames
 import org.mochios.projects.ui.tree.TreeView
 
 
@@ -153,11 +156,6 @@ fun ProjectScreen(
     val drawerScope = rememberCoroutineScope()
     val listUiState by listViewModel.uiState.collectAsState()
 
-    LaunchedEffect(projectId) {
-        if (projectId.isNotBlank()) {
-            LastViewedStore.set(context, PROJECTS_FEATURE, projectId)
-        }
-    }
     VisibleEntityEffect("projects", projectId, socketKey = projectId)
 
     // Every project: the All projects search filters its own list, not the drawer.
@@ -184,6 +182,10 @@ fun ProjectScreen(
         selectedId = projectId,
         onItemClick = { item ->
             drawerScope.launch { drawerState.close() }
+            // Picking a project in the drawer, the one on screen too, makes
+            // it the one Projects opens on; opening one from a notification
+            // or a link does not.
+            LastViewedStore.set(context, PROJECTS_FEATURE, item.id)
             when {
                 item.id == LastViewedStore.ALL -> onSelectAll()
                 item.id != projectId -> onSelectProject(item.id)
@@ -212,7 +214,11 @@ fun ProjectScreen(
             projectId == LastViewedStore.ALL -> {
                 AllProjectsContent(
                     onOpenDrawer = { drawerScope.launch { drawerState.open() } },
-                    onProjectClick = onSelectProject,
+                    // A project picked from the list is picked as from the drawer.
+                    onProjectClick = { id ->
+                        LastViewedStore.set(context, PROJECTS_FEATURE, id)
+                        onSelectProject(id)
+                    },
                     onOpenNotifications = onOpenNotifications,
                     viewModel = listViewModel,
                 )
@@ -237,6 +243,9 @@ fun ProjectScreen(
                     onCopyObject = onCopyObject,
                     onOpenNotifications = onOpenNotifications,
                     initialObjectId = initialObjectId,
+                    projects = listUiState.projects,
+                    projectsLoaded = listUiState.loaded,
+                    onAll = onSelectAll,
                 )
             }
         }
@@ -472,6 +481,9 @@ private fun ProjectContent(
     onCopyObject: (String) -> Unit,
     onOpenNotifications: () -> Unit,
     initialObjectId: String? = null,
+    projects: List<Project> = emptyList(),
+    projectsLoaded: Boolean = false,
+    onAll: () -> Unit = {},
     viewModel: ProjectViewModel = hiltViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsState()
@@ -547,6 +559,20 @@ private fun ProjectContent(
     }
 
     val details = uiState.projectDetails
+    // The project Projects opens on, gone from the user's projects since:
+    // deleted, or left on another device. It is forgotten, and one the router
+    // reopened gives way to every project at once.
+    ForgetGone(
+        feature = PROJECTS_FEATURE,
+        id = viewModel.projectId,
+        missing = projectMissing(
+            viewModel.projectId,
+            uiState.error is MochiError.NotFoundError && details == null,
+            projects.takeIf { projectsLoaded },
+        ),
+        names = { projectNames(uiState.projectDetails?.project) },
+        onAll = onAll,
+    )
     val activeView = viewModel.getActiveView()
     // "Re-order columns" names a gesture nothing on the board shows, so it puts
     // the instructions across the top of the board until closed.

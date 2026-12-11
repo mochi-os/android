@@ -105,6 +105,7 @@ import org.mochios.android.ui.components.ErrorState
 import org.mochios.android.ui.components.FilterChipRow
 import org.mochios.android.ui.components.FilterSheet
 import org.mochios.android.ui.components.HintBar
+import org.mochios.android.ui.components.ForgetGone
 import org.mochios.android.ui.components.LastViewedStore
 import org.mochios.android.ui.components.MochiAlertDialog
 import org.mochios.android.ui.components.MochiCard
@@ -127,6 +128,8 @@ import org.mochios.crm.ui.`object`.ObjectDetailSheet
 import org.mochios.crm.ui.board.BoardView
 import org.mochios.crm.ui.crmlist.CrmListViewModel
 import org.mochios.crm.ui.router.CRM_FEATURE
+import org.mochios.crm.ui.router.crmMissing
+import org.mochios.crm.ui.router.crmNames
 import org.mochios.crm.ui.tree.TreeView
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -153,11 +156,6 @@ fun CrmScreen(
     val drawerScope = rememberCoroutineScope()
     val listUiState by listViewModel.uiState.collectAsState()
 
-    LaunchedEffect(crmId) {
-        if (crmId.isNotBlank()) {
-            LastViewedStore.set(context, CRM_FEATURE, crmId)
-        }
-    }
     VisibleEntityEffect("crm", crmId, socketKey = crmId)
 
     // Every CRM: the All CRMs search filters its own list, not the drawer.
@@ -184,6 +182,10 @@ fun CrmScreen(
         selectedId = crmId,
         onItemClick = { item ->
             drawerScope.launch { drawerState.close() }
+            // Picking a CRM in the drawer, the one on screen too, makes it
+            // the one the app opens on; opening one from a notification or a
+            // link does not.
+            LastViewedStore.set(context, CRM_FEATURE, item.id)
             when {
                 item.id == LastViewedStore.ALL -> onSelectAll()
                 item.id != crmId -> onSelectCrm(item.id)
@@ -212,7 +214,11 @@ fun CrmScreen(
             crmId == LastViewedStore.ALL -> {
                 AllCrmsContent(
                     onOpenDrawer = { drawerScope.launch { drawerState.open() } },
-                    onCrmClick = onSelectCrm,
+                    // A CRM picked from the list is picked as from the drawer.
+                    onCrmClick = { id ->
+                        LastViewedStore.set(context, CRM_FEATURE, id)
+                        onSelectCrm(id)
+                    },
                     onOpenNotifications = onOpenNotifications,
                     viewModel = listViewModel,
                 )
@@ -236,6 +242,9 @@ fun CrmScreen(
                     onCopyObject = onCopyObject,
                     onOpenNotifications = onOpenNotifications,
                     initialObjectId = initialObjectId,
+                    crms = listUiState.crm,
+                    crmsLoaded = listUiState.loaded,
+                    onAll = onSelectAll,
                 )
             }
         }
@@ -468,6 +477,9 @@ private fun CrmContent(
     onCopyObject: (String) -> Unit,
     onOpenNotifications: () -> Unit,
     initialObjectId: String? = null,
+    crms: List<Crm> = emptyList(),
+    crmsLoaded: Boolean = false,
+    onAll: () -> Unit = {},
     viewModel: CrmViewModel = hiltViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsState()
@@ -551,6 +563,20 @@ private fun CrmContent(
     }
 
     val details = uiState.crmDetails
+    // The CRM the app opens on, gone from the user's CRMs since: deleted, or
+    // left on another device. It is forgotten, and one the router reopened
+    // gives way to every CRM at once.
+    ForgetGone(
+        feature = CRM_FEATURE,
+        id = viewModel.crmId,
+        missing = crmMissing(
+            viewModel.crmId,
+            uiState.error is MochiError.NotFoundError && details == null,
+            crms.takeIf { crmsLoaded },
+        ),
+        names = { crmNames(uiState.crmDetails?.crm) },
+        onAll = onAll,
+    )
     val activeView = viewModel.getActiveView()
     // "Re-order columns" names a gesture nothing on the board shows, so it puts
     // the instructions across the top of the board until closed.

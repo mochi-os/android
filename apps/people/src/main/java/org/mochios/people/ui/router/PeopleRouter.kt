@@ -5,6 +5,7 @@
 
 package org.mochios.people.ui.router
 
+import android.content.Context
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.CircularProgressIndicator
@@ -14,6 +15,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import org.mochios.android.ui.components.LastViewedStore
+import org.mochios.people.ui.components.PeopleSidebarSection
+import org.mochios.people.ui.components.peopleDrawerBook
+import org.mochios.people.ui.components.peopleDrawerSection
 
 @Composable
 fun PeopleRouter(onResolve: (section: String) -> Unit) {
@@ -27,16 +31,23 @@ fun PeopleRouter(onResolve: (section: String) -> Unit) {
 }
 
 /**
- * Records the section the user is looking at, so the next launch lands there.
- * Called by each section screen rather than by the navigation graph, which has
- * no context of its own.
+ * Make the section of drawer row [itemId] the one People opens on: the user
+ * picked it, the one on screen too. An address book is in Contacts; a group
+ * is no section. Opening a section from a notification or a link leaves the
+ * pick alone.
  */
-@Composable
-fun RememberPeopleSection(section: String) {
-    val context = LocalContext.current
-    LaunchedEffect(section) {
-        LastViewedStore.set(context, PEOPLE_FEATURE, section)
+fun pickPeopleSection(context: Context, itemId: String) {
+    val section = if (peopleDrawerBook(itemId) != null) {
+        PeopleSection.CONTACTS
+    } else {
+        when (peopleDrawerSection(itemId)) {
+            PeopleSidebarSection.CONTACTS -> PeopleSection.CONTACTS
+            PeopleSidebarSection.INVITATIONS -> PeopleSection.INVITATIONS
+            PeopleSidebarSection.PROFILE -> PeopleSection.PROFILE
+            null -> return
+        }
     }
+    LastViewedStore.set(context, PEOPLE_FEATURE, section)
 }
 
 /** [LastViewedStore] key for the people module. */

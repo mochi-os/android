@@ -5,6 +5,7 @@
 
 package org.mochios.projects.ui.router
 
+import android.content.Context
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.CircularProgressIndicator
@@ -14,13 +15,17 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import org.mochios.android.ui.components.LastViewedStore
+import org.mochios.projects.model.Project
 
+/**
+ * Start destination: routes to the project the user last picked in the
+ * drawer or the All projects list, or All projects when none was.
+ */
 @Composable
 fun ProjectsRouter(onResolve: (projectId: String) -> Unit) {
     val context = LocalContext.current
     LaunchedEffect(Unit) {
-        val target = LastViewedStore.get(context, PROJECTS_FEATURE) ?: LastViewedStore.ALL
-        onResolve(target)
+        onResolve(LastViewedStore.restore(context, PROJECTS_FEATURE))
     }
     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         CircularProgressIndicator()
@@ -28,3 +33,23 @@ fun ProjectsRouter(onResolve: (projectId: String) -> Unit) {
 }
 
 const val PROJECTS_FEATURE = "projects"
+
+/** The names [project] may be stored under: its id and its fingerprint. */
+fun projectNames(project: Project?): List<String?> = listOf(project?.id, project?.fingerprint)
+
+/**
+ * Forget the project Projects opens on if it is the one the user has left or
+ * deleted, under any of its names: [projectId] as its screen was opened, or
+ * [project]'s own.
+ */
+fun forgetProject(context: Context, projectId: String, project: Project?) {
+    LastViewedStore.drop(context, PROJECTS_FEATURE, listOf(projectId) + projectNames(project))
+}
+
+/**
+ * Whether [projectId] is gone from the user's projects: [notFound] on the
+ * server, or not among [projects], the user's projects once they are read
+ * (null before).
+ */
+fun projectMissing(projectId: String, notFound: Boolean, projects: List<Project>?): Boolean =
+    LastViewedStore.gone(projectId, notFound, projects?.flatMap { project -> listOf(project.id, project.fingerprint) })

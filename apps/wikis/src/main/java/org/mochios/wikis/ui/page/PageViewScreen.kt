@@ -78,7 +78,6 @@ import org.mochios.android.i18n.formatTimestamp
 import org.mochios.android.ui.components.RssRevokeDialog
 import org.mochios.android.ui.components.EmptyState
 import org.mochios.android.ui.components.ErrorState
-import org.mochios.android.ui.components.LastViewedStore
 import org.mochios.android.ui.components.MochiAlertDialog
 import org.mochios.android.ui.components.MochiButton
 import org.mochios.android.ui.components.MochiIconButton
@@ -98,7 +97,8 @@ import org.mochios.wikis.ui.components.WikiDrawerViewModel
 import org.mochios.wikis.ui.components.WikiNavDrawer
 import org.mochios.wikis.ui.dialog.RenamePageDialog
 import org.mochios.wikis.ui.router.RememberWikiPage
-import org.mochios.wikis.ui.router.WIKIS_FEATURE
+import org.mochios.wikis.ui.router.forgetWiki
+import org.mochios.wikis.ui.router.wikiNames
 import org.mochios.android.R as MochiR
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -133,13 +133,14 @@ fun PageViewScreen(
         navController.openCanonical(viewModel.wikiId, viewModel.slug, state.page?.slug)
     }
 
-    // The wiki and page WikisRouter opens at the next launch.
-    RememberWikiPage(viewModel.wikiId, viewModel.slug)
+    // The page WikisRouter opens at the next launch, if this is the wiki
+    // picked.
+    RememberWikiPage(viewModel.wikiId, viewModel.slug, wikiNames(state.wiki))
 
     // A wiki that no longer answers is not opened at the next launch.
     LaunchedEffect(state.error) {
         if (state.error is MochiError.NotFoundError && state.wiki == null) {
-            LastViewedStore.drop(context, WIKIS_FEATURE, viewModel.wikiId)
+            forgetWiki(context, viewModel.wikiId, null)
         }
     }
 
@@ -479,6 +480,7 @@ fun PageViewScreen(
                 scope.launch {
                     try {
                         viewModel.unsubscribe()
+                        forgetWiki(context, viewModel.wikiId, state.wiki)
                         snackbar.showSnackbar(
                             resources.getString(R.string.wikis_unsubscribe_success)
                         )

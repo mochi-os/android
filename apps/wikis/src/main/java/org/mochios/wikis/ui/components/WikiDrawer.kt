@@ -17,6 +17,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
@@ -38,6 +39,7 @@ import org.mochios.wikis.R
 import org.mochios.wikis.model.WikiInfo
 import org.mochios.wikis.navigation.WikisApp
 import org.mochios.wikis.repository.WikisRepository
+import org.mochios.wikis.ui.router.pickWiki
 import javax.inject.Inject
 import org.mochios.android.R as MochiR
 
@@ -100,6 +102,7 @@ fun WikiDrawer(
     content: @Composable () -> Unit,
 ) {
     val scope = rememberCoroutineScope()
+    val context = LocalContext.current
     val items = remember(wikis) {
         wikis.map { wiki ->
             DrawerItem(
@@ -122,6 +125,10 @@ fun WikiDrawer(
         selectedId = selectedId,
         onItemClick = { item ->
             scope.launch { drawerState.close() }
+            // Picking a wiki, or All wikis, the one on screen too, makes it
+            // what Wikis opens on; opening one from a notification or a link
+            // does not.
+            pickWiki(context, item.id)
             when {
                 item.id == WikisApp.HOME -> onSelectAll()
                 item.id != selectedId -> onSelectWiki(item.id)

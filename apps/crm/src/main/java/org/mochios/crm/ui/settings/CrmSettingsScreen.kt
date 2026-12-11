@@ -34,6 +34,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -45,6 +46,7 @@ import org.mochios.android.ui.components.MochiTabRow
 import org.mochios.android.ui.components.SubscriberSettings as SubscriberSettingsLayout
 import org.mochios.crm.R
 import org.mochios.crm.model.Crm
+import org.mochios.crm.ui.router.forgetCrm
 import org.mochios.android.R as MochiR
 
 private enum class SettingsTab(val titleRes: Int, val icon: ImageVector) {
@@ -60,6 +62,12 @@ fun CrmSettingsScreen(
     viewModel: CrmSettingsViewModel = hiltViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsState()
+    // A CRM the user has left or deleted is no longer the one the app opens on.
+    val context = LocalContext.current
+    val left = {
+        forgetCrm(context, viewModel.crmId, uiState.crm)
+        onCrmDeleted()
+    }
     var selectedTabKey by rememberSaveable { mutableStateOf(SettingsTab.General.name) }
     val tabs = SettingsTab.entries
     val selectedTab = tabs.firstOrNull { tab -> tab.name == selectedTabKey } ?: SettingsTab.General
@@ -130,7 +138,7 @@ fun CrmSettingsScreen(
 
                 !canManage -> SubscriberSettings(
                     crm = crm,
-                    onUnsubscribe = { viewModel.unsubscribe { onCrmDeleted() } }
+                    onUnsubscribe = { viewModel.unsubscribe { left() } }
                 )
 
                 else -> {
@@ -146,7 +154,7 @@ fun CrmSettingsScreen(
                         SettingsTab.General -> GeneralTab(
                             uiState = uiState,
                             viewModel = viewModel,
-                            onCrmDeleted = onCrmDeleted
+                            onCrmDeleted = left
                         )
                         SettingsTab.Access -> AccessTab(
                             uiState = uiState,

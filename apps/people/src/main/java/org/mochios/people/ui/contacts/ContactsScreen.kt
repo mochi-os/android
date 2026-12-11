@@ -85,8 +85,6 @@ import org.mochios.people.ui.components.PeopleDrawer
 import org.mochios.people.ui.components.PeopleDrawerNavigation
 import org.mochios.people.ui.components.PeopleSidebarSection
 import org.mochios.people.ui.components.peopleBookItemId
-import org.mochios.people.ui.router.PeopleSection
-import org.mochios.people.ui.router.RememberPeopleSection
 import org.mochios.android.R as MochiR
 import org.mochios.android.i18n.LocalFormat
 import org.mochios.people.model.Book
@@ -115,8 +113,6 @@ fun ContactsScreen(
     val drawerScope = rememberCoroutineScope()
     // The book this screen is showing, once the list has arrived.
     val book = uiState.books.firstOrNull { it.id == viewModel.book }
-
-    RememberPeopleSection(PeopleSection.CONTACTS)
 
     // Deep-link entry: `?action=add` opens the add-contact screen once. Saved
     // rather than remembered, so coming back from that screen — which composes

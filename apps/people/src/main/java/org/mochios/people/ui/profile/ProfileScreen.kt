@@ -119,8 +119,6 @@ import org.mochios.people.model.ProfileAccount
 import org.mochios.people.ui.components.PeopleDrawer
 import org.mochios.people.ui.components.PeopleDrawerNavigation
 import org.mochios.people.ui.components.PeopleSidebarSection
-import org.mochios.people.ui.router.PeopleSection
-import org.mochios.people.ui.router.RememberPeopleSection
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -149,8 +147,6 @@ fun ProfileScreen(
             viewModel.clearError()
         }
     }
-
-    RememberPeopleSection(PeopleSection.PROFILE)
 
     PeopleDrawer(
         drawerState = drawerState,

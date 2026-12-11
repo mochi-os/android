@@ -55,6 +55,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -91,7 +92,8 @@ import org.mochios.wikis.model.Recommendation
 import org.mochios.wikis.model.WikiInfo
 import org.mochios.wikis.navigation.WikisApp
 import org.mochios.wikis.ui.components.WikiDrawer
-import org.mochios.wikis.ui.router.RememberWikiList
+import org.mochios.wikis.ui.router.forgetWiki
+import org.mochios.wikis.ui.router.pickWiki
 import org.mochios.android.R as MochiR
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -102,6 +104,7 @@ fun WikiListScreen(
     viewModel: WikiListViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsState()
+    val context = LocalContext.current
     val snackbarHostState = remember { SnackbarHostState() }
     val drawerState = rememberDrawerState(DrawerValue.Closed)
     val drawerScope = rememberCoroutineScope()
@@ -118,9 +121,6 @@ fun WikiListScreen(
     val revokedMessage = stringResource(R.string.wikis_rss_revoked)
     val revokeFailedMessage = stringResource(R.string.wikis_rss_revoke_failed)
     val clipboardLabel = stringResource(R.string.wikis_clipboard_label_rss)
-
-    // The list is the all-wikis view: shown, it is what the next launch opens.
-    RememberWikiList()
 
     // Side-effect events from the ViewModel: toast strings + open-wiki
     // navigation. Kept here so the NavController stays out of ViewModel scope.
@@ -296,6 +296,8 @@ fun WikiListScreen(
                                 wikis = visible,
                                 unsubscribingId = uiState.unsubscribingId,
                                 onOpen = { wiki ->
+                                    // A wiki picked from the list is picked as from the drawer.
+                                    pickWiki(context, wiki.fingerprint ?: wiki.id)
                                     navController.navigate(WikisApp.wikiHome(wiki.fingerprint ?: wiki.id))
                                 },
                                 onUnsubscribe = viewModel::requestUnsubscribe,
@@ -314,7 +316,9 @@ fun WikiListScreen(
             title = stringResource(R.string.wikis_unsubscribe_confirm_title),
             text = stringResource(R.string.wikis_unsubscribe_confirm_message, candidate.name),
             confirmText = stringResource(R.string.wikis_unsubscribe_action),
-            onConfirm = { viewModel.confirmUnsubscribe() },
+            onConfirm = {
+                viewModel.confirmUnsubscribe { wiki -> forgetWiki(context, wiki.fingerprint ?: wiki.id, wiki) }
+            },
             destructive = true,
             dismissText = stringResource(MochiR.string.common_cancel),
         )

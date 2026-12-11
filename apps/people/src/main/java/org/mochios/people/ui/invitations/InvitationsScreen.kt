@@ -89,8 +89,6 @@ import org.mochios.people.model.FriendInvite
 import org.mochios.people.ui.components.PeopleDrawer
 import org.mochios.people.ui.components.PeopleDrawerNavigation
 import org.mochios.people.ui.components.PeopleSidebarSection
-import org.mochios.people.ui.router.PeopleSection
-import org.mochios.people.ui.router.RememberPeopleSection
 import org.mochios.android.R as MochiR
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -110,8 +108,6 @@ fun InvitationsScreen(
     // Snackbar toasts on accept/decline/cancel/policy-update, matching web.
     val snackbarHostState = remember { SnackbarHostState() }
     InvitationsSnackbars(viewModel.events, snackbarHostState)
-
-    RememberPeopleSection(PeopleSection.INVITATIONS)
 
     PeopleDrawer(
         drawerState = drawerState,

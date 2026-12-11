@@ -36,6 +36,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -48,6 +49,7 @@ import org.mochios.android.ui.components.SubscriberSettings as SubscriberSetting
 import org.mochios.android.api.MochiError
 import org.mochios.forums.R
 import org.mochios.forums.model.Forum
+import org.mochios.forums.ui.router.forgetForum
 import org.mochios.android.R as MochiR
 
 /**
@@ -106,12 +108,20 @@ fun ForumSettingsScreen(
         }
     }
 
+    // A forum the user has left is no longer the one Forums opens on.
+    val context = LocalContext.current
     LaunchedEffect(uiState.deleted) {
-        if (uiState.deleted) onForumDeleted()
+        if (uiState.deleted) {
+            forgetForum(context, viewModel.forumId, uiState.forum)
+            onForumDeleted()
+        }
     }
 
     LaunchedEffect(uiState.unsubscribed) {
-        if (uiState.unsubscribed) onUnsubscribed()
+        if (uiState.unsubscribed) {
+            forgetForum(context, viewModel.forumId, uiState.forum)
+            onUnsubscribed()
+        }
     }
 
     // Surface transient errors (post-load) via the snackbar; a hard load failure

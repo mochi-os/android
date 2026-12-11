@@ -51,6 +51,10 @@ class FeedListViewModel @Inject constructor(
     private val _error = MutableStateFlow<MochiError?>(null)
     val error: StateFlow<MochiError?> = _error.asStateFlow()
 
+    /** Whether [feeds] has been read, so a feed missing from it is not the user's. */
+    private val _loaded = MutableStateFlow(false)
+    val loaded: StateFlow<Boolean> = _loaded.asStateFlow()
+
     private val subscriptionIds = mutableListOf<String>()
 
     /** The feed keys [subscriptionIds] cover, so an unchanged list keeps its sockets. */
@@ -92,6 +96,7 @@ class FeedListViewModel @Inject constructor(
                 val feedList = info.feeds
                     .sortedWith(compareBy(NaturalCompare) { feed -> feed.name })
                 _feeds.value = overlay(feedList)
+                _loaded.value = true
                 _hasAi.value = info.hasAi
                 subscribeToWebSockets(info)
             } catch (e: CancellationException) {
@@ -138,6 +143,7 @@ class FeedListViewModel @Inject constructor(
                 val feedList = info.feeds
                     .sortedWith(compareBy(NaturalCompare) { feed -> feed.name })
                 _feeds.value = overlay(feedList)
+                _loaded.value = true
                 _hasAi.value = info.hasAi
                 _error.value = null
                 subscribeToWebSockets(info)
@@ -205,6 +211,7 @@ class FeedListViewModel @Inject constructor(
             val feedList = info.feeds
                 .sortedWith(compareBy(NaturalCompare) { feed -> feed.name })
             _feeds.value = overlay(feedList)
+            _loaded.value = true
             _hasAi.value = info.hasAi
             _error.value = null
             subscribeToWebSockets(info)

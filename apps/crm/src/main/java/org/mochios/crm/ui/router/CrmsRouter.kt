@@ -5,6 +5,7 @@
 
 package org.mochios.crm.ui.router
 
+import android.content.Context
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.CircularProgressIndicator
@@ -14,12 +15,18 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import org.mochios.android.ui.components.LastViewedStore
+import org.mochios.crm.model.Crm
 
+/**
+ * Start destination: routes to the CRM the user last picked in the drawer or
+ * the All CRMs list; an empty string means none was ever picked, and
+ * [CrmScreen] opens the drawer.
+ */
 @Composable
 fun CrmsRouter(onResolve: (crmId: String) -> Unit) {
     val context = LocalContext.current
     LaunchedEffect(Unit) {
-        onResolve(LastViewedStore.get(context, CRM_FEATURE).orEmpty())
+        onResolve(LastViewedStore.restore(context, CRM_FEATURE, none = ""))
     }
     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         CircularProgressIndicator()
@@ -27,3 +34,22 @@ fun CrmsRouter(onResolve: (crmId: String) -> Unit) {
 }
 
 const val CRM_FEATURE = "crm"
+
+/** The names [crm] may be stored under: its id and its fingerprint. */
+fun crmNames(crm: Crm?): List<String?> = listOf(crm?.id, crm?.fingerprint)
+
+/**
+ * Forget the CRM the app opens on if it is the one the user has left or
+ * deleted, under any of its names: [crmId] as its screen was opened, or
+ * [crm]'s own.
+ */
+fun forgetCrm(context: Context, crmId: String, crm: Crm?) {
+    LastViewedStore.drop(context, CRM_FEATURE, listOf(crmId) + crmNames(crm))
+}
+
+/**
+ * Whether [crmId] is gone from the user's CRMs: [notFound] on the server, or
+ * not among [crms], the user's CRMs once they are read (null before).
+ */
+fun crmMissing(crmId: String, notFound: Boolean, crms: List<Crm>?): Boolean =
+    LastViewedStore.gone(crmId, notFound, crms?.flatMap { crm -> listOf(crm.id, crm.fingerprint) })
