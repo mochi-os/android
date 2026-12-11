@@ -695,4 +695,6 @@
     <string name="handles_given">Gebruikersnaam toegekend</string>
     <string name="handles_give_failed">Kan de gebruikersnaam niet toekennen</string>
     <string name="system_status_bluesky_relay">Bluesky-relais</string>
+    <string name="domain_handles">Gebruikersnamen</string>
+    <string name="domain_handles_open">Openstellen voor iedereen</string>
 </resources>

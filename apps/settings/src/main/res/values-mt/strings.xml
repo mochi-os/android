@@ -734,4 +734,6 @@
     <string name="handles_given">Isem tal-utent mogħti</string>
     <string name="handles_give_failed">Ma setax jingħata l-isem tal-utent</string>
     <string name="system_status_bluesky_relay">Ir-relay ta\' Bluesky</string>
+    <string name="domain_handles">Ismijiet tal-utent</string>
+    <string name="domain_handles_open">Iftaħ għal kulħadd</string>
 </resources>

@@ -695,4 +695,6 @@
     <string name="handles_given">අන්වර්ථ නාමය ලබා දෙන ලදී</string>
     <string name="handles_give_failed">අන්වර්ථ නාමය ලබා දිය නොහැකි විය</string>
     <string name="system_status_bluesky_relay">Bluesky රිලේ</string>
+    <string name="domain_handles">අන්වර්ථ නාම</string>
+    <string name="domain_handles_open">සැමට විවෘත කරන්න</string>
 </resources>

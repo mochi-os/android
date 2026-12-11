@@ -683,4 +683,6 @@
     <string name="handles_given">A ti fi ìnagijẹ fúnni</string>
     <string name="handles_give_failed">Kò lè fi ìnagijẹ náà fúnni</string>
     <string name="system_status_bluesky_relay">Àfisẹ́ Bluesky</string>
+    <string name="domain_handles">Àwọn ìnagijẹ</string>
+    <string name="domain_handles_open">Ṣí sílẹ̀ fún gbogbo ènìyàn</string>
 </resources>

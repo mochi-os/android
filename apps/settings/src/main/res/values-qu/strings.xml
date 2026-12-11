@@ -694,4 +694,6 @@
     <string name="handles_given">Identificador qusqa</string>
     <string name="handles_give_failed">Identificadorta mana quyta atikurqanchu</string>
     <string name="system_status_bluesky_relay">Bluesky relaynin</string>
+    <string name="domain_handles">Identificadorkuna</string>
+    <string name="domain_handles_open">Llapanpaq kichay</string>
 </resources>

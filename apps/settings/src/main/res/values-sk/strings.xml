@@ -713,4 +713,6 @@
     <string name="handles_given">Prezývka pridelená</string>
     <string name="handles_give_failed">Prezývku sa nepodarilo prideliť</string>
     <string name="system_status_bluesky_relay">Relé Bluesky</string>
+    <string name="domain_handles">Prezývky</string>
+    <string name="domain_handles_open">Otvoriť všetkým</string>
 </resources>

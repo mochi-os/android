@@ -695,4 +695,6 @@
     <string name="handles_given">An ba da sunan mai amfani</string>
     <string name="handles_give_failed">Ba a iya ba da sunan mai amfani ba</string>
     <string name="system_status_bluesky_relay">Mai watsawa na Bluesky</string>
+    <string name="domain_handles">Sunayen mai amfani</string>
+    <string name="domain_handles_open">Buɗe wa kowa</string>
 </resources>

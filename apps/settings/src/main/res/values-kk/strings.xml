@@ -695,4 +695,6 @@
     <string name="handles_given">Пайдаланушы аты берілді</string>
     <string name="handles_give_failed">Пайдаланушы атын беру мүмкін болмады</string>
     <string name="system_status_bluesky_relay">Bluesky релесі</string>
+    <string name="domain_handles">Пайдаланушы аттары</string>
+    <string name="domain_handles_open">Барлығына ашу</string>
 </resources>

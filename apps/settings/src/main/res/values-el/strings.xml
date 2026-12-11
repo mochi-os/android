@@ -695,4 +695,6 @@
     <string name="handles_given">Το όνομα χρήστη παραχωρήθηκε</string>
     <string name="handles_give_failed">Δεν ήταν δυνατή η παραχώρηση του ονόματος χρήστη</string>
     <string name="system_status_bluesky_relay">Αναμεταδότης Bluesky</string>
+    <string name="domain_handles">Ονόματα χρήστη</string>
+    <string name="domain_handles_open">Άνοιγμα σε όλους</string>
 </resources>

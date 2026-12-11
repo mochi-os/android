@@ -695,4 +695,6 @@
     <string name="handles_given">نام کاربری اختصاص داده شد</string>
     <string name="handles_give_failed">اختصاص نام کاربری ممکن نشد</string>
     <string name="system_status_bluesky_relay">رله Bluesky</string>
+    <string name="domain_handles">نام‌های کاربری</string>
+    <string name="domain_handles_open">باز کردن برای همه</string>
 </resources>

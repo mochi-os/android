@@ -161,6 +161,20 @@ class OAuthRefusalTest {
     }
 
     @Test
+    fun `a begin the server refuses leaves the refusal naming the ceremony still open`() {
+        beginGoogle()
+        // A Mastodon sign-in the server does not begin: the Google ceremony,
+        // its verifier and nonce, are the ones still waiting for a return.
+        model.startOAuth("mastodon", "mochi")
+        model.updateNetworkValue("mastodon.example")
+        server.enqueue(MockResponse().setResponseCode(500).setBody("""{"error": "server_error"}"""))
+        model.confirmNetworkPrompt()
+        take()
+        until { !model.uiState.value.isLoading }
+        assertEquals("THE POINT: the provider of the ceremony returned from", "Your Google email is not verified", refused("email_unverified"))
+    }
+
+    @Test
     fun `a refusal for a sign-in this screen did not begin says it without naming a provider`() {
         // As after the app's process ended while the consent was open: the
         // ceremony is kept, but not which provider it was with.

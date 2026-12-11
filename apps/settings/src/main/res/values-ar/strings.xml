@@ -747,4 +747,6 @@
     <string name="handles_given">تم منح المعرّف</string>
     <string name="handles_give_failed">تعذّر منح المعرّف</string>
     <string name="system_status_bluesky_relay">مرحّل Bluesky</string>
+    <string name="domain_handles">المعرّفات</string>
+    <string name="domain_handles_open">فتح للجميع</string>
 </resources>

@@ -695,4 +695,6 @@
     <string name="handles_given">ഉപയോക്തൃനാമം നൽകി</string>
     <string name="handles_give_failed">ഉപയോക്തൃനാമം നൽകാൻ കഴിഞ്ഞില്ല</string>
     <string name="system_status_bluesky_relay">Bluesky റിലേ</string>
+    <string name="domain_handles">ഉപയോക്തൃനാമങ്ങൾ</string>
+    <string name="domain_handles_open">എല്ലാവർക്കുമായി തുറക്കുക</string>
 </resources>

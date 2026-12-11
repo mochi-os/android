@@ -683,4 +683,6 @@
     <string name="handles_given">ハンドルを付与しました</string>
     <string name="handles_give_failed">ハンドルを付与できませんでした</string>
     <string name="system_status_bluesky_relay">Bluesky リレー</string>
+    <string name="domain_handles">ハンドル</string>
+    <string name="domain_handles_open">全員に開放</string>
 </resources>

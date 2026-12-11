@@ -713,4 +713,6 @@
     <string name="handles_given">Vartotojo vardas suteiktas</string>
     <string name="handles_give_failed">Nepavyko suteikti vartotojo vardo</string>
     <string name="system_status_bluesky_relay">Bluesky perdavimo mazgas</string>
+    <string name="domain_handles">Vartotojo vardai</string>
+    <string name="domain_handles_open">Atverti visiems</string>
 </resources>

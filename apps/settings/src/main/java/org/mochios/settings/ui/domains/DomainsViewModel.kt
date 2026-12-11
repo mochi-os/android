@@ -202,6 +202,36 @@ class DomainsViewModel @Inject constructor(
         )
     }
 
+    /**
+     * Open a domain the server set up automatically to everyone's handles,
+     * or set it back. Shown on the tap, as the TLS switch is, and put back if
+     * the server refuses, unless a later tap has moved it since.
+     */
+    fun setAutomatic(name: String, automatic: Boolean) {
+        val before = _uiState.value.domains.firstOrNull { it.domain == name }?.automatic ?: return
+        setAutomaticShown(name, automatic)
+        viewModelScope.launch {
+            try {
+                api.updateDomain(name, automatic = automatic.toString()).unwrapEmpty()
+                refresh(quiet = true)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                if (_uiState.value.domains.any { it.domain == name && it.automatic == automatic }) setAutomaticShown(name, before)
+                _messages.emit(failure(e, R.string.domain_update_failed))
+            }
+        }
+    }
+
+    private fun setAutomaticShown(name: String, automatic: Boolean) {
+        _uiState.value = _uiState.value.copy(
+            domains = _uiState.value.domains.map { if (it.domain == name) it.copy(automatic = automatic) else it },
+            details = _uiState.value.details.mapValues { (key, value) ->
+                if (key == name) value.copy(domain = value.domain.copy(automatic = automatic)) else value
+            },
+        )
+    }
+
     fun createRoute(
         domain: String,
         path: String,

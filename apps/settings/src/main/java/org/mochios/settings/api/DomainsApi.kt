@@ -31,6 +31,10 @@ data class Domain(
     val verified: Int = 0,
     val token: String = "",
     val tls: Int = 0,
+    // Whether the server set the domain up because someone connected through
+    // it: it offers no handles until routed to an owner or opened to
+    // everyone. Only an administrator is sent it, and an older core sends none.
+    val automatic: Boolean = false,
     val created: Long = 0,
     val updated: Long = 0,
 )
@@ -145,6 +149,7 @@ interface DomainsApi {
         @Field("domain") domain: String,
         @Field("verified") verified: String? = null,
         @Field("tls") tls: String? = null,
+        @Field("automatic") automatic: String? = null,
     ): Response<Unit>
 
     @FormUrlEncoded

@@ -721,4 +721,6 @@
     <string name="handles_given">Імя карыстальніка прызначана</string>
     <string name="handles_give_failed">Не ўдалося прызначыць імя карыстальніка</string>
     <string name="system_status_bluesky_relay">Рэле Bluesky</string>
+    <string name="domain_handles">Імёны карыстальніка</string>
+    <string name="domain_handles_open">Адкрыць для ўсіх</string>
 </resources>

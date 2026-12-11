@@ -721,4 +721,6 @@
     <string name="handles_given">Ainm-cleachdaiche air a thoirt seachad</string>
     <string name="handles_give_failed">Cha b\' urrainn an t-ainm-cleachdaiche a thoirt seachad</string>
     <string name="system_status_bluesky_relay">Ath-sheachadan Bluesky</string>
+    <string name="domain_handles">Ainmean-cleachdaiche</string>
+    <string name="domain_handles_open">Fosgail do na h-uile</string>
 </resources>

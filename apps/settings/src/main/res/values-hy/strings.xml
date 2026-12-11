@@ -695,4 +695,6 @@
     <string name="handles_given">Օգտանունը տրամադրվեց</string>
     <string name="handles_give_failed">Չհաջողվեց տրամադրել օգտանունը</string>
     <string name="system_status_bluesky_relay">Bluesky ռելե</string>
+    <string name="domain_handles">Օգտանուններ</string>
+    <string name="domain_handles_open">Բացել բոլորի համար</string>
 </resources>

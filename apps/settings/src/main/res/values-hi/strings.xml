@@ -695,4 +695,6 @@
     <string name="handles_given">हैंडल दिया गया</string>
     <string name="handles_give_failed">हैंडल नहीं दिया जा सका</string>
     <string name="system_status_bluesky_relay">Bluesky रिले</string>
+    <string name="domain_handles">हैंडल</string>
+    <string name="domain_handles_open">सभी के लिए खोलें</string>
 </resources>

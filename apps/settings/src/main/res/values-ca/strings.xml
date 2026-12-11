@@ -698,4 +698,6 @@
     <string name="handles_given">Identificador assignat</string>
     <string name="handles_give_failed">No s\'ha pogut assignar l\'identificador</string>
     <string name="system_status_bluesky_relay">Repetidor de Bluesky</string>
+    <string name="domain_handles">Identificadors</string>
+    <string name="domain_handles_open">Obre a tothom</string>
 </resources>

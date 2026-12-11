@@ -734,4 +734,6 @@
     <string name="handles_given">Ainm úsáideora tugtha</string>
     <string name="handles_give_failed">Níorbh fhéidir an t-ainm úsáideora a thabhairt</string>
     <string name="system_status_bluesky_relay">Athsheachadán Bluesky</string>
+    <string name="domain_handles">Ainmneacha úsáideora</string>
+    <string name="domain_handles_open">Oscail do chách</string>
 </resources>

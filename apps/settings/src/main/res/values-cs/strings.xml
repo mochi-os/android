@@ -712,4 +712,6 @@
     <string name="handles_given">Uživatelské jméno přiděleno</string>
     <string name="handles_give_failed">Uživatelské jméno se nepodařilo přidělit</string>
     <string name="system_status_bluesky_relay">Relé Bluesky</string>
+    <string name="domain_handles">Uživatelská jména</string>
+    <string name="domain_handles_open">Otevřít všem</string>
 </resources>

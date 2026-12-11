@@ -695,4 +695,6 @@
     <string name="handles_given">Navê bikarhêner hat dayîn</string>
     <string name="handles_give_failed">Navê bikarhêner nehat dayîn</string>
     <string name="system_status_bluesky_relay">Relêya Bluesky</string>
+    <string name="domain_handles">Navên bikarhêner</string>
+    <string name="domain_handles_open">Ji bo hemû kesan veke</string>
 </resources>

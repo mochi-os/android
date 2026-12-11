@@ -695,4 +695,6 @@
     <string name="handles_given">هينڊل ڏنو ويو</string>
     <string name="handles_give_failed">هينڊل ڏئي نه سگهيا</string>
     <string name="system_status_bluesky_relay">Bluesky ريلي</string>
+    <string name="domain_handles">هينڊل</string>
+    <string name="domain_handles_open">سڀني لاءِ کوليو</string>
 </resources>

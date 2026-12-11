@@ -747,4 +747,6 @@
     <string name="handles_given">Enw defnyddiwr wedi\'i roi</string>
     <string name="handles_give_failed">Methwyd rhoi\'r enw defnyddiwr</string>
     <string name="system_status_bluesky_relay">Relái Bluesky</string>
+    <string name="domain_handles">Enwau defnyddiwr</string>
+    <string name="domain_handles_open">Agor i bawb</string>
 </resources>

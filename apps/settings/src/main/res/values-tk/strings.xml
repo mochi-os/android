@@ -695,4 +695,6 @@
     <string name="handles_given">Lakam berildi</string>
     <string name="handles_give_failed">Lakamy berip bolmady</string>
     <string name="system_status_bluesky_relay">Bluesky geçirijisi</string>
+    <string name="domain_handles">Lakamlar</string>
+    <string name="domain_handles_open">Hemmeler üçin aç</string>
 </resources>

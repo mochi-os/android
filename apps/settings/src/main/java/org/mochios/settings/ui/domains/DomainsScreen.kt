@@ -26,6 +26,7 @@ import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
+import androidx.compose.material.icons.filled.Group
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -162,6 +163,7 @@ fun DomainsScreen(
                             onClearUserResults = { viewModel.clearUserResults() },
                             onVerify = { viewModel.verifyDomain(domain.domain) },
                             onTls = { viewModel.setTls(domain.domain, it) },
+                            onAutomatic = { viewModel.setAutomatic(domain.domain, it) },
                             onDelete = { viewModel.deleteDomain(domain.domain) },
                             onRouteCreate = { path, method, target, priority ->
                                 viewModel.createRoute(domain.domain, path, method, target, priority)
@@ -212,6 +214,7 @@ internal fun DomainCard(
     onClearUserResults: () -> Unit,
     onVerify: () -> Unit,
     onTls: (Boolean) -> Unit,
+    onAutomatic: (Boolean) -> Unit,
     onDelete: () -> Unit,
     onRouteCreate: (path: String, method: String, target: String, priority: Int) -> Unit,
     onRouteUpdate: (path: String, method: String, target: String, priority: Int, enabled: Boolean) -> Unit,
@@ -288,6 +291,23 @@ internal fun DomainCard(
                                 style = MaterialTheme.typography.bodyMedium,
                             )
                             Switch(checked = domain.tls == 1, onCheckedChange = onTls)
+                        }
+                        if (openable(domain, details)) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Text(
+                                    text = stringResource(R.string.domain_handles),
+                                    modifier = Modifier.weight(1f),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                )
+                                MochiOutlinedButton(onClick = { onAutomatic(false) }) {
+                                    Icon(Icons.Default.Group, contentDescription = null, modifier = Modifier.size(16.dp))
+                                    Spacer(Modifier.width(4.dp))
+                                    Text(stringResource(R.string.domain_handles_open))
+                                }
+                            }
                         }
                         Spacer(Modifier.height(8.dp))
                         HorizontalDivider()
@@ -670,6 +690,14 @@ internal fun RouteDialog(
         dismissText = stringResource(MochiR.string.common_cancel),
     )
 }
+
+/**
+ * Whether an administrator may open a domain to everyone's handles: one the
+ * server set up because someone connected through it, which no route at /
+ * (stored as "" in an older row) gives an owner.
+ */
+internal fun openable(domain: Domain, details: DomainDetailsData): Boolean =
+    domain.automatic && details.routes.none { it.path.ifEmpty { "/" } == "/" }
 
 /** A route method's label: the route list and the method picker name it alike. */
 internal fun routeMethodLabel(method: String): Int = when (method) {

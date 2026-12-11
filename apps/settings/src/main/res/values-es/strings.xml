@@ -698,4 +698,6 @@
     <string name="handles_given">Identificador asignado</string>
     <string name="handles_give_failed">No se pudo asignar el identificador</string>
     <string name="system_status_bluesky_relay">Retransmisor de Bluesky</string>
+    <string name="domain_handles">Identificadores</string>
+    <string name="domain_handles_open">Abrir a todos</string>
 </resources>

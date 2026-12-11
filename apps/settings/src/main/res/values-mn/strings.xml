@@ -695,4 +695,6 @@
     <string name="handles_given">Хэрэглэгчийн нэр олгогдлоо</string>
     <string name="handles_give_failed">Хэрэглэгчийн нэрийг олгож чадсангүй</string>
     <string name="system_status_bluesky_relay">Bluesky дамжуулагч</string>
+    <string name="domain_handles">Хэрэглэгчийн нэрс</string>
+    <string name="domain_handles_open">Бүгдэд нээх</string>
 </resources>

@@ -695,4 +695,6 @@
     <string name="handles_given">ਉਪਭੋਗਤਾ ਨਾਮ ਦਿੱਤਾ ਗਿਆ</string>
     <string name="handles_give_failed">ਉਪਭੋਗਤਾ ਨਾਮ ਨਹੀਂ ਦਿੱਤਾ ਜਾ ਸਕਿਆ</string>
     <string name="system_status_bluesky_relay">Bluesky ਰਿਲੇ</string>
+    <string name="domain_handles">ਉਪਭੋਗਤਾ ਨਾਮ</string>
+    <string name="domain_handles_open">ਸਭ ਲਈ ਖੋਲ੍ਹੋ</string>
 </resources>

@@ -695,4 +695,6 @@
     <string name="handles_given">İstifadəçi adı verildi</string>
     <string name="handles_give_failed">İstifadəçi adı verilə bilmədi</string>
     <string name="system_status_bluesky_relay">Bluesky relayı</string>
+    <string name="domain_handles">İstifadəçi adları</string>
+    <string name="domain_handles_open">Hamı üçün aç</string>
 </resources>

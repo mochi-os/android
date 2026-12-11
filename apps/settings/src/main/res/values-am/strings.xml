@@ -695,4 +695,6 @@
     <string name="handles_given">የተጠቃሚ ስም ተሰጥቷል</string>
     <string name="handles_give_failed">የተጠቃሚ ስሙን መስጠት አልተቻለም</string>
     <string name="system_status_bluesky_relay">የBluesky ማስተላለፊያ</string>
+    <string name="domain_handles">የተጠቃሚ ስሞች</string>
+    <string name="domain_handles_open">ለሁሉም ክፈት</string>
 </resources>

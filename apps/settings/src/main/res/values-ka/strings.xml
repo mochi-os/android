@@ -695,4 +695,6 @@
     <string name="handles_given">მომხმარებლის სახელი მიენიჭა</string>
     <string name="handles_give_failed">მომხმარებლის სახელის მინიჭება ვერ მოხერხდა</string>
     <string name="system_status_bluesky_relay">Bluesky-ის რელე</string>
+    <string name="domain_handles">მომხმარებლის სახელები</string>
+    <string name="domain_handles_open">ყველასთვის გახსნა</string>
 </resources>

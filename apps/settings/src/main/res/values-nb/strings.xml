@@ -695,4 +695,6 @@
     <string name="handles_given">Brukernavn tildelt</string>
     <string name="handles_give_failed">Kunne ikke tildele brukernavnet</string>
     <string name="system_status_bluesky_relay">Bluesky-relé</string>
+    <string name="domain_handles">Brukernavn</string>
+    <string name="domain_handles_open">Åpne for alle</string>
 </resources>

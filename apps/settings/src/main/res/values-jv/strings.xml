@@ -682,4 +682,6 @@
     <string name="handles_given">Jeneng panganggo wis diwènèhaké</string>
     <string name="handles_give_failed">Ora bisa mènèhi jeneng panganggo</string>
     <string name="system_status_bluesky_relay">Relay Bluesky</string>
+    <string name="domain_handles">Jeneng panganggo</string>
+    <string name="domain_handles_open">Bukak kanggo kabeh</string>
 </resources>

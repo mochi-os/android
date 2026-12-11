@@ -683,4 +683,6 @@
     <string name="handles_given">핸들을 부여했어요</string>
     <string name="handles_give_failed">핸들을 부여할 수 없었어요</string>
     <string name="system_status_bluesky_relay">Bluesky 릴레이</string>
+    <string name="domain_handles">핸들</string>
+    <string name="domain_handles_open">모두에게 개방</string>
 </resources>

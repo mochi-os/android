@@ -695,4 +695,6 @@
     <string name="handles_given">హ్యాండిల్ ఇవ్వబడింది</string>
     <string name="handles_give_failed">హ్యాండిల్‌ను ఇవ్వలేకపోయింది</string>
     <string name="system_status_bluesky_relay">Bluesky రిలే</string>
+    <string name="domain_handles">హ్యాండిల్‌లు</string>
+    <string name="domain_handles_open">అందరికీ తెరవండి</string>
 </resources>

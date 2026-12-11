@@ -694,4 +694,6 @@
     <string name="handles_given">Puruhára réra oñeme\'ẽma</string>
     <string name="handles_give_failed">Ndaikatúi oñeme\'ẽ puruhára réra</string>
     <string name="system_status_bluesky_relay">Bluesky mba\'e relay</string>
+    <string name="domain_handles">Puruhára rérakuéra</string>
+    <string name="domain_handles_open">Embojuruja opavavépe</string>
 </resources>

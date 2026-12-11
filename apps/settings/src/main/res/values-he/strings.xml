@@ -713,4 +713,6 @@
     <string name="handles_given">שם המשתמש הוקצה</string>
     <string name="handles_give_failed">לא ניתן היה להקצות את שם המשתמש</string>
     <string name="system_status_bluesky_relay">ממסר Bluesky</string>
+    <string name="domain_handles">שמות משתמש</string>
+    <string name="domain_handles_open">פתח לכולם</string>
 </resources>

@@ -695,4 +695,6 @@
     <string name="handles_given">Isidlaliso sinikeziwe</string>
     <string name="handles_give_failed">Akukwazanga ukunikeza isidlaliso</string>
     <string name="system_status_bluesky_relay">Umdluliseli we-Bluesky</string>
+    <string name="domain_handles">Izidlaliso</string>
+    <string name="domain_handles_open">Vulela bonke</string>
 </resources>

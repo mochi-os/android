@@ -56,6 +56,7 @@ import org.mochios.settings.api.NetworkAccount
 import org.mochios.settings.api.NetworkFeed
 import org.mochios.settings.api.NetworkLink
 import org.mochios.settings.api.NetworkProvider
+import org.mochios.settings.api.NetworkRestoring
 import org.mochios.settings.api.ProviderField
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
@@ -313,6 +314,34 @@ class NetworksDialogsTest {
         chip.performScrollTo().performClick()
         button(R.string.networks_move_here, R.string.networks_move_here).performClick()
         assertEquals(listOf("zoe" to "b.example"), moved)
+    }
+
+    @Test
+    fun `a restored account is offered the domain of a handle the user holds where they may not reserve, and moved onto it at once`() {
+        val moving = NetworkAccount(id = "f1", type = "fediverse", hosted = true, identifier = "@alice@old.example", restoring = NetworkRestoring(name = "alice"))
+        val handles = listOf(Handle(domain = "given.example", name = "alice", kind = "handle"))
+        val moved = mutableListOf<Pair<String, String>>()
+        rule.setContent {
+            HandleDialog(
+                initial = "alice",
+                fixed = "",
+                domains = offeredDomains(moving, listOf(moving), handles, listOf("a.example")),
+                offered = { domain -> offeredHandles(moving, listOf(moving), handles, domain) },
+                busy = false,
+                // The user may not reserve on the given domain.
+                check = { name, domain -> Result.success(Availability(available = false, reason = "domain", name = name, domain = domain)) },
+                onMove = { name, domain -> moved += name to domain },
+                onDismiss = {},
+            )
+        }
+        rule.onNodeWithText("a.example").performClick()
+        rule.onNode(hasText("given.example") and hasClickAction()).performClick()
+        // THE POINT: the domain is offered, and the handle held there is
+        // theirs, so the account moves onto it with nothing reserved.
+        shown(text(R.string.networks_available))
+        button(R.string.networks_move_here, R.string.networks_move_here).performClick()
+        assertEquals(listOf("alice" to "given.example"), moved)
+        rule.onNodeWithText(text(R.string.networks_reserve_title)).assertDoesNotExist()
     }
 
     @Test

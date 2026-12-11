@@ -695,4 +695,6 @@
     <string name="handles_given">Notandanafni úthlutað</string>
     <string name="handles_give_failed">Ekki tókst að úthluta notandanafninu</string>
     <string name="system_status_bluesky_relay">Bluesky-endurvarpi</string>
+    <string name="domain_handles">Notandanöfn</string>
+    <string name="domain_handles_open">Opna fyrir öllum</string>
 </resources>

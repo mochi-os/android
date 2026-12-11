@@ -721,4 +721,6 @@
     <string name="handles_given">Псевдоним выдан</string>
     <string name="handles_give_failed">Не удалось выдать псевдоним</string>
     <string name="system_status_bluesky_relay">Реле Bluesky</string>
+    <string name="domain_handles">Псевдонимы</string>
+    <string name="domain_handles_open">Открыть для всех</string>
 </resources>

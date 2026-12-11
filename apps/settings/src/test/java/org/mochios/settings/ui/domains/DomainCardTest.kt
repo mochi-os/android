@@ -19,6 +19,8 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -63,15 +65,19 @@ class DomainCardTest {
         error: MochiError? = null,
         verifying: Boolean = false,
         onExpand: () -> Unit = {},
+        shown: Domain = domain,
+        details: DomainDetailsData? = null,
+        admin: Boolean = true,
+        onAutomatic: (Boolean) -> Unit = {},
     ) {
         rule.setContent {
             DomainCard(
-                domain = domain,
-                details = null,
+                domain = shown,
+                details = details,
                 isLoadingDetails = false,
                 detailsError = error,
                 isVerifying = verifying,
-                isAdmin = true,
+                isAdmin = admin,
                 isDelegating = false,
                 apps = emptyList(),
                 entities = emptyList(),
@@ -82,6 +88,7 @@ class DomainCardTest {
                 onClearUserResults = {},
                 onVerify = {},
                 onTls = {},
+                onAutomatic = onAutomatic,
                 onDelete = {},
                 onRouteCreate = { _, _, _, _ -> },
                 onRouteUpdate = { _, _, _, _, _ -> },
@@ -162,6 +169,7 @@ class DomainCardTest {
                 onClearUserResults = {},
                 onVerify = {},
                 onTls = {},
+                onAutomatic = {},
                 onDelete = {},
                 onRouteCreate = { _, _, _, _ -> },
                 onRouteUpdate = { _, _, _, _, _ -> },
@@ -194,6 +202,44 @@ class DomainCardTest {
         made!!()
         rule.waitForIdle()
         rule.onNodeWithText(text(R.string.domain_delegation_add_title)).assertDoesNotExist()
+    }
+
+    @Test
+    fun `an automatic domain no route owns is opened to everyone's handles from its card`() {
+        val asked = mutableListOf<Boolean>()
+        val shown = domain.copy(verified = 1, automatic = true)
+        card(
+            shown = shown,
+            details = DomainDetailsData(domain = shown, routes = listOf(Route(domain = "a.example", path = "/blog")), admin = true),
+            onAutomatic = { asked += it },
+        )
+        rule.onNodeWithContentDescription(text(MochiR.string.common_expand)).performClick()
+        rule.onNodeWithText(text(R.string.domain_handles)).assertExists()
+        rule.onNodeWithText(text(R.string.domain_handles_open)).performClick()
+        rule.waitForIdle()
+        assertEquals(listOf(false), asked)
+    }
+
+    @Test
+    fun `a delegate is not offered opening an automatic domain`() {
+        val shown = domain.copy(verified = 1, automatic = true)
+        card(shown = shown, details = DomainDetailsData(domain = shown), admin = false)
+        rule.onNodeWithContentDescription(text(MochiR.string.common_expand)).performClick()
+        rule.waitForIdle()
+        rule.onNodeWithText(text(R.string.domain_handles_open)).assertDoesNotExist()
+    }
+
+    @Test
+    fun `only an automatic domain with no route over the whole of it may be opened`() {
+        val automatic = Domain(domain = "a.example", automatic = true)
+        val under = Route(domain = "a.example", path = "/blog")
+        assertTrue(openable(automatic, DomainDetailsData(routes = listOf(under))))
+        assertTrue(openable(automatic, DomainDetailsData()))
+        // Set up by hand, or by a core that sends no field.
+        assertFalse(openable(automatic.copy(automatic = false), DomainDetailsData(routes = listOf(under))))
+        // Owned by a route at /, as stored now and in an older row.
+        assertFalse(openable(automatic, DomainDetailsData(routes = listOf(under, under.copy(path = "/")))))
+        assertFalse(openable(automatic, DomainDetailsData(routes = listOf(under.copy(path = "")))))
     }
 
     /** A route the server has no name for used to print its target's raw entity id. */

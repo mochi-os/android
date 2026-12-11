@@ -695,4 +695,6 @@
     <string name="handles_given">ಬಳಕೆದಾರಹೆಸರನ್ನು ನೀಡಲಾಗಿದೆ</string>
     <string name="handles_give_failed">ಬಳಕೆದಾರಹೆಸರನ್ನು ನೀಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ</string>
     <string name="system_status_bluesky_relay">Bluesky ರಿಲೇ</string>
+    <string name="domain_handles">ಬಳಕೆದಾರಹೆಸರುಗಳು</string>
+    <string name="domain_handles_open">ಎಲ್ಲರಿಗೂ ತೆರೆಯಿರಿ</string>
 </resources>

@@ -695,4 +695,6 @@
     <string name="handles_given">ہینڈل دے دیا گیا</string>
     <string name="handles_give_failed">ہینڈل نہیں دیا جا سکا</string>
     <string name="system_status_bluesky_relay">Bluesky ریلے</string>
+    <string name="domain_handles">ہینڈلز</string>
+    <string name="domain_handles_open">سب کے لیے کھولیں</string>
 </resources>

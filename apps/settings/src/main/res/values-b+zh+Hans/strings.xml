@@ -683,4 +683,6 @@
     <string name="handles_given">用户识别符已分配</string>
     <string name="handles_give_failed">无法分配用户识别符</string>
     <string name="system_status_bluesky_relay">Bluesky 中继</string>
+    <string name="domain_handles">用户识别符</string>
+    <string name="domain_handles_open">向所有人开放</string>
 </resources>

@@ -682,4 +682,6 @@
     <string name="handles_given">បានផ្តល់ឈ្មោះអ្នកប្រើ</string>
     <string name="handles_give_failed">មិនអាចផ្តល់ឈ្មោះអ្នកប្រើបានទេ</string>
     <string name="system_status_bluesky_relay">ម៉ាស៊ីនបញ្ជូនបន្ត Bluesky</string>
+    <string name="domain_handles">ឈ្មោះអ្នកប្រើ</string>
+    <string name="domain_handles_open">បើកឱ្យគ្រប់គ្នា</string>
 </resources>

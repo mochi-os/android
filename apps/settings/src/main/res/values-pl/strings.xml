@@ -721,4 +721,6 @@
     <string name="handles_given">Pseudonim przydzielony</string>
     <string name="handles_give_failed">Nie udało się przydzielić pseudonimu</string>
     <string name="system_status_bluesky_relay">Przekaźnik Bluesky</string>
+    <string name="domain_handles">Pseudonimy</string>
+    <string name="domain_handles_open">Otwórz dla wszystkich</string>
 </resources>

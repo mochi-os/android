@@ -695,4 +695,6 @@
     <string name="handles_given">Erabiltzaile-izena esleitu da</string>
     <string name="handles_give_failed">Ezin izan da erabiltzaile-izena esleitu</string>
     <string name="system_status_bluesky_relay">Bluesky errelea</string>
+    <string name="domain_handles">Erabiltzaile-izenak</string>
+    <string name="domain_handles_open">Ireki denentzat</string>
 </resources>

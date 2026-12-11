@@ -85,6 +85,27 @@ class NetworksRulesTest {
     }
 
     @Test
+    fun `an account moving here is offered the domains of the handles it may take beside those the user may reserve on, once and in order`() {
+        fun held(name: String, domain: String, kind: String = "handle") = Handle(domain = domain, name = name, kind = kind)
+        val moving = NetworkAccount(id = "f1", type = "fediverse", hosted = true, identifier = "@alice@old.example", restoring = NetworkRestoring(name = "alice"))
+        // Waits for carol, so carol's domain is not offered for her.
+        val other = NetworkAccount(id = "f2", type = "fediverse", hosted = true, identifier = "@carol@old.example", restoring = NetworkRestoring(name = "carol"))
+        val handles = listOf(
+            held("alice", "given10.example"),
+            held("zoe", "b.example"),
+            held("sam", "given2.example"),
+            held("carol", "taken.example"),
+            held("club", "club.example", kind = "community"),
+        )
+        assertEquals(
+            listOf("b.example", "given2.example", "given10.example"),
+            offeredDomains(moving, listOf(moving, other), handles, listOf("b.example")),
+        )
+        // With none held, the domains the user may reserve on, as given.
+        assertEquals(listOf("a.example", "b.example"), offeredDomains(moving, listOf(moving), emptyList(), listOf("a.example", "b.example")))
+    }
+
+    @Test
     fun `the cards are the handles under no other, and a card's names are those under it on its domain`() {
         val alice = Handle(domain = "a.example", name = "alice", kind = "handle")
         val zed = Handle(domain = "a.example", name = "Zed", kind = "handle")

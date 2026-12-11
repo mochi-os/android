@@ -38,7 +38,8 @@ import java.util.concurrent.TimeUnit
 /**
  * A domain's TLS switch moves on the tap, not once the server has answered
  * and the list been read again, and goes back when the server refuses, as
- * the RSS feeds' switch does.
+ * the RSS feeds' switch does. Opening an automatic domain to everyone's
+ * handles does the same.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
@@ -98,7 +99,7 @@ class TlsSwitchTest {
         server.dispatcher = object : Dispatcher() {
             override fun dispatch(request: RecordedRequest): MockResponse =
                 when (request.path.orEmpty().substringBefore("?").removePrefix("/")) {
-                    "settings/-/domains/data" -> json("""{"domains": [{"domain": "a.example", "verified": 1, "tls": 1}], "count": 1, "admin": true}""")
+                    "settings/-/domains/data" -> json("""{"domains": [{"domain": "a.example", "verified": 1, "tls": 1, "automatic": true}], "count": 1, "admin": true}""")
                     "settings/-/domains/update" -> {
                         updates += request.body.readUtf8()
                         answer()
@@ -136,5 +137,30 @@ class TlsSwitchTest {
         collector.cancel()
         assertEquals(listOf("Not now"), said)
         assertEquals(1, model.uiState.value.domains.single().tls)
+    }
+
+    @Test
+    fun `an automatic domain opened to everyone shows it at once, sending only that`() {
+        val model = model()
+        assertEquals(true, model.uiState.value.domains.single().automatic)
+        model.setAutomatic("a.example", false)
+        assertEquals(false, model.uiState.value.domains.single().automatic)
+        gate.countDown()
+        until { updates.isNotEmpty() }
+        assertEquals("domain=a.example&automatic=false", updates.single())
+    }
+
+    @Test
+    fun `an automatic domain goes back when the server refuses to open it, saying why`() {
+        refuse = true
+        val model = model()
+        val said = CopyOnWriteArrayList<String>()
+        val collector = CoroutineScope(Dispatchers.Unconfined).launch { model.messages.collect { said += it } }
+        model.setAutomatic("a.example", false)
+        gate.countDown()
+        until { said.isNotEmpty() }
+        collector.cancel()
+        assertEquals(listOf("Not now"), said)
+        assertEquals(true, model.uiState.value.domains.single().automatic)
     }
 }

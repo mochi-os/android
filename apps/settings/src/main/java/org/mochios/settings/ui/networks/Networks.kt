@@ -153,12 +153,30 @@ internal fun offeredHandles(
     accounts: List<NetworkAccount>,
     handles: List<Handle>,
     domain: String,
-): List<Handle> {
+): List<Handle> = freeHandles(account, accounts, handles)
+    .filter { it.domain == domain }
+    .sortedWith(compareBy(NaturalCompare) { it.name })
+
+/**
+ * The domains a restored account whose domain the server does not name may
+ * be moved onto: those the user may reserve on, and those of the handles
+ * [offeredHandles] would give it, since an administrator may have given the
+ * user a handle on a domain they may not reserve on. Each once, in order.
+ */
+internal fun offeredDomains(
+    account: NetworkAccount,
+    accounts: List<NetworkAccount>,
+    handles: List<Handle>,
+    domains: List<String>,
+): List<String> = (domains + freeHandles(account, accounts, handles).map { it.domain })
+    .distinct()
+    .sortedWith(NaturalCompare)
+
+/** The user's handles, on any domain, that no other account of [account]'s network is on or waits for. */
+private fun freeHandles(account: NetworkAccount, accounts: List<NetworkAccount>, handles: List<Handle>): List<Handle> {
     val others = accounts.filter { it.id != account.id && it.type == account.type }
     val awaited = others.mapNotNull { it.restoring?.name }.map(::normaliseHandle)
-    return handles
-        .filter { it.kind == "handle" && it.domain == domain && it.name !in awaited && hostedAccount(others, it, account.type) == null }
-        .sortedWith(compareBy(NaturalCompare) { it.name })
+    return handles.filter { it.kind == "handle" && it.name !in awaited && hostedAccount(others, it, account.type) == null }
 }
 
 /**

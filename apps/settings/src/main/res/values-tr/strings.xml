@@ -695,4 +695,6 @@
     <string name="handles_given">Rumuz atandı</string>
     <string name="handles_give_failed">Rumuz atanamadı</string>
     <string name="system_status_bluesky_relay">Bluesky aktarıcısı</string>
+    <string name="domain_handles">Rumuzlar</string>
+    <string name="domain_handles_open">Herkese aç</string>
 </resources>

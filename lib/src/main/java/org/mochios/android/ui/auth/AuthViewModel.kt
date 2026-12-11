@@ -521,7 +521,6 @@ class AuthViewModel @Inject constructor(
     }
 
     private fun beginOAuth(provider: String, scheme: String, server: String? = null, handle: String? = null) {
-        oauthProvider = provider
         // The Mochi server the sign-in begins on, which keeps what it began with.
         val origin = sessionManager.server.value
         viewModelScope.launch {
@@ -538,6 +537,10 @@ class AuthViewModel @Inject constructor(
                 // verifier left by a failed /begin satisfies the ceremony check
                 // with no nonce to disagree.
                 sessionManager.saveOAuthVerifier(verifier, begun.nonce)
+                // The provider a return names in its refusal is the one this
+                // ceremony began with, recorded with it: a begin that fails
+                // leaves the earlier ceremony, and its provider, in place.
+                oauthProvider = provider
                 // Offered again the next time, once the server has begun with it.
                 (server ?: handle)?.let { NetworkStore.set(AppContext.get(), origin, provider, it) }
                 _uiState.value = _uiState.value.copy(

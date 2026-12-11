@@ -698,4 +698,6 @@
     <string name="handles_given">Identifiant attribué</string>
     <string name="handles_give_failed">Impossible d\'attribuer l\'identifiant</string>
     <string name="system_status_bluesky_relay">Relais Bluesky</string>
+    <string name="domain_handles">Identifiants</string>
+    <string name="domain_handles_open">Ouvrir à tous</string>
 </resources>

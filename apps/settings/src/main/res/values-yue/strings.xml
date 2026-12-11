@@ -685,4 +685,6 @@
     <string name="networks_recovery_unconfirmed">身分目錄冇確認到呢條金鑰，但可能用緊佢。請保留呢條金鑰，如果帳戶之後仲係顯示冇復原金鑰，就再建立一條。</string>
     <string name="networks_restoring">仲未搬過嚟呢度</string>
     <string name="networks_move_here">搬過嚟呢度</string>
+    <string name="domain_handles">帳號代碼</string>
+    <string name="domain_handles_open">開放俾所有人</string>
 </resources>

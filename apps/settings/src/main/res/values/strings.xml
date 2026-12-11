@@ -414,6 +414,8 @@
     <string name="domain_empty_admin">No domains configured.</string>
     <string name="domain_empty_user">You don\'t have access to any domains.</string>
     <string name="domain_https">Automatic HTTPS</string>
+    <string name="domain_handles">Handles</string>
+    <string name="domain_handles_open">Open to everyone</string>
     <string name="domain_name">Domain</string>
     <string name="domain_status_pending">Pending DNS verification</string>
     <string name="domain_status_verified">Verified</string>

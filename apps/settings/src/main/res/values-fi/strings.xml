@@ -695,4 +695,6 @@
     <string name="handles_given">Käyttäjätunnus myönnetty</string>
     <string name="handles_give_failed">Käyttäjätunnusta ei voitu myöntää</string>
     <string name="system_status_bluesky_relay">Blueskyn välittäjä</string>
+    <string name="domain_handles">Käyttäjätunnukset</string>
+    <string name="domain_handles_open">Avaa kaikille</string>
 </resources>

@@ -695,4 +695,6 @@
     <string name="handles_given">प्रयोगकर्ता नाम दिइयो</string>
     <string name="handles_give_failed">प्रयोगकर्ता नाम दिन सकिएन</string>
     <string name="system_status_bluesky_relay">Bluesky रिले</string>
+    <string name="domain_handles">प्रयोगकर्ता नामहरू</string>
+    <string name="domain_handles_open">सबैका लागि खोल्नुहोस्</string>
 </resources>

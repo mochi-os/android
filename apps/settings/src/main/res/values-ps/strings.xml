@@ -695,4 +695,6 @@
     <string name="handles_given">مستعار نوم ورکړل شو</string>
     <string name="handles_give_failed">مستعار نوم ورنکړل شو</string>
     <string name="system_status_bluesky_relay">د Bluesky لېږدوونکی</string>
+    <string name="domain_handles">مستعار نومونه</string>
+    <string name="domain_handles_open">د ټولو لپاره پرانیستل</string>
 </resources>

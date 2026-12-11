@@ -695,4 +695,6 @@
     <string name="handles_given">Handle zugewiesen</string>
     <string name="handles_give_failed">Handle konnte nicht zugewiesen werden</string>
     <string name="system_status_bluesky_relay">Bluesky-Relais</string>
+    <string name="domain_handles">Handles</string>
+    <string name="domain_handles_open">Für alle öffnen</string>
 </resources>

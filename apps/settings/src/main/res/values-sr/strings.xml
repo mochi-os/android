@@ -708,4 +708,6 @@
     <string name="handles_given">Надимак је додељен</string>
     <string name="handles_give_failed">Додељивање надимка није успело</string>
     <string name="system_status_bluesky_relay">Bluesky релеј</string>
+    <string name="domain_handles">Надимци</string>
+    <string name="domain_handles_open">Отвори за све</string>
 </resources>

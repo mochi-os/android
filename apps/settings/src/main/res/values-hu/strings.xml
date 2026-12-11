@@ -695,4 +695,6 @@
     <string name="handles_given">Felhasználónév kiosztva</string>
     <string name="handles_give_failed">Nem sikerült kiosztani a felhasználónevet</string>
     <string name="system_status_bluesky_relay">Bluesky továbbító</string>
+    <string name="domain_handles">Felhasználónevek</string>
+    <string name="domain_handles_open">Megnyitás mindenkinek</string>
 </resources>

@@ -695,4 +695,6 @@
     <string name="handles_given">Jina la utani limekabidhiwa</string>
     <string name="handles_give_failed">Haikuweza kukabidhi jina la utani</string>
     <string name="system_status_bluesky_relay">Rele ya Bluesky</string>
+    <string name="domain_handles">Majina ya utani</string>
+    <string name="domain_handles_open">Fungua kwa wote</string>
 </resources>

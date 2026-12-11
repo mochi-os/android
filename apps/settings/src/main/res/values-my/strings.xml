@@ -682,4 +682,6 @@
     <string name="handles_given">သုံးစွဲသူအမည် ပေးပြီး</string>
     <string name="handles_give_failed">သုံးစွဲသူအမည်ကို ပေး၍ မရပါ</string>
     <string name="system_status_bluesky_relay">Bluesky ထပ်ဆင့်ပို့ဆာဗာ</string>
+    <string name="domain_handles">သုံးစွဲသူအမည်များ</string>
+    <string name="domain_handles_open">အားလုံးအတွက် ဖွင့်ရန်</string>
 </resources>

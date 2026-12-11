@@ -682,4 +682,6 @@
     <string name="handles_given">ມອບຊື່ຜູ້ໃຊ້ແລ້ວ</string>
     <string name="handles_give_failed">ບໍ່ສາມາດມອບຊື່ຜູ້ໃຊ້ໄດ້</string>
     <string name="system_status_bluesky_relay">ຣີເລ Bluesky</string>
+    <string name="domain_handles">ຊື່ຜູ້ໃຊ້</string>
+    <string name="domain_handles_open">ເປີດໃຫ້ທຸກຄົນ</string>
 </resources>

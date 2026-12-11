@@ -695,4 +695,6 @@
     <string name="handles_given">हैंडल दे दिहल गइल</string>
     <string name="handles_give_failed">हैंडल ना दिहल जा सकल</string>
     <string name="system_status_bluesky_relay">Bluesky रिले</string>
+    <string name="domain_handles">हैंडल</string>
+    <string name="domain_handles_open">सभे खातिर खोलीं</string>
 </resources>

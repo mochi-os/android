@@ -694,4 +694,6 @@
     <string name="handles_given">Non itilizatè bay</string>
     <string name="handles_give_failed">Pa t kapab bay non itilizatè a</string>
     <string name="system_status_bluesky_relay">Relè Bluesky</string>
+    <string name="domain_handles">Non itilizatè yo</string>
+    <string name="domain_handles_open">Louvri pou tout moun</string>
 </resources>

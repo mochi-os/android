@@ -695,4 +695,6 @@
     <string name="handles_given">צונאָמען געגעבן</string>
     <string name="handles_give_failed">האָט נישט געקאָנט געבן דעם צונאָמען</string>
     <string name="system_status_bluesky_relay">Bluesky רעלע</string>
+    <string name="domain_handles">צונעמען</string>
+    <string name="domain_handles_open">עפֿענען פֿאַר אַלעמען</string>
 </resources>

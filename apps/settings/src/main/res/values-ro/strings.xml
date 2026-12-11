@@ -708,4 +708,6 @@
     <string name="handles_given">Pseudonim atribuit</string>
     <string name="handles_give_failed">Pseudonimul nu a putut fi atribuit</string>
     <string name="system_status_bluesky_relay">Releul Bluesky</string>
+    <string name="domain_handles">Pseudonime</string>
+    <string name="domain_handles_open">Deschide pentru toți</string>
 </resources>
