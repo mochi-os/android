@@ -9,6 +9,7 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -251,6 +252,8 @@ class ContactEditViewModel @Inject constructor(
                 base != null && restamped(contact, base) -> etag = contact.etag
             }
             _uiState.update { state -> state.copy(contact = contact, sent = sent) }
+        } catch (e: CancellationException) {
+            throw e
         } catch (_: Exception) {
             // A failed refresh leaves the last state showing; the next action reloads.
         }
@@ -311,6 +314,8 @@ class ContactEditViewModel @Inject constructor(
 
     private suspend fun fetchSent(): Set<String> = try {
         repository.listContacts().sent.map { it.id }.toSet()
+    } catch (e: CancellationException) {
+        throw e
     } catch (_: Exception) {
         emptySet()
     }
@@ -352,6 +357,8 @@ class ContactEditViewModel @Inject constructor(
                 if (found.name.isNotBlank() || found.address.isNotBlank()) {
                     _uiState.value = _uiState.value.copy(handles = _uiState.value.handles + (key to found))
                 }
+            } catch (e: CancellationException) {
+                throw e
             } catch (_: Exception) {
                 // Asked again the next time it is typed.
                 asked.remove(key)
@@ -419,6 +426,8 @@ class ContactEditViewModel @Inject constructor(
             // A card filed nowhere is shown in the book it falls into, which
             // is not a change of its own.
             baseline?.let { base -> if (base.book.isBlank()) baseline = base.copy(book = book) }
+        } catch (e: CancellationException) {
+            throw e
         } catch (_: Exception) {
             // The book picker is one field of many: without the list it shows
             // nothing and the server files the contact in the default book.

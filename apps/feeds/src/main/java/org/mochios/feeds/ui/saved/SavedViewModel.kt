@@ -8,6 +8,7 @@ package org.mochios.feeds.ui.saved
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -35,6 +36,8 @@ class SavedViewModel @Inject constructor(
         viewModelScope.launch {
             try {
                 savedRepository.clear()
+            } catch (e: CancellationException) {
+                throw e
             } catch (_: Exception) {
                 _clearFailed.tryEmit(Unit)
             }
@@ -46,6 +49,8 @@ class SavedViewModel @Inject constructor(
         viewModelScope.launch {
             try {
                 savedRepository.remove(postId)
+            } catch (e: CancellationException) {
+                throw e
             } catch (_: Exception) {
                 _clearFailed.tryEmit(Unit)
             }

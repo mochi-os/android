@@ -1738,6 +1738,8 @@ class CrmViewModel @Inject constructor(
                 } else {
                     repository.downloadExport(entityId(), uri)
                 }
+            } catch (e: CancellationException) {
+                throw e
             } catch (_: Exception) {
                 false
             }

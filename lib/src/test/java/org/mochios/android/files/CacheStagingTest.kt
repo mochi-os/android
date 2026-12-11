@@ -6,10 +6,18 @@
 package org.mochios.android.files
 
 import android.net.Uri
+import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -18,9 +26,12 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import java.io.ByteArrayInputStream
+import java.io.File
 import java.io.FileNotFoundException
 import java.io.IOException
 import java.io.InputStream
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 
 /**
  * A picked document that cannot be read is answered with null, as the staging
@@ -71,6 +82,75 @@ class CacheStagingTest {
         val before = cached()
         assertNull(runBlocking { store.cacheFile(uri, "partial") })
         assertEquals("the partial copy is deleted", before, cached())
+    }
+
+    /** A stream that gives one byte once [gate] opens, counting [reached] down as it is first read. */
+    private fun held(reached: CountDownLatch, gate: CountDownLatch): InputStream = object : InputStream() {
+        private var given = false
+
+        override fun read(): Int {
+            if (given) return -1
+            reached.countDown()
+            gate.await(5, TimeUnit.SECONDS)
+            given = true
+            return 'x'.code
+        }
+    }
+
+    /** Runs [stage] until [reached] says its copy is under way, then cancels it and lets the copy finish. */
+    private fun cancelWhileCopying(reached: CountDownLatch, gate: CountDownLatch, stage: suspend () -> Unit) {
+        runBlocking {
+            val staging = launch(Dispatchers.Default) { stage() }
+            assertTrue("the copy began", reached.await(5, TimeUnit.SECONDS))
+            staging.cancel()
+            gate.countDown()
+            withTimeout(5_000) { staging.join() }
+        }
+    }
+
+    // The copy runs to its end, but its caller, cancelled meanwhile, was
+    // thrown the cancellation instead of the file, and nothing deleted it.
+    @Test
+    fun `a copy whose caller is cancelled meanwhile leaves nothing behind`() {
+        val reached = CountDownLatch(1)
+        val gate = CountDownLatch(1)
+        val uri = document("held.txt") { held(reached, gate) }
+        val before = cached()
+        cancelWhileCopying(reached, gate) { store.cacheFile(uri, "held") }
+        assertEquals("THE POINT: the copy no caller holds is deleted", before, cached())
+    }
+
+    @Test
+    fun `a set whose caller is cancelled meanwhile leaves nothing behind`() {
+        val reached = CountDownLatch(1)
+        val gate = CountDownLatch(1)
+        val first = document("first.txt") { ByteArrayInputStream("hello".toByteArray()) }
+        val second = document("second.txt") { held(reached, gate) }
+        val before = cached()
+        cancelWhileCopying(reached, gate) { store.cacheFiles(listOf(first, second)) }
+        assertEquals("THE POINT: the copies no caller holds are deleted", before, cached())
+    }
+
+    // The cleanup a finally runs switched to the IO dispatcher, which in a
+    // cancelled coroutine throws before it begins: a staged file of an
+    // upload whose screen was left stayed in the cache.
+    @Test
+    fun `staged copies are deleted by a caller already cancelled`() {
+        val staged = File(context.cacheDir, "staged.txt").apply { writeText("staged") }
+        var after = false
+        runBlocking {
+            val upload = launch(start = CoroutineStart.UNDISPATCHED) {
+                try {
+                    awaitCancellation()
+                } finally {
+                    store.deleteAll(listOf(staged))
+                    after = true
+                }
+            }
+            upload.cancelAndJoin()
+        }
+        assertFalse("THE POINT: the cleanup runs in a cancelled coroutine", staged.exists())
+        assertTrue("and returns, so what follows it in the finally runs too", after)
     }
 
     @Test

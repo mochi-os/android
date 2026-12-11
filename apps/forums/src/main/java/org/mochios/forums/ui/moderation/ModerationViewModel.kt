@@ -234,6 +234,8 @@ class ModerationViewModel @Inject constructor(
                     // be cleared while this read is on its way.
                     val held = repository.moderationSettings(forumId)
                     _uiState.value = _uiState.value.copy(settings = held)
+                } catch (e: CancellationException) {
+                    throw e
                 } catch (_: Exception) {
                 }
             }

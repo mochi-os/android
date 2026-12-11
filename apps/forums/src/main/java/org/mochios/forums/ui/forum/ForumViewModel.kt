@@ -211,6 +211,8 @@ class ForumViewModel @Inject constructor(
         viewModelScope.launch {
             try {
                 repository.clearNotifications(forumId)
+            } catch (e: CancellationException) {
+                throw e
             } catch (_: Exception) {
                 // Best-effort — a failed clear shouldn't disrupt the forum view.
             }
@@ -223,6 +225,8 @@ class ForumViewModel @Inject constructor(
             try {
                 val settings = repository.getNotifications(forumId)
                 _uiState.value = _uiState.value.copy(notifications = settings)
+            } catch (e: CancellationException) {
+                throw e
             } catch (_: Exception) {
                 // The menu leaves the notifications out until they load.
             }
@@ -664,6 +668,8 @@ class ForumViewModel @Inject constructor(
                 } else {
                     repository.setForumSort(forumId, sort)
                 }
+            } catch (e: CancellationException) {
+                throw e
             } catch (_: Exception) {
                 // A failed persist still leaves the list sorted for this session.
             }
@@ -688,6 +694,8 @@ class ForumViewModel @Inject constructor(
                 // snapshot.
                 val tags = repository.getForumTags(forumId)
                 _uiState.value = _uiState.value.copy(tags = tags)
+            } catch (e: CancellationException) {
+                throw e
             } catch (_: Exception) {
             }
         }
@@ -699,6 +707,8 @@ class ForumViewModel @Inject constructor(
         viewModelScope.launch {
             try {
                 savedRepository.toggle(post)
+            } catch (e: CancellationException) {
+                throw e
             } catch (_: Exception) {
                 // SavedRepository already reverted the optimistic mirror update.
             }

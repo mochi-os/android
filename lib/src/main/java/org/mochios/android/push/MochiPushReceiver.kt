@@ -78,6 +78,8 @@ class MochiPushReceiver : MessagingReceiver() {
         CoroutineScope(Dispatchers.IO).launch {
             try {
                 register(context, deps(context), instance, endpoint.url, keys.auth, keys.pubKey)
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 Log.w(TAG, "Failed to register endpoint with Mochi server: ${e.message}")
             } finally {
@@ -198,6 +200,8 @@ class MochiPushReceiver : MessagingReceiver() {
         CoroutineScope(Dispatchers.IO).launch {
             try {
                 unregistered(deps(context), instance)
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 Log.w(TAG, "Failed to unregister endpoint from Mochi server: ${e.message}")
             } finally {

@@ -5,6 +5,7 @@
 
 package org.mochios.people.repository
 
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
@@ -156,6 +157,8 @@ class PeopleRepository @Inject constructor(
                     forgetReads()
                     _contactsChanged.tryEmit(Unit)
                 }
+            } catch (e: CancellationException) {
+                throw e
             } catch (_: Exception) {
                 // The photos travel on the cards phones sync, not on a screen; a
                 // server that predates the route fetched them inside the listing.

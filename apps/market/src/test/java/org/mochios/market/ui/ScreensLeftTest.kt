@@ -20,6 +20,7 @@ import org.junit.runner.RunWith
 import org.mochios.android.i18n.AppContext
 import org.mochios.market.FlowServer
 import org.mochios.market.settle
+import org.mochios.market.ui.buying.MyPurchasesViewModel
 import org.mochios.market.ui.checkout.CheckoutViewModel
 import org.mochios.market.ui.editor.EditListingViewModel
 import org.mochios.market.until
@@ -108,6 +109,17 @@ class ScreensLeftTest {
         assertTrue("THE POINT: nothing shown loaded once left", model.uiState.value.isLoading)
         assertNull("nor an error", model.uiState.value.error)
         assertNull(model.uiState.value.listing)
+    }
+
+    // The repository mapped the read's cancellation to an error, which the
+    // screen showed once gone.
+    @Test
+    fun `purchases left while they are read show no error`() {
+        hold("-/orders/purchases", """{"orders": [], "total": 0}""")
+        val model = MyPurchasesViewModel(server.repository(context))
+        leave(model)
+        assertNull("THE POINT: no error once left", model.uiState.value.error)
+        assertTrue("nothing shown loaded", model.uiState.value.isInitialLoading)
     }
 
     @Test

@@ -163,6 +163,44 @@ class ScreensLeftTest {
         assertEquals("THE POINT: the import is left as it was", Tally(calendar = "c1", name = "Home"), model.importing.value)
     }
 
+    // The copy ran to its end, but the import, cancelled meanwhile, was
+    // thrown the cancellation instead of the file, and nothing deleted it.
+    @Test
+    fun `an import left while its file is copied leaves no copy in the cache`() {
+        val picked = Uri.parse("content://org.mochios.picked/staged.ics")
+        shadowOf(context.contentResolver).registerInputStream(picked, object : InputStream() {
+            private var given = false
+
+            override fun read(): Int {
+                if (given) return -1
+                reached.countDown()
+                gate.await(5, TimeUnit.SECONDS)
+                given = true
+                return 'B'.code
+            }
+        })
+        val model = CalendarViewModel(context, repository, London)
+        until { !model.uiState.value.isLoading }
+        val before = context.cacheDir.list().orEmpty().toSet()
+        model.import(Calendar(id = "c1", name = "Home", default = true), picked)
+        leave(model)
+        assertEquals("THE POINT: no copy is left in the cache", before, context.cacheDir.list().orEmpty().toSet())
+    }
+
+    // The create's cancellation was mapped as a failure and said over the
+    // editor once gone.
+    @Test
+    fun `a new event created as the editor is left says no failure`() {
+        hold("-/events/create", """{"event": {"id": "e2", "calendar": "c1", "etag": "b", "recurring": false, "components": []}}""")
+        val model = EventEditViewModel(context, repository, London, SavedStateHandle())
+        until { !model.uiState.value.isLoading }
+        model.title("Stand-up")
+        model.create()
+        leave(model)
+        assertNull("THE POINT: no failure said once left", model.uiState.value.error)
+        assertTrue("nothing written over the create in flight", model.uiState.value.isSaving)
+    }
+
     @Test
     fun `a new event's editor left while the preferences are read shows no form`() {
         hold("-/preferences/get", """{"preferences": {}}""")

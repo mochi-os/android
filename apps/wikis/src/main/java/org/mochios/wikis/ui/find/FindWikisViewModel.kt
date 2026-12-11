@@ -82,6 +82,8 @@ class FindWikisViewModel @Inject constructor(
                     recommendations = r.wikis,
                     isLoadingRecommendations = false,
                 )
+            } catch (e: CancellationException) {
+                throw e
             } catch (_: Exception) {
                 // Non-fatal: recommendations are optional discovery sugar.
                 _uiState.value = _uiState.value.copy(isLoadingRecommendations = false)
@@ -102,6 +104,8 @@ class FindWikisViewModel @Inject constructor(
                 _uiState.value = _uiState.value.copy(
                     subscribedIds = _uiState.value.subscribedIds + ids
                 )
+            } catch (e: CancellationException) {
+                throw e
             } catch (_: Exception) {
                 // Non-critical: the rows just fall back to offering Subscribe.
             }

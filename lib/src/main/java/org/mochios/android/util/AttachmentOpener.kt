@@ -18,6 +18,7 @@ import java.io.File
 import java.io.IOException
 import java.security.MessageDigest
 import java.util.UUID
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
@@ -134,6 +135,8 @@ object AttachmentOpener {
             // unavailable class, not a verdict about the bytes.
             Log.w(TAG, "Failed to download ${attachment.name}: ${e.message}")
             return Outcome(OpenResult.UNAVAILABLE)
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Log.w(TAG, "Failed to download ${attachment.name}: ${e.message}")
             return Outcome(OpenResult.FAILED)
@@ -160,6 +163,8 @@ object AttachmentOpener {
     ): OpenResult {
         val file = try {
             withContext(Dispatchers.IO) { cacheBytes(context, fileName, body) }
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Log.w(TAG, "Failed to save $fileName: ${e.message}")
             return OpenResult.FAILED

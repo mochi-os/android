@@ -116,6 +116,8 @@ class CrmSettingsViewModel @Inject constructor(
                     accessRules = rules,
                     people = people
                 )
+            } catch (e: CancellationException) {
+                throw e
             } catch (_: Exception) { }
         }
     }

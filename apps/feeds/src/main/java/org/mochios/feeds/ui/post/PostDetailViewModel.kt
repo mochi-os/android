@@ -442,6 +442,8 @@ class PostDetailViewModel @Inject constructor(
                 applyInterestLocally(tag.qid, direction)
             } catch (e: MochiError) {
                 _actionError.value = e
+            } catch (e: CancellationException) {
+                throw e
             } catch (_: Exception) {
                 // Silent — user can retry
             }
@@ -492,6 +494,8 @@ class PostDetailViewModel @Inject constructor(
         viewModelScope.launch {
             try {
                 _hosted.value = boostAccounts(repository.networkAccounts())
+            } catch (e: CancellationException) {
+                throw e
             } catch (_: Exception) {
                 // Without them the post simply offers no boost.
             }
@@ -597,6 +601,8 @@ class PostDetailViewModel @Inject constructor(
         viewModelScope.launch {
             try {
                 _tags.value = repository.getPostTags(feedId, postId)
+            } catch (e: CancellationException) {
+                throw e
             } catch (_: Exception) {
                 // Tags are non-critical
             }
@@ -634,6 +640,8 @@ class PostDetailViewModel @Inject constructor(
             _post.value = result.post
             _permissions.value = result.permissions
             loadHosted(result.post)
+        } catch (e: CancellationException) {
+            throw e
         } catch (_: Exception) {
             // Silent refresh
         }

@@ -5,6 +5,10 @@
 
 package org.mochios.calendars.ui.editor
 
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.withContext
 import org.mochios.android.sync.CalendarsMapping
 import org.mochios.android.sync.EventComponent
 import org.mochios.android.sync.EventProperty
@@ -2602,21 +2606,33 @@ fun single(form: EventForm, carried: List<EventComponent>, user: String = Calend
  * One occurrence of a series moved to another calendar: [create] makes it an
  * event of its own there, then [exclude] takes it out of the series. The copy
  * is taken back if the series cannot be written, so the occurrence is never
- * left in both calendars.
+ * left in both calendars. Once begun, the move runs to its end whatever
+ * cancels its caller: cut short, the copy could stay beside the series, or be
+ * taken back after the series had already let the occurrence go, leaving it
+ * in neither. A caller cancelled meanwhile is thrown the cancellation, not
+ * the move's answer.
  */
 suspend fun <T> moveOccurrence(
     create: suspend () -> T,
     exclude: suspend () -> Unit,
     delete: suspend (T) -> Unit,
 ): T {
-    val created = create()
-    try {
-        exclude()
-    } catch (e: Exception) {
-        catching { delete(created) }
-        throw e
+    // A caller cancelled before the move begins has nothing to finish.
+    currentCoroutineContext().ensureActive()
+    val moved = withContext(NonCancellable) {
+        catching {
+            val created = create()
+            try {
+                exclude()
+            } catch (e: Exception) {
+                catching { delete(created) }
+                throw e
+            }
+            created
+        }
     }
-    return created
+    currentCoroutineContext().ensureActive()
+    return moved.getOrThrow()
 }
 
 /**

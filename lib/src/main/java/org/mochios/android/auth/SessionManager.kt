@@ -498,6 +498,11 @@ class SessionManager internal constructor(
      */
     private suspend fun forgetAccount() {
         LastViewedStore.forget(context)
+        // What the image loader notes of each copy, before its caches: a
+        // refusal given to the account before would fail the next account's
+        // loads of an image it may see, and a load in flight answered as the
+        // caches are emptied would store its answer in them.
+        org.mochios.android.ui.components.RevalidatingCacheStrategy.reset()
         // A cache that cannot be cleared must not stop the sign-out around it.
         runCatching {
             val loader = SingletonImageLoader.get(context)

@@ -131,6 +131,8 @@ class WikiListViewModel @Inject constructor(
             try {
                 val recs = repo.recommendations().wikis
                 _uiState.value = _uiState.value.copy(recommendations = recs)
+            } catch (e: CancellationException) {
+                throw e
             } catch (_: Exception) {
                 // Non-critical — recommendations are decorative; web swallows the error too.
             }
@@ -254,6 +256,8 @@ class WikiListViewModel @Inject constructor(
             if (server != null && err is MochiError.ServerError && err.code == 502) {
                 try {
                     Result.success(repo.joinWiki(target, null, peer))
+                } catch (retry: CancellationException) {
+                    throw retry
                 } catch (retry: Exception) {
                     Result.failure(retry)
                 }
@@ -307,6 +311,8 @@ class WikiListViewModel @Inject constructor(
             } else {
                 Result.success("$serverUrl/wikis/rss?token=${answer.token}")
             }
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Result.failure(e)
         }
@@ -320,6 +326,8 @@ class WikiListViewModel @Inject constructor(
         return try {
             repo.revokeGlobalRssTokens()
             Result.success(Unit)
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Result.failure(e)
         }

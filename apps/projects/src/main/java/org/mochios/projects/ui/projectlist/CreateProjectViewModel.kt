@@ -16,10 +16,14 @@ import com.google.gson.JsonObject
 import com.google.gson.JsonParser
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.mochios.android.api.MochiError
 import org.mochios.android.api.toMochiError
 import org.mochios.android.files.Upload
@@ -168,20 +172,20 @@ class CreateProjectViewModel @Inject constructor(
     ) {
         viewModelScope.launch {
             _uiState.value = _uiState.value.copy(isCreating = true, error = null)
-            val importing = !backupJson.isNullOrBlank()
             try {
-                val project = repository.createProject(
-                    name = name,
-                    description = null,
-                    prefix = prefix.ifBlank { null },
-                    privacy = privacy,
-                    readable = readable,
-                    template = if (importing) TEMPLATE_BLANK else template
-                )
-                val newProjectId = project.fingerprint.ifEmpty { project.id }
-                if (importing) {
-                    restoreBackup(project, backupJson, backupArchive)
+                val project = if (backupJson.isNullOrBlank()) {
+                    repository.createProject(
+                        name = name,
+                        description = null,
+                        prefix = prefix.ifBlank { null },
+                        privacy = privacy,
+                        readable = readable,
+                        template = template
+                    )
+                } else {
+                    restored(name, prefix, privacy, readable, backupJson, backupArchive)
                 }
+                val newProjectId = project.fingerprint.ifEmpty { project.id }
                 _uiState.value = _uiState.value.copy(
                     isCreating = false,
                     // Open the new project straight after creation. Only when the
@@ -200,6 +204,47 @@ class CreateProjectViewModel @Inject constructor(
         }
     }
 
+    /**
+     * Creates a blank project and restores [backupJson] into it. Once the
+     * create is sent, it, the restore and the rollback of a failed restore run
+     * to their end whatever cancels the caller: a screen left part way would
+     * otherwise leave an empty project, made by a create whose answer was
+     * never read, or one half restored. A caller cancelled meanwhile is thrown
+     * the cancellation, not the outcome.
+     */
+    private suspend fun restored(
+        name: String,
+        prefix: String,
+        privacy: String,
+        readable: Boolean,
+        backupJson: String,
+        archive: Uri?,
+    ): Project {
+        // A caller cancelled before the create is sent has nothing to finish.
+        currentCoroutineContext().ensureActive()
+        val outcome = withContext(NonCancellable) {
+            catching {
+                val created = repository.createProject(
+                    name = name,
+                    description = null,
+                    prefix = prefix.ifBlank { null },
+                    privacy = privacy,
+                    readable = readable,
+                    template = TEMPLATE_BLANK
+                )
+                restoreBackup(created, backupJson, archive)
+                created
+            }
+        }
+        currentCoroutineContext().ensureActive()
+        return outcome.getOrThrow()
+    }
+
+    /**
+     * Restores a backup into the new project: design, then objects. On
+     * failure the project is deleted and the error rethrown. Run by
+     * [restored], apart from its caller's cancellation.
+     */
     private suspend fun restoreBackup(created: Project, backupJson: String, archive: Uri?) {
         val projectId = created.fingerprint.ifEmpty { created.id }
         try {

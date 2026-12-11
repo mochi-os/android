@@ -345,11 +345,15 @@ class FeedSettingsViewModel @Inject constructor(
         viewModelScope.launch {
             try {
                 _networkAccounts.value = repository.networkAccounts()
+            } catch (e: CancellationException) {
+                throw e
             } catch (_: Exception) {
                 // Without them the dialog offers no choice of account.
             }
             try {
                 _publishAccounts.value = repository.getPublish(feedId).accounts
+            } catch (e: CancellationException) {
+                throw e
             } catch (_: Exception) {
                 // A feed that publishes nowhere still adds every other source.
             }

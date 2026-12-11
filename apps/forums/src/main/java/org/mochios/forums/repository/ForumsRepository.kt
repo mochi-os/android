@@ -9,6 +9,7 @@ import android.content.Context
 import android.os.SystemClock
 import android.util.Log
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -484,6 +485,8 @@ class ForumsRepository @Inject constructor(
     suspend fun listAiAccounts(): List<org.mochios.android.model.Account> {
         return try {
             api.listAccounts(capability = "ai").unwrapRaw()
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Log.w("ForumsRepository", "listAiAccounts failed", e)
             emptyList()

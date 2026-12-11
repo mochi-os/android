@@ -742,6 +742,8 @@ class CalendarViewModel @Inject constructor(
                 // back whatever was on screen when the request went out.
                 val saved = repository.setPreferences(request)
                 _uiState.value = _uiState.value.copy(preferences = saved)
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
             } catch (_: Exception) {
             }
         }
@@ -893,6 +895,8 @@ class CalendarViewModel @Inject constructor(
         viewModelScope.launch {
             try {
                 repository.refreshCalendars()
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
             } catch (e: Exception) {
                 // The scheduled poll carries on; nothing to tell the user.
             }

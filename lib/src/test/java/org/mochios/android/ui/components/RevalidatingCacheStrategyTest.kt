@@ -729,6 +729,8 @@ class RevalidatingCacheStrategyTest {
             held.close()
         }
         assertNull("its files go once it is let go of", cache.openSnapshot(address(path)))
+        // Past the moment in which the loads waiting on the refusal take it.
+        clock += 2 * RevalidatingCacheStrategy.MOMENT
         answers += answer("second", "\"b\"")
         assertEquals("second", bounded { load(path, through = frozen) })
         assertEquals("a newer answer is held as ever", "second", bounded { load(path, reading = Reading(), through = frozen) })
@@ -758,6 +760,8 @@ class RevalidatingCacheStrategyTest {
             held.close()
         }
         assertNull("its files go once it is let go of", cache.openSnapshot(address(path)))
+        // Past the moment in which the loads waiting on the refusal take it.
+        clock += 2 * RevalidatingCacheStrategy.MOMENT
         answers += answer("second", "\"b\"")
         assertEquals("second", bounded { load(path, through = frozen) })
         assertEquals("a newer answer is held as ever", "second", bounded { load(path, reading = Reading(), through = frozen) })
@@ -780,16 +784,25 @@ class RevalidatingCacheStrategyTest {
     /**
      * Loads of [path]'s copy past its lifetime, asking at once, as a
      * thread's comments by one author do: the first to ask is refused, and
-     * the others, if they ask again, are answered [failure]. What each load
-     * gave, and what was asked of the server once the copy was held.
+     * the others, if they ask again, are answered [failure]. [open], the
+     * copy is held open meanwhile, as by a view reading it, so the refusal
+     * cannot be stored over it. What each load gave, and what was asked of
+     * the server once the copy was held. The answers not asked for are let
+     * go of, so the next request meets the next answer a test gives.
      */
-    private fun waiting(path: String, failure: () -> MockResponse): Pair<List<Result<String>>, List<String>> {
+    private fun waiting(path: String, open: Boolean = false, failure: () -> MockResponse): Pair<List<Result<String>>, List<String>> {
         seeded(path)
         val before = seen.size
         clock = 400_000
         answers += MockResponse().setResponseCode(403).setHeadersDelay(300, TimeUnit.MILLISECONDS)
         repeat(3) { answers += failure() }
-        val asked = bounded { List(4) { async { runCatching { load(path, through = frozen) } } }.awaitAll() }
+        val holding = if (open) loader.diskCache!!.openSnapshot(address(path))!! else null
+        val asked = try {
+            bounded { List(4) { async { runCatching { load(path, through = frozen) } } }.awaitAll() }
+        } finally {
+            holding?.close()
+        }
+        answers.clear()
         return asked to seen.drop(before)
     }
 
@@ -845,6 +858,404 @@ class RevalidatingCacheStrategyTest {
         assertTrue("the refusal is held still", runCatching { bounded { load(path, reading = Reading(), through = frozen) } }.isFailure)
         answers += answer("back", "\"b\"")
         assertEquals("and the entry takes the next answer", "back", bounded { load(path, through = frozen) })
+    }
+
+    /**
+     * [path]'s copy refused as it is asked after, and then asked after afresh
+     * a while later, answered [failure]: what that load gave.
+     */
+    private fun refusedThen(path: String, failure: MockResponse): Result<String> {
+        seeded(path)
+        clock = 400_000
+        answers += MockResponse().setResponseCode(403)
+        assertTrue(RevalidatingCacheStrategy.refusal(runCatching { bounded { load(path, through = frozen) } }.exceptionOrNull()))
+        clock += 2 * RevalidatingCacheStrategy.MOMENT
+        answers += failure
+        val asked = runCatching { bounded { load(path, through = frozen) } }
+        assertEquals("asked afresh", "$path -", seen.last())
+        return asked
+    }
+
+    // As above, the connection dropping: the failure never reaches the
+    // strategy, and the load failed as the failure, so its view drew the
+    // copy refused.
+    @Test
+    fun `a refused copy asked after afresh fails as the refusal when the connection drops`() {
+        val path = "/people/refused-later-dropped/-/avatar"
+        val asked = refusedThen(path, MockResponse().setSocketPolicy(SocketPolicy.DISCONNECT_AFTER_REQUEST))
+        assertEquals("THE POINT: the load fails as the refusal", "refused", ended(asked))
+        assertTrue("the refusal is held still", runCatching { bounded { load(path, reading = Reading(), through = frozen) } }.isFailure)
+    }
+
+    // As above, a network's portal answering with its sign-in page: stored
+    // over the refusal, it failed to decode, a failure that says nothing of
+    // the image, so its view drew the copy refused.
+    @Test
+    fun `a refused copy asked after afresh fails as the refusal when a web page answers`() {
+        val path = "/people/refused-later-page/-/avatar"
+        val asked = refusedThen(path, MockResponse().setBody("<html>Sign in</html>").addHeader("Content-Type", "text/html"))
+        assertEquals("THE POINT: the load fails as the refusal", "refused", ended(asked))
+        assertTrue("the refusal is held still", runCatching { bounded { load(path, reading = Reading(), through = frozen) } }.isFailure)
+    }
+
+    // The author made their avatar private as the thread opened, while one
+    // view read its copy: the refusal could not be stored, and took the copy
+    // from disk instead. The loads waiting on it, finding no copy, each asked
+    // again, and one whose server then failed failed as the failure, so its
+    // view drew the copy refused.
+    @Test
+    fun `loads waiting on a refusal that could not be stored take it rather than each asking again when its server fails`() {
+        val path = "/people/refused-open-failing/-/avatar"
+        val (asked, requests) = waiting(path, open = true) { MockResponse().setResponseCode(502) }
+        assertEquals(
+            "THE POINT: asked once, each load failing as the refusal",
+            listOf("$path \"a\"") to List(asked.size) { "refused" },
+            requests to asked.map { result -> ended(result) },
+        )
+        assertNull("the copy is held no longer", loader.diskCache!!.openSnapshot(address(path)))
+    }
+
+    // As above, the connection dropping.
+    @Test
+    fun `loads waiting on a refusal that could not be stored take it rather than each asking again when the connection drops`() {
+        val path = "/people/refused-open-dropped/-/avatar"
+        val (asked, requests) = waiting(path, open = true) { MockResponse().setSocketPolicy(SocketPolicy.DISCONNECT_AFTER_REQUEST) }
+        assertEquals(
+            "THE POINT: asked once, each load failing as the refusal",
+            listOf("$path \"a\"") to List(asked.size) { "refused" },
+            requests to asked.map { result -> ended(result) },
+        )
+    }
+
+    // As above, a load asking a while after the refusal that could not be
+    // stored: with no copy held, its server failing or its connection
+    // dropping failed it as the failure.
+    @Test
+    fun `a copy whose refusal could not be stored fails as the refusal when asked after later`() {
+        val path = "/people/refused-open-later/-/avatar"
+        waiting(path, open = true) { MockResponse().setResponseCode(502) }
+        val failures = listOf(
+            "a failing server" to MockResponse().setResponseCode(502),
+            "a dropped connection" to MockResponse().setSocketPolicy(SocketPolicy.DISCONNECT_AFTER_REQUEST),
+            "a web page" to MockResponse().setBody("<html>Sign in</html>").addHeader("Content-Type", "text/html"),
+        )
+        for ((name, failure) in failures) {
+            clock += 2 * RevalidatingCacheStrategy.MOMENT
+            answers += failure
+            val asked = runCatching { bounded { load(path, through = frozen) } }
+            assertEquals("asked afresh", "$path -", seen.last())
+            assertEquals("THE POINT: $name fails the load as the refusal", "refused", ended(asked))
+        }
+    }
+
+    // As above, the disk failing as the copy is taken from it, as a cache
+    // closed meanwhile throws: the copy stayed, held as an image, to be
+    // drawn by the next held load, and asked after with its validator, so a
+    // failing server's stand-in drew it as current.
+    @Test
+    fun `a refused copy the disk could not let go of is drawn by no load`() {
+        val failing = AtomicBoolean(true)
+        hooked(removing = { check(!failing.get()) { "The cache is closed" } })
+        val path = "/people/refused-kept/-/avatar"
+        waiting(path, open = true) { MockResponse().setResponseCode(502) }
+        failing.set(false)
+        assertNotNull("the copy is held still", loader.diskCache!!.openSnapshot(address(path))?.also { snapshot -> snapshot.close() })
+        clock += 2 * RevalidatingCacheStrategy.MOMENT
+        assertTrue("THE POINT: no held load draws it", runCatching { bounded { load(path, reading = Reading(), through = frozen) } }.isFailure)
+        // A server answering 304 to an asking that named no copy says
+        // nothing of the copy either.
+        for (code in listOf(502, 304)) {
+            answers += MockResponse().setResponseCode(code)
+            val asked = runCatching { bounded { load(path, through = frozen) } }
+            assertEquals("asked afresh", "$path -", seen.last())
+            assertEquals("THE POINT: $code fails the load as the refusal", "refused", ended(asked))
+        }
+    }
+
+    // The person put back an avatar they had made private: once an image is
+    // answered, the refusal no longer stands, and a failure says nothing of
+    // the image, as before it.
+    @Test
+    fun `a refused copy served again is drawn, and its server failing then leaves it drawn`() {
+        val path = "/people/refused-back/-/avatar"
+        val key = address(path)
+        waiting(path, open = true) { MockResponse().setResponseCode(502) }
+        clock += 2 * RevalidatingCacheStrategy.MOMENT
+        answers += answer("back", "\"b\"")
+        assertEquals("THE POINT: drawn again", "back", bounded { load(path, through = frozen) })
+        assertEquals("asked afresh", "$path -", seen.last())
+        val failures = listOf(
+            "a failing server" to MockResponse().setResponseCode(502),
+            "a dropped connection" to MockResponse().setSocketPolicy(SocketPolicy.DISCONNECT_AFTER_REQUEST),
+        )
+        for ((name, failure) in failures) {
+            clock += 400_000
+            answers += failure
+            assertEquals("THE POINT: $name leaves the image drawn", "back", bounded { load(path, through = frozen) })
+            assertEquals("asked after with its validator", "$path \"b\"", seen.last())
+        }
+        // With no copy held for a failing server's stand-in to cover, the
+        // load fails as its failure.
+        loader.diskCache!!.remove(key)
+        clock += 400_000
+        answers += MockResponse().setSocketPolicy(SocketPolicy.DISCONNECT_AFTER_REQUEST)
+        val asked = runCatching { bounded { load(path, through = frozen) } }
+        assertTrue("THE POINT: failed, but not as the refusal", asked.isFailure && !RevalidatingCacheStrategy.refusal(asked.exceptionOrNull()))
+    }
+
+    // A thread's avatars, one made private: the others, and the same image
+    // filed under an own key, are each their own.
+    @Test
+    fun `a refusal stands for its own copy alone`() {
+        val path = "/people/refused-alone/-/avatar"
+        val other = "/people/refused-neighbour/-/avatar"
+        val own = "Mochi-Owned alice $path"
+        seeded(other)
+        seeded(path)
+        clock = 400_000
+        answers += MockResponse().setResponseCode(403)
+        assertTrue(RevalidatingCacheStrategy.refusal(runCatching { bounded { load(path, through = frozen) } }.exceptionOrNull()))
+        // In the moment in which the loads waiting on the refusal take it.
+        answers += MockResponse().setResponseCode(502)
+        assertEquals("THE POINT: another copy's failing server leaves it drawn", "first", bounded { load(other, through = frozen) })
+        assertEquals("asked after with its validator", "$other \"a\"", seen.last())
+        loader.diskCache!!.remove(address(other))
+        for ((name, key) in listOf(other to null, "$path under an own key" to own)) {
+            answers += MockResponse().setSocketPolicy(SocketPolicy.DISCONNECT_AFTER_REQUEST)
+            val target = if (key == null) other else path
+            val asked = runCatching { bounded { load(target, through = frozen, key = key) } }
+            assertEquals("$name is asked", "$target -", seen.last())
+            assertTrue("THE POINT: $name fails, but not as the refusal", asked.isFailure && !RevalidatingCacheStrategy.refusal(asked.exceptionOrNull()))
+        }
+    }
+
+    @Test
+    fun `only the refusals of the copies used most lately are kept`() {
+        val refusal = Refusal(404, 0) { 0L }
+        val now = RevalidatingCacheStrategy.generation
+        RevalidatingCacheStrategy.refuse("refused-first", refusal, now)
+        repeat(RevalidatingCacheStrategy.KEPT - 1) { index -> RevalidatingCacheStrategy.refuse("refused-$index", refusal, now) }
+        // Asked after since: a copy whose refusal is read is used.
+        assertNotNull(RevalidatingCacheStrategy.standing("refused-first"))
+        RevalidatingCacheStrategy.refuse("refused-last", refusal, now)
+        assertNotNull("THE POINT: kept", RevalidatingCacheStrategy.standing("refused-first"))
+        assertNull("THE POINT: the one used least lately let go of", RevalidatingCacheStrategy.standing("refused-0"))
+        assertNotNull(RevalidatingCacheStrategy.standing("refused-last"))
+    }
+
+    // The account changing empties the image caches: what is noted of each
+    // copy goes with them.
+    @Test
+    fun `a reset forgets what is noted of every copy`() {
+        val key = "reset-copy"
+        RevalidatingCacheStrategy.refuse(key, Refusal(403, 0) { 0L }, RevalidatingCacheStrategy.generation)
+        RevalidatingCacheStrategy.lapse(key)
+        val number = answered(key)
+        RevalidatingCacheStrategy.reset()
+        assertNull("THE POINT: its refusal", RevalidatingCacheStrategy.standing(key))
+        assertFalse("THE POINT: that it is due", RevalidatingCacheStrategy.overdue(key))
+        assertEquals("THE POINT: the answers noted for it", 0L, Load().apply { read(key) }.version!!.number)
+        assertTrue("answers stored from now are numbered above every one before", answered(key) > number)
+    }
+
+    // A load begun under the account before and answered once the account
+    // has changed: what it was answered is the account before's to know.
+    // (Loads of one copy take turns, so no load of the next account's can
+    // be refused while one begun before it is answered; the noting itself
+    // is pinned here.)
+    @Test
+    fun `an answer to a load begun before the account changed notes nothing`() {
+        val key = "changed-copy"
+        val before = RevalidatingCacheStrategy.generation
+        RevalidatingCacheStrategy.reset()
+        val now = RevalidatingCacheStrategy.generation
+        RevalidatingCacheStrategy.refuse(key, Refusal(403, 0) { 0L }, now)
+        RevalidatingCacheStrategy.admit(key, before)
+        assertEquals("THE POINT: an image answered does not end the next account's refusal", 403, RevalidatingCacheStrategy.standing(key)?.code)
+        RevalidatingCacheStrategy.refuse(key, Refusal(404, 0) { 0L }, before)
+        assertEquals("THE POINT: a refusal does not take its place", 403, RevalidatingCacheStrategy.standing(key)?.code)
+    }
+
+    /**
+     * A load of [path] through the frozen fetcher that keeps nothing on disk,
+     * as an own address's loads do while no account is known: what it gave.
+     */
+    private fun diskless(path: String): Result<String> = runCatching {
+        bounded {
+            val options = Options(context, diskCachePolicy = CachePolicy.DISABLED)
+            val fetched = frozen.create(server.url(path).toString().toUri(), options, loader)!!.fetch() as SourceFetchResult
+            fetched.source.use { source -> source.source().readUtf8() }
+        }
+    }
+
+    // The account changed while an avatar was asked after for the account
+    // before, whose refusal came once the change was made: noted, it stood
+    // for the next account, whose loads of the address in that moment were
+    // refused without its server being asked, and whose later failures were
+    // taken for it.
+    @Test
+    fun `a refusal answering a load begun before the account changed is not noted`() {
+        val path = "/people/refused-across-change/-/avatar"
+        clock = 400_000
+        val before = across(MockResponse().setResponseCode(403)) { diskless(path) }
+        assertTrue("the load begun before is refused", RevalidatingCacheStrategy.refusal(before.exceptionOrNull()))
+        assertNull("THE POINT: its refusal is not noted for the next account", RevalidatingCacheStrategy.standing(address(path)))
+        // In the moment in which the loads waiting on a refusal take it.
+        answers += answer("first", "\"a\"")
+        assertEquals("THE POINT: the next account's load is asked, and drawn", "first", diskless(path).getOrNull())
+    }
+
+    /**
+     * [load], begun before the account changes ([RevalidatingCacheStrategy.reset])
+     * and answered [answer] once it has: what it gave.
+     */
+    private fun across(answer: MockResponse, load: () -> Result<String>): Result<String> {
+        val reached = CountDownLatch(1)
+        val changed = CountDownLatch(1)
+        answering = {
+            reached.countDown()
+            changed.await(WAIT, TimeUnit.MILLISECONDS)
+        }
+        answers += answer
+        val given = bounded {
+            val asking = async { load() }
+            assertTrue(reached.await(WAIT, TimeUnit.MILLISECONDS))
+            RevalidatingCacheStrategy.reset()
+            changed.countDown()
+            asking.await()
+        }
+        answering = {}
+        return given
+    }
+
+    /** Whether anything is held on disk for [path]. */
+    private fun stored(path: String): Boolean = loader.diskCache!!.openSnapshot(address(path))?.also { snapshot -> snapshot.close() } != null
+
+    /** A load of [path] through the frozen fetcher: what it gave. */
+    private fun fetched(path: String): Result<String> = runCatching { bounded { load(path, through = frozen) } }
+
+    // The account changed as an image was asked for for the account before:
+    // its answer, coming once the change was made, was stored in the cache
+    // the next account's loads use, the account before's image left on the
+    // phone and drawn for the next account.
+    @Test
+    fun `an image answering a load begun before the account changed is drawn and not stored`() {
+        val path = "/people/answered-across-change/-/avatar"
+        clock = 400_000
+        val before = across(answer("first", "\"a\"")) { fetched(path) }
+        assertEquals("the load begun before is given its image", "first", before.getOrNull())
+        assertFalse("THE POINT: nothing of it is stored", stored(path))
+        answers += answer("second", "\"b\"")
+        assertEquals("THE POINT: the next account's load is asked, and drawn", "second", fetched(path).getOrNull())
+        assertEquals("asked afresh", "$path -", seen.last())
+    }
+
+    // As above, refused: stored, the refusal stood for the next account's
+    // loads of the address in that moment, which were refused without its
+    // server being asked.
+    @Test
+    fun `a refusal answering a load begun before the account changed is not stored`() {
+        val path = "/people/refused-across-change-stored/-/avatar"
+        clock = 400_000
+        val before = across(MockResponse().setResponseCode(403)) { fetched(path) }
+        assertTrue("the load begun before is refused", RevalidatingCacheStrategy.refusal(before.exceptionOrNull()))
+        assertFalse("THE POINT: nothing of it is stored", stored(path))
+        answers += answer("second", "\"b\"")
+        assertEquals("THE POINT: the next account's load in that moment is asked, and drawn", "second", fetched(path).getOrNull())
+    }
+
+    // As above, the copy held said to stand: its new lifetime was written
+    // over it, so the next account's load drew it without asking.
+    @Test
+    fun `a copy confirmed to a load begun before the account changed is drawn and not described anew`() {
+        val path = "/people/confirmed-across-change/-/avatar"
+        seeded(path)
+        clock = 400_000
+        val before = across(MockResponse().setResponseCode(304).addHeader("ETag", "\"a\"")) { fetched(path) }
+        assertEquals("the load begun before is given the copy held", "first", before.getOrNull())
+        assertEquals("asked after with the copy's validator", "$path \"a\"", seen.last())
+        val asked = seen.size
+        answers += MockResponse().setResponseCode(304).addHeader("ETag", "\"a\"")
+        assertEquals("first", fetched(path).getOrNull())
+        assertEquals("THE POINT: past its lifetime still, so the next account's load asks after it", asked + 1, seen.size)
+    }
+
+    // As above, the account changing after the answer came and before it was
+    // written, the caches emptied: written once they had been, the account
+    // before's image stayed in the cache the next account's loads use.
+    @Test
+    fun `an image the account change overtakes as it is stored is let go of and given to its load`() {
+        val path = "/people/overtaken-across-change/-/avatar"
+        val armed = AtomicBoolean(true)
+        hooked(writing = {
+            if (armed.compareAndSet(true, false)) {
+                RevalidatingCacheStrategy.reset()
+                loader.diskCache!!.clear()
+            }
+        })
+        clock = 400_000
+        answers += answer("first", "\"a\"")
+        val given = fetched(path)
+        assertFalse("the change came as the answer was written", armed.get())
+        assertEquals("THE POINT: the load is given its image", "first", given.getOrNull())
+        assertFalse("THE POINT: nothing of it is held", stored(path))
+    }
+
+    // As above, the copy held open as its 304 came, so the loader asked
+    // again for the whole image, refused once the account had changed: the
+    // copy was removed from the cache the next account's loads use.
+    @Test
+    fun `a refusal answering the asking again after the account changed removes nothing`() {
+        val path = "/people/again-across-change/-/avatar"
+        seeded(path)
+        clock = 400_000
+        answers += MockResponse().setResponseCode(304).addHeader("ETag", "\"a\"")
+        answers += MockResponse().setResponseCode(403)
+        // The change comes as the whole image is asked for.
+        answering = { if (seen.size == 3) RevalidatingCacheStrategy.reset() }
+        val open = loader.diskCache!!.openSnapshot(address(path))!!
+        val asked = try {
+            fetched(path)
+        } finally {
+            open.close()
+        }
+        answering = {}
+        assertEquals("asked again for the whole image", "$path -", seen.last())
+        assertTrue("refused", RevalidatingCacheStrategy.refusal(asked.exceptionOrNull()))
+        assertTrue("THE POINT: the copy is not removed", stored(path))
+    }
+
+    // An own avatar loaded while no account is known, so nothing of it is
+    // stored, answered with no bytes: the loader, asking again for the whole
+    // image, took the empty answer for an image, which ended the refusal
+    // standing for the address, and failed only as no image to decode, so a
+    // view drawing the copy refused drew it on.
+    @Test
+    fun `an empty answer the loader keeps in memory leaves a refusal standing and fails as it`() {
+        val path = "/people/refused-empty/-/avatar"
+        clock = 400_000
+        answers += MockResponse().setResponseCode(403)
+        assertTrue(RevalidatingCacheStrategy.refusal(diskless(path).exceptionOrNull()))
+        clock += 2 * RevalidatingCacheStrategy.MOMENT
+        answers += answer("", "\"b\"")
+        answers += answer("", "\"b\"")
+        val asked = diskless(path)
+        assertEquals("asked again for the whole image", listOf("$path -", "$path -"), seen.takeLast(2))
+        assertNotNull("THE POINT: the refusal stands", RevalidatingCacheStrategy.standing(address(path)))
+        assertEquals("THE POINT: the load fails as the refusal", "refused", ended(asked))
+    }
+
+    // As above, the loader's asking again for the whole image refused: it
+    // took the refusal's page for the image, and failed only as no image to
+    // decode.
+    @Test
+    fun `a refusal answering the loader's asking again for the whole image fails the load as one`() {
+        val path = "/people/refused-again-whole/-/avatar"
+        answers += answer("", "\"b\"")
+        answers += MockResponse().setResponseCode(403).setBody("Forbidden")
+        val asked = diskless(path)
+        assertEquals("asked again for the whole image", listOf("$path -", "$path -"), seen.toList())
+        assertEquals("THE POINT: refused", "refused", ended(asked))
     }
 
     @Test
@@ -1132,20 +1543,44 @@ class RevalidatingCacheStrategyTest {
 
     /**
      * Builds [loader] anew on a disk cache that runs [removing] as an entry is
-     * removed, before it is, and [closing] as a copy read is let go of, after
-     * it is: the points at which loads of one copy may cross.
+     * removed, before it is, [writing] as an entry no copy is held in is
+     * opened for an answer, before it is, and [letting] and [closing] as a
+     * copy read or stored is let go of, before and after it is: the points at
+     * which loads of one copy, and the account's change, may cross.
      */
-    private fun hooked(removing: () -> Unit = {}, closing: () -> Unit = {}) {
+    private fun hooked(
+        removing: () -> Unit = {},
+        writing: () -> Unit = {},
+        letting: () -> Unit = {},
+        closing: () -> Unit = {},
+    ) {
         val directory = File(context.cacheDir, "revalidate-hooked").also { it.deleteRecursively() }
         val real = DiskCache.Builder().directory(directory.toOkioPath()).maxSizeBytes(1L shl 24).build()
-        val cache = object : DiskCache by real {
-            override fun openSnapshot(key: String): DiskCache.Snapshot? = real.openSnapshot(key)?.let { snapshot ->
-                object : DiskCache.Snapshot by snapshot {
-                    override fun close() {
-                        snapshot.close()
-                        closing()
-                    }
+        lateinit var editing: (DiskCache.Editor) -> DiskCache.Editor
+        val held: (DiskCache.Snapshot) -> DiskCache.Snapshot = { snapshot ->
+            object : DiskCache.Snapshot by snapshot {
+                override fun close() {
+                    letting()
+                    snapshot.close()
+                    closing()
                 }
+
+                // Let go of as the answer is written over it, which is no
+                // load letting go of what it read.
+                override fun closeAndOpenEditor(): DiskCache.Editor? = snapshot.closeAndOpenEditor()?.let(editing)
+            }
+        }
+        editing = { editor ->
+            object : DiskCache.Editor by editor {
+                override fun commitAndOpenSnapshot(): DiskCache.Snapshot? = editor.commitAndOpenSnapshot()?.let(held)
+            }
+        }
+        val cache = object : DiskCache by real {
+            override fun openSnapshot(key: String): DiskCache.Snapshot? = real.openSnapshot(key)?.let(held)
+
+            override fun openEditor(key: String): DiskCache.Editor? {
+                writing()
+                return real.openEditor(key)?.let(editing)
             }
 
             override fun remove(key: String): Boolean {
@@ -1203,6 +1638,7 @@ class RevalidatingCacheStrategyTest {
 
     // As above, the second view's image stored just before the first removes
     // the copy it found empty.
+    @OptIn(coil3.annotation.ExperimentalCoilApi::class)
     @Test
     fun `an answer stored after a copy was found empty is kept`() {
         val path = "/people/p/-/avatar"
@@ -1220,20 +1656,55 @@ class RevalidatingCacheStrategyTest {
         emptied(path)
         offset = 100_000
         answers += answer("second", "\"b\"")
-        answers += MockResponse().setResponseCode(304).addHeader("ETag", "\"b\"")
+        // Stores what it is answered, taking no turn at the copy, as the
+        // second view's answer may be stored once the first view has left
+        // its turn and before it removes the copy: no view's can while the
+        // first holds its turn.
+        val plain = NetworkFetcher.Factory(networkClient = { OkHttpClient().asNetworkClient() })
+        val options = Options(context, diskCachePolicy = CachePolicy.WRITE_ONLY)
         val shown = bounded {
             armed.set(true)
             // Held once it has found its copy empty and let go of it.
             val first = async { runCatching { load(path) }.getOrNull() }
             assertTrue(closed.await(WAIT, TimeUnit.MILLISECONDS))
-            offset = 400_000
-            val second = load(path)
+            (plain.create(server.url(path).toString().toUri(), options, loader)!!.fetch() as SourceFetchResult).source.close()
             gate.countDown()
-            listOf(first.await(), second)
+            first.await()
         }
-        assertEquals(listOf("second", "second"), shown)
+        assertEquals("second", shown)
         offset = 0
         assertEquals("THE POINT: the answer is held", "second", fetch(path, held = true))
+    }
+
+    // Two views of an avatar past its lifetime asking at once, the second's
+    // turn coming as the first's answer is stored: the first let go of its
+    // copy only once its turn had passed, so the second's 304, stored
+    // meanwhile, found the entry held open and could not be, and the loader
+    // asked again for the whole image. With no answer left for that, the
+    // second view failed.
+    @Test
+    fun `a load whose turn follows an answer stored stores its own`() {
+        val path = "/people/p/-/avatar"
+        val armed = AtomicBoolean(false)
+        val asked = CountDownLatch(1)
+        // The first answer's copy is let go of once the loader has asked
+        // for the whole image, or a second has passed.
+        hooked(letting = { if (armed.compareAndSet(true, false)) asked.await(1_000, TimeUnit.MILLISECONDS) })
+        answers += answer("first", "\"a\"")
+        assertEquals("first", fetch(path))
+        offset = 400_000
+        answers += answer("second", "\"b\"")
+        answers += MockResponse().setResponseCode(304).addHeader("ETag", "\"b\"")
+        answering = { if (seen.size > 3) asked.countDown() }
+        val shown = bounded {
+            armed.set(true)
+            List(2) { async { runCatching { load(path) }.getOrNull() } }.awaitAll()
+        }
+        assertEquals(
+            "THE POINT: the second view's 304 is stored, not followed by an asking for the whole image",
+            listOf("$path -", "$path \"a\"", "$path \"b\"") to listOf("second", "second"),
+            seen.toList() to shown,
+        )
     }
 
     @Test
@@ -1375,7 +1846,7 @@ class RevalidatingCacheStrategyTest {
 
             override fun metadataOrNull(path: Path): FileMetadata? {
                 val releasing = Thread.currentThread().stackTrace.any { frame ->
-                    frame.methodName == "release" && frame.className.endsWith(".Released")
+                    frame.methodName == "release" && frame.className.endsWith(".Sharing")
                 }
                 if (on && releasing) throw IOException("The cache was cleared")
                 return super.metadataOrNull(path)
@@ -1561,21 +2032,21 @@ class RevalidatingCacheStrategyTest {
 
     // A view draws an image from memory until its copy falls due: a portal's
     // page answering a load asking afresh, naming no lifetime, made the copy
-    // current, and the view never asked the server again.
+    // current, and the view never asked the server again. (A page answering
+    // a refused copy fails the load as the refusal, which is pinned with the
+    // refusals.)
     @Test
     fun `a web page answering a load asking afresh leaves the copy due`() {
         val path = "/people/p/-/avatar"
         val key = address(path)
-        answers += MockResponse().setResponseCode(404)
-        assertTrue(runCatching { fetch(path) }.isFailure)
-        assertTrue("a refused copy is due", RevalidatingCacheStrategy.overdue(key))
-        // Asked afresh, unmarked, as a refused copy is past the moment in
-        // which the loads waiting on its refusal take it.
-        offset = 2 * RevalidatingCacheStrategy.MOMENT
-        answers += MockResponse().setBody("<html>Sign in</html>").addHeader("Content-Type", "text/html")
-        fetch(path)
-        assertEquals("asked afresh", "$path -", seen.last())
-        assertTrue("THE POINT: still due", RevalidatingCacheStrategy.overdue(key))
+        // Asked afresh, unmarked, as a load holding nothing asks, and then as
+        // a page held is asked after.
+        for (round in listOf("nothing held", "a page held")) {
+            answers += MockResponse().setBody("<html>Sign in</html>").addHeader("Content-Type", "text/html")
+            fetch(path)
+            assertEquals("asked afresh", "$path -", seen.last())
+            assertTrue("THE POINT: due with $round", RevalidatingCacheStrategy.overdue(key))
+        }
         answers += answer("image", "\"i\"")
         assertEquals("image", fetch(path))
         assertFalse("the image's answer starts its lifetime", RevalidatingCacheStrategy.overdue(key))

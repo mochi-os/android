@@ -54,6 +54,8 @@ internal class WaitingAsker(
             try {
                 repository.grantPermission(pending.app, pending.permission)
                 attempt(server)
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 failed(e)
                 next()
@@ -92,6 +94,8 @@ internal class WaitingAsker(
                 return
             }
             _pending.value = PendingPermission(app = e.app, permission = e.permission, name = name, retryUrl = "", retryType = "", retryServer = server)
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             failed(e)
             next()

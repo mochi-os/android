@@ -11,6 +11,8 @@ import android.util.Log
 import dagger.hilt.android.EntryPointAccessors
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import okhttp3.MediaType.Companion.toMediaType
@@ -46,6 +48,21 @@ object PushTransport {
     // the order they asked. Internal for a test to stand in for a configure
     // in flight.
     internal val configureMutex = kotlinx.coroutines.sync.Mutex()
+
+    /**
+     * Runs [configure] each time a session is held, and again each time the
+     * account bound changes while one is. A session is kept before the
+     * account it signs in is read and bound, and a configure with no account
+     * bound registers nothing for it ([FcmRegistrar.Outcome.UNBOUND], and
+     * UnifiedPush's registration skipped), so one run only as the session was
+     * kept left push unregistered until the app next resumed. Returns only
+     * when its caller is cancelled.
+     */
+    suspend fun follow(sessionManager: SessionManager, configure: suspend () -> Unit) {
+        combine(sessionManager.isAuthenticated, sessionManager.boundIdentity) { held, bound -> held to bound }
+            .distinctUntilChanged()
+            .collect { (held, _) -> if (held) configure() }
+    }
 
     /**
      * Fetch the server's push transport choice and apply it. Idempotent —

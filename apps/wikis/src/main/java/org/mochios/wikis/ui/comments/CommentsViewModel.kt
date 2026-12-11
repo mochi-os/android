@@ -181,6 +181,8 @@ class CommentsViewModel @Inject constructor(
                     is org.mochios.wikis.model.PageFetchResponse.NotFound -> slug
                 }
                 _uiState.value = _uiState.value.copy(pageTitle = title)
+            } catch (e: CancellationException) {
+                throw e
             } catch (_: Exception) {
                 // Title fallback to slug — the comments thread is the main
                 // content and is independently fetched below.

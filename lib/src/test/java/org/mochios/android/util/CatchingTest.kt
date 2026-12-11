@@ -48,6 +48,22 @@ class CatchingTest {
         assertSame(cancellation, thrown)
     }
 
+    // A best-effort read's Error - out of memory, a class that would not
+    // load - was taken for the read failing, and the screen went on as
+    // though it had only had no answer.
+    @Test
+    fun `an Error is thrown on by an attempt, not captured`() {
+        val error = Error("broken")
+        val thrown = assertThrows(Error::class.java) { attempt<Unit> { throw error } }
+        assertSame("THE POINT: the Error itself, not a failed result", error, thrown)
+    }
+
+    @Test
+    fun `a cancellation is thrown on by an attempt`() {
+        val cancellation = CancellationException("left")
+        assertSame(cancellation, assertThrows(CancellationException::class.java) { attempt<Unit> { throw cancellation } })
+    }
+
     @Test
     fun `a coroutine cancelled inside the block goes no further`() = runBlocking {
         val started = CompletableDeferred<Unit>()

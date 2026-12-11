@@ -132,6 +132,8 @@ class ContactsViewModel @Inject constructor(
                 if (!welcome.seen) {
                     _uiState.value = _uiState.value.copy(showWelcome = true)
                 }
+            } catch (e: CancellationException) {
+                throw e
             } catch (_: Exception) {
                 // Welcome is non-essential chrome; failing to fetch it just
                 // means we don't show the banner this session.
@@ -145,6 +147,8 @@ class ContactsViewModel @Inject constructor(
         viewModelScope.launch {
             try {
                 repository.markWelcomeSeen()
+            } catch (e: CancellationException) {
+                throw e
             } catch (_: Exception) {
                 // Best-effort persistence; the banner is already hidden locally.
             }
@@ -234,6 +238,8 @@ class ContactsViewModel @Inject constructor(
             // whatever changed while the books were on their way.
             val books = if (fresh) repository.listBooks() else repository.loadBooks()
             _uiState.value = _uiState.value.copy(books = books)
+        } catch (e: CancellationException) {
+            throw e
         } catch (_: Exception) {
             // The books are the drawer's contents, not the screen's: a failed
             // fetch leaves the drawer with "All contacts" alone.

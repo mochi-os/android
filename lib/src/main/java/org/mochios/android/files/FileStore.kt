@@ -20,7 +20,10 @@ import java.time.LocalDate
 import java.util.zip.ZipInputStream
 import javax.inject.Inject
 import javax.inject.Singleton
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 import okhttp3.MediaType.Companion.toMediaTypeOrNull
 import okhttp3.MultipartBody
@@ -201,33 +204,58 @@ class FileStore @Inject constructor(
      * a hand-rolled copy: a temp file named from the document id loses the
      * extension, and the upload's MIME type degrades to [DEFAULT_MIME].
      */
-    suspend fun cacheFile(uri: Uri, fallbackName: String = "file"): File? =
-        withContext(Dispatchers.IO) { copyToCache(uri, fallbackName) }
+    suspend fun cacheFile(uri: Uri, fallbackName: String = "file"): File? {
+        var copied: File? = null
+        try {
+            return withContext(Dispatchers.IO) { copyToCache(uri, fallbackName).also { file -> copied = file } }
+        } catch (e: CancellationException) {
+            // The copy runs to its end, but a caller cancelled meanwhile is
+            // thrown this instead of the file, so nothing else could delete it.
+            copied?.let { file -> deleteAll(listOf(file)) }
+            throw e
+        }
+    }
 
     /**
      * Copies each of [uris] into the cache in order; callers must [deleteAll]
      * them after the upload. Throws when one cannot be opened, so a picked
      * attachment is never silently dropped, and cleans up what was cached
-     * first.
+     * first. A caller cancelled meanwhile is thrown the cancellation, and what
+     * was copied is deleted, as no caller holds it to delete.
      */
-    suspend fun cacheFiles(uris: List<Uri>, fallbackName: String = "file"): List<File> =
-        withContext(Dispatchers.IO) {
-            val files = mutableListOf<File>()
-            for (uri in uris) {
-                val file = copyToCache(uri, fallbackName)
-                if (file == null) {
-                    files.forEach { cached -> cached.delete() }
-                    throw IOException("Cannot read $uri")
+    suspend fun cacheFiles(uris: List<Uri>, fallbackName: String = "file"): List<File> {
+        val files = mutableListOf<File>()
+        try {
+            return withContext(Dispatchers.IO) {
+                for (uri in uris) {
+                    ensureActive()
+                    val file = copyToCache(uri, fallbackName)
+                    if (file == null) {
+                        files.forEach { cached -> cached.delete() }
+                        throw IOException("Cannot read $uri")
+                    }
+                    files.add(file)
                 }
-                files.add(file)
+                files.toList()
             }
-            files
+        } catch (e: CancellationException) {
+            deleteAll(files)
+            throw e
         }
+    }
 
-    /** Deletes each temp [files], ignoring individual failures. */
+    /**
+     * Deletes each temp [files], ignoring individual failures. It runs to its
+     * end whatever cancels its caller, and returns as it would otherwise: it
+     * is the cleanup a `finally` runs, and in a cancelled coroutine a plain
+     * switch to the IO dispatcher throws before it begins, leaving the staged
+     * copies in the cache.
+     */
     suspend fun deleteAll(files: List<File>) {
-        withContext(Dispatchers.IO) {
-            files.forEach { file -> file.delete() }
+        withContext(NonCancellable) {
+            withContext(Dispatchers.IO) {
+                files.forEach { file -> file.delete() }
+            }
         }
     }
 

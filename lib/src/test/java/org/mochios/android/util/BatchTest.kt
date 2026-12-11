@@ -5,9 +5,15 @@
 
 package org.mochios.android.util
 
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -42,6 +48,28 @@ class BatchTest {
         var calls = 0
         assertTrue(attemptAll(emptyList<Int>()) { calls++ })
         assertEquals(0, calls)
+    }
+
+    // A batch whose screen was left took the cancellation for one item
+    // failing: it went on to the items after it and reported a failure.
+    @Test
+    fun `a batch cancelled part way attempts nothing after it and reports nothing`() = runBlocking {
+        val attempted = mutableListOf<Int>()
+        val started = CompletableDeferred<Unit>()
+        var reported: Boolean? = null
+        val batch = launch {
+            reported = attemptAll(listOf(1, 2, 3)) { item ->
+                attempted.add(item)
+                if (item == 1) {
+                    started.complete(Unit)
+                    awaitCancellation()
+                }
+            }
+        }
+        withTimeout(5_000) { started.await() }
+        batch.cancelAndJoin()
+        assertEquals("THE POINT: nothing is attempted once the batch is cancelled", listOf(1), attempted)
+        assertNull("nor is an outcome reported", reported)
     }
 
     /** Order matters: these calls mutate a shared list on the server. */

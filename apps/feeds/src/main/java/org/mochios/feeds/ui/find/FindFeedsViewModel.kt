@@ -135,6 +135,8 @@ class FindFeedsViewModel @Inject constructor(
                 _subscribedFeeds.value = _subscribedFeeds.value + feeds.flatMap { feed ->
                     listOf(feed.fingerprint, feed.id).filter { handle -> handle.isNotEmpty() }
                 }
+            } catch (e: CancellationException) {
+                throw e
             } catch (_: Exception) {
                 // Non-critical: the rows just fall back to offering Subscribe.
             }
@@ -145,6 +147,8 @@ class FindFeedsViewModel @Inject constructor(
         viewModelScope.launch {
             try {
                 _people.value = repository.people().sortedWith(compareBy(NaturalCompare) { it.name.ifEmpty { it.handle } })
+            } catch (e: CancellationException) {
+                throw e
             } catch (_: Exception) {
                 // A server without the networks has nobody to offer.
             }
@@ -155,6 +159,8 @@ class FindFeedsViewModel @Inject constructor(
         viewModelScope.launch {
             try {
                 _networks.value = repository.hostedNetworks()
+            } catch (e: CancellationException) {
+                throw e
             } catch (_: Exception) {
                 // A server without the networks looks nobody up there.
             }
@@ -244,6 +250,8 @@ class FindFeedsViewModel @Inject constructor(
             _isLoadingRecommendations.value = true
             try {
                 _recommendations.value = repository.getRecommendations()
+            } catch (e: CancellationException) {
+                throw e
             } catch (_: Exception) {
                 // Non-critical
             } finally {

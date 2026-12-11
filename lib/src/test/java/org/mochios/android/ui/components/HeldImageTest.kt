@@ -642,10 +642,12 @@ class HeldImageTest {
      * Views of the avatar, as on a thread's comments by one author, each
      * drawing its copy past its lifetime and then asking its server at once,
      * on a loader whose clock stands still. The first view's load to ask is
-     * refused; the others, if they ask again, are answered [failure]. What
-     * each view's load gives, and what its caller is told.
+     * refused; the others, if they ask again, are answered [failure]. [open],
+     * the copy is held open meanwhile, as by another view reading it, so the
+     * refusal cannot be stored over it. What each view's load gives, and what
+     * its caller is told.
      */
-    private fun siblings(failure: () -> MockResponse): List<Pair<ImageResult, AsyncImagePainter.State?>> {
+    private fun siblings(open: Boolean = false, failure: () -> MockResponse): List<Pair<ImageResult, AsyncImagePainter.State?>> {
         loader = built(disk("held-siblings-test"), frozen = true)
         seed()
         clock = 400_000
@@ -656,7 +658,12 @@ class HeldImageTest {
         }
         answers += MockResponse().setResponseCode(403).setHeadersDelay(300, TimeUnit.MILLISECONDS)
         repeat(views.size - 1) { answers += failure() }
-        return bounded { views.map { view -> async { advance(view) } }.awaitAll() }
+        val holding = if (open) loader.diskCache!!.openSnapshot(address)!! else null
+        return try {
+            bounded { views.map { view -> async { advance(view) } }.awaitAll() }
+        } finally {
+            holding?.close()
+        }
     }
 
     /**
@@ -723,6 +730,157 @@ class HeldImageTest {
             assertEquals("asked afresh", "-", seen.last())
             assertEquals("THE POINT: $code fails the load as the refusal, drawing nothing", "refused, drawing nothing", ended(told))
         }
+    }
+
+    /**
+     * Two views of the avatar past its lifetime, each drawing its copy, on a
+     * loader whose clock stands still, the first view's load refused: what
+     * the other view's load gives when it asks a while later and is answered
+     * [failure], and what its caller is told.
+     */
+    private fun refusedBefore(failure: MockResponse): Pair<ImageResult, AsyncImagePainter.State?> {
+        loader = built(disk("held-refused-before-test"), frozen = true)
+        seed()
+        clock = 400_000
+        val first = held()
+        val later = held()
+        assertEquals("first", drawn(step(first).first))
+        assertEquals("first", drawn(step(later).first))
+        answers += MockResponse().setResponseCode(403)
+        assertEquals("refused, drawing nothing", ended(step(first)))
+        clock += 2 * RevalidatingCacheStrategy.MOMENT
+        answers += failure
+        val told = step(later)
+        assertEquals("asked afresh", "-", seen.last())
+        return told
+    }
+
+    // As above, the connection dropping: the failure never reached the
+    // cache's strategy, and the view drew the copy refused.
+    @Test
+    fun `a view of an image refused a while before draws nothing when the connection drops`() {
+        val told = refusedBefore(MockResponse().setSocketPolicy(okhttp3.mockwebserver.SocketPolicy.DISCONNECT_AFTER_REQUEST))
+        assertEquals("THE POINT: the load fails as the refusal, drawing nothing", "refused, drawing nothing", ended(told))
+    }
+
+    // As above, a network's portal answering with its sign-in page: stored
+    // over the refusal, it failed to decode, and the view drew the copy
+    // refused.
+    @Test
+    fun `a view of an image refused a while before draws nothing when a web page answers`() {
+        val told = refusedBefore(MockResponse().setBody("<html>Sign in</html>").addHeader("Content-Type", "text/html; charset=utf-8"))
+        assertEquals("THE POINT: the load fails as the refusal, drawing nothing", "refused, drawing nothing", ended(told))
+    }
+
+    // The author made their avatar private as the thread opened, while
+    // another view read its copy: the refusal could not be stored, and took
+    // the copy from disk instead. The views waiting on it, finding no copy,
+    // each asked again, and one whose server then failed drew the copy
+    // refused.
+    @Test
+    fun `views of an image refused as another view holds its copy open draw nothing and ask no more when its server fails`() {
+        val told = siblings(open = true) { MockResponse().setResponseCode(502) }
+        assertEquals(
+            "THE POINT: asked once for all of them, each view failing as the refusal and drawing nothing",
+            listOf("-", "\"a\"") to List(told.size) { "refused, drawing nothing" },
+            seen.toList() to told.map { view -> ended(view) },
+        )
+    }
+
+    // As above, the connection dropping.
+    @Test
+    fun `views of an image refused as another view holds its copy open draw nothing and ask no more when the connection drops`() {
+        val told = siblings(open = true) { MockResponse().setSocketPolicy(okhttp3.mockwebserver.SocketPolicy.DISCONNECT_AFTER_REQUEST) }
+        assertEquals(
+            "THE POINT: asked once for all of them, each view failing as the refusal and drawing nothing",
+            listOf("-", "\"a\"") to List(told.size) { "refused, drawing nothing" },
+            seen.toList() to told.map { view -> ended(view) },
+        )
+    }
+
+    // The person put the avatar they had made private back: drawn again,
+    // and a failure then says nothing of it, as before the refusal.
+    @Test
+    fun `a view of an image refused draws it again once its server serves it`() {
+        loader = built(disk("held-refused-back-test"), frozen = true)
+        seed()
+        clock = 400_000
+        val first = held()
+        assertEquals("first", drawn(step(first).first))
+        answers += MockResponse().setResponseCode(403)
+        assertEquals("refused, drawing nothing", ended(step(first)))
+
+        clock += 2 * RevalidatingCacheStrategy.MOMENT
+        val next = held()
+        val (refused, quiet) = step(next)
+        assertTrue("the copy refused is not drawn before its server is asked", refused is ErrorResult)
+        assertNull(quiet)
+        answers += answer("back", "\"b\"")
+        val (result, told) = step(next)
+        assertEquals("THE POINT: drawn again", "back", drawn(result))
+        assertTrue(told is AsyncImagePainter.State.Success)
+
+        // Past its lifetime, its server's connection dropping.
+        clock += 400_000
+        val later = held()
+        assertEquals("back", drawn(step(later).first))
+        assertTrue(later.asking)
+        answers += MockResponse().setSocketPolicy(okhttp3.mockwebserver.SocketPolicy.DISCONNECT_AFTER_REQUEST)
+        assertEquals("THE POINT: the image stays drawn", "drawn, drawing its copy", ended(step(later)))
+        assertEquals("asked after with its validator", "\"b\"", seen.last())
+    }
+
+    // A thread's avatars, one made private as another's server goes offline:
+    // the other is drawn still.
+    @Test
+    fun `a view of another image draws its copy when its connection drops as an image is refused`() {
+        loader = built(disk("held-refused-other-test"), frozen = true)
+        seed()
+        val neighbour = server.url("/people/q/-/avatar").toString()
+        answers += answer("other", "\"o\"")
+        val seeding = HeldImage(neighbour, context, loader)
+        step(seeding)
+        assertEquals("other", drawn(step(seeding).first))
+        clock = 400_000
+        // Drawn from memory, its copy gone from disk, so no failing server's
+        // stand-in covers its load.
+        val other = HeldImage(neighbour, context, loader)
+        assertEquals("other", drawn(step(other).first))
+        assertTrue(other.asking)
+        loader.diskCache!!.remove(neighbour)
+
+        val first = held()
+        assertEquals("first", drawn(step(first).first))
+        answers += MockResponse().setResponseCode(403)
+        assertEquals("refused, drawing nothing", ended(step(first)))
+        // In the moment in which the loads waiting on the refusal take it.
+        answers += MockResponse().setSocketPolicy(okhttp3.mockwebserver.SocketPolicy.DISCONNECT_AFTER_REQUEST)
+        val (result, told) = step(other)
+        assertEquals("asked", "/people/q/-/avatar", paths.last())
+        assertTrue("failed, but not as the refusal", result is ErrorResult && !RevalidatingCacheStrategy.refusal(result.throwable))
+        assertEquals("THE POINT: drawing its copy", "other", ((told as AsyncImagePainter.State.Success).result.image as Text).text)
+    }
+
+    // An image decoding as the account changed: written to memory once the
+    // change had emptied it, the account before's image stayed there.
+    @Test
+    fun `an image decoded once the account has changed is not kept in memory`() {
+        seed()
+        val hold = Hold()
+        Reader.hold.set(hold)
+        val result = bounded {
+            val decoding = async { loader.execute(ImageRequest.Builder(context).data(address).build()) }
+            withTimeout(WAIT) { hold.reached.await() }
+            // As the account's change does.
+            RevalidatingCacheStrategy.reset()
+            loader.memoryCache!!.clear()
+            hold.gate.complete(Unit)
+            decoding.await()
+        }
+        assertEquals("the load is given its image", "first", drawn(result))
+        val key = (result as SuccessResult).memoryCacheKey
+        assertNotNull(key)
+        assertNull("THE POINT: memory keeps none of it", loader.memoryCache!![key!!])
     }
 
     // An own avatar, filed under the account that fetched it rather than its

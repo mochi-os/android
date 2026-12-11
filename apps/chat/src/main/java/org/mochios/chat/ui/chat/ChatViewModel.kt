@@ -41,6 +41,7 @@ import org.mochios.android.push.VisibleEntity
 import org.mochios.android.ui.components.LastViewedStore
 import org.mochios.android.util.REFRESH_DEBOUNCE
 import org.mochios.android.util.SEARCH_DEBOUNCE
+import org.mochios.android.util.attempt
 import org.mochios.android.util.catching
 import org.mochios.android.util.mergeNewest
 import org.mochios.android.websocket.MochiWebSocket
@@ -298,6 +299,8 @@ class ChatViewModel @Inject constructor(
         viewModelScope.launch {
             try {
                 repository.typing(chatId)
+            } catch (e: CancellationException) {
+                throw e
             } catch (_: Exception) {
                 // Typing is a courtesy; a failure leaves nothing to tell.
             }
@@ -423,6 +426,8 @@ class ChatViewModel @Inject constructor(
         viewModelScope.launch {
             try {
                 repository.markRead(chatId)
+            } catch (e: CancellationException) {
+                throw e
             } catch (_: Exception) {
                 // Non-critical; ignore.
             }
@@ -1700,12 +1705,3 @@ internal fun ChatMessage.tombstone(): ChatMessage = copy(
  */
 internal fun ChatMessage.rewritten(body: String, edited: Long, warning: String = ""): ChatMessage =
     if (deleted || this.edited >= edited) this else copy(body = body, edited = edited, warning = warning)
-
-/** [block]'s answer as a [Result], except a cancellation, which still cancels. */
-private suspend fun <T> attempt(block: suspend () -> T): Result<T> = try {
-    Result.success(block())
-} catch (e: CancellationException) {
-    throw e
-} catch (e: Exception) {
-    Result.failure(e)
-}

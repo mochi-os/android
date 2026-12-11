@@ -12,10 +12,14 @@ import com.google.gson.JsonObject
 import com.google.gson.JsonParser
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.mochios.android.api.MochiError
 import org.mochios.android.api.toMochiError
 import org.mochios.android.files.Upload
@@ -140,18 +144,18 @@ class CreateCrmViewModel @Inject constructor(
     fun createCrm(name: String, privacy: String, readable: Boolean, backupJson: String?, backupArchive: Uri? = null) {
         viewModelScope.launch {
             _uiState.value = _uiState.value.copy(isCreating = true, error = null)
-            val importing = !backupJson.isNullOrBlank()
             try {
-                val created = repository.createCrm(
-                    name = name,
-                    description = null,
-                    privacy = privacy,
-                    readable = readable
-                )
-                val newCrmId = created.fingerprint.ifEmpty { created.id }
-                if (importing) {
-                    restoreBackup(created, backupJson, backupArchive)
+                val created = if (backupJson.isNullOrBlank()) {
+                    repository.createCrm(
+                        name = name,
+                        description = null,
+                        privacy = privacy,
+                        readable = readable
+                    )
+                } else {
+                    restored(name, privacy, readable, backupJson, backupArchive)
                 }
+                val newCrmId = created.fingerprint.ifEmpty { created.id }
                 _uiState.value = _uiState.value.copy(
                     isCreating = false,
                     // Open the new CRM straight after creation. Only when the
@@ -171,8 +175,36 @@ class CreateCrmViewModel @Inject constructor(
     }
 
     /**
+     * Creates a CRM and restores [backupJson] into it. Once the create is
+     * sent, it, the restore and the rollback of a failed restore run to their
+     * end whatever cancels the caller: a screen left part way would otherwise
+     * leave an empty CRM, made by a create whose answer was never read, or
+     * one half restored. A caller cancelled meanwhile is thrown the
+     * cancellation, not the outcome.
+     */
+    private suspend fun restored(name: String, privacy: String, readable: Boolean, backupJson: String, archive: Uri?): Crm {
+        // A caller cancelled before the create is sent has nothing to finish.
+        currentCoroutineContext().ensureActive()
+        val outcome = withContext(NonCancellable) {
+            catching {
+                val created = repository.createCrm(
+                    name = name,
+                    description = null,
+                    privacy = privacy,
+                    readable = readable
+                )
+                restoreBackup(created, backupJson, archive)
+                created
+            }
+        }
+        currentCoroutineContext().ensureActive()
+        return outcome.getOrThrow()
+    }
+
+    /**
      * Restores a backup into the new CRM: design, then objects. On failure the
-     * CRM is deleted and the error rethrown.
+     * CRM is deleted and the error rethrown. Run by [restored], apart from its
+     * caller's cancellation.
      */
     private suspend fun restoreBackup(created: Crm, backupJson: String, archive: Uri?) {
         val crmId = created.fingerprint.ifEmpty { created.id }

@@ -264,6 +264,8 @@ class CreateObjectViewModel @Inject constructor(
             repository.searchUsers(query).map { person ->
                 User(id = 0, name = person.name, fingerprint = person.id)
             }
+        } catch (e: CancellationException) {
+            throw e
         } catch (_: Exception) {
             emptyList()
         }

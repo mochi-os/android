@@ -104,6 +104,30 @@ class PushAccountStore @Inject constructor(
         editor.apply()
     }
 
+    /**
+     * The accounts a row on the phone has listed and that have not been
+     * retired since, kept across starts: an account bound with no row is one
+     * whose row could not be written only if no row ever listed it ([Strays]).
+     */
+    @Synchronized
+    fun listed(): Set<String> = prefs.getStringSet(LISTED, null).orEmpty().toSet()
+
+    /** Adds [identities], each listed by a row now, to [listed]. */
+    @Synchronized
+    fun list(identities: Collection<String>) {
+        val before = listed()
+        val after = before + identities
+        if (after != before) prefs.edit().putStringSet(LISTED, after).apply()
+    }
+
+    /** Takes [identity], its instance retired, off [listed]. */
+    @Synchronized
+    fun delist(identity: String) {
+        val before = listed()
+        if (identity !in before) return
+        prefs.edit().putStringSet(LISTED, before - identity).apply()
+    }
+
     private fun key(instance: String) = "$PREFIX$instance"
 
     private fun debt(instance: String) = "push_account_owed:$instance"
@@ -111,5 +135,6 @@ class PushAccountStore @Inject constructor(
     private companion object {
         const val PREF_FILE = "mochi_push"
         const val PREFIX = "push_account_id:"
+        const val LISTED = "push_listed"
     }
 }

@@ -208,6 +208,8 @@ class FeedListViewModel @Inject constructor(
             _hasAi.value = info.hasAi
             _error.value = null
             subscribeToWebSockets(info)
+        } catch (e: CancellationException) {
+            throw e
         } catch (_: Exception) {
             // Silent refresh failure
         }

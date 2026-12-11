@@ -58,8 +58,10 @@ class OwnedAddressMapper(
  * What a credential fetched is cached under the account the session signs in
  * ([SessionManager.account]) as well as the address, and the mark names that
  * account, so the credential goes with it only while that account is signed
- * in: the caches are cleared when the account changes, but a load in flight
- * across the change still stores what it fetched. While no account is known,
+ * in: the caches are cleared when the account changes, and a load in flight
+ * across the change stores nothing of what it fetched once the change is
+ * made, on disk or in memory ([RevalidatingCacheStrategy.generation]). While
+ * no account is known,
  * what is fetched is not cached at all: sessions whose account is unknown
  * cannot be told apart. The disk cache is cleared on sign-out too, so the
  * server-relative key cannot answer for another server. One of the app's own

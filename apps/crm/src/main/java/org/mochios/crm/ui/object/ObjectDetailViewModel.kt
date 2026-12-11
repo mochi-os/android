@@ -393,6 +393,8 @@ class ObjectDetailViewModel @Inject constructor(
                 val comments = repository.getComments(currentCrmId, objectId)
                 if (objectId != currentObjectId) return@launch
                 _uiState.value = _uiState.value.copy(comments = comments)
+            } catch (e: CancellationException) {
+                throw e
             } catch (_: Exception) { }
         }
     }
@@ -549,6 +551,8 @@ class ObjectDetailViewModel @Inject constructor(
             repository.searchUsers(query).map {
                 org.mochios.android.model.User(id = 0, name = it.name, fingerprint = it.id)
             }
+        } catch (e: CancellationException) {
+            throw e
         } catch (_: Exception) {
             emptyList()
         }
@@ -563,6 +567,8 @@ class ObjectDetailViewModel @Inject constructor(
                 val attachments = repository.getAttachments(currentCrmId, objectId)
                 if (objectId != currentObjectId) return@launch
                 _uiState.value = _uiState.value.copy(attachments = attachments)
+            } catch (e: CancellationException) {
+                throw e
             } catch (_: Exception) { }
         }
     }
@@ -626,6 +632,8 @@ class ObjectDetailViewModel @Inject constructor(
                     incomingLinks = result.incoming,
                     outgoingLinks = result.outgoing
                 )
+            } catch (e: CancellationException) {
+                throw e
             } catch (_: Exception) { }
         }
     }
@@ -683,6 +691,8 @@ class ObjectDetailViewModel @Inject constructor(
             try {
                 val people = repository.getPeople(currentCrmId)
                 _uiState.value = _uiState.value.copy(people = people)
+            } catch (e: CancellationException) {
+                throw e
             } catch (_: Exception) { }
         }
     }
@@ -699,6 +709,8 @@ class ObjectDetailViewModel @Inject constructor(
                 }
                 val objects = repository.getObjects(currentCrmId)
                 _uiState.value = _uiState.value.copy(siblingObjects = objects)
+            } catch (e: CancellationException) {
+                throw e
             } catch (_: Exception) { }
         }
     }
@@ -734,6 +746,8 @@ class ObjectDetailViewModel @Inject constructor(
                 val watching = repository.getWatching(currentCrmId, objectId)
                 if (objectId != currentObjectId) return@launch
                 _uiState.value = _uiState.value.copy(isWatching = watching)
+            } catch (e: CancellationException) {
+                throw e
             } catch (_: Exception) { }
         }
     }

@@ -36,6 +36,7 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -94,6 +95,8 @@ class DiffViewerViewModel @Inject constructor(
                 if (unified != _uiState.value.isUnified) {
                     _uiState.value = _uiState.value.copy(isUnified = unified)
                 }
+            } catch (e: CancellationException) {
+                throw e
             } catch (_: Exception) {
                 // Default ("unified") already set; ignore failures.
             }
@@ -125,6 +128,8 @@ class DiffViewerViewModel @Inject constructor(
         viewModelScope.launch {
             try {
                 repository.setDiffPreference(if (newUnified) "unified" else "split")
+            } catch (e: CancellationException) {
+                throw e
             } catch (_: Exception) {
                 // Persistence failure is non-fatal; UI already reflects toggle.
             }

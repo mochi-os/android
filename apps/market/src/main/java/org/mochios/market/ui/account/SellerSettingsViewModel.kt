@@ -10,6 +10,7 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -107,6 +108,8 @@ class SellerSettingsViewModel @Inject constructor(
             try {
                 val fees = repo.getFees()
                 _state.value = _state.value.copy(fees = fees)
+            } catch (e: CancellationException) {
+                throw e
             } catch (_: Exception) {
                 // Fees are non-critical; the page falls back to the loading label.
             }
@@ -118,6 +121,8 @@ class SellerSettingsViewModel @Inject constructor(
             try {
                 val status = repo.stripeStatus()
                 _state.value = _state.value.copy(stripeStatus = status)
+            } catch (e: CancellationException) {
+                throw e
             } catch (_: Exception) {
                 // Leave the prior status in place; the summary degrades gracefully.
             }

@@ -190,6 +190,8 @@ class EncryptionViewModel @Inject constructor(
                 }
                 _uiState.value = _uiState.value.copy(setup = current.copy(recovery = result.recovery, busy = false))
                 load()
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 _uiState.value = _uiState.value.copy(setup = _uiState.value.setup?.copy(busy = false))
                 say(said(e, application.getString(R.string.chat_encryption_setup_failed)))

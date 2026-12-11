@@ -174,6 +174,53 @@ class ScreensLeftTest {
         assertTrue("nothing written over the create in flight", model.uiState.value.isCreating)
     }
 
+    /** Runs the main looper until [done], failing with [what] after five seconds. */
+    private fun until(what: String, done: () -> Boolean) {
+        val deadline = System.currentTimeMillis() + 5_000
+        while (!done()) {
+            shadowOf(Looper.getMainLooper()).idleFor(20, TimeUnit.MILLISECONDS)
+            check(System.currentTimeMillis() < deadline) { what }
+            Thread.sleep(10)
+        }
+    }
+
+    // The restore's failure reached its rollback, whose delete the cancelled
+    // coroutine refused at once: the project stayed, half restored.
+    @Test
+    fun `a project left while its backup is restored, which then fails, is taken back`() {
+        val deleted = AtomicBoolean()
+        data("-/create", """{"id": "p1", "fingerprint": "f1"}""")
+        routes["f1/-/design/import"] = {
+            reached.countDown()
+            gate.await(5, TimeUnit.SECONDS)
+            MockResponse().setResponseCode(500).setBody("""{"error": "The design is not valid"}""")
+        }
+        routes["p1/-/delete"] = {
+            deleted.set(true)
+            ok("""{"success": true}""")
+        }
+        val model = CreateProjectViewModel(repository())
+        model.createProject("Launch", "", "private", false, null, """{"design": {}}""")
+        leave(model)
+        until("THE POINT: the project is taken back once left") { deleted.get() }
+    }
+
+    // The create's cancellation ended the import before its restore began:
+    // the server made the project, and it stayed, empty.
+    @Test
+    fun `a project left while it is created is restored to its end`() {
+        val imported = AtomicBoolean()
+        routes["-/create"] = held("""{"id": "p1", "fingerprint": "f1"}""")
+        routes["f1/-/design/import"] = {
+            imported.set(true)
+            ok("{}")
+        }
+        val model = CreateProjectViewModel(repository())
+        model.createProject("Launch", "", "private", false, null, """{"design": {}}""")
+        leave(model)
+        until("THE POINT: the backup restored once left") { imported.get() }
+    }
+
     @Test
     fun `a new object's form left while the people are read shows nothing`() {
         data(
@@ -234,5 +281,36 @@ class ScreensLeftTest {
         model.createAttachments(listOf(Uri.fromFile(picked)))
         leave(model)
         assertEquals("THE POINT: no failure said once left", emptyList<MochiError>(), failures)
+    }
+
+    /** A picked file, as the document picker hands one over. */
+    private fun picked(): Uri {
+        val folder = File(context.filesDir, "picked").apply { mkdirs() }
+        return Uri.fromFile(File(folder, "notes.txt").apply { writeText("notes") })
+    }
+
+    private fun cached(): Set<String> = context.cacheDir.list().orEmpty().toSet()
+
+    // The upload's finally deleted its staged copies through the IO
+    // dispatcher, which a cancelled coroutine refuses at once: the copies
+    // stayed in the cache.
+    @Test
+    fun `a comment's file posted as the object is left leaves no copy in the cache`() {
+        val model = opened(mutableListOf()) { false }
+        routes["p1/-/objects/o1/comments/create"] = held("""{"id": "m1"}""")
+        val before = cached()
+        model.createComment("Hello", uris = listOf(picked()))
+        leave(model)
+        assertEquals("THE POINT: the staged copy is deleted", before, cached())
+    }
+
+    @Test
+    fun `an attachment added as the object is left leaves no copy in the cache`() {
+        val model = opened(mutableListOf()) { false }
+        routes["p1/-/objects/o1/attachments/create"] = held("""{"attachments": []}""")
+        val before = cached()
+        model.createAttachments(listOf(picked()))
+        leave(model)
+        assertEquals("THE POINT: the staged copy is deleted", before, cached())
     }
 }

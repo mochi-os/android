@@ -11,7 +11,10 @@ import coil3.ImageLoader
 import coil3.SingletonImageLoader
 import coil3.asImage
 import coil3.disk.DiskCache
+import coil3.fetch.SourceFetchResult
 import coil3.memory.MemoryCache
+import coil3.request.Options
+import coil3.toUri
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
@@ -49,6 +52,8 @@ import org.mochios.android.api.MochiError
 import org.mochios.android.api.toMochiError
 import org.mochios.android.i18n.FakeKeystore
 import org.mochios.android.ui.components.LastViewedStore
+import org.mochios.android.ui.components.RevalidatingCacheStrategy
+import org.mochios.android.ui.components.imageFetcher
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
@@ -58,6 +63,8 @@ import retrofit2.converter.gson.GsonConverterFactory
 import java.io.File
 import java.security.KeyStore
 import java.util.concurrent.ConcurrentLinkedQueue
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
 import java.util.concurrent.atomic.AtomicReference
 import kotlin.coroutines.CoroutineContext
@@ -778,6 +785,89 @@ class SessionCacheTest {
         assertEquals("the same account keeps its images", true, held())
         runBlocking { session.setBoundAccount("second-identity") }
         assertEquals(false, held())
+    }
+
+    // An avatar its owner had made private to the account signed in before:
+    // the next account, which may see it, was refused it as well, without
+    // its server being asked, by the image loader's note of the refusal.
+    @Test
+    fun `a refusal given to the account before does not fail the next account's load`() {
+        // A clock that stands still, its answers stamped on it, so the next
+        // account's load comes in the moment in which loads take a refusal
+        // just given, however long the test runs.
+        val clock = 400_000L
+        val fetcher = imageFetcher(now = { clock }) {
+            OkHttpClient.Builder()
+                .retryOnConnectionFailure(false)
+                .addInterceptor { chain ->
+                    chain.proceed(chain.request()).newBuilder().sentRequestAtMillis(clock).receivedResponseAtMillis(clock).build()
+                }
+                .build()
+        }
+        val address = server.url("/people/p/-/avatar").toString().toUri()
+        // Off the main thread, on which the image loader refuses to fetch.
+        fun load(): Result<String> = runBlocking(Dispatchers.IO) {
+            runCatching {
+                val fetched = fetcher.create(address, Options(context), images)!!.fetch() as SourceFetchResult
+                fetched.source.use { source -> source.source().readUtf8() }
+            }
+        }
+        runBlocking { session.setBoundAccount("first-identity") }
+        val before = server.requestCount
+        server.enqueue(MockResponse().setResponseCode(403))
+        assertTrue("refused to the first account", RevalidatingCacheStrategy.refusal(load().exceptionOrNull()))
+        runBlocking { session.setBoundAccount("second-identity") }
+        server.enqueue(MockResponse().setBody("avatar"))
+        assertEquals("THE POINT: asked, and drawn", "avatar", load().getOrNull())
+        assertEquals("both accounts' loads asked the server", 2, server.requestCount - before)
+    }
+
+    // An image asked for for the account signed out, answered as the image
+    // cache was emptied: stored once it had been, the account before's image
+    // stayed on the phone for the next.
+    @Test
+    fun `an image answered as the account changes is not stored`() {
+        runBlocking { session.setBoundAccount("first-identity") }
+        val reached = CountDownLatch(1)
+        val emptied = CountDownLatch(1)
+        val loaded = CountDownLatch(1)
+        val real = DiskCache.Builder()
+            .directory(File(context.cacheDir, "images-change-test").also { directory -> directory.deleteRecursively() }.toOkioPath())
+            .maxSizeBytes(1L shl 20)
+            .build()
+        // Answered once the cache is emptied, which waits for the load.
+        val disk = object : DiskCache by real {
+            override fun clear() {
+                real.clear()
+                emptied.countDown()
+                loaded.await(15_000, TimeUnit.MILLISECONDS)
+            }
+        }
+        server.dispatcher = object : Dispatcher() {
+            override fun dispatch(request: RecordedRequest): MockResponse {
+                reached.countDown()
+                emptied.await(15_000, TimeUnit.MILLISECONDS)
+                return MockResponse().setBody("avatar").addHeader("Cache-Control", "max-age=300")
+            }
+        }
+        val loader = ImageLoader.Builder(context).diskCache { disk }.build()
+        SingletonImageLoader.setUnsafe(loader)
+        val fetcher = imageFetcher { OkHttpClient() }
+        val address = server.url("/people/p/-/avatar").toString()
+        val loading = CoroutineScope(Dispatchers.IO).async {
+            try {
+                runCatching {
+                    val fetched = fetcher.create(address.toUri(), Options(context), loader)!!.fetch() as SourceFetchResult
+                    fetched.source.use { source -> source.source().readUtf8() }
+                }
+            } finally {
+                loaded.countDown()
+            }
+        }
+        assertTrue(reached.await(15_000, TimeUnit.MILLISECONDS))
+        runBlocking { session.setBoundAccount("second-identity") }
+        assertEquals("the load begun before is given its image", "avatar", runBlocking { loading.await() }.getOrNull())
+        assertNull("THE POINT: nothing of it is stored", disk.openSnapshot(address)?.also { snapshot -> snapshot.close() })
     }
 
     @Test

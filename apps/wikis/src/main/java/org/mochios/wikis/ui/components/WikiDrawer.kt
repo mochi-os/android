@@ -23,6 +23,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.navigation.NavController
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
@@ -63,6 +64,8 @@ class WikiDrawerViewModel @Inject constructor(
         viewModelScope.launch {
             try {
                 repo.getClassInfo()
+            } catch (e: CancellationException) {
+                throw e
             } catch (_: Exception) {
                 // The sidebar is a way to get somewhere else, not the screen's
                 // content: a failed list leaves it empty rather than raising an

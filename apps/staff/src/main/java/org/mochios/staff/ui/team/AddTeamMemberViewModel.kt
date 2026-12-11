@@ -8,6 +8,7 @@ package org.mochios.staff.ui.team
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -66,6 +67,8 @@ class AddTeamMemberViewModel @Inject constructor(
                 if (token == searchToken) {
                     _state.value = _state.value.copy(results = results, searching = false)
                 }
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 if (token == searchToken) {
                     _state.value = _state.value.copy(results = emptyList(), searching = false)

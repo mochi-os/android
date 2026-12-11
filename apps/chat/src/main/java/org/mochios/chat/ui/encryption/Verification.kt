@@ -28,6 +28,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -155,6 +156,8 @@ class VerificationViewModel @Inject constructor(
             val verifications = repository.verifications()
             _uiState.value = _uiState.value.copy(verifications = verifications)
             announce(verifications)
+        } catch (e: CancellationException) {
+            throw e
         } catch (_: Exception) {
             // Read again on the next tick.
         }

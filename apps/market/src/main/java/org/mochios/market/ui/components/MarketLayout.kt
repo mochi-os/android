@@ -31,6 +31,7 @@ import androidx.lifecycle.viewModelScope
 import androidx.navigation.NavController
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -136,6 +137,8 @@ class MarketLayoutViewModel @Inject constructor(
         viewModelScope.launch {
             _isSeller.value = try {
                 repo.getAccount().seller == 1
+            } catch (e: CancellationException) {
+                throw e
             } catch (_: Exception) {
                 false
             }

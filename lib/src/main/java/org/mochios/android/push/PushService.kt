@@ -46,6 +46,7 @@ import org.mochios.android.api.ApiClient
 import org.mochios.android.api.foreignClient
 import org.mochios.android.api.ApiException
 import org.mochios.android.api.unwrapRaw
+import org.mochios.android.auth.SessionManager
 import org.mochios.android.auth.Token
 import org.mochios.android.auth.TokenApi
 import org.mochios.android.util.isServerOrigin
@@ -70,12 +71,16 @@ class PushService : Service() {
     lateinit var gson: Gson
     @Inject
     lateinit var accountStore: PushAccountStore
+    @Inject
+    lateinit var sessionManager: SessionManager
 
     // The UnifiedPush instances of accounts whose rows have gone. The bound
     // account's sign-out retires its own ([SessionManager]); one switched
     // away from, its row removed elsewhere, has nothing else to.
     private val strays by lazy {
-        Strays(accountStore) { identity -> MochiPushClient.unregister(applicationContext, identity) }
+        Strays(accountStore, bound = { sessionManager.getBoundIdentityBlocking() }) { identity ->
+            MochiPushClient.unregister(applicationContext, identity)
+        }
     }
 
     // One client for every account's server. Never the injected shared one:
@@ -263,6 +268,8 @@ class PushService : Service() {
             val token = mintPushToken(client, gson, server, sessionCookie)
             Reauth.reportSuccess(applicationContext, identity)
             if (token.isBlank()) Mint.Later else Mint.Fresh(token)
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Log.w(TAG, "/_/token failed: ${e.message}")
             // A session found dead is told to the user once, and its channel
@@ -747,20 +754,34 @@ internal class Channels(private val drop: (PushChannel) -> Unit) {
  */
 internal class Strays(
     private val store: PushAccountStore,
+    private val bound: () -> String?,
     private val unregister: (String) -> Unit,
 ) {
     private var listed: Set<String> = emptySet()
 
-    /** Retire the instance of each account gone from [accounts], the rows on the phone now. */
+    /**
+     * Retire the instance of each account gone from [accounts], the rows on
+     * the phone now. The account [bound] stays while no row has listed it
+     * ([PushAccountStore.listed], kept across starts): one whose row could
+     * not be written as it was taken up stays signed in, and retired, it
+     * would lose its push while it is. Once a row has listed it, its row
+     * going is a sign-out, here or in a sibling app, whatever the binding
+     * still says while no screen is open to clear it, and whether or not the
+     * app was running as it went.
+     */
     @Synchronized
     fun reconcile(accounts: List<MochiAccount.Snapshot>) {
         val present = accounts.mapTo(HashSet()) { account -> account.identity }
+        store.list(present)
+        val rowed = store.listed()
+        bound()?.takeIf { identity -> identity.isNotBlank() && identity !in rowed }?.let { identity -> present += identity }
         val gone = (listed + store.instances()) - present
         listed = present
         for (identity in gone) {
             Log.i(PushService.TAG, "An account's row is gone; retiring its UnifiedPush instance")
             store.owe(identity)
             unregister(identity)
+            store.delist(identity)
         }
     }
 }

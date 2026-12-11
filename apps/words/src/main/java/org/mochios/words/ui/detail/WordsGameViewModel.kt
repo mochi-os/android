@@ -796,6 +796,8 @@ class WordsGameViewModel @Inject constructor(
                         word to try {
                             val valid = repository.validateWord(word, language)
                             if (valid) ValidState.VALID else ValidState.INVALID
+                        } catch (e: CancellationException) {
+                            throw e
                         } catch (_: Exception) {
                             ValidState.UNKNOWN
                         }

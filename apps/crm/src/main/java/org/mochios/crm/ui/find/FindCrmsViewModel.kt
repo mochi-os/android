@@ -66,6 +66,8 @@ class FindCrmsViewModel @Inject constructor(
                 _uiState.value = _uiState.value.copy(
                     subscribedIds = _uiState.value.subscribedIds + handles
                 )
+            } catch (e: CancellationException) {
+                throw e
             } catch (_: Exception) {
                 // Non-critical: the rows just fall back to offering Subscribe.
             }
@@ -77,6 +79,8 @@ class FindCrmsViewModel @Inject constructor(
             try {
                 val recommendations = repository.getRecommendations()
                 _uiState.value = _uiState.value.copy(recommendations = recommendations)
+            } catch (e: CancellationException) {
+                throw e
             } catch (_: Exception) { }
         }
     }

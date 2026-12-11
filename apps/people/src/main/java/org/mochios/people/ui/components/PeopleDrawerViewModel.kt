@@ -8,6 +8,7 @@ package org.mochios.people.ui.components
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -62,6 +63,8 @@ class PeopleDrawerViewModel @Inject constructor(
         viewModelScope.launch {
             try {
                 repository.loadBooks()
+            } catch (e: CancellationException) {
+                throw e
             } catch (_: Exception) {
             }
         }
@@ -76,6 +79,8 @@ class PeopleDrawerViewModel @Inject constructor(
             val groups = repository.listGroups()
             _groups.value = groups
             groupsStale = false
+        } catch (e: CancellationException) {
+            throw e
         } catch (_: Exception) {
         }
     }

@@ -11,6 +11,7 @@ import android.os.SystemClock
 import android.util.Log
 import com.google.gson.Gson
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
@@ -607,6 +608,8 @@ class FeedsRepository @Inject constructor(
     suspend fun getPostImage(feedId: String, postId: String): String {
         return try {
             api.getPostImage(feedId, postId).unwrapRaw().image
+        } catch (e: CancellationException) {
+            throw e
         } catch (_: Exception) {
             ""
         }
@@ -1072,6 +1075,8 @@ class FeedsRepository @Inject constructor(
     suspend fun listAiAccounts(): List<org.mochios.android.model.Account> {
         return try {
             api.listAccounts(capability = "ai").unwrapRaw()
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Log.w("FeedsRepository", "listAiAccounts failed", e)
             emptyList()

@@ -21,3 +21,16 @@ inline fun <T> catching(block: () -> T): Result<T> = try {
 } catch (e: Throwable) {
     Result.failure(e)
 }
+
+/**
+ * [catching] for a block whose Errors must not be taken for its failure: an
+ * Exception is captured, and an Error, a fault of the process rather than of
+ * the request, is thrown on, as a cancellation is.
+ */
+inline fun <T> attempt(block: () -> T): Result<T> = try {
+    Result.success(block())
+} catch (e: CancellationException) {
+    throw e
+} catch (e: Exception) {
+    Result.failure(e)
+}

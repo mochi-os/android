@@ -10,9 +10,14 @@ import com.google.gson.reflect.TypeToken
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.mochios.android.auth.SessionManager
+import org.mochios.android.util.catching
 import java.util.concurrent.atomic.AtomicInteger
 import com.google.gson.Gson
 import kotlinx.coroutines.flow.Flow
@@ -126,22 +131,16 @@ class SavedRepository @Inject constructor(
         val previous = _saved.value
         return if (previous.any { it.id == id }) {
             _saved.value = previous.filterNot { it.id == id }
-            try {
-                // unwrap() turns a non-2xx answer into an exception, so a refused
-                // write reverts the mirror instead of reporting success.
+            // unwrap() turns a non-2xx answer into an exception, so a refused
+            // write reverts the mirror instead of reporting success.
+            settle(started, previous) {
                 answered(api.removeSaved(idString).unwrap().saved)?.let { listings -> hold(listings, started) }
-            } catch (e: Exception) {
-                if (generation.get() == started) _saved.value = previous
-                throw e
             }
             false
         } else {
             _saved.value = listOf(listing) + previous
-            try {
+            settle(started, previous) {
                 answered(api.addSaved(idString, gson.toJson(listing)).unwrap().saved)?.let { listings -> hold(listings, started) }
-            } catch (e: Exception) {
-                if (generation.get() == started) _saved.value = previous
-                throw e
             }
             true
         }
@@ -152,12 +151,22 @@ class SavedRepository @Inject constructor(
         val started = generation.get()
         val previous = _saved.value
         _saved.value = emptyList()
-        try {
-            api.clearSaved().unwrap()
-        } catch (e: Exception) {
-            if (generation.get() == started) _saved.value = previous
-            throw e
-        }
+        settle(started, previous) { api.clearSaved().unwrap() }
+    }
+
+    /**
+     * Sends [request], the server's half of a change the mirror already
+     * shows, and waits for its answer whatever cancels the caller: cut short,
+     * whether the change landed would be unknown, and putting [previous] back
+     * would hide one the server made. A refusal puts [previous] back and is
+     * thrown; a caller cancelled meanwhile is then thrown the cancellation,
+     * the mirror as the server's answer left it.
+     */
+    private suspend fun settle(started: Int, previous: List<Listing>, request: suspend () -> Unit) {
+        val outcome = withContext(NonCancellable) { catching { request() } }
+        if (outcome.isFailure && generation.get() == started) _saved.value = previous
+        currentCoroutineContext().ensureActive()
+        outcome.getOrThrow()
     }
 
     private companion object {

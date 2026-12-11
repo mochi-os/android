@@ -9,6 +9,7 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -61,6 +62,8 @@ class CommunityViewModel @Inject constructor(
         viewModelScope.launch {
             try {
                 _state.value = repository.getCommunity(forumId)
+            } catch (e: CancellationException) {
+                throw e
             } catch (_: Exception) {
                 // A server without the networks has no community to offer.
             }

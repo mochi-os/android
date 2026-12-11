@@ -28,6 +28,7 @@ import androidx.navigation.NavController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.rememberNavController
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -159,7 +160,6 @@ open class MainActivity : ComponentActivity() {
         }
         setContent {
             val themeAnchors by sessionManager.themeAnchors.collectAsState(initial = null)
-            val isAuthenticated by sessionManager.isAuthenticated.collectAsState(initial = false)
             val userPrefs by preferencesManager.preferences.collectAsState()
             MochiTheme(themeAnchors = themeAnchors, preferences = userPrefs) {
                 FormatProvider(manager = preferencesManager) {
@@ -186,9 +186,11 @@ open class MainActivity : ComponentActivity() {
                             dismissText = stringResource(MochiR.string.update_later),
                         )
                     }
-                    LaunchedEffect(isAuthenticated) {
-                        Log.i(TAG, "LaunchedEffect(isAuthenticated)=$isAuthenticated")
-                        if (isAuthenticated) {
+                    // Push is set up as a session is held, and again as its
+                    // account is bound, which comes only later for a session
+                    // kept before its identity was read.
+                    LaunchedEffect(Unit) {
+                        PushTransport.follow(sessionManager) {
                             Log.i(TAG, "PushTransport.configure starting")
                             PushTransport.configure(applicationContext, sessionManager, okHttpClient)
                             Log.i(TAG, "PushTransport.configure returned")
@@ -479,9 +481,9 @@ open class MainActivity : ComponentActivity() {
         // timer.
         webSocket.reconnectNow()
 
-        // The LaunchedEffect in setContent only fires on isAuthenticated
-        // transitions, so a registration row deleted out-of-band would never be
-        // re-landed. configure() is idempotent.
+        // The LaunchedEffect in setContent only fires as the session or the
+        // account bound changes, so a registration row deleted out-of-band
+        // would never be re-landed. configure() is idempotent.
         lifecycleScope.launch {
             if (sessionManager.isAuthenticated.first()) {
                 PushTransport.configure(applicationContext, sessionManager, okHttpClient)
@@ -683,6 +685,8 @@ open class MainActivity : ComponentActivity() {
             lifecycleScope.launch {
                 try {
                     notificationsRepository.markRead(id)
+                } catch (e: CancellationException) {
+                    throw e
                 } catch (e: Exception) {
                     Log.w(TAG, "markRead($id) failed: ${e.message}")
                 }

@@ -6,15 +6,21 @@
 package org.mochios.feeds.repository
 
 import com.google.gson.Gson
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.mochios.android.api.unwrap
 import org.mochios.android.auth.SessionManager
+import org.mochios.android.util.catching
 import org.mochios.feeds.api.FeedsApi
 import org.mochios.feeds.model.Post
 import org.mochios.feeds.model.SavedItem
@@ -111,6 +117,8 @@ class SavedRepository @Inject constructor(
             // Signed out, or in as somebody else, before the watcher has seen it.
             if (session.getBoundIdentity() != identity) return
             mirror(started, saved, saved.map { it.post.id }.toSet(), identity)
+        } catch (e: CancellationException) {
+            throw e
         } catch (_: Exception) {
             // Leave the existing cache untouched on failure.
         }
@@ -129,45 +137,72 @@ class SavedRepository @Inject constructor(
         if (isSaved(post.id)) return
         val snapshot = snapshotOf(post)
         val started = started()
-        val previousSaved = _saved.value
-        val previousIds = _savedIds.value
-        _saved.value = listOf(SavedItem(snapshot, System.currentTimeMillis() / 1000)) + previousSaved
-        _savedIds.value = previousIds + post.id
-        try {
+        _saved.value = listOf(SavedItem(snapshot, System.currentTimeMillis() / 1000)) + _saved.value
+        _savedIds.value = _savedIds.value + post.id
+        settle(started, undo = { saved -> saved.filterNot { item -> item.post.id == post.id } }) {
             api.addSaved(post.id, gson.toJson(snapshot)).unwrap()
-        } catch (e: Exception) {
-            mirror(started, previousSaved, previousIds)
-            throw e
         }
     }
 
     suspend fun remove(id: String) {
         val previousSaved = _saved.value
-        val previousIds = _savedIds.value
-        if (!previousIds.contains(id)) return
+        if (!_savedIds.value.contains(id)) return
+        val removed = previousSaved.filter { item -> item.post.id == id }
         val started = started()
         _saved.value = previousSaved.filterNot { it.post.id == id }
-        _savedIds.value = previousIds - id
-        try {
-            api.removeSaved(id).unwrap()
-        } catch (e: Exception) {
-            mirror(started, previousSaved, previousIds)
-            throw e
-        }
+        _savedIds.value = _savedIds.value - id
+        settle(started, undo = { saved -> merged(saved, removed) }) { api.removeSaved(id).unwrap() }
     }
 
     suspend fun clear() {
         val started = started()
         val previousSaved = _saved.value
-        val previousIds = _savedIds.value
         _saved.value = emptyList()
         _savedIds.value = emptySet()
-        try {
-            api.clearSaved().unwrap()
-        } catch (e: Exception) {
-            mirror(started, previousSaved, previousIds)
-            throw e
+        settle(started, undo = { saved -> merged(saved, previousSaved) }) { api.clearSaved().unwrap() }
+    }
+
+    /**
+     * Sends [request], the server's half of a change the mirror already
+     * shows, and waits for its answer whatever cancels the caller: cut short,
+     * whether the change landed would be unknown, and taking it back would
+     * hide one the server made. A refusal takes back this change alone, by
+     * [undo], and is thrown: the posts other screens saved or removed while
+     * it waited stay as they are. A caller cancelled meanwhile is then thrown
+     * the cancellation, the mirror as the server's answer left it.
+     */
+    private suspend fun settle(started: Int, undo: (List<SavedItem>) -> List<SavedItem>, request: suspend () -> Unit) {
+        val outcome = withContext(NonCancellable) { catching { request() } }
+        if (outcome.isFailure) revise(started, undo)
+        currentCoroutineContext().ensureActive()
+        outcome.getOrThrow()
+    }
+
+    /** Applies [change] to the mirror as it is now, unless the account has changed since [started]. */
+    private fun revise(started: Int, change: (List<SavedItem>) -> List<SavedItem>) {
+        synchronized(lock) {
+            if (generation != started) return
+            val saved = change(_saved.value)
+            _saved.value = saved
+            _savedIds.value = saved.mapTo(HashSet()) { item -> item.post.id }
         }
+    }
+
+    /**
+     * [saved] with each of [back] it does not hold put back by its own
+     * [SavedItem.created], most recently saved first as the server lists
+     * them. The rest keep their order: sorted again, a post saved here, timed
+     * by the phone's clock, would move among those the server timed.
+     */
+    private fun merged(saved: List<SavedItem>, back: List<SavedItem>): List<SavedItem> {
+        val result = saved.toMutableList()
+        val held = saved.mapTo(HashSet()) { item -> item.post.id }
+        for (item in back) {
+            if (!held.add(item.post.id)) continue
+            val place = result.indexOfFirst { other -> other.created < item.created }
+            result.add(if (place < 0) result.size else place, item)
+        }
+        return result
     }
 
 }

@@ -284,6 +284,8 @@ class FeedViewModel @Inject constructor(
             val feed = post.feedFingerprint.ifEmpty { post.feed }.ifEmpty { feedId }
             val url = try {
                 repository.getPostImage(feed, post.id)
+            } catch (e: CancellationException) {
+                throw e
             } catch (_: Exception) {
                 ""
             }
@@ -388,6 +390,8 @@ class FeedViewModel @Inject constructor(
         viewModelScope.launch {
             try {
                 _notifications.value = repository.getNotifications(feedId)
+            } catch (e: CancellationException) {
+                throw e
             } catch (_: Exception) {
                 // The menu leaves the switches out until they load.
             }
@@ -421,6 +425,8 @@ class FeedViewModel @Inject constructor(
             try {
                 // All feeds clears every feed it lists, as one feed clears its own.
                 if (isAllFeeds) repository.clearAllNotifications() else repository.clearNotifications(feedId)
+            } catch (e: CancellationException) {
+                throw e
             } catch (_: Exception) {
                 // Best-effort — a failed clear shouldn't disrupt the feed view.
             }
@@ -935,6 +941,8 @@ class FeedViewModel @Inject constructor(
         viewModelScope.launch {
             try {
                 _hosted.value = boostAccounts(repository.networkAccounts())
+            } catch (e: CancellationException) {
+                throw e
             } catch (_: Exception) {
                 hostedRead = false
             }
@@ -1146,6 +1154,8 @@ class FeedViewModel @Inject constructor(
             viewModelScope.launch {
                 val roster = try {
                     repository.getFeedsInfo()
+                } catch (e: CancellationException) {
+                    throw e
                 } catch (_: Exception) {
                     return@launch
                 }
@@ -1223,6 +1233,8 @@ class FeedViewModel @Inject constructor(
             val source = feed ?: post.feedFingerprint.ifEmpty { post.feed }.ifEmpty { feedId }
             try {
                 refreshPostQuietly(source, postId)
+            } catch (e: CancellationException) {
+                throw e
             } catch (_: Exception) {
                 // The post keeps what it showed.
             }
@@ -1268,6 +1280,8 @@ class FeedViewModel @Inject constructor(
             cursor = result.cursor
             // The fresh list incorporates any queued posts — clear the count.
             newPosts.clear()
+        } catch (e: CancellationException) {
+            throw e
         } catch (_: Exception) {
             // Silent failure
         }
@@ -1283,6 +1297,8 @@ class FeedViewModel @Inject constructor(
             val info = repository.getFeedInfo(feedId)
             _feedInfo.value = info.feed
             _permissions.value = info.permissions
+        } catch (e: CancellationException) {
+            throw e
         } catch (_: Exception) {
             // Silent failure — keep showing the current info.
         }

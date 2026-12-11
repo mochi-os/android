@@ -108,6 +108,34 @@ class ScreensLeftTest {
         assertTrue("nothing written over the create in flight", model.uiState.value.isCreating)
     }
 
+    // The restore's failure reached its rollback, whose delete the cancelled
+    // coroutine refused at once: the CRM stayed, half restored.
+    @Test
+    fun `a CRM left while its backup is restored, which then fails, is taken back`() {
+        server.data("-/create", """{"id": "c1", "fingerprint": "f1"}""")
+        server.on("f1/-/design/import") {
+            reached.countDown()
+            gate.await(5, TimeUnit.SECONDS)
+            MockResponse().setResponseCode(500).setBody("""{"error": "The design is not valid"}""")
+        }
+        val model = CreateCrmViewModel(server.repository())
+        model.createCrm("Sales", "private", false, """{"design": {}}""")
+        leave(model)
+        until("THE POINT: the CRM taken back once left") { server.of("c1/-/delete").isNotEmpty() }
+    }
+
+    // The create's cancellation ended the import before its restore began:
+    // the server made the CRM, and it stayed, empty.
+    @Test
+    fun `a CRM left while it is created is restored to its end`() {
+        server.on("-/create", held("""{"id": "c1", "fingerprint": "f1"}"""))
+        server.data("f1/-/design/import", "{}")
+        val model = CreateCrmViewModel(server.repository())
+        model.createCrm("Sales", "private", false, """{"design": {}}""")
+        leave(model)
+        until("THE POINT: the backup restored once left") { server.of("f1/-/design/import").isNotEmpty() }
+    }
+
     @Test
     fun `a new object's form left while the people are read shows nothing`() {
         server.data(
@@ -160,5 +188,36 @@ class ScreensLeftTest {
         model.createAttachments(listOf(Uri.fromFile(picked)))
         leave(model)
         assertEquals("THE POINT: no failure said once left", emptyList<MochiError>(), failures)
+    }
+
+    /** A picked file, as the document picker hands one over. */
+    private fun picked(): Uri {
+        val folder = File(context.filesDir, "picked").apply { mkdirs() }
+        return Uri.fromFile(File(folder, "notes.txt").apply { writeText("notes") })
+    }
+
+    private fun cached(): Set<String> = context.cacheDir.list().orEmpty().toSet()
+
+    // The upload's finally deleted its staged copies through the IO
+    // dispatcher, which a cancelled coroutine refuses at once: the copies
+    // stayed in the cache.
+    @Test
+    fun `a comment's file posted as the object is left leaves no copy in the cache`() {
+        val model = opened(mutableListOf()) { false }
+        server.on("p1/-/objects/o1/comments/create", held("""{"id": "m1"}"""))
+        val before = cached()
+        model.createComment("Hello", uris = listOf(picked()))
+        leave(model)
+        assertEquals("THE POINT: the staged copy is deleted", before, cached())
+    }
+
+    @Test
+    fun `an attachment added as the object is left leaves no copy in the cache`() {
+        val model = opened(mutableListOf()) { false }
+        server.on("p1/-/objects/o1/attachments/create", held("""{"attachments": []}"""))
+        val before = cached()
+        model.createAttachments(listOf(picked()))
+        leave(model)
+        assertEquals("THE POINT: the staged copy is deleted", before, cached())
     }
 }

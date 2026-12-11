@@ -35,6 +35,7 @@ import org.mochios.android.files.PendingExport
 import org.mochios.android.files.SavedExport
 import org.mochios.android.util.NaturalCompare
 import org.mochios.android.util.REFRESH_DEBOUNCE
+import org.mochios.android.util.attempt
 import org.mochios.android.websocket.MochiWebSocket
 import org.mochios.android.websocket.REOPEN
 import org.mochios.android.share.Shared
@@ -534,6 +535,8 @@ class ProjectViewModel @Inject constructor(
                 } else {
                     repository.downloadExport(entityId(), uri)
                 }
+            } catch (e: CancellationException) {
+                throw e
             } catch (_: Exception) {
                 false
             }
@@ -1664,13 +1667,4 @@ class ProjectViewModel @Inject constructor(
         /** Kinds of frame that change the project's structure. */
         val PROJECT_FRAME_KINDS = setOf("class", "field", "option", "view")
     }
-}
-
-/** [block]'s answer as a [Result], except a cancellation, which still cancels. */
-private suspend fun <T> attempt(block: suspend () -> T): Result<T> = try {
-    Result.success(block())
-} catch (e: CancellationException) {
-    throw e
-} catch (e: Exception) {
-    Result.failure(e)
 }

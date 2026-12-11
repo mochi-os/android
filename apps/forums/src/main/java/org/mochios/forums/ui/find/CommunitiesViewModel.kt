@@ -95,11 +95,15 @@ class CommunitiesViewModel @Inject constructor(
                 _hosted.value = repository.hostedAccounts()
                 _listed.value = true
                 look(wanted)
+            } catch (e: CancellationException) {
+                throw e
             } catch (_: Exception) {
                 // Nobody to join as.
             }
             try {
                 _lemmy.value = repository.lemmyAccounts()
+            } catch (e: CancellationException) {
+                throw e
             } catch (_: Exception) {
                 // No linked Lemmy account.
             }
@@ -107,6 +111,8 @@ class CommunitiesViewModel @Inject constructor(
         viewModelScope.launch {
             try {
                 _networks.value = repository.hostedNetworks()
+            } catch (e: CancellationException) {
+                throw e
             } catch (_: Exception) {
                 // A server without the networks has none to set up.
             }

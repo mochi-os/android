@@ -234,6 +234,8 @@ class ListingDetailViewModel @Inject constructor(
                 // response writes back a pre-load snapshot.
                 val categories = repository.listCategories()
                 _state.update { state -> state.copy(categories = categories) }
+            } catch (e: CancellationException) {
+                throw e
             } catch (_: Exception) {
                 // Categories non-critical; category chip just hides itself.
             }
@@ -292,6 +294,8 @@ class ListingDetailViewModel @Inject constructor(
                     // a write failure here must not surface as a load error.
                     try {
                         recentStore.push(id)
+                    } catch (e: CancellationException) {
+                        throw e
                     } catch (_: Exception) {
                         // ignore
                     }
@@ -482,6 +486,8 @@ class ListingDetailViewModel @Inject constructor(
         }
         return try {
             repository.listingRemovalCheck(id)
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             null
         }

@@ -45,6 +45,8 @@ class StraysTest {
     fun begin() {
         FakeKeystore.install()
         shadowOf(AccountManager.get(context)).addAuthenticator(MochiAccount.TYPE)
+        // The session store outlives a test; each starts with no account bound.
+        runBlocking { SessionManager(context).clearAll() }
     }
 
     /** [identity]'s row on the phone, signed in with [session]. */
@@ -60,7 +62,9 @@ class StraysTest {
         sessions.setBoundAccount(identity)
     }
 
-    private fun strays() = Strays(accounts) { identity -> unregistered += identity }
+    private fun strays() = Strays(accounts, bound = { SessionManager(context).getBoundIdentityBlocking() }) { identity ->
+        unregistered += identity
+    }
 
     @Test
     fun `an account switched away from has its instance retired once its row goes, and the account bound keeps its own`() {
@@ -105,6 +109,59 @@ class StraysTest {
         accounts.store("B", "push-B")
         strays().reconcile(MochiAccount.all(context))
         assertEquals("THE POINT", listOf("A"), unregistered.toList())
+    }
+
+    // Taken up as its row could not be written, as an AccountManager failure
+    // leaves it: bound and signed in, with no row. Its instance was retired
+    // and its push account owed a removal on every start of the push service.
+    @Test
+    fun `the account bound keeps its instance though its row could not be written`() {
+        row("B")
+        accounts.store("A", "push-A")
+        adopt("A")
+        val strays = strays()
+        strays.reconcile(MochiAccount.all(context))
+        assertEquals(
+            "THE POINT: its instance stays, its push account held, no removal owed",
+            Triple(emptyList<String>(), "push-A", emptySet<String>()),
+            Triple(unregistered.toList(), accounts.read("A"), accounts.owed("A")),
+        )
+        // Switched away from, with still no row: it goes then.
+        adopt("B")
+        strays.reconcile(MochiAccount.all(context))
+        assertEquals("once another is bound, it is retired", listOf("A"), unregistered.toList())
+    }
+
+    // Signed out in a sibling app, or removed in the system's settings, while
+    // only the push service runs: no screen clears the binding, which still
+    // names it, and its push was kept.
+    @Test
+    fun `the account bound is retired once the row that listed it goes`() {
+        row("A")
+        row("B")
+        accounts.store("A", "push-A")
+        adopt("A")
+        val strays = strays()
+        strays.reconcile(MochiAccount.all(context))
+        MochiAccount.remove(context, "A")
+        strays.reconcile(MochiAccount.all(context))
+        assertEquals("THE POINT: its instance is retired though it is still bound", listOf("A"), unregistered.toList())
+    }
+
+    // Its row removed while no process ran, the binding still naming it: a
+    // new start knew of no row that had listed it, took it for one whose row
+    // could not be written, and kept its push.
+    @Test
+    fun `an account listed before a restart is retired once its row has gone, though still bound`() {
+        row("A")
+        accounts.store("A", "push-A")
+        adopt("A")
+        strays().reconcile(MochiAccount.all(context))
+        MochiAccount.remove(context, "A")
+        // A new process's push service, with a Strays of its own.
+        strays().reconcile(MochiAccount.all(context))
+        assertEquals("THE POINT: retired, though still bound", listOf("A"), unregistered.toList())
+        assertEquals("and, retired, no longer kept as listed", emptySet<String>(), accounts.listed())
     }
 
     // An account signed in again under another session is still the phone's:

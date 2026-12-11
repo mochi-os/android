@@ -159,6 +159,8 @@ class MessageThreadViewModel @Inject constructor(
         viewModelScope.launch {
             try {
                 repo.markMessagesRead(resolvedThreadId)
+            } catch (e: CancellationException) {
+                throw e
             } catch (_: Exception) {
                 // Non-fatal — read-state syncs the next time the thread loads.
             }

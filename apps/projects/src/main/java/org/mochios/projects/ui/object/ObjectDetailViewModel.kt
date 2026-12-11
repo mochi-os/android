@@ -331,6 +331,8 @@ class ObjectDetailViewModel @Inject constructor(
                 // The sheet may have moved to another object while this was asked.
                 if (currentProjectId != projectId || currentObjectId != objectId) return@launch
                 _uiState.value = _uiState.value.copy(obj = withUnsaved(objectId, fetched, sent))
+            } catch (e: CancellationException) {
+                throw e
             } catch (_: Exception) { }
         }
     }
@@ -409,6 +411,8 @@ class ObjectDetailViewModel @Inject constructor(
                 val comments = repository.getComments(currentProjectId, objectId)
                 if (objectId != currentObjectId) return@launch
                 _uiState.value = _uiState.value.copy(comments = comments)
+            } catch (e: CancellationException) {
+                throw e
             } catch (_: Exception) { }
         }
     }
@@ -562,6 +566,8 @@ class ObjectDetailViewModel @Inject constructor(
                 if (requests.isNotEmpty()) {
                     ensureRepositories()
                 }
+            } catch (e: CancellationException) {
+                throw e
             } catch (_: Exception) { }
         }
     }
@@ -623,6 +629,8 @@ class ObjectDetailViewModel @Inject constructor(
             try {
                 val repositories = repository.getRepositories()
                 _uiState.value = _uiState.value.copy(repositories = repositories)
+            } catch (e: CancellationException) {
+                throw e
             } catch (_: Exception) {
                 repositoriesJob = null
             }
@@ -631,6 +639,8 @@ class ObjectDetailViewModel @Inject constructor(
 
     suspend fun loadBranches(repo: String): List<Branch> = try {
         repository.getBranches(repo)
+    } catch (e: CancellationException) {
+        throw e
     } catch (_: Exception) {
         emptyList()
     }
@@ -721,6 +731,8 @@ class ObjectDetailViewModel @Inject constructor(
             repository.searchUsers(query).map {
                 org.mochios.android.model.User(id = 0, name = it.name, fingerprint = it.id)
             }
+        } catch (e: CancellationException) {
+            throw e
         } catch (_: Exception) {
             emptyList()
         }
@@ -735,6 +747,8 @@ class ObjectDetailViewModel @Inject constructor(
                 val attachments = repository.getAttachments(currentProjectId, objectId)
                 if (objectId != currentObjectId) return@launch
                 _uiState.value = _uiState.value.copy(attachments = attachments)
+            } catch (e: CancellationException) {
+                throw e
             } catch (_: Exception) { }
         }
     }
@@ -798,6 +812,8 @@ class ObjectDetailViewModel @Inject constructor(
                     incomingLinks = result.incoming,
                     outgoingLinks = result.outgoing
                 )
+            } catch (e: CancellationException) {
+                throw e
             } catch (_: Exception) { }
         }
     }
@@ -855,6 +871,8 @@ class ObjectDetailViewModel @Inject constructor(
             try {
                 val people = repository.getPeople(currentProjectId)
                 _uiState.value = _uiState.value.copy(people = people)
+            } catch (e: CancellationException) {
+                throw e
             } catch (_: Exception) { }
         }
     }
@@ -871,6 +889,8 @@ class ObjectDetailViewModel @Inject constructor(
                 }
                 val objects = repository.getObjects(currentProjectId)
                 _uiState.value = _uiState.value.copy(siblingObjects = objects)
+            } catch (e: CancellationException) {
+                throw e
             } catch (_: Exception) { }
         }
     }
@@ -906,6 +926,8 @@ class ObjectDetailViewModel @Inject constructor(
                 val watching = repository.isWatching(currentProjectId, objectId)
                 if (objectId != currentObjectId) return@launch
                 _uiState.value = _uiState.value.copy(isWatching = watching)
+            } catch (e: CancellationException) {
+                throw e
             } catch (_: Exception) { }
         }
     }

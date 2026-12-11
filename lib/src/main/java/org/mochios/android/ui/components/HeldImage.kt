@@ -80,7 +80,11 @@ fun HeldAsyncImage(
  * answer replaces it: an answer that is the same image changes nothing seen,
  * and another fades in over it. A refusal fails the second load, and every
  * image of the copy in memory goes with it, at whatever size ([Latest]); any
- * other failure leaves the copy drawn.
+ * other failure leaves the copy drawn. Once its server has refused the copy,
+ * whichever view's load it answered, the loader fails every load of it as
+ * the refusal until an image is answered for it ([Refusal]), so a view that
+ * drew the copy before the refusal came draws nothing however its own load
+ * then fails.
  *
  * Hand [request] to an [AsyncImage] as its model, under [phases], and each of
  * its states to [settle]; [HeldAsyncImage] does.

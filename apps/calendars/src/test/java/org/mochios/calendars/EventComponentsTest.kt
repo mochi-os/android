@@ -12,7 +12,10 @@ import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
+import kotlinx.coroutines.yield
 import org.mochios.android.sync.CalendarsMapping
 import org.mochios.android.sync.EventComponent
 import org.mochios.android.sync.EventProperty
@@ -578,7 +581,59 @@ class EventComponentsTest {
                 delete = { throw cancellation },
             )
         }.exceptionOrNull()
-        assertTrue("THE POINT: the cancellation, not the series' failure: $thrown", thrown === cancellation)
+        // The move runs apart from its caller's cancellation, and a
+        // cancellation thrown out of it may come back as a copy carrying its
+        // caller's stack, so it is known by its type and message.
+        assertTrue(
+            "THE POINT: the cancellation, not the series' failure: $thrown",
+            thrown is kotlinx.coroutines.CancellationException && thrown.message == cancellation.message,
+        )
+    }
+
+    /**
+     * A move whose editor is left once the copy is made, the series' answer
+     * then [answering] it; the steps that ran, and whether the editor went on.
+     */
+    private fun leftMidway(answering: () -> Unit): Pair<List<String>, Boolean> = runBlocking {
+        val steps = java.util.Collections.synchronizedList(mutableListOf<String>())
+        val excluding = kotlinx.coroutines.CompletableDeferred<Unit>()
+        val answer = kotlinx.coroutines.CompletableDeferred<Unit>()
+        var went = false
+        val editor = launch {
+            moveOccurrence(
+                create = { steps.add("create"); "copy" },
+                exclude = {
+                    excluding.complete(Unit)
+                    answer.await()
+                    answering()
+                    steps.add("exclude")
+                },
+                // Suspends, as a request does: a cancelled coroutine is refused it.
+                delete = { copy -> yield(); steps.add("delete $copy") },
+            )
+            went = true
+        }
+        withTimeout(5_000) { excluding.await() }
+        editor.cancel()
+        answer.complete(Unit)
+        withTimeout(5_000) { editor.join() }
+        steps.toList() to went
+    }
+
+    // The editor left while the series was written: the copy's taking back
+    // was refused by the cancelled coroutine, leaving the occurrence in both
+    // calendars.
+    @Test
+    fun `a move left while the series is written that fails still takes the copy back`() {
+        val (steps, _) = leftMidway { throw IllegalStateException("changed") }
+        assertEquals("THE POINT: the copy is taken back once the editor is gone", listOf("create", "delete copy"), steps)
+    }
+
+    @Test
+    fun `a move left while the series is written that takes it keeps the copy`() {
+        val (steps, went) = leftMidway { }
+        assertEquals("THE POINT: the series' answer is awaited, and the moved copy kept", listOf("create", "exclude"), steps)
+        assertFalse("and the editor goes no further", went)
     }
 
     @Test

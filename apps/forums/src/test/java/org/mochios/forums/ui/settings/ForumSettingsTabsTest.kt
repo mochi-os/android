@@ -78,6 +78,9 @@ class ForumSettingsTabsTest {
     /** Whether the server takes a community name. */
     @Volatile private var naming = false
 
+    /** Holds the groups' answer until released. */
+    @Volatile private var grouping: CountDownLatch? = null
+
     @Before
     fun begin() {
         AppContext.set(context)
@@ -124,6 +127,11 @@ class ForumSettingsTabsTest {
                     "f1/-/publish/clear" -> ok(
                         """{"published": false, "offered": true, "domains": ["example.com"]}""",
                     )
+                    // The groups cannot be read here, so the read fails.
+                    "-/groups" -> {
+                        grouping?.await(10, TimeUnit.SECONDS)
+                        MockResponse().setResponseCode(404)
+                    }
                     else -> MockResponse().setResponseCode(404)
                 }
             }
@@ -141,6 +149,7 @@ class ForumSettingsTabsTest {
         // A held answer let go, or the server waits on it as it shuts down.
         reading?.countDown()
         removal?.countDown()
+        grouping?.countDown()
         server.shutdown()
     }
 
@@ -175,10 +184,13 @@ class ForumSettingsTabsTest {
     @Test
     fun `groups load at once, and groups that cannot be read are said, not taken for none`() {
         val model = settings()
+        // Held: answered before the read first suspends, the read ends inside
+        // loadGroups, and there is no "before the answer" to see.
+        val held = CountDownLatch(1).also { latch -> grouping = latch }
         model.loadGroups()
         assertTrue("THE POINT: loading from the call, before the answer", model.uiState.value.isLoadingGroups)
+        held.countDown()
         answered { !model.uiState.value.isLoadingGroups }
-        // The server answers no groups route here, so the read fails.
         assertTrue("THE POINT: the failure is kept for the dialog to show", model.uiState.value.groupsError != null)
         assertTrue(model.uiState.value.groups.isEmpty())
     }

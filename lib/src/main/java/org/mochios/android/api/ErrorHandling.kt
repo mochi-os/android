@@ -6,6 +6,7 @@
 package org.mochios.android.api
 
 import android.util.Log
+import kotlinx.coroutines.CancellationException
 import org.mochios.android.R
 import org.mochios.android.i18n.AppContext
 import retrofit2.HttpException
@@ -38,7 +39,15 @@ sealed class MochiError : Exception() {
     data class Local(val messageRes: Int, val arguments: List<String> = emptyList()) : MochiError()
 }
 
+/**
+ * The error a screen shows for this failure. A cancellation is thrown on, not
+ * mapped: it is no failure but its coroutine ending, its screen left or its
+ * request replaced, and as [MochiError.Unknown] it would let a catch that maps
+ * through here, or a repository's `throw e.toMochiError()`, show an error for
+ * a request no screen waits on any more.
+ */
 fun Throwable.toMochiError(): MochiError {
+    if (this is CancellationException) throw this
     return when (this) {
         is MochiError -> this
         is ApiException -> when (code) {

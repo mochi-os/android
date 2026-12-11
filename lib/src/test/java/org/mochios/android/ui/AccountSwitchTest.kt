@@ -20,6 +20,7 @@ import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.job
 import kotlinx.coroutines.launch
 import kotlin.concurrent.thread
 import kotlinx.coroutines.runBlocking
@@ -94,8 +95,18 @@ class AccountSwitchTest {
     private val context = RuntimeEnvironment.getApplication()
     private lateinit var server: MockWebServer
     private lateinit var session: SessionManager
-    private lateinit var model: AppBootstrapViewModel
     private lateinit var base: String
+
+    /** Every view model the test has made, so its end can finish what each began ([finish]). */
+    private val models = mutableListOf<AppBootstrapViewModel>()
+
+    /** The view model in use: the one made last. */
+    private var model: AppBootstrapViewModel
+        get() = models.last()
+        set(value) {
+            models += value
+        }
+
     private lateinit var auth: AuthRepository
     private lateinit var preferences: PreferencesManager
     private lateinit var socket: MochiWebSocket
@@ -191,10 +202,26 @@ class AccountSwitchTest {
 
     @After
     fun end() {
-        // Never cleared, a test's view model would go on following the
-        // session store, which the next test shares, and act on its changes.
-        model.viewModelScope.cancel()
+        finish()
         server.shutdown()
+    }
+
+    /**
+     * Cancel every view model the test made, and run what cancelling does
+     * not stop until it ends: a sign-out, or a start undoing a binding, goes
+     * on to its end once begun. Never cleared, a view model would go on
+     * following the session store, which the next test shares, and act on
+     * its changes. Left running, that work's next edit of the store waits on
+     * the main looper, as the store runs each edit on its caller's
+     * dispatcher, and holds every edit after it until it has run. Nothing
+     * runs it once the test has ended: the looper's queue is emptied before
+     * the next test, whose [begin] then waited for ever on its own edit.
+     */
+    private fun finish() {
+        val jobs = models.map { each -> each.viewModelScope.coroutineContext.job }
+        for (each in models) each.viewModelScope.cancel()
+        idle(seconds = 30) { jobs.all { job -> job.isCompleted } }
+        check(jobs.all { job -> job.isCompleted }) { "a view model's work outlived the test" }
     }
 
     private fun until(seconds: Int = 5, done: () -> Boolean) {
@@ -227,6 +254,21 @@ class AccountSwitchTest {
     }
 
     private fun ready(epoch: Long) = (model.stage.value as? AuthStage.Ready)?.epoch == epoch
+
+    /**
+     * [change], made to the session store as the sign-in screen or another
+     * app makes it: on a thread of its own, with the main looper run until it
+     * is done. Made with the main thread blocked, it could wait for ever: the
+     * store makes its edits one at a time, each on the dispatcher of the one
+     * asking, and an edit a view model had asked for on the main looper held
+     * every edit after it until the looper ran it.
+     */
+    private fun <T> aside(change: suspend () -> T): T {
+        val outcome = AtomicReference<Result<T>?>(null)
+        thread { outcome.set(runCatching { runBlocking { change() } }) }
+        until(seconds = 15) { outcome.get() != null }
+        return outcome.get()!!.getOrThrow()
+    }
 
     /** This phone's FCM registration, as push makes it on the server held; what it came to. */
     private fun register(identity: String = ""): FcmRegistrar.Outcome = runBlocking {
@@ -345,7 +387,7 @@ class AccountSwitchTest {
 
     @Test
     fun `a session kept for one account is not bound to another`() {
-        runBlocking {
+        aside {
             session.saveSession("sb", "B", base)
             assertFalse("THE POINT: kept for B", session.bindSession("sb", "A"))
             assertTrue(session.bindSession("sb", "B"))
@@ -369,7 +411,7 @@ class AccountSwitchTest {
         MochiAccount.upsert(context, "B", "B", "", base, null, "sb")
         val garbled = "sealed:" + Base64.getEncoder().encodeToString(Random(7).nextBytes(48))
         context.getSharedPreferences("mochi_sessions", Context.MODE_PRIVATE).edit().putString("B", garbled).commit()
-        runBlocking { session.setBoundAccount("B") }
+        aside { session.setBoundAccount("B") }
         settle()
         // The session the sign-in kept names no account yet.
         model.start("feeds")
@@ -408,7 +450,7 @@ class AccountSwitchTest {
         MochiAccount.upsert(context, "B", "B", "", base, null, "sb")
         val garbled = "sealed:" + Base64.getEncoder().encodeToString(Random(11).nextBytes(48))
         context.getSharedPreferences("mochi_sessions", Context.MODE_PRIVATE).edit().putString("B", garbled).commit()
-        runBlocking { session.setBoundAccount("B") }
+        aside { session.setBoundAccount("B") }
         settle()
         // Once the session is bound to A, past the check, A's row names
         // another server. Its user data changes, which tells no listener.
@@ -510,7 +552,7 @@ class AccountSwitchTest {
         model.logout()
         until { asked.isCompleted }
         // B signs in on the screen the sign-out left up.
-        runBlocking { session.saveSession("sb", origin = base) }
+        aside { session.saveSession("sb", origin = base) }
         model.onAuthSuccess()
         until { ready(2) }
         assertEquals("sb", MochiAccount.byIdentity(context, "B")?.session)
@@ -621,7 +663,7 @@ class AccountSwitchTest {
         }
         model.start("feeds")
         until { asked.isCompleted }
-        runBlocking { session.saveSession("sb", origin = base) }
+        aside { session.saveSession("sb", origin = base) }
         model.onAuthSuccess()
         until { ready(1) }
         answer.complete(Unit)
@@ -701,7 +743,7 @@ class AccountSwitchTest {
         model.logout()
         until { asked.isCompleted }
         // B signs in on the screen the sign-out left up.
-        runBlocking { session.saveSession("sb", origin = base) }
+        aside { session.saveSession("sb", origin = base) }
         model.onAuthSuccess()
         until { ready(2) }
         answered.complete(Unit)
@@ -729,7 +771,7 @@ class AccountSwitchTest {
         assertEquals("held for a day", FcmRegistrar.Outcome.FRESH, register("A"))
         model.logout()
         until { asked.isCompleted }
-        runBlocking { session.saveSession("sa2", origin = base) }
+        aside { session.saveSession("sa2", origin = base) }
         model.onAuthSuccess()
         until { ready(2) }
         answered.complete(Unit)
@@ -757,7 +799,7 @@ class AccountSwitchTest {
         RegistrationStore(context).success(Registration(base, PushTransport.TRANSPORT_FCM, "credential", System.currentTimeMillis()))
         model.logout()
         until { asked.isCompleted }
-        runBlocking { session.saveSession("sa2", origin = base) }
+        aside { session.saveSession("sa2", origin = base) }
         answered.complete(Unit)
         idle { RegistrationStore(context).last() == null }
         settle()
@@ -781,7 +823,7 @@ class AccountSwitchTest {
         RegistrationStore(context).success(Registration(base, PushTransport.TRANSPORT_FCM, "credential", System.currentTimeMillis()))
         model.logout()
         until { asked.isCompleted }
-        runBlocking { session.saveSession("sb", origin = base) }
+        aside { session.saveSession("sb", origin = base) }
         answered.complete(Unit)
         idle { RegistrationStore(context).last() == null }
         settle()
@@ -810,7 +852,7 @@ class AccountSwitchTest {
         model.start("feeds")
         until { ready(1) }
         answering = false
-        runBlocking { session.saveSession("sb", origin = base) }
+        aside { session.saveSession("sb", origin = base) }
         model.onAuthSuccess()
         until { ready(2) }
         assertEquals("the account before stays bound", "A", runBlocking { session.getBoundIdentity() })
@@ -820,6 +862,20 @@ class AccountSwitchTest {
         assertNull(runBlocking { session.currentToken.first() })
         assertEquals("THE POINT: A stays on the phone", "sa", MochiAccount.byIdentity(context, "A")?.session)
         assertTrue("THE POINT: and keeps its push", unregistered.isEmpty())
+    }
+
+    /**
+     * A view model whose sign-out, [asked] once it waits on the server, asks
+     * for an edit of the session store the moment [answered] lets it go, on
+     * the main looper, as each of the sign-out's own edits is asked for.
+     */
+    private fun editing(asked: CompletableDeferred<Unit>, answered: CompletableDeferred<Unit>): AppBootstrapViewModel {
+        model.viewModelScope.cancel()
+        return AppBootstrapViewModel(session, auth, preferences, socket, store, context, teardown = { }) {
+            asked.complete(Unit)
+            answered.await()
+            session.clearOAuthReturn()
+        }
     }
 
     /** A view model whose sign-out hands [departed] the account whose push accounts it removes. */
@@ -856,7 +912,7 @@ class AccountSwitchTest {
         model.start("feeds")
         until { ready(1) }
         answering = false
-        runBlocking { session.saveSession("sb", origin = base) }
+        aside { session.saveSession("sb", origin = base) }
         model.onAuthSuccess()
         until { ready(2) }
         assertEquals("the account before stays bound", "A", runBlocking { session.getBoundIdentity() })
@@ -865,6 +921,49 @@ class AccountSwitchTest {
         val departure = runBlocking { departed.await() }
         assertNull("THE POINT: no account is named", departure.identity)
         assertEquals("sb", departure.session)
+    }
+
+    // A sign-out still under way as the test above ended had an edit of the
+    // session store waiting on the main looper, which nothing ran again: the
+    // store held every edit after it, and the next test's start, which keeps
+    // its session with the main thread blocked, waited for ever.
+    @Test
+    fun `a sign-out under way as a test ends is finished with it`() {
+        val asked = CompletableDeferred<Unit>()
+        val answered = CompletableDeferred<Unit>()
+        model = editing(asked, answered)
+        model.start("feeds")
+        until { ready(1) }
+        model.logout()
+        until { asked.isCompleted }
+        // Let go here, on the main thread, the sign-out asks for its edit at
+        // once, and the main looper is run no more.
+        answered.complete(Unit)
+        finish()
+        // Asked for with the main thread blocked, as the next test's start asks.
+        val kept = runBlocking { withTimeoutOrNull(5_000) { session.clearOAuthReturn() } }
+        assertNotNull("THE POINT: the store takes the next edit", kept)
+        assertNull("the sign-out has ended", runBlocking { session.currentToken.first() })
+    }
+
+    // A start's edit of the session store waited on the main looper as the
+    // test kept another session, as the sign-in screen does, with the main
+    // thread blocked: the store held the session's edit behind the start's,
+    // and the main thread waited on it for ever.
+    @Test
+    fun `a session kept as a view model's edit waits on the main looper is kept`() {
+        val asked = CompletableDeferred<Unit>()
+        val answered = CompletableDeferred<Unit>()
+        model = editing(asked, answered)
+        model.start("feeds")
+        until { ready(1) }
+        model.logout()
+        until { asked.isCompleted }
+        // Let go here, on the main thread, the sign-out asks for its edit at
+        // once, which waits for the main looper to run it.
+        answered.complete(Unit)
+        assertTrue("THE POINT: kept", aside { session.saveSession("sb", origin = base) })
+        assertEquals("sb", runBlocking { session.currentToken.first() })
     }
 
     // An accounts change heard as a sign-out waited on the server took up the
@@ -1030,7 +1129,7 @@ class AccountSwitchTest {
         model.logout()
         until { asked.isCompleted }
         // Y signs in here on the screen the sign-out left up.
-        runBlocking { session.saveSession("sy", origin = base) }
+        aside { session.saveSession("sy", origin = base) }
         answered.complete(Unit)
         idle { RegistrationStore(context).last() == null }
         settle()
@@ -1063,7 +1162,7 @@ class AccountSwitchTest {
         RegistrationStore(context).success(Registration(base, PushTransport.TRANSPORT_FCM, "credential", System.currentTimeMillis()))
         model.logout()
         until { asked.isCompleted }
-        runBlocking { session.saveSession("sb", origin = base) }
+        aside { session.saveSession("sb", origin = base) }
         answered.complete(Unit)
         idle { RegistrationStore(context).last() == null }
         settle()
@@ -1089,10 +1188,10 @@ class AccountSwitchTest {
         until { ready(1) }
         assertEquals("sa", MochiAccount.byIdentity(context, "A")?.session)
         // As an earlier release left A's session: no identity recorded with it.
-        runBlocking { session.saveSession("sa", origin = base) }
+        aside { session.saveSession("sa", origin = base) }
         model.logout()
         until { asked.isCompleted }
-        runBlocking { session.saveSession("sb", origin = base) }
+        aside { session.saveSession("sb", origin = base) }
         answered.complete(Unit)
         settle()
         model.onAuthSuccess()
@@ -1113,6 +1212,11 @@ class AccountSwitchTest {
         settle()
         // B's session is kept, and the binding not yet moved, as taking B up does.
         MochiAccount.remove(context, "A")
+        // On the main thread, not aside: the removal has already started the
+        // accounts handler, parked on the main looper, and B's session must
+        // land before it runs, or the handler meets A still bound and this
+        // test no longer turns on the owner check. No edit of a view model's
+        // waits on the looper here, so blocking it cannot hang.
         runBlocking { session.saveSession("sb", "B", base) }
         settle()
         assertEquals("THE POINT: B's session stays", "sb", runBlocking { session.currentToken.first() })
@@ -1128,7 +1232,7 @@ class AccountSwitchTest {
         MochiAccount.upsert(context, "B", "B", "", base, null, "sb")
         val garbled = "sealed:" + Base64.getEncoder().encodeToString(Random(13).nextBytes(48))
         context.getSharedPreferences("mochi_sessions", Context.MODE_PRIVATE).edit().putString("B", garbled).commit()
-        runBlocking { session.setBoundAccount("B") }
+        aside { session.setBoundAccount("B") }
         settle()
         // Once the session is bound to A, past the check, A's row names
         // another server, as in the test above.
