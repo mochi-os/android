@@ -414,6 +414,7 @@
     <string name="error_server_changed">Server diganti nalika iki lagi mlaku. Coba maneh.</string>
     <string name="auth_network_server">Server Mastodon sampéyan</string>
     <string name="auth_network_handle">Jeneng panganggo Bluesky sampéyan</string>
+    <string name="auth_network_not_added">Akun %1$s sampéyan ora ditambahaké. Mlebu manèh nganggo akun kuwi kanggo nambahaké.</string>
     <string name="auth_network_finish">Lebokaké alamat email sampéyan kanggo ngrampungaké mlebu nganggo %1$s.</string>
     <string name="auth_oauth_cancelled">Mlebu dibatalaké</string>
     <string name="auth_oauth_signup_disabled">Akun anyar dipateni ing server iki</string>

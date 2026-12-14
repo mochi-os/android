@@ -416,6 +416,7 @@
     <string name="error_server_changed">Máy chủ đã thay đổi trong khi thao tác này đang diễn ra. Vui lòng thử lại.</string>
     <string name="auth_network_server">Máy chủ Mastodon của bạn</string>
     <string name="auth_network_handle">Biệt danh Bluesky của bạn</string>
+    <string name="auth_network_not_added">Tài khoản %1$s của bạn chưa được thêm. Hãy đăng nhập lại bằng tài khoản đó để thêm.</string>
     <string name="auth_network_finish">Nhập địa chỉ email của bạn để hoàn tất đăng nhập bằng %1$s.</string>
     <string name="auth_oauth_cancelled">Đã hủy đăng nhập</string>
     <string name="auth_oauth_signup_disabled">Tài khoản mới đã bị tắt trên máy chủ này</string>

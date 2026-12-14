@@ -416,6 +416,7 @@
     <string name="error_server_changed">O servidor mudou enquanto isto decorria. Tente novamente.</string>
     <string name="auth_network_server">O seu servidor Mastodon</string>
     <string name="auth_network_handle">O seu identificador Bluesky</string>
+    <string name="auth_network_not_added">A sua conta %1$s não foi adicionada. Inicie sessão novamente com ela para a adicionar.</string>
     <string name="auth_network_finish">Introduza o seu endereço de e-mail para concluir o início de sessão com %1$s.</string>
     <string name="auth_oauth_cancelled">Início de sessão cancelado</string>
     <string name="auth_oauth_signup_disabled">Contas novas estão desativadas neste servidor</string>

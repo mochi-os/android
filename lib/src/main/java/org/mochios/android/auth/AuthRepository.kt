@@ -19,8 +19,15 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 sealed class AuthResult {
-    data object Success : AuthResult()
-    data object NeedsIdentity : AuthResult()
+    /**
+     * A login made. [joined] is whether the pending network identity it
+     * carried joined the user ([VerifyResponse.joined]); null when it
+     * carried none.
+     */
+    data class Success(val joined: Boolean? = null) : AuthResult()
+
+    /** A login made for an account with no identity yet; [joined] as for [Success]. */
+    data class NeedsIdentity(val joined: Boolean? = null) : AuthResult()
     data class NeedsMfa(
         val partial: String,
         val remaining: List<String>
@@ -456,9 +463,9 @@ class AuthRepository @Inject constructor(
             )
         }
         if (!data.hasIdentity) {
-            return AuthResult.NeedsIdentity
+            return AuthResult.NeedsIdentity(joined = data.joined)
         }
-        return AuthResult.Success
+        return AuthResult.Success(joined = data.joined)
     }
 
     /**

@@ -415,6 +415,7 @@
     <string name="error_server_changed">เซิร์ฟเวอร์เปลี่ยนไปขณะที่กำลังดำเนินการนี้ โปรดลองอีกครั้ง</string>
     <string name="auth_network_server">เซิร์ฟเวอร์ Mastodon ของคุณ</string>
     <string name="auth_network_handle">ชื่อแฝง Bluesky ของคุณ</string>
+    <string name="auth_network_not_added">บัญชี %1$s ของคุณไม่ได้ถูกเพิ่ม ลงชื่อเข้าใช้ด้วยบัญชีนั้นอีกครั้งเพื่อเพิ่ม</string>
     <string name="auth_network_finish">ป้อนที่อยู่อีเมลของคุณเพื่อเข้าสู่ระบบด้วย %1$s ให้เสร็จสิ้น</string>
     <string name="auth_oauth_cancelled">ยกเลิกการเข้าสู่ระบบ</string>
     <string name="auth_oauth_signup_disabled">บัญชีใหม่ถูกปิดใช้งานบนเซิร์ฟเวอร์นี้</string>

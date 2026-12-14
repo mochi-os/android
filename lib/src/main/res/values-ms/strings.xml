@@ -415,6 +415,7 @@
     <string name="error_server_changed">Pelayan bertukar semasa proses ini sedang berjalan. Sila cuba lagi.</string>
     <string name="auth_network_server">Pelayan Mastodon anda</string>
     <string name="auth_network_handle">Nama pengguna Bluesky anda</string>
+    <string name="auth_network_not_added">Akaun %1$s anda tidak ditambah. Log masuk dengannya sekali lagi untuk menambahkannya.</string>
     <string name="auth_network_finish">Masukkan alamat e-mel anda untuk melengkapkan log masuk dengan %1$s.</string>
     <string name="auth_oauth_cancelled">Log masuk dibatalkan</string>
     <string name="auth_oauth_signup_disabled">Akaun baharu dilumpuhkan di pelayan ini</string>

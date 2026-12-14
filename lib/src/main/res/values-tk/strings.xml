@@ -415,6 +415,7 @@
     <string name="error_server_changed">Bu dowam edýärkä serwer üýtgedi. Täzeden synanyşyň.</string>
     <string name="auth_network_server">Mastodon serweriň</string>
     <string name="auth_network_handle">Bluesky lakamyň</string>
+    <string name="auth_network_not_added">%1$s hasabyň goşulmady. Ony goşmak üçin onuň bilen täzeden gir.</string>
     <string name="auth_network_finish">%1$s arkaly girişi tamamlamak üçin e-poçta salgyňy giriz.</string>
     <string name="auth_oauth_cancelled">Giriş ýatyryldy</string>
     <string name="auth_oauth_signup_disabled">Bu serwerde täze hasaplar öçürilen</string>

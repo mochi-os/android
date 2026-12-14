@@ -415,6 +415,7 @@
     <string name="error_server_changed">ಇದು ನಡೆಯುತ್ತಿರುವಾಗ ಸರ್ವರ್ ಬದಲಾಗಿದೆ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
     <string name="auth_network_server">ನಿಮ್ಮ Mastodon ಸರ್ವರ್</string>
     <string name="auth_network_handle">ನಿಮ್ಮ Bluesky ಬಳಕೆದಾರಹೆಸರು</string>
+    <string name="auth_network_not_added">ನಿಮ್ಮ %1$s ಖಾತೆಯನ್ನು ಸೇರಿಸಲಾಗಿಲ್ಲ. ಅದನ್ನು ಸೇರಿಸಲು ಅದರೊಂದಿಗೆ ಮತ್ತೆ ಸೈನ್ ಇನ್ ಮಾಡಿ.</string>
     <string name="auth_network_finish">%1$s ಮೂಲಕ ಸೈನ್ ಇನ್ ಪೂರ್ಣಗೊಳಿಸಲು ನಿಮ್ಮ ಇಮೇಲ್ ವಿಳಾಸವನ್ನು ನಮೂದಿಸಿ.</string>
     <string name="auth_oauth_cancelled">ಸೈನ್-ಇನ್ ರದ್ದುಗೊಳಿಸಲಾಗಿದೆ</string>
     <string name="auth_oauth_signup_disabled">ಈ ಸರ್ವರ್‌ನಲ್ಲಿ ಹೊಸ ಖಾತೆಗಳನ್ನು ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಲಾಗಿದೆ</string>

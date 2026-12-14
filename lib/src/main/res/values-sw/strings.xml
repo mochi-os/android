@@ -415,6 +415,7 @@
     <string name="error_server_changed">Seva ilibadilika wakati hili likiendelea. Tafadhali jaribu tena.</string>
     <string name="auth_network_server">Seva yako ya Mastodon</string>
     <string name="auth_network_handle">Jina lako la utani la Bluesky</string>
+    <string name="auth_network_not_added">Akaunti yako ya %1$s haikuongezwa. Ingia nayo tena ili kuiongeza.</string>
     <string name="auth_network_finish">Weka anwani yako ya barua pepe ili kukamilisha kuingia kwa %1$s.</string>
     <string name="auth_oauth_cancelled">Kuingia kumeghairiwa</string>
     <string name="auth_oauth_signup_disabled">Akaunti mpya zimezimwa kwenye seva hii</string>

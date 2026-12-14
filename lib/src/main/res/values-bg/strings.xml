@@ -415,6 +415,7 @@
     <string name="error_server_changed">Сървърът беше сменен, докато това се изпълняваше. Моля, опитайте отново.</string>
     <string name="auth_network_server">Вашият Mastodon сървър</string>
     <string name="auth_network_handle">Вашето потребителско име в Bluesky</string>
+    <string name="auth_network_not_added">Вашият акаунт в %1$s не беше добавен. Влезте отново с него, за да го добавите.</string>
     <string name="auth_network_finish">Въведете имейл адреса си, за да завършите влизането с %1$s.</string>
     <string name="auth_oauth_cancelled">Влизането е отменено</string>
     <string name="auth_oauth_signup_disabled">Новите акаунти са изключени на този сървър</string>

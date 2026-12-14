@@ -59,6 +59,7 @@
     <string name="field_type_enumerated">Opgesomd</string>
     <string name="auth_network_server">Uw Mastodon-server</string>
     <string name="auth_network_handle">Uw Bluesky-gebruikersnaam</string>
+    <string name="auth_network_not_added">Uw %1$s-account is niet toegevoegd. Log er opnieuw mee in om het toe te voegen.</string>
     <string name="auth_network_finish">Voer uw e-mailadres in om het inloggen met %1$s te voltooien.</string>
     <string name="auth_oauth_cancelled">Aanmelden geannuleerd</string>
     <string name="auth_oauth_email_exists">Er bestaat al een account met dit e-mailadres. Log eerst in en koppel daarna %1$s via uw auth-instellingen.</string>

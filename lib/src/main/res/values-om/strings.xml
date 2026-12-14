@@ -415,6 +415,7 @@
     <string name="error_server_changed">Yeroo kun adeemsifamaa jirutti sarvariin jijjiirame. Maaloo irra deebi\'ii yaali.</string>
     <string name="auth_network_server">Sarvarii Mastodon kee</string>
     <string name="auth_network_handle">Maqaa fayyadamaa Bluesky kee</string>
+    <string name="auth_network_not_added">Akkaawuntiin %1$s kee hin dabalamne. Dabaluuf isaan irra deebi\'ii seeni.</string>
     <string name="auth_network_finish">Seensa %1$s fayyadamuun xumuruuf teessoo imeelii kee galchi.</string>
     <string name="auth_oauth_cancelled">Galaa\'iinsi haqameera</string>
     <string name="auth_oauth_signup_disabled">Akkaawuntii haaraan sarvarii kana irratti dhaamfameera</string>

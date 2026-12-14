@@ -415,6 +415,7 @@
     <string name="error_server_changed">यह प्रक्रिया चलते समय सर्वर बदल गया। कृपया पुनः प्रयास करें।</string>
     <string name="auth_network_server">आपका Mastodon सर्वर</string>
     <string name="auth_network_handle">आपका Bluesky हैंडल</string>
+    <string name="auth_network_not_added">आपका %1$s खाता नहीं जोड़ा गया। इसे जोड़ने के लिए इससे फिर से साइन इन करें।</string>
     <string name="auth_network_finish">%1$s से साइन इन पूरा करने के लिए अपना ईमेल पता दर्ज करें।</string>
     <string name="auth_oauth_cancelled">साइन-इन रद्द किया गया</string>
     <string name="auth_oauth_signup_disabled">इस सर्वर पर नए खाते अक्षम हैं</string>

@@ -415,6 +415,7 @@
     <string name="error_server_changed">De server is gewijzigd terwijl dit bezig was. Probeer het opnieuw.</string>
     <string name="auth_network_server">Je Mastodon-server</string>
     <string name="auth_network_handle">Je Bluesky-gebruikersnaam</string>
+    <string name="auth_network_not_added">Je %1$s-account is niet toegevoegd. Log er opnieuw mee in om het toe te voegen.</string>
     <string name="auth_network_finish">Voer je e-mailadres in om het inloggen met %1$s te voltooien.</string>
     <string name="auth_oauth_cancelled">Inloggen geannuleerd</string>
     <string name="auth_oauth_signup_disabled">Nieuwe accounts zijn uitgeschakeld op deze server</string>

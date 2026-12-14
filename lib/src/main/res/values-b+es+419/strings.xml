@@ -61,6 +61,7 @@
     <string name="game_not_found">No se encontró el juego</string>
     <string name="notification_channel_settings">Notificaciones de Configuración</string>
     <string name="error_server_changed">El servidor cambió mientras esto estaba en curso. Inténtalo de nuevo.</string>
+    <string name="auth_network_not_added">Tu cuenta de %1$s no se agregó. Vuelve a iniciar sesión con ella para agregarla.</string>
     <string name="auth_network_finish">Ingresa tu dirección de correo electrónico para terminar de iniciar sesión con %1$s.</string>
     <string name="auth_oauth_email_exists">Ya existe una cuenta con ese correo. Inicia sesión primero y luego vinculá %1$s desde la configuración de autenticación.</string>
     <string name="auth_oauth_expired">La sesión expiró, intentá de nuevo</string>

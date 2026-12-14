@@ -415,6 +415,7 @@
     <string name="error_server_changed">Aka lurasiskäna ukhaxa servidorax mayjt\'ayatawa. Wasitat yant\'am.</string>
     <string name="auth_network_server">Mastodon servidorama</string>
     <string name="auth_network_handle">Bluesky apnaqiri sutima</string>
+    <string name="auth_network_not_added">Juman %1$s cuentamax janiw yapxatatäkiti. Wasitat ukamp mantam yapxatañataki.</string>
     <string name="auth_network_finish">Email dirección qillqt\'am %1$s ukamp mantañ tukuyañataki.</string>
     <string name="auth_oauth_cancelled">Mantañax jaytata</string>
     <string name="auth_oauth_signup_disabled">Aka servidoranx machaqa cuentanakax desactivatawa</string>

@@ -419,6 +419,7 @@
     <string name="error_server_changed">Dh\'atharraich am frithealaiche fhad \'s a bha seo a\' dol air adhart. Feuch ris a-rithist.</string>
     <string name="auth_network_server">Am frithealaiche Mastodon agad</string>
     <string name="auth_network_handle">An t-ainm-cleachdaiche Bluesky agad</string>
+    <string name="auth_network_not_added">Cha deach an cunntas %1$s agad a chur ris. Clàraich a-steach leis a-rithist gus a chur ris.</string>
     <string name="auth_network_finish">Cuir a-steach an seòladh puist-d agad gus crìoch a chur air clàradh a-steach le %1$s.</string>
     <string name="auth_oauth_cancelled">Chaidh sgur dhen t-soidhnigeadh a-steach</string>
     <string name="auth_oauth_signup_disabled">Tha cunntasan ùra à comas air an fhrithealaiche seo</string>

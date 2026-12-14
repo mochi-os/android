@@ -417,6 +417,7 @@
     <string name="error_server_changed">Serveris tika nomainīts, kamēr šī darbība notika. Lūdzu, mēģiniet vēlreiz.</string>
     <string name="auth_network_server">Jūsu Mastodon serveris</string>
     <string name="auth_network_handle">Jūsu Bluesky lietotājvārds</string>
+    <string name="auth_network_not_added">Jūsu %1$s konts netika pievienots. Pierakstieties ar to vēlreiz, lai to pievienotu.</string>
     <string name="auth_network_finish">Ievadiet savu e-pasta adresi, lai pabeigtu pierakstīšanos ar %1$s.</string>
     <string name="auth_oauth_cancelled">Pierakstīšanās atcelta</string>
     <string name="auth_oauth_signup_disabled">Jauni konti šajā serverī ir atspējoti</string>

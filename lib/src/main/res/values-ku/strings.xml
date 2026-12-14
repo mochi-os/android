@@ -415,6 +415,7 @@
     <string name="error_server_changed">Dema ku ev di pêvajoyê de bû, server hate guhertin. Ji kerema xwe dîsa biceribîne.</string>
     <string name="auth_network_server">Servera te ya Mastodon</string>
     <string name="auth_network_handle">Navê bikarhêner ê te yê Bluesky</string>
+    <string name="auth_network_not_added">Hesabê te yê %1$s nehat zêdekirin. Ji bo zêdekirina wî, dîsa pê têkeve.</string>
     <string name="auth_network_finish">Ji bo ku têketina bi %1$s temam bikî, navnîşana e-nameya xwe binivîse.</string>
     <string name="auth_oauth_cancelled">Têketin betal bû</string>
     <string name="auth_oauth_signup_disabled">Hesabên nû li ser vê serverê neçalak in</string>

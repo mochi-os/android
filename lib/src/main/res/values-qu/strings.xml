@@ -415,6 +415,7 @@
     <string name="error_server_changed">Kayqa ruwakuchkaptin servidorqa hukchasqa karqan. Kutimanta ruway.</string>
     <string name="auth_network_server">Mastodon servidorniyki</string>
     <string name="auth_network_handle">Bluesky identificadorniyki</string>
+    <string name="auth_network_not_added">%1$s cuentaykiqa manam yapasqachu. Yapanaykipaq, chaywan hukmanta yaykuy.</string>
     <string name="auth_network_finish">Email direccionniykita qillqay, %1$s-wan yaykuyta tukunaykipaq.</string>
     <string name="auth_oauth_cancelled">Yaykuy chinkachisqa</string>
     <string name="auth_oauth_signup_disabled">Kay servidorpi musuq cuentakuna desactivasqa kachkan</string>

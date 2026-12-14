@@ -415,6 +415,7 @@
     <string name="error_server_changed">ഇത് നടന്നുകൊണ്ടിരിക്കെ സെർവർ മാറി. ദയവായി വീണ്ടും ശ്രമിക്കുക.</string>
     <string name="auth_network_server">നിങ്ങളുടെ Mastodon സെർവർ</string>
     <string name="auth_network_handle">നിങ്ങളുടെ Bluesky ഉപയോക്തൃനാമം</string>
+    <string name="auth_network_not_added">നിങ്ങളുടെ %1$s അക്കൗണ്ട് ചേർത്തിട്ടില്ല. അത് ചേർക്കാൻ അതുപയോഗിച്ച് വീണ്ടും സൈൻ ഇൻ ചെയ്യുക.</string>
     <string name="auth_network_finish">%1$s ഉപയോഗിച്ച് സൈൻ ഇൻ പൂർത്തിയാക്കാൻ നിങ്ങളുടെ ഇമെയിൽ വിലാസം നൽകുക.</string>
     <string name="auth_oauth_cancelled">സൈൻ-ഇൻ റദ്ദാക്കി</string>
     <string name="auth_oauth_signup_disabled">ഈ സെർവറിൽ പുതിയ അക്കൗണ്ടുകൾ പ്രവർത്തനരഹിതമാക്കിയിരിക്കുന്നു</string>

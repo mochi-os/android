@@ -421,6 +421,7 @@
     <string name="error_server_changed">Athraíodh an freastalaí agus é seo ar siúl. Bain triail eile as.</string>
     <string name="auth_network_server">Do fhreastalaí Mastodon</string>
     <string name="auth_network_handle">D\'ainm úsáideora Bluesky</string>
+    <string name="auth_network_not_added">Níor cuireadh do chuntas %1$s leis. Sínigh isteach leis arís chun é a chur leis.</string>
     <string name="auth_network_finish">Cuir isteach do sheoladh ríomhphoist chun síniú isteach le %1$s a chríochnú.</string>
     <string name="auth_oauth_cancelled">Cuireadh sínigh isteach ar ceal</string>
     <string name="auth_oauth_signup_disabled">Tá cuntais nua díchumasaithe ar an bhfreastalaí seo</string>

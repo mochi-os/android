@@ -419,6 +419,7 @@
     <string name="error_server_changed">Serwer zmienił się w trakcie tej operacji. Spróbuj ponownie.</string>
     <string name="auth_network_server">Twój serwer Mastodon</string>
     <string name="auth_network_handle">Twój pseudonim Bluesky</string>
+    <string name="auth_network_not_added">Twoje konto %1$s nie zostało dodane. Zaloguj się nim ponownie, aby je dodać.</string>
     <string name="auth_network_finish">Wpisz swój adres e-mail, aby dokończyć logowanie przez %1$s.</string>
     <string name="auth_oauth_cancelled">Logowanie anulowane</string>
     <string name="auth_oauth_signup_disabled">Nowe konta są wyłączone na tym serwerze</string>

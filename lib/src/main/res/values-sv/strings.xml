@@ -415,6 +415,7 @@
     <string name="error_server_changed">Servern byttes medan detta pågick. Försök igen.</string>
     <string name="auth_network_server">Din Mastodon-server</string>
     <string name="auth_network_handle">Ditt Bluesky-alias</string>
+    <string name="auth_network_not_added">Ditt %1$s-konto lades inte till. Logga in med det igen för att lägga till det.</string>
     <string name="auth_network_finish">Ange din e-postadress för att slutföra inloggningen med %1$s.</string>
     <string name="auth_oauth_cancelled">Inloggning avbruten</string>
     <string name="auth_oauth_signup_disabled">Nya konton är inaktiverade på denna server</string>

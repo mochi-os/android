@@ -415,6 +415,7 @@
     <string name="error_server_changed">এটি চলাকালীন সার্ভার পরিবর্তিত হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।</string>
     <string name="auth_network_server">আপনার Mastodon সার্ভার</string>
     <string name="auth_network_handle">আপনার Bluesky হ্যান্ডেল</string>
+    <string name="auth_network_not_added">আপনার %1$s অ্যাকাউন্ট যোগ করা হয়নি। এটি যোগ করতে এটি দিয়ে আবার সাইন ইন করুন।</string>
     <string name="auth_network_finish">%1$s দিয়ে সাইন ইন সম্পন্ন করতে আপনার ইমেল ঠিকানা লিখুন।</string>
     <string name="auth_oauth_cancelled">সাইন-ইন বাতিল</string>
     <string name="auth_oauth_signup_disabled">এই সার্ভারে নতুন অ্যাকাউন্ট নিষ্ক্রিয় করা হয়েছে</string>

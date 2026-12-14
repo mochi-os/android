@@ -415,6 +415,7 @@
     <string name="error_server_changed">हे सुरू असताना सर्व्हर बदलला. कृपया पुन्हा प्रयत्न करा.</string>
     <string name="auth_network_server">तुमचा Mastodon सर्व्हर</string>
     <string name="auth_network_handle">तुमचे Bluesky वापरकर्तानाव</string>
+    <string name="auth_network_not_added">तुमचे %1$s खाते जोडले गेले नाही. ते जोडण्यासाठी त्याने पुन्हा साइन इन करा.</string>
     <string name="auth_network_finish">%1$s सह साइन इन पूर्ण करण्यासाठी तुमचा ईमेल पत्ता प्रविष्ट करा.</string>
     <string name="auth_oauth_cancelled">साइन-इन रद्द</string>
     <string name="auth_oauth_signup_disabled">या सर्व्हरवर नवीन खाती अक्षम आहेत</string>

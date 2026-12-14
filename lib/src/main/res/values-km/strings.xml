@@ -414,6 +414,7 @@
     <string name="error_server_changed">ម៉ាស៊ីនមេបានផ្លាស់ប្ដូរ ខណៈពេលដែលកំពុងដំណើរការនេះ។ សូមព្យាយាមម្ដងទៀត។</string>
     <string name="auth_network_server">ម៉ាស៊ីនមេ Mastodon របស់អ្នក</string>
     <string name="auth_network_handle">ឈ្មោះអ្នកប្រើ Bluesky របស់អ្នក</string>
+    <string name="auth_network_not_added">គណនី %1$s របស់អ្នកមិនត្រូវបានបន្ថែមទេ។ សូមចូលម្តងទៀតជាមួយវា ដើម្បីបន្ថែមវា។</string>
     <string name="auth_network_finish">បញ្ចូលអាសយដ្ឋានអ៊ីមែលរបស់អ្នក ដើម្បីបញ្ចប់ការចូលជាមួយ %1$s។</string>
     <string name="auth_oauth_cancelled">បានបោះបង់ការចូល</string>
     <string name="auth_oauth_signup_disabled">គណនីថ្មីត្រូវបានបិទនៅលើម៉ាស៊ីនមេនេះ</string>

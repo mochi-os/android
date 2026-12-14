@@ -415,6 +415,7 @@
     <string name="error_server_changed">Tenaren vart bytt medan dette pågjekk. Prøv igjen.</string>
     <string name="auth_network_server">Mastodon-tenaren din</string>
     <string name="auth_network_handle">Bluesky-brukarnamnet ditt</string>
+    <string name="auth_network_not_added">%1$s-kontoen din vart ikkje lagd til. Logg inn med han att for å leggje han til.</string>
     <string name="auth_network_finish">Skriv inn e-postadressa di for å fullføre innlogginga med %1$s.</string>
     <string name="auth_oauth_cancelled">Innlogging avbroten</string>
     <string name="auth_oauth_signup_disabled">Nye kontoar er deaktiverte på denne tenaren</string>

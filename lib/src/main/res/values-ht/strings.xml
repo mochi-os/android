@@ -414,6 +414,7 @@
     <string name="error_server_changed">Sèvè a chanje pandan sa t ap fèt. Tanpri eseye ankò.</string>
     <string name="auth_network_server">Sèvè Mastodon ou</string>
     <string name="auth_network_handle">Non itilizatè Bluesky ou</string>
+    <string name="auth_network_not_added">Kont %1$s ou a pa te ajoute. Konekte ak li ankò pou ajoute l.</string>
     <string name="auth_network_finish">Antre adrès imèl ou pou fini konekte ak %1$s.</string>
     <string name="auth_oauth_cancelled">Konekte anile</string>
     <string name="auth_oauth_signup_disabled">Nouvo kont yo dezaktive sou sèvè sa a</string>

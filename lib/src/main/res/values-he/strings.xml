@@ -419,6 +419,7 @@
     <string name="error_server_changed">השרת הוחלף בזמן שהפעולה התבצעה. נסו שוב.</string>
     <string name="auth_network_server">שרת ה-Mastodon שלך</string>
     <string name="auth_network_handle">שם המשתמש שלך ב-Bluesky</string>
+    <string name="auth_network_not_added">חשבון ה-%1$s שלך לא נוסף. יש להתחבר איתו שוב כדי להוסיף אותו.</string>
     <string name="auth_network_finish">יש להזין את כתובת האימייל שלך כדי להשלים את ההתחברות עם %1$s.</string>
     <string name="auth_oauth_cancelled">ההתחברות בוטלה</string>
     <string name="auth_oauth_signup_disabled">חשבונות חדשים מושבתים בשרת זה</string>

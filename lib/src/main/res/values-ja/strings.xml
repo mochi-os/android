@@ -415,6 +415,7 @@
     <string name="error_server_changed">処理中にサーバーが変更されました。もう一度お試しください。</string>
     <string name="auth_network_server">Mastodon のサーバー</string>
     <string name="auth_network_handle">Bluesky のハンドル</string>
+    <string name="auth_network_not_added">%1$s アカウントは追加されませんでした。追加するには、そのアカウントでもう一度サインインしてください。</string>
     <string name="auth_network_finish">%1$s でのサインインを完了するには、メールアドレスを入力してください。</string>
     <string name="auth_oauth_cancelled">サインインがキャンセルされました</string>
     <string name="auth_oauth_signup_disabled">このサーバーでは新規アカウントが無効になっています</string>

@@ -415,6 +415,7 @@
     <string name="error_server_changed">Серверот беше променет додека ова беше во тек. Обидете се повторно.</string>
     <string name="auth_network_server">Вашиот Mastodon сервер</string>
     <string name="auth_network_handle">Вашето корисничко име на Bluesky</string>
+    <string name="auth_network_not_added">Вашата %1$s сметка не беше додадена. Најавете се повторно со неа за да ја додадете.</string>
     <string name="auth_network_finish">Внесете ја вашата адреса за е-пошта за да ја завршите најавата со %1$s.</string>
     <string name="auth_oauth_cancelled">Најавата е откажана</string>
     <string name="auth_oauth_signup_disabled">Новите сметки се оневозможени на овој сервер</string>

@@ -415,6 +415,7 @@
     <string name="error_server_changed">ఇది జరుగుతున్నప్పుడు సర్వర్ మారింది. దయచేసి మళ్లీ ప్రయత్నించండి.</string>
     <string name="auth_network_server">మీ Mastodon సర్వర్</string>
     <string name="auth_network_handle">మీ Bluesky హ్యాండిల్</string>
+    <string name="auth_network_not_added">మీ %1$s ఖాతా జోడించబడలేదు. దాన్ని జోడించడానికి దానితో మళ్లీ సైన్ ఇన్ చేయండి.</string>
     <string name="auth_network_finish">%1$s తో సైన్ ఇన్ పూర్తి చేయడానికి మీ ఇమెయిల్ చిరునామాను నమోదు చేయండి.</string>
     <string name="auth_oauth_cancelled">సైన్-ఇన్ రద్దు చేయబడింది</string>
     <string name="auth_oauth_signup_disabled">ఈ సర్వర్‌లో కొత్త ఖాతాలు నిలిపివేయబడ్డాయి</string>

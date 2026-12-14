@@ -419,6 +419,7 @@
     <string name="error_server_changed">Serveris pasikeitė, kol tai vyko. Bandykite dar kartą.</string>
     <string name="auth_network_server">Jūsų Mastodon serveris</string>
     <string name="auth_network_handle">Jūsų Bluesky vartotojo vardas</string>
+    <string name="auth_network_not_added">Jūsų %1$s paskyra nebuvo pridėta. Prisijunkite su ja dar kartą, kad ją pridėtumėte.</string>
     <string name="auth_network_finish">Įveskite savo el. pašto adresą, kad baigtumėte prisijungimą per %1$s.</string>
     <string name="auth_oauth_cancelled">Prisijungimas atšauktas</string>
     <string name="auth_oauth_signup_disabled">Naujos paskyros šiame serveryje yra išjungtos</string>

@@ -415,6 +415,7 @@
     <string name="error_server_changed">ई काम चलत घरी सर्वर बदल गइल। कृपया फिर से कोशिश करीं।</string>
     <string name="auth_network_server">रउआ Mastodon सर्वर</string>
     <string name="auth_network_handle">रउआ Bluesky हैंडल</string>
+    <string name="auth_network_not_added">राउर %1$s खाता ना जोड़ल गइल। एकरा के जोड़े खातिर ओकरा से फेर से साइन इन करीं।</string>
     <string name="auth_network_finish">%1$s से साइन इन पूरा करे खातिर आपन ईमेल पता डालीं।</string>
     <string name="auth_oauth_cancelled">साइन-इन रद्द भइल</string>
     <string name="auth_oauth_signup_disabled">ए सर्वर पर नया खाता बन्द बा</string>

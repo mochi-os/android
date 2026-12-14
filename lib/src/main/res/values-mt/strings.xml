@@ -422,6 +422,7 @@
     <string name="error_server_changed">Is-server inbidel waqt li dan kien għaddej. Jekk jogħġbok erġa\' pprova.</string>
     <string name="auth_network_server">Is-server Mastodon tiegħek</string>
     <string name="auth_network_handle">L-isem tal-utent tiegħek fuq Bluesky</string>
+    <string name="auth_network_not_added">Il-kont %1$s tiegħek ma ġiex miżjud. Idħol bih mill-ġdid biex iżżidu.</string>
     <string name="auth_network_finish">Daħħal l-indirizz tal-email tiegħek biex tlesti d-dħul b\'%1$s.</string>
     <string name="auth_oauth_cancelled">Dħul ikkanċellat</string>
     <string name="auth_oauth_signup_disabled">Kontijiet ġodda huma diżabilitati fuq dan is-server</string>

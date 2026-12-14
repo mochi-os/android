@@ -417,6 +417,7 @@
     <string name="error_server_changed">El servidor ha canviat mentre això estava en curs. Torneu-ho a provar.</string>
     <string name="auth_network_server">El teu servidor de Mastodon</string>
     <string name="auth_network_handle">El teu identificador de Bluesky</string>
+    <string name="auth_network_not_added">No s\'ha afegit el teu compte de %1$s. Torna a iniciar sessió amb ell per afegir-lo.</string>
     <string name="auth_network_finish">Introdueix la teva adreça electrònica per acabar d\'iniciar sessió amb %1$s.</string>
     <string name="auth_oauth_cancelled">Inici de sessió cancel·lat</string>
     <string name="auth_oauth_signup_disabled">Els comptes nous estan desactivats en aquest servidor</string>

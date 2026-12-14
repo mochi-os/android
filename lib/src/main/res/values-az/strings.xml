@@ -415,6 +415,7 @@
     <string name="error_server_changed">Bu proses gedərkən server dəyişdi. Zəhmət olmasa yenidən cəhd edin.</string>
     <string name="auth_network_server">Mastodon serveriniz</string>
     <string name="auth_network_handle">Bluesky istifadəçi adınız</string>
+    <string name="auth_network_not_added">%1$s hesabınız əlavə edilmədi. Onu əlavə etmək üçün onunla yenidən daxil olun.</string>
     <string name="auth_network_finish">%1$s ilə girişi tamamlamaq üçün e-poçt ünvanınızı daxil edin.</string>
     <string name="auth_oauth_cancelled">Daxilolma ləğv edildi</string>
     <string name="auth_oauth_signup_disabled">Bu serverdə yeni hesablar deaktiv edilib</string>

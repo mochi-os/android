@@ -415,6 +415,7 @@
     <string name="error_server_changed">ਇਹ ਚੱਲਦੇ ਸਮੇਂ ਸਰਵਰ ਬਦਲ ਗਿਆ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
     <string name="auth_network_server">ਤੁਹਾਡਾ Mastodon ਸਰਵਰ</string>
     <string name="auth_network_handle">ਤੁਹਾਡਾ Bluesky ਉਪਭੋਗਤਾ ਨਾਮ</string>
+    <string name="auth_network_not_added">ਤੁਹਾਡਾ %1$s ਖਾਤਾ ਸ਼ਾਮਲ ਨਹੀਂ ਕੀਤਾ ਗਿਆ। ਇਸਨੂੰ ਸ਼ਾਮਲ ਕਰਨ ਲਈ ਇਸ ਨਾਲ ਦੁਬਾਰਾ ਸਾਈਨ ਇਨ ਕਰੋ।</string>
     <string name="auth_network_finish">%1$s ਨਾਲ ਸਾਈਨ ਇਨ ਪੂਰਾ ਕਰਨ ਲਈ ਆਪਣਾ ਈਮੇਲ ਪਤਾ ਦਰਜ ਕਰੋ।</string>
     <string name="auth_oauth_cancelled">ਸਾਈਨ-ਇਨ ਰੱਦ ਕੀਤਾ</string>
     <string name="auth_oauth_signup_disabled">ਇਸ ਸਰਵਰ \'ਤੇ ਨਵੇਂ ਖਾਤੇ ਅਯੋਗ ਹਨ</string>

@@ -415,6 +415,7 @@
     <string name="error_server_changed">Server robah nalika ieu nuju lumangsung. Mangga cobian deui.</string>
     <string name="auth_network_server">Server Mastodon anjeun</string>
     <string name="auth_network_handle">Landihan Bluesky anjeun</string>
+    <string name="auth_network_not_added">Akun %1$s anjeun teu ditambahkeun. Asup deui ku akun éta pikeun nambahkeunana.</string>
     <string name="auth_network_finish">Lebetkeun alamat surélék anjeun pikeun ngaréngsékeun asup ku %1$s.</string>
     <string name="auth_oauth_cancelled">Asup dibatalkeun</string>
     <string name="auth_oauth_signup_disabled">Akun anyar dipareuman dina server ieu</string>

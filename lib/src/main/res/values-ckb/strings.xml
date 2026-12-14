@@ -415,6 +415,7 @@
     <string name="error_server_changed">لە کاتی ئەنجامدانی ئەمەدا ڕاژەکار گۆڕدرا. تکایە دووبارە هەوڵ بدەرەوە.</string>
     <string name="auth_network_server">ڕاژەکارەکەت لە Mastodon</string>
     <string name="auth_network_handle">ناوی بەکارهێنەرەکەت لە Bluesky</string>
+    <string name="auth_network_not_added">هەژماری %1$s ی تۆ زیاد نەکرا. بۆ زیادکردنی، دووبارە پێی بچۆ ژوورەوە.</string>
     <string name="auth_network_finish">ناونیشانی ئیمەیڵەکەت بنووسە بۆ تەواوکردنی چوونەژوورەوە بە %1$s.</string>
     <string name="auth_oauth_cancelled">چوونەژوورەوە هەڵوەشایەوە</string>
     <string name="auth_oauth_signup_disabled">هەژمارە نوێیەکان لەسەر ئەم سێرڤەرە ناچالاکن</string>

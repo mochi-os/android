@@ -44,6 +44,8 @@
     <string name="auth_network_server">Your Mastodon server</string>
     <string name="auth_network_handle">Your Bluesky handle</string>
     <string name="auth_network_finish">Enter your email address to finish signing in with %1$s.</string>
+    <!-- Said once signed in, where the Mastodon or Bluesky account the sign-in carried was not added; %1$s is the network's name. -->
+    <string name="auth_network_not_added">Your %1$s account was not added. Sign in with it again to add it.</string>
     <!-- Why a sign-in through a provider was refused; %1$s is the provider's name. Each _unnamed sentence is said where the app no longer knows the provider. -->
     <string name="auth_oauth_cancelled">Sign-in cancelled</string>
     <string name="auth_oauth_signup_disabled">New accounts are disabled on this server</string>

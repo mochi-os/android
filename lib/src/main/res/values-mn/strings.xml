@@ -415,6 +415,7 @@
     <string name="error_server_changed">Энэ үйлдэл явагдаж байх үед сервер солигдсон. Дахин оролдоно уу.</string>
     <string name="auth_network_server">Таны Mastodon сервер</string>
     <string name="auth_network_handle">Таны Bluesky хэрэглэгчийн нэр</string>
+    <string name="auth_network_not_added">Таны %1$s бүртгэл нэмэгдсэнгүй. Үүнийг нэмэхийн тулд түүгээр дахин нэвтэрнэ үү.</string>
     <string name="auth_network_finish">%1$s ашиглан нэвтрэлтийг дуусгахын тулд имэйл хаягаа оруулна уу.</string>
     <string name="auth_oauth_cancelled">Нэвтрэлт цуцлагдсан</string>
     <string name="auth_oauth_signup_disabled">Энэ серверт шинэ бүртгэл идэвхгүй байна</string>

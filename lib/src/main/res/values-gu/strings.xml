@@ -415,6 +415,7 @@
     <string name="error_server_changed">આ ચાલુ હતું ત્યારે સર્વર બદલાઈ ગયું. કૃપા કરીને ફરી પ્રયાસ કરો.</string>
     <string name="auth_network_server">તમારું Mastodon સર્વર</string>
     <string name="auth_network_handle">તમારું Bluesky હેન્ડલ</string>
+    <string name="auth_network_not_added">તમારું %1$s ખાતું ઉમેરવામાં આવ્યું નથી. તેને ઉમેરવા માટે તેનાથી ફરીથી સાઇન ઇન કરો.</string>
     <string name="auth_network_finish">%1$s વડે સાઇન ઇન પૂર્ણ કરવા માટે તમારું ઇમેઇલ સરનામું દાખલ કરો.</string>
     <string name="auth_oauth_cancelled">સાઇન-ઇન રદ કર્યું</string>
     <string name="auth_oauth_signup_disabled">આ સર્વર પર નવા ખાતા અક્ષમ છે</string>

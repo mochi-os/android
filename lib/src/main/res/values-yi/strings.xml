@@ -415,6 +415,7 @@
     <string name="error_server_changed">דער סערווער האָט זיך געביטן בשעת דאָס איז געווען אין גאַנג. ביטע פּרוביר ווידער.</string>
     <string name="auth_network_server">אײַער Mastodon סערווער</string>
     <string name="auth_network_handle">אײַער Bluesky צונאָמען</string>
+    <string name="auth_network_not_added">אײַער %1$s קאָנטע איז ניט צוגעגעבן געוואָרן. מעלדט זיך ווידער אַרײַן מיט איר כּדי זי צוצוגעבן.</string>
     <string name="auth_network_finish">שרײַבט אַרײַן אײַער בליצפּאָסט אַדרעס כּדי צו פֿאַרענדיקן דאָס אַרײַנמעלדן מיט %1$s.</string>
     <string name="auth_oauth_cancelled">אַרײַנמעלדונג אַנולירט</string>
     <string name="auth_oauth_signup_disabled">נײַע קאָנטעס זענען אויסגעשלאָסן אויף דעם סערווער</string>

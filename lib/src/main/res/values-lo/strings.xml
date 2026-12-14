@@ -414,6 +414,7 @@
     <string name="error_server_changed">ເຊີບເວີຖືກປ່ຽນໃນຂະນະທີ່ກຳລັງດຳເນີນການນີ້. ກະລຸນາລອງອີກຄັ້ງ.</string>
     <string name="auth_network_server">ເຊີບເວີ Mastodon ຂອງທ່ານ</string>
     <string name="auth_network_handle">ຊື່ຜູ້ໃຊ້ Bluesky ຂອງທ່ານ</string>
+    <string name="auth_network_not_added">ບັນຊີ %1$s ຂອງທ່ານບໍ່ໄດ້ຖືກເພີ່ມ. ເຂົ້າສູ່ລະບົບດ້ວຍບັນຊີນັ້ນອີກຄັ້ງເພື່ອເພີ່ມມັນ.</string>
     <string name="auth_network_finish">ປ້ອນທີ່ຢູ່ອີເມວຂອງທ່ານເພື່ອເຂົ້າສູ່ລະບົບດ້ວຍ %1$s ໃຫ້ສຳເລັດ.</string>
     <string name="auth_oauth_cancelled">ການເຂົ້າສູ່ລະບົບຖືກຍົກເລີກ</string>
     <string name="auth_oauth_signup_disabled">ບັນຊີໃໝ່ຖືກປິດໃນເຊີບເວີນີ້</string>

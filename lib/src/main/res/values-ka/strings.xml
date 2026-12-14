@@ -415,6 +415,7 @@
     <string name="error_server_changed">სერვერი შეიცვალა, სანამ ეს მიმდინარეობდა. გთხოვთ, სცადოთ ხელახლა.</string>
     <string name="auth_network_server">თქვენი Mastodon სერვერი</string>
     <string name="auth_network_handle">თქვენი Bluesky მომხმარებლის სახელი</string>
+    <string name="auth_network_not_added">თქვენი %1$s ანგარიში არ დაემატა. მის დასამატებლად კვლავ შედით მისით.</string>
     <string name="auth_network_finish">შეიყვანეთ თქვენი ელფოსტის მისამართი, რომ დაასრულოთ შესვლა %1$s-ით.</string>
     <string name="auth_oauth_cancelled">შესვლა გაუქმდა</string>
     <string name="auth_oauth_signup_disabled">ახალი ანგარიშები გამორთულია ამ სერვერზე</string>

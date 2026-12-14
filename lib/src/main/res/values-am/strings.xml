@@ -415,6 +415,7 @@
     <string name="error_server_changed">ይህ በሂደት ላይ እያለ አገልጋዩ ተቀይሯል። እባክዎ እንደገና ይሞክሩ።</string>
     <string name="auth_network_server">የእርስዎ Mastodon አገልጋይ</string>
     <string name="auth_network_handle">የእርስዎ Bluesky የተጠቃሚ ስም</string>
+    <string name="auth_network_not_added">የ%1$s መለያዎ አልታከለም። ለማከል በእሱ እንደገና ይግቡ።</string>
     <string name="auth_network_finish">በ%1$s መግባትን ለማጠናቀቅ የኢሜይል አድራሻዎን ያስገቡ።</string>
     <string name="auth_oauth_cancelled">መግባት ተሰርዟል</string>
     <string name="auth_oauth_signup_disabled">በዚህ አገልጋይ ላይ አዲስ መለያዎች ተሰናክለዋል</string>

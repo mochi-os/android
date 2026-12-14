@@ -417,6 +417,7 @@
     <string name="error_server_changed">Die bediener het verander terwyl dit aan die gang was. Probeer asseblief weer.</string>
     <string name="auth_network_server">Jou Mastodon-bediener</string>
     <string name="auth_network_handle">Jou Bluesky-gebruikersnaam</string>
+    <string name="auth_network_not_added">Jou %1$s-rekening is nie bygevoeg nie. Meld weer daarmee aan om dit by te voeg.</string>
     <string name="auth_network_finish">Voer jou e-posadres in om die aanmelding met %1$s te voltooi.</string>
     <string name="auth_oauth_cancelled">Aanmelding gekanselleer</string>
     <string name="auth_oauth_signup_disabled">Nuwe rekeninge is gedeaktiveer op hierdie bediener</string>

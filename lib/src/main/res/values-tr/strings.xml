@@ -415,6 +415,7 @@
     <string name="error_server_changed">Bu işlem sürerken sunucu değişti. Lütfen tekrar deneyin.</string>
     <string name="auth_network_server">Mastodon sunucun</string>
     <string name="auth_network_handle">Bluesky rumuzun</string>
+    <string name="auth_network_not_added">%1$s hesabın eklenmedi. Eklemek için onunla yeniden giriş yap.</string>
     <string name="auth_network_finish">%1$s ile girişi tamamlamak için e-posta adresini gir.</string>
     <string name="auth_oauth_cancelled">Giriş iptal edildi</string>
     <string name="auth_oauth_signup_disabled">Bu sunucuda yeni hesaplar devre dışı</string>

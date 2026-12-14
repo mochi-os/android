@@ -415,6 +415,7 @@
     <string name="error_server_changed">Zerbitzaria aldatu egin da hau abian zegoen bitartean. Saiatu berriro.</string>
     <string name="auth_network_server">Zure Mastodon zerbitzaria</string>
     <string name="auth_network_handle">Zure Bluesky erabiltzaile-izena</string>
+    <string name="auth_network_not_added">Zure %1$s kontua ez da gehitu. Hasi saioa berriro harekin gehitzeko.</string>
     <string name="auth_network_finish">Idatzi zure helbide elektronikoa %1$s bidezko saio-hasiera amaitzeko.</string>
     <string name="auth_oauth_cancelled">Saio-hasiera bertan behera utzi da</string>
     <string name="auth_oauth_signup_disabled">Kontu berriak desgaituta daude zerbitzari honetan</string>

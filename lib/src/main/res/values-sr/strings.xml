@@ -417,6 +417,7 @@
     <string name="error_server_changed">Сервер је промењен док је ово било у току. Покушајте поново.</string>
     <string name="auth_network_server">Твој Mastodon сервер</string>
     <string name="auth_network_handle">Твој Bluesky надимак</string>
+    <string name="auth_network_not_added">Твој %1$s налог није додат. Поново се пријави њиме да га додаш.</string>
     <string name="auth_network_finish">Унеси своју адресу е-поште да довршиш пријаву преко %1$s.</string>
     <string name="auth_oauth_cancelled">Пријава отказана</string>
     <string name="auth_oauth_signup_disabled">Нови налози су онемогућени на овом серверу</string>

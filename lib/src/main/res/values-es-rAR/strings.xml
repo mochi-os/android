@@ -2,6 +2,7 @@
 <resources>
 
     <string name="auth_continue">Continuá</string>
+    <string name="auth_network_not_added">Tu cuenta de %1$s no se agregó. Volvé a iniciar sesión con ella para agregarla.</string>
     <string name="common_save">Guardá</string>
     <string name="common_delete">Eliminá</string>
     <string name="common_add">Agregá</string>

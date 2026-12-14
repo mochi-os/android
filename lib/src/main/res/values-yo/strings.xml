@@ -415,6 +415,7 @@
     <string name="error_server_changed">Olupin yípadà nígbà tí èyí ń lọ lọ́wọ́. Jọ̀wọ́ gbìyànjú lẹ́ẹ̀kan sí i.</string>
     <string name="auth_network_server">Sáfà Mastodon rẹ</string>
     <string name="auth_network_handle">Ìnagijẹ Bluesky rẹ</string>
+    <string name="auth_network_not_added">A kò fi àkàǹtì %1$s rẹ kún. Wọlé pẹ̀lú rẹ̀ lẹ́ẹ̀kan sí i láti fi kún un.</string>
     <string name="auth_network_finish">Tẹ àdírẹ́sì email rẹ láti parí wíwọlé pẹ̀lú %1$s.</string>
     <string name="auth_oauth_cancelled">Ìwọlé fagilé</string>
     <string name="auth_oauth_signup_disabled">A ti pa àwọn àkàǹtì tuntun lórí olùpèsè yìí</string>

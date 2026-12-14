@@ -415,6 +415,7 @@
     <string name="error_server_changed">Server vahetus selle toimingu ajal. Proovige uuesti.</string>
     <string name="auth_network_server">Sinu Mastodoni server</string>
     <string name="auth_network_handle">Sinu Bluesky kasutajanimi</string>
+    <string name="auth_network_not_added">Sinu %1$s kontot ei lisatud. Logi sellega uuesti sisse, et see lisada.</string>
     <string name="auth_network_finish">Sisesta oma e-posti aadress, et lõpetada sisselogimine teenusega %1$s.</string>
     <string name="auth_oauth_cancelled">Sisselogimine tühistatud</string>
     <string name="auth_oauth_signup_disabled">Uute kontode loomine on selles serveris keelatud</string>

@@ -415,6 +415,7 @@
     <string name="error_server_changed">處理期間伺服器已變更。請再試一次。</string>
     <string name="auth_network_server">您的 Mastodon 伺服器</string>
     <string name="auth_network_handle">您的 Bluesky 帳號代碼</string>
+    <string name="auth_network_not_added">您的 %1$s 帳號未新增。請再次使用該帳號登入以新增。</string>
     <string name="auth_network_finish">請輸入您的電子郵件地址，以完成透過 %1$s 登入。</string>
     <string name="auth_oauth_cancelled">已取消登入</string>
     <string name="auth_oauth_signup_disabled">此伺服器已停用新帳號</string>

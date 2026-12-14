@@ -415,6 +415,7 @@
     <string name="error_server_changed">Skipt var um þjón á meðan þetta var í gangi. Reyndu aftur.</string>
     <string name="auth_network_server">Mastodon-þjónninn þinn</string>
     <string name="auth_network_handle">Bluesky-notandanafnið þitt</string>
+    <string name="auth_network_not_added">%1$s-reikningnum þínum var ekki bætt við. Skráðu þig aftur inn með honum til að bæta honum við.</string>
     <string name="auth_network_finish">Sláðu inn netfangið þitt til að ljúka innskráningu með %1$s.</string>
     <string name="auth_oauth_cancelled">Innskráning hætt við</string>
     <string name="auth_oauth_signup_disabled">Nýir reikningar eru óvirkir á þessum þjóni</string>

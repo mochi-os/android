@@ -6,6 +6,7 @@
 package org.mochios.android.ui.auth
 
 import android.security.NetworkSecurityPolicy
+import android.widget.Toast
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -614,15 +615,35 @@ class AuthViewModel @Inject constructor(
         }
     }
 
+    /**
+     * Tell the user, as a login is made, that the Mastodon or Bluesky account
+     * whose pending identity it carried ([AuthUiState.networkHeld]) was not
+     * added: [joined] false, the identity having expired or been spent, or
+     * being another user's. A toast, which outlasts the sign-in screen the
+     * login closes; signing in with the account again adds it.
+     */
+    private fun reportNotAdded(joined: Boolean?) {
+        val network = _uiState.value.networkHeld ?: return
+        if (joined != false) return
+        val context = AppContext.get()
+        Toast.makeText(
+            context,
+            context.getString(R.string.auth_network_not_added, providerName(network)),
+            Toast.LENGTH_LONG
+        ).show()
+    }
+
     private suspend fun handleAuthResult(result: AuthResult) {
         when (result) {
             is AuthResult.Success -> {
                 // The login spent the pending identity it carried.
+                reportNotAdded(result.joined)
                 networkToken = null
                 networkProof = null
                 _uiState.value = _uiState.value.copy(authComplete = true, networkHeld = null)
             }
             is AuthResult.NeedsIdentity -> {
+                reportNotAdded(result.joined)
                 networkToken = null
                 networkProof = null
                 // Read before the step opens, so a session put in place while

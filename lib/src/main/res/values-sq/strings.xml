@@ -415,6 +415,7 @@
     <string name="error_server_changed">Serveri u ndryshua ndërsa kjo ishte në vazhdim. Ju lutemi provoni përsëri.</string>
     <string name="auth_network_server">Serveri yt Mastodon</string>
     <string name="auth_network_handle">Pseudonimi yt në Bluesky</string>
+    <string name="auth_network_not_added">Llogaria jote %1$s nuk u shtua. Hyr sërish me të për ta shtuar.</string>
     <string name="auth_network_finish">Fut adresën tënde të email-it për të përfunduar hyrjen me %1$s.</string>
     <string name="auth_oauth_cancelled">Hyrja u anulua</string>
     <string name="auth_oauth_signup_disabled">Llogaritë e reja janë çaktivizuar në këtë server</string>

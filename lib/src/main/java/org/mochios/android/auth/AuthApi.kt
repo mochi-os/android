@@ -38,7 +38,14 @@ data class VerifyResponse(
      */
     val pending: Boolean? = null,
     val network: String? = null,
-    val token: String? = null
+    val token: String? = null,
+    /**
+     * A completed login's answer, where it carried a pending identity's
+     * [token]: whether the identity joined the user it proved. False when it
+     * had expired or been spent, or another user holds it; the login is made
+     * all the same. Null when none was carried.
+     */
+    val joined: Boolean? = null
 )
 
 data class PasskeyBeginResponse(

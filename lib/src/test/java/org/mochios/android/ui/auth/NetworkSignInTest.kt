@@ -37,6 +37,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import org.robolectric.shadows.ShadowToast
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import java.util.concurrent.TimeUnit
@@ -134,9 +135,9 @@ class NetworkSignInTest {
         return take()
     }
 
-    /** Verify an emailed code, the server answering a signed-in account; the request. */
-    private fun verify(): RecordedRequest {
-        server.enqueue(MockResponse().addHeader("Set-Cookie", "session=signed; Path=/").setBody("""{"has_identity": true}"""))
+    /** Verify an emailed code, the server answering a signed-in account with [answer]; the request. */
+    private fun verify(answer: String = """{"has_identity": true}"""): RecordedRequest {
+        server.enqueue(MockResponse().addHeader("Set-Cookie", "session=signed; Path=/").setBody(answer))
         model.consumeAuthComplete()
         model.updateCode("123456")
         model.verifyCode()
@@ -314,6 +315,71 @@ class NetworkSignInTest {
         assertEquals("the login carries the token", "pending-token", body(take()).get("network")?.asString)
         until { model.uiState.value.needsIdentity }
         assertNull("THE POINT: the identity step names no network", model.uiState.value.networkHeld)
+    }
+
+    /** Hold a pending Mastodon identity, as a sign-in with an account nobody holds leaves it. */
+    private fun hold() {
+        returnFrom("""{"pending": true, "network": "mastodon", "token": "pending-token"}""")
+        until { model.uiState.value.networkPending != null }
+        model.consumeNetworkPending()
+        assertEquals("CONTROL: the account is held", "mastodon", model.uiState.value.networkHeld)
+    }
+
+    @Test
+    fun `a login that did not add the account held says so once signed in`() {
+        hold()
+        ShadowToast.reset()
+        assertEquals("pending-token", body(verify("""{"has_identity": true, "joined": false}""")).get("network")?.asString)
+        assertTrue("THE POINT: the login is made all the same", model.uiState.value.authComplete)
+        assertEquals(
+            "THE POINT: the user is told, in a toast that outlasts the sign-in screen",
+            "Your Mastodon account was not added. Sign in with it again to add it.",
+            ShadowToast.getTextOfLatestToast()
+        )
+        assertEquals("once", 1, ShadowToast.shownToastCount())
+        assertNull("the account is named no more", model.uiState.value.networkHeld)
+    }
+
+    @Test
+    fun `a login that did not add the account held says so before the identity step`() {
+        hold()
+        ShadowToast.reset()
+        server.enqueue(MockResponse().addHeader("Set-Cookie", "session=signed; Path=/").setBody("""{"has_identity": false, "joined": false}"""))
+        model.updateCode("123456")
+        model.verifyCode()
+        take()
+        until { model.uiState.value.needsIdentity }
+        assertEquals(
+            "THE POINT: an account with no identity yet is told too",
+            "Your Mastodon account was not added. Sign in with it again to add it.",
+            ShadowToast.getTextOfLatestToast()
+        )
+    }
+
+    @Test
+    fun `a login that added the account held says nothing`() {
+        hold()
+        ShadowToast.reset()
+        assertEquals("pending-token", body(verify("""{"has_identity": true, "joined": true}""")).get("network")?.asString)
+        assertTrue(model.uiState.value.authComplete)
+        assertNull("THE POINT: an account added is not reported", ShadowToast.getLatestToast())
+    }
+
+    @Test
+    fun `a login answering nothing of the account held says nothing`() {
+        hold()
+        ShadowToast.reset()
+        assertEquals("pending-token", body(verify("""{"has_identity": true}""")).get("network")?.asString)
+        assertTrue(model.uiState.value.authComplete)
+        assertNull("THE POINT: a login answering no joined is not reported", ShadowToast.getLatestToast())
+    }
+
+    @Test
+    fun `a login holding no account says nothing, whatever it answers`() {
+        ShadowToast.reset()
+        assertFalse("CONTROL: no token is carried", body(verify("""{"has_identity": true, "joined": false}""")).has("network"))
+        assertTrue(model.uiState.value.authComplete)
+        assertNull("THE POINT: a login holding no account is not reported", ShadowToast.getLatestToast())
     }
 
     @Test

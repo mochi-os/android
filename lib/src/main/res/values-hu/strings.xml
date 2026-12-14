@@ -415,6 +415,7 @@
     <string name="error_server_changed">A kiszolgáló megváltozott, miközben ez folyamatban volt. Próbálja újra.</string>
     <string name="auth_network_server">Az Ön Mastodon-kiszolgálója</string>
     <string name="auth_network_handle">Az Ön Bluesky-felhasználóneve</string>
+    <string name="auth_network_not_added">A(z) %1$s fiókja nem lett hozzáadva. A hozzáadásához jelentkezzen be vele újra.</string>
     <string name="auth_network_finish">Adja meg az e-mail-címét, hogy befejezze a bejelentkezést ezzel: %1$s.</string>
     <string name="auth_oauth_cancelled">Bejelentkezés megszakítva</string>
     <string name="auth_oauth_signup_disabled">Ezen a kiszolgálón az új fiókok le vannak tiltva</string>

@@ -415,6 +415,7 @@
     <string name="error_server_changed">Սերվերը փոխվեց, մինչ սա ընթացքի մեջ էր։ Խնդրում ենք նորից փորձել։</string>
     <string name="auth_network_server">Ձեր Mastodon սերվերը</string>
     <string name="auth_network_handle">Ձեր Bluesky օգտանունը</string>
+    <string name="auth_network_not_added">Ձեր %1$s հաշիվը չի ավելացվել։ Այն ավելացնելու համար կրկին մուտք գործեք դրանով։</string>
     <string name="auth_network_finish">Մուտքագրեք ձեր էլ․ փոստի հասցեն՝ %1$s-ով մուտքն ավարտելու համար։</string>
     <string name="auth_oauth_cancelled">Մուտքը չեղարկվեց</string>
     <string name="auth_oauth_signup_disabled">Այս սերվերում նոր հաշիվները անջատված են</string>

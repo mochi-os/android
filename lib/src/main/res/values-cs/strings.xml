@@ -418,6 +418,7 @@
     <string name="error_server_changed">Server se změnil, zatímco tato akce probíhala. Zkuste to prosím znovu.</string>
     <string name="auth_network_server">Váš server Mastodon</string>
     <string name="auth_network_handle">Vaše uživatelské jméno na Bluesky</string>
+    <string name="auth_network_not_added">Váš účet %1$s nebyl přidán. Přihlaste se s ním znovu, abyste ho přidali.</string>
     <string name="auth_network_finish">Zadejte svou e-mailovou adresu a dokončete přihlášení přes %1$s.</string>
     <string name="auth_oauth_cancelled">Přihlášení zrušeno</string>
     <string name="auth_oauth_signup_disabled">Nové účty jsou na tomto serveru zakázány</string>

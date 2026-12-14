@@ -417,6 +417,7 @@
     <string name="error_server_changed">Serverul s-a schimbat în timp ce operațiunea era în curs. Încearcă din nou.</string>
     <string name="auth_network_server">Serverul tău Mastodon</string>
     <string name="auth_network_handle">Pseudonimul tău Bluesky</string>
+    <string name="auth_network_not_added">Contul tău %1$s nu a fost adăugat. Autentifică-te din nou cu el pentru a-l adăuga.</string>
     <string name="auth_network_finish">Introdu adresa de email pentru a finaliza autentificarea cu %1$s.</string>
     <string name="auth_oauth_cancelled">Conectare anulată</string>
     <string name="auth_oauth_signup_disabled">Conturile noi sunt dezactivate pe acest server</string>

@@ -417,6 +417,7 @@
     <string name="error_server_changed">Serveren blev skiftet, mens dette var i gang. Prøv igen.</string>
     <string name="auth_network_server">Din Mastodon-server</string>
     <string name="auth_network_handle">Dit Bluesky-brugernavn</string>
+    <string name="auth_network_not_added">Din %1$s-konto blev ikke tilføjet. Log ind med den igen for at tilføje den.</string>
     <string name="auth_network_finish">Indtast din e-mailadresse for at fuldføre login med %1$s.</string>
     <string name="auth_oauth_cancelled">Login annulleret</string>
     <string name="auth_oauth_signup_disabled">Nye konti er deaktiveret på denne server</string>

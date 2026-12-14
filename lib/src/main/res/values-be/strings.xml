@@ -419,6 +419,7 @@
     <string name="error_server_changed">Сервер змяніўся, пакуль гэта выконвалася. Калі ласка, паспрабуйце яшчэ раз.</string>
     <string name="auth_network_server">Ваш сервер Mastodon</string>
     <string name="auth_network_handle">Ваша імя карыстальніка ў Bluesky</string>
+    <string name="auth_network_not_added">Ваш уліковы запіс %1$s не быў дададзены. Увайдзіце з ім зноў, каб дадаць яго.</string>
     <string name="auth_network_finish">Увядзіце свой адрас электроннай пошты, каб завяршыць уваход праз %1$s.</string>
     <string name="auth_oauth_cancelled">Уваход адменены</string>
     <string name="auth_oauth_signup_disabled">Стварэнне новых акаўнтаў адключана на гэтым сэрверы</string>

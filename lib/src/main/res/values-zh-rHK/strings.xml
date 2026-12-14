@@ -2,6 +2,7 @@
 <resources>
 
     <string name="auth_use_different_account">使用其他賬戶</string>
+    <string name="auth_network_not_added">您的 %1$s 賬戶未有加入。請再次使用該賬戶登入以加入。</string>
     <string name="auth_error_suspended_title">賬戶已停權</string>
     <string name="person_picker_search">搜尋用戶</string>
 

@@ -423,6 +423,7 @@
     <string name="error_server_changed">تغيّر الخادم أثناء تنفيذ هذه العملية. يرجى المحاولة مرة أخرى.</string>
     <string name="auth_network_server">خادم Mastodon الخاص بك</string>
     <string name="auth_network_handle">معرّفك على Bluesky</string>
+    <string name="auth_network_not_added">لم تتم إضافة حسابك على %1$s. سجل الدخول به مرة أخرى لإضافته.</string>
     <string name="auth_network_finish">أدخل عنوان بريدك الإلكتروني لإكمال تسجيل الدخول باستخدام %1$s.</string>
     <string name="auth_oauth_cancelled">تم إلغاء تسجيل الدخول</string>
     <string name="auth_oauth_signup_disabled">الحسابات الجديدة معطلة على هذا الخادم</string>

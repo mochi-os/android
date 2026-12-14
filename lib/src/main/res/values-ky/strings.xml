@@ -415,6 +415,7 @@
     <string name="error_server_changed">Бул аткарылып жатканда сервер алмашты. Кайра аракет кылыңыз.</string>
     <string name="auth_network_server">Mastodon сервериңиз</string>
     <string name="auth_network_handle">Bluesky колдонуучу атыңыз</string>
+    <string name="auth_network_not_added">%1$s аккаунтуңуз кошулган жок. Аны кошуу үчүн аны менен кайра кириңиз.</string>
     <string name="auth_network_finish">%1$s аркылуу кирүүнү бүтүрүү үчүн электрондук почта дарегиңизди киргизиңиз.</string>
     <string name="auth_oauth_cancelled">Кирүү жокко чыгарылды</string>
     <string name="auth_oauth_signup_disabled">Бул серверде жаңы аккаунттар өчүрүлгөн</string>

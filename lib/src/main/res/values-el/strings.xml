@@ -415,6 +415,7 @@
     <string name="error_server_changed">Ο διακομιστής άλλαξε ενώ αυτό βρισκόταν σε εξέλιξη. Δοκιμάστε ξανά.</string>
     <string name="auth_network_server">Ο διακομιστής σας Mastodon</string>
     <string name="auth_network_handle">Το όνομα χρήστη σας στο Bluesky</string>
+    <string name="auth_network_not_added">Ο λογαριασμός σας %1$s δεν προστέθηκε. Συνδεθείτε ξανά με αυτόν για να τον προσθέσετε.</string>
     <string name="auth_network_finish">Εισαγάγετε τη διεύθυνση email σας για να ολοκληρώσετε τη σύνδεση με %1$s.</string>
     <string name="auth_oauth_cancelled">Η σύνδεση ακυρώθηκε</string>
     <string name="auth_oauth_signup_disabled">Οι νέοι λογαριασμοί είναι απενεργοποιημένοι σε αυτόν τον διακομιστή</string>

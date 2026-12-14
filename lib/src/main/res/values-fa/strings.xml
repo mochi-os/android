@@ -415,6 +415,7 @@
     <string name="error_server_changed">سرور در حین انجام این کار تغییر کرد. لطفاً دوباره تلاش کنید.</string>
     <string name="auth_network_server">سرور Mastodon شما</string>
     <string name="auth_network_handle">نام کاربری Bluesky شما</string>
+    <string name="auth_network_not_added">حساب %1$s شما افزوده نشد. برای افزودن آن، دوباره با آن وارد شوید.</string>
     <string name="auth_network_finish">برای تکمیل ورود با %1$s، نشانی ایمیل خود را وارد کنید.</string>
     <string name="auth_oauth_cancelled">ورود لغو شد</string>
     <string name="auth_oauth_signup_disabled">ساخت حساب جدید در این سرور غیرفعال است</string>

@@ -415,6 +415,7 @@
     <string name="error_server_changed">هن عمل دوران سرور تبديل ٿي ويو. مهرباني ڪري ٻيهر ڪوشش ڪريو.</string>
     <string name="auth_network_server">توهان جو Mastodon سرور</string>
     <string name="auth_network_handle">توهان جو Bluesky هينڊل</string>
+    <string name="auth_network_not_added">توهان جو %1$s اڪائونٽ شامل نه ڪيو ويو. ان کي شامل ڪرڻ لاءِ ان سان ٻيهر سائن ان ڪريو.</string>
     <string name="auth_network_finish">%1$s سان سائن ان مڪمل ڪرڻ لاءِ پنهنجو اي ميل ايڊريس داخل ڪريو.</string>
     <string name="auth_oauth_cancelled">سائن-ان منسوخ ٿي ويو</string>
     <string name="auth_oauth_signup_disabled">هن سرور تي نوان اڪائونٽ غير فعال آهن</string>

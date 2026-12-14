@@ -414,6 +414,7 @@
     <string name="error_server_changed">ဤလုပ်ဆောင်ချက် လုပ်ဆောင်နေစဉ် ဆာဗာ ပြောင်းသွားပါသည်။ ကျေးဇူးပြု၍ ထပ်စမ်းကြည့်ပါ။</string>
     <string name="auth_network_server">သင်၏ Mastodon ဆာဗာ</string>
     <string name="auth_network_handle">သင်၏ Bluesky သုံးစွဲသူအမည်</string>
+    <string name="auth_network_not_added">သင်၏ %1$s အကောင့်ကို မထည့်ခဲ့ပါ။ ထည့်ရန် ၎င်းဖြင့် ထပ်မံဝင်ရောက်ပါ။</string>
     <string name="auth_network_finish">%1$s ဖြင့် ဝင်ရောက်ခြင်းကို အပြီးသတ်ရန် သင်၏ အီးမေးလ်လိပ်စာကို ထည့်ပါ။</string>
     <string name="auth_oauth_cancelled">ဝင်ရောက်ခြင်း ရပ်ဆိုင်းပြီး</string>
     <string name="auth_oauth_signup_disabled">ဤဆာဗာတွင် အကောင့်အသစ်များ ပိတ်ထားသည်</string>

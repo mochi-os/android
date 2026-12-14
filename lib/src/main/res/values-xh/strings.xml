@@ -415,6 +415,7 @@
     <string name="error_server_changed">Iseva itshintshile ngelixa oku bekuqhubeka. Nceda uzame kwakhona.</string>
     <string name="auth_network_server">Iseva yakho ye-Mastodon</string>
     <string name="auth_network_handle">Isiteketiso sakho se-Bluesky</string>
+    <string name="auth_network_not_added">I-akhawunti yakho ye-%1$s ayongezwanga. Ngena ngayo kwakhona ukuze uyongeze.</string>
     <string name="auth_network_finish">Faka idilesi yakho ye-imeyile ukuze ugqibe ukungena nge-%1$s.</string>
     <string name="auth_oauth_cancelled">Ukungena kurhoxisiwe</string>
     <string name="auth_oauth_signup_disabled">Iiakhawunti ezintsha zikhutshelwe kule seva</string>

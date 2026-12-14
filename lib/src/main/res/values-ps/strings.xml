@@ -415,6 +415,7 @@
     <string name="error_server_changed">د دې کار په جریان کې سرور بدل شو. مهرباني وکړئ بیا هڅه وکړئ.</string>
     <string name="auth_network_server">ستاسو د Mastodon سرور</string>
     <string name="auth_network_handle">ستاسو د Bluesky مستعار نوم</string>
+    <string name="auth_network_not_added">ستاسو د %1$s حساب ونه زیات شو. د زیاتولو لپاره یې بیا پرې ننوځئ.</string>
     <string name="auth_network_finish">خپله د بریښنالیک پته ولیکئ ترڅو د %1$s له لارې ننوتل بشپړ کړئ.</string>
     <string name="auth_oauth_cancelled">ننوتل لغوه شو</string>
     <string name="auth_oauth_signup_disabled">په دې سرور کې نوي حسابونه غیر فعال دي</string>

@@ -415,6 +415,7 @@
     <string name="error_server_changed">Server berubah saat proses ini berlangsung. Silakan coba lagi.</string>
     <string name="auth_network_server">Server Mastodon Anda</string>
     <string name="auth_network_handle">Nama pengguna Bluesky Anda</string>
+    <string name="auth_network_not_added">Akun %1$s Anda tidak ditambahkan. Masuk lagi dengan akun tersebut untuk menambahkannya.</string>
     <string name="auth_network_finish">Masukkan alamat email Anda untuk menyelesaikan proses masuk dengan %1$s.</string>
     <string name="auth_oauth_cancelled">Login dibatalkan</string>
     <string name="auth_oauth_signup_disabled">Akun baru dinonaktifkan di server ini</string>

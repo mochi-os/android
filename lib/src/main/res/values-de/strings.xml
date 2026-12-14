@@ -415,6 +415,7 @@
     <string name="error_server_changed">Der Server wurde gewechselt, während dies lief. Bitte versuchen Sie es erneut.</string>
     <string name="auth_network_server">Ihr Mastodon-Server</string>
     <string name="auth_network_handle">Ihr Bluesky-Handle</string>
+    <string name="auth_network_not_added">Ihr %1$s-Konto wurde nicht hinzugefügt. Melden Sie sich erneut damit an, um es hinzuzufügen.</string>
     <string name="auth_network_finish">Geben Sie Ihre E-Mail-Adresse ein, um die Anmeldung mit %1$s abzuschließen.</string>
     <string name="auth_oauth_cancelled">Anmeldung abgebrochen</string>
     <string name="auth_oauth_signup_disabled">Neue Konten sind auf diesem Server deaktiviert</string>

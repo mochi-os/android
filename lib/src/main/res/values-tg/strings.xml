@@ -415,6 +415,7 @@
     <string name="error_server_changed">Ҳангоми иҷрои ин амал сервер иваз шуд. Лутфан, аз нав кӯшиш кунед.</string>
     <string name="auth_network_server">Сервери Mastodon-и шумо</string>
     <string name="auth_network_handle">Тахаллуси Bluesky-и шумо</string>
+    <string name="auth_network_not_added">Ҳисоби %1$s-и шумо илова нашуд. Барои илова кардани он, бо он аз нав ворид шавед.</string>
     <string name="auth_network_finish">Барои анҷом додани воридшавӣ бо %1$s суроғаи почтаи электронии худро ворид кунед.</string>
     <string name="auth_oauth_cancelled">Воридшавӣ бекор карда шуд</string>
     <string name="auth_oauth_signup_disabled">Ҳисобҳои нав дар ин сервер ғайрифаъол шудаанд</string>

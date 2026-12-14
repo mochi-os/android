@@ -415,6 +415,7 @@
     <string name="error_server_changed">Sabar ta canza yayin da wannan ke gudana. Don Allah a sake gwadawa.</string>
     <string name="auth_network_server">Sabar Mastodon ɗinka</string>
     <string name="auth_network_handle">Sunan mai amfaninka na Bluesky</string>
+    <string name="auth_network_not_added">Ba a ƙara asusunka na %1$s ba. Sake shiga da shi don ƙara shi.</string>
     <string name="auth_network_finish">Shigar da adireshin imel ɗinka don kammala shiga da %1$s.</string>
     <string name="auth_oauth_cancelled">An soke shiga</string>
     <string name="auth_oauth_signup_disabled">An kashe sabbin asusu a wannan sabar</string>

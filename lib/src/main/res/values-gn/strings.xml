@@ -415,6 +415,7 @@
     <string name="error_server_changed">Mohendaha oñemoambue ko mba\'e ojejapo aja. Eha\'ã jey.</string>
     <string name="auth_network_server">Nde mohendaha Mastodon</string>
     <string name="auth_network_handle">Nde puruhára réra Bluesky-pe</string>
+    <string name="auth_network_not_added">Nde %1$s mba\'ete noñembojoapýi. Eike jey hese embojoapy hag̃ua.</string>
     <string name="auth_network_finish">Emoinge nde ñanduti veve kundaharape emohu\'ã hag̃ua jeike %1$s rupive.</string>
     <string name="auth_oauth_cancelled">Jeike ojeheja</string>
     <string name="auth_oauth_signup_disabled">Mba\'ete pyahu oñembotýma ko mohendahápe</string>
