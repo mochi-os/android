@@ -10,9 +10,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -39,16 +38,24 @@ fun AuthNavigation(
     val uiState by viewModel.uiState.collectAsState()
     val context = androidx.compose.ui.platform.LocalContext.current
 
+    // What the flow has done with the view model, kept across the activity
+    // being recreated (rotated, its theme changed, its window resized), which
+    // keeps the view model. Kept beside the view model's name: a process
+    // restored after its death hands the marks back to whichever flow shows
+    // first, which may be long after a stage without the flow (the account
+    // choice) was restored, and with the new process's view model used since;
+    // marks of another view model count as none, an entry afresh.
+    val marks = rememberSaveable(saver = Marks.Saver) { Marks(viewModel.instance) }
+        .also { it.claim(viewModel.instance) }
+
     // The AuthViewModel is activity-scoped and survives logout, so it still
     // holds the previous user's email and BeginResult. Wipe that on entry so
     // the flow always restarts at the email step. Only on entry: an activity
-    // recreated (rotated, its theme changed, its window resized) keeps the
-    // view model and this flag, and with them the step the flow is at, a
-    // pending network sign-in included.
-    var entered by rememberSaveable { mutableStateOf(false) }
+    // recreated keeps the step the flow is at, a pending network sign-in
+    // included.
     LaunchedEffect(Unit) {
-        if (!entered) {
-            entered = true
+        if (!marks.entered) {
+            marks.entered = true
             viewModel.resetForLogin()
         }
     }
@@ -57,12 +64,11 @@ fun AuthNavigation(
     // behind it ends without leaving this screen: signingIn turning false, and
     // only then. The activity recreated, with signingIn false, leaves the
     // spinner of a login still in flight.
-    var starting by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(signingIn) {
         if (signingIn) {
-            starting = true
-        } else if (starting) {
-            starting = false
+            marks.starting = true
+        } else if (marks.starting) {
+            marks.starting = false
             viewModel.stopLoading()
         }
     }
@@ -72,12 +78,11 @@ fun AuthNavigation(
     // whatever the flow has done since. Entering with one, this runs after
     // the reset on entry above. An identity step, with no email step under
     // it, is left as refuse() clears needsIdentity (below).
-    var refused by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(failure) {
         if (failure == null) {
-            refused = false
-        } else if (!refused) {
-            refused = true
+            marks.refused = false
+        } else if (!marks.refused) {
+            marks.refused = true
             viewModel.refuse(failure)
             navController.popBackStack("login", inclusive = false)
         }
@@ -241,5 +246,34 @@ fun AuthNavigation(
                 onAbandon = viewModel::abandonIdentity,
             )
         }
+    }
+}
+
+/**
+ * What the sign-in flow has done with the view model [owner] names: entered it
+ * ([entered]), seen a sign-in it finished start up ([starting]), told the
+ * refusal standing ([refused]). Read only by the flow's effects, so plain
+ * fields; saved as they stand when the activity saves its state.
+ */
+private class Marks(
+    var owner: String,
+    var entered: Boolean = false,
+    var starting: Boolean = false,
+    var refused: Boolean = false,
+) {
+    /** Take the marks for the view model [instance] names, as none if they were another's. */
+    fun claim(instance: String) {
+        if (owner == instance) return
+        owner = instance
+        entered = false
+        starting = false
+        refused = false
+    }
+
+    companion object {
+        val Saver = listSaver<Marks, Any>(
+            save = { listOf(it.owner, it.entered, it.starting, it.refused) },
+            restore = { Marks(it[0] as String, it[1] as Boolean, it[2] as Boolean, it[3] as Boolean) },
+        )
     }
 }

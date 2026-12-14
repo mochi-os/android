@@ -27,6 +27,7 @@ import org.mochios.android.auth.OAuthPkce
 import org.mochios.android.auth.PasskeyManager
 import org.mochios.android.auth.SessionManager
 import org.mochios.android.util.providerName
+import java.util.UUID
 import javax.inject.Inject
 
 data class AuthUiState(
@@ -79,6 +80,14 @@ class AuthViewModel @Inject constructor(
 
     private val _uiState = MutableStateFlow(AuthUiState())
     val uiState: StateFlow<AuthUiState> = _uiState.asStateFlow()
+
+    /**
+     * This view model's own name, saved by the sign-in flow beside what it has
+     * done with it ([AuthNavigation]), so that what a process restored after
+     * its death hands back, done with a view model gone with it, is not taken
+     * for this one's.
+     */
+    val instance: String = UUID.randomUUID().toString()
 
     private var oauthProvider: String? = null
 

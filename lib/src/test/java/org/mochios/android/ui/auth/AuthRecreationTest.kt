@@ -86,18 +86,23 @@ class AuthRecreationTest {
         shadowOf(AccountManager.get(context)).addAuthenticator(MochiAccount.TYPE)
         session = SessionManager(context)
         runBlocking { session.clearAll() }
-        val retrofit = Retrofit.Builder()
-            .baseUrl(server.url("/"))
-            .addConverterFactory(GsonConverterFactory.create())
-            .build()
-        val repository = AuthRepository(retrofit.create(AuthApi::class.java), retrofit.create(TokenApi::class.java), session)
-        model = AuthViewModel(repository, session, PasskeyManager(context, SessionManager(context)))
+        model = fresh()
         server.enqueue(MockResponse().setBody("""{"email": true, "oauth": {"mastodon": true}}"""))
         model.updateServerUrl(server.url("/").toString().trimEnd('/'))
         model.validateServer()
         until { model.uiState.value.serverValidated }
         server.takeRequest(5, TimeUnit.SECONDS)
         restoration = StateRestorationTester(rule)
+    }
+
+    /** A view model of its own over the server, as each process makes one. */
+    private fun fresh(): AuthViewModel {
+        val retrofit = Retrofit.Builder()
+            .baseUrl(server.url("/"))
+            .addConverterFactory(GsonConverterFactory.create())
+            .build()
+        val repository = AuthRepository(retrofit.create(AuthApi::class.java), retrofit.create(TokenApi::class.java), session)
+        return AuthViewModel(repository, session, PasskeyManager(context, SessionManager(context)))
     }
 
     @After
@@ -344,5 +349,72 @@ class AuthRecreationTest {
         failure = again
         rule.waitForIdle()
         assertEquals("THE POINT: a later refusal is told", again, model.uiState.value.error)
+    }
+
+    /** Whether the screen, as it composes afresh, leaves the flow out: the activity restored into another stage. */
+    private var elsewhere = false
+
+    /**
+     * Show the flow, telling [told] where it is a refusal, and lose the
+     * process with the flow on screen: the activity is restored into a stage
+     * without the flow, as the account choice is after a refusal, in a new
+     * process whose own view model the identity stage then uses, making the
+     * identity and leaving the primary button spinning as the start-up takes
+     * over. The flow is off screen after.
+     */
+    private fun lose(told: MochiError?) {
+        failure = told
+        restoration.setContent {
+            if (shown && !elsewhere) AuthNavigation(onAuthenticated = {}, oauthScheme = "mochi", failure = failure, viewModel = model)
+        }
+        composed = true
+        rule.waitForIdle()
+        assertEquals("CONTROL: the refusal, if any, is told", told, model.uiState.value.error)
+
+        elsewhere = true
+        recreate()
+        assertFalse("CONTROL: the flow is not shown", flowShown())
+        shown = false
+        elsewhere = false
+        failure = null
+        rule.waitForIdle()
+        val lost = model
+        lost.viewModelScope.cancel()
+        model = fresh()
+        assertTrue("CONTROL: the new process's view model is another", model.instance != lost.instance)
+
+        model.updateIdentityName("Ann")
+        server.enqueue(MockResponse().setBody("""{"success": true}"""))
+        model.createIdentity()
+        take()
+        until { model.uiState.value.authComplete }
+        model.consumeAuthComplete()
+        assertTrue("CONTROL: the identity stage left the spinner running", model.uiState.value.isLoading)
+    }
+
+    @Test
+    fun `the flow a lost process saved is entered afresh beside the next view model`() {
+        lose(null)
+
+        // The start-up ends without reaching the app, and the flow shows.
+        shown = true
+        rule.waitForIdle()
+        assertTrue("CONTROL: the flow is shown", flowShown())
+        assertFalse("THE POINT: entered afresh, its button does not spin", model.uiState.value.isLoading)
+        assertEquals("THE POINT: entered afresh, the identity stage's name is gone", "", model.uiState.value.identityName)
+    }
+
+    @Test
+    fun `a refusal the flow of a lost process told does not silence the next view model's`() {
+        lose(MochiError.Local(R.string.auth_error_other_server, listOf("other.example")))
+
+        // The start-up refuses the sign-in in turn, and the flow shows.
+        val again = MochiError.Local(R.string.auth_error_other_server, listOf("another.example"))
+        failure = again
+        shown = true
+        rule.waitForIdle()
+        assertTrue("CONTROL: the flow is shown", flowShown())
+        assertEquals("THE POINT: the refusal is told", again, model.uiState.value.error)
+        assertFalse("and its button does not spin", model.uiState.value.isLoading)
     }
 }
