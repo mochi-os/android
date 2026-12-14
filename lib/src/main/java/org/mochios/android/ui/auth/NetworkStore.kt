@@ -11,7 +11,9 @@ import android.content.Context
  * The server or handle a Mastodon or Bluesky sign-in last began with, per
  * Mochi server and provider, so the next sign-in need not ask for it again;
  * the web keeps the same in the browser's storage, which is the Mochi
- * server's own. Kept on the phone alone, as nothing on the server needs it.
+ * server's own. Kept on the phone alone, as nothing on the server needs it,
+ * and forgotten as an account is signed out or taken off the phone
+ * ([forget]), so it names nothing of that account to whoever signs in next.
  */
 object NetworkStore {
 
@@ -24,6 +26,11 @@ object NetworkStore {
     fun set(context: Context, server: String, provider: String, value: String) {
         if (value.isBlank()) return
         preferences(context).edit().putString(key(server, provider), value).apply()
+    }
+
+    /** Forget what every sign-in, on every server, began with. */
+    fun forget(context: Context) {
+        preferences(context).edit().clear().apply()
     }
 
     // A server's origin holds no space, nor does a provider's key.

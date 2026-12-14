@@ -51,6 +51,7 @@ import org.mochios.android.account.MochiAccount
 import org.mochios.android.api.MochiError
 import org.mochios.android.api.toMochiError
 import org.mochios.android.i18n.FakeKeystore
+import org.mochios.android.ui.auth.NetworkStore
 import org.mochios.android.ui.components.LastViewedStore
 import org.mochios.android.ui.components.RevalidatingCacheStrategy
 import org.mochios.android.ui.components.imageFetcher
@@ -1060,6 +1061,38 @@ class SessionCacheTest {
         val refused = runCatching { runBlocking { session.setServerUrl("https://user:secret@example.org") } }
         assertEquals(IllegalArgumentException::class.java, refused.exceptionOrNull()?.javaClass)
         assertEquals(server.url("/").toString().trimEnd('/'), session.server.value)
+    }
+
+    // The sign-in screen offers the Mastodon server or Bluesky handle a
+    // network sign-in last began with, which would name the account to
+    // whoever signs in next.
+    @Test
+    fun `signing out forgets the server or handle a network sign-in began with`() {
+        NetworkStore.set(context, origin(), "mastodon", "mastodon.example")
+        assertTrue(runBlocking { session.clearIfHeld("first") })
+        assertEquals("THE POINT: the user's sign-out", "", NetworkStore.get(context, origin(), "mastodon"))
+        NetworkStore.set(context, origin(), "bluesky", "alice.bsky.social")
+        runBlocking { session.clearAll() }
+        assertEquals("THE POINT: a sign-out on a 401", "", NetworkStore.get(context, origin(), "bluesky"))
+    }
+
+    @Test
+    fun `an account taken off the phone forgets the server or handle a network sign-in began with`() {
+        runBlocking {
+            session.saveSession("s2", "alice", origin())
+            session.setBoundAccount("alice")
+        }
+        NetworkStore.set(context, origin(), "mastodon", "mastodon.example")
+        assertTrue(runBlocking { session.clearIfBound("alice") })
+        assertEquals("THE POINT", "", NetworkStore.get(context, origin(), "mastodon"))
+    }
+
+    @Test
+    fun `another server keeps the server or handle a network sign-in began with`() {
+        NetworkStore.set(context, origin(), "mastodon", "mastodon.example")
+        val here = origin()
+        runBlocking { session.setServerUrl("https://elsewhere.example") }
+        assertEquals("CONTROL: a change of server signs nobody out", "mastodon.example", NetworkStore.get(context, here, "mastodon"))
     }
 
     @Test

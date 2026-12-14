@@ -114,7 +114,9 @@ data class OAuthExchangeRequest(
     val code: String,
     val verifier: String,
     /** A pending network identity's token, for a sign-in to join ([VerifyResponse.token]). */
-    val network: String? = null
+    val network: String? = null,
+    /** The verifier [network] is bound to. */
+    val proof: String? = null
 )
 
 /** What the exchange returns for a LINK ceremony: the provider now attached. */
@@ -130,15 +132,18 @@ data class OAuthGrantResponse(
 
 // Request bodies. A login's [network] is the token of a pending network
 // identity ([VerifyResponse.token]), which the login joins to the user it
-// proves; null when the app holds none.
+// proves, and its [proof] the verifier that token is bound to: the one the
+// exchange that answered the token proved ([OAuthExchangeRequest.verifier]);
+// both null when the app holds none.
 data class EmailRequest(val email: String)
-data class CodeRequest(val code: String, val network: String? = null)
-data class TotpRequest(val email: String, val code: String, val network: String? = null)
+data class CodeRequest(val code: String, val network: String? = null, val proof: String? = null)
+data class TotpRequest(val email: String, val code: String, val network: String? = null, val proof: String? = null)
 data class MfaRequest(
     val partial: String,
     @SerializedName("email_code") val emailCode: String? = null,
     @SerializedName("totp_code") val totpCode: String? = null,
-    val network: String? = null
+    val network: String? = null,
+    val proof: String? = null
 )
 data class PasskeyFinishRequest(
     val ceremony: String,
@@ -146,7 +151,8 @@ data class PasskeyFinishRequest(
     val rawId: String,
     val type: String,
     val response: PasskeyResponseData,
-    val network: String? = null
+    val network: String? = null,
+    val proof: String? = null
 )
 data class PasskeyResponseData(
     val clientDataJSON: String,
@@ -154,7 +160,7 @@ data class PasskeyResponseData(
     val signature: String
 )
 data class IdentityRequest(val name: String, val privacy: String = "public")
-data class RecoveryRequest(val username: String, val code: String, val network: String? = null)
+data class RecoveryRequest(val username: String, val code: String, val network: String? = null, val proof: String? = null)
 
 interface AuthApi {
 

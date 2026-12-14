@@ -93,6 +93,9 @@ class AuthViewModel @Inject constructor(
      */
     private var networkToken: String? = null
 
+    /** The verifier [networkToken] is bound to, carried beside it ([AuthResult.Pending.proof]). */
+    private var networkProof: String? = null
+
     /**
      * The session the identity step is shown for: the one the sign-in that
      * led to it kept, read as it answered. Null when none was held then, or
@@ -187,6 +190,7 @@ class AuthViewModel @Inject constructor(
     fun resetForLogin() {
         identifying = null
         networkToken = null
+        networkProof = null
         networkScheme = null
         _uiState.value = _uiState.value.copy(
             networkPrompt = null,
@@ -357,7 +361,7 @@ class AuthViewModel @Inject constructor(
         viewModelScope.launch {
             _uiState.value = _uiState.value.copy(isLoading = true, busyMethod = null, error = null)
             try {
-                handleAuthResult(authRepository.verifyCode(code, networkToken))
+                handleAuthResult(authRepository.verifyCode(code, networkToken, networkProof))
             } catch (e: Exception) {
                 _uiState.value = _uiState.value.copy(
                     isLoading = false,
@@ -375,7 +379,7 @@ class AuthViewModel @Inject constructor(
             _uiState.value = _uiState.value.copy(isLoading = true, busyMethod = null, error = null)
             try {
                 handleAuthResult(
-                    authRepository.verifyTotp(_uiState.value.email.trim(), code, networkToken)
+                    authRepository.verifyTotp(_uiState.value.email.trim(), code, networkToken, networkProof)
                 )
             } catch (e: Exception) {
                 _uiState.value = _uiState.value.copy(
@@ -394,7 +398,7 @@ class AuthViewModel @Inject constructor(
         viewModelScope.launch {
             _uiState.value = _uiState.value.copy(isLoading = true, busyMethod = null, error = null)
             try {
-                handleAuthResult(authRepository.completeMfa(partial, emailCode, totpCode, networkToken))
+                handleAuthResult(authRepository.completeMfa(partial, emailCode, totpCode, networkToken, networkProof))
             } catch (e: Exception) {
                 _uiState.value = _uiState.value.copy(
                     isLoading = false,
@@ -426,7 +430,8 @@ class AuthViewModel @Inject constructor(
                         clientDataJSON = credential.clientDataJSON,
                         authenticatorData = credential.authenticatorData,
                         signature = credential.signature,
-                        network = networkToken
+                        network = networkToken,
+                        proof = networkProof
                     )
                 )
             } catch (e: Exception) {
@@ -446,7 +451,7 @@ class AuthViewModel @Inject constructor(
             _uiState.value = _uiState.value.copy(isLoading = true, busyMethod = null, error = null)
             try {
                 handleAuthResult(
-                    authRepository.verifyRecoveryCode(_uiState.value.email.trim(), code, networkToken)
+                    authRepository.verifyRecoveryCode(_uiState.value.email.trim(), code, networkToken, networkProof)
                 )
             } catch (e: Exception) {
                 _uiState.value = _uiState.value.copy(
@@ -590,7 +595,7 @@ class AuthViewModel @Inject constructor(
                     )
                     return@launch
                 }
-                handleAuthResult(authRepository.exchangeOAuth(code, verifier, networkToken))
+                handleAuthResult(authRepository.exchangeOAuth(code, verifier, networkToken, networkProof))
             } catch (e: Exception) {
                 _uiState.value = _uiState.value.copy(
                     isLoading = false,
@@ -605,10 +610,12 @@ class AuthViewModel @Inject constructor(
             is AuthResult.Success -> {
                 // The login spent the pending identity it carried.
                 networkToken = null
+                networkProof = null
                 _uiState.value = _uiState.value.copy(authComplete = true, networkHeld = null)
             }
             is AuthResult.NeedsIdentity -> {
                 networkToken = null
+                networkProof = null
                 // Read before the step opens, so a session put in place while
                 // it is open is never taken for the one it is shown for.
                 val occupant = sessionManager.occupant()
@@ -630,6 +637,7 @@ class AuthViewModel @Inject constructor(
                 // Nobody is signed in: the account waits on the login the
                 // email step makes, which carries the token to join it.
                 networkToken = result.token
+                networkProof = result.proof
                 _uiState.value = _uiState.value.copy(
                     isLoading = false,
                     busyMethod = null,

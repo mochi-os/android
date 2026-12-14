@@ -239,6 +239,69 @@ class NetworkSignInTest {
     }
 
     @Test
+    fun `the token is bound to its exchange's verifier, which every login carrying the token carries`() {
+        val exchange = body(returnFrom("""{"pending": true, "network": "mastodon", "token": "pending-token"}"""))
+        val verifier = checkNotNull(exchange.get("verifier")?.asString)
+        assertEquals("the exchange names its code and verifier alone", setOf("code", "verifier"), exchange.keySet())
+        until { model.uiState.value.networkPending != null }
+        model.consumeNetworkPending()
+
+        // Another provider's exchange carries both.
+        server.enqueue(MockResponse().setBody("""{"url": "https://accounts.example/authorize", "nonce": "n2"}"""))
+        model.startOAuth("google", "mochi")
+        take()
+        launched()
+        server.enqueue(MockResponse().setResponseCode(401).setBody("""{"error": "exchange_verifier_mismatch"}"""))
+        runBlocking { session.setOAuthReturn("exchange-2", null) }
+        val other = body(take())
+        assertEquals("pending-token", other.get("network")?.asString)
+        assertEquals("THE POINT: another provider's exchange carries the token's verifier", verifier, other.get("proof")?.asString)
+        assertTrue("and its own", other.get("verifier")?.asString != verifier)
+        until { model.uiState.value.error != null }
+
+        // The emailed code's login carries both.
+        val login = body(verify())
+        assertEquals("pending-token", login.get("network")?.asString)
+        assertEquals("THE POINT: the login carries the token's verifier", verifier, login.get("proof")?.asString)
+        // Spent by the login: the next carries neither.
+        assertFalse("THE POINT: a spent token's verifier is not sent again", body(verify()).has("proof"))
+    }
+
+    @Test
+    fun `the authenticator, a recovery code and a partial login carry the token's verifier`() {
+        val verifier = checkNotNull(body(returnFrom("""{"pending": true, "network": "mastodon", "token": "pending-token"}""")).get("verifier")?.asString)
+        until { model.uiState.value.networkPending != null }
+        model.consumeNetworkPending()
+        model.updateEmail("alice@example.com")
+
+        /** The next login's request, refused so the token stays held. */
+        fun refused(login: () -> Unit): JsonObject {
+            server.enqueue(MockResponse().setResponseCode(401).setBody("""{"error": "invalid_credentials"}"""))
+            login()
+            val sent = body(take())
+            until { model.uiState.value.error != null && !model.uiState.value.isLoading }
+            return sent
+        }
+        val totp = refused { model.updateTotpCode("123456"); model.verifyTotp() }
+        assertEquals("pending-token", totp.get("network")?.asString)
+        assertEquals("THE POINT: the authenticator", verifier, totp.get("proof")?.asString)
+        val recovery = refused { model.updateRecoveryCode("RECOVERY1"); model.verifyRecoveryCode() }
+        assertEquals("pending-token", recovery.get("network")?.asString)
+        assertEquals("THE POINT: a recovery code", verifier, recovery.get("proof")?.asString)
+
+        // A login that asks for another factor keeps the token for the one that completes it.
+        server.enqueue(MockResponse().setBody("""{"mfa": true, "partial": "partial-1", "remaining": ["totp"]}"""))
+        model.updateCode("123456")
+        model.verifyCode()
+        take()
+        until { model.uiState.value.mfaPartial != null }
+        val partial = refused { model.updateMfaTotpCode("654321"); model.completeMfa() }
+        assertEquals("partial-1", partial.get("partial")?.asString)
+        assertEquals("pending-token", partial.get("network")?.asString)
+        assertEquals("THE POINT: a partial login", verifier, partial.get("proof")?.asString)
+    }
+
+    @Test
     fun `a login that leads to the identity step spends the token`() {
         returnFrom("""{"pending": true, "network": "bluesky", "token": "pending-token"}""")
         until { model.uiState.value.networkPending != null }

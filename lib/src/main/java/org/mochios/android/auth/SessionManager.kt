@@ -40,6 +40,7 @@ import org.mochios.android.account.MochiAccount
 import org.mochios.android.push.MochiPushClient
 import org.mochios.android.sync.CalendarsSync
 import org.mochios.android.sync.ContactsSync
+import org.mochios.android.ui.auth.NetworkStore
 import org.mochios.android.ui.components.LastViewedStore
 import org.mochios.android.util.AttachmentOpener
 import org.mochios.android.util.isServerOrigin
@@ -584,10 +585,11 @@ class SessionManager internal constructor(
     }
 
     /**
-     * Sign out: the session, every app token, the binding and any ceremony in
-     * flight go, with the account the session signs in, when that is known
-     * ([owner]), and its synced contacts and calendars; the server address
-     * and its theme stay ([KEPT]). The account bound is not taken for the
+     * Sign out: the session, every app token, the binding, any ceremony in
+     * flight and the server or handle a network sign-in began with
+     * ([NetworkStore]) go, with the account the session signs in, when that
+     * is known ([owner]), and its synced contacts and calendars; the server
+     * address and its theme stay ([KEPT]). The account bound is not taken for the
      * session's: a session whose identity read failed is still held beside
      * the binding of the account before it, which is not the one signing out.
      * [removed] hears each account taken off the phone.
@@ -778,6 +780,10 @@ class SessionManager internal constructor(
         sealed.forget()
         sign(null)
         forgetAccount()
+        // The Mastodon server or Bluesky handle its sign-in began with, which
+        // the sign-in screen would offer whoever signs in next. Kept across a
+        // change of server, which is no sign-out, so not with forgetAccount.
+        NetworkStore.forget(context)
         // Only the accounts signed out: another app's, or the one bound
         // before a session whose identity was never read, stay.
         for (identity in gone) remove(identity)

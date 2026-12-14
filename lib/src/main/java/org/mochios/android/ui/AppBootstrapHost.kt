@@ -25,12 +25,12 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -65,16 +65,10 @@ fun AppBootstrapHost(
     val viewModel: AppBootstrapViewModel = hiltViewModel()
     val stage by viewModel.stage.collectAsState()
 
-    var signingIn by remember { mutableStateOf(false) }
+    val signingIn = rememberSigningIn(stage)
 
     LaunchedEffect(appName, prefetchApps) {
         viewModel.start(appName, prefetchApps)
-    }
-
-    LaunchedEffect(stage) {
-        if (stage !is AuthStage.Bootstrapping) {
-            signingIn = false
-        }
     }
 
     when (val s = stage) {
@@ -86,20 +80,17 @@ fun AppBootstrapHost(
             onDifferent = viewModel::useDifferentServer
         )
 
-        is AuthStage.NeedsLogin, is AuthStage.Bootstrapping -> {
-            if (s is AuthStage.NeedsLogin || signingIn) {
-                AuthNavigation(
-                    onAuthenticated = {
-                        signingIn = true
-                        viewModel.onAuthSuccess()
-                    },
-                    oauthScheme = oauthScheme,
-                    signingIn = signingIn,
-                    failure = (s as? AuthStage.NeedsLogin)?.failure
-                )
-            } else {
-                Loading()
-            }
+        is AuthStage.NeedsLogin, is AuthStage.Bootstrapping -> SignInStage(
+            stage = s,
+            signingIn = signingIn,
+            onAuthSuccess = viewModel::onAuthSuccess,
+        ) { signing, onAuthenticated ->
+            AuthNavigation(
+                onAuthenticated = onAuthenticated,
+                oauthScheme = oauthScheme,
+                signingIn = signing,
+                failure = (s as? AuthStage.NeedsLogin)?.failure
+            )
         }
 
         is AuthStage.NeedsIdentity -> IdentityStage(
@@ -121,6 +112,47 @@ fun AppBootstrapHost(
         ) {
             ready(viewModel::logout)
         }
+    }
+}
+
+/**
+ * Whether a sign-in the flow finished is starting the app up: set as the flow
+ * hands the sign-in on ([SignInStage]), cleared once the stage is anything but
+ * Bootstrapping. Kept across the activity being recreated, which would
+ * otherwise put a loading screen in the flow's place. Read from the first
+ * stage on, so a process started afresh clears what it saved.
+ */
+@Composable
+internal fun rememberSigningIn(stage: AuthStage): MutableState<Boolean> {
+    val signingIn = rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(stage) {
+        if (stage !is AuthStage.Bootstrapping) {
+            signingIn.value = false
+        }
+    }
+    return signingIn
+}
+
+/**
+ * The sign-in stages, NeedsLogin and Bootstrapping: the sign-in [flow], which
+ * stays through the start-up a sign-in it finished begins ([signingIn]), its
+ * button keeping its spinner, so a start-up that fails returns to it; a
+ * loading screen for any other start-up.
+ */
+@Composable
+internal fun SignInStage(
+    stage: AuthStage,
+    signingIn: MutableState<Boolean>,
+    onAuthSuccess: () -> Unit,
+    flow: @Composable (signingIn: Boolean, onAuthenticated: () -> Unit) -> Unit,
+) {
+    if (stage is AuthStage.NeedsLogin || signingIn.value) {
+        flow(signingIn.value) {
+            signingIn.value = true
+            onAuthSuccess()
+        }
+    } else {
+        Loading()
     }
 }
 

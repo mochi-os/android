@@ -10,6 +10,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -22,39 +25,59 @@ import org.mochios.android.util.webUri
  * sign-in and the tapped button keeps its spinner; once it turns false without
  * this leaving the screen, the start-up failed and the spinner stops.
  * [failure] is why the start-up refused the sign-in it was made for: the flow
- * goes back to the email step and says so.
+ * goes back to the email step and says so. [viewModel] is the activity's.
  */
 @Composable
 fun AuthNavigation(
     onAuthenticated: () -> Unit,
     oauthScheme: String? = null,
     signingIn: Boolean = false,
-    failure: MochiError? = null
+    failure: MochiError? = null,
+    viewModel: AuthViewModel = hiltViewModel()
 ) {
     val navController = rememberNavController()
-    val viewModel: AuthViewModel = hiltViewModel()
     val uiState by viewModel.uiState.collectAsState()
     val context = androidx.compose.ui.platform.LocalContext.current
 
     // The AuthViewModel is activity-scoped and survives logout, so it still
-    // holds the previous user's email and BeginResult. Wipe that on (re)entry
-    // so the flow always restarts at the email step.
+    // holds the previous user's email and BeginResult. Wipe that on entry so
+    // the flow always restarts at the email step. Only on entry: an activity
+    // recreated (rotated, its theme changed, its window resized) keeps the
+    // view model and this flag, and with them the step the flow is at, a
+    // pending network sign-in included.
+    var entered by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(Unit) {
-        viewModel.resetForLogin()
+        if (!entered) {
+            entered = true
+            viewModel.resetForLogin()
+        }
     }
 
+    // The spinner a finished sign-in left running stops once the start-up
+    // behind it ends without leaving this screen: signingIn turning false, and
+    // only then. The activity recreated, with signingIn false, leaves the
+    // spinner of a login still in flight.
+    var starting by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(signingIn) {
-        if (!signingIn) {
+        if (signingIn) {
+            starting = true
+        } else if (starting) {
+            starting = false
             viewModel.stopLoading()
         }
     }
 
-    // A sign-in the start-up refused: back to the email step, saying why.
-    // Entering with one, this runs after the reset on entry above. An
-    // identity step, with no email step under it, is left as refuse() clears
-    // needsIdentity (below).
+    // A sign-in the start-up refused: back to the email step, saying why,
+    // once: the activity recreated with the refusal still standing keeps
+    // whatever the flow has done since. Entering with one, this runs after
+    // the reset on entry above. An identity step, with no email step under
+    // it, is left as refuse() clears needsIdentity (below).
+    var refused by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(failure) {
-        if (failure != null) {
+        if (failure == null) {
+            refused = false
+        } else if (!refused) {
+            refused = true
             viewModel.refuse(failure)
             navController.popBackStack("login", inclusive = false)
         }
@@ -102,8 +125,10 @@ fun AuthNavigation(
         onDismiss = viewModel::dismissNetworkPrompt,
     )
 
+    // From the server step only: an activity recreated past it keeps the step
+    // its back stack was at.
     LaunchedEffect(uiState.serverValidated) {
-        if (uiState.serverValidated) {
+        if (uiState.serverValidated && navController.currentDestination?.route == "serverSetup") {
             navController.navigate("login") {
                 popUpTo("serverSetup") { inclusive = true }
             }
@@ -125,8 +150,10 @@ fun AuthNavigation(
     // and back to the email step when the user abandons it.
     LaunchedEffect(uiState.needsIdentity) {
         if (uiState.needsIdentity) {
-            navController.navigate("identity") {
-                popUpTo("login") { inclusive = true }
+            if (navController.currentDestination?.route != "identity") {
+                navController.navigate("identity") {
+                    popUpTo("login") { inclusive = true }
+                }
             }
         } else if (navController.currentDestination?.route == "identity") {
             navController.navigate("login") {

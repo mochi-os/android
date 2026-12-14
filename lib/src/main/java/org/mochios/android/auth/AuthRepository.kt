@@ -29,11 +29,13 @@ sealed class AuthResult {
     /**
      * A sign-in with an account on [network] nobody holds yet: no one is
      * signed in, and the login that follows carries [token] so the identity
-     * joins the user it proves.
+     * joins the user it proves, with [proof], the verifier the token is
+     * bound to, beside it.
      */
     data class Pending(
         val network: String,
-        val token: String
+        val token: String,
+        val proof: String?
     ) : AuthResult() {
         override fun toString() = "Pending(network=$network)"
     }
@@ -98,27 +100,28 @@ class AuthRepository @Inject constructor(
     }
 
     // Each login below carries [network], the token of a pending network
-    // identity (AuthResult.Pending), when the app holds one.
+    // identity (AuthResult.Pending), when the app holds one, and [proof], the
+    // verifier it is bound to.
 
-    suspend fun verifyCode(code: String, network: String? = null): AuthResult {
+    suspend fun verifyCode(code: String, network: String? = null, proof: String? = null): AuthResult {
         val expected = sessionManager.generation
-        val response = authApi.verify(CodeRequest(code, network))
+        val response = authApi.verify(CodeRequest(code, network, proof))
         extractSessionCookie(response, expected)
         val data = response.unwrapRaw()
         return mapVerifyResponse(data)
     }
 
-    suspend fun verifyTotp(email: String, code: String, network: String? = null): AuthResult {
+    suspend fun verifyTotp(email: String, code: String, network: String? = null, proof: String? = null): AuthResult {
         val expected = sessionManager.generation
-        val response = authApi.verifyTotp(TotpRequest(email, code, network))
+        val response = authApi.verifyTotp(TotpRequest(email, code, network, proof))
         extractSessionCookie(response, expected)
         val data = response.unwrapRaw()
         return mapVerifyResponse(data)
     }
 
-    suspend fun completeMfa(partial: String, emailCode: String?, totpCode: String?, network: String? = null): AuthResult {
+    suspend fun completeMfa(partial: String, emailCode: String?, totpCode: String?, network: String? = null, proof: String? = null): AuthResult {
         val expected = sessionManager.generation
-        val response = authApi.completeMfa(MfaRequest(partial, emailCode, totpCode, network))
+        val response = authApi.completeMfa(MfaRequest(partial, emailCode, totpCode, network, proof))
         extractSessionCookie(response, expected)
         val data = response.unwrapRaw()
         return mapVerifyResponse(data)
@@ -147,7 +150,8 @@ class AuthRepository @Inject constructor(
         clientDataJSON: String,
         authenticatorData: String,
         signature: String,
-        network: String? = null
+        network: String? = null,
+        proof: String? = null
     ): AuthResult {
         val expected = sessionManager.generation
         val response = authApi.passkeyFinish(
@@ -161,7 +165,8 @@ class AuthRepository @Inject constructor(
                     authenticatorData = authenticatorData,
                     signature = signature
                 ),
-                network = network
+                network = network,
+                proof = proof
             ),
             Pinned(origin),
         )
@@ -170,9 +175,9 @@ class AuthRepository @Inject constructor(
         return mapVerifyResponse(data)
     }
 
-    suspend fun verifyRecoveryCode(username: String, code: String, network: String? = null): AuthResult {
+    suspend fun verifyRecoveryCode(username: String, code: String, network: String? = null, proof: String? = null): AuthResult {
         val expected = sessionManager.generation
-        val response = authApi.verifyRecoveryCode(RecoveryRequest(username, code, network))
+        val response = authApi.verifyRecoveryCode(RecoveryRequest(username, code, network, proof))
         extractSessionCookie(response, expected)
         val data = response.unwrapRaw()
         return mapVerifyResponse(data)
@@ -425,17 +430,24 @@ class AuthRepository @Inject constructor(
         ).unwrapRaw().linked
     }
 
-    suspend fun exchangeOAuth(code: String, verifier: String, network: String? = null): AuthResult {
+    /**
+     * Complete a sign-in ceremony with its exchange [code] and [verifier]. The
+     * server binds a pending network identity the exchange answers to
+     * [verifier]'s challenge, so its token joins only beside [verifier], which
+     * [AuthResult.Pending.proof] holds.
+     */
+    suspend fun exchangeOAuth(code: String, verifier: String, network: String? = null, proof: String? = null): AuthResult {
         val expected = sessionManager.generation
-        val response = authApi.oauthExchange(OAuthExchangeRequest(code, verifier, network))
+        val response = authApi.oauthExchange(OAuthExchangeRequest(code, verifier, network, proof))
         extractSessionCookie(response, expected)
         val data = response.unwrapRaw()
-        return mapVerifyResponse(data)
+        return mapVerifyResponse(data, verifier)
     }
 
-    private fun mapVerifyResponse(data: VerifyResponse): AuthResult {
+    /** [verifier] is the exchange's, which a pending network identity's token is bound to. */
+    private fun mapVerifyResponse(data: VerifyResponse, verifier: String? = null): AuthResult {
         if (data.pending == true && !data.network.isNullOrBlank() && !data.token.isNullOrBlank()) {
-            return AuthResult.Pending(network = data.network, token = data.token)
+            return AuthResult.Pending(network = data.network, token = data.token, proof = verifier)
         }
         if (data.mfa == true && data.partial != null && data.remaining != null) {
             return AuthResult.NeedsMfa(
