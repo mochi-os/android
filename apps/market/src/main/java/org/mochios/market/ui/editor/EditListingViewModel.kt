@@ -67,6 +67,12 @@ val AUCTION_DURATIONS: List<Int> = listOf(1, 3, 5, 7, 10, 14)
  */
 data class EditUiState(
     val isLoading: Boolean = true,
+    /**
+     * The listing was read, or this is a new one: until then the form holds
+     * defaults, not the draft, and nothing is saved, uploaded or published,
+     * since every field a save sends would overwrite the draft's.
+     */
+    val loaded: Boolean = false,
     val isNew: Boolean = true,
     val listingId: String = "",
     val title: String = "",
@@ -191,11 +197,20 @@ class EditListingViewModel @Inject constructor(
 
     // -------------------------------- Loading
 
+    /** Read the listing again after a load that failed. */
+    fun retry() {
+        if (!_state.value.loaded && !_state.value.isLoading) loadInitial()
+    }
+
     private fun loadInitial() {
         viewModelScope.launch {
             _state.value = _state.value.copy(isLoading = true, error = null)
             try {
-                val categories = repository.listCategories()
+                // The listing first: it alone decides whether the editor
+                // opens. The rest is best-effort, as a failure of any of it
+                // must not leave the draft's form unloaded.
+                val detail = if (isNew) null else repository.getListing(initialId)
+                val categories = catching { repository.listCategories() }.getOrElse { emptyList() }
                 val stripe = catching { repository.stripeStatus() }.getOrNull()
                 // The server's per-currency minimums gate publishing; the
                 // compiled-in table is only the fallback while they are unknown.
@@ -203,9 +218,10 @@ class EditListingViewModel @Inject constructor(
                 // Shipping options name regions by code; without the server's
                 // list the editor offers the platform's countries.
                 val regions = catching { repository.shippingRegions() }.getOrNull()
-                if (isNew) {
+                if (detail == null) {
                     _state.value = _state.value.copy(
                         isLoading = false,
+                        loaded = true,
                         isNew = true,
                         listingId = "",
                         categories = categories,
@@ -214,7 +230,6 @@ class EditListingViewModel @Inject constructor(
                         regions = regions,
                     )
                 } else {
-                    val detail = repository.getListing(initialId)
                     // listing.photo is only the cover; the editor manages the
                     // whole set, so fetch it as the detail view does. Failing
                     // to load photos must not block editing the listing, so
@@ -232,7 +247,7 @@ class EditListingViewModel @Inject constructor(
                         categories,
                         stripe?.chargesEnabled,
                         photos,
-                    ).copy(fees = fees, regions = regions)
+                    ).copy(loaded = true, fees = fees, regions = regions)
                     // A relisted auction's settings, held since the relist,
                     // fill the form once.
                     val relisted = repository.takeRelisted(initialId)
@@ -422,7 +437,7 @@ class EditListingViewModel @Inject constructor(
     /** The save itself, run with [saveMutex] held; true when it was saved. */
     private suspend fun saveHeld(): Boolean {
         val current = _state.value
-        if (current.isLoading || current.title.isBlank()) return false
+        if (current.isLoading || !current.loaded || current.title.isBlank()) return false
         _state.value = _state.value.copy(saveStatus = SaveStatus.SAVING)
         val fields = buildFields(current)
         return try {
@@ -555,7 +570,7 @@ class EditListingViewModel @Inject constructor(
     // -------------------------------- Photos
 
     fun uploadPhoto(uris: List<Uri>) {
-        if (uris.isEmpty()) return
+        if (uris.isEmpty() || !_state.value.loaded) return
         // Make sure we have a listing row to attach photos to. The first save
         // refuses to create one without a title, so tell the seller instead of
         // silently dropping the photos.
@@ -623,7 +638,7 @@ class EditListingViewModel @Inject constructor(
     // -------------------------------- Assets
 
     fun uploadAsset(uris: List<Uri>) {
-        if (uris.isEmpty()) return
+        if (uris.isEmpty() || !_state.value.loaded) return
         // Same first-save handling as uploadPhoto: no listing row without a title.
         viewModelScope.launch {
             if (_state.value.listingId.isEmpty()) {
@@ -688,7 +703,7 @@ class EditListingViewModel @Inject constructor(
     }
 
     fun addExternalAsset(filename: String, mime: String, reference: String) {
-        if (filename.isBlank() || reference.isBlank()) return
+        if (filename.isBlank() || reference.isBlank() || !_state.value.loaded) return
         viewModelScope.launch {
             if (_state.value.listingId.isEmpty()) {
                 // Same reason as publish: save() does not wait for the create.
@@ -712,6 +727,8 @@ class EditListingViewModel @Inject constructor(
     // -------------------------------- Shipping zones
 
     fun saveZones(zones: List<ShippingOption>) {
+        // An unloaded listing's zones are not the draft's to replace.
+        if (!_state.value.loaded) return
         _state.value = _state.value.copy(zones = zones)
         viewModelScope.launch {
             try {

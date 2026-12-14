@@ -324,4 +324,5 @@
         <item quantity="other">Nayrïr %1$s comentarionaka uñacht\'ayasa.</item>
     </plurals>
     <string name="wikis_settings_source_deleted">Qalltawi wikixa chhaqtayatawa.</string>
+    <string name="wikis_editor_changed">Aka laphix yaqha chiqan mayjt\'ayatawa.</string>
 </resources>

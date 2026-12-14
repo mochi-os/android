@@ -737,4 +737,9 @@
     <string name="market_audit_report_warn">Selger advart</string>
     <string name="market_chargeback_reason_noncompliant">Ikke i samsvar med reglene</string>
     <string name="market_dispute_reason_unknown">Annen årsak</string>
+    <string name="market_checkout_order_placed">Bestilling lagt inn</string>
+    <string name="market_checkout_subscription_started">Abonnement startet</string>
+    <string name="market_checkout_unpaid">Betaling ikke fullført</string>
+    <string name="market_checkout_check_failed">Kunne ikke sjekke betalingen</string>
+    <string name="market_checkout_payment_processing">Betaling behandles</string>
 </resources>

@@ -2490,7 +2490,7 @@ private fun carried(
             else -> CalendarsMapping.placed(landed, zoneOf(CalendarsMapping.zone(starts, user)))
         }
         val clock = if (landed != null && !whole) landed else moving.clock(at, named)
-        val identifier = identifier(head, occurrence, user, clock)
+        val identifier = identifier(head, occurrence, user, clock, named)
         if (!keep(named, identifier)) continue
         // Two overrides a move takes from different occurrences onto one
         // cannot both stand, and keeping one would lose the other's changes:
@@ -2538,17 +2538,28 @@ private fun carried(
  * A `RECURRENCE-ID` naming the occurrence at [occurrence], in the form the
  * [head]'s own `DTSTART` uses so the two describe the same instant: at the
  * reading [clock] on the head's clock where given, which may be one the
- * clocks skip, as the occurrence's own start is written.
+ * clocks skip, as the occurrence's own start is written. It keeps the
+ * parameters of [named], the one it replaces, other than the form's own
+ * (`TZID`, `VALUE`): `RANGE=THISANDFUTURE` among them, without which an
+ * override governing every later occurrence would govern its own alone.
  */
-private fun identifier(head: EventComponent, occurrence: Long, user: String, clock: LocalDateTime? = null): EventProperty {
+private fun identifier(
+    head: EventComponent,
+    occurrence: Long,
+    user: String,
+    clock: LocalDateTime? = null,
+    named: EventProperty? = null,
+): EventProperty {
     val starts = head.property("DTSTART")
-    if (clock != null && starts != null && !CalendarsMapping.date(starts) && !starts.value.trim().endsWith("Z")) {
-        val zone = CalendarsMapping.zone(starts, user)
-        if (!Zones.same(zone, CalendarsMapping.UTC)) {
-            return CalendarsMapping.stamp("RECURRENCE-ID", clock, zone, CalendarsMapping.floating(starts))
-        }
+    val written = if (clock != null && starts != null && !CalendarsMapping.date(starts) && !starts.value.trim().endsWith("Z") &&
+        !Zones.same(CalendarsMapping.zone(starts, user), CalendarsMapping.UTC)
+    ) {
+        CalendarsMapping.stamp("RECURRENCE-ID", clock, CalendarsMapping.zone(starts, user), CalendarsMapping.floating(starts))
+    } else {
+        CalendarsMapping.like("RECURRENCE-ID", occurrence * 1000, starts, user)
     }
-    return CalendarsMapping.like("RECURRENCE-ID", occurrence * 1000, starts, user)
+    val kept = named?.params.orEmpty().filterKeys { key -> !key.equals("TZID", ignoreCase = true) && !key.equals("VALUE", ignoreCase = true) }
+    return if (kept.isEmpty()) written else written.copy(params = written.params + kept)
 }
 
 /**

@@ -86,6 +86,16 @@ class HistoryTest {
     /** How many revisions and changes the server holds. */
     @Volatile private var held = 60
 
+    /**
+     * Rows written after the list was opened, which the total counts but the
+     * pages a cursor reads past never hold.
+     */
+    @Volatile private var written = 0
+
+    /** How many pages of history and of changes were answered. */
+    private val histories = AtomicInteger(0)
+    private val changes = AtomicInteger(0)
+
     @Before
     fun begin() {
         AppContext.set(context)
@@ -95,12 +105,12 @@ class HistoryTest {
                 val url = request.requestUrl!!
                 return when (val path = url.encodedPath) {
                     "/wikis/w1/-/info" -> ok("""{"wiki": {"id": "w1", "fingerprint": "wfp", "name": "Wiki"}, "permissions": {"view": true, "edit": true}}""")
-                    "/wikis/w1/-/pages/home/history" -> page(url.queryParameter("offset")) { index ->
+                    "/wikis/w1/-/pages/home/history" -> page(url.queryParameter("cursor")) { index ->
                         """{"id": "r$index", "version": ${held - index}, "title": "Home", "author": "a", "name": "Ann"}"""
-                    }?.let { rows -> ok("""{"revisions": $rows, "total": $held}""") } ?: failure()
-                    "/wikis/w1/-/changes" -> page(url.queryParameter("offset")) { index ->
+                    }?.let { (rows, next) -> histories.incrementAndGet(); ok("""{"revisions": $rows, "total": ${held + written}, "next": $next}""") } ?: failure()
+                    "/wikis/w1/-/changes" -> page(url.queryParameter("cursor")) { index ->
                         """{"id": "c$index", "slug": "home", "version": ${held - index}, "title": "Home", "author": "a", "name": "Ann"}"""
-                    }?.let { rows -> ok("""{"changes": $rows, "total": $held}""") } ?: failure()
+                    }?.let { (rows, next) -> changes.incrementAndGet(); ok("""{"changes": $rows, "total": ${held + written}, "next": $next}""") } ?: failure()
                     "/wikis/w1/-/pages/home/revert" -> revert()
                     else -> {
                         val asked = path.removePrefix("/wikis/w1/-/pages/home/history/")
@@ -136,11 +146,16 @@ class HistoryTest {
 
     private fun failure() = MockResponse().setResponseCode(429).setBody("""{"error": "Too many requests"}""")
 
-    /** The fifty rows a page starting at [offset] holds, or null when the page is to fail. */
-    private fun page(offset: String?, row: (Int) -> String): String? {
-        val start = offset?.toIntOrNull() ?: 0
+    /**
+     * The fifty rows a page starting at [cursor] holds and the cursor of the
+     * page after it (JSON null at the end), or null when the page is to fail.
+     */
+    private fun page(cursor: String?, row: (Int) -> String): Pair<String, String>? {
+        val start = cursor?.toIntOrNull() ?: 0
         if (start > 0 && failing.getAndUpdate { left -> if (left > 0) left - 1 else 0 } > 0) return null
-        return (start until minOf(start + 50, held)).joinToString(",", "[", "]") { index -> row(index) }
+        val end = minOf(start + 50, held)
+        val next = if (end < held) "\"$end\"" else "null"
+        return (start until end).joinToString(",", "[", "]") { index -> row(index) } to next
     }
 
     private fun until(done: () -> Boolean) {
@@ -177,6 +192,40 @@ class HistoryTest {
         assertEquals("Too many requests", (model.uiState.value.load as LoadState.Failed).error.userMessage())
         model.loadMore()
         until { model.uiState.value.load == LoadState.Idle && model.uiState.value.changes.size == 60 }
+    }
+
+    /** Waits a while for requests the model should not make. */
+    private fun settle() {
+        repeat(10) {
+            shadowOf(Looper.getMainLooper()).idleFor(50, TimeUnit.MILLISECONDS)
+            Thread.sleep(10)
+        }
+    }
+
+    @Test
+    fun `changes written while the list is open end it where the server says`() {
+        written = 1
+        val model = ChangesViewModel(SavedStateHandle(mapOf("wikiId" to "w1")), repository, session)
+        until { !model.uiState.value.isLoading }
+        model.loadMore()
+        until { model.uiState.value.load == LoadState.Idle && model.uiState.value.changes.size == 60 }
+        assertFalse("THE POINT: the list ends at the server's last page, short of its total", model.uiState.value.hasMore)
+        model.loadMore()
+        settle()
+        assertEquals("no page is asked for past the last", 2, changes.get())
+    }
+
+    @Test
+    fun `revisions saved while the history is open end it where the server says`() {
+        written = 1
+        val model = PageHistoryViewModel(handle(), repository, session)
+        until { !model.uiState.value.isLoading }
+        model.loadMore()
+        until { model.uiState.value.load == LoadState.Idle && model.uiState.value.revisions.size == 60 }
+        assertFalse("THE POINT: the history ends at the server's last page, short of its total", model.uiState.value.hasMore)
+        model.loadMore()
+        settle()
+        assertEquals("no page is asked for past the last", 2, histories.get())
     }
 
     private val wiki = WikiContextValue("w1", WikiInfo(id = "w1"), WikiPermissions(view = true), "https://server")

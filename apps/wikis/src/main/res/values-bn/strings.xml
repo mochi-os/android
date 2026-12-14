@@ -322,4 +322,5 @@
         <item quantity="other">প্রথম %1$s মন্তব্য দেখানো হচ্ছে।</item>
     </plurals>
     <string name="wikis_settings_source_deleted">উৎস wiki মুছে ফেলা হয়েছে।</string>
+    <string name="wikis_editor_changed">এই পৃষ্ঠাটি অন্য কোথাও পরিবর্তিত হয়েছে।</string>
 </resources>

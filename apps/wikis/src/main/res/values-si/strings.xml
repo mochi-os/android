@@ -325,4 +325,5 @@
         <item quantity="other">පළමු %1$s අදහස් පෙන්වයි.</item>
     </plurals>
     <string name="wikis_settings_source_deleted">මූලාශ්‍ර විකිය මකා ඇත.</string>
+    <string name="wikis_editor_changed">මෙම පිටුව වෙනත් තැනක වෙනස් කර ඇත.</string>
 </resources>

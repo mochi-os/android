@@ -197,4 +197,6 @@
     </plurals>
     <string name="chat_message_gap">Unele mesaje nu au putut fi primite</string>
     <string name="chat_message_gap_named">Unele mesaje de la %1$s nu au putut fi primite</string>
+    <string name="chat_message_unknown">Trimis de pe un dispozitiv necunoscut sau șters</string>
+    <string name="chat_message_forwarded">Autenticitatea acestui mesaj nu poate fi confirmată</string>
 </resources>

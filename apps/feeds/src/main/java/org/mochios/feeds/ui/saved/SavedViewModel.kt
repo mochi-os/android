@@ -44,11 +44,11 @@ class SavedViewModel @Inject constructor(
         }
     }
 
-    /** Remove one saved post (the bookmark toggle on its card). */
-    fun remove(postId: String) {
+    /** Remove one saved post, of its feed (the bookmark toggle on its card). */
+    fun remove(item: SavedItem) {
         viewModelScope.launch {
             try {
-                savedRepository.remove(postId)
+                savedRepository.remove(item.key.feed, item.key.post)
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Exception) {

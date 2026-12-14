@@ -325,4 +325,5 @@
         <item quantity="other">Näytetään ensimmäiset %1$s kommenttia.</item>
     </plurals>
     <string name="wikis_settings_source_deleted">Lähdewiki on poistettu.</string>
+    <string name="wikis_editor_changed">Tätä sivua muutettiin muualla.</string>
 </resources>

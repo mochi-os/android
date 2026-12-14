@@ -193,4 +193,6 @@
     </plurals>
     <string name="chat_message_gap">Eminye imiyalezo ayikwazanga ukufunyanwa</string>
     <string name="chat_message_gap_named">Eminye imiyalezo evela ku-%1$s ayikwazanga ukufunyanwa</string>
+    <string name="chat_message_unknown">Ithunyelwe kwisixhobo esingaziwayo okanye esicinyiweyo</string>
+    <string name="chat_message_forwarded">Ubunyani balo myalezo abunakuqinisekiswa</string>
 </resources>

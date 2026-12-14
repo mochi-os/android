@@ -744,4 +744,9 @@
     <string name="market_audit_report_warn">Prodejce varován</string>
     <string name="market_chargeback_reason_noncompliant">Nesplňuje pravidla</string>
     <string name="market_dispute_reason_unknown">Jiný důvod</string>
+    <string name="market_checkout_order_placed">Objednávka zadána</string>
+    <string name="market_checkout_subscription_started">Předplatné zahájeno</string>
+    <string name="market_checkout_unpaid">Platba nebyla dokončena</string>
+    <string name="market_checkout_check_failed">Nepodařilo se ověřit platbu</string>
+    <string name="market_checkout_payment_processing">Platba se zpracovává</string>
 </resources>

@@ -193,4 +193,6 @@
     </plurals>
     <string name="chat_message_gap">Noen meldinger kunne ikke mottas</string>
     <string name="chat_message_gap_named">Noen meldinger fra %1$s kunne ikke mottas</string>
+    <string name="chat_message_unknown">Sendt fra en ukjent eller slettet enhet</string>
+    <string name="chat_message_forwarded">Ektheten til denne meldingen kan ikke bekreftes</string>
 </resources>

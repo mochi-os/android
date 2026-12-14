@@ -31,6 +31,8 @@ import org.mochios.settings.R
 import org.mochios.settings.api.AccountApi
 import org.mochios.settings.api.DomainsApi
 import org.mochios.settings.ui.login.SettingsStepUpClient
+import org.mochios.settings.ui.login.prove
+import org.mochios.settings.ui.login.proving
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
@@ -74,7 +76,7 @@ class DomainsScreenTest {
     fun begin() {
         AppContext.set(context)
         server = MockWebServer()
-        server.dispatcher = object : Dispatcher() {
+        server.dispatcher = proving(object : Dispatcher() {
             override fun dispatch(request: RecordedRequest): MockResponse =
                 when (request.path.orEmpty().substringBefore("?").removePrefix("/")) {
                     "settings/-/domains/data" -> {
@@ -90,7 +92,7 @@ class DomainsScreenTest {
                     }
                     else -> MockResponse().setResponseCode(404)
                 }
-        }
+        })
         server.start()
     }
 
@@ -117,11 +119,13 @@ class DomainsScreenTest {
      */
     @Test
     fun `a refused change is said over the list, and the card it was made in stays open`() {
-        open()
+        val model = open()
         rule.onNodeWithContentDescription(context.getString(MochiR.string.common_back)).assertExists()
         rule.onNodeWithContentDescription(context.getString(MochiR.string.common_expand)).performClick()
         until { shown(context.getString(R.string.route_section)) }
         rule.onNode(isToggleable()).performClick()
+        until { shown(context.getString(MochiR.string.stepup_title)) }
+        model.stepUp.prove("proof")
         until { shown("Certificates are off on this server") }
         rule.onNodeWithText(context.getString(R.string.route_section)).assertExists()
     }
@@ -134,6 +138,7 @@ class DomainsScreenTest {
         until { shown(context.getString(R.string.route_section)) }
         val before = lists.get()
         model.createDomain("b.example")
+        model.stepUp.prove("proof")
         until { lists.get() > before }
         until { model.uiState.value.loadingDetails.isEmpty() }
         rule.onNodeWithText(context.getString(R.string.route_section)).assertExists()

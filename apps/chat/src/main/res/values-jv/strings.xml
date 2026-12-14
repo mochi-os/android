@@ -188,4 +188,6 @@
     </plurals>
     <string name="chat_message_gap">Sawetara pesen ora bisa ditampa</string>
     <string name="chat_message_gap_named">Sawetara pesen saka %1$s ora bisa ditampa</string>
+    <string name="chat_message_unknown">Dikirim saka piranti sing ora dingerteni utawa wis dibusak</string>
+    <string name="chat_message_forwarded">Keasliané pesen iki ora bisa dipesthèkaké</string>
 </resources>

@@ -739,4 +739,9 @@
     <string name="market_audit_report_warn">বিক্রেতাকে সতর্ক করা হয়েছে</string>
     <string name="market_chargeback_reason_noncompliant">নিয়ম-অসম্মত</string>
     <string name="market_dispute_reason_unknown">অন্য কারণ</string>
+    <string name="market_checkout_order_placed">অর্ডার দেওয়া হয়েছে</string>
+    <string name="market_checkout_subscription_started">সাবস্ক্রিপশন শুরু হয়েছে</string>
+    <string name="market_checkout_unpaid">পেমেন্ট সম্পন্ন হয়নি</string>
+    <string name="market_checkout_check_failed">পেমেন্ট যাচাই করতে ব্যর্থ</string>
+    <string name="market_checkout_payment_processing">পেমেন্ট প্রক্রিয়াধীন</string>
 </resources>

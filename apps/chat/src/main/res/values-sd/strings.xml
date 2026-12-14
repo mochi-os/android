@@ -193,4 +193,6 @@
     </plurals>
     <string name="chat_message_gap">ڪجهه پيغام وصول نه ٿي سگهيا</string>
     <string name="chat_message_gap_named">%1$s جا ڪجهه پيغام وصول نه ٿي سگهيا</string>
+    <string name="chat_message_unknown">اڻڄاتل يا ختم ٿيل ڊوائيس تان موڪليل</string>
+    <string name="chat_message_forwarded">هن پيغام جي اصليت جي تصديق نٿي ٿي سگهي</string>
 </resources>

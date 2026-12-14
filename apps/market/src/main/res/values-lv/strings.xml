@@ -744,4 +744,9 @@
     <string name="market_audit_report_warn">Pārdevējs brīdināts</string>
     <string name="market_chargeback_reason_noncompliant">Neatbilst noteikumiem</string>
     <string name="market_dispute_reason_unknown">Cits iemesls</string>
+    <string name="market_checkout_order_placed">Pasūtījums veikts</string>
+    <string name="market_checkout_subscription_started">Abonements sākts</string>
+    <string name="market_checkout_unpaid">Maksājums nav pabeigts</string>
+    <string name="market_checkout_check_failed">Neizdevās pārbaudīt maksājumu</string>
+    <string name="market_checkout_payment_processing">Maksājums tiek apstrādāts</string>
 </resources>

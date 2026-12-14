@@ -322,4 +322,5 @@
         <item quantity="other">처음 %1$s 개의 댓글을 표시하고 있습니다.</item>
     </plurals>
     <string name="wikis_settings_source_deleted">원본 위키가 삭제되었어요.</string>
+    <string name="wikis_editor_changed">이 페이지가 다른 곳에서 변경되었습니다.</string>
 </resources>

@@ -188,4 +188,6 @@
     </plurals>
     <string name="chat_message_gap">部分訊息無法接收</string>
     <string name="chat_message_gap_named">來自 %1$s 的部分訊息無法接收</string>
+    <string name="chat_message_unknown">發自不明或已刪除的裝置</string>
+    <string name="chat_message_forwarded">無法確認此訊息的真實性</string>
 </resources>

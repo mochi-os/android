@@ -739,4 +739,9 @@
     <string name="market_audit_report_warn">Seljar åtvara</string>
     <string name="market_chargeback_reason_noncompliant">Ikkje i samsvar med reglane</string>
     <string name="market_dispute_reason_unknown">Anna årsak</string>
+    <string name="market_checkout_order_placed">Bestilling lagd inn</string>
+    <string name="market_checkout_subscription_started">Abonnement starta</string>
+    <string name="market_checkout_unpaid">Betaling ikkje fullført</string>
+    <string name="market_checkout_check_failed">Klarte ikkje sjekka betalinga</string>
+    <string name="market_checkout_payment_processing">Betaling vert behandla</string>
 </resources>

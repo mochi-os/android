@@ -85,6 +85,7 @@ fun GeneralTab(
             confirmLabel = stringResource(R.string.forums_settings_delete),
             onConfirm = { viewModel.delete() }
         )
+        StepUpHost(viewModel.stepUp)
     }
 }
 

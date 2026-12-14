@@ -208,4 +208,6 @@
     </plurals>
     <string name="chat_message_gap">تعذّر استلام بعض الرسائل</string>
     <string name="chat_message_gap_named">تعذّر استلام بعض الرسائل من %1$s</string>
+    <string name="chat_message_unknown">أُرسلت من جهاز غير معروف أو محذوف</string>
+    <string name="chat_message_forwarded">لا يمكن التحقق من صحة هذه الرسالة</string>
 </resources>

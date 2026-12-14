@@ -107,7 +107,7 @@ class PastDueAndWithdrawTest {
 
     @Test
     fun `a past-due subscription opens Stripe's portal, returning to the app`() {
-        val model = MySubscriptionsViewModel(repository())
+        val model = MySubscriptionsViewModel(SavedStateHandle(), repository())
         until { !model.uiState.value.isLoading }
         val opened = CopyOnWriteArrayList<MySubscriptionsEvent>()
         // Subscribed at once: the events are not replayed to a late collector.

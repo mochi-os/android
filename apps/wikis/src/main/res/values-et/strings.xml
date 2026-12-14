@@ -325,4 +325,5 @@
         <item quantity="other">Kuvatakse esimesed %1$s kommentaari.</item>
     </plurals>
     <string name="wikis_settings_source_deleted">Lähteviki on kustutatud.</string>
+    <string name="wikis_editor_changed">Seda lehte muudeti mujal.</string>
 </resources>

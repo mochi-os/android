@@ -5,6 +5,7 @@
 
 package org.mochios.market.ui.buying
 
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -39,6 +40,7 @@ private const val PAGE_SIZE = 20
 
 @HiltViewModel
 class MyPurchasesViewModel @Inject constructor(
+    savedStateHandle: SavedStateHandle,
     private val repository: MarketRepository,
 ) : ViewModel() {
 
@@ -48,8 +50,12 @@ class MyPurchasesViewModel @Inject constructor(
     /** The read under way, which a reload replaces. */
     private var job: Job? = null
 
+    /** The Stripe Checkout return the purchases were opened with: a paid order reads them again. */
+    val checkout = CheckoutReturn(savedStateHandle, repository, viewModelScope) { load() }
+
     init {
         load()
+        checkout.start()
     }
 
     fun load() {

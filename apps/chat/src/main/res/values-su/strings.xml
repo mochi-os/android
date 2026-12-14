@@ -189,4 +189,6 @@
     </plurals>
     <string name="chat_message_gap">Sababaraha pesen teu tiasa ditampi</string>
     <string name="chat_message_gap_named">Sababaraha pesen ti %1$s teu tiasa ditampi</string>
+    <string name="chat_message_unknown">Dikirim ti alat anu teu dipikawanoh atawa geus dihapus</string>
+    <string name="chat_message_forwarded">Kaaslian pesen ieu teu bisa dipastikeun</string>
 </resources>

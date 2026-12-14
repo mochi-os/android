@@ -368,6 +368,132 @@ class EditorFlowTest {
         assertEquals("Late", model.uiState.value.title)
     }
 
+    /**
+     * A daily series from the 2nd at 11:00 London whose occurrences from the
+     * 5th on an override for this and future occurrences moved to 12:00 and
+     * renamed Later.
+     */
+    private fun ranged() = ok(
+        """{"event": {"id": "e1", "calendar": "c1", "etag": "a", "recurring": true, "components": [
+            {"name": "VEVENT", "properties": [
+                {"name": "UID", "params": {}, "value": "uid-1"},
+                {"name": "SUMMARY", "params": {}, "value": "Stand-up"},
+                {"name": "DTSTART", "params": {"TZID": ["Europe/London"]}, "value": "20261002T110000"},
+                {"name": "DTEND", "params": {"TZID": ["Europe/London"]}, "value": "20261002T120000"},
+                {"name": "RRULE", "params": {}, "value": "FREQ=DAILY"}
+            ], "components": []},
+            {"name": "VEVENT", "properties": [
+                {"name": "UID", "params": {}, "value": "uid-1"},
+                {"name": "SUMMARY", "params": {}, "value": "Later"},
+                {"name": "RECURRENCE-ID", "params": {"TZID": ["Europe/London"], "RANGE": ["THISANDFUTURE"]}, "value": "20261005T110000"},
+                {"name": "DTSTART", "params": {"TZID": ["Europe/London"]}, "value": "20261005T120000"},
+                {"name": "DTEND", "params": {"TZID": ["Europe/London"]}, "value": "20261005T130000"}
+            ], "components": []}
+        ]}}""",
+    )
+
+    /**
+     * An occurrence an override for this and future occurrences governs opens
+     * from that override, at the place the listing gives it, and "This event"
+     * writes an override of its own from the override's details, at that
+     * place, not the master's (#167).
+     */
+    @Test
+    fun `a governed occurrence opens from its override, and this event writes from it`() {
+        respond("-/events/get", ranged())
+        respond("-/events/update", ranged())
+        val model = show(
+            "event" to "e1",
+            "occurrence" to utc("2026-10-08T10:00:00Z").toString(),
+            "override" to utc("2026-10-05T10:00:00Z").toString(),
+            "listed" to utc("2026-10-08T11:00:00Z").toString(),
+        )
+        waitFor("Later")
+        assertEquals("THE POINT: at the override's time", utc("2026-10-08T11:00:00Z"), model.uiState.value.start)
+        assertEquals("for the override's length", utc("2026-10-08T12:00:00Z"), model.uiState.value.finish)
+        title().performTextReplacement("Later, again")
+        model.save()
+        rule.waitUntil(5_000) { model.uiState.value.prompt != null }
+        model.scope(org.mochios.calendars.ui.editor.Scope.ONE)
+        answered { asked.contains("-/events/update") && !model.uiState.value.isSaving }
+        val body = bodies["-/events/update"]!!
+        assertTrue(body, body.contains("Later, again"))
+        assertTrue("its own override names the 8th", body.contains("20261008T110000"))
+        assertTrue("THE POINT: and starts where the governing override put it", body.contains("20261008T120000"))
+    }
+
+    /**
+     * A move of the whole series carries an override for this and future
+     * occurrences as one still: its new `RECURRENCE-ID` keeps `RANGE`, so the
+     * occurrences after it stay governed (#166).
+     */
+    @Test
+    fun `a series move keeps an override's range`() {
+        respond("-/events/get", ranged())
+        respond("-/events/update", ranged())
+        val model = show("event" to "e1", "occurrence" to utc("2026-10-02T10:00:00Z").toString())
+        waitFor("Stand-up")
+        model.start(java.time.LocalDateTime.of(2026, 10, 3, 11, 0))
+        model.save()
+        rule.waitUntil(5_000) { model.uiState.value.prompt != null }
+        model.scope(org.mochios.calendars.ui.editor.Scope.ALL)
+        answered { asked.contains("-/events/update") && !model.uiState.value.isSaving }
+        val body = com.google.gson.JsonParser.parseString(bodies["-/events/update"]!!).asJsonObject
+        val named = body.getAsJsonArray("components")
+            .map { it.asJsonObject.getAsJsonArray("properties").map { property -> property.asJsonObject } }
+            .flatten()
+            .first { it.get("name").asString == "RECURRENCE-ID" }
+        assertEquals("the override moved with the series", "20261006T110000", named.get("value").asString)
+        assertEquals(
+            "THE POINT: it still governs the occurrences after it",
+            "THISANDFUTURE",
+            named.getAsJsonObject("params").getAsJsonArray("RANGE")?.get(0)?.asString,
+        )
+    }
+
+    /**
+     * Opened on a moved override, a save of the whole series moves it onto
+     * the override's own day and time; a second save of the whole series
+     * moves it no further (#168).
+     */
+    @Test
+    fun `all events saved twice from a moved override leaves the series where the first save put it`() {
+        respond("-/events/get", late())
+        respond(
+            "-/events/update",
+            daily6("b"),
+            daily6("c"),
+        )
+        val model = show("event" to "e1", "occurrence" to "1791194400")
+        waitFor("Late")
+        title().performTextReplacement("Late, again")
+        model.save()
+        rule.waitUntil(5_000) { model.uiState.value.prompt != null }
+        model.scope(org.mochios.calendars.ui.editor.Scope.ALL)
+        answered { asked.contains("-/events/update") && !model.uiState.value.isSaving }
+        val first = sent(bodies["-/events/update"]!!, "DTSTART")[0]
+        assertEquals("the series goes to the override's day and time", "20261003T150000", first)
+        model.location("Room 2")
+        model.save()
+        rule.waitUntil(5_000) { model.uiState.value.prompt != null }
+        model.scope(org.mochios.calendars.ui.editor.Scope.ALL)
+        answered { asked.count { it == "-/events/update" } == 2 && !model.uiState.value.isSaving }
+        assertEquals("THE POINT: a second save of the series moves it no further", first, sent(bodies["-/events/update"]!!, "DTSTART")[0])
+    }
+
+    /** The daily series [late] moved for all events onto its override's day and time: from the 3rd at 15:00. */
+    private fun daily6(etag: String) = ok(
+        """{"event": {"id": "e1", "calendar": "c1", "etag": "$etag", "recurring": true, "components": [
+            {"name": "VEVENT", "properties": [
+                {"name": "UID", "params": {}, "value": "uid-1"},
+                {"name": "SUMMARY", "params": {}, "value": "Late, again"},
+                {"name": "DTSTART", "params": {"TZID": ["Europe/London"]}, "value": "20261003T150000"},
+                {"name": "DTEND", "params": {"TZID": ["Europe/London"]}, "value": "20261003T160000"},
+                {"name": "RRULE", "params": {}, "value": "FREQ=DAILY"}
+            ], "components": []}
+        ]}}""",
+    )
+
     @Test
     fun `after a refused save undone by hand, leaving goes at once`() {
         respond("-/events/get", event("a", "Stand-up"))

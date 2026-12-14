@@ -192,4 +192,6 @@
     </plurals>
     <string name="chat_message_gap">አንዳንድ መልዕክቶች ሊደርሱ አልቻሉም</string>
     <string name="chat_message_gap_named">ከ%1$s የተላኩ አንዳንድ መልዕክቶች ሊደርሱ አልቻሉም</string>
+    <string name="chat_message_unknown">ካልታወቀ ወይም ከተሰረዘ መሣሪያ የተላከ</string>
+    <string name="chat_message_forwarded">የዚህ መልእክት ትክክለኛነት ሊረጋገጥ አይችልም</string>
 </resources>

@@ -6,6 +6,7 @@
 package org.mochios.market.ui.buying
 
 import android.os.Looper
+import androidx.lifecycle.SavedStateHandle
 import okhttp3.mockwebserver.Dispatcher
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
@@ -94,7 +95,7 @@ class PurchasesPagingTest {
             .addConverterFactory(GsonConverterFactory.create())
             .build()
             .create(MarketApi::class.java)
-        return MyPurchasesViewModel(MarketRepository(api, FileStore(context)))
+        return MyPurchasesViewModel(SavedStateHandle(), MarketRepository(api, FileStore(context)))
     }
 
     @Test

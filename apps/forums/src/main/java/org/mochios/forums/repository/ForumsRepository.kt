@@ -18,6 +18,7 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import okhttp3.MediaType.Companion.toMediaTypeOrNull
 import okhttp3.RequestBody.Companion.toRequestBody
+import org.mochios.android.api.Pinned
 import org.mochios.android.api.unwrap
 import org.mochios.android.api.unwrapEmpty
 import org.mochios.android.api.unwrapRaw
@@ -194,8 +195,9 @@ class ForumsRepository @Inject constructor(
         forget()
     }
 
-    suspend fun deleteForum(forumId: String) {
-        api.deleteForum(forumId).unwrap()
+    /** [token] and [pinned]: the step-up a forum published as a community asks for, and the server its proof is for. */
+    suspend fun deleteForum(forumId: String, token: String? = null, pinned: Pinned? = null) {
+        api.deleteForum(forumId, token, pinned).unwrap()
         forget()
     }
 
@@ -584,7 +586,9 @@ class ForumsRepository @Inject constructor(
     suspend fun publishCommunity(forumId: String, name: String, domain: String): CommunityState =
         api.publishCommunity(forumId, forumId, name.trim().lowercase(), domain).unwrap()
 
-    suspend fun withdrawCommunity(forumId: String): CommunityState = api.withdrawCommunity(forumId, forumId).unwrap()
+    /** [token]: the step-up's proof, held to the server that issued it by [pinned]. */
+    suspend fun withdrawCommunity(forumId: String, token: String, pinned: Pinned): CommunityState =
+        api.withdrawCommunity(forumId, forumId, token, pinned).unwrap()
 
     suspend fun setSensitive(forumId: String, sensitive: Boolean): Boolean =
         api.setSensitive(forumId, forumId, if (sensitive) "1" else "0").unwrap().sensitive != 0

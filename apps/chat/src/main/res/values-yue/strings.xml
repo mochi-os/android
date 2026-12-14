@@ -180,6 +180,8 @@
     <string name="chat_list_select">揀一個對話</string>
     <string name="chat_message_distrusted">由你唔信任嘅裝置發出</string>
     <string name="chat_message_mismatched">由密鑰唔吻合嘅裝置發出</string>
+    <string name="chat_message_unknown">由唔明或者已經刪除咗嘅裝置發出</string>
+    <string name="chat_message_forwarded">確認唔到呢條訊息係咪真嘅</string>
     <string name="chat_message_discard">捨棄</string>
     <string name="chat_message_unencrypted">唔加密噉傳送</string>
     <string name="chat_jump_bottom">跳到最底</string>

@@ -192,4 +192,6 @@
     </plurals>
     <string name="chat_message_gap">No s\'han pogut rebre alguns missatges</string>
     <string name="chat_message_gap_named">No s\'han pogut rebre alguns missatges de %1$s</string>
+    <string name="chat_message_unknown">Enviat des d\'un dispositiu desconegut o suprimit</string>
+    <string name="chat_message_forwarded">No es pot confirmar l\'autenticitat d\'aquest missatge</string>
 </resources>

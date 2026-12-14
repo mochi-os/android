@@ -325,4 +325,5 @@
         <item quantity="other">Ñawpaq %1$s comentariokuna rikuchisqa.</item>
     </plurals>
     <string name="wikis_settings_source_deleted">Qallariq wikiqa pichasqañam.</string>
+    <string name="wikis_editor_changed">Kay páginaqa huk lawpi hukchasqa karqan.</string>
 </resources>

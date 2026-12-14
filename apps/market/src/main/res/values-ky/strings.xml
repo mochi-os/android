@@ -737,4 +737,9 @@
     <string name="market_audit_report_warn">Сатуучуга эскертүү жасалды</string>
     <string name="market_chargeback_reason_noncompliant">Эрежелерге ылайык эмес</string>
     <string name="market_dispute_reason_unknown">Башка себеп</string>
+    <string name="market_checkout_order_placed">Буйрутма берилди</string>
+    <string name="market_checkout_subscription_started">Жазылуу башталды</string>
+    <string name="market_checkout_unpaid">Төлөм аяктаган жок</string>
+    <string name="market_checkout_check_failed">Төлөмдү текшерүү ишке ашкан жок</string>
+    <string name="market_checkout_payment_processing">Төлөм иштетилүүдө</string>
 </resources>

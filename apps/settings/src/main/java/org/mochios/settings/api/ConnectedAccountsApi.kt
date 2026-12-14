@@ -9,6 +9,7 @@ import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
+import org.mochios.android.api.Pinned
 import org.mochios.settings.api.SettingsRetrofit
 import retrofit2.Response
 import retrofit2.Retrofit
@@ -17,6 +18,7 @@ import retrofit2.http.FieldMap
 import retrofit2.http.FormUrlEncoded
 import retrofit2.http.GET
 import retrofit2.http.POST
+import retrofit2.http.Tag
 import javax.inject.Singleton
 
 // Mirrors apps/settings/web/src/features/user/connected-accounts.tsx. The web app
@@ -96,9 +98,18 @@ interface ConnectedAccountsApi {
     @POST("settings/-/accounts/update")
     suspend fun update(@FieldMap fields: Map<String, String>): Response<Unit>
 
+    /**
+     * [token] is a step-up proof, spent by a hosted network account's
+     * removal and held to the server that issued it by [pinned]; any other
+     * account's removal takes neither.
+     */
     @FormUrlEncoded
     @POST("settings/-/accounts/remove")
-    suspend fun remove(@Field("id") id: String): Response<Unit>
+    suspend fun remove(
+        @Field("id") id: String,
+        @Field("token") token: String? = null,
+        @Tag pinned: Pinned? = null,
+    ): Response<Unit>
 
     @FormUrlEncoded
     @POST("settings/-/accounts/verify")

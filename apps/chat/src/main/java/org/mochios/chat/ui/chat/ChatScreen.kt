@@ -1594,9 +1594,9 @@ internal fun MessageReactions(message: ChatMessage, onReact: (String) -> Unit, m
 }
 
 /**
- * Under a Matrix message read from a device the user distrusted, or one
- * whose keys do not match those it was sent with: that it was, as the web
- * says it.
+ * Under a Matrix message read from a device the user distrusted, one whose
+ * keys do not match those it was sent with, or with a key from no device
+ * known to be the sender's: that it was, as the web says it.
  */
 @Composable
 internal fun MessageWarning(message: ChatMessage, isOwn: Boolean) {
@@ -1610,7 +1610,12 @@ internal fun MessageWarning(message: ChatMessage, isOwn: Boolean) {
         Spacer(Modifier.width(4.dp))
         Text(
             text = stringResource(
-                if (message.warning == "distrusted") R.string.chat_message_distrusted else R.string.chat_message_mismatched,
+                when (message.warning) {
+                    "distrusted" -> R.string.chat_message_distrusted
+                    "unknown" -> R.string.chat_message_unknown
+                    "forwarded" -> R.string.chat_message_forwarded
+                    else -> R.string.chat_message_mismatched
+                },
             ),
             style = MaterialTheme.typography.labelSmall,
             color = tint,

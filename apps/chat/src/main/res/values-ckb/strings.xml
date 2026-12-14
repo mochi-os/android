@@ -192,4 +192,6 @@
     </plurals>
     <string name="chat_message_gap">هەندێک پەیام وەرنەگیران</string>
     <string name="chat_message_gap_named">هەندێک پەیامی %1$s وەرنەگیران</string>
+    <string name="chat_message_unknown">لە ئامێرێکی نەناسراو یان سڕاوەوە نێردراوە</string>
+    <string name="chat_message_forwarded">ڕەسەنایەتی ئەم پەیامە ناتوانرێت پشتڕاست بکرێتەوە</string>
 </resources>

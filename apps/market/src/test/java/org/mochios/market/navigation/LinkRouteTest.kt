@@ -152,6 +152,27 @@ class LinkRouteTest {
     }
 
     @Test
+    fun `a paid return carries its Checkout session to the screen that asks about it`() {
+        assertEquals(
+            "/market/purchases?session=cs_test_a1B2",
+            MarketApp.checkoutReturn("success", "order", null, "cs_test_a1B2"),
+        )
+        assertEquals(
+            "/market/subscriptions?session=cs_live_9",
+            MarketApp.checkoutReturn("success", "subscription", null, "cs_live_9"),
+        )
+        assertEquals(
+            "a session of any other shape is left out",
+            "/market/purchases",
+            MarketApp.checkoutReturn("success", "order", null, "cs_x&listing=1"),
+        )
+        assertEquals("/market/purchases", MarketApp.checkoutReturn("success", "order", null, "../cs_x"))
+        assertEquals(listOf("market/purchases?session=cs_test_a1B2"), routes("purchases", mapOf("session" to "cs_test_a1B2")))
+        assertEquals(listOf("market/subscriptions?session=cs_test_a1B2"), routes("subscriptions", mapOf("session" to "cs_test_a1B2")))
+        assertEquals(listOf("market/purchases"), routes("purchases", mapOf("session" to "x/y")))
+    }
+
+    @Test
     fun `a cancelled checkout returns to its listing, or the market for a listing that is not an id`() {
         assertEquals("/market/listing/l1", MarketApp.checkoutReturn("cancel", null, "l1"))
         assertEquals("/market", MarketApp.checkoutReturn("cancel", null, "l1/../x"))

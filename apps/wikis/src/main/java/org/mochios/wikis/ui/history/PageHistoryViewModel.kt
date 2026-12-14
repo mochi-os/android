@@ -32,8 +32,12 @@ data class PageHistoryUiState(
     val load: LoadState = LoadState.Idle,
     val revisions: List<Revision> = emptyList(),
     val currentVersion: Int = 0,
-    val total: Int = 0,
-    val offset: Int = 0,
+    /**
+     * Where the next page starts, as the server named it; null once it said
+     * no revision remains. A cursor, not a count: a revision saved while the
+     * history is open neither repeats a row nor leaves it short of a total.
+     */
+    val next: String? = null,
     val wiki: WikiInfo? = null,
     val permissions: WikiPermissions = WikiPermissions(),
     /** Why the wiki's information or the first page would not load. */
@@ -45,8 +49,8 @@ data class PageHistoryUiState(
     val reverted: Boolean = false,
     val revertError: MochiError? = null,
 ) {
-    /** True when more revisions remain on the server beyond what's loaded. */
-    val hasMore: Boolean get() = revisions.size < total
+    /** True when the server said more revisions remain beyond what's loaded. */
+    val hasMore: Boolean get() = next != null
 }
 
 @HiltViewModel
@@ -119,15 +123,14 @@ class PageHistoryViewModel @Inject constructor(
             _uiState.value = _uiState.value.copy(isLoading = true, error = null)
             try {
                 information.ensure()
-                val response = repository.getHistory(wikiId, slug, PAGE_SIZE, 0)
+                val response = repository.getHistory(wikiId, slug, PAGE_SIZE, null)
                 val current = response.revisions.maxOfOrNull { it.version } ?: 0
                 _uiState.value = _uiState.value.copy(
                     isLoading = false,
                     load = LoadState.Idle,
                     revisions = response.revisions,
                     currentVersion = current,
-                    total = response.total,
-                    offset = response.revisions.size,
+                    next = response.next,
                     error = null,
                 )
             } catch (e: CancellationException) {
@@ -148,16 +151,15 @@ class PageHistoryViewModel @Inject constructor(
         _uiState.value = state.copy(load = LoadState.Loading)
         viewModelScope.launch {
             try {
-                val response = repository.getHistory(wikiId, slug, PAGE_SIZE, state.offset)
-                // De-dup against already-loaded versions in case rows shifted between pages.
+                val response = repository.getHistory(wikiId, slug, PAGE_SIZE, state.next)
+                // De-dup against already-loaded versions, should a row be answered twice.
                 val seen = state.revisions.mapTo(mutableSetOf()) { it.version }
                 val merged = state.revisions + response.revisions.filter { it.version !in seen }
                 _uiState.value = _uiState.value.copy(
                     load = LoadState.Idle,
                     revisions = merged,
                     currentVersion = merged.maxOfOrNull { it.version } ?: state.currentVersion,
-                    total = response.total,
-                    offset = state.offset + response.revisions.size,
+                    next = response.next,
                 )
             } catch (e: CancellationException) {
                 throw e

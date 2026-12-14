@@ -315,4 +315,5 @@
         <item quantity="other">Nampilake %1$s komentar kapisan.</item>
     </plurals>
     <string name="wikis_settings_source_deleted">Wiki sumber wis dibusak.</string>
+    <string name="wikis_editor_changed">Kaca iki diowahi ing panggonan liya.</string>
 </resources>

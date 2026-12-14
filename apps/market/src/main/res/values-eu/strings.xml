@@ -736,4 +736,9 @@
     <string name="market_audit_report_warn">Saltzaileari ohartarazi zaio</string>
     <string name="market_chargeback_reason_noncompliant">Arauak betetzen ez dituena</string>
     <string name="market_dispute_reason_unknown">Beste arrazoi bat</string>
+    <string name="market_checkout_order_placed">Eskaera egin da</string>
+    <string name="market_checkout_subscription_started">Harpidetza hasi da</string>
+    <string name="market_checkout_unpaid">Ordainketa ez da osatu</string>
+    <string name="market_checkout_check_failed">Ezin izan da ordainketa egiaztatu</string>
+    <string name="market_checkout_payment_processing">Ordainketa prozesatzen</string>
 </resources>

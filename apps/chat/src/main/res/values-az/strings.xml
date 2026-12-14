@@ -192,4 +192,6 @@
     </plurals>
     <string name="chat_message_gap">Bəzi mesajlar qəbul edilə bilmədi</string>
     <string name="chat_message_gap_named">%1$s tərəfindən göndərilən bəzi mesajlar qəbul edilə bilmədi</string>
+    <string name="chat_message_unknown">Naməlum və ya silinmiş cihazdan göndərilib</string>
+    <string name="chat_message_forwarded">Bu mesajın həqiqiliyi təsdiqlənə bilməz</string>
 </resources>

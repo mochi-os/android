@@ -176,6 +176,7 @@ import org.mochios.feeds.R
 import org.mochios.feeds.model.Feed
 import org.mochios.feeds.model.Post
 import org.mochios.feeds.model.PublishAccount
+import org.mochios.feeds.model.SavedKey
 import org.mochios.feeds.model.Tag
 import org.mochios.feeds.model.articleImage
 import org.mochios.feeds.ui.component.PostBody
@@ -343,7 +344,7 @@ fun FeedScreen(
     val currentSort by viewModel.currentSort.collectAsState()
     val currentTag by viewModel.currentTag.collectAsState()
     val unreadOnly by viewModel.unreadOnly.collectAsState()
-    val savedIds by viewModel.savedIds.collectAsState()
+    val savedKeys by viewModel.savedKeys.collectAsState()
     val postImages by viewModel.postImages.collectAsState()
     val hosted by viewModel.hosted.collectAsState()
     val voting by viewModel.voting.collectAsState()
@@ -906,7 +907,7 @@ fun FeedScreen(
                                             fallbackFeedId = viewModel.feedId,
                                             avatars = avatars,
                                             upgradedRssImage = postImages[post.id],
-                                            isSaved = savedIds.contains(post.id),
+                                            isSaved = savedKeys.contains(SavedKey(post.feed, post.id)),
                                             onClick = {
                                                 onNavigateToPost(
                                                     routeFeedId,

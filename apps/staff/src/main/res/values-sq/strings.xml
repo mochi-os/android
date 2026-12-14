@@ -488,4 +488,8 @@
     <string name="staff_status_upheld">Ankesa u miratua</string>
     <string name="staff_disputes_reason_unknown">Arsye tjetër</string>
     <string name="staff_disputes_stripe_noncompliant">Jo në përputhje me rregullat</string>
+    <plurals name="staff_payments_toast_unrefunded">
+        <item quantity="one">U rimbursuan %1$s; %2$s pagesë nuk mund të rimbursohej</item>
+        <item quantity="other">U rimbursuan %1$s; %2$s pagesa nuk mund të rimbursoheshin</item>
+    </plurals>
 </resources>

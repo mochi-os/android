@@ -193,4 +193,6 @@
     </plurals>
     <string name="chat_message_gap">Vissa meddelanden kunde inte tas emot</string>
     <string name="chat_message_gap_named">Vissa meddelanden från %1$s kunde inte tas emot</string>
+    <string name="chat_message_unknown">Skickat från en okänd eller borttagen enhet</string>
+    <string name="chat_message_forwarded">Det går inte att bekräfta att meddelandet är äkta</string>
 </resources>

@@ -163,4 +163,5 @@
     <string name="market_audit_report_ban">Cuenta bloqueada</string>
     <string name="market_audit_report_dismiss">Descartado</string>
     <string name="market_purchase_dispute_chargeback">Contracargo: %1$s</string>
+    <string name="market_checkout_check_failed">Error al verificar el pago</string>
 </resources>

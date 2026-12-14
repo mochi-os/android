@@ -325,4 +325,5 @@
         <item quantity="other">முதல் %1$s கருத்துகள் காட்டப்படுகின்றன.</item>
     </plurals>
     <string name="wikis_settings_source_deleted">மூல wiki நீக்கப்பட்டது.</string>
+    <string name="wikis_editor_changed">இந்தப் பக்கம் வேறு இடத்தில் மாற்றப்பட்டது.</string>
 </resources>

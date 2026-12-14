@@ -44,7 +44,7 @@ fun SavedScreen(
 
     SavedListScaffold(
         items = saved,
-        key = { item -> item.post.id },
+        key = { item -> item.key },
         labels = SavedListLabels(
             title = stringResource(R.string.feeds_saved_title),
             clearAll = stringResource(R.string.feeds_saved_clear_all),
@@ -60,8 +60,8 @@ fun SavedScreen(
     ) { item ->
         SavedPostCardContent(
             item = item,
-            onClick = { onOpenPost(item.post.feedId, item.post.id) },
-            onUnsave = { viewModel.remove(item.post.id) },
+            onClick = { onOpenPost(item.key.feed, item.key.post) },
+            onUnsave = { viewModel.remove(item) },
         )
     }
 }

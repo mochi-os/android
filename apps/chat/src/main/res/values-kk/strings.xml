@@ -193,4 +193,6 @@
     </plurals>
     <string name="chat_message_gap">Кейбір хабарламаларды алу мүмкін болмады</string>
     <string name="chat_message_gap_named">%1$s жіберген кейбір хабарламаларды алу мүмкін болмады</string>
+    <string name="chat_message_unknown">Белгісіз немесе жойылған құрылғыдан жіберілген</string>
+    <string name="chat_message_forwarded">Бұл хабарламаның түпнұсқалығын растау мүмкін емес</string>
 </resources>

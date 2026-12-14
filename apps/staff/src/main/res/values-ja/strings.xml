@@ -487,4 +487,7 @@
     <string name="staff_status_upheld">異議承認</string>
     <string name="staff_disputes_reason_unknown">その他の理由</string>
     <string name="staff_disputes_stripe_noncompliant">規則に準拠していない</string>
+    <plurals name="staff_payments_toast_unrefunded">
+        <item quantity="other">%1$sを返金しました。%2$s件の請求は返金できませんでした</item>
+    </plurals>
 </resources>

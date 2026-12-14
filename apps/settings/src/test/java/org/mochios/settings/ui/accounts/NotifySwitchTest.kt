@@ -16,8 +16,12 @@ import org.junit.Assert.assertNotNull
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.mochios.android.auth.PasskeyManager
+import org.mochios.android.auth.SessionManager
 import org.mochios.android.i18n.AppContext
+import org.mochios.settings.api.AccountApi
 import org.mochios.settings.api.ConnectedAccountsApi
+import org.mochios.settings.ui.login.SettingsStepUpClient
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
@@ -100,7 +104,11 @@ class NotifySwitchTest {
     }
 
     private fun model(): ConnectedAccountsViewModel {
-        val made = ConnectedAccountsViewModel(api())
+        val retrofit = Retrofit.Builder().baseUrl(server.url("/")).addConverterFactory(GsonConverterFactory.create()).build()
+        val made = ConnectedAccountsViewModel(
+            api(),
+            SettingsStepUpClient(retrofit.create(AccountApi::class.java), PasskeyManager(context, SessionManager(context))),
+        )
         until { !made.uiState.value.isLoading && made.uiState.value.accounts.isNotEmpty() }
         return made
     }

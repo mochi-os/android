@@ -487,4 +487,7 @@
     <string name="staff_disputes_withdrawn">買家已撤回</string>
     <string name="staff_disputes_reason_unknown">其他原因</string>
     <string name="staff_disputes_stripe_noncompliant">唔合規</string>
+    <plurals name="staff_payments_toast_unrefunded">
+        <item quantity="other">已退款 %1$s；有 %2$s 筆收費退唔到</item>
+    </plurals>
 </resources>

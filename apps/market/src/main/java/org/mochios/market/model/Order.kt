@@ -78,6 +78,18 @@ data class OrderCreateResponse(
     @SerializedName("checkout_url") val checkoutUrl: String = "",
 )
 
+/**
+ * `checkout/confirm` response: what Stripe says of the Checkout session the
+ * buyer came back from. `paid` is fulfilled as the webhook would be, so the
+ * order or subscription exists; `processing` is a delayed method still under
+ * way; `unpaid` and `expired` were not paid.
+ */
+data class CheckoutConfirmation(
+    val status: String = "",
+    val order: String = "",
+    val subscription: String = "",
+)
+
 data class Tracking(
     val carrier: String = "",
     val tracking: String = "",

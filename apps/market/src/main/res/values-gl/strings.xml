@@ -737,4 +737,9 @@
     <string name="market_audit_report_warn">Vendedor advertido</string>
     <string name="market_chargeback_reason_noncompliant">Non conforme</string>
     <string name="market_dispute_reason_unknown">Outro motivo</string>
+    <string name="market_checkout_order_placed">Pedido realizado</string>
+    <string name="market_checkout_subscription_started">Subscrición iniciada</string>
+    <string name="market_checkout_unpaid">Pagamento non completado</string>
+    <string name="market_checkout_check_failed">Non se puido comprobar o pagamento</string>
+    <string name="market_checkout_payment_processing">Pagamento en proceso</string>
 </resources>

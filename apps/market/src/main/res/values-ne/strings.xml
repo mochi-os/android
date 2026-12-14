@@ -737,4 +737,9 @@
     <string name="market_audit_report_warn">विक्रेतालाई चेतावनी दिइयो</string>
     <string name="market_chargeback_reason_noncompliant">नियम अनुरूप छैन</string>
     <string name="market_dispute_reason_unknown">अन्य कारण</string>
+    <string name="market_checkout_order_placed">अर्डर राखियो</string>
+    <string name="market_checkout_subscription_started">सदस्यता सुरु भयो</string>
+    <string name="market_checkout_unpaid">भुक्तानी पूरा भएन</string>
+    <string name="market_checkout_check_failed">भुक्तानी जाँच गर्न असफल</string>
+    <string name="market_checkout_payment_processing">भुक्तानी प्रशोधन हुँदैछ</string>
 </resources>

@@ -316,4 +316,5 @@
         <item quantity="other">Nap montre premye %1$s kòmantè yo.</item>
     </plurals>
     <string name="wikis_settings_source_deleted">Wiki sous la efase.</string>
+    <string name="wikis_editor_changed">Yo chanje paj sa a yon lòt kote.</string>
 </resources>

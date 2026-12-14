@@ -345,4 +345,5 @@
         <item quantity="other">מוצגות %1$s התגובות הראשונות.</item>
     </plurals>
     <string name="wikis_settings_source_deleted">ויקי המקור נמחק.</string>
+    <string name="wikis_editor_changed">הדף הזה שונה במקום אחר.</string>
 </resources>

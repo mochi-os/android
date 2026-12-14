@@ -744,4 +744,9 @@
     <string name="market_audit_report_warn">Vânzător avertizat</string>
     <string name="market_chargeback_reason_noncompliant">Neconform</string>
     <string name="market_dispute_reason_unknown">Alt motiv</string>
+    <string name="market_checkout_order_placed">Comandă plasată</string>
+    <string name="market_checkout_subscription_started">Abonament început</string>
+    <string name="market_checkout_unpaid">Plată nefinalizată</string>
+    <string name="market_checkout_check_failed">Verificarea plății a eșuat</string>
+    <string name="market_checkout_payment_processing">Plată în procesare</string>
 </resources>

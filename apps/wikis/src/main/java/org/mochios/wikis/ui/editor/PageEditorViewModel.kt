@@ -49,11 +49,12 @@ data class PageEditorUiState(
     /** The version of an existing page the draft was made from, which a save names. */
     val version: Int = 0,
     /**
-     * Why the last save was refused because the page changed somewhere else
-     * since it was loaded, as the server words it; null otherwise. The editor
-     * asks whether to load the page as it now stands.
+     * The last save was refused because the page changed somewhere else since
+     * the draft was made. The draft stays, the page is read again for its
+     * version, and the editor offers to review the page as it now stands; the
+     * next save replaces what was seen to change.
      */
-    val changed: String? = null,
+    val changed: Boolean = false,
     val content: String = "",
     val comment: String = "",
     /** The page was saved: what the editor holds is the page's, with nothing left to lose. */
@@ -175,18 +176,32 @@ class PageEditorViewModel @Inject constructor(
         if (isNew) loadWiki() else loadPage()
     }
 
-    /**
-     * A save was refused because the page changed somewhere else: load the
-     * page as it now stands, in place of the draft, to edit from.
-     */
-    fun reload() {
-        _uiState.value = _uiState.value.copy(changed = null)
-        loadPage()
+    /** Close the notice of a refused save; the draft stays, to save again. */
+    fun dismissChanged() {
+        _uiState.value = _uiState.value.copy(changed = false)
     }
 
-    /** Keep the draft after a refused save; saving it is refused until the page is reloaded. */
-    fun dismissChanged() {
-        _uiState.value = _uiState.value.copy(changed = null)
+    /**
+     * After a save refused because the page moved on, read the page again for
+     * the version a save names and the text the draft is measured against,
+     * keeping the draft: saved again, it replaces what was seen to change, as
+     * the web editor does. A read that fails leaves the old version, so the
+     * next save is refused and reads again.
+     */
+    private suspend fun adopt(slug: String) {
+        try {
+            val r = repository.getPage(wikiId, slug)
+            if (r is PageFetchResponse.Page) {
+                _uiState.value = _uiState.value.copy(
+                    version = r.page.version,
+                    originalTitle = r.page.title,
+                    originalContent = r.page.content,
+                )
+            }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+        }
     }
 
     private fun loadPage() {
@@ -204,7 +219,7 @@ class PageEditorViewModel @Inject constructor(
                             content = r.page.content,
                             originalContent = r.page.content,
                             version = r.page.version,
-                            changed = null,
+                            changed = false,
                             // The page a redirect served may have another
                             // slug than the route's; saving and deleting act
                             // on the page shown.
@@ -319,12 +334,10 @@ class PageEditorViewModel @Inject constructor(
                 } catch (e: Exception) {
                     val error = e.toMochiError()
                     if (error is MochiError.Unknown && error.code == 409) {
-                        // The draft stays as it is; the editor asks whether to
-                        // load the page as it now stands.
-                        _uiState.value = _uiState.value.copy(
-                            isSaving = false,
-                            changed = error.messageOrFallback(editFailed),
-                        )
+                        // The draft stays as it is, made now from the page
+                        // as it stands; the editor offers to review it.
+                        adopt(slug)
+                        _uiState.value = _uiState.value.copy(isSaving = false, changed = true)
                     } else {
                         _uiState.value = _uiState.value.copy(isSaving = false)
                         _events.send(PageEditorEvent.Toast(error.messageOrFallback(editFailed)))

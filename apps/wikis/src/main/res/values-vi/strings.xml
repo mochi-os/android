@@ -322,4 +322,5 @@
         <item quantity="other">Đang hiển thị %1$s bình luận đầu tiên.</item>
     </plurals>
     <string name="wikis_settings_source_deleted">Wiki nguồn đã bị xóa.</string>
+    <string name="wikis_editor_changed">Trang này đã được thay đổi ở nơi khác.</string>
 </resources>

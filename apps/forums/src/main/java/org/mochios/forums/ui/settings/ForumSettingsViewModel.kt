@@ -61,7 +61,8 @@ data class ForumSettingsUiState(
 @HiltViewModel
 class ForumSettingsViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
-    private val repository: ForumsRepository
+    private val repository: ForumsRepository,
+    private val stepUpClient: ForumsStepUpClient,
 ) : ViewModel() {
 
     val forumId: String = savedStateHandle["forumId"] ?: ""
@@ -123,10 +124,30 @@ class ForumSettingsViewModel @Inject constructor(
         return forum.id.ifEmpty { forum.fingerprint.ifEmpty { forumId } }
     }
 
+    /** The step-up deleting a forum published as a community asks for; [StepUpHost] renders it. */
+    val stepUp = StepUpController(
+        client = stepUpClient,
+        scope = viewModelScope,
+        onError = { e -> _uiState.value = _uiState.value.copy(error = e.toMochiError()) },
+    )
+
+    /**
+     * Delete the forum. One published as a community takes the community
+     * with it, with what it published and its followers, which signing in
+     * again does not bring back, so the user first confirms it is them.
+     */
     fun delete() {
+        val id = entityId()
+        if (_uiState.value.forum.hosted.isNotEmpty()) {
+            stepUp.request { token ->
+                repository.deleteForum(id, token, stepUpClient.pin(token))
+                _uiState.value = _uiState.value.copy(deleted = true)
+            }
+            return
+        }
         viewModelScope.launch {
             try {
-                repository.deleteForum(entityId())
+                repository.deleteForum(id)
                 _uiState.value = _uiState.value.copy(deleted = true)
             } catch (e: Exception) {
                 _uiState.value = _uiState.value.copy(error = e.toMochiError())

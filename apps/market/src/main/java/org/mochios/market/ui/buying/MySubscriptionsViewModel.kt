@@ -5,6 +5,7 @@
 
 package org.mochios.market.ui.buying
 
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -54,6 +55,7 @@ internal const val PORTAL_RETURN = "mochi://market/checkout/success?kind=subscri
 
 @HiltViewModel
 class MySubscriptionsViewModel @Inject constructor(
+    savedStateHandle: SavedStateHandle,
     private val repository: MarketRepository,
 ) : ViewModel() {
 
@@ -66,8 +68,12 @@ class MySubscriptionsViewModel @Inject constructor(
     /** The list read under way, which a reload replaces. */
     private var job: Job? = null
 
+    /** The Stripe Checkout return the subscriptions were opened with: a paid one reads them again. */
+    val checkout = CheckoutReturn(savedStateHandle, repository, viewModelScope) { load() }
+
     init {
         load()
+        checkout.start()
     }
 
     fun load() {

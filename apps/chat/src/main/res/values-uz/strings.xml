@@ -194,4 +194,6 @@
     </plurals>
     <string name="chat_message_gap">Ayrim xabarlarni qabul qilib bo\'lmadi</string>
     <string name="chat_message_gap_named">%1$s yuborgan ayrim xabarlarni qabul qilib bo\'lmadi</string>
+    <string name="chat_message_unknown">Noma\'lum yoki o\'chirilgan qurilmadan yuborilgan</string>
+    <string name="chat_message_forwarded">Bu xabarning haqiqiyligini tasdiqlab bo\'lmaydi</string>
 </resources>

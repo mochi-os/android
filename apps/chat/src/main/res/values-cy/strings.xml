@@ -209,4 +209,6 @@
     </plurals>
     <string name="chat_message_gap">Nid oedd modd derbyn rhai negeseuon</string>
     <string name="chat_message_gap_named">Nid oedd modd derbyn rhai negeseuon gan %1$s</string>
+    <string name="chat_message_unknown">Anfonwyd o ddyfais anhysbys neu wedi\'i dileu</string>
+    <string name="chat_message_forwarded">Nid oes modd cadarnhau dilysrwydd y neges hon</string>
 </resources>

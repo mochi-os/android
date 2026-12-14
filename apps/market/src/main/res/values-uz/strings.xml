@@ -737,4 +737,9 @@
     <string name="market_audit_report_warn">Sotuvchi ogohlantirildi</string>
     <string name="market_chargeback_reason_noncompliant">Qoidalarga mos emas</string>
     <string name="market_dispute_reason_unknown">Boshqa sabab</string>
+    <string name="market_checkout_order_placed">Buyurtma berildi</string>
+    <string name="market_checkout_subscription_started">Obuna boshlandi</string>
+    <string name="market_checkout_unpaid">Toʻlov yakunlanmadi</string>
+    <string name="market_checkout_check_failed">Toʻlovni tekshirib boʻlmadi</string>
+    <string name="market_checkout_payment_processing">Toʻlov qayta ishlanmoqda</string>
 </resources>

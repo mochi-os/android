@@ -127,14 +127,20 @@ class PageEditorTest {
     }
 
     @Test
-    fun `a save names the version it was made from, and one the page has moved past asks to load it again`() {
+    fun `a save the page has moved past keeps the draft, and saved again goes through against the page as it stands`() {
         val current = java.util.concurrent.atomic.AtomicInteger(3)
+        // The server's version: a save naming another is refused.
+        val stored = java.util.concurrent.atomic.AtomicInteger(3)
         val moved = TestWiki { method, path ->
             when ("$method $path") {
                 "GET /wikis/w1/-/info" -> ok("""{"wiki": {"id": "w1", "name": "Wiki"}, "permissions": {"edit": true}}""")
                 "GET /wikis/w1/-/pages/home" ->
                     ok("""{"page": {"id": "p1", "slug": "home", "title": "Home", "content": "Text ${current.get()}", "version": ${current.get()}}}""")
-                "POST /wikis/w1/-/pages/home/edit" -> refused(409, "The page was changed elsewhere. Reload and try again.")
+                "POST /wikis/w1/-/pages/home/edit" -> if (stored.get() == current.get()) {
+                    ok("""{"id": "p1", "slug": "home", "version": ${current.get() + 1}, "created": false}""")
+                } else {
+                    refused(409, "The page was changed elsewhere. Reload and try again.")
+                }
                 else -> null
             }
         }.start()
@@ -145,26 +151,33 @@ class PageEditorTest {
             assertEquals(3, model.uiState.value.version)
 
             model.setContent("My draft")
+            // Someone else saves the page meanwhile.
+            current.set(4)
             model.save("title", "slug", "create", "edit")
-            until { model.uiState.value.changed != null }
+            until { model.uiState.value.changed && !model.uiState.value.isSaving }
             assertTrue(
-                "THE POINT: the save names the version the draft was made from",
+                "the save names the version the draft was made from",
                 moved.body("POST /wikis/w1/-/pages/home/edit").orEmpty().split("&").contains("version=3"),
             )
-            assertEquals(
-                "THE POINT: the refusal is shown, asking to load the page again",
-                "The page was changed elsewhere. Reload and try again.",
-                model.uiState.value.changed,
-            )
             assertFalse(model.uiState.value.saved)
-            assertEquals("the draft stays as it was", "My draft", model.uiState.value.content)
             assertTrue("nothing is said to be saved", events.none { it is PageEditorEvent.Saved })
+            assertEquals("THE POINT: the draft stays as it was", "My draft", model.uiState.value.content)
+            assertEquals("THE POINT: and is now made from the page as it stands", 4, model.uiState.value.version)
+            assertEquals("measured against the page as it stands", "Text 4", model.uiState.value.originalContent)
+            assertTrue("so it is still unsaved", unsaved(false, model.uiState.value))
 
-            current.set(4)
-            model.reload()
-            until { model.uiState.value.content == "Text 4" }
-            assertNull(model.uiState.value.changed)
-            assertEquals("the page as it now stands, to edit from", 4, model.uiState.value.version)
+            model.dismissChanged()
+            stored.set(4)
+            model.save("title", "slug", "create", "edit")
+            until { events.any { it is PageEditorEvent.Saved } }
+            assertTrue(
+                "THE POINT: saved again, it names the version it was refused over",
+                moved.body("POST /wikis/w1/-/pages/home/edit").orEmpty().split("&").contains("version=4"),
+            )
+            assertTrue(
+                "and sends the draft",
+                java.net.URLDecoder.decode(moved.body("POST /wikis/w1/-/pages/home/edit").orEmpty(), "UTF-8").contains("content=My draft"),
+            )
         } finally {
             moved.stop()
         }

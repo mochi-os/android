@@ -751,4 +751,9 @@
     <string name="market_audit_report_warn">Sprzedawca ostrzeżony</string>
     <string name="market_chargeback_reason_noncompliant">Niezgodne z zasadami</string>
     <string name="market_dispute_reason_unknown">Inny powód</string>
+    <string name="market_checkout_order_placed">Zamówienie złożone</string>
+    <string name="market_checkout_subscription_started">Subskrypcja rozpoczęta</string>
+    <string name="market_checkout_unpaid">Płatność nie została ukończona</string>
+    <string name="market_checkout_check_failed">Nie udało się sprawdzić płatności</string>
+    <string name="market_checkout_payment_processing">Płatność w toku</string>
 </resources>

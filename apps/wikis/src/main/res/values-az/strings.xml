@@ -325,4 +325,5 @@
         <item quantity="other">İlk %1$s şərh göstərilir.</item>
     </plurals>
     <string name="wikis_settings_source_deleted">Mənbə wiki silinib.</string>
+    <string name="wikis_editor_changed">Bu səhifə başqa yerdə dəyişdirilib.</string>
 </resources>

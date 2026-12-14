@@ -73,6 +73,10 @@ class PushService : Service() {
     lateinit var accountStore: PushAccountStore
     @Inject
     lateinit var sessionManager: SessionManager
+    // The device the drains and acks name, so the server reaches only the
+    // rows queued for this phone's push accounts.
+    @Inject
+    lateinit var deviceStore: DeviceStore
 
     // The UnifiedPush instances of accounts whose rows have gone. The bound
     // account's sign-out retires its own ([SessionManager]); one switched
@@ -288,15 +292,9 @@ class PushService : Service() {
         token: String,
         identity: String,
     ) {
-        val subId = event.subId ?: return
-        val payload = event.payload ?: return
-        dispatchPush(subId, payload, identity)
-        // Ack so the server drops the push_pending row. `account` identifies
-        // it; the subscription id is only a routing token. Without it the row waits
-        // for the TTL sweep.
-        val account = event.account?.takeIf { it.isNotBlank() } ?: return
-        val eventId = extractTag(payload) ?: return
-        scope.launch { ackEvent(server, token, account, eventId) }
+        receivePush(event, { subId, payload -> dispatchPush(subId, payload, identity) }, ::extractTag) { account, eventId ->
+            scope.launch { ackEvent(server, token, account, eventId) }
+        }
     }
 
     /**
@@ -306,8 +304,10 @@ class PushService : Service() {
      * (core/server/accounts.go, account_deliver_unifiedpush) - so it is
      * delivered here in process: a broadcast would be an exported entry point
      * that anything able to reach it could post notifications through.
+     * Answers whether it was delivered: false for a subscription this phone
+     * does not hold, which is another phone's or gone.
      */
-    private fun dispatchPush(subId: String, payload: String, identity: String) {
+    private fun dispatchPush(subId: String, payload: String, identity: String): Boolean {
         val entry = store.bySubId(subId)
         // Never log the subscription id: it is the unguessable segment of the
         // push endpoint, so anything that reads logcat would learn the
@@ -315,13 +315,14 @@ class PushService : Service() {
         // line.
         if (entry == null) {
             Log.w(TAG, "Received push for an unknown subscription; dropping")
-            return
+            return false
         }
         if (entry.appPackage != packageName) {
             Log.w(TAG, "Received push for ${entry.appPackage}, which is not this app; dropping")
-            return
+            return false
         }
         deliverPush(applicationContext, payload.toByteArray(Charsets.UTF_8), identity)
+        return true
     }
 
     /**
@@ -330,14 +331,14 @@ class PushService : Service() {
      * delivered on.
      */
     private fun drainPending(server: String, token: String, identity: String) {
-        drainQueue(client, server, token, deliveries) { subId, payload -> dispatchPush(subId, payload, identity) }
+        drainQueue(client, server, token, deviceStore.id(), deliveries) { subId, payload -> dispatchPush(subId, payload, identity) }
     }
 
     private fun ackEvent(server: String, token: String, account: String, eventId: String) {
         val acks = org.json.JSONArray().put(
             JSONObject().put("account", account).put("event", eventId)
         )
-        ackPushes(client, server, token, acks)
+        ackPushes(client, server, token, deviceStore.id(), acks)
     }
 
     private fun extractTag(payload: String): String? = runCatching {
@@ -546,22 +547,51 @@ internal suspend fun mintPushToken(client: OkHttpClient, gson: Gson, server: Str
 }
 
 /**
- * Fetch what [server] queued at `/notifications/-/push/drain` for [token],
- * hand each push to [dispatch] on [deliveries], the queue live pushes are
- * delivered on one at a time, and ack them once delivered. The ack is a
- * separate POST, so a crash mid-drain leaves the rows for the next open.
+ * Hand a live push frame to [dispatch], and [ack] its account and event, the
+ * tag [tag] reads from its payload, once it is delivered, so the server drops
+ * the row it queued for a phone whose socket was down. Every phone of the user
+ * hears every phone's pushes: one [dispatch] does not deliver is another
+ * phone's, whose queued copy stays for it.
+ */
+internal fun receivePush(
+    event: WebSocketEvent,
+    dispatch: (subscription: String, payload: String) -> Boolean,
+    tag: (payload: String) -> String?,
+    ack: (account: String, event: String) -> Unit,
+) {
+    val subId = event.subId ?: return
+    val payload = event.payload ?: return
+    if (!dispatch(subId, payload)) return
+    // `account` identifies the row; the subscription id is only a routing
+    // token. Without it the row waits for the TTL sweep.
+    val account = event.account?.takeIf { it.isNotBlank() } ?: return
+    val eventId = tag(payload) ?: return
+    ack(account, eventId)
+}
+
+/**
+ * Fetch what [server] queued at `/notifications/-/push/drain` for [token] and
+ * this [device], hand each push to [dispatch] on [deliveries], the queue live
+ * pushes are delivered on one at a time, and ack those it answers delivered.
+ * A push it does not deliver is another phone's, whose row stays for it. The
+ * ack is a separate POST, so a crash mid-drain leaves the rows for the next
+ * open.
  */
 internal fun drainQueue(
     client: OkHttpClient,
     server: String,
     token: String,
+    device: String,
     deliveries: CoroutineDispatcher,
-    dispatch: (subscription: String, payload: String) -> Unit,
+    dispatch: (subscription: String, payload: String) -> Boolean,
 ) {
     val url = server.trimEnd('/') + "/notifications/-/push/drain"
+    // The Device header has the server answer only this phone's push
+    // accounts' rows.
     val request = Request.Builder()
         .url(url)
         .header("Authorization", "Bearer $token")
+        .header("Device", device)
         .post("".toRequestBody("application/x-www-form-urlencoded".toMediaType()))
         .build()
     runCatching {
@@ -585,18 +615,21 @@ internal fun drainQueue(
                 val account = event.optString("account")
                 val eventId = event.optString("event")
                 if (subId.isBlank() || payload.isBlank()) continue
-                dispatch(subId, payload)
+                if (!dispatch(subId, payload)) continue
                 if (account.isNotBlank() && eventId.isNotBlank()) {
                     acks.put(JSONObject().put("account", account).put("event", eventId))
                 }
             }
         }
-        if (acks.length() > 0) ackPushes(client, server, token, acks)
+        if (acks.length() > 0) ackPushes(client, server, token, device, acks)
     }.onFailure { Log.w(PushService.TAG, "Drain failed: ${it.message}") }
 }
 
-/** Ack [acks], each an account and event, so [server] drops their queued rows. */
-internal fun ackPushes(client: OkHttpClient, server: String, token: String, acks: org.json.JSONArray) {
+/**
+ * Ack [acks], each an account and event, so [server] drops their queued rows:
+ * only those of this [device]'s push accounts, which the Device header names.
+ */
+internal fun ackPushes(client: OkHttpClient, server: String, token: String, device: String, acks: org.json.JSONArray) {
     val url = server.trimEnd('/') + "/notifications/-/push/ack"
     val form = okhttp3.FormBody.Builder()
         .add("events", acks.toString())
@@ -604,6 +637,7 @@ internal fun ackPushes(client: OkHttpClient, server: String, token: String, acks
     val request = Request.Builder()
         .url(url)
         .header("Authorization", "Bearer $token")
+        .header("Device", device)
         .post(form)
         .build()
     runCatching {

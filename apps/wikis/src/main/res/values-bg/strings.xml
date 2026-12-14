@@ -325,4 +325,5 @@
         <item quantity="other">Показват се първите %1$s коментара.</item>
     </plurals>
     <string name="wikis_settings_source_deleted">Изходното уики е изтрито.</string>
+    <string name="wikis_editor_changed">Тази страница е променена другаде.</string>
 </resources>

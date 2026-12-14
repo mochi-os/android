@@ -325,4 +325,5 @@
         <item quantity="other">మొదటి %1$s వ్యాఖ్యలు చూపబడుతున్నాయి.</item>
     </plurals>
     <string name="wikis_settings_source_deleted">మూల wiki తొలగించబడింది.</string>
+    <string name="wikis_editor_changed">ఈ పేజీ వేరే చోట మార్చబడింది.</string>
 </resources>

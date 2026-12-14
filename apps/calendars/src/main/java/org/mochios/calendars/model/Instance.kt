@@ -46,6 +46,14 @@ data class Instance(
     val recurring: Boolean = false,
     val exception: Boolean = false,
     @SerializedName("occurrence") val replaced: Long? = null,
+    /**
+     * The override that governs the occurrence, by its `RECURRENCE-ID` given
+     * as [start] is: an override's own, and on each later occurrence an
+     * override for this and future occurrences takes, that override's, where
+     * [replaced] is the series occurrence it stands for. Null for one of the
+     * series' own, and from a core that predates the field.
+     */
+    val override: Long? = null,
     val zone: Zone? = null,
     val alarm: Boolean = false,
     /**
@@ -95,6 +103,14 @@ data class Instance(
      * its event.
      */
     val identity: Pair<String, Long> get() = (mark ?: event) to occurrence
+
+    /**
+     * The override for this and future occurrences that governs this one,
+     * by its `RECURRENCE-ID`, where it names an earlier occurrence than this
+     * one: the editor opens and rewrites the occurrence from it. Null where
+     * the occurrence is the series' own or an override's own.
+     */
+    val governor: Long? get() = override?.takeIf { it != occurrence }
 
     companion object {
         const val BIRTHDAY = "birthday-"

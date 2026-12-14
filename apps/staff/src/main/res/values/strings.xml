@@ -486,5 +486,9 @@
     <string name="staff_payments_refund_title">Refund this payment?</string>
     <string name="staff_payments_toast_refunded">Payment refunded</string>
     <string name="staff_payments_toast_refund_failed">Failed to refund payment</string>
+    <plurals name="staff_payments_toast_unrefunded">
+        <item quantity="one">Refunded %1$s; %2$s charge could not be refunded</item>
+        <item quantity="other">Refunded %1$s; %2$s charges could not be refunded</item>
+    </plurals>
     <string name="staff_disputes_withdrawn">Withdrawn by the buyer</string>
 </resources>

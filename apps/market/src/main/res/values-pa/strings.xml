@@ -737,4 +737,9 @@
     <string name="market_audit_report_warn">ਵਿਕਰੇਤਾ ਨੂੰ ਚਿਤਾਵਨੀ ਦਿੱਤੀ</string>
     <string name="market_chargeback_reason_noncompliant">ਨਿਯਮਾਂ ਦੇ ਅਨੁਸਾਰ ਨਹੀਂ</string>
     <string name="market_dispute_reason_unknown">ਹੋਰ ਕਾਰਨ</string>
+    <string name="market_checkout_order_placed">ਆਰਡਰ ਦਿੱਤਾ ਗਿਆ</string>
+    <string name="market_checkout_subscription_started">ਗਾਹਕੀ ਸ਼ੁਰੂ ਹੋਈ</string>
+    <string name="market_checkout_unpaid">ਭੁਗਤਾਨ ਪੂਰਾ ਨਹੀਂ ਹੋਇਆ</string>
+    <string name="market_checkout_check_failed">ਭੁਗਤਾਨ ਦੀ ਜਾਂਚ ਕਰਨ ਵਿੱਚ ਅਸਫਲ</string>
+    <string name="market_checkout_payment_processing">ਭੁਗਤਾਨ ਪ੍ਰੋਸੈਸ ਹੋ ਰਿਹਾ ਹੈ</string>
 </resources>

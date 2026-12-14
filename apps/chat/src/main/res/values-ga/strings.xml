@@ -204,4 +204,6 @@
     </plurals>
     <string name="chat_message_gap">Níorbh fhéidir roinnt teachtaireachtaí a fháil</string>
     <string name="chat_message_gap_named">Níorbh fhéidir roinnt teachtaireachtaí ó %1$s a fháil</string>
+    <string name="chat_message_unknown">Seolta ó ghléas anaithnid nó scriosta</string>
+    <string name="chat_message_forwarded">Ní féidir barántúlacht na teachtaireachta seo a dheimhniú</string>
 </resources>

@@ -34,6 +34,7 @@ import org.mochios.market.model.Interval
 import org.mochios.market.model.ListingType
 import org.mochios.market.model.PricingModel
 import org.mochios.market.repository.MarketRepository
+import org.mochios.market.settle
 import org.mochios.market.until
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
@@ -296,6 +297,36 @@ class EditorFlowsTest {
         val line = context.getString(R.string.market_fee_preview_auction, "5")
         assertEquals(1, rule.onAllNodesWithText(line).fetchSemanticsNodes().size)
         assertEquals(0, rule.onAllNodesWithText(price).fetchSemanticsNodes().size)
+    }
+
+    @Test
+    fun `a draft that failed to load is never saved over, and Retry loads it`() {
+        server.on("-/listings/viewer/get") { okhttp3.mockwebserver.MockResponse().setResponseCode(502) }
+        val model = editor()
+        assertFalse("the listing did not load", model.state.value.loaded)
+        model.setTitle("Lamp shade")
+        model.save()
+        model.publish()
+        settle(1_600)
+        assertEquals("THE POINT: no blank form is written over the draft", 0, server.of("-/listings/update").size)
+        assertEquals("nor published", 0, server.of("-/listings/publish").size)
+
+        server.data(
+            "-/listings/viewer/get",
+            """{"listing": {"id": "l1", "title": "Lamp", "price": 100, "currency": "gbp", "pricing": "fixed",
+                "type": "physical", "status": "draft", "quantity": 2, "information": "Posted in two days"}}""",
+        )
+        model.retry()
+        until("the retried load") { model.state.value.loaded }
+        assertEquals("the draft as stored", "Posted in two days", model.state.value.information)
+    }
+
+    @Test
+    fun `a listing loads though its categories do not`() {
+        server.on("-/categories/list") { okhttp3.mockwebserver.MockResponse().setResponseCode(502) }
+        val model = editor()
+        assertTrue("THE POINT: the listing itself loaded", model.state.value.loaded)
+        assertEquals("Lamp", model.state.value.title)
     }
 
     @Test

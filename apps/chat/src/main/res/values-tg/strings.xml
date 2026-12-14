@@ -191,4 +191,6 @@
     </plurals>
     <string name="chat_message_gap">Баъзе паёмҳоро қабул кардан ғайриимкон буд</string>
     <string name="chat_message_gap_named">Баъзе паёмҳои %1$s-ро қабул кардан ғайриимкон буд</string>
+    <string name="chat_message_unknown">Аз дастгоҳи номаълум ё нестшуда фиристода шудааст</string>
+    <string name="chat_message_forwarded">Аслияти ин паём тасдиқ карда намешавад</string>
 </resources>

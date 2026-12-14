@@ -325,4 +325,5 @@
         <item quantity="other">Ojehechauka %1$s comentario peteĩha.</item>
     </plurals>
     <string name="wikis_settings_source_deleted">Wiki ypykue oñemboguéma.</string>
+    <string name="wikis_editor_changed">Ko kuatiarogue oñemoambue ambue hendápe.</string>
 </resources>

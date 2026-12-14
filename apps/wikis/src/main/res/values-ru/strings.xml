@@ -345,4 +345,5 @@
         <item quantity="other">Показаны первые %1$s комментария.</item>
     </plurals>
     <string name="wikis_settings_source_deleted">Исходная вики удалена.</string>
+    <string name="wikis_editor_changed">Эта страница была изменена в другом месте.</string>
 </resources>

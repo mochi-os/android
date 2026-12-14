@@ -739,4 +739,9 @@
     <string name="market_audit_report_warn">विक्रेता के चेतावनी दिहल गइल</string>
     <string name="market_chargeback_reason_noncompliant">नियम के अनुरूप ना</string>
     <string name="market_dispute_reason_unknown">दोसर कारण</string>
+    <string name="market_checkout_order_placed">ऑर्डर दिहल गइल</string>
+    <string name="market_checkout_subscription_started">सदस्यता शुरू भइल</string>
+    <string name="market_checkout_unpaid">भुगतान पूरा ना भइल</string>
+    <string name="market_checkout_check_failed">भुगतान जाँचे में विफल</string>
+    <string name="market_checkout_payment_processing">भुगतान प्रोसेस हो रहल बा</string>
 </resources>

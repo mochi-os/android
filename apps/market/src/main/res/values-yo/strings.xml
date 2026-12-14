@@ -732,4 +732,9 @@
     <string name="market_audit_report_warn">A kìlọ̀ olùtà</string>
     <string name="market_chargeback_reason_noncompliant">Kò bá òfin mu</string>
     <string name="market_dispute_reason_unknown">Ìdí mìíràn</string>
+    <string name="market_checkout_order_placed">A ti ṣe ètò</string>
+    <string name="market_checkout_subscription_started">Ìforúkọsílẹ̀ ti bẹ̀rẹ̀</string>
+    <string name="market_checkout_unpaid">Ìsanwó kò parí</string>
+    <string name="market_checkout_check_failed">Kò lè ṣàyẹ̀wò ìsanwó náà</string>
+    <string name="market_checkout_payment_processing">A ń ṣiṣẹ́ lórí ìsanwó</string>
 </resources>

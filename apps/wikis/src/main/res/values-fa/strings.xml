@@ -325,4 +325,5 @@
         <item quantity="other">نمایش %1$s دیدگاه نخست.</item>
     </plurals>
     <string name="wikis_settings_source_deleted">ویکی منبع حذف شده است.</string>
+    <string name="wikis_editor_changed">این صفحه در جای دیگری تغییر کرده است.</string>
 </resources>

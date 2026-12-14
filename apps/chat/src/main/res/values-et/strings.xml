@@ -192,4 +192,6 @@
     </plurals>
     <string name="chat_message_gap">Mõnda sõnumit ei õnnestunud vastu võtta</string>
     <string name="chat_message_gap_named">Mõnda sõnumit kasutajalt %1$s ei õnnestunud vastu võtta</string>
+    <string name="chat_message_unknown">Saadetud tundmatust või kustutatud seadmest</string>
+    <string name="chat_message_forwarded">Selle sõnumi ehtsust ei saa kinnitada</string>
 </resources>

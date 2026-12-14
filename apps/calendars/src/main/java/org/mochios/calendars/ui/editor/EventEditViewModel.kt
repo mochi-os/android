@@ -164,6 +164,13 @@ data class EditorUiState(
 /** An event to go on as, at the occurrence listed at [moment]. */
 data class Follow(val event: String, val moment: Long)
 
+/**
+ * The occurrence listed at [moment] that the override for this and future
+ * occurrences whose `RECURRENCE-ID` the listing gives as [override] governs,
+ * placed at [at], the form's start.
+ */
+data class Governed(val moment: Long, val override: Long, val at: Long)
+
 /** How long typing in a one-time event rests before it is saved. */
 private const val PAUSE = 1_000L
 
@@ -232,6 +239,19 @@ class EventEditViewModel @Inject constructor(
      */
     private val dated: Pair<Long, String>? = handle.get<String>("date")?.takeIf { it.isNotBlank() }?.let { date ->
         (handle.get<String>("occurrence")?.toLongOrNull() ?: 0) to date
+    }
+
+    /**
+     * The override for this and future occurrences the listing says governs
+     * the occurrence opened ([Instance.governor]), by its `RECURRENCE-ID` as
+     * the listing gives it, with the moment the listing gives the occurrence
+     * and where it places it, the form's start ([listed]): the occurrence
+     * opens from that override, not from the master. Null for none.
+     */
+    private val governed: Governed? = handle.get<String>("override")?.toLongOrNull()?.let { override ->
+        handle.get<String>("listed")?.toLongOrNull()?.let { at ->
+            Governed(handle.get<String>("occurrence")?.toLongOrNull() ?: 0, override, at)
+        }
     }
 
     init {
@@ -457,7 +477,15 @@ class EventEditViewModel @Inject constructor(
         // date, and gives the date beside it.
         val occurrence = named(loaded.components, moment, zone, dated?.takeIf { it.first == moment }?.second)
         val override = loaded.overrides().firstOrNull { matches(it, occurrence, zone) }
-        val shown = override ?: master ?: EventComponent("VEVENT")
+        // An occurrence no override names may be one an override for this
+        // and future occurrences governs, as the listing said: it shows that
+        // override's details at the place the listing gave it, and "This
+        // event" writes its own override from them.
+        val governing = governed?.takeIf { override == null && it.moment == moment }?.let { given ->
+            val named = named(loaded.components, given.override, zone)
+            loaded.overrides().firstOrNull { matches(it, named, zone) }?.let { found -> found to given.at }
+        }
+        val shown = override ?: governing?.first ?: master ?: EventComponent("VEVENT")
         val starts = shown.property("DTSTART")
         val allday = starts != null && CalendarsMapping.date(starts)
         val declared = starts?.let { CalendarsMapping.moment(it, zone) / 1000 } ?: loaded.start
@@ -467,9 +495,13 @@ class EventEditViewModel @Inject constructor(
         // An occurrence with no override of its own still shows its own times
         // rather than the series', which is the one the master declares, at
         // its reading in the series where the master is moved onto it.
-        val at = if (override == null && occurrence > 0) occurrence else declared
+        val at = when {
+            governing != null -> governing.second
+            override == null && occurrence > 0 -> occurrence
+            else -> declared
+        }
         val reading = when {
-            allday -> Reading()
+            allday || governing != null -> Reading()
             at == declared -> stored(shown, written(shown, zone), zone)
             master != null -> opening(master, occurrence, zone, given)
             else -> Reading()
@@ -1035,9 +1067,14 @@ internal fun written(
     val moved = saved.start - (saved.opened?.first?.start ?: saved.start)
     val shifted = when {
         !saved.recurring || saved.occurrence == 0L || scope == Scope.ONE -> current
+        // The occurrence the form is open on is the series' at the form's
+        // saved start, where the save put it ([landing]), not the one it was
+        // opened on moved by the edit: opened on an override's moved
+        // occurrence, that is the slot it replaced, which the series no
+        // longer has, and the next save of the series moved it again.
         else -> current.copy(
-            occurrence = saved.occurrence + moved,
-            moment = saved.moment + moved,
+            occurrence = saved.start,
+            moment = listing(saved.start, saved.allday, user),
             series = saved.series + moved,
         )
     }.let { state ->

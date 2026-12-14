@@ -24,6 +24,7 @@ import org.mochios.android.util.catching
 import org.mochios.feeds.api.FeedsApi
 import org.mochios.feeds.model.Post
 import org.mochios.feeds.model.SavedItem
+import org.mochios.feeds.model.SavedKey
 import org.mochios.feeds.model.SavedSnapshot
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -44,8 +45,9 @@ class SavedRepository @Inject constructor(
     private val _saved = MutableStateFlow<List<SavedItem>>(emptyList())
     val saved: StateFlow<List<SavedItem>> = _saved.asStateFlow()
 
-    private val _savedIds = MutableStateFlow<Set<String>>(emptySet())
-    val savedIds: StateFlow<Set<String>> = _savedIds.asStateFlow()
+    /** The saved posts by their feed and id, as the server keys them. */
+    private val _savedKeys = MutableStateFlow<Set<SavedKey>>(emptySet())
+    val savedKeys: StateFlow<Set<SavedKey>> = _savedKeys.asStateFlow()
 
     /** Guards the mirror's bookkeeping against the session's watcher. */
     private val lock = Any()
@@ -83,21 +85,22 @@ class SavedRepository @Inject constructor(
             if (!first) generation++
             account = null
             _saved.value = emptyList()
-            _savedIds.value = emptySet()
+            _savedKeys.value = emptySet()
         }
     }
 
-    fun isSaved(id: String): Boolean = _savedIds.value.contains(id)
+    /** Whether post [id] of feed [feed] is saved. */
+    fun isSaved(feed: String, id: String): Boolean = _savedKeys.value.contains(SavedKey(feed, id))
 
     private fun started(): Int = synchronized(lock) { generation }
 
     /** Puts [saved] in the mirror, unless the account has changed since
      *  [started]; [identity] is the account it was read for. */
-    private fun mirror(started: Int, saved: List<SavedItem>, ids: Set<String>, identity: String? = null) {
+    private fun mirror(started: Int, saved: List<SavedItem>, identity: String? = null) {
         synchronized(lock) {
             if (generation != started) return
             _saved.value = saved
-            _savedIds.value = ids
+            _savedKeys.value = saved.mapTo(HashSet()) { item -> item.key }
             if (identity != null) account = identity
         }
     }
@@ -116,7 +119,7 @@ class SavedRepository @Inject constructor(
             val saved = api.listSaved().unwrap().saved
             // Signed out, or in as somebody else, before the watcher has seen it.
             if (session.getBoundIdentity() != identity) return
-            mirror(started, saved, saved.map { it.post.id }.toSet(), identity)
+            mirror(started, saved, identity)
         } catch (e: CancellationException) {
             throw e
         } catch (_: Exception) {
@@ -127,38 +130,41 @@ class SavedRepository @Inject constructor(
     /** Toggle saved state. Returns the new state (true = now saved). Throws on
      *  API failure, after reverting the optimistic update. */
     suspend fun toggle(post: Post): Boolean =
-        if (isSaved(post.id)) {
-            remove(post.id); false
+        if (isSaved(post.feed, post.id)) {
+            remove(post.feed, post.id); false
         } else {
             add(post); true
         }
 
     suspend fun add(post: Post) {
-        if (isSaved(post.id)) return
+        val key = SavedKey(post.feed, post.id)
+        if (_savedKeys.value.contains(key)) return
         val snapshot = snapshotOf(post)
         val started = started()
         _saved.value = listOf(SavedItem(snapshot, System.currentTimeMillis() / 1000)) + _saved.value
-        _savedIds.value = _savedIds.value + post.id
-        settle(started, undo = { saved -> saved.filterNot { item -> item.post.id == post.id } }) {
-            api.addSaved(post.id, gson.toJson(snapshot)).unwrap()
+        _savedKeys.value = _savedKeys.value + key
+        settle(started, undo = { saved -> saved.filterNot { item -> item.key == key } }) {
+            api.addSaved(post.id, gson.toJson(snapshot), post.feed).unwrap()
         }
     }
 
-    suspend fun remove(id: String) {
+    /** Removes post [id] of feed [feed]: another feed's post sharing its id stays saved. */
+    suspend fun remove(feed: String, id: String) {
+        val key = SavedKey(feed, id)
         val previousSaved = _saved.value
-        if (!_savedIds.value.contains(id)) return
-        val removed = previousSaved.filter { item -> item.post.id == id }
+        if (!_savedKeys.value.contains(key)) return
+        val removed = previousSaved.filter { item -> item.key == key }
         val started = started()
-        _saved.value = previousSaved.filterNot { it.post.id == id }
-        _savedIds.value = _savedIds.value - id
-        settle(started, undo = { saved -> merged(saved, removed) }) { api.removeSaved(id).unwrap() }
+        _saved.value = previousSaved.filterNot { item -> item.key == key }
+        _savedKeys.value = _savedKeys.value - key
+        settle(started, undo = { saved -> merged(saved, removed) }) { api.removeSaved(id, feed).unwrap() }
     }
 
     suspend fun clear() {
         val started = started()
         val previousSaved = _saved.value
         _saved.value = emptyList()
-        _savedIds.value = emptySet()
+        _savedKeys.value = emptySet()
         settle(started, undo = { saved -> merged(saved, previousSaved) }) { api.clearSaved().unwrap() }
     }
 
@@ -184,7 +190,7 @@ class SavedRepository @Inject constructor(
             if (generation != started) return
             val saved = change(_saved.value)
             _saved.value = saved
-            _savedIds.value = saved.mapTo(HashSet()) { item -> item.post.id }
+            _savedKeys.value = saved.mapTo(HashSet()) { item -> item.key }
         }
     }
 
@@ -196,9 +202,9 @@ class SavedRepository @Inject constructor(
      */
     private fun merged(saved: List<SavedItem>, back: List<SavedItem>): List<SavedItem> {
         val result = saved.toMutableList()
-        val held = saved.mapTo(HashSet()) { item -> item.post.id }
+        val held = saved.mapTo(HashSet()) { item -> item.key }
         for (item in back) {
-            if (!held.add(item.post.id)) continue
+            if (!held.add(item.key)) continue
             val place = result.indexOfFirst { other -> other.created < item.created }
             result.add(if (place < 0) result.size else place, item)
         }

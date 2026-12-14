@@ -737,4 +737,9 @@
     <string name="market_audit_report_warn">விற்பனையாளர் எச்சரிக்கப்பட்டார்</string>
     <string name="market_chargeback_reason_noncompliant">விதிகளுக்கு இணங்காதது</string>
     <string name="market_dispute_reason_unknown">பிற காரணம்</string>
+    <string name="market_checkout_order_placed">ஆர்டர் வைக்கப்பட்டது</string>
+    <string name="market_checkout_subscription_started">சந்தா தொடங்கியது</string>
+    <string name="market_checkout_unpaid">கட்டணம் முடிக்கப்படவில்லை</string>
+    <string name="market_checkout_check_failed">கட்டணத்தைச் சரிபார்க்க முடியவில்லை</string>
+    <string name="market_checkout_payment_processing">கட்டணம் செயலாக்கப்படுகிறது</string>
 </resources>

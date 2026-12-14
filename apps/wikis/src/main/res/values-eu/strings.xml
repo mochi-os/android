@@ -322,4 +322,5 @@
         <item quantity="other">Lehen %1$s iruzkinak erakusten.</item>
     </plurals>
     <string name="wikis_settings_source_deleted">Jatorrizko wiki-a ezabatu egin da.</string>
+    <string name="wikis_editor_changed">Orri hau beste nonbait aldatu da.</string>
 </resources>

@@ -67,4 +67,7 @@
     <plurals name="staff_accounts_sales">
         <item quantity="other">%1$s 件銷售</item>
     </plurals>
+    <plurals name="staff_payments_toast_unrefunded">
+        <item quantity="other">已退款 %1$s；有 %2$s 筆收費未能退款</item>
+    </plurals>
 </resources>

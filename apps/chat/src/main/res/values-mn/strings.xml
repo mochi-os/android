@@ -192,4 +192,6 @@
     </plurals>
     <string name="chat_message_gap">Зарим мессежийг хүлээн авч чадсангүй</string>
     <string name="chat_message_gap_named">%1$s-ийн зарим мессежийг хүлээн авч чадсангүй</string>
+    <string name="chat_message_unknown">Үл мэдэгдэх эсвэл устгагдсан төхөөрөмжөөс илгээсэн</string>
+    <string name="chat_message_forwarded">Энэ мессежийн жинхэнэ эсэхийг баталгаажуулах боломжгүй</string>
 </resources>

@@ -116,7 +116,7 @@ class ScreensLeftTest {
     @Test
     fun `purchases left while they are read show no error`() {
         hold("-/orders/purchases", """{"orders": [], "total": 0}""")
-        val model = MyPurchasesViewModel(server.repository(context))
+        val model = MyPurchasesViewModel(SavedStateHandle(), server.repository(context))
         leave(model)
         assertNull("THE POINT: no error once left", model.uiState.value.error)
         assertTrue("nothing shown loaded", model.uiState.value.isInitialLoading)

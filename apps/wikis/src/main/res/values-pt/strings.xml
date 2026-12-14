@@ -325,4 +325,5 @@
         <item quantity="other">A mostrar os primeiros %1$s comentários.</item>
     </plurals>
     <string name="wikis_settings_source_deleted">O wiki de origem foi eliminado.</string>
+    <string name="wikis_editor_changed">Esta página foi alterada noutro local.</string>
 </resources>

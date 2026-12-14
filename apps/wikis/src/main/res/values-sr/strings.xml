@@ -335,4 +335,5 @@
         <item quantity="other">Приказује се првих %1$s коментара.</item>
     </plurals>
     <string name="wikis_settings_source_deleted">Изворни вики је обрисан.</string>
+    <string name="wikis_editor_changed">Ова страница је промењена на другом месту.</string>
 </resources>

@@ -43,6 +43,7 @@ import org.mochios.feeds.model.Feed
 import org.mochios.feeds.model.Permissions
 import org.mochios.feeds.model.Post
 import org.mochios.feeds.model.PublishAccount
+import org.mochios.feeds.model.SavedKey
 import org.mochios.feeds.model.Tag
 import org.mochios.feeds.model.articleImage
 import org.mochios.feeds.repository.FeedsInfoResult
@@ -98,9 +99,10 @@ class FeedViewModel @Inject constructor(
     @param:ApplicationContext private val context: Context,
 ) : ViewModel() {
 
-    /** Set of post ids the user has saved, mirrored from [SavedRepository] so
-     *  each post card can show its bookmark filled/empty without awaiting. */
-    val savedIds: StateFlow<Set<String>> = savedRepository.savedIds
+    /** The posts the user has saved, by feed and id, mirrored from
+     *  [SavedRepository] so each post card can show its bookmark filled/empty
+     *  without awaiting. */
+    val savedKeys: StateFlow<Set<SavedKey>> = savedRepository.savedKeys
 
     /** Count of real-time new posts, written in the bar beside the refresh
      *  button rather than injected into the pager while the user is reading. */
@@ -793,7 +795,7 @@ class FeedViewModel @Inject constructor(
     }
 
     /** Toggle the saved ("read-later") state of a post. The bookmark fill
-     *  updates optimistically via [savedIds]; a refused call puts it back,
+     *  updates optimistically via [savedKeys]; a refused call puts it back,
      *  and the failure is said. */
     fun toggleSave(post: Post) {
         viewModelScope.launch {

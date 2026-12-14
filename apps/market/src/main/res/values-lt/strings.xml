@@ -744,4 +744,9 @@
     <string name="market_audit_report_warn">Pardavėjas įspėtas</string>
     <string name="market_chargeback_reason_noncompliant">Neatitinka taisyklių</string>
     <string name="market_dispute_reason_unknown">Kita priežastis</string>
+    <string name="market_checkout_order_placed">Užsakymas pateiktas</string>
+    <string name="market_checkout_subscription_started">Prenumerata pradėta</string>
+    <string name="market_checkout_unpaid">Mokėjimas neužbaigtas</string>
+    <string name="market_checkout_check_failed">Nepavyko patikrinti mokėjimo</string>
+    <string name="market_checkout_payment_processing">Mokėjimas apdorojamas</string>
 </resources>

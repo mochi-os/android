@@ -345,4 +345,5 @@
         <item quantity="other">Показано перші %1$s коментаря.</item>
     </plurals>
     <string name="wikis_settings_source_deleted">Вихідну вікі видалено.</string>
+    <string name="wikis_editor_changed">Цю сторінку було змінено в іншому місці.</string>
 </resources>

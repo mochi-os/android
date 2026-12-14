@@ -325,4 +325,5 @@
         <item quantity="other">Ipinapakita ang unang %1$s komento.</item>
     </plurals>
     <string name="wikis_settings_source_deleted">Nabura na ang pinagmulang wiki.</string>
+    <string name="wikis_editor_changed">Binago ang pahinang ito sa ibang lugar.</string>
 </resources>

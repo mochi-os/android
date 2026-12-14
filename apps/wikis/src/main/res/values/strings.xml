@@ -152,6 +152,7 @@
     <string name="wikis_editor_created">Page created</string>
     <string name="wikis_editor_save_failed">Failed to save page</string>
     <string name="wikis_editor_create_failed">Failed to create page</string>
+    <string name="wikis_editor_changed">This page changed somewhere else.</string>
 
     <!-- Insert attachment dialog -->
     <string name="wikis_insert_dialog_title">Insert attachment</string>

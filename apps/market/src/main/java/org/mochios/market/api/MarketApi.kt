@@ -17,6 +17,7 @@ import org.mochios.market.model.Bid
 import org.mochios.market.model.BidResponse
 import org.mochios.market.model.BidsListResponse
 import org.mochios.market.model.Category
+import org.mochios.market.model.CheckoutConfirmation
 import org.mochios.market.model.Dispute
 import org.mochios.market.model.InboxReviewListResponse
 import org.mochios.market.model.Listing
@@ -209,6 +210,17 @@ interface MarketApi {
     suspend fun cancelReservation(
         @Field("listing") listing: String,
     ): Response<ApiResponse<OkResponse>>
+
+    /**
+     * What became of the Stripe Checkout [session] the buyer came back from.
+     * The Comptroller looks it up at Stripe, for the caller's own sessions
+     * only, and fulfils a paid one as the webhook would.
+     */
+    @FormUrlEncoded
+    @POST("-/checkout/confirm")
+    suspend fun confirmCheckout(
+        @Field("session") session: String,
+    ): Response<ApiResponse<CheckoutConfirmation>>
 
     /** Delete a listing by id. */
     @FormUrlEncoded

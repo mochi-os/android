@@ -192,4 +192,6 @@
     </plurals>
     <string name="chat_message_gap">ചില സന്ദേശങ്ങൾ സ്വീകരിക്കാൻ കഴിഞ്ഞില്ല</string>
     <string name="chat_message_gap_named">%1$s അയച്ച ചില സന്ദേശങ്ങൾ സ്വീകരിക്കാൻ കഴിഞ്ഞില്ല</string>
+    <string name="chat_message_unknown">അജ്ഞാതമായതോ ഇല്ലാതാക്കിയതോ ആയ ഒരു ഉപകരണത്തിൽ നിന്ന് അയച്ചത്</string>
+    <string name="chat_message_forwarded">ഈ സന്ദേശത്തിന്റെ ആധികാരികത സ്ഥിരീകരിക്കാനാവില്ല</string>
 </resources>

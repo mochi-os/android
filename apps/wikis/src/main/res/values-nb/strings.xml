@@ -325,4 +325,5 @@
         <item quantity="other">Viser de første %1$s kommentarene.</item>
     </plurals>
     <string name="wikis_settings_source_deleted">Kildewikien er slettet.</string>
+    <string name="wikis_editor_changed">Denne siden ble endret et annet sted.</string>
 </resources>

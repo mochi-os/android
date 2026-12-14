@@ -322,4 +322,5 @@
         <item quantity="other">پہلے %1$s تبصرے دکھائے جا رہے ہیں۔</item>
     </plurals>
     <string name="wikis_settings_source_deleted">ماخذ ویکی حذف کر دیا گیا ہے۔</string>
+    <string name="wikis_editor_changed">یہ صفحہ کہیں اور تبدیل کیا گیا ہے۔</string>
 </resources>

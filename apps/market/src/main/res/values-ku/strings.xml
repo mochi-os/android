@@ -737,4 +737,9 @@
     <string name="market_audit_report_warn">Firoşker hat hişyarkirin</string>
     <string name="market_chargeback_reason_noncompliant">Ne li gorî rêzikan</string>
     <string name="market_dispute_reason_unknown">Sedemeke din</string>
+    <string name="market_checkout_order_placed">Ferman hate danîn</string>
+    <string name="market_checkout_subscription_started">Abonetî dest pê kir</string>
+    <string name="market_checkout_unpaid">Dayîn temam nebû</string>
+    <string name="market_checkout_check_failed">Kontrolkirina dayînê neserkeftî bû</string>
+    <string name="market_checkout_payment_processing">Dayîn tê pêvajokirin</string>
 </resources>

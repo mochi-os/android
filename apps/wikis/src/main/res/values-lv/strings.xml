@@ -335,4 +335,5 @@
         <item quantity="other">Tiek rādīti pirmie %1$s komentāri.</item>
     </plurals>
     <string name="wikis_settings_source_deleted">Avota wiki ir izdzēsts.</string>
+    <string name="wikis_editor_changed">Šī lapa tika mainīta citur.</string>
 </resources>

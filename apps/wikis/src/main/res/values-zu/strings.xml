@@ -325,4 +325,5 @@
         <item quantity="other">Kubonisa amazwana %1$s okuqala.</item>
     </plurals>
     <string name="wikis_settings_source_deleted">I-wiki yomthombo isusiwe.</string>
+    <string name="wikis_editor_changed">Leli khasi lishintshiwe kwenye indawo.</string>
 </resources>

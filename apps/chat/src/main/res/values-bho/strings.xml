@@ -192,4 +192,6 @@
     </plurals>
     <string name="chat_message_gap">कुछ संदेश ना मिल पावल</string>
     <string name="chat_message_gap_named">%1$s के कुछ संदेश ना मिल पावल</string>
+    <string name="chat_message_unknown">अनजान भा मेटावल गइल डिवाइस से भेजल गइल</string>
+    <string name="chat_message_forwarded">एह संदेस के असलियत के पुष्टि ना हो सकेला</string>
 </resources>

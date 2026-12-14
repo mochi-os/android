@@ -149,9 +149,11 @@ data class ChatMessage(
      */
     val encrypted: Int = 0,
     /**
-     * A Matrix message read from a device the user distrusted ("distrusted")
-     * or one whose keys do not match those it was sent with ("mismatched");
-     * empty for any other, and from a server too old to say.
+     * A Matrix message read from a device the user distrusted ("distrusted"),
+     * one whose keys do not match those it was sent with ("mismatched"), or
+     * with a key made ("unknown") or passed on ("forwarded") by no device
+     * known to be the sender's; empty for any other, and from a server too
+     * old to say.
      */
     val warning: String = "",
 )

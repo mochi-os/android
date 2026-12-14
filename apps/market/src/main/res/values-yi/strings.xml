@@ -737,4 +737,9 @@
     <string name="market_audit_report_warn">פֿאַרקויפֿער געוואָרנט</string>
     <string name="market_chargeback_reason_noncompliant">נישט לויט די כּללים</string>
     <string name="market_dispute_reason_unknown">אַן אַנדער סיבה</string>
+    <string name="market_checkout_order_placed">באַשטעלונג געלייגט</string>
+    <string name="market_checkout_subscription_started">אַבאָנעמענט אָנגעהויבן</string>
+    <string name="market_checkout_unpaid">באַצאָלונג נישט פֿאַרענדיקט</string>
+    <string name="market_checkout_check_failed">ניט געלונגען צו קאָנטראָלירן די באַצאָלונג</string>
+    <string name="market_checkout_payment_processing">באַצאָלונג ווערט פּראַצעסירט</string>
 </resources>

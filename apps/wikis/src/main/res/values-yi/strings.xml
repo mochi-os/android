@@ -325,4 +325,5 @@
         <item quantity="other">ווײַזט די ערשטע %1$s קאָמענטאַרן.</item>
     </plurals>
     <string name="wikis_settings_source_deleted">דער מקור־וויקי איז אויסגעמעקט געוואָרן.</string>
+    <string name="wikis_editor_changed">דאָס זײַטל איז געביטן געוואָרן ערגעץ אַנדערש.</string>
 </resources>

@@ -325,4 +325,5 @@
         <item quantity="other">Die ersten %1$s Kommentare werden angezeigt.</item>
     </plurals>
     <string name="wikis_settings_source_deleted">Das Quell-Wiki wurde gelöscht.</string>
+    <string name="wikis_editor_changed">Diese Seite wurde an anderer Stelle geändert.</string>
 </resources>

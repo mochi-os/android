@@ -732,4 +732,9 @@
     <string name="market_audit_report_warn">ရောင်းသူကို သတိပေးပြီး</string>
     <string name="market_chargeback_reason_noncompliant">စည်းမျဉ်းနှင့် မကိုက်ညီ</string>
     <string name="market_dispute_reason_unknown">အခြားအကြောင်းရင်း</string>
+    <string name="market_checkout_order_placed">အော်ဒါ တင်ပြီးပါပြီ</string>
+    <string name="market_checkout_subscription_started">စာရင်းသွင်းမှု စတင်ပြီး</string>
+    <string name="market_checkout_unpaid">ငွေပေးချေမှု မပြီးစီးပါ</string>
+    <string name="market_checkout_check_failed">ငွေပေးချေမှုကို စစ်ဆေး၍ မရပါ</string>
+    <string name="market_checkout_payment_processing">ငွေပေးချေမှု လုပ်ဆောင်နေသည်</string>
 </resources>

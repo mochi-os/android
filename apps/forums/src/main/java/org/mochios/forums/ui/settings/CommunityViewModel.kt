@@ -41,6 +41,7 @@ sealed interface CommunityEvent {
 class CommunityViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
     private val repository: ForumsRepository,
+    private val stepUpClient: ForumsStepUpClient,
 ) : ViewModel() {
 
     val forumId: String = savedStateHandle["forumId"] ?: ""
@@ -81,9 +82,28 @@ class CommunityViewModel @Inject constructor(
         }
     }
 
-    fun withdraw() = change(R.string.forums_community_withdraw_failed) {
-        _state.value = repository.withdrawCommunity(forumId)
-        _events.emit(CommunityEvent.Done(R.string.forums_community_withdrawn))
+    /** The step-up withdrawing the community asks for; [StepUpHost] renders it. */
+    val stepUp = StepUpController(
+        client = stepUpClient,
+        scope = viewModelScope,
+        onError = { e ->
+            _events.tryEmit(CommunityEvent.Failure(e.toMochiError(), R.string.forums_community_withdraw_failed))
+        },
+    )
+
+    /**
+     * Withdraw the community once the user confirms it is them: it goes with
+     * what it published and its followers, which signing in again does not
+     * bring back.
+     */
+    fun withdraw() {
+        if (_busy.value) return
+        stepUp.request { token ->
+            change(R.string.forums_community_withdraw_failed) {
+                _state.value = repository.withdrawCommunity(forumId, token, stepUpClient.pin(token))
+                _events.emit(CommunityEvent.Done(R.string.forums_community_withdrawn))
+            }
+        }
     }
 
     /**

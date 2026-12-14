@@ -163,6 +163,7 @@ internal fun CommunitySection(viewModel: CommunityViewModel) {
             }
         }
     }
+    StepUpHost(viewModel.stepUp)
 }
 
 /**

@@ -365,4 +365,5 @@
         <item quantity="other">Yn dangos y %1$s sylw cyntaf.</item>
     </plurals>
     <string name="wikis_settings_source_deleted">Mae\'r wici ffynhonnell wedi\'i dileu.</string>
+    <string name="wikis_editor_changed">Newidiwyd y dudalen hon yn rhywle arall.</string>
 </resources>

@@ -315,4 +315,5 @@
         <item quantity="other">កំពុងបង្ហាញមតិយោបល់ %1$s ដំបូង។</item>
     </plurals>
     <string name="wikis_settings_source_deleted">វិគីប្រភពត្រូវបានលុប។</string>
+    <string name="wikis_editor_changed">ទំព័រនេះត្រូវបានផ្លាស់ប្ដូរនៅកន្លែងផ្សេង។</string>
 </resources>

@@ -193,4 +193,6 @@
     </plurals>
     <string name="chat_message_gap">מע האָט נישט געקענט באַקומען עטלעכע בריוו</string>
     <string name="chat_message_gap_named">מע האָט נישט געקענט באַקומען עטלעכע בריוו פֿון %1$s</string>
+    <string name="chat_message_unknown">געשיקט פֿון אַן אומבאַקאַנט אָדער אויסגעמעקט מכשיר</string>
+    <string name="chat_message_forwarded">מע קען ניט באַשטעטיקן אַז דער מעסעדזש איז עכט</string>
 </resources>

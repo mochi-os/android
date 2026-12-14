@@ -408,16 +408,20 @@ fun PageEditorScreen(
 
     DiscardDialog(guard)
 
-    state.changed?.let { message ->
-        // The page changed somewhere else since it was loaded, and the save
-        // was refused rather than written over that change: load the page as
-        // it now stands, or keep the draft to copy from.
+    if (state.changed) {
+        // The page changed somewhere else since the draft was made, and the
+        // save was refused rather than written over that change. The draft
+        // stays, now made from the page as it stands: View opens that page
+        // above the editor, and saving again replaces what changed.
         MochiAlertDialog(
             onDismissRequest = viewModel::dismissChanged,
-            text = message,
-            confirmText = stringResource(MochiR.string.common_refresh),
-            onConfirm = viewModel::reload,
-            dismissText = stringResource(MochiR.string.common_cancel),
+            text = stringResource(R.string.wikis_editor_changed),
+            confirmText = stringResource(R.string.wikis_history_view_action),
+            onConfirm = {
+                viewModel.dismissChanged()
+                navController.navigate(WikisApp.pageView(viewModel.wikiId, state.slug))
+            },
+            dismissText = stringResource(MochiR.string.common_close),
         )
     }
 

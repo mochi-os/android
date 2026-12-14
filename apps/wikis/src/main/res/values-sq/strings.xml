@@ -322,4 +322,5 @@
         <item quantity="other">Po shfaqen %1$s komentet e para.</item>
     </plurals>
     <string name="wikis_settings_source_deleted">Wiki-u burim është fshirë.</string>
+    <string name="wikis_editor_changed">Kjo faqe u ndryshua diku tjetër.</string>
 </resources>

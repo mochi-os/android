@@ -325,4 +325,5 @@
         <item quantity="other">पहिल्या %1$s टिप्पण्या दाखवत आहे.</item>
     </plurals>
     <string name="wikis_settings_source_deleted">स्रोत विकी हटवली गेली आहे.</string>
+    <string name="wikis_editor_changed">हे पान इतरत्र बदलले गेले आहे.</string>
 </resources>

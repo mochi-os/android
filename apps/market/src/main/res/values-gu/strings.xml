@@ -737,4 +737,9 @@
     <string name="market_audit_report_warn">વેચનારને ચેતવણી આપી</string>
     <string name="market_chargeback_reason_noncompliant">નિયમોનું પાલન ન કરતું</string>
     <string name="market_dispute_reason_unknown">અન્ય કારણ</string>
+    <string name="market_checkout_order_placed">ઓર્ડર મૂક્યો</string>
+    <string name="market_checkout_subscription_started">સબ્સ્ક્રિપ્શન શરૂ થયું</string>
+    <string name="market_checkout_unpaid">ચુકવણી પૂર્ણ થઈ નથી</string>
+    <string name="market_checkout_check_failed">ચુકવણી તપાસવામાં નિષ્ફળ</string>
+    <string name="market_checkout_payment_processing">ચુકવણી પ્રક્રિયામાં છે</string>
 </resources>

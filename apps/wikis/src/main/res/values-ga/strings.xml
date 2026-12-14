@@ -355,4 +355,5 @@
         <item quantity="other">Ag taispeáint an chéad %1$s nóta tráchta.</item>
     </plurals>
     <string name="wikis_settings_source_deleted">Scriosadh an vicí foinse.</string>
+    <string name="wikis_editor_changed">Athraíodh an leathanach seo in áit eile.</string>
 </resources>

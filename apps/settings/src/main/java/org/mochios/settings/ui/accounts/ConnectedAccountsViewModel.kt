@@ -26,6 +26,8 @@ import org.mochios.settings.api.ConnectedAccount
 import org.mochios.settings.api.ConnectedAccountsApi
 import org.mochios.settings.api.Device
 import org.mochios.settings.api.Provider
+import org.mochios.settings.ui.login.SettingsStepUpClient
+import org.mochios.settings.ui.login.StepUpController
 import javax.inject.Inject
 
 data class ConnectedAccountsUiState(
@@ -39,6 +41,7 @@ data class ConnectedAccountsUiState(
 @HiltViewModel
 class ConnectedAccountsViewModel @Inject constructor(
     private val api: ConnectedAccountsApi,
+    private val stepUpClient: SettingsStepUpClient,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(ConnectedAccountsUiState())
@@ -46,6 +49,19 @@ class ConnectedAccountsViewModel @Inject constructor(
 
     private val _toasts = MutableSharedFlow<String>(extraBufferCapacity = 4)
     val toasts: SharedFlow<String> = _toasts.asSharedFlow()
+
+    /**
+     * Step-up gate for a hosted network account's removal, which takes it
+     * off its network with everything it published, as the Networks screen's
+     * does. The removal reports its own failure; this reports only a failure
+     * to start one. Its proof is held to the server that issued it
+     * ([SettingsStepUpClient.pin]).
+     */
+    val stepUp = StepUpController(
+        client = stepUpClient,
+        scope = viewModelScope,
+        onError = { e -> _uiState.value = _uiState.value.copy(error = e.toMochiError()) },
+    )
 
     init { refresh() }
 
@@ -81,7 +97,17 @@ class ConnectedAccountsViewModel @Inject constructor(
         api.add(payload).unwrapRaw()
     }
 
-    fun remove(id: String) = mutate { api.remove(id).unwrapEmpty() }
+    /**
+     * Remove [account]: a hosted network account behind a step-up whose
+     * proof the removal spends, any other at once.
+     */
+    fun remove(account: ConnectedAccount) {
+        if (account.hosted == true) {
+            stepUp.request { token -> mutate { api.remove(account.id, token, stepUpClient.pin(token)).unwrapEmpty() } }
+        } else {
+            mutate { api.remove(account.id).unwrapEmpty() }
+        }
+    }
 
     /** Forget a device: the server drops its push account with it. */
     fun forgetDevice(id: String) = mutate { api.forgetDevice(id).unwrapEmpty() }

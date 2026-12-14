@@ -29,6 +29,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.mochios.android.auth.PasskeyManager
 import org.mochios.android.auth.SessionManager
 import org.mochios.android.files.FileStore
 import org.mochios.android.share.EXTRA_ADDRESS
@@ -53,12 +54,15 @@ import org.mochios.forums.ui.newpost.NewPostViewModel
 import org.mochios.forums.ui.post.PostViewModel
 import org.mochios.forums.ui.settings.CommunityEvent
 import org.mochios.forums.ui.settings.CommunityViewModel
+import org.mochios.forums.ui.settings.ForumsStepUpClient
+import org.mochios.forums.ui.settings.StepUpController
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
+import java.net.URLDecoder
 import java.util.concurrent.ConcurrentLinkedQueue
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
@@ -104,7 +108,8 @@ class ForumsNetworksViewModelsTest {
         server.dispatcher = object : Dispatcher() {
             override fun dispatch(request: RecordedRequest): MockResponse {
                 val path = request.path.orEmpty().substringBefore("?")
-                requests.add(path to request.body.readUtf8())
+                val body = request.body.readUtf8()
+                requests.add(path to body)
                 return when (path) {
                     "/forums/-/post/create" -> ok("""{"id": "p9", "forum": "f1"}""")
                     "/forums/f1/-/p1" -> ok("""{"forum": {"id": "f1"}, "post": $post, "comments": []}""")
@@ -140,6 +145,9 @@ class ForumsNetworksViewModelsTest {
                     "/forums/f1/-/publish" -> ok("""{"published": false, "domains": ["b.example", "a.example"], "handles": []}""")
                     "/forums/f1/-/publish/set" -> ok("""{"published": true, "address": "https://a.example/c/books", "identifier": "!books@a.example", "domains": []}""")
                     "/forums/f1/-/publish/clear" -> ok("""{"published": false, "domains": ["a.example"]}""")
+                    // An emailed step-up code is answered with a proof named as the code is.
+                    "/forums/-/reauthentication/code/verify" ->
+                        ok("""{"token": "${URLDecoder.decode(body.substringAfter("code="), "UTF-8")}"}""")
                     "/forums/f1/-/sensitive/set" -> {
                         sensitiveGate?.await(5, TimeUnit.SECONDS)
                         if (refuseSensitive) MockResponse().setResponseCode(403).setBody("""{"error": "forbidden", "message": "No"}""")
@@ -349,9 +357,20 @@ class ForumsNetworksViewModelsTest {
         assertEquals("cfp", opened)
     }
 
+    /** The forums step-up client against the stand-in server, which answers an emailed code with a proof named as the code is. */
+    private fun stepUpClient() = ForumsStepUpClient(api, PasskeyManager(context, SessionManager(context)))
+
+    private fun community() = CommunityViewModel(SavedStateHandle(mapOf("forumId" to "f1")), repository, stepUpClient())
+
+    /** Prove the step-up [controller] waits on with an emailed code, as the dialog does, and hand the proof over. */
+    private fun prove(controller: StepUpController, token: String) {
+        val proof = runBlocking { withTimeout(5_000) { controller.client.verifyEmail(token) } }.token
+        controller.onVerified(checkNotNull(proof) { "the server answered no proof" })
+    }
+
     @Test
-    fun `a forum is published as a community on the domain chosen, and withdrawn`() {
-        val model = CommunityViewModel(SavedStateHandle(mapOf("forumId" to "f1")), repository)
+    fun `a forum is published as a community on the domain chosen, and withdrawn once the user confirms it is them`() {
+        val model = community()
         val events = mutableListOf<CommunityEvent>()
         val job = CoroutineScope(Dispatchers.Unconfined).launch { model.events.collect { events.add(it) } }
         model.load(sensitive = false)
@@ -362,8 +381,25 @@ class ForumsNetworksViewModelsTest {
         assertEquals("forum=f1&name=books&domain=a.example", sent("/forums/f1/-/publish/set"))
         assertTrue(events.contains(CommunityEvent.Done(R.string.forums_community_published)))
         model.withdraw()
+        assertTrue("THE POINT: withdrawing asks for the step-up", model.stepUp.visible.value)
+        assertNull("THE POINT: nothing is sent before the user confirms it is them", sent("/forums/f1/-/publish/clear"))
+        prove(model.stepUp, "proof1")
         until("the withdrawal") { model.state.value?.published == false }
+        assertEquals("THE POINT: the withdrawal carries the proof", "forum=f1&token=proof1", sent("/forums/f1/-/publish/clear"))
         job.cancel()
+    }
+
+    @Test
+    fun `a step-up backed out of withdraws nothing`() {
+        val model = community()
+        model.load(sensitive = false)
+        until("the state") { model.state.value != null }
+        model.withdraw()
+        assertTrue(model.stepUp.visible.value)
+        model.stepUp.cancel()
+        shadowOf(Looper.getMainLooper()).idleFor(200, TimeUnit.MILLISECONDS)
+        assertNull("THE POINT: no withdrawal goes without the step-up", sent("/forums/f1/-/publish/clear"))
+        assertFalse(model.busy.value)
     }
 
     // The switch keeps its look while its change goes, so a tap meanwhile
@@ -372,7 +408,7 @@ class ForumsNetworksViewModelsTest {
     fun `the sensitive mark takes no second tap while its change goes`() {
         val gate = CountDownLatch(1)
         sensitiveGate = gate
-        val model = CommunityViewModel(SavedStateHandle(mapOf("forumId" to "f1")), repository)
+        val model = community()
         model.load(sensitive = false)
         model.setSensitive(true)
         until("the change sent") { requests.any { it.first == "/forums/f1/-/sensitive/set" } }
@@ -387,7 +423,7 @@ class ForumsNetworksViewModelsTest {
 
     @Test
     fun `the sensitive mark is saved, and put back when the server refuses it`() {
-        val model = CommunityViewModel(SavedStateHandle(mapOf("forumId" to "f1")), repository)
+        val model = community()
         model.load(sensitive = false)
         model.setSensitive(true)
         until("the mark") { sent("/forums/f1/-/sensitive/set") != null && !model.busy.value }

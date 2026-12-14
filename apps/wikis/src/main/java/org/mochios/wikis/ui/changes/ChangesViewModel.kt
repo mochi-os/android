@@ -31,15 +31,19 @@ data class ChangesUiState(
     /** Where the next page of changes stands: a failed one is held with its reason until retried. */
     val load: LoadState = LoadState.Idle,
     val changes: List<Change> = emptyList(),
-    val total: Int = 0,
-    val offset: Int = 0,
+    /**
+     * Where the next page starts, as the server named it; null once it said
+     * no change remains. A cursor, not a count: changes written while the
+     * list is open neither repeat a row nor leave the list short of a total.
+     */
+    val next: String? = null,
     val wiki: WikiInfo? = null,
     val permissions: WikiPermissions = WikiPermissions(),
     /** Why the wiki's information or the first page would not load. */
     val error: MochiError? = null,
 ) {
-    /** True when more changes remain on the server beyond what's loaded. */
-    val hasMore: Boolean get() = changes.size < total
+    /** True when the server said more changes remain beyond what's loaded. */
+    val hasMore: Boolean get() = next != null
 }
 
 @HiltViewModel
@@ -84,13 +88,12 @@ class ChangesViewModel @Inject constructor(
             _uiState.value = _uiState.value.copy(isLoading = true, error = null)
             try {
                 information.ensure()
-                val response = repository.getChanges(wikiId, PAGE_SIZE, 0)
+                val response = repository.getChanges(wikiId, PAGE_SIZE, null)
                 _uiState.value = _uiState.value.copy(
                     isLoading = false,
                     load = LoadState.Idle,
                     changes = response.changes,
-                    total = response.total,
-                    offset = response.changes.size,
+                    next = response.next,
                     error = null,
                 )
             } catch (e: CancellationException) {
@@ -111,15 +114,14 @@ class ChangesViewModel @Inject constructor(
         _uiState.value = current.copy(load = LoadState.Loading)
         viewModelScope.launch {
             try {
-                val response = repository.getChanges(wikiId, PAGE_SIZE, current.offset)
-                // De-dup against already-loaded ids in case rows shifted between pages.
+                val response = repository.getChanges(wikiId, PAGE_SIZE, current.next)
+                // De-dup against already-loaded ids, should a row be answered twice.
                 val seen = current.changes.mapTo(mutableSetOf()) { it.id }
                 val merged = current.changes + response.changes.filter { it.id !in seen }
                 _uiState.value = _uiState.value.copy(
                     load = LoadState.Idle,
                     changes = merged,
-                    total = response.total,
-                    offset = current.offset + response.changes.size,
+                    next = response.next,
                 )
             } catch (e: CancellationException) {
                 throw e

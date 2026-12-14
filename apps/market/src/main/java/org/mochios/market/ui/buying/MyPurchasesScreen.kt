@@ -57,6 +57,7 @@ fun MyPurchasesScreen(
     viewModel: MyPurchasesViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsState()
+    CheckoutNoticeEffect(viewModel.checkout, R.string.market_checkout_order_placed)
 
     MarketLayout(
         navController = navController,

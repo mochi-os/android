@@ -737,4 +737,9 @@
     <string name="market_audit_report_warn">فروخت کنندہ کو وارننگ دی گئی</string>
     <string name="market_chargeback_reason_noncompliant">قواعد کے مطابق نہیں</string>
     <string name="market_dispute_reason_unknown">دیگر وجہ</string>
+    <string name="market_checkout_order_placed">آرڈر دے دیا گیا</string>
+    <string name="market_checkout_subscription_started">سبسکرپشن شروع ہو گئی</string>
+    <string name="market_checkout_unpaid">ادائیگی مکمل نہیں ہوئی</string>
+    <string name="market_checkout_check_failed">ادائیگی چیک کرنے میں ناکامی</string>
+    <string name="market_checkout_payment_processing">ادائیگی پر کارروائی ہو رہی ہے</string>
 </resources>

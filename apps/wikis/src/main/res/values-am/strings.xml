@@ -325,4 +325,5 @@
         <item quantity="other">የመጀመሪያዎቹን %1$s አስተያየቶች በማሳየት ላይ።</item>
     </plurals>
     <string name="wikis_settings_source_deleted">የምንጩ ዊኪ ተሰርዟል።</string>
+    <string name="wikis_editor_changed">ይህ ገጽ በሌላ ቦታ ተቀይሯል።</string>
 </resources>

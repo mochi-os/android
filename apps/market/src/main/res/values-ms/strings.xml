@@ -732,4 +732,9 @@
     <string name="market_audit_report_warn">Penjual diperingati</string>
     <string name="market_chargeback_reason_noncompliant">Tidak mematuhi peraturan</string>
     <string name="market_dispute_reason_unknown">Sebab lain</string>
+    <string name="market_checkout_order_placed">Pesanan dibuat</string>
+    <string name="market_checkout_subscription_started">Langganan dimulakan</string>
+    <string name="market_checkout_unpaid">Pembayaran tidak selesai</string>
+    <string name="market_checkout_check_failed">Gagal menyemak pembayaran</string>
+    <string name="market_checkout_payment_processing">Pembayaran sedang diproses</string>
 </resources>

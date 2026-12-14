@@ -750,4 +750,9 @@
     <string name="market_audit_report_warn">Прадаўцу зроблена папярэджанне</string>
     <string name="market_chargeback_reason_noncompliant">Не адпавядае правілам</string>
     <string name="market_dispute_reason_unknown">Іншая прычына</string>
+    <string name="market_checkout_order_placed">Заказ размешчаны</string>
+    <string name="market_checkout_subscription_started">Падпіска пачалася</string>
+    <string name="market_checkout_unpaid">Аплата не завершана</string>
+    <string name="market_checkout_check_failed">Не ўдалося праверыць плацёж</string>
+    <string name="market_checkout_payment_processing">Плацёж апрацоўваецца</string>
 </resources>

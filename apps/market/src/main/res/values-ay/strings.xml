@@ -732,4 +732,9 @@
     <string name="market_audit_report_warn">Aljiri yatiyata</string>
     <string name="market_chargeback_reason_noncompliant">Kamachir jan phuqhata</string>
     <string name="market_dispute_reason_unknown">Yaqha amtawi</string>
+    <string name="market_checkout_order_placed">Pedido uchata</string>
+    <string name="market_checkout_subscription_started">Suscripción qalltatawa</string>
+    <string name="market_checkout_unpaid">Pago janiw tukuyatäkiti</string>
+    <string name="market_checkout_check_failed">Janiw pago uñakipañ atkiti</string>
+    <string name="market_checkout_payment_processing">Pago lurasiski</string>
 </resources>

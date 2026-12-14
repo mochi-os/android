@@ -345,4 +345,5 @@
         <item quantity="other">Zobrazuje sa prvých %1$s komentárov.</item>
     </plurals>
     <string name="wikis_settings_source_deleted">Zdrojová wiki bola odstránená.</string>
+    <string name="wikis_editor_changed">Táto stránka bola zmenená inde.</string>
 </resources>

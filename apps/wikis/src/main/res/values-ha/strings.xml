@@ -325,4 +325,5 @@
         <item quantity="other">Ana nuna sharhi %1$s na farko.</item>
     </plurals>
     <string name="wikis_settings_source_deleted">An goge wiki na asali.</string>
+    <string name="wikis_editor_changed">An canza wannan shafi a wani wuri.</string>
 </resources>

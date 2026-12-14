@@ -118,6 +118,7 @@
     <string name="wikis_editor_created">頁面已建立</string>
     <string name="wikis_editor_save_failed">無法儲存頁面</string>
     <string name="wikis_editor_create_failed">無法建立頁面</string>
+    <string name="wikis_editor_changed">呢個頁面喺其他地方改咗。</string>
     <string name="wikis_insert_dialog_title">插入附件</string>
     <string name="wikis_insert_dialog_subtitle">揀一個附件插入頁面，或者上載新檔案。</string>
     <string name="wikis_insert_dialog_upload_new">上載新檔案</string>

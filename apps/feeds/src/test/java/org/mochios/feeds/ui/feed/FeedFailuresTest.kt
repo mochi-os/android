@@ -35,6 +35,7 @@ import org.mochios.android.websocket.SocketSession
 import org.mochios.feeds.api.FeedsApi
 import org.mochios.feeds.api.MenuApi
 import org.mochios.feeds.model.Post
+import org.mochios.feeds.model.SavedKey
 import org.mochios.feeds.repository.FeedsRepository
 import org.mochios.feeds.repository.SavedRepository
 import org.mochios.feeds.ui.feedlist.FeedListViewModel
@@ -253,7 +254,7 @@ class FeedFailuresTest {
         refused = setOf("/feeds/-/saved/add")
         model.toggleSave(Post(id = "a", feed = "f1"))
         assertNotNull("THE POINT: the refusal is said", failure().error)
-        assertFalse(model.savedIds.value.contains("a"))
+        assertFalse(model.savedKeys.value.contains(SavedKey("f1", "a")))
     }
 
     @Test

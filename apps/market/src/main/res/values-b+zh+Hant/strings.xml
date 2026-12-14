@@ -732,4 +732,9 @@
     <string name="market_audit_report_warn">賣家已收到警告</string>
     <string name="market_chargeback_reason_noncompliant">不合規</string>
     <string name="market_dispute_reason_unknown">其他原因</string>
+    <string name="market_checkout_order_placed">已下單</string>
+    <string name="market_checkout_subscription_started">訂閱已開始</string>
+    <string name="market_checkout_unpaid">付款未完成</string>
+    <string name="market_checkout_check_failed">檢查付款失敗</string>
+    <string name="market_checkout_payment_processing">付款處理中</string>
 </resources>

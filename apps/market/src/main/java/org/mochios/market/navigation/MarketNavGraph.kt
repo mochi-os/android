@@ -61,6 +61,13 @@ object MarketApp {
      */
     const val SELLER_SETTINGS_PATTERN =
         "market/account/seller?state={state}&error={error}&error_description={error_description}"
+    /**
+     * The purchases and the subscriptions also receive a return from Stripe
+     * Checkout: `session` names the Checkout session the buyer came back
+     * from, which the screen asks the Comptroller about (CheckoutReturn).
+     */
+    const val PURCHASES_PATTERN = "market/purchases?session={session}"
+    const val SUBSCRIPTIONS_PATTERN = "market/subscriptions?session={session}"
 
     // ---- Detail route patterns ----
     const val LISTING_DETAIL = "market/listing/{id}?title={title}"
@@ -95,6 +102,20 @@ object MarketApp {
     fun newListing(title: String) = "market/listings/new?title=" + Uri.encode(title)
     fun checkout(listingId: String): String? = segment(listingId)?.let { part -> "market/checkout/$part" }
     fun purchaseDetail(orderId: String): String? = segment(orderId)?.let { part -> "market/purchases/$part" }
+    /** The purchases, asking what became of Checkout [session] when it is one. */
+    fun purchases(session: String?): String = checkoutSession(session)?.let { value -> "$PURCHASES?session=$value" } ?: PURCHASES
+    /** The subscriptions, asking what became of Checkout [session] when it is one. */
+    fun subscriptions(session: String?): String =
+        checkoutSession(session)?.let { value -> "$SUBSCRIPTIONS?session=$value" } ?: SUBSCRIPTIONS
+
+    /**
+     * [value] when it has the shape of a Stripe Checkout session id
+     * (`cs_test_...`, `cs_live_...`), else null. It rides in an intent any app
+     * can send, so it may carry nothing a route or a request would read as
+     * more than one value; the Comptroller answers only for the caller's own
+     * sessions.
+     */
+    fun checkoutSession(value: String?): String? = value?.takeIf { text -> text.matches(SESSION) }
     fun saleDetail(orderId: String): String? = segment(orderId)?.let { part -> "market/sales/$part" }
     fun messageThread(listingId: String, threadId: String, buyer: String? = null): String? {
         val listing = segment(listingId) ?: return null
@@ -139,9 +160,9 @@ object MarketApp {
                 listOfNotNull(listingDetail(id), thread?.let { messageThread(id, it) })
             }
             "bids" -> listOf(BIDS)
-            "purchases" -> order(id, PURCHASES, purchaseDetail(id.orEmpty()), query("thread"))
+            "purchases" -> order(id, purchases(query("session")), purchaseDetail(id.orEmpty()), query("thread"))
             "sales" -> order(id, SALES, saleDetail(id.orEmpty()), query("thread"))
-            "subscriptions" -> listOf(SUBSCRIPTIONS)
+            "subscriptions" -> listOf(subscriptions(query("session")))
             "subscribers" -> listOf(SUBSCRIBERS)
             "account" -> when (id) {
                 null -> listOf(ACCOUNT)
@@ -168,15 +189,20 @@ object MarketApp {
 
     /**
      * Where Stripe Checkout's return to the app (`mochi://market/checkout/<outcome>`)
-     * leads, as a `/market/...` link: a paid subscription to the
-     * subscriptions, any other success to the purchases, and a cancel back to
-     * its listing, or the market when the listing is not an id. Null for an
-     * outcome it does not know. The values ride in an intent any app can send,
-     * so a listing is accepted only in an identifier's shape: it cannot smuggle
-     * path segments or a query of its own into the route.
+     * leads, as a `/market/...` link: a subscription to the subscriptions, any
+     * other success to the purchases, either carrying the Checkout [session]
+     * so the screen asks what became of the payment rather than take the
+     * return as proof of it, and a cancel back to its listing, or the market
+     * when the listing is not an id. Null for an outcome it does not know. The
+     * values ride in an intent any app can send, so a listing is accepted only
+     * in an identifier's shape and a session only in a session's: neither can
+     * smuggle path segments or a query of its own into the route.
      */
-    fun checkoutReturn(outcome: String, kind: String?, listing: String?): String? = when (outcome) {
-        "success" -> if (kind == "subscription") "/market/subscriptions" else "/market/purchases"
+    fun checkoutReturn(outcome: String, kind: String?, listing: String?, session: String? = null): String? = when (outcome) {
+        "success" -> {
+            val query = checkoutSession(session)?.let { value -> "?session=$value" }.orEmpty()
+            (if (kind == "subscription") "/market/subscriptions" else "/market/purchases") + query
+        }
         "cancel" -> listing?.takeIf { value -> value.matches(IDENTIFIER) }
             ?.let { value -> "/market/listing/$value" }
             ?: "/market"
@@ -185,6 +211,9 @@ object MarketApp {
 
     /** The shape of an id a link may carry into a route. */
     private val IDENTIFIER = Regex("[A-Za-z0-9]{1,64}")
+
+    /** The shape of a Stripe Checkout session id. */
+    private val SESSION = Regex("cs_[A-Za-z0-9_]{1,250}")
 }
 
 /** Go to [route], one of [MarketApp]'s builders' answers: none, for an id no route can carry, goes nowhere. */
@@ -224,10 +253,16 @@ fun NavGraphBuilder.marketNavGraph(
     composable(MarketApp.LISTINGS) { MyListingsScreen(navController = navController) }
     composable(MarketApp.SALES) { MySalesScreen(navController = navController) }
     composable(MarketApp.SUBSCRIBERS) { MySubscribersScreen(navController = navController) }
-    composable(MarketApp.PURCHASES) { MyPurchasesScreen(navController = navController) }
+    composable(
+        route = MarketApp.PURCHASES_PATTERN,
+        arguments = listOf(checkoutArgument()),
+    ) { MyPurchasesScreen(navController = navController) }
     composable(MarketApp.SAVED) { SavedListingsScreen(navController = navController) }
     composable(MarketApp.BIDS) { MyBidsScreen(navController = navController) }
-    composable(MarketApp.SUBSCRIPTIONS) { MySubscriptionsScreen(navController = navController) }
+    composable(
+        route = MarketApp.SUBSCRIPTIONS_PATTERN,
+        arguments = listOf(checkoutArgument()),
+    ) { MySubscriptionsScreen(navController = navController) }
     composable(MarketApp.MESSAGES) { MessagesInboxScreen(navController = navController) }
     composable(MarketApp.REVIEWS) { ReviewsScreen(navController = navController) }
     composable(MarketApp.ACCOUNT) { AccountSettingsScreen(navController = navController) }
@@ -306,4 +341,11 @@ fun NavGraphBuilder.marketNavGraph(
         route = MarketApp.PROFILE_PATTERN,
         arguments = listOf(navArgument("accountId") { type = NavType.StringType }),
     ) { PublicProfileScreen(navController = navController) }
+}
+
+/** The Stripe Checkout session a purchases or subscriptions route may carry, none by default. */
+private fun checkoutArgument() = navArgument("session") {
+    type = NavType.StringType
+    nullable = true
+    defaultValue = null
 }

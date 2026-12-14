@@ -751,4 +751,9 @@
     <string name="market_audit_report_warn">Продавец предупреждён</string>
     <string name="market_chargeback_reason_noncompliant">Не соответствует правилам</string>
     <string name="market_dispute_reason_unknown">Другая причина</string>
+    <string name="market_checkout_order_placed">Заказ оформлен</string>
+    <string name="market_checkout_subscription_started">Подписка начата</string>
+    <string name="market_checkout_unpaid">Платёж не завершён</string>
+    <string name="market_checkout_check_failed">Не удалось проверить платёж</string>
+    <string name="market_checkout_payment_processing">Платёж обрабатывается</string>
 </resources>

@@ -192,4 +192,6 @@
     </plurals>
     <string name="chat_message_gap">Ekki tókst að taka á móti sumum skilaboðum</string>
     <string name="chat_message_gap_named">Ekki tókst að taka á móti sumum skilaboðum frá %1$s</string>
+    <string name="chat_message_unknown">Sent úr óþekktu eða eyddu tæki</string>
+    <string name="chat_message_forwarded">Ekki er hægt að staðfesta að þessi skilaboð séu ósvikin</string>
 </resources>

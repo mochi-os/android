@@ -492,4 +492,12 @@
     <string name="staff_status_upheld">تمت الموافقة على الطعن</string>
     <string name="staff_disputes_reason_unknown">سبب آخر</string>
     <string name="staff_disputes_stripe_noncompliant">غير ممتثل</string>
+    <plurals name="staff_payments_toast_unrefunded">
+        <item quantity="zero">تم استرداد %1$s؛ تعذّر استرداد %2$s دفعة</item>
+        <item quantity="one">تم استرداد %1$s؛ تعذّر استرداد %2$s دفعة</item>
+        <item quantity="two">تم استرداد %1$s؛ تعذّر استرداد %2$s دفعة</item>
+        <item quantity="few">تم استرداد %1$s؛ تعذّر استرداد %2$s دفعات</item>
+        <item quantity="many">تم استرداد %1$s؛ تعذّر استرداد %2$s دفعة</item>
+        <item quantity="other">تم استرداد %1$s؛ تعذّر استرداد %2$s دفعة</item>
+    </plurals>
 </resources>

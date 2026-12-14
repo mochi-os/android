@@ -322,4 +322,5 @@
         <item quantity="other">正在顯示前 %1$s 則留言。</item>
     </plurals>
     <string name="wikis_settings_source_deleted">來源 Wiki 已被刪除。</string>
+    <string name="wikis_editor_changed">此頁面已在其他地方變更。</string>
 </resources>

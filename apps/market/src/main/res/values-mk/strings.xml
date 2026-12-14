@@ -736,4 +736,9 @@
     <string name="market_audit_report_warn">Продавачот е предупреден</string>
     <string name="market_chargeback_reason_noncompliant">Неусогласено со правилата</string>
     <string name="market_dispute_reason_unknown">Друга причина</string>
+    <string name="market_checkout_order_placed">Нарачката е поставена</string>
+    <string name="market_checkout_subscription_started">Претплатата е започната</string>
+    <string name="market_checkout_unpaid">Плаќањето не е завршено</string>
+    <string name="market_checkout_check_failed">Неуспешна проверка на плаќањето</string>
+    <string name="market_checkout_payment_processing">Плаќањето се обработува</string>
 </resources>

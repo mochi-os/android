@@ -737,4 +737,9 @@
     <string name="market_audit_report_warn">Satıcı uyarıldı</string>
     <string name="market_chargeback_reason_noncompliant">Kurallara uygun değil</string>
     <string name="market_dispute_reason_unknown">Başka neden</string>
+    <string name="market_checkout_order_placed">Sipariş verildi</string>
+    <string name="market_checkout_subscription_started">Abonelik başladı</string>
+    <string name="market_checkout_unpaid">Ödeme tamamlanmadı</string>
+    <string name="market_checkout_check_failed">Ödeme kontrol edilemedi</string>
+    <string name="market_checkout_payment_processing">Ödeme işleniyor</string>
 </resources>

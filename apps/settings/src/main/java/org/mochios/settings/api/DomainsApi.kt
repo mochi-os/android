@@ -123,9 +123,17 @@ interface DomainsApi {
     @GET("settings/-/domains/get")
     suspend fun getDomain(@Query("domain") domain: String): Response<DomainDetailsData>
 
+    /**
+     * [token] is a step-up proof, spent by this one call, and held to the
+     * server that issued it by [pinned].
+     */
     @FormUrlEncoded
     @POST("settings/-/domains/create")
-    suspend fun createDomain(@Field("domain") domain: String): Response<Unit>
+    suspend fun createDomain(
+        @Field("domain") domain: String,
+        @Field("token") token: String,
+        @Tag pinned: Pinned,
+    ): Response<Unit>
 
     /**
      * [token] is a step-up proof, spent by this one call, and held to the
@@ -143,6 +151,10 @@ interface DomainsApi {
     @POST("settings/-/domains/verify")
     suspend fun verifyDomain(@Field("domain") domain: String): Response<VerifyResponse>
 
+    /**
+     * [token] is a step-up proof, spent by this one call, and held to the
+     * server that issued it by [pinned].
+     */
     @FormUrlEncoded
     @POST("settings/-/domains/update")
     suspend fun updateDomain(
@@ -150,8 +162,16 @@ interface DomainsApi {
         @Field("verified") verified: String? = null,
         @Field("tls") tls: String? = null,
         @Field("automatic") automatic: String? = null,
+        @Field("token") token: String,
+        @Tag pinned: Pinned,
     ): Response<Unit>
 
+    /**
+     * [token] is a step-up proof, spent by an administrator's route change
+     * outside a path delegated to them and held to the server that issued it
+     * by [pinned]; a delegate's change to their own route takes neither. So
+     * for the two below.
+     */
     @FormUrlEncoded
     @POST("settings/-/domains/route/create")
     suspend fun createRoute(
@@ -160,6 +180,8 @@ interface DomainsApi {
         @Field("method") method: String,
         @Field("target") target: String,
         @Field("priority") priority: Int,
+        @Field("token") token: String? = null,
+        @Tag pinned: Pinned? = null,
     ): Response<Unit>
 
     @FormUrlEncoded
@@ -171,6 +193,8 @@ interface DomainsApi {
         @Field("target") target: String? = null,
         @Field("priority") priority: Int? = null,
         @Field("enabled") enabled: String? = null,
+        @Field("token") token: String? = null,
+        @Tag pinned: Pinned? = null,
     ): Response<Unit>
 
     @FormUrlEncoded
@@ -178,6 +202,8 @@ interface DomainsApi {
     suspend fun deleteRoute(
         @Field("domain") domain: String,
         @Field("path") path: String,
+        @Field("token") token: String? = null,
+        @Tag pinned: Pinned? = null,
     ): Response<Unit>
 
     /**
@@ -194,12 +220,18 @@ interface DomainsApi {
         @Tag pinned: Pinned,
     ): Response<Unit>
 
+    /**
+     * [token] is a step-up proof, spent by this one call, and held to the
+     * server that issued it by [pinned].
+     */
     @FormUrlEncoded
     @POST("settings/-/domains/delegation/delete")
     suspend fun deleteDelegation(
         @Field("domain") domain: String,
         @Field("path") path: String,
         @Field("owner") owner: String,
+        @Field("token") token: String,
+        @Tag pinned: Pinned,
     ): Response<Unit>
 
     /** Search users by username for the delegation autocomplete (admin only). */

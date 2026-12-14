@@ -737,4 +737,9 @@
     <string name="market_audit_report_warn">විකුණුම්කරුට අනතුරු ඇඟවීම</string>
     <string name="market_chargeback_reason_noncompliant">නීතිවලට අනුකූල නොවේ</string>
     <string name="market_dispute_reason_unknown">වෙනත් හේතුවක්</string>
+    <string name="market_checkout_order_placed">ඇණවුම තබන ලදී</string>
+    <string name="market_checkout_subscription_started">දායකත්වය ආරම්භ විය</string>
+    <string name="market_checkout_unpaid">ගෙවීම සම්පූර්ණ කර නැත</string>
+    <string name="market_checkout_check_failed">ගෙවීම පරීක්ෂා කිරීමට අසමත් විය</string>
+    <string name="market_checkout_payment_processing">ගෙවීම සකසමින් පවතී</string>
 </resources>

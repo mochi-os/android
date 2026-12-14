@@ -324,4 +324,5 @@
         <item quantity="other">Ń fi àwọn àsọyé %1$s àkọ́kọ́ hàn.</item>
     </plurals>
     <string name="wikis_settings_source_deleted">A ti pa wiki orísun rẹ́.</string>
+    <string name="wikis_editor_changed">A ti yí ojú-ìwé yìí padà níbòmíràn.</string>
 </resources>

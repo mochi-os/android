@@ -525,18 +525,22 @@ open class MainActivity : ComponentActivity() {
 
     /**
      * Stripe Checkout return (`mochi://market/checkout/success|cancel`, minted
-     * by the Comptroller for `client_platform=android`). Order state comes from
-     * the webhook, not from this; it only navigates, so unlike the OAuth
-     * returns it is deliberately not nonce-gated.
+     * by the Comptroller for `client_platform=android`). Nothing in it is taken
+     * as proof of a payment: a success carries the Checkout `session`, which
+     * the purchases or subscriptions screen asks the Comptroller about, and
+     * the Comptroller answers only for the caller's own sessions, so unlike
+     * the OAuth returns it is deliberately not nonce-gated.
      */
     private fun handleMarketCheckoutDeepLink(uri: Uri) {
         val outcome = uri.pathSegments.getOrNull(1) ?: return
         // A subscription returns to the subscriptions (`kind=subscription`),
-        // an order to the purchases; MarketApp checks the listing's shape.
+        // an order to the purchases; MarketApp checks the listing's and the
+        // session's shapes.
         val link = MarketApp.checkoutReturn(
             outcome = outcome,
             kind = uri.getQueryParameter("kind"),
             listing = uri.getQueryParameter("listing"),
+            session = uri.getQueryParameter("session"),
         )
         if (link == null) {
             Log.w(TAG, "Unknown market checkout outcome: $uri")

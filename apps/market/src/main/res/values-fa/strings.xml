@@ -737,4 +737,9 @@
     <string name="market_audit_report_warn">به فروشنده هشدار داده شد</string>
     <string name="market_chargeback_reason_noncompliant">مغایر با قوانین</string>
     <string name="market_dispute_reason_unknown">دلیل دیگر</string>
+    <string name="market_checkout_order_placed">سفارش ثبت شد</string>
+    <string name="market_checkout_subscription_started">اشتراک آغاز شد</string>
+    <string name="market_checkout_unpaid">پرداخت تکمیل نشد</string>
+    <string name="market_checkout_check_failed">بررسی پرداخت ناموفق بود</string>
+    <string name="market_checkout_payment_processing">پرداخت در حال پردازش</string>
 </resources>

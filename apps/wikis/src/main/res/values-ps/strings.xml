@@ -325,4 +325,5 @@
         <item quantity="other">لومړۍ %1$s تبصرې ښودل کیږي.</item>
     </plurals>
     <string name="wikis_settings_source_deleted">سرچینه ویکي ړنګ شوی.</string>
+    <string name="wikis_editor_changed">دا پاڼه بل ځای کې بدله شوې ده.</string>
 </resources>

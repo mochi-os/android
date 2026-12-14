@@ -24,6 +24,7 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.mochios.android.auth.PasskeyManager
 import org.mochios.android.auth.SessionManager
 import org.mochios.android.files.FileStore
 import org.mochios.forums.R
@@ -37,6 +38,7 @@ import org.mochios.forums.ui.find.communityExample
 import org.mochios.forums.ui.find.settable
 import org.mochios.forums.ui.settings.CommunitySection
 import org.mochios.forums.ui.settings.CommunityViewModel
+import org.mochios.forums.ui.settings.ForumsStepUpClient
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
@@ -61,6 +63,7 @@ class ForumsNetworkSetupTest {
     private val context = RuntimeEnvironment.getApplication()
     private lateinit var server: MockWebServer
     private lateinit var repository: ForumsRepository
+    private lateinit var stepUpClient: ForumsStepUpClient
 
     private val requests = ConcurrentLinkedQueue<String>()
 
@@ -99,6 +102,7 @@ class ForumsNetworkSetupTest {
             .build()
             .create(ForumsApi::class.java)
         repository = ForumsRepository(api, FileStore(context), context, SessionManager(context))
+        stepUpClient = ForumsStepUpClient(api, PasskeyManager(context, SessionManager(context)))
     }
 
     @After
@@ -120,7 +124,7 @@ class ForumsNetworkSetupTest {
     private fun text(id: Int): String = context.getString(id)
 
     private fun section(): CommunityViewModel {
-        val model = CommunityViewModel(SavedStateHandle(mapOf("forumId" to "f1")), repository)
+        val model = CommunityViewModel(SavedStateHandle(mapOf("forumId" to "f1")), repository, stepUpClient)
         model.load(sensitive = false)
         until("the community") { model.state.value != null }
         rule.setContent { CommunitySection(model) }

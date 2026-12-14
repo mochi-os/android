@@ -196,4 +196,6 @@
     </plurals>
     <string name="chat_message_gap">Kai kurių žinučių nepavyko gauti</string>
     <string name="chat_message_gap_named">Kai kurių žinučių iš %1$s nepavyko gauti</string>
+    <string name="chat_message_unknown">Išsiųsta iš nežinomo arba ištrinto įrenginio</string>
+    <string name="chat_message_forwarded">Šios žinutės autentiškumo patvirtinti negalima</string>
 </resources>

@@ -193,4 +193,6 @@
     </plurals>
     <string name="chat_message_gap">کچھ پیغامات موصول نہیں ہو سکے</string>
     <string name="chat_message_gap_named">%1$s کے کچھ پیغامات موصول نہیں ہو سکے</string>
+    <string name="chat_message_unknown">کسی نامعلوم یا حذف شدہ آلے سے بھیجا گیا</string>
+    <string name="chat_message_forwarded">اس پیغام کی صداقت کی تصدیق نہیں ہو سکتی</string>
 </resources>

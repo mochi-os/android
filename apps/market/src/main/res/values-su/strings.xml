@@ -732,4 +732,9 @@
     <string name="market_audit_report_warn">Penjual diperingatan</string>
     <string name="market_chargeback_reason_noncompliant">Teu luyu jeung aturan</string>
     <string name="market_dispute_reason_unknown">Alesan séjén</string>
+    <string name="market_checkout_order_placed">Pesenan diasupkeun</string>
+    <string name="market_checkout_subscription_started">Langganan dimimitian</string>
+    <string name="market_checkout_unpaid">Pamayaran teu acan réngsé</string>
+    <string name="market_checkout_check_failed">Gagal mariksa pamayaran</string>
+    <string name="market_checkout_payment_processing">Pamayaran keur diprosés</string>
 </resources>

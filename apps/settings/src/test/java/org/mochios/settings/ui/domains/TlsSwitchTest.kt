@@ -16,6 +16,7 @@ import okhttp3.mockwebserver.RecordedRequest
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -25,6 +26,8 @@ import org.mochios.android.i18n.AppContext
 import org.mochios.settings.api.AccountApi
 import org.mochios.settings.api.DomainsApi
 import org.mochios.settings.ui.login.SettingsStepUpClient
+import org.mochios.settings.ui.login.prove
+import org.mochios.settings.ui.login.proving
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
@@ -96,7 +99,7 @@ class TlsSwitchTest {
     fun begin() {
         AppContext.set(context)
         server = MockWebServer()
-        server.dispatcher = object : Dispatcher() {
+        server.dispatcher = proving(object : Dispatcher() {
             override fun dispatch(request: RecordedRequest): MockResponse =
                 when (request.path.orEmpty().substringBefore("?").removePrefix("/")) {
                     "settings/-/domains/data" -> json("""{"domains": [{"domain": "a.example", "verified": 1, "tls": 1, "automatic": true}], "count": 1, "admin": true}""")
@@ -106,7 +109,7 @@ class TlsSwitchTest {
                     }
                     else -> MockResponse().setResponseCode(404)
                 }
-        }
+        })
         server.start()
     }
 
@@ -117,12 +120,30 @@ class TlsSwitchTest {
     }
 
     @Test
-    fun `the TLS switch moves at once`() {
+    fun `the TLS switch moves at once, and its change waits for the step-up`() {
         val model = model()
         model.setTls("a.example", false)
         assertEquals(0, model.uiState.value.domains.single().tls)
+        assertTrue("a step-up is asked for", model.stepUp.visible.value)
+        model.stepUp.prove("proof")
         gate.countDown()
         until { updates.isNotEmpty() }
+        assertEquals("domain=a.example&tls=false&token=proof", updates.single())
+    }
+
+    @Test
+    fun `the TLS switch goes back when the step-up is backed out of, sending nothing`() {
+        val model = model()
+        model.setTls("a.example", false)
+        assertEquals(0, model.uiState.value.domains.single().tls)
+        model.stepUp.cancel()
+        assertEquals(1, model.uiState.value.domains.single().tls)
+        gate.countDown()
+        repeat(30) {
+            shadowOf(Looper.getMainLooper()).idleFor(10, TimeUnit.MILLISECONDS)
+            Thread.sleep(10)
+        }
+        assertTrue(updates.isEmpty())
     }
 
     @Test
@@ -132,6 +153,7 @@ class TlsSwitchTest {
         val said = CopyOnWriteArrayList<String>()
         val collector = CoroutineScope(Dispatchers.Unconfined).launch { model.messages.collect { said += it } }
         model.setTls("a.example", false)
+        model.stepUp.prove("proof")
         gate.countDown()
         until { said.isNotEmpty() }
         collector.cancel()
@@ -140,14 +162,15 @@ class TlsSwitchTest {
     }
 
     @Test
-    fun `an automatic domain opened to everyone shows it at once, sending only that`() {
+    fun `an automatic domain opened to everyone shows it at once, sending only that with the step-up's proof`() {
         val model = model()
         assertEquals(true, model.uiState.value.domains.single().automatic)
         model.setAutomatic("a.example", false)
         assertEquals(false, model.uiState.value.domains.single().automatic)
+        model.stepUp.prove("proof")
         gate.countDown()
         until { updates.isNotEmpty() }
-        assertEquals("domain=a.example&automatic=false", updates.single())
+        assertEquals("domain=a.example&automatic=false&token=proof", updates.single())
     }
 
     @Test
@@ -157,6 +180,7 @@ class TlsSwitchTest {
         val said = CopyOnWriteArrayList<String>()
         val collector = CoroutineScope(Dispatchers.Unconfined).launch { model.messages.collect { said += it } }
         model.setAutomatic("a.example", false)
+        model.stepUp.prove("proof")
         gate.countDown()
         until { said.isNotEmpty() }
         collector.cancel()

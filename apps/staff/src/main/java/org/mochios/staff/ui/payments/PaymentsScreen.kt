@@ -66,11 +66,20 @@ fun PaymentsScreen(
     val state by viewModel.state.collectAsState()
     val snackbarHostState = remember { SnackbarHostState() }
     val resources = LocalResources.current
+    val format = LocalFormat.current
 
     LaunchedEffect(Unit) {
         viewModel.events.collect { event ->
             when (event) {
                 is PaymentsEvent.Toast -> snackbarHostState.showSnackbar(resources.getString(event.messageRes))
+                is PaymentsEvent.Unrefunded -> snackbarHostState.showSnackbar(
+                    resources.getQuantityString(
+                        R.plurals.staff_payments_toast_unrefunded,
+                        event.refund.failed,
+                        formatPrice(event.refund.amount, event.refund.currency, format),
+                        format.formatNumber(event.refund.failed),
+                    ),
+                )
                 is PaymentsEvent.Error -> {
                     val fallback = resources.getString(R.string.staff_payments_toast_refund_failed)
                     snackbarHostState.showSnackbar(event.error.userMessage().ifBlank { fallback })

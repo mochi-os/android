@@ -737,4 +737,9 @@
     <string name="market_audit_report_warn">Myyjää varoitettu</string>
     <string name="market_chargeback_reason_noncompliant">Sääntöjen vastainen</string>
     <string name="market_dispute_reason_unknown">Muu syy</string>
+    <string name="market_checkout_order_placed">Tilaus tehty</string>
+    <string name="market_checkout_subscription_started">Tilaus alkoi</string>
+    <string name="market_checkout_unpaid">Maksu ei valmistunut</string>
+    <string name="market_checkout_check_failed">Maksun tarkistaminen epäonnistui</string>
+    <string name="market_checkout_payment_processing">Maksu käsittelyssä</string>
 </resources>

@@ -34,6 +34,12 @@ import org.mochios.forums.model.RecommendedForum
 import org.mochios.forums.model.Restriction
 import org.mochios.forums.model.SavedListResponse
 import org.mochios.forums.model.SavedToggleResponse
+import org.mochios.forums.model.ReauthenticationCeremony
+import org.mochios.forums.model.ReauthenticationConsent
+import org.mochios.forums.model.ReauthenticationIdentities
+import org.mochios.forums.model.ReauthenticationMethods
+import org.mochios.forums.model.ReauthenticationResult
+import org.mochios.android.api.Pinned
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.Field
@@ -44,6 +50,7 @@ import retrofit2.http.POST
 import retrofit2.http.Part
 import retrofit2.http.Path
 import retrofit2.http.Query
+import retrofit2.http.Tag
 
 data class ForumListResponse(
     val forums: List<Forum> = emptyList(),
@@ -372,8 +379,18 @@ interface ForumsApi {
         @Body body: UnsubscribeRequest
     ): Response<ApiResponse<SuccessResponse>>
 
+    /**
+     * [token] is the step-up proof deleting a forum published as a community
+     * asks for, left out for any other forum, and held to the server that
+     * issued it by [pinned].
+     */
+    @FormUrlEncoded
     @POST("{forumId}/-/delete")
-    suspend fun deleteForum(@Path("forumId") forumId: String): Response<ApiResponse<SuccessResponse>>
+    suspend fun deleteForum(
+        @Path("forumId") forumId: String,
+        @Field("token") token: String? = null,
+        @Tag pinned: Pinned? = null,
+    ): Response<ApiResponse<SuccessResponse>>
 
     @FormUrlEncoded
     @POST("{forumId}/-/rename")
@@ -873,12 +890,63 @@ interface ForumsApi {
         @Field("domain") domain: String,
     ): Response<ApiResponse<CommunityState>>
 
+    /** [token] is a step-up proof, spent by this one call, and held to the server that issued it by [pinned]. */
     @FormUrlEncoded
     @POST("{forumId}/-/publish/clear")
     suspend fun withdrawCommunity(
         @Path("forumId") forumId: String,
         @Field("forum") forum: String,
+        @Field("token") token: String,
+        @Tag pinned: Pinned,
     ): Response<ApiResponse<CommunityState>>
+
+    // ---------- Step-up: the checks withdrawing a community asks for ----------
+
+    @GET("-/reauthentication/methods")
+    suspend fun reauthenticationMethods(): Response<ApiResponse<ReauthenticationMethods>>
+
+    /** Email a step-up code. */
+    @POST("-/reauthentication/code")
+    suspend fun reauthenticationCode(): Response<ApiResponse<SuccessResponse>>
+
+    @FormUrlEncoded
+    @POST("-/reauthentication/code/verify")
+    suspend fun reauthenticationCodeVerify(@Field("code") code: String): Response<ApiResponse<ReauthenticationResult>>
+
+    @FormUrlEncoded
+    @POST("-/reauthentication/totp")
+    suspend fun reauthenticationTotp(@Field("code") code: String): Response<ApiResponse<ReauthenticationResult>>
+
+    @POST("-/reauthentication/passkey/begin")
+    suspend fun reauthenticationPasskeyBegin(): Response<ApiResponse<ReauthenticationCeremony>>
+
+    /** Sent to [pinned]'s server, the one that began the ceremony, or to none. */
+    @FormUrlEncoded
+    @POST("-/reauthentication/passkey/finish")
+    suspend fun reauthenticationPasskeyFinish(
+        @Field("ceremony") ceremony: String,
+        @Field("assertion") assertion: String,
+        @Tag pinned: Pinned,
+    ): Response<ApiResponse<ReauthenticationResult>>
+
+    @GET("-/reauthentication/oauth")
+    suspend fun reauthenticationOauth(): Response<ApiResponse<ReauthenticationIdentities>>
+
+    @FormUrlEncoded
+    @POST("-/reauthentication/oauth/begin")
+    suspend fun reauthenticationOauthBegin(
+        @Field("provider") provider: String,
+        @Field("challenge") challenge: String,
+        @Field("scheme") scheme: String,
+    ): Response<ApiResponse<ReauthenticationConsent>>
+
+    /** A null [code] is left out: the poll of a step-up whose return carries no code. */
+    @FormUrlEncoded
+    @POST("-/reauthentication/oauth/finish")
+    suspend fun reauthenticationOauthFinish(
+        @Field("verifier") verifier: String,
+        @Field("code") code: String?,
+    ): Response<ApiResponse<ReauthenticationResult>>
 
     // sensitive is "1" or "0".
     @FormUrlEncoded

@@ -492,4 +492,10 @@
     <string name="staff_status_upheld">Апеляцыя ўхвалена</string>
     <string name="staff_disputes_reason_unknown">Іншая прычына</string>
     <string name="staff_disputes_stripe_noncompliant">Не адпавядае правілам</string>
+    <plurals name="staff_payments_toast_unrefunded">
+        <item quantity="one">Вернута %1$s; не ўдалося вярнуць %2$s плацёж</item>
+        <item quantity="few">Вернута %1$s; не ўдалося вярнуць %2$s плацяжы</item>
+        <item quantity="many">Вернута %1$s; не ўдалося вярнуць %2$s плацяжоў</item>
+        <item quantity="other">Вернута %1$s; не ўдалося вярнуць %2$s плацяжу</item>
+    </plurals>
 </resources>

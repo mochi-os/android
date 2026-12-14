@@ -737,4 +737,9 @@
     <string name="market_audit_report_warn">Umthengisi ulunyukisiwe</string>
     <string name="market_chargeback_reason_noncompliant">Akuhambisani nemithetho</string>
     <string name="market_dispute_reason_unknown">Esinye isizathu</string>
+    <string name="market_checkout_order_placed">I-oda lifakiwe</string>
+    <string name="market_checkout_subscription_started">Ukubhalisa kuqalile</string>
+    <string name="market_checkout_unpaid">Inkokhelo ayiqediwe</string>
+    <string name="market_checkout_check_failed">Kuhlulekile ukuhlola inkokhelo</string>
+    <string name="market_checkout_payment_processing">Inkokhelo iyacutshungulwa</string>
 </resources>

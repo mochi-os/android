@@ -732,4 +732,9 @@
     <string name="market_audit_report_warn">ຜູ້ຂາຍຖືກເຕືອນແລ້ວ</string>
     <string name="market_chargeback_reason_noncompliant">ບໍ່ສອດຄ່ອງກັບກົດລະບຽບ</string>
     <string name="market_dispute_reason_unknown">ເຫດຜົນອື່ນ</string>
+    <string name="market_checkout_order_placed">ສັ່ງຊື້ແລ້ວ</string>
+    <string name="market_checkout_subscription_started">ເລີ່ມການສະໝັກສະມາຊິກແລ້ວ</string>
+    <string name="market_checkout_unpaid">ການຊຳລະເງິນບໍ່ສຳເລັດ</string>
+    <string name="market_checkout_check_failed">ກວດສອບການຊຳລະເງິນລົ້ມເຫຼວ</string>
+    <string name="market_checkout_payment_processing">ກຳລັງປະມວນຜົນການຊຳລະເງິນ</string>
 </resources>

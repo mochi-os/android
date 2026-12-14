@@ -205,4 +205,6 @@
     </plurals>
     <string name="chat_message_gap">Xi messaġġi ma setgħux jiġu riċevuti</string>
     <string name="chat_message_gap_named">Xi messaġġi minn %1$s ma setgħux jiġu riċevuti</string>
+    <string name="chat_message_unknown">Mibgħut minn apparat mhux magħruf jew imħassar</string>
+    <string name="chat_message_forwarded">L-awtentiċità ta\' dan il-messaġġ ma tistax tiġi kkonfermata</string>
 </resources>

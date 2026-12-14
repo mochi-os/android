@@ -74,7 +74,8 @@ object CalendarsApp {
         "&finish={finish}&allday={allday}&date={date}" +
         "&summary={summary}&location={location}&description={description}&zones={zones}" +
         "&calendar={calendar}"
-    const val EVENT_EDIT = "calendars/events/edit/{event}?occurrence={occurrence}&reading={reading}&date={date}"
+    const val EVENT_EDIT = "calendars/events/edit/{event}?occurrence={occurrence}&reading={reading}&date={date}" +
+        "&override={override}&listed={listed}"
 
     /** The flag it carries once the editor deleted something, which it offers to undo. */
     const val DELETED = "deleted"
@@ -163,24 +164,46 @@ object CalendarsApp {
      * editor opens it at, and [date] the date it gives an all-day one
      * ([Instance.date]), which the editor names it by.
      */
-    fun event(event: String, occurrence: Long = 0, reading: String? = null, date: String? = null): String =
+    fun event(
+        event: String,
+        occurrence: Long = 0,
+        reading: String? = null,
+        date: String? = null,
+        override: Long? = null,
+        listed: Long? = null,
+    ): String =
         "calendars/events/edit/$event?occurrence=$occurrence" +
             (reading?.takeIf { it.isNotBlank() }?.let { "&reading=${encoded(it)}" } ?: "") +
-            (date?.takeIf { it.isNotBlank() }?.let { "&date=${encoded(it)}" } ?: "")
+            (date?.takeIf { it.isNotBlank() }?.let { "&date=${encoded(it)}" } ?: "") +
+            (if (override != null && listed != null) "&override=$override&listed=$listed" else "")
 
     /**
      * The editor on the occurrence [instance] is: of a series, the occurrence
      * of it an override replaces, wherever it was moved, and the reading and
      * the date the listing gives it, which an override's own start, or its
-     * own date where it was moved off the occurrence's, does not have.
+     * own date where it was moved off the occurrence's, does not have. An
+     * occurrence an override for this and future occurrences governs also
+     * names that override and where the listing places the occurrence, which
+     * the editor opens it from ([Instance.governor]): an all-day one by the
+     * UTC midnight of its date, as the form holds a day.
      */
     fun event(instance: Instance): String =
         if (instance.recurring) {
+            val governor = instance.governor
+            val listed = when {
+                governor == null -> null
+                instance.allday -> instance.date?.let { day ->
+                    runCatching { java.time.LocalDate.parse(day).atStartOfDay(java.time.ZoneOffset.UTC).toEpochSecond() }.getOrNull()
+                }
+                else -> instance.start
+            }
             event(
                 instance.event,
                 instance.occurrence,
                 instance.reading.takeIf { !instance.exception },
                 instance.date.takeIf { instance.allday && instance.occurrence == instance.start },
+                governor,
+                listed,
             )
         } else {
             event(instance.event)
@@ -399,6 +422,14 @@ fun NavGraphBuilder.calendarsNavGraph(
                 defaultValue = ""
             },
             navArgument("date") {
+                type = NavType.StringType
+                defaultValue = ""
+            },
+            navArgument("override") {
+                type = NavType.StringType
+                defaultValue = ""
+            },
+            navArgument("listed") {
                 type = NavType.StringType
                 defaultValue = ""
             },

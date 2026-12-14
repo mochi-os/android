@@ -76,11 +76,12 @@ class DomainsViewModel @Inject constructor(
     val messages: SharedFlow<String> = _messages.asSharedFlow()
 
     /**
-     * Step-up gate for a domain's deletion, which stops it serving every
-     * route on it, and a delegation's creation, which hands a path of it to
-     * another account. Each reports its own failure in its own words; this
-     * reports only a failure to start one. Each holds its proof to the
-     * server that issued it ([SettingsStepUpClient.pin]).
+     * Step-up gate for what decides which account a hostname serves, or
+     * whether it serves at all: a domain's creation, settings and deletion,
+     * a delegation's creation and removal, and an administrator's route
+     * changes outside a path delegated to them. Each reports its own failure
+     * in its own words; this reports only a failure to start one. Each holds
+     * its proof to the server that issued it ([SettingsStepUpClient.pin]).
      */
     val stepUp = StepUpController(
         client = stepUpClient,
@@ -146,7 +147,10 @@ class DomainsViewModel @Inject constructor(
         }
     }
 
-    fun createDomain(name: String) = mutate(R.string.domain_create_failed) { api.createDomain(name).unwrapEmpty() }
+    /** Register a domain, behind a step-up whose proof the registration spends. */
+    fun createDomain(name: String) = stepUp.request { token ->
+        mutate(R.string.domain_create_failed) { api.createDomain(name, token, stepUpClient.pin(token)).unwrapEmpty() }
+    }
 
     /** Delete a domain once confirmed, behind a step-up whose proof the deletion spends. */
     fun deleteDomain(name: String) = stepUp.request { token ->
@@ -173,21 +177,23 @@ class DomainsViewModel @Inject constructor(
     }
 
     /**
-     * The TLS switch: it moves on the tap, and goes back if the server
-     * refuses, unless a later tap has moved it since, as the RSS feeds' do.
+     * The TLS switch: it moves on the tap, and goes back if the step-up its
+     * change takes is backed out of or the server refuses, unless a later
+     * tap has moved it since, as the RSS feeds' do.
      */
     fun setTls(name: String, enabled: Boolean) {
         val value = if (enabled) 1 else 0
         val before = _uiState.value.domains.firstOrNull { it.domain == name }?.tls ?: return
         setTlsShown(name, value)
-        viewModelScope.launch {
+        val back = { if (_uiState.value.domains.any { it.domain == name && it.tls == value }) setTlsShown(name, before) }
+        stepUp.request(onCancel = back) { token ->
             try {
-                api.updateDomain(name, tls = enabled.toString()).unwrapEmpty()
+                api.updateDomain(name, tls = enabled.toString(), token = token, pinned = stepUpClient.pin(token)).unwrapEmpty()
                 refresh(quiet = true)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                if (_uiState.value.domains.any { it.domain == name && it.tls == value }) setTlsShown(name, before)
+                back()
                 _messages.emit(failure(e, R.string.domain_update_failed))
             }
         }
@@ -205,19 +211,21 @@ class DomainsViewModel @Inject constructor(
     /**
      * Open a domain the server set up automatically to everyone's handles,
      * or set it back. Shown on the tap, as the TLS switch is, and put back if
-     * the server refuses, unless a later tap has moved it since.
+     * the step-up is backed out of or the server refuses, unless a later tap
+     * has moved it since.
      */
     fun setAutomatic(name: String, automatic: Boolean) {
         val before = _uiState.value.domains.firstOrNull { it.domain == name }?.automatic ?: return
         setAutomaticShown(name, automatic)
-        viewModelScope.launch {
+        val back = { if (_uiState.value.domains.any { it.domain == name && it.automatic == automatic }) setAutomaticShown(name, before) }
+        stepUp.request(onCancel = back) { token ->
             try {
-                api.updateDomain(name, automatic = automatic.toString()).unwrapEmpty()
+                api.updateDomain(name, automatic = automatic.toString(), token = token, pinned = stepUpClient.pin(token)).unwrapEmpty()
                 refresh(quiet = true)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                if (_uiState.value.domains.any { it.domain == name && it.automatic == automatic }) setAutomaticShown(name, before)
+                back()
                 _messages.emit(failure(e, R.string.domain_update_failed))
             }
         }
@@ -238,9 +246,11 @@ class DomainsViewModel @Inject constructor(
         method: String,
         target: String,
         priority: Int,
-    ) = mutate(R.string.route_create_failed) {
-        api.createRoute(domain, path, method, target, priority).unwrapEmpty()
-        loadDetails(domain)
+    ) = routeChange { token ->
+        mutate(R.string.route_create_failed) {
+            api.createRoute(domain, path, method, target, priority, token, token?.let(stepUpClient::pin)).unwrapEmpty()
+            loadDetails(domain)
+        }
     }
 
     fun updateRoute(
@@ -250,14 +260,28 @@ class DomainsViewModel @Inject constructor(
         target: String,
         priority: Int,
         enabled: Boolean,
-    ) = mutate(R.string.route_update_failed) {
-        api.updateRoute(domain, path, method, target, priority, enabled.toString()).unwrapEmpty()
-        loadDetails(domain)
+    ) = routeChange { token ->
+        mutate(R.string.route_update_failed) {
+            api.updateRoute(domain, path, method, target, priority, enabled.toString(), token, token?.let(stepUpClient::pin)).unwrapEmpty()
+            loadDetails(domain)
+        }
     }
 
-    fun deleteRoute(domain: String, path: String) = mutate(R.string.route_delete_failed) {
-        api.deleteRoute(domain, path).unwrapEmpty()
-        loadDetails(domain)
+    fun deleteRoute(domain: String, path: String) = routeChange { token ->
+        mutate(R.string.route_delete_failed) {
+            api.deleteRoute(domain, path, token, token?.let(stepUpClient::pin)).unwrapEmpty()
+            loadDetails(domain)
+        }
+    }
+
+    /**
+     * Make a route change: an administrator's behind a step-up whose proof
+     * [change] sends, as a route decides what a hostname serves; a
+     * delegate's, to their own routes under their own paths, at once with
+     * none.
+     */
+    private fun routeChange(change: (String?) -> Unit) {
+        if (_uiState.value.isAdmin) stepUp.request { token -> change(token) } else change(null)
     }
 
     /**
@@ -278,9 +302,12 @@ class DomainsViewModel @Inject constructor(
         }
     }
 
-    fun deleteDelegation(domain: String, path: String, owner: String) = mutate(R.string.domain_delegation_delete_failed) {
-        api.deleteDelegation(domain, path, owner).unwrapEmpty()
-        loadDetails(domain)
+    /** Take [path] of [domain] from [owner], behind a step-up whose proof the removal spends. */
+    fun deleteDelegation(domain: String, path: String, owner: String) = stepUp.request { token ->
+        mutate(R.string.domain_delegation_delete_failed) {
+            api.deleteDelegation(domain, path, owner, token, stepUpClient.pin(token)).unwrapEmpty()
+            loadDetails(domain)
+        }
     }
 
     /** Load the route-target pickers (installed apps and the user's entities)

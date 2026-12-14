@@ -77,7 +77,7 @@ class SavedCancelTest {
                     }
                     // Post x timed by a server clock well ahead of the phone's.
                     "-/saved/list" -> MockResponse().setBody(
-                        """{"data": {"saved": [{"post": {"id": "x"}, "created": 4102444800}, {"post": {"id": "y"}, "created": 1}]}}""",
+                        """{"data": {"saved": [{"post": {"id": "x", "feedId": "f1"}, "created": 4102444800}, {"post": {"id": "y", "feedId": "f1"}, "created": 1}]}}""",
                     )
                     "-/saved/remove" -> MockResponse().setResponseCode(500).setBody("""{"error": "Not removed"}""")
                     else -> MockResponse().setResponseCode(404)
@@ -119,14 +119,14 @@ class SavedCancelTest {
     @Test
     fun `a save left while the server is asked stays saved once the server takes it`() {
         saveAndLeave()
-        assertTrue("THE POINT: the save the server took is kept", repository.isSaved("p1"))
+        assertTrue("THE POINT: the save the server took is kept", repository.isSaved("f1", "p1"))
     }
 
     @Test
     fun `a save left while the server is asked is taken back once the server refuses it`() {
         refusing = true
         saveAndLeave()
-        assertFalse("THE POINT: the server's answer is awaited, and the refused save taken back", repository.isSaved("p1"))
+        assertFalse("THE POINT: the server's answer is awaited, and the refused save taken back", repository.isSaved("f1", "p1"))
     }
 
     // A slow save, refused, put the whole list back as it was before it,
@@ -139,8 +139,8 @@ class SavedCancelTest {
         runBlocking { repository.add(Post(id = "p2", feed = "f1")) }
         gate.countDown()
         runBlocking { withTimeout(5_000) { saving.join() } }
-        assertFalse("the refused post is taken back", repository.isSaved("p1"))
-        assertTrue("THE POINT: the post saved meanwhile stays", repository.isSaved("p2"))
+        assertFalse("the refused post is taken back", repository.isSaved("f1", "p1"))
+        assertTrue("THE POINT: the post saved meanwhile stays", repository.isSaved("f1", "p2"))
     }
 
     // A refused removal put its post back and sorted the whole list again by
@@ -150,7 +150,7 @@ class SavedCancelTest {
     fun `a refused removal puts its post back without moving the others`() {
         runBlocking { repository.load() }
         runBlocking { repository.add(Post(id = "z", feed = "f1")) }
-        runBlocking { catching { repository.remove("y") } }
+        runBlocking { catching { repository.remove("f1", "y") } }
         assertEquals(
             "THE POINT: the post comes back, the others where they were",
             listOf("z", "x", "y"),

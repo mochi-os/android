@@ -325,4 +325,5 @@
         <item quantity="other">De eerste %1$s reacties worden getoond.</item>
     </plurals>
     <string name="wikis_settings_source_deleted">De bronwiki is verwijderd.</string>
+    <string name="wikis_editor_changed">Deze pagina is elders gewijzigd.</string>
 </resources>

@@ -174,7 +174,7 @@ interface WikisApi {
         @Path(value = "wiki", encoded = true) wiki: String,
         @Path(value = "page", encoded = true) page: String,
         @Query("limit") limit: Int, // contract-ok: read via pagination(a) helper
-        @Query("offset") offset: Int, // contract-ok: read via pagination(a) helper
+        @Query("cursor") cursor: String?, // contract-ok: read via paging_cursor(a) helper
     ): Response<ApiResponse<PageHistoryResponse>>
 
     
@@ -252,7 +252,7 @@ interface WikisApi {
     suspend fun getChanges(
         @Path(value = "wiki", encoded = true) wiki: String,
         @Query("limit") limit: Int, // contract-ok: read via pagination(a) helper
-        @Query("offset") offset: Int, // contract-ok: read via pagination(a) helper
+        @Query("cursor") cursor: String?, // contract-ok: read via paging_cursor(a) helper
     ): Response<ApiResponse<ChangesResponse>>
 
     // ---- Redirects ----

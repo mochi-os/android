@@ -189,4 +189,6 @@
     </plurals>
     <string name="chat_message_gap">ไม่สามารถรับข้อความบางรายการได้</string>
     <string name="chat_message_gap_named">ไม่สามารถรับข้อความบางรายการจาก %1$s ได้</string>
+    <string name="chat_message_unknown">ส่งจากอุปกรณ์ที่ไม่รู้จักหรือถูกลบแล้ว</string>
+    <string name="chat_message_forwarded">ไม่สามารถยืนยันความถูกต้องของข้อความนี้ได้</string>
 </resources>

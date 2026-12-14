@@ -23,6 +23,7 @@ import org.mochios.android.util.Paging
 import org.mochios.android.util.append
 import org.mochios.staff.R
 import org.mochios.staff.model.OrphanedPayment
+import org.mochios.staff.model.PaymentRefund
 import org.mochios.staff.repository.StaffRepository
 import javax.inject.Inject
 
@@ -43,6 +44,9 @@ data class PaymentsUiState(
 sealed interface PaymentsEvent {
     data class Toast(val messageRes: Int) : PaymentsEvent
     data class Error(val error: MochiError) : PaymentsEvent
+
+    /** A refund that gave back [PaymentRefund.amount] and left [PaymentRefund.failed] charges unrefunded. */
+    data class Unrefunded(val refund: PaymentRefund) : PaymentsEvent
 }
 
 /**
@@ -128,7 +132,16 @@ class PaymentsViewModel @Inject constructor(
         viewModelScope.launch {
             _state.value = _state.value.copy(submitting = true)
             try {
-                repo.refundPayment(target.id)
+                val refund = repo.refundPayment(target.id)
+                // A subscription is refunded invoice by invoice. Charges Stripe
+                // would not refund leave the payment unrefunded, so Refund stays
+                // offered and a second run reaches them, as the list says on
+                // its next read.
+                if (refund.failed > 0) {
+                    _state.value = _state.value.copy(pendingRefund = null, submitting = false)
+                    _events.send(PaymentsEvent.Unrefunded(refund))
+                    return@launch
+                }
                 _state.value = _state.value.copy(
                     payments = _state.value.payments.map { row ->
                         if (row.id == target.id) row.copy(refunded = true) else row

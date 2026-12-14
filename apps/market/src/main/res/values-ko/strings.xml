@@ -732,4 +732,9 @@
     <string name="market_audit_report_warn">판매자에게 경고</string>
     <string name="market_chargeback_reason_noncompliant">규정 미준수</string>
     <string name="market_dispute_reason_unknown">기타 사유</string>
+    <string name="market_checkout_order_placed">주문이 접수되었어요</string>
+    <string name="market_checkout_subscription_started">구독 시작됨</string>
+    <string name="market_checkout_unpaid">결제가 완료되지 않음</string>
+    <string name="market_checkout_check_failed">결제를 확인하지 못했어요</string>
+    <string name="market_checkout_payment_processing">결제 처리 중</string>
 </resources>

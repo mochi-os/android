@@ -196,4 +196,6 @@
     </plurals>
     <string name="chat_message_gap">Neke poruke nije bilo moguće primiti</string>
     <string name="chat_message_gap_named">Neke poruke od %1$s nije bilo moguće primiti</string>
+    <string name="chat_message_unknown">Poslano s nepoznatog ili izbrisanog uređaja</string>
+    <string name="chat_message_forwarded">Autentičnost ove poruke ne može se potvrditi</string>
 </resources>

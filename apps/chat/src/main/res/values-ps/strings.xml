@@ -193,4 +193,6 @@
     </plurals>
     <string name="chat_message_gap">ځینې پیغامونه ترلاسه نه شول</string>
     <string name="chat_message_gap_named">د %1$s ځینې پیغامونه ترلاسه نه شول</string>
+    <string name="chat_message_unknown">له یوې ناپېژندل شوې یا ړنګې شوې وسیلې لیږل شوی</string>
+    <string name="chat_message_forwarded">د دې پیغام اصلیت نشي تاییدېدای</string>
 </resources>

@@ -325,4 +325,5 @@
         <item quantity="other">Ցուցադրվում են առաջին %1$s մեկնաբանությունները։</item>
     </plurals>
     <string name="wikis_settings_source_deleted">Աղբյուր wiki-ն ջնջվել է:</string>
+    <string name="wikis_editor_changed">Այս էջը փոխվել է այլ տեղում։</string>
 </resources>

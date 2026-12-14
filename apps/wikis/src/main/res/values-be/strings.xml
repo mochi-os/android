@@ -342,4 +342,5 @@
         <item quantity="other">Паказваюцца першыя %1$s каментарыя.</item>
     </plurals>
     <string name="wikis_settings_source_deleted">Зыходная вікі выдалена.</string>
+    <string name="wikis_editor_changed">Гэтая старонка была зменена ў іншым месцы.</string>
 </resources>

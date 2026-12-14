@@ -70,6 +70,7 @@ fun MySubscriptionsScreen(
     viewModel: MySubscriptionsViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsState()
+    CheckoutNoticeEffect(viewModel.checkout, R.string.market_checkout_subscription_started)
     val snackbar = remember { SnackbarHostState() }
     val context = LocalContext.current
     val browserUnavailable = stringResource(R.string.market_checkout_browser_unavailable)

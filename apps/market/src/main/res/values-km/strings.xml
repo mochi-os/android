@@ -732,4 +732,9 @@
     <string name="market_audit_report_warn">បានព្រមានអ្នកលក់</string>
     <string name="market_chargeback_reason_noncompliant">មិនអនុលោមតាមច្បាប់</string>
     <string name="market_dispute_reason_unknown">ហេតុផលផ្សេងទៀត</string>
+    <string name="market_checkout_order_placed">បានដាក់ការបញ្ជាទិញ</string>
+    <string name="market_checkout_subscription_started">ការជាវបានចាប់ផ្ដើម</string>
+    <string name="market_checkout_unpaid">ការទូទាត់មិនបានបញ្ចប់</string>
+    <string name="market_checkout_check_failed">បរាជ័យក្នុងការពិនិត្យការទូទាត់</string>
+    <string name="market_checkout_payment_processing">កំពុងដំណើរការការទូទាត់</string>
 </resources>

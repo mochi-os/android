@@ -325,4 +325,5 @@
         <item quantity="other">İlk %1$s yorum gösteriliyor.</item>
     </plurals>
     <string name="wikis_settings_source_deleted">Kaynak wiki silindi.</string>
+    <string name="wikis_editor_changed">Bu sayfa başka bir yerde değiştirildi.</string>
 </resources>

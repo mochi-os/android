@@ -325,4 +325,5 @@
         <item quantity="other">Sýnir fyrstu %1$s athugasemdir.</item>
     </plurals>
     <string name="wikis_settings_source_deleted">Upprunawiki hefur verið eytt.</string>
+    <string name="wikis_editor_changed">Þessari síðu var breytt annars staðar.</string>
 </resources>

@@ -9,8 +9,11 @@ import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
+import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.launch
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
@@ -29,6 +32,7 @@ import org.mochios.staff.ui.disputes.DisputeStatus
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
+import java.util.concurrent.CopyOnWriteArrayList
 
 /**
  * Payments that reached no order: listed by seller, amount and refunded state,
@@ -47,6 +51,9 @@ class PaymentsTest {
 
     private val intent = "pi_3NqZ0000000000000000000"
 
+    /** How many charges the refund answers Stripe would not refund. */
+    @Volatile private var failed = 0
+
     private val server = StaffServer { request ->
         val path = request.requestUrl!!.encodedPath
         when {
@@ -56,7 +63,7 @@ class PaymentsTest {
                    "total": 1, "next": ""}""",
             )
             path.endsWith("-/payments/refund") -> ok(
-                """{"payment": "$intent", "amount": 1500, "currency": "gbp", "refunds": 1, "failed": 0}""",
+                """{"payment": "$intent", "amount": 1500, "currency": "gbp", "refunds": 1, "failed": $failed}""",
             )
             else -> null
         }
@@ -87,6 +94,34 @@ class PaymentsTest {
         assertEquals("POST", refund.method)
         assertEquals("id=$intent", refund.body.readUtf8())
         assertEquals(null, model.state.value.pendingRefund)
+    }
+
+    @Test
+    fun `a refund that left a charge unrefunded says so and keeps offering Refund`() {
+        failed = 1
+        val model = PaymentsViewModel(server.repository)
+        val seen = CopyOnWriteArrayList<PaymentsEvent>()
+        model.viewModelScope.launch { model.events.collect { event -> seen += event } }
+        server.until { !model.state.value.isLoading }
+
+        model.askRefund(model.state.value.payments.single())
+        model.confirmRefund()
+        server.until { seen.isNotEmpty() }
+        assertEquals(1, server.made("-/payments/refund").size)
+        val told = seen.single() as PaymentsEvent.Unrefunded
+        assertEquals(1, told.refund.failed)
+        assertEquals(1500L, told.refund.amount)
+        assertFalse("the payment stays unrefunded, so Refund is still offered", model.state.value.payments.single().refunded)
+        assertEquals(null, model.state.value.pendingRefund)
+        assertFalse(model.state.value.submitting)
+        assertEquals(
+            "Refunded £15.00; 1 charge could not be refunded",
+            context.resources.getQuantityString(R.plurals.staff_payments_toast_unrefunded, 1, "£15.00", "1"),
+        )
+        assertEquals(
+            "Refunded £15.00; 2 charges could not be refunded",
+            context.resources.getQuantityString(R.plurals.staff_payments_toast_unrefunded, 2, "£15.00", "2"),
+        )
     }
 
     private val payment = OrphanedPayment(

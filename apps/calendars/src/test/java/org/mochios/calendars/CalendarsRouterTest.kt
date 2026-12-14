@@ -110,6 +110,35 @@ class CalendarsRouterTest {
     }
 
     /**
+     * An occurrence an override for this and future occurrences governs
+     * names that override and where it is listed; an override's own does not.
+     */
+    @Test
+    fun `a governed occurrence names its override and where it is listed`() {
+        val governed = Instance(
+            event = "event-1", start = 1_790_175_600, recurring = true, exception = true,
+            replaced = 1_790_172_000, override = 1_789_912_800,
+        )
+        assertEquals(
+            "calendars/events/edit/event-1?occurrence=1790172000&override=1789912800&listed=1790175600",
+            CalendarsApp.event(governed),
+        )
+        assertEquals(
+            "calendars/events/edit/event-1?occurrence=1789912800",
+            CalendarsApp.event(governed.copy(start = 1_789_916_400, replaced = 1_789_912_800)),
+        )
+        val day = Instance(
+            event = "event-1", start = 1_790_118_000, allday = true, date = "2026-10-08", recurring = true,
+            exception = true, replaced = 1_790_031_600, override = 1_789_772_400,
+        )
+        assertEquals(
+            "an all-day one is placed at the UTC midnight of its date",
+            "calendars/events/edit/event-1?occurrence=1790031600&override=1789772400&listed=1791417600",
+            CalendarsApp.event(day),
+        )
+    }
+
+    /**
      * An occurrence the listing gives the reading its zone skips opens with
      * that reading; an override's is its own start's, not its occurrence's.
      */

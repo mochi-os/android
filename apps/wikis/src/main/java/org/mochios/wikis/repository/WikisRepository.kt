@@ -478,9 +478,10 @@ class WikisRepository @Inject constructor(
         }
     }
 
-    suspend fun getHistory(wiki: String, slug: String, limit: Int, offset: Int): PageHistoryResponse {
+    /** A page of [slug]'s history: the first, or the one [cursor] (an answer's `next`) starts. */
+    suspend fun getHistory(wiki: String, slug: String, limit: Int, cursor: String?): PageHistoryResponse {
         return try {
-            api.getPageHistory(escaped(wiki), escaped(slug), limit, offset).unwrap()
+            api.getPageHistory(escaped(wiki), escaped(slug), limit, cursor).unwrap()
         } catch (e: Exception) {
             throw e.toMochiError()
         }
@@ -542,9 +543,10 @@ class WikisRepository @Inject constructor(
         }
     }
 
-    suspend fun getChanges(wiki: String, limit: Int, offset: Int): ChangesResponse {
+    /** A page of the wiki's recent changes: the first, or the one [cursor] (an answer's `next`) starts. */
+    suspend fun getChanges(wiki: String, limit: Int, cursor: String?): ChangesResponse {
         return try {
-            api.getChanges(escaped(wiki), limit, offset).unwrap()
+            api.getChanges(escaped(wiki), limit, cursor).unwrap()
         } catch (e: Exception) {
             throw e.toMochiError()
         }

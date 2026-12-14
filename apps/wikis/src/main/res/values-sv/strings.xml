@@ -325,4 +325,5 @@
         <item quantity="other">Visar de första %1$s kommentarerna.</item>
     </plurals>
     <string name="wikis_settings_source_deleted">Källwikin har raderats.</string>
+    <string name="wikis_editor_changed">Den här sidan ändrades någon annanstans.</string>
 </resources>

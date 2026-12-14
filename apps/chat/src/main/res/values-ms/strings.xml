@@ -188,4 +188,6 @@
     </plurals>
     <string name="chat_message_gap">Sesetengah mesej tidak dapat diterima</string>
     <string name="chat_message_gap_named">Sesetengah mesej daripada %1$s tidak dapat diterima</string>
+    <string name="chat_message_unknown">Dihantar daripada peranti yang tidak diketahui atau telah dipadam</string>
+    <string name="chat_message_forwarded">Ketulenan mesej ini tidak dapat disahkan</string>
 </resources>

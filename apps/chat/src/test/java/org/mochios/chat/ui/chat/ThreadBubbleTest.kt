@@ -118,6 +118,20 @@ class ThreadBubbleTest {
     }
 
     @Test
+    fun `a message whose key came from no device known to be the sender's says so`() {
+        show(root(0, emptyList()).copy(warning = "unknown"))
+        rule.onNodeWithText("Sent from an unknown or deleted device").assertIsDisplayed()
+        rule.onNodeWithText("Sent from a device whose keys do not match").assertDoesNotExist()
+    }
+
+    @Test
+    fun `a message whose key was passed on by no device known to be the sender's says so`() {
+        show(root(0, emptyList()).copy(warning = "forwarded"))
+        rule.onNodeWithText("The authenticity of this message cannot be confirmed").assertIsDisplayed()
+        rule.onNodeWithText("Sent from a device whose keys do not match").assertDoesNotExist()
+    }
+
+    @Test
     fun `a reply in a thread offers its writer edit and delete, and anyone a reaction and forward`() {
         var edited: ChatMessage? = null
         val mine = reply(1).copy(member = "a1", name = "Al", body = "My reply")

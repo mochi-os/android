@@ -79,4 +79,5 @@
         <item quantity="one">A mensagem tem %1$s caractere a mais</item>
         <item quantity="other">A mensagem tem %1$s caracteres a mais</item>
     </plurals>
+    <string name="chat_message_unknown">Enviado de um dispositivo desconhecido ou excluído</string>
 </resources>

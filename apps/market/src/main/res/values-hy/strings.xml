@@ -737,4 +737,9 @@
     <string name="market_audit_report_warn">Վաճառողը զգուշացված է</string>
     <string name="market_chargeback_reason_noncompliant">Կանոններին չհամապատասխանող</string>
     <string name="market_dispute_reason_unknown">Այլ պատճառ</string>
+    <string name="market_checkout_order_placed">Պատվերը կատարված է</string>
+    <string name="market_checkout_subscription_started">Բաժանորդագրությունը սկսվել է</string>
+    <string name="market_checkout_unpaid">Վճարումը չի ավարտվել</string>
+    <string name="market_checkout_check_failed">Չհաջողվեց ստուգել վճարումը</string>
+    <string name="market_checkout_payment_processing">Վճարումը մշակվում է</string>
 </resources>

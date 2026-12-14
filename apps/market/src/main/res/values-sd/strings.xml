@@ -737,4 +737,9 @@
     <string name="market_audit_report_warn">وڪرو ڪندڙ کي خبردار ڪيو ويو</string>
     <string name="market_chargeback_reason_noncompliant">ضابطن مطابق ناهي</string>
     <string name="market_dispute_reason_unknown">ٻيو سبب</string>
+    <string name="market_checkout_order_placed">آرڊر ڏنو ويو</string>
+    <string name="market_checkout_subscription_started">سبسڪرپشن شروع ٿي</string>
+    <string name="market_checkout_unpaid">ادائگي مڪمل نه ٿي</string>
+    <string name="market_checkout_check_failed">ادائگي جانچڻ ۾ ناڪام</string>
+    <string name="market_checkout_payment_processing">ادائگي پروسيس ٿي رهي آهي</string>
 </resources>

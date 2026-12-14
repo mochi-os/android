@@ -488,4 +488,8 @@
     <string name="staff_status_upheld">Anke godkjent</string>
     <string name="staff_disputes_reason_unknown">Annen årsak</string>
     <string name="staff_disputes_stripe_noncompliant">Ikke i samsvar med reglene</string>
+    <plurals name="staff_payments_toast_unrefunded">
+        <item quantity="one">Refunderte %1$s; %2$s betaling kunne ikke refunderes</item>
+        <item quantity="other">Refunderte %1$s; %2$s betalinger kunne ikke refunderes</item>
+    </plurals>
 </resources>

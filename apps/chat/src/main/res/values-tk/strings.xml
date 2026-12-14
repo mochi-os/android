@@ -193,4 +193,6 @@
     </plurals>
     <string name="chat_message_gap">Käbir habarlary kabul edip bolmady</string>
     <string name="chat_message_gap_named">%1$s iberen käbir habarlary kabul edip bolmady</string>
+    <string name="chat_message_unknown">Näbelli ýa-da pozulan enjamdan iberildi</string>
+    <string name="chat_message_forwarded">Bu habaryň hakykydygyny tassyklap bolmaýar</string>
 </resources>

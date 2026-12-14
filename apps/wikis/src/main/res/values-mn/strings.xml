@@ -325,4 +325,5 @@
         <item quantity="other">Эхний %1$s сэтгэгдлийг харуулж байна.</item>
     </plurals>
     <string name="wikis_settings_source_deleted">Эх wiki устгагдсан.</string>
+    <string name="wikis_editor_changed">Энэ хуудсыг өөр газар өөрчилсөн байна.</string>
 </resources>

@@ -737,4 +737,9 @@
     <string name="market_audit_report_warn">വിൽപ്പനക്കാരന് മുന്നറിയിപ്പ്</string>
     <string name="market_chargeback_reason_noncompliant">നിയമങ്ങൾ പാലിക്കാത്തത്</string>
     <string name="market_dispute_reason_unknown">മറ്റ് കാരണം</string>
+    <string name="market_checkout_order_placed">ഓർഡർ നൽകി</string>
+    <string name="market_checkout_subscription_started">സബ്സ്ക്രിപ്ഷൻ ആരംഭിച്ചു</string>
+    <string name="market_checkout_unpaid">പേയ്മെന്റ് പൂർത്തിയായിട്ടില്ല</string>
+    <string name="market_checkout_check_failed">പേയ്മെന്റ് പരിശോധിക്കുന്നതിൽ പരാജയപ്പെട്ടു</string>
+    <string name="market_checkout_payment_processing">പേയ്മെന്റ് പ്രോസസ്സ് ചെയ്യുന്നു</string>
 </resources>

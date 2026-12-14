@@ -325,4 +325,5 @@
         <item quantity="other">Алгачкы %1$s пикир көрсөтүлүүдө.</item>
     </plurals>
     <string name="wikis_settings_source_deleted">Булак вики өчүрүлгөн.</string>
+    <string name="wikis_editor_changed">Бул барак башка жерде өзгөртүлгөн.</string>
 </resources>

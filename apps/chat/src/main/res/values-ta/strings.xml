@@ -193,4 +193,6 @@
     </plurals>
     <string name="chat_message_gap">சில செய்திகளைப் பெற முடியவில்லை</string>
     <string name="chat_message_gap_named">%1$s அனுப்பிய சில செய்திகளைப் பெற முடியவில்லை</string>
+    <string name="chat_message_unknown">அறியப்படாத அல்லது நீக்கப்பட்ட சாதனத்திலிருந்து அனுப்பப்பட்டது</string>
+    <string name="chat_message_forwarded">இந்தச் செய்தியின் நம்பகத்தன்மையை உறுதிப்படுத்த முடியாது</string>
 </resources>

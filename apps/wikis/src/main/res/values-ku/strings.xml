@@ -325,4 +325,5 @@
         <item quantity="other">%1$s şîroveyên yekem tên nîşandan.</item>
     </plurals>
     <string name="wikis_settings_source_deleted">Wiki ya çavkaniyê hate jêbirin.</string>
+    <string name="wikis_editor_changed">Ev rûpel li cihekî din hat guhertin.</string>
 </resources>

@@ -39,6 +39,7 @@ import org.mochios.android.files.Downloads
 import org.mochios.android.files.FileStore
 import org.mochios.android.i18n.AppContext
 import org.mochios.settings.api.AccountApi
+import org.mochios.settings.api.ConnectedAccount
 import org.mochios.settings.api.DomainsApi
 import org.mochios.settings.api.Handle
 import org.mochios.settings.api.ModerationApi
@@ -53,6 +54,7 @@ import org.mochios.settings.api.SystemStatusApi
 import org.mochios.settings.api.SystemUser
 import org.mochios.settings.api.SystemUsersApi
 import org.mochios.settings.ui.account.AccountViewModel
+import org.mochios.settings.ui.accounts.ConnectedAccountsViewModel
 import org.mochios.settings.ui.domains.DomainsViewModel
 import org.mochios.settings.ui.handles.SystemHandlesViewModel
 import org.mochios.settings.ui.moderation.ReportAction
@@ -127,7 +129,8 @@ class GatedServerTest {
                 )
                 "settings/-/user/account/close" -> json("""{"purge": 1}""")
                 "settings/-/user/account/export" -> json("""{"state": "building", "file": ""}""")
-                "settings/-/domains/data" -> json("""{"domains": [], "count": 0, "admin": true}""")
+                "settings/-/domains/data" -> json("""{"domains": [{"domain": "a.example", "verified": 1, "tls": 1, "automatic": true}], "count": 1, "admin": true}""")
+                "settings/-/accounts/providers", "settings/-/accounts/list", "settings/-/notifications/devices" -> json("[]")
                 "settings/-/domains/get" -> json("""{"domain": {"domain": "a.example"}, "routes": [], "delegations": [], "admin": true}""")
                 "settings/-/system/settings/list" -> json(
                     """{"settings": [{"name": "signup_enabled", "value": "true", "default": "true", "pattern": "^(true|false)$"}], "server": {}}""",
@@ -146,6 +149,13 @@ class GatedServerTest {
                 "settings/-/system/users/activate",
                 "settings/-/domains/delete",
                 "settings/-/domains/delegation/create",
+                "settings/-/domains/create",
+                "settings/-/domains/update",
+                "settings/-/domains/route/create",
+                "settings/-/domains/route/update",
+                "settings/-/domains/route/delete",
+                "settings/-/domains/delegation/delete",
+                "settings/-/accounts/remove",
                 "settings/-/system/update/install",
                 "settings/-/system/reports/resolve",
                 "settings/-/system/handles/release",
@@ -266,6 +276,13 @@ class GatedServerTest {
         return Asked(model.stepUp) { out }
     }
 
+    private fun connected(ask: (ConnectedAccountsViewModel) -> Unit): Asked {
+        val model = held(ConnectedAccountsViewModel(api(), stepUpClient()))
+        until { !model.uiState.value.isLoading }
+        ask(model)
+        return Asked(model.stepUp) { listOfNotNull(model.uiState.value.error?.userMessage()) }
+    }
+
     private fun status(ask: (SystemStatusViewModel) -> Unit): Asked {
         val model = held(SystemStatusViewModel(api<SystemStatusApi>(), api<NetworksApi>(), stepUpClient()))
         until { !model.uiState.value.isLoading }
@@ -363,6 +380,30 @@ class GatedServerTest {
         },
         Gated("a path delegated", listOf("settings/-/domains/delegation/create")) {
             domains { model -> model.createDelegation("a.example", "/blog", "u2") {} }
+        },
+        Gated("a domain registered", listOf("settings/-/domains/create")) {
+            domains { model -> model.createDomain("b.example") }
+        },
+        Gated("a domain's certificates changed", listOf("settings/-/domains/update")) {
+            domains { model -> model.setTls("a.example", false) }
+        },
+        Gated("a domain opened to everyone's handles", listOf("settings/-/domains/update")) {
+            domains { model -> model.setAutomatic("a.example", false) }
+        },
+        Gated("an administrator's route made", listOf("settings/-/domains/route/create")) {
+            domains { model -> model.createRoute("a.example", "/x", "app", "feeds", 0) }
+        },
+        Gated("an administrator's route changed", listOf("settings/-/domains/route/update")) {
+            domains { model -> model.updateRoute("a.example", "/x", "app", "feeds", 0, true) }
+        },
+        Gated("an administrator's route removed", listOf("settings/-/domains/route/delete")) {
+            domains { model -> model.deleteRoute("a.example", "/x") }
+        },
+        Gated("a path's delegation removed", listOf("settings/-/domains/delegation/delete")) {
+            domains { model -> model.deleteDelegation("a.example", "/blog", "u2") }
+        },
+        Gated("a hosted account removed from Connected accounts", listOf("settings/-/accounts/remove")) {
+            connected { model -> model.remove(ConnectedAccount(id = "f1", type = "fediverse", hosted = true)) }
         },
         Gated("an update installed", listOf("settings/-/system/update/install")) {
             status { model -> model.installUpdate() }

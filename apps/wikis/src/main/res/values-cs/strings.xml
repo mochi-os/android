@@ -338,4 +338,5 @@
         <item quantity="other">Zobrazuje se prvních %1$s komentářů.</item>
     </plurals>
     <string name="wikis_settings_source_deleted">Zdrojová wiki byla smazána.</string>
+    <string name="wikis_editor_changed">Tato stránka byla změněna jinde.</string>
 </resources>

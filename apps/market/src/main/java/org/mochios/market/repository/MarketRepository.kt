@@ -38,6 +38,7 @@ import org.mochios.market.model.AuditEvent
 import org.mochios.market.model.Bid
 import org.mochios.market.model.BidResponse
 import org.mochios.market.model.Category
+import org.mochios.market.model.CheckoutConfirmation
 import org.mochios.market.model.Dispute
 import org.mochios.market.model.Listing
 import org.mochios.market.model.ListingDetailResponse
@@ -260,6 +261,15 @@ class MarketRepository @Inject constructor(
     suspend fun cancelReservation(listing: String) {
         try {
             api.cancelReservation(listing).unwrapEmpty()
+        } catch (e: Exception) {
+            throw e.toMochiError()
+        }
+    }
+
+    /** What became of the Checkout [session] the buyer came back from. */
+    suspend fun confirmCheckout(session: String): CheckoutConfirmation {
+        return try {
+            api.confirmCheckout(session).unwrap()
         } catch (e: Exception) {
             throw e.toMochiError()
         }

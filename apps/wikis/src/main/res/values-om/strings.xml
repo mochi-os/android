@@ -325,4 +325,5 @@
         <item quantity="other">Yaadota %1$s jalqabaa agarsiisaa jira.</item>
     </plurals>
     <string name="wikis_settings_source_deleted">Wikiin madda haqameera.</string>
+    <string name="wikis_editor_changed">Fuulli kun bakka biraatti jijjiirameera.</string>
 </resources>

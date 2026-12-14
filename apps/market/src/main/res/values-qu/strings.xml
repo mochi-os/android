@@ -732,4 +732,9 @@
     <string name="market_audit_report_warn">Qhatuq advertisqa</string>
     <string name="market_chargeback_reason_noncompliant">Kamachiykunaman mana tupaq</string>
     <string name="market_dispute_reason_unknown">Huk imarayku</string>
+    <string name="market_checkout_order_placed">Pedido churasqa</string>
+    <string name="market_checkout_subscription_started">Suscripción qallarisqa</string>
+    <string name="market_checkout_unpaid">Pago mana tukusqachu</string>
+    <string name="market_checkout_check_failed">Mana pagota qhawayta atinchu</string>
+    <string name="market_checkout_payment_processing">Pago procesakuchkan</string>
 </resources>

@@ -325,4 +325,5 @@
         <item quantity="other">پیشاندانی یەکەم %1$s لێدوان.</item>
     </plurals>
     <string name="wikis_settings_source_deleted">wiki-ی سەرچاوە سڕاوەتەوە.</string>
+    <string name="wikis_editor_changed">ئەم لاپەڕەیە لە شوێنێکی تر گۆڕدراوە.</string>
 </resources>

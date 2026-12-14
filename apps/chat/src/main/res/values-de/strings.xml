@@ -192,4 +192,6 @@
     </plurals>
     <string name="chat_message_gap">Einige Nachrichten konnten nicht empfangen werden</string>
     <string name="chat_message_gap_named">Einige Nachrichten von %1$s konnten nicht empfangen werden</string>
+    <string name="chat_message_unknown">Von einem unbekannten oder gelöschten Gerät gesendet</string>
+    <string name="chat_message_forwarded">Die Echtheit dieser Nachricht kann nicht bestätigt werden</string>
 </resources>

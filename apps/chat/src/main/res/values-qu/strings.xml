@@ -191,4 +191,6 @@
     </plurals>
     <string name="chat_message_gap">Wakin willakuykunataqa mana chaskiyta atikurqanchu</string>
     <string name="chat_message_gap_named">%1$spa wakin willakuyninkunataqa mana chaskiyta atikurqanchu</string>
+    <string name="chat_message_unknown">Mana riqsisqa utaq qullusqa aparatomanta kachamusqa</string>
+    <string name="chat_message_forwarded">Kay willakuypa chiqap kayninta mana takyachiyta atikunchu</string>
 </resources>

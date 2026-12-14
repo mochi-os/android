@@ -732,4 +732,9 @@
     <string name="market_audit_report_warn">ผู้ขายได้รับคำเตือน</string>
     <string name="market_chargeback_reason_noncompliant">ไม่เป็นไปตามกฎ</string>
     <string name="market_dispute_reason_unknown">เหตุผลอื่น</string>
+    <string name="market_checkout_order_placed">สั่งซื้อแล้ว</string>
+    <string name="market_checkout_subscription_started">เริ่มการสมัครสมาชิกแล้ว</string>
+    <string name="market_checkout_unpaid">การชำระเงินไม่เสร็จสมบูรณ์</string>
+    <string name="market_checkout_check_failed">ไม่สามารถตรวจสอบการชำระเงินได้</string>
+    <string name="market_checkout_payment_processing">กำลังดำเนินการชำระเงิน</string>
 </resources>

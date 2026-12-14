@@ -307,13 +307,16 @@ interface FeedsApi {
     @POST("-/saved/add")
     suspend fun addSaved(
         @Field("post") post: String,
-        @Field("data") data: String
+        @Field("data") data: String,
+        @Field("feed") feed: String,
     ): Response<ApiResponse<SavedToggleResponse>>
 
+    /** Removes the post of the feed named: another feed's post sharing its id stays saved. */
     @FormUrlEncoded
     @POST("-/saved/remove")
     suspend fun removeSaved(
-        @Field("post") post: String
+        @Field("post") post: String,
+        @Field("feed") feed: String,
     ): Response<ApiResponse<SavedToggleResponse>>
 
     @POST("-/saved/clear")

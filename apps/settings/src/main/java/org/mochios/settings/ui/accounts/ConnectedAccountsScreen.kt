@@ -73,6 +73,7 @@ import org.mochios.android.i18n.formatTimestamp
 import org.mochios.settings.api.ConnectedAccount
 import org.mochios.settings.api.Device
 import org.mochios.settings.api.Provider
+import org.mochios.settings.ui.login.StepUpHost
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.ui.text.input.VisualTransformation
 
@@ -225,6 +226,7 @@ fun ConnectedAccountsScreen(
             },
         )
     }
+    StepUpHost(viewModel.stepUp)
     deleting?.let { acc ->
         // Removing an account the user signs in with revokes what it was
         // granted; the identity itself stays until it is unlinked on the
@@ -256,7 +258,7 @@ fun ConnectedAccountsScreen(
                 else -> stringResource(R.string.accounts_remove)
             },
             onConfirm = {
-                viewModel.remove(acc.id)
+                viewModel.remove(acc)
                 deleting = null
             },
             dismissText = stringResource(MochiR.string.common_cancel),

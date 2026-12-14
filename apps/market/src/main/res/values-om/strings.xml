@@ -737,4 +737,9 @@
     <string name="market_audit_report_warn">Gurguraan akeekkachiifameera</string>
     <string name="market_chargeback_reason_noncompliant">Seera kan hin eegne</string>
     <string name="market_dispute_reason_unknown">Sababa biraa</string>
+    <string name="market_checkout_order_placed">Ajajni kaa\'ame</string>
+    <string name="market_checkout_subscription_started">Galaa\'iinsi jalqabame</string>
+    <string name="market_checkout_unpaid">Kaffaltiin hin xumuramne</string>
+    <string name="market_checkout_check_failed">Kaffaltii mirkaneessuun hin danda\'amne</string>
+    <string name="market_checkout_payment_processing">Kaffaltiin hojjetamaa jira</string>
 </resources>

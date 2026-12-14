@@ -192,4 +192,6 @@
     </plurals>
     <string name="chat_message_gap">Joitakin viestejä ei voitu vastaanottaa</string>
     <string name="chat_message_gap_named">Joitakin viestejä käyttäjältä %1$s ei voitu vastaanottaa</string>
+    <string name="chat_message_unknown">Lähetetty tuntemattomalta tai poistetulta laitteelta</string>
+    <string name="chat_message_forwarded">Tämän viestin aitoutta ei voida vahvistaa</string>
 </resources>

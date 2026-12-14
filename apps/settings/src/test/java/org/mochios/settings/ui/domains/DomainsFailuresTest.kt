@@ -81,6 +81,9 @@ class DomainsFailuresTest {
     /** Whether the server refuses a deletion or a delegation. */
     @Volatile private var gatedRefused = false
 
+    /** Whether the list says the viewer is an administrator, rather than a delegate. */
+    @Volatile private var admin = true
+
     private fun form(body: String): Map<String, String> = body.split("&").filter { it.contains("=") }.associate {
         val (key, value) = it.split("=", limit = 2)
         URLDecoder.decode(key, "UTF-8") to URLDecoder.decode(value, "UTF-8")
@@ -115,16 +118,19 @@ class DomainsFailuresTest {
                 when (val path = request.path.orEmpty().substringBefore("?").removePrefix("/")) {
                     "settings/-/domains/data" -> {
                         if (lists.incrementAndGet() > 1) listGate?.await(5, TimeUnit.SECONDS)
-                        json("""{"domains": [{"domain": "a.example", "verified": 0, "token": "t0k3n"}], "count": 1, "admin": true}""")
+                        json("""{"domains": [{"domain": "a.example", "verified": 0, "token": "t0k3n"}], "count": 1, "admin": $admin}""")
                     }
                     "settings/-/domains/get" -> if (detailsRefused) {
                         json("""{"error": "Database locked"}""", 500)
                     } else {
-                        json("""{"domain": {"domain": "a.example"}, "routes": [], "delegations": [], "admin": true}""")
+                        json("""{"domain": {"domain": "a.example"}, "routes": [], "delegations": [], "admin": $admin}""")
                     }
-                    "settings/-/domains/route/create" -> route
-                    "settings/-/domains/create" -> json("{}")
-                    "settings/-/domains/delete", "settings/-/domains/delegation/create" -> {
+                    "settings/-/domains/route/create" -> {
+                        taken += (path to form(request.body.readUtf8()))
+                        route
+                    }
+                    "settings/-/domains/delete", "settings/-/domains/delegation/create", "settings/-/domains/create",
+                    "settings/-/domains/route/update", "settings/-/domains/route/delete", "settings/-/domains/delegation/delete" -> {
                         taken += (path to form(request.body.readUtf8()))
                         if (gatedRefused) json("""{"error": "That path is delegated already"}""", 400) else json("""{"ok": true}""")
                     }
@@ -166,6 +172,7 @@ class DomainsFailuresTest {
         route = json("""{"error": "Path is taken"}""", 400)
         val model = model()
         model.createRoute("a.example", "/x", "app", "feeds", 0)
+        model.stepUp.prove("proof")
         until { messages.isNotEmpty() }
         assertEquals(listOf("Path is taken"), messages)
         assertEquals(1, model.uiState.value.domains.size)
@@ -177,6 +184,7 @@ class DomainsFailuresTest {
         route = json("{}", 500)
         val model = model()
         model.createRoute("a.example", "/x", "app", "feeds", 0)
+        model.stepUp.prove("proof")
         until { messages.isNotEmpty() }
         assertEquals(listOf("Failed to create route"), messages)
     }
@@ -220,6 +228,7 @@ class DomainsFailuresTest {
         val model = model()
         listGate = CountDownLatch(1)
         model.createDomain("b.example")
+        model.stepUp.prove("proof")
         until { lists.get() >= 2 }
         assertFalse(model.uiState.value.isLoading)
         assertEquals(1, model.uiState.value.domains.size)
@@ -275,5 +284,50 @@ class DomainsFailuresTest {
         until { messages.isNotEmpty() && model.uiState.value.delegating.isEmpty() }
         assertEquals(listOf("That path is delegated already"), messages)
         assertEquals(1, created)
+    }
+
+    // #416: what decides which account a hostname serves, or whether it is
+    // served at all, waits for a step-up whose proof it carries.
+
+    @Test
+    fun `a domain is registered only with a step-up's proof`() {
+        val model = model()
+        val made = gated(model, "settings/-/domains/create") { model.createDomain("b.example") }
+        assertEquals(listOf(mapOf("domain" to "b.example", "token" to "proof")), made)
+    }
+
+    @Test
+    fun `a delegation is removed only with a step-up's proof`() {
+        val model = model()
+        val removed = gated(model, "settings/-/domains/delegation/delete") { model.deleteDelegation("a.example", "/blog", "u2") }
+        assertEquals(listOf(mapOf("domain" to "a.example", "path" to "/blog", "owner" to "u2", "token" to "proof")), removed)
+    }
+
+    @Test
+    fun `an administrator's route is made, changed and removed only with a step-up's proof`() {
+        val model = model()
+        val made = gated(model, "settings/-/domains/route/create") { model.createRoute("a.example", "/x", "app", "feeds", 0) }
+        assertEquals(listOf(mapOf("domain" to "a.example", "path" to "/x", "method" to "app", "target" to "feeds", "priority" to "0", "token" to "proof")), made)
+        val changed = gated(model, "settings/-/domains/route/update") { model.updateRoute("a.example", "/x", "app", "wikis", 1, true) }
+        assertEquals(
+            listOf(mapOf("domain" to "a.example", "path" to "/x", "method" to "app", "target" to "wikis", "priority" to "1", "enabled" to "true", "token" to "proof")),
+            changed,
+        )
+        val removed = gated(model, "settings/-/domains/route/delete") { model.deleteRoute("a.example", "/x") }
+        assertEquals(listOf(mapOf("domain" to "a.example", "path" to "/x", "token" to "proof")), removed)
+    }
+
+    @Test
+    fun `a delegate's own routes are made, changed and removed at once, with no step-up`() {
+        admin = false
+        val model = model()
+        model.createRoute("a.example", "/blog/x", "app", "feeds", 0)
+        model.updateRoute("a.example", "/blog/x", "app", "wikis", 1, true)
+        model.deleteRoute("a.example", "/blog/x")
+        assertFalse("no step-up is asked for", model.stepUp.visible.value)
+        until { sent("settings/-/domains/route/create").isNotEmpty() && sent("settings/-/domains/route/update").isNotEmpty() && sent("settings/-/domains/route/delete").isNotEmpty() }
+        assertEquals(listOf(mapOf("domain" to "a.example", "path" to "/blog/x", "method" to "app", "target" to "feeds", "priority" to "0")), sent("settings/-/domains/route/create"))
+        assertEquals(listOf(mapOf("domain" to "a.example", "path" to "/blog/x")), sent("settings/-/domains/route/delete"))
+        assertTrue(sent("settings/-/domains/route/update").none { it.containsKey("token") })
     }
 }

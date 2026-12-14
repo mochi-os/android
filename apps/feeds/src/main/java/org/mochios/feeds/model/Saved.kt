@@ -6,6 +6,7 @@
 package org.mochios.feeds.model
 
 import org.mochios.android.model.Attachment
+import java.io.Serializable
 
 /**
  * Point-in-time snapshot of a post for Saved. Field names match the web
@@ -27,11 +28,25 @@ data class SavedSnapshot(
     val tags: List<Tag> = emptyList(),
 )
 
-/** One entry from `-/saved/list`: the stored snapshot plus the saved-at time. */
+/**
+ * One entry from `-/saved/list`: the stored snapshot plus the saved-at time.
+ * The snapshot's [SavedSnapshot.feedId] and [SavedSnapshot.id] are the saved
+ * row's own feed and post, which the server puts there whatever wrote the
+ * snapshot (a client, an import, the Mastodon interface).
+ */
 data class SavedItem(
     val post: SavedSnapshot = SavedSnapshot(),
     val created: Long = 0,
-)
+) {
+    /** The saved row: its feed and its post, as the server keys saved posts. */
+    val key: SavedKey get() = SavedKey(post.feedId, post.id)
+}
+
+/**
+ * A saved post by its feed and its id: two feeds' posts sharing an id are two
+ * saved posts, saved and removed apart.
+ */
+data class SavedKey(val feed: String, val post: String) : Serializable
 
 /** Response body of `-/saved/list`. */
 data class SavedListResponse(

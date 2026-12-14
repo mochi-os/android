@@ -19,6 +19,8 @@ import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
 import androidx.lifecycle.SavedStateHandle
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
 import okhttp3.mockwebserver.Dispatcher
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
@@ -31,6 +33,7 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.mochios.android.auth.PasskeyManager
 import org.mochios.android.auth.SessionManager
 import org.mochios.android.files.FileStore
 import org.mochios.android.i18n.AppContext
@@ -61,6 +64,7 @@ class ForumSettingsTabsTest {
     private val context = RuntimeEnvironment.getApplication()
     private lateinit var server: MockWebServer
     private lateinit var repository: ForumsRepository
+    private lateinit var stepUpClient: ForumsStepUpClient
     private val asked = ConcurrentLinkedQueue<RecordedRequest>()
 
     /** What `ai/prompts/get` answers. */
@@ -81,6 +85,9 @@ class ForumSettingsTabsTest {
     /** Holds the groups' answer until released. */
     @Volatile private var grouping: CountDownLatch? = null
 
+    /** The group account the forum is published as, or "" for a forum that is no community. */
+    @Volatile private var hosted = ""
+
     @Before
     fun begin() {
         AppContext.set(context)
@@ -91,9 +98,13 @@ class ForumSettingsTabsTest {
                 return when (request.path.orEmpty().substringAfter("/forums/").substringBefore("?")) {
                     // The row as the owner is shown it: no account.
                     "f1/-/information" -> ok(
-                        """{"forum": {"id": "f1", "name": "Books", "ai_mode": "tag"},
+                        """{"forum": {"id": "f1", "name": "Books", "ai_mode": "tag", "hosted": "$hosted"},
                             "permissions": {"manage": true, "post": true, "view": true}}""",
                     )
+                    "f1/-/delete" -> ok("""{"success": true}""")
+                    // An emailed step-up code is answered with a proof named as the code is.
+                    "-/reauthentication/code/verify" ->
+                        ok("""{"token": "${request.body.clone().readUtf8().substringAfter("code=")}"}""")
                     "-/accounts/list" -> MockResponse().setBody(
                         """[{"id": "a1", "label": "First"}, {"id": "a2", "label": "Second"}]""",
                     )
@@ -142,6 +153,7 @@ class ForumSettingsTabsTest {
             .addConverterFactory(GsonConverterFactory.create())
             .build()
         repository = ForumsRepository(retrofit.create(ForumsApi::class.java), FileStore(context), context, SessionManager(context))
+        stepUpClient = ForumsStepUpClient(retrofit.create(ForumsApi::class.java), PasskeyManager(context, SessionManager(context)))
     }
 
     @After
@@ -175,10 +187,37 @@ class ForumSettingsTabsTest {
     private fun sent(path: String) = asked.filter { it.path.orEmpty().substringBefore("?").endsWith(path) }
 
     private fun settings(content: @Composable (ForumSettingsViewModel) -> Unit = {}): ForumSettingsViewModel {
-        val model = ForumSettingsViewModel(SavedStateHandle(mapOf("forumId" to "f1")), repository)
+        val model = ForumSettingsViewModel(SavedStateHandle(mapOf("forumId" to "f1")), repository, stepUpClient)
         rule.setContent { content(model) }
         answered { model.uiState.value.forum.id == "f1" && model.uiState.value.aiAccounts.isNotEmpty() }
         return model
+    }
+
+    /** Prove the step-up [controller] waits on with an emailed code, as the dialog does, and hand the proof over. */
+    private fun prove(controller: StepUpController, token: String) {
+        val proof = runBlocking { withTimeout(5_000) { controller.client.verifyEmail(token) } }.token
+        controller.onVerified(checkNotNull(proof) { "the server answered no proof" })
+    }
+
+    @Test
+    fun `deleting a forum published as a community asks for the step-up, and sends its proof`() {
+        hosted = "g1"
+        val model = settings()
+        model.delete()
+        assertTrue("THE POINT: the delete asks for the step-up", model.stepUp.visible.value)
+        assertTrue("THE POINT: nothing is sent before the user confirms it is them", sent("/-/delete").isEmpty())
+        prove(model.stepUp, "proof1")
+        answered { model.uiState.value.deleted }
+        assertEquals("THE POINT: the delete carries the proof", "token=proof1", sent("/-/delete").single().body.readUtf8())
+    }
+
+    @Test
+    fun `a forum that is no community is deleted with no step-up`() {
+        val model = settings()
+        model.delete()
+        answered { model.uiState.value.deleted }
+        assertFalse(model.stepUp.visible.value)
+        assertEquals("", sent("/-/delete").single().body.readUtf8())
     }
 
     @Test
@@ -328,7 +367,7 @@ class ForumSettingsTabsTest {
     }
 
     private fun community(): CommunityViewModel {
-        val model = CommunityViewModel(SavedStateHandle(mapOf("forumId" to "f1")), repository)
+        val model = CommunityViewModel(SavedStateHandle(mapOf("forumId" to "f1")), repository, stepUpClient)
         model.load(sensitive = false)
         rule.setContent { CommunitySection(model) }
         answered { shown("Community name") }
@@ -353,7 +392,10 @@ class ForumSettingsTabsTest {
         rule.onNodeWithText("Publish").performClick()
         answered { shown("@books@example.com") }
         rule.onNodeWithText("Withdraw").performClick()
+        assertTrue("withdrawing asks for the step-up first", model.stepUp.visible.value)
+        prove(model.stepUp, "proof1")
         answered { shown("Community name") && !model.busy.value }
         assertFalse(shown("books"))
+        assertEquals("forum=f1&token=proof1", sent("/-/publish/clear").single().body.readUtf8())
     }
 }

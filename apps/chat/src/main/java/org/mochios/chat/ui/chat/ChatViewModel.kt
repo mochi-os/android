@@ -1226,6 +1226,7 @@ class ChatViewModel @Inject constructor(
             }
             ev == "delete" -> deleted(event)
             ev == "edit" -> revised(event)
+            ev == "quote" -> quoted(event)
             ev == "reaction" -> reacted(event)
             ev == "decrypted" -> {
                 // A message whose keys came: its text and files are read again.
@@ -1402,6 +1403,30 @@ class ChatViewModel @Inject constructor(
                 if (thread.root.id == reply.thread) thread.copy(root = uncounted(thread.root)) else thread
             },
         )
+    }
+
+    /**
+     * A received message's quote, which the server reads after keeping the
+     * message: put on it wherever it is held, as the web does. A frame
+     * naming no message, or carrying no quote, changes nothing.
+     */
+    private fun quoted(event: WebSocketEvent) {
+        val id = event.message
+        val quote = frameQuote(event.quote)
+        if (id.isNullOrEmpty() || quote == null) return
+        patch(id) { message -> message.copy(quote = quote) }
+        val state = _uiState.value
+        if (state.messages.any { root -> root.answers.any { held -> held.id == id } }) {
+            _uiState.value = state.copy(
+                messages = state.messages.map { root ->
+                    if (root.answers.any { held -> held.id == id }) {
+                        root.copy(answers = root.answers.patched(id) { held -> held.copy(quote = quote) })
+                    } else {
+                        root
+                    }
+                },
+            )
+        }
     }
 
     /** An edit, which replaces what is held only if it is newer: the last writer wins. */

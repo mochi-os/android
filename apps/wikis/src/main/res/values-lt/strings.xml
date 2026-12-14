@@ -345,4 +345,5 @@
         <item quantity="other">Rodomi pirmi %1$s komentarų.</item>
     </plurals>
     <string name="wikis_settings_source_deleted">Šaltinio vikis ištrintas.</string>
+    <string name="wikis_editor_changed">Šis puslapis buvo pakeistas kitur.</string>
 </resources>

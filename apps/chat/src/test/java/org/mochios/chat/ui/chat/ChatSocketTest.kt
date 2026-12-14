@@ -280,6 +280,23 @@ class ChatSocketTest {
     }
 
     @Test
+    fun `a received message's quote, read after it was kept, comes onto it without a fetch`() {
+        val model = open()
+        val fetched = timeline.get()
+        send("""{"id": "m6", "created": 600, "member": "b1", "name": "Bea", "body": "See https://social.example/@a/1", "quote": null}""")
+        until { model.message("m6") != null }
+        assertNull("kept with no quote", model.message("m6")?.quote)
+        // A frame with no quote, or naming no message, changes nothing.
+        send("""{"event": "quote", "message": "m6", "quote": {"text": "no link"}}""")
+        send("""{"event": "quote", "quote": {"network": "fediverse", "url": "https://social.example/@a/1", "text": "Stray"}}""")
+        send("""{"event": "quote", "message": "m6", "quote": {"network": "fediverse", "url": "https://social.example/@a/1", "text": "Quoted text"}}""")
+        until { model.message("m6")?.quote != null }
+        settle()
+        assertEquals("Quoted text", model.message("m6")?.quote?.text)
+        assertEquals("no fetch", fetched, timeline.get())
+    }
+
+    @Test
     fun `a message arriving out of order takes its place by time`() {
         val model = open()
         send("""{"id": "m0", "created": 150, "member": "b1", "name": "Bea", "body": "Late", "quote": null}""")

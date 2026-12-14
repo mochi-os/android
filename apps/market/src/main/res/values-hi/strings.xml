@@ -737,4 +737,9 @@
     <string name="market_audit_report_warn">विक्रेता को चेतावनी दी गई</string>
     <string name="market_chargeback_reason_noncompliant">नियमों के अनुरूप नहीं</string>
     <string name="market_dispute_reason_unknown">अन्य कारण</string>
+    <string name="market_checkout_order_placed">ऑर्डर दिया गया</string>
+    <string name="market_checkout_subscription_started">सब्सक्रिप्शन शुरू हुआ</string>
+    <string name="market_checkout_unpaid">भुगतान पूरा नहीं हुआ</string>
+    <string name="market_checkout_check_failed">भुगतान की जाँच करने में विफल</string>
+    <string name="market_checkout_payment_processing">भुगतान प्रोसेस हो रहा है</string>
 </resources>

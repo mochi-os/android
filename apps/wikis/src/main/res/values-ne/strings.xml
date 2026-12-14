@@ -325,4 +325,5 @@
         <item quantity="other">पहिलो %1$s टिप्पणीहरू देखाइँदै छन्।</item>
     </plurals>
     <string name="wikis_settings_source_deleted">स्रोत विकी मेटाइएको छ।</string>
+    <string name="wikis_editor_changed">यो पृष्ठ अन्यत्र परिवर्तन गरिएको छ।</string>
 </resources>

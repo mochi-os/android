@@ -21,4 +21,6 @@ data class ChangesResponse(
     val total: Int = 0,
     val limit: Int = 0,
     val offset: Int = 0,
+    /** Where the next page starts, to send back as `cursor`; null when no change remains. */
+    val next: String? = null,
 )
