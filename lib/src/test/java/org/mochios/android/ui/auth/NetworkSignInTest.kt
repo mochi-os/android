@@ -7,6 +7,7 @@ package org.mochios.android.ui.auth
 
 import android.accounts.AccountManager
 import android.os.Looper
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import com.google.gson.JsonObject
 import com.google.gson.JsonParser
@@ -56,6 +57,8 @@ class NetworkSignInTest {
     private lateinit var server: MockWebServer
     private lateinit var session: SessionManager
     private lateinit var model: AuthViewModel
+    private lateinit var repository: AuthRepository
+    private val saved = SavedStateHandle()
 
     @Before
     fun begin() {
@@ -71,8 +74,8 @@ class NetworkSignInTest {
             .baseUrl(server.url("/"))
             .addConverterFactory(GsonConverterFactory.create())
             .build()
-        val repository = AuthRepository(retrofit.create(AuthApi::class.java), retrofit.create(TokenApi::class.java), session)
-        model = AuthViewModel(repository, session, PasskeyManager(context, SessionManager(context)))
+        repository = AuthRepository(retrofit.create(AuthApi::class.java), retrofit.create(TokenApi::class.java), session)
+        model = AuthViewModel(repository, session, PasskeyManager(context, SessionManager(context)), saved)
         server.enqueue(MockResponse().setBody("""{"email": true, "oauth": {"mastodon": true, "bluesky": true, "google": true}}"""))
         model.updateServerUrl(server.url("/").toString().trimEnd('/'))
         model.validateServer()
@@ -323,6 +326,30 @@ class NetworkSignInTest {
         until { model.uiState.value.networkPending != null }
         model.consumeNetworkPending()
         assertEquals("CONTROL: the account is held", "mastodon", model.uiState.value.networkHeld)
+    }
+
+    // The user leaves for their mail app to fetch the emailed code, and the
+    // system ends the process meanwhile: the view model comes back from the
+    // activity's saved state, still holding the account, and the login that
+    // follows carries its token and proof, and says if it was not added.
+    @Test
+    fun `a held account outlives the process, and the login after carries it`() {
+        hold()
+        val restoring = SavedStateHandle(saved.keys().associateWith { saved.get<Any?>(it) })
+        val restored = AuthViewModel(repository, session, PasskeyManager(context, SessionManager(context)), restoring)
+        model.viewModelScope.cancel()
+        model = restored
+        assertEquals("THE POINT: the account is held still", "mastodon", model.uiState.value.networkHeld)
+        ShadowToast.reset()
+        val sent = body(verify("""{"has_identity": true, "joined": false}"""))
+        assertEquals("THE POINT: the login carries the held token", "pending-token", sent.get("network")?.asString)
+        assertTrue("THE POINT: and the proof it is bound to", sent.get("proof")?.asString?.isNotEmpty() == true)
+        assertEquals(
+            "THE POINT: and the user is told it was not added",
+            "Your Mastodon account was not added. Sign in with it again to add it.",
+            ShadowToast.getTextOfLatestToast()
+        )
+        assertNull("THE POINT: nothing is held once the login spent it", restoring.get<String>("network.held"))
     }
 
     @Test

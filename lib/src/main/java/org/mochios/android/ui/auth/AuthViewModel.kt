@@ -7,6 +7,7 @@ package org.mochios.android.ui.auth
 
 import android.security.NetworkSecurityPolicy
 import android.widget.Toast
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -76,10 +77,16 @@ data class AuthUiState(
 class AuthViewModel @Inject constructor(
     private val authRepository: AuthRepository,
     private val sessionManager: SessionManager,
-    private val passkeyManager: PasskeyManager
+    private val passkeyManager: PasskeyManager,
+    /** Where the pending network sign-in is kept ([networkToken], [networkProof],
+     *  [AuthUiState.networkHeld]), so a process the system ends while the user
+     *  fetches the emailed code from their mail app comes back holding it. Only
+     *  as long as the activity's own saved state lasts: an app closed by its
+     *  user, or a sign-out ([resetForLogin]), drops it. */
+    private val saved: SavedStateHandle = SavedStateHandle()
 ) : ViewModel() {
 
-    private val _uiState = MutableStateFlow(AuthUiState())
+    private val _uiState = MutableStateFlow(AuthUiState(networkHeld = saved[NETWORK_HELD]))
     val uiState: StateFlow<AuthUiState> = _uiState.asStateFlow()
 
     /**
@@ -101,10 +108,24 @@ class AuthViewModel @Inject constructor(
      * it, so the one that proves a user joins the identity to them. Dropped
      * once a login is made, which spends it, and as the flow restarts.
      */
-    private var networkToken: String? = null
+    private var networkToken: String?
+        get() = saved[NETWORK_TOKEN]
+        set(value) {
+            saved[NETWORK_TOKEN] = value
+        }
 
     /** The verifier [networkToken] is bound to, carried beside it ([AuthResult.Pending.proof]). */
-    private var networkProof: String? = null
+    private var networkProof: String?
+        get() = saved[NETWORK_PROOF]
+        set(value) {
+            saved[NETWORK_PROOF] = value
+        }
+
+    /** Hold the network whose pending identity the next login joins, for the
+     *  email step to name and to outlive the process, or none. */
+    private fun held(network: String?) {
+        saved[NETWORK_HELD] = network
+    }
 
     /**
      * The session the identity step is shown for: the one the sign-in that
@@ -201,6 +222,7 @@ class AuthViewModel @Inject constructor(
         identifying = null
         networkToken = null
         networkProof = null
+        held(null)
         networkScheme = null
         _uiState.value = _uiState.value.copy(
             networkPrompt = null,
@@ -640,12 +662,14 @@ class AuthViewModel @Inject constructor(
                 reportNotAdded(result.joined)
                 networkToken = null
                 networkProof = null
+                held(null)
                 _uiState.value = _uiState.value.copy(authComplete = true, networkHeld = null)
             }
             is AuthResult.NeedsIdentity -> {
                 reportNotAdded(result.joined)
                 networkToken = null
                 networkProof = null
+                held(null)
                 // Read before the step opens, so a session put in place while
                 // it is open is never taken for the one it is shown for.
                 val occupant = sessionManager.occupant()
@@ -668,6 +692,7 @@ class AuthViewModel @Inject constructor(
                 // email step makes, which carries the token to join it.
                 networkToken = result.token
                 networkProof = result.proof
+                held(result.network)
                 _uiState.value = _uiState.value.copy(
                     isLoading = false,
                     busyMethod = null,
@@ -726,3 +751,8 @@ fun oauthRefusal(code: String, provider: String?): MochiError {
  */
 private fun permitted(url: HttpUrl): Boolean =
     url.isHttps || NetworkSecurityPolicy.getInstance().isCleartextTrafficPermitted(url.host)
+
+/** The saved-state keys of a pending network sign-in ([AuthViewModel]). */
+private const val NETWORK_TOKEN = "network.token"
+private const val NETWORK_PROOF = "network.proof"
+private const val NETWORK_HELD = "network.held"
