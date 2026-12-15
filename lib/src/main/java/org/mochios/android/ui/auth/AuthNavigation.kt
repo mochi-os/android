@@ -52,11 +52,13 @@ fun AuthNavigation(
     // holds the previous user's email and BeginResult. Wipe that on entry so
     // the flow always restarts at the email step. Only on entry: an activity
     // recreated keeps the step the flow is at, a pending network sign-in
-    // included.
+    // included. So is one that came back with a process ended while the
+    // flow was on screen (AuthViewModel.enter); the app drops it once it
+    // shows a stage of its own (LeaveSignIn).
     LaunchedEffect(Unit) {
         if (!marks.entered) {
             marks.entered = true
-            viewModel.resetForLogin()
+            viewModel.enter()
         }
     }
 

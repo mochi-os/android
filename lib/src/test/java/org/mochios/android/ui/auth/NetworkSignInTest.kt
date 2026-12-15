@@ -350,6 +350,8 @@ class NetworkSignInTest {
             ShadowToast.getTextOfLatestToast()
         )
         assertNull("THE POINT: nothing is held once the login spent it", restoring.get<String>("network.held"))
+        assertNull("THE POINT: nor its token", restoring.get<String>("network.token"))
+        assertNull("THE POINT: nor the proof it is bound to", restoring.get<String>("network.proof"))
     }
 
     @Test

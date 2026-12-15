@@ -15,6 +15,7 @@ import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import com.google.gson.JsonObject
 import com.google.gson.JsonParser
@@ -44,6 +45,7 @@ import org.mochios.android.auth.TokenApi
 import org.mochios.android.i18n.AppContext
 import org.mochios.android.i18n.FakeKeystore
 import org.mochios.android.ui.AuthStage
+import org.mochios.android.ui.LeaveSignIn
 import org.mochios.android.ui.SignInStage
 import org.mochios.android.ui.rememberSigningIn
 import org.robolectric.RobolectricTestRunner
@@ -86,7 +88,7 @@ class AuthRecreationTest {
         shadowOf(AccountManager.get(context)).addAuthenticator(MochiAccount.TYPE)
         session = SessionManager(context)
         runBlocking { session.clearAll() }
-        model = fresh()
+        model = fresh(saved)
         server.enqueue(MockResponse().setBody("""{"email": true, "oauth": {"mastodon": true}}"""))
         model.updateServerUrl(server.url("/").toString().trimEnd('/'))
         model.validateServer()
@@ -95,14 +97,29 @@ class AuthRecreationTest {
         restoration = StateRestorationTester(rule)
     }
 
-    /** A view model of its own over the server, as each process makes one. */
-    private fun fresh(): AuthViewModel {
+    /** What the activity saves for the view model, as the system keeps it for a process it ends. */
+    private var saved = SavedStateHandle()
+
+    /** A view model of its own over the server, as each process makes one, over [state]. */
+    private fun fresh(state: SavedStateHandle = SavedStateHandle()): AuthViewModel {
         val retrofit = Retrofit.Builder()
             .baseUrl(server.url("/"))
             .addConverterFactory(GsonConverterFactory.create())
             .build()
         val repository = AuthRepository(retrofit.create(AuthApi::class.java), retrofit.create(TokenApi::class.java), session)
-        return AuthViewModel(repository, session, PasskeyManager(context, SessionManager(context)))
+        return AuthViewModel(repository, session, PasskeyManager(context, SessionManager(context)), state)
+    }
+
+    /**
+     * End the process as the system does, keeping what the activity saved:
+     * the next process's view model is made over the saved state of the
+     * last, whose own work ends.
+     */
+    private fun restart() {
+        val restoring = SavedStateHandle(saved.keys().associateWith { saved.get<Any?>(it) })
+        model.viewModelScope.cancel()
+        saved = restoring
+        model = fresh(restoring)
     }
 
     @After
@@ -228,6 +245,60 @@ class AuthRecreationTest {
         // Spent by the login, which the screen hands on.
         until { model.uiState.value.networkHeld == null }
         assertTrue("THE POINT: no email step was stacked again by the recreation", back())
+    }
+
+    @Test
+    fun `a pending network sign-in outlives the process ending with the flow on screen`() {
+        show()
+        val exchange = pending()
+        rule.onNodeWithText(held).assertExists()
+
+        restart()
+        recreate()
+        assertTrue("CONTROL: the new process's flow is entered beside its own view model", flowShown())
+        assertEquals("THE POINT: the network the login joins is still held", "mastodon", model.uiState.value.networkHeld)
+        rule.onNodeWithText(held).assertExists("THE POINT: the email step still names it")
+
+        model.updateEmail("alice@example.com")
+        server.enqueue(MockResponse().addHeader("Set-Cookie", "session=signed; Path=/").setBody("""{"has_identity": true}"""))
+        model.updateCode("123456")
+        model.verifyCode()
+        val login = body(take())
+        assertEquals("THE POINT: the login still carries the token", "pending-token", login.get("network")?.asString)
+        assertEquals("and the verifier it is bound to", exchange.get("verifier")?.asString, login.get("proof")?.asString)
+    }
+
+    @Test
+    fun `a pending network sign-in a process ended with goes once the app shows a stage of its own`() {
+        stage = AuthStage.NeedsLogin()
+        restoration.setContent {
+            LeaveSignIn(stage, model)
+            if (stage is AuthStage.NeedsLogin) {
+                AuthNavigation(onAuthenticated = {}, oauthScheme = "mochi", viewModel = model)
+            }
+        }
+        composed = true
+        rule.waitForIdle()
+        pending()
+
+        // The process ends with the flow on screen, and the next starts at
+        // the account choice, as one with accounts on the device does.
+        restart()
+        assertEquals("CONTROL: the next process's view model holds what was saved", "mastodon", model.uiState.value.networkHeld)
+        stage = AuthStage.NeedsAccountChoice(emptyList())
+        recreate()
+        assertFalse("CONTROL: the flow is not shown", flowShown())
+
+        // The user goes on to sign in afresh, perhaps as someone else.
+        stage = AuthStage.NeedsLogin()
+        rule.waitForIdle()
+        assertNull("THE POINT: nothing is held", model.uiState.value.networkHeld)
+        model.updateEmail("bob@example.com")
+        server.enqueue(MockResponse().addHeader("Set-Cookie", "session=signed; Path=/").setBody("""{"has_identity": true}"""))
+        model.updateCode("123456")
+        model.verifyCode()
+        val login = body(take())
+        assertNull("THE POINT: the login carries no token", login.get("network"))
     }
 
     @Test

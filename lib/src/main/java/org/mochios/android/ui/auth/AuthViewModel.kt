@@ -121,6 +121,13 @@ class AuthViewModel @Inject constructor(
             saved[NETWORK_PROOF] = value
         }
 
+    /**
+     * Whether the pending network sign-in came back with the process, from
+     * the activity's saved state, and the flow has not been entered since
+     * ([enter]).
+     */
+    private var restored: Boolean = saved.get<String>(NETWORK_TOKEN) != null
+
     /** Hold the network whose pending identity the next login joins, for the
      *  email step to name and to outlive the process, or none. */
     private fun held(network: String?) {
@@ -246,6 +253,41 @@ class AuthViewModel @Inject constructor(
             busyMethod = null,
             error = null
         )
+    }
+
+    /**
+     * The flow entered ([AuthNavigation]): back to the email step as
+     * [resetForLogin] puts it, keeping a pending network sign-in that came
+     * back with the process ([restored]), as one the system ended while the
+     * user fetched the emailed code. One held from earlier in this process
+     * was left behind by a flow since left, and goes.
+     */
+    fun enter() {
+        val token = networkToken
+        val proof = networkProof
+        val network = _uiState.value.networkHeld
+        val keep = restored
+        restored = false
+        resetForLogin()
+        if (keep && token != null && proof != null && network != null) {
+            networkToken = token
+            networkProof = proof
+            held(network)
+            _uiState.value = _uiState.value.copy(networkHeld = network)
+        }
+    }
+
+    /**
+     * The app left the sign-in flow for a stage of its own (an account to
+     * choose, an identity to make, the app itself): a pending network
+     * sign-in goes with it, so a later login, perhaps another user's, does
+     * not carry it.
+     */
+    fun leave() {
+        networkToken = null
+        networkProof = null
+        held(null)
+        _uiState.value = _uiState.value.copy(networkHeld = null)
     }
 
     /**

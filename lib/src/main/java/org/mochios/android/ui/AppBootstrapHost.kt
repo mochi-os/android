@@ -66,6 +66,7 @@ fun AppBootstrapHost(
     val stage by viewModel.stage.collectAsState()
 
     val signingIn = rememberSigningIn(stage)
+    LeaveSignIn(stage)
 
     LaunchedEffect(appName, prefetchApps) {
         viewModel.start(appName, prefetchApps)
@@ -111,6 +112,23 @@ fun AppBootstrapHost(
             onLocaleChangeRequested = onLocaleChangeRequested,
         ) {
             ready(viewModel::logout)
+        }
+    }
+}
+
+/**
+ * Drop the sign-in flow's pending network sign-in ([AuthViewModel.leave])
+ * once a stage of the app's own shows: an account to choose, an identity to
+ * make, a closing account, the app itself. The flow keeps it only while the
+ * app starts up and the flow is shown, so one a process ended with the flow
+ * on screen comes back to it ([AuthViewModel.enter]), and one a process
+ * ended with is not carried by the login of whoever later signs in.
+ */
+@Composable
+internal fun LeaveSignIn(stage: AuthStage, auth: AuthViewModel = hiltViewModel()) {
+    LaunchedEffect(stage) {
+        if (stage !is AuthStage.Booting && stage !is AuthStage.NeedsLogin && stage !is AuthStage.Bootstrapping) {
+            auth.leave()
         }
     }
 }
