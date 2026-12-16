@@ -225,7 +225,6 @@ data class NetworkState(
 )
 
 data class SystemNetworks(
-    val development: Boolean = false,
     val networks: Map<String, NetworkState> = emptyMap(),
 )
 

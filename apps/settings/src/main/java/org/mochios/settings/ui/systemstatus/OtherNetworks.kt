@@ -44,8 +44,8 @@ private val NETWORK_ORDER = listOf("fediverse", "bluesky", "matrix", "xmpp")
  * The other networks on the Status screen (the federation plan, phase 10):
  * each network's state, each host's standing with the Bluesky relay, each
  * XMPP domain's room service, and each Matrix
- * domain's signing key, which the owner can replace. Shown only while the
- * server offers the networks.
+ * domain's signing key, which the owner can replace. Shown where the server
+ * lists the networks.
  */
 @Composable
 internal fun OtherNetworksSections(
@@ -53,7 +53,7 @@ internal fun OtherNetworksSections(
     replacing: String?,
     onReplace: (String) -> Unit,
 ) {
-    if (!networks.development) return
+    if (networks.networks.isEmpty()) return
     var confirming by remember { mutableStateOf<String?>(null) }
     val names = networks.networks.keys.sortedBy { NETWORK_ORDER.indexOf(it).let { index -> if (index < 0) NETWORK_ORDER.size else index } }
 

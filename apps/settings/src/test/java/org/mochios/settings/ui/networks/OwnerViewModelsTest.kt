@@ -113,7 +113,7 @@ class OwnerViewModelsTest {
                     }
                     "settings/-/system/settings/list" -> json("""{"settings": [], "server": {}}""")
                     "settings/-/system/networks" -> json(
-                        """{"development": true, "networks": {"matrix": {"state": "working", "keys": [{"domain": "m.example", "key": "ed25519:a"}]}}}""",
+                        """{"networks": {"matrix": {"state": "working", "keys": [{"domain": "m.example", "key": "ed25519:a"}]}}}""",
                     )
                     "settings/-/system/networks/key/replace" -> json("""{"key": "ed25519:b"}""")
                     "settings/-/domains/data" -> json("""{"domains": [], "admin": true}""")

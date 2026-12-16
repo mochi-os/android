@@ -92,7 +92,6 @@ class OwnerScreensTest {
     }
 
     private val networks = SystemNetworks(
-        development = true,
         networks = mapOf(
             "matrix" to NetworkState(state = "working", keys = listOf(ServerKey(domain = "m.example", key = "ed25519:abc"))),
             "fediverse" to NetworkState(state = "unavailable", reason = "domain"),
@@ -136,7 +135,7 @@ class OwnerScreensTest {
             ),
         )
         rule.setContent {
-            OtherNetworksSections(networks = SystemNetworks(development = true, networks = mapOf("bluesky" to bluesky)), replacing = null, onReplace = {})
+            OtherNetworksSections(networks = SystemNetworks(networks = mapOf("bluesky" to bluesky)), replacing = null, onReplace = {})
         }
         // THE POINT: every host, each with its own standing, by host.
         val a = rule.onNodeWithText("a.example").getBoundsInRoot().top
@@ -150,7 +149,7 @@ class OwnerScreensTest {
     fun `no relay standing shows while Bluesky is off`() {
         val bluesky = NetworkState(state = "disabled", relays = listOf(RelayStanding(host = "a.example", status = "active")))
         rule.setContent {
-            OtherNetworksSections(networks = SystemNetworks(development = true, networks = mapOf("bluesky" to bluesky)), replacing = null, onReplace = {})
+            OtherNetworksSections(networks = SystemNetworks(networks = mapOf("bluesky" to bluesky)), replacing = null, onReplace = {})
         }
         rule.onNodeWithText(text(R.string.system_status_bluesky_relay)).assertDoesNotExist()
         rule.onNodeWithText("a.example").assertDoesNotExist()
@@ -176,8 +175,8 @@ class OwnerScreensTest {
     }
 
     @Test
-    fun `nothing of the other networks shows while the server does not offer them`() {
-        rule.setContent { OtherNetworksSections(networks = networks.copy(development = false), replacing = null, onReplace = {}) }
+    fun `nothing of the other networks shows where the server lists none`() {
+        rule.setContent { OtherNetworksSections(networks = SystemNetworks(), replacing = null, onReplace = {}) }
         rule.onNodeWithText(text(R.string.system_status_other_networks)).assertDoesNotExist()
     }
 
