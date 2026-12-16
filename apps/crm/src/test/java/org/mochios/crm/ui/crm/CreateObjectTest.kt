@@ -9,6 +9,9 @@ import android.net.Uri
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.lifecycle.SavedStateHandle
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.ViewModelStore
 import okhttp3.mockwebserver.MockResponse
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -19,8 +22,10 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.mochios.android.files.Staging
 import org.mochios.crm.CrmServer
 import org.mochios.crm.lib.ActiveViewStore
+import org.mochios.crm.settle
 import org.mochios.crm.until
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
@@ -160,5 +165,29 @@ class CreateObjectTest {
         finished(model)
         rule.waitForIdle()
         assertTrue(rule.onAllNodesWithText("2 attachments could not be added: File refused").fetchSemanticsNodes().isNotEmpty())
+    }
+
+    // The form left while a later file was staged kept the copies of
+    // the files staged before it, which no finally discarded.
+    @Test
+    fun `a form left while a file is staged leaves no copy of those staged before it`() {
+        val model = model()
+        val good = file("staged.txt")
+        // A pipe the staging blocks on until something writes to it.
+        val slow = File(File(context.filesDir, "picked"), "slow.txt")
+        slow.delete()
+        assertEquals(0, ProcessBuilder("mkfifo", slow.path).start().waitFor())
+        model.createObject("card", "Hello", uris = listOf(good, Uri.fromFile(slow)))
+        val copy = File(File(context.cacheDir, Staging.PICKED), "staged.txt")
+        until("the first file staged") { copy.exists() }
+        settle(300)
+        val store = ViewModelStore()
+        ViewModelProvider(store, object : ViewModelProvider.Factory {
+            @Suppress("UNCHECKED_CAST")
+            override fun <T : ViewModel> create(modelClass: Class<T>): T = model as T
+        })[model.javaClass]
+        store.clear()
+        Thread({ slow.outputStream().use { output -> output.write(1) } }, "writer").apply { isDaemon = true }.start()
+        until("THE POINT: the staged copy discarded once the form is left") { !copy.exists() }
     }
 }

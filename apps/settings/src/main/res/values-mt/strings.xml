@@ -736,4 +736,12 @@
     <string name="system_status_bluesky_relay">Ir-relay ta\' Bluesky</string>
     <string name="domain_handles">Ismijiet tal-utent</string>
     <string name="domain_handles_open">Iftaħ għal kulħadd</string>
+    <string name="system_settings_file_large">Fajl kbir wisq</string>
+    <string name="account_data_new">Esportazzjoni ġdida</string>
+    <string name="sessions_tokens">Tokens</string>
+    <string name="sessions_revoke_token_title">Tirrevoka dan it-token?</string>
+    <string name="sessions_revoke_token_message">Xejn li jużah ma jkun jista\' jaġixxi f\'ismek aktar.</string>
+    <string name="domain_tls_off_title">Titfi ċ-ċertifikati awtomatiċi?</string>
+    <string name="domain_tls_off_message">Ma ġie installat l-ebda ċertifikat għal \"%1$s\", għalhekk se jieqaf jiġi servut fuq HTTPS sakemm tinstalla wieħed.</string>
+    <string name="domain_tls_off">Itfi</string>
 </resources>

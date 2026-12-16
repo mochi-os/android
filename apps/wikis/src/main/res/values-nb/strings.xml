@@ -326,4 +326,5 @@
     </plurals>
     <string name="wikis_settings_source_deleted">Kildewikien er slettet.</string>
     <string name="wikis_editor_changed">Denne siden ble endret et annet sted.</string>
+    <string name="wikis_history_viewing_deleted">Viser historikk for %1$s, siden er slettet</string>
 </resources>

@@ -737,4 +737,8 @@
     <string name="market_checkout_unpaid">ငွေပေးချေမှု မပြီးစီးပါ</string>
     <string name="market_checkout_check_failed">ငွေပေးချေမှုကို စစ်ဆေး၍ မရပါ</string>
     <string name="market_checkout_payment_processing">ငွေပေးချေမှု လုပ်ဆောင်နေသည်</string>
+    <string name="market_region_field_no_results">ရလဒ်မတွေ့ပါ</string>
+    <string name="market_checkout_shipping_none">ဤစာရင်းကို ဤနိုင်ငံသို့ ပို့ဆောင်မပေးပါ- %1$s</string>
+    <string name="market_listing_detail_closing">လေလံ ပိတ်နေပါသည်…</string>
+    <string name="market_listing_detail_sale_lapsed">အချိန်မီ ငွေမပေးချေခဲ့သဖြင့် ဤရောင်းချမှု သက်တမ်းကုန်သွားပါပြီ။</string>
 </resources>

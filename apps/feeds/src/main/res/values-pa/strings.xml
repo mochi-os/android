@@ -388,4 +388,7 @@
         <item quantity="one">ਹੁਣ ਤੱਕ %s ਸਰੋਤ ਜੋੜਿਆ ਗਿਆ; ਬਾਕੀ ਬਾਅਦ ਵਿੱਚ ਆਉਣਗੇ</item>
         <item quantity="other">ਹੁਣ ਤੱਕ %s ਸਰੋਤ ਜੋੜੇ ਗਏ; ਬਾਕੀ ਬਾਅਦ ਵਿੱਚ ਆਉਣਗੇ</item>
     </plurals>
+    <string name="feeds_post_publishing">ਤੁਹਾਡੇ ਹੋਰ ਖਾਤਿਆਂ ਨੂੰ ਭੇਜਿਆ ਜਾ ਰਿਹਾ ਹੈ</string>
+    <string name="feeds_post_publish_failed">ਤੁਹਾਡੀ ਪੋਸਟ ਦੀਆਂ ਸਾਰੀਆਂ ਕਾਪੀਆਂ ਨਹੀਂ ਭੇਜੀਆਂ ਗਈਆਂ</string>
+    <string name="feeds_comment_not_sent">ਨਹੀਂ ਭੇਜਿਆ ਗਿਆ</string>
 </resources>

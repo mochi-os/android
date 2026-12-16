@@ -430,4 +430,11 @@
     <string name="auth_oauth_email_exists_unnamed">ਉਸ ਈਮੇਲ ਨਾਲ ਖਾਤਾ ਪਹਿਲਾਂ ਹੀ ਮੌਜੂਦ ਹੈ। ਪਹਿਲਾਂ ਸਾਈਨ ਇਨ ਕਰੋ, ਫਿਰ ਆਪਣੀਆਂ ਪ੍ਰਮਾਣਿਕਤਾ ਸੈਟਿੰਗਾਂ ਤੋਂ ਉਹ ਖਾਤਾ ਲਿੰਕ ਕਰੋ ਜੋ ਤੁਸੀਂ ਵਰਤਿਆ ਸੀ।</string>
     <string name="auth_oauth_email_unverified_unnamed">ਉਸ ਖਾਤੇ ਦੀ ਈਮੇਲ ਤਸਦੀਕ ਨਹੀਂ ਹੈ</string>
     <string name="auth_oauth_already_linked_unnamed">ਉਹ ਖਾਤਾ ਪਹਿਲਾਂ ਹੀ ਕਿਸੇ ਹੋਰ ਉਪਭੋਗਤਾ ਨਾਲ ਜੁੜਿਆ ਹੋਇਆ ਹੈ</string>
+    <string name="auth_unsent">ਕੋਈ ਕੋਡ ਨਹੀਂ ਭੇਜਿਆ ਗਿਆ।</string>
+    <string name="auth_unsent_limit">ਕੋਈ ਕੋਡ ਨਹੀਂ ਭੇਜਿਆ ਗਿਆ: ਬਹੁਤ ਜ਼ਿਆਦਾ ਕੋਡ ਮੰਗੇ ਗਏ ਹਨ। ਬਾਅਦ ਵਿੱਚ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="auth_unsent_delivery">ਕੋਈ ਕੋਡ ਨਹੀਂ ਭੇਜਿਆ ਗਿਆ: ਈਮੇਲ ਨਹੀਂ ਭੇਜੀ ਜਾ ਸਕੀ। ਬਾਅਦ ਵਿੱਚ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="auth_unsent_disabled">ਕੋਈ ਕੋਡ ਨਹੀਂ ਭੇਜਿਆ ਗਿਆ: ਇਹ ਸਰਵਰ ਈਮੇਲ ਰਾਹੀਂ ਲੌਗਇਨ ਕੋਡ ਨਹੀਂ ਭੇਜਦਾ।</string>
+    <string name="auth_unsent_signup">ਕੋਈ ਕੋਡ ਨਹੀਂ ਭੇਜਿਆ ਗਿਆ: ਇਹ ਸਰਵਰ ਨਵੇਂ ਖਾਤੇ ਸਵੀਕਾਰ ਨਹੀਂ ਕਰ ਰਿਹਾ।</string>
+    <string name="auth_unsent_address">ਕੋਈ ਕੋਡ ਨਹੀਂ ਭੇਜਿਆ ਗਿਆ: ਈਮੇਲ ਪਤਾ ਵੈਧ ਨਹੀਂ ਹੈ।</string>
+    <string name="file_too_large">ਫਾਈਲ ਬਹੁਤ ਵੱਡੀ ਹੈ</string>
 </resources>

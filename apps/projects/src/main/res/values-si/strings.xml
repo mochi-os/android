@@ -338,4 +338,7 @@
     <string name="projects_create_attachments_failed">ඇමිණීමට නොහැකි විය: %1$s</string>
     <string name="projects_activity_unknown">නොදන්නා</string>
     <string name="projects_create_allow_search">ව්‍යාපෘතිය සොයා ගැනීමට ඕනෑම කෙනෙකුට අවසර දෙන්න</string>
+    <string name="projects_create_attachment_unreadable">ගොනුව කියවීමට අසමත් විය</string>
+    <string name="projects_request_merge_failed">ශාඛා ඒකාබද්ධ කළ නොහැකි විය.</string>
+    <string name="projects_request_merge_unrecorded">ශාඛා ඒකාබද්ධ කරන ලදී, නමුත් ඒකාබද්ධ කිරීමේ ඉල්ලීම තවමත් ඒකාබද්ධ කළ ලෙස සලකුණු කළ නොහැකි විය.</string>
 </resources>

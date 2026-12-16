@@ -749,4 +749,12 @@
     <string name="system_status_bluesky_relay">مرحّل Bluesky</string>
     <string name="domain_handles">المعرّفات</string>
     <string name="domain_handles_open">فتح للجميع</string>
+    <string name="system_settings_file_large">الملف كبير جدًا</string>
+    <string name="account_data_new">تصدير جديد</string>
+    <string name="sessions_tokens">الرموز</string>
+    <string name="sessions_revoke_token_title">إبطال هذا الرمز؟</string>
+    <string name="sessions_revoke_token_message">لن يتمكن أي شيء يستخدمه بعد الآن من التصرف نيابةً عنك.</string>
+    <string name="domain_tls_off_title">إيقاف الشهادات التلقائية؟</string>
+    <string name="domain_tls_off_message">لم تُثبَّت أي شهادة لـ \"%1$s\"، لذا سيتوقف عن الخدمة عبر HTTPS حتى تثبّت واحدة.</string>
+    <string name="domain_tls_off">إيقاف</string>
 </resources>

@@ -468,6 +468,7 @@
     <string name="staff_audit_action_order_refund_failed">ההחזר נכשל</string>
     <string name="staff_audit_action_payment_refunded">התשלום הוחזר</string>
     <string name="staff_audit_action_payment_refund_failed">החזר התשלום נכשל</string>
+    <string name="staff_audit_action_payment_refund_partial">התשלום הוחזר חלקית</string>
     <string name="staff_audit_reason_payment_unavailable">התשלום אינו זמין</string>
     <string name="staff_audit_reason_duplicate">חשבון Stripe מקושר לחשבון אחר</string>
     <string name="staff_audit_via_staff">הוחזר על ידי הצוות</string>
@@ -494,4 +495,14 @@
         <item quantity="two">הוחזרו %1$s; לא ניתן היה להחזיר %2$s חיובים</item>
         <item quantity="other">הוחזרו %1$s; לא ניתן היה להחזיר %2$s חיובים</item>
     </plurals>
+    <string name="staff_listing_created">נוצר</string>
+    <string name="staff_listing_pricing">תמחור</string>
+    <string name="staff_listing_pricing_auction">מכירה פומבית</string>
+    <string name="staff_listing_pricing_fixed">מחיר קבוע</string>
+    <string name="staff_listing_pricing_pwyw">שלמו כמה שתרצו</string>
+    <string name="staff_listing_pricing_subscription">מנוי</string>
+    <string name="staff_listing_type">סוג</string>
+    <string name="staff_listing_factor_ai_unavailable">דירוג AI אינו זמין</string>
+    <string name="staff_listing_factor_no_factors">ניקוד נמוך ללא גורמים תומכים</string>
+    <string name="staff_listing_factor_parse_error">תשובת ה-AI אינה קריאה</string>
 </resources>

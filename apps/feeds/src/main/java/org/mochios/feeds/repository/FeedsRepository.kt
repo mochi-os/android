@@ -643,7 +643,7 @@ class FeedsRepository @Inject constructor(
         // The id the post is made under (Resend): sent again with the same
         // content, the server answers with the post the first send made.
         id: String? = null,
-    ): List<String> {
+    ) {
         val files = fileStore.cacheFiles(uris)
         try {
             val multipartBody = buildPostBody(feedId, body, checkin, travellingOrigin, travellingDestination)
@@ -663,8 +663,9 @@ class FeedsRepository @Inject constructor(
             if (poll != null) {
                 multipartBody.addFormDataPart("poll", Gson().toJson(poll))
             }
-            // What a copy on another network went without, for the screen to say.
-            return api.createPost(feedId, multipartBody.build()).unwrap().unsent.orEmpty()
+            // The copies on other networks are made after the answer: what
+            // one went without shows on the post, and in a notification.
+            api.createPost(feedId, multipartBody.build()).unwrap()
         } catch (e: Exception) {
             throw e.toMochiError()
         } finally {
@@ -1264,8 +1265,9 @@ class FeedsRepository @Inject constructor(
 
     suspend fun getPublish(feedId: String): PublishState = mapped { api.getPublish(feedId).unwrapRaw() }
 
-    suspend fun setPublish(feedId: String, accounts: List<String>): PublishSaved =
-        mapped { api.setPublish(feedId, Gson().toJson(accounts)).unwrapRaw() }
+    /** Put [account] on the feed's publish list or take it off, answered with the list as it then stands. */
+    suspend fun setPublish(feedId: String, account: String, on: Boolean): PublishSaved =
+        mapped { api.setPublish(feedId, account, if (on) "true" else "false").unwrapRaw() }
 
     suspend fun forgetCopies(feedId: String, account: String): Int =
         mapped { api.forgetCopies(feedId, account).unwrapRaw().deleted }

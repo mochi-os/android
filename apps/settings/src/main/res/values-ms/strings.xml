@@ -685,4 +685,12 @@
     <string name="system_status_bluesky_relay">Geganti Bluesky</string>
     <string name="domain_handles">Nama pengguna</string>
     <string name="domain_handles_open">Buka kepada semua</string>
+    <string name="system_settings_file_large">Fail terlalu besar</string>
+    <string name="account_data_new">Eksport baharu</string>
+    <string name="sessions_tokens">Token</string>
+    <string name="sessions_revoke_token_title">Tarik balik token ini?</string>
+    <string name="sessions_revoke_token_message">Apa-apa yang menggunakannya tidak lagi boleh bertindak bagi pihak anda.</string>
+    <string name="domain_tls_off_title">Matikan sijil automatik?</string>
+    <string name="domain_tls_off_message">Tiada sijil dipasang untuk \"%1$s\", jadi ia akan berhenti disajikan melalui HTTPS sehingga anda memasang satu.</string>
+    <string name="domain_tls_off">Matikan</string>
 </resources>

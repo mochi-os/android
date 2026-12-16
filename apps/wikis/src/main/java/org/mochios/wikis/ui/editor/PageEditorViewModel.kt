@@ -24,6 +24,7 @@ import org.mochios.android.api.userMessage
 import org.mochios.android.auth.SessionManager
 import org.mochios.android.files.Upload
 import org.mochios.android.files.UploadTracker
+import org.mochios.android.ui.components.DiscardGuard
 import org.mochios.wikis.model.Attachment
 import org.mochios.wikis.model.PageFetchResponse
 import org.mochios.wikis.model.WikiInfo
@@ -78,6 +79,18 @@ internal fun unsaved(isNew: Boolean, state: PageEditorUiState): Boolean = when {
     state.saved -> false
     isNew -> state.title.isNotBlank() || state.content.isNotBlank()
     else -> state.title.trim() != state.originalTitle.trim() || state.content != state.originalContent
+}
+
+/**
+ * The editor's question before its unsaved edits are dropped, kept with its
+ * back stack entry rather than its composition, so a followed link asks it
+ * as Back does (leaveEditors), even while a screen is open over the editor.
+ */
+class EditorGuard : ViewModel() {
+    val guard = DiscardGuard()
+
+    /** Whether the editor holds edits that were never saved; the screen sets it. */
+    var unsaved: () -> Boolean = { false }
 }
 
 /**
@@ -318,6 +331,9 @@ class PageEditorViewModel @Inject constructor(
             // served another page, and saving under the route's name would
             // make a second page the redirect hides.
             val slug = state.slug.ifEmpty { return }
+            // An untouched page is not sent, by the web editor's rule: the
+            // server would write a revision that changes nothing.
+            if (!unsaved(false, state)) return
             viewModelScope.launch {
                 _uiState.value = _uiState.value.copy(isSaving = true, error = null)
                 try {

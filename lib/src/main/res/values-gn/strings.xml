@@ -430,4 +430,11 @@
     <string name="auth_oauth_email_exists_unnamed">Peteĩ mba\'ete upe email reheve oĩma. Eike raẽ, upéi embojuaju pe mba\'ete reiporuva\'ekue ne auth ñembohekogui.</string>
     <string name="auth_oauth_email_unverified_unnamed">Upe mba\'ete email ndojehechajeýi</string>
     <string name="auth_oauth_already_linked_unnamed">Pe mba\'ete ojoajúma ambue puruhára ndive</string>
+    <string name="auth_unsent">Código noñemondói.</string>
+    <string name="auth_unsent_limit">Código noñemondói: ojejerure hetaiterei código. Eha\'ã jey upe rire.</string>
+    <string name="auth_unsent_delivery">Código noñemondói: ndaikatúi oñemondo pe email. Eha\'ã jey upe rire.</string>
+    <string name="auth_unsent_disabled">Código noñemondói: ko servidor nomondói código jeikerã email rupive.</string>
+    <string name="auth_unsent_signup">Código noñemondói: ko servidor ndohupytýi cuenta pyahu.</string>
+    <string name="auth_unsent_address">Código noñemondói: pe email kundaharape ndoikói porã.</string>
+    <string name="file_too_large">Archivo tuichaiterei</string>
 </resources>

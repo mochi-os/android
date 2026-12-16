@@ -40,6 +40,9 @@ data class Comment(
     // comment's id there.
     val page: String? = null,
     val remote: String? = null,
+    // The reader's own comment, kept from a send the owner never answered:
+    // shown as unsent, and sent again under its id to be made.
+    val pending: Boolean = false,
 ) {
     /** The anchored attachment's id, or "" when the comment is not about one. */
     val anchor: String get() = attachment.orEmpty()

@@ -763,4 +763,8 @@
     <string name="market_checkout_unpaid">Íocaíocht neamhchríochnaithe</string>
     <string name="market_checkout_check_failed">Theip ar an íocaíocht a sheiceáil</string>
     <string name="market_checkout_payment_processing">Íocaíocht á próiseáil</string>
+    <string name="market_region_field_no_results">Níor aimsíodh aon torthaí</string>
+    <string name="market_checkout_shipping_none">Ní sheoltar an liostú seo chuig an tír seo: %1$s</string>
+    <string name="market_listing_detail_closing">Tá an ceant ag dúnadh…</string>
+    <string name="market_listing_detail_sale_lapsed">Níor íoc tú in am, mar sin tá an díolachán seo imithe in éag.</string>
 </resources>

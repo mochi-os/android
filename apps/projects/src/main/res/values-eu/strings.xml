@@ -338,4 +338,7 @@
     <string name="projects_create_attachments_failed">Ezin izan da erantsi: %1$s</string>
     <string name="projects_activity_unknown">Ezezaguna</string>
     <string name="projects_create_allow_search">Baimendu edonori proiektua bilatzea</string>
+    <string name="projects_create_attachment_unreadable">Ezin izan da fitxategia irakurri</string>
+    <string name="projects_request_merge_failed">Ezin izan dira adarrak bateratu.</string>
+    <string name="projects_request_merge_unrecorded">Adarrak bateratu dira, baina fusio eskaera ezin izan da oraindik bateratutzat markatu.</string>
 </resources>

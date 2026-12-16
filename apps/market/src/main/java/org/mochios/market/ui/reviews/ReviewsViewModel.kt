@@ -142,8 +142,12 @@ class ReviewsViewModel @Inject constructor(
             try {
                 val updated = repo.respondToReview(reviewId, draft)
                 updateTab(ReviewsTab.RECEIVED) { state ->
+                    // The listed row keeps what the list joined to it (the
+                    // reviewer's name, the listing's title), which a
+                    // Comptroller's bare answer would drop; it takes the
+                    // response the answer stored.
                     val newList = state.reviews.map { r ->
-                        if (r.id == reviewId) updated else r
+                        if (r.id == reviewId) r.copy(response = updated.response) else r
                     }
                     val newDrafts = state.responseDrafts.toMutableMap()
                     newDrafts.remove(reviewId)

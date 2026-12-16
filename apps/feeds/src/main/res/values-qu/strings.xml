@@ -380,4 +380,7 @@
     <plurals name="feeds_import_sources_more">
         <item quantity="other">Kunankama %s pukyukuna yapasqa; puchuqkunaqa qhipaman hamunqa</item>
     </plurals>
+    <string name="feeds_post_publishing">Huk cuentaykikunaman kachachkan</string>
+    <string name="feeds_post_publish_failed">Manam llapan qillqaykipa copiankunachu kachasqa karqan</string>
+    <string name="feeds_comment_not_sent">Mana kachasqachu</string>
 </resources>

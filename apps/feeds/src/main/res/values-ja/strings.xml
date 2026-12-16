@@ -367,4 +367,7 @@
     <plurals name="feeds_import_sources_more">
         <item quantity="other">これまでに %s 件のソースを追加しました。残りも順次追加されます</item>
     </plurals>
+    <string name="feeds_post_publishing">他のアカウントに送信中</string>
+    <string name="feeds_post_publish_failed">投稿のコピーの一部を送信できませんでした</string>
+    <string name="feeds_comment_not_sent">未送信</string>
 </resources>

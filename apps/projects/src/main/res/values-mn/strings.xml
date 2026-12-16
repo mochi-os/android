@@ -338,4 +338,7 @@
     <string name="projects_create_attachments_failed">Хавсаргаж чадсангүй: %1$s</string>
     <string name="projects_activity_unknown">Үл мэдэгдэх</string>
     <string name="projects_create_allow_search">Хэн ч төсөл хайх боломжтой</string>
+    <string name="projects_create_attachment_unreadable">Файл уншиж чадсангүй</string>
+    <string name="projects_request_merge_failed">Салбаруудыг нэгтгэж чадсангүй.</string>
+    <string name="projects_request_merge_unrecorded">Салбаруудыг нэгтгэсэн боловч нэгтгэх хүсэлтийг одоогоор нэгтгэгдсэн гэж тэмдэглэж чадсангүй.</string>
 </resources>

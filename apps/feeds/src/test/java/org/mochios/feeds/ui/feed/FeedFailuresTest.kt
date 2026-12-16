@@ -340,4 +340,33 @@ class FeedFailuresTest {
         settle()
         assertNull("THE POINT: a refresh that reads the feeds clears the failure the drawer shows", drawer.error.value)
     }
+
+    @Test
+    fun `a refresh that fails over posts shown says why and leaves the list, with no error held for later`() {
+        val model = open()
+        listFails = true
+        model.refresh()
+        assertNotNull("THE POINT: the failure is said over the list", failure().error)
+        until { !model.isRefreshing.value }
+        assertEquals(listOf("a", "b"), ids(model))
+        assertNull("THE POINT: no error waits to replace the list once it empties", model.error.value)
+    }
+
+    @Test
+    fun `a refresh that reads the list clears the error an earlier load left`() {
+        listFails = true
+        val model = FeedViewModel(
+            SavedStateHandle(mapOf("feedId" to "f1")),
+            repository,
+            SavedRepository(api, Gson(), session),
+            socket,
+            session,
+            context,
+        )
+        until { model.error.value != null && !model.isLoading.value }
+        listFails = false
+        model.refresh()
+        until { model.posts.value.size == 2 && !model.isRefreshing.value }
+        assertNull("THE POINT: the list as read is what the screen shows", model.error.value)
+    }
 }

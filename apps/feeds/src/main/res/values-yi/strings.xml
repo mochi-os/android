@@ -388,4 +388,7 @@
         <item quantity="one">ביז איצט %s מקור צוגעלייגט; די איבעריקע קומען שפּעטער</item>
         <item quantity="other">ביז איצט %s מקורים צוגעלייגט; די איבעריקע קומען שפּעטער</item>
     </plurals>
+    <string name="feeds_post_publishing">שיקט צו אײַערע אַנדערע קאָנטעס</string>
+    <string name="feeds_post_publish_failed">ניט אַלע קאָפּיעס פֿון אײַער פּאָסט זענען געשיקט געוואָרן</string>
+    <string name="feeds_comment_not_sent">ניט געשיקט</string>
 </resources>

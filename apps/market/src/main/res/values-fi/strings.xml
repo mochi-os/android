@@ -742,4 +742,8 @@
     <string name="market_checkout_unpaid">Maksu ei valmistunut</string>
     <string name="market_checkout_check_failed">Maksun tarkistaminen epäonnistui</string>
     <string name="market_checkout_payment_processing">Maksu käsittelyssä</string>
+    <string name="market_region_field_no_results">Tuloksia ei löytynyt</string>
+    <string name="market_checkout_shipping_none">Tätä ilmoitusta ei toimiteta tähän maahan: %1$s</string>
+    <string name="market_listing_detail_closing">Huutokauppa sulkeutuu…</string>
+    <string name="market_listing_detail_sale_lapsed">Et maksanut ajoissa, joten tämä kauppa raukesi.</string>
 </resources>

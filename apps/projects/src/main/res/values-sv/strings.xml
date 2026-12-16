@@ -338,4 +338,7 @@
     <string name="projects_create_attachments_failed">Kunde inte bifoga: %1$s</string>
     <string name="projects_activity_unknown">Okänd</string>
     <string name="projects_create_allow_search">Tillåt alla att söka efter projekt</string>
+    <string name="projects_create_attachment_unreadable">Kunde inte läsa fil</string>
+    <string name="projects_request_merge_failed">Grenarna kunde inte sammanfogas.</string>
+    <string name="projects_request_merge_unrecorded">Grenarna sammanfogades, men sammanslagningsförfrågan kunde ännu inte markeras som sammanfogad.</string>
 </resources>

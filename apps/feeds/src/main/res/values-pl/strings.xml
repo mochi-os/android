@@ -432,4 +432,7 @@
         <item quantity="many">Dotąd dodano %s źródeł; reszta wkrótce</item>
         <item quantity="other">Dotąd dodano %s źródła; reszta wkrótce</item>
     </plurals>
+    <string name="feeds_post_publishing">Wysyłanie na Twoje pozostałe konta</string>
+    <string name="feeds_post_publish_failed">Nie wszystkie kopie Twojego posta zostały wysłane</string>
+    <string name="feeds_comment_not_sent">Nie wysłano</string>
 </resources>

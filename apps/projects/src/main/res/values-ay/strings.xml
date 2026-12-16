@@ -337,4 +337,7 @@
     <string name="projects_create_attachments_failed">Janiw apkatañ atkänti: %1$s</string>
     <string name="projects_activity_unknown">Jan uñt\'ata</string>
     <string name="projects_create_allow_search">Khitirus proyecto thaqhañ iyawsaña</string>
+    <string name="projects_create_attachment_unreadable">Janiw archivo ullaña atkiti</string>
+    <string name="projects_request_merge_failed">Ramanakax janiw mayachthapiñjamäkiti.</string>
+    <string name="projects_request_merge_unrecorded">Ramanakax mayachthapitawa, ukampis mayachthapiñ mayiwix janirakiw mayachthapit sasin chimpuntañjamäkiti.</string>
 </resources>

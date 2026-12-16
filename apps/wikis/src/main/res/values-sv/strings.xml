@@ -326,4 +326,5 @@
     </plurals>
     <string name="wikis_settings_source_deleted">Källwikin har raderats.</string>
     <string name="wikis_editor_changed">Den här sidan ändrades någon annanstans.</string>
+    <string name="wikis_history_viewing_deleted">Visar historik för %1$s, sidan har tagits bort</string>
 </resources>

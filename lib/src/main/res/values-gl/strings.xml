@@ -430,4 +430,11 @@
     <string name="auth_oauth_email_exists_unnamed">Xa existe unha conta con ese correo electrónico. Inicia sesión primeiro e despois vincula a conta que usaches desde a configuración de autenticación.</string>
     <string name="auth_oauth_email_unverified_unnamed">O correo electrónico desa conta non está verificado</string>
     <string name="auth_oauth_already_linked_unnamed">Esa conta xa está vinculada a outro usuario</string>
+    <string name="auth_unsent">Non se enviou ningún código.</string>
+    <string name="auth_unsent_limit">Non se enviou ningún código: solicitáronse demasiados códigos. Téntao de novo máis tarde.</string>
+    <string name="auth_unsent_delivery">Non se enviou ningún código: non se puido enviar o correo. Téntao de novo máis tarde.</string>
+    <string name="auth_unsent_disabled">Non se enviou ningún código: este servidor non envía códigos de inicio de sesión por correo.</string>
+    <string name="auth_unsent_signup">Non se enviou ningún código: este servidor non admite contas novas.</string>
+    <string name="auth_unsent_address">Non se enviou ningún código: o enderezo de correo non é válido.</string>
+    <string name="file_too_large">Ficheiro demasiado grande</string>
 </resources>

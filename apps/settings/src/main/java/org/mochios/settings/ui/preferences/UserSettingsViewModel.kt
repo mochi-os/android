@@ -16,6 +16,7 @@ import kotlinx.coroutines.launch
 import org.mochios.android.api.MochiError
 import org.mochios.android.api.toMochiError
 import org.mochios.android.api.unwrapRaw
+import org.mochios.android.api.userMessage
 import org.mochios.android.i18n.PreferencesManager
 import org.mochios.android.util.catching
 import org.mochios.settings.api.LanguagesApi
@@ -110,7 +111,12 @@ class UserSettingsViewModel @Inject constructor(
     }
 
     /** Reset the supplied keys to their server defaults. */
-    fun reset(keys: List<String>, onSuccess: () -> Unit = {}) {
+    /**
+     * Reset [keys] to their server defaults from the dialog that asked:
+     * [onDone] hears null once reset, or why not, for the dialog, still
+     * open, to say.
+     */
+    fun reset(keys: List<String>, onDone: (String?) -> Unit) {
         if (_uiState.value.isResetting) return
         _uiState.value = _uiState.value.copy(isResetting = true, error = null)
         viewModelScope.launch {
@@ -120,11 +126,12 @@ class UserSettingsViewModel @Inject constructor(
                     isResetting = false,
                     values = preferences.rawPreferences(),
                 )
-                onSuccess()
+                onDone(null)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                _uiState.value = _uiState.value.copy(isResetting = false, error = e.toMochiError())
+                _uiState.value = _uiState.value.copy(isResetting = false)
+                onDone(e.toMochiError().userMessage())
             }
         }
     }

@@ -341,4 +341,7 @@
     <string name="projects_create_attachments_failed">Nu s-a putut atașa: %1$s</string>
     <string name="projects_activity_unknown">Necunoscut</string>
     <string name="projects_create_allow_search">Permite oricui să caute proiectul</string>
+    <string name="projects_create_attachment_unreadable">Citirea fișierului a eșuat</string>
+    <string name="projects_request_merge_failed">Ramurile nu au putut fi îmbinate.</string>
+    <string name="projects_request_merge_unrecorded">Ramurile au fost îmbinate, dar cererea de merge nu a putut fi încă marcată ca îmbinată.</string>
 </resources>

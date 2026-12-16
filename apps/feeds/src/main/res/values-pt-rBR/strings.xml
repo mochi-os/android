@@ -168,4 +168,5 @@
     <string name="feeds_search_example">Pesquisar por nome, ID, fingerprint, URL ou %1$s</string>
     <string name="feeds_member_remove_message">As reações desta pessoa neste feed são excluídas.</string>
     <string name="feeds_member_block_message">Essa pessoa não poderá mais ver este feed.</string>
+    <string name="feeds_post_publishing">Enviando para suas outras contas</string>
 </resources>

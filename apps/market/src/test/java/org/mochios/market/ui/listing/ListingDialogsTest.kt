@@ -71,6 +71,9 @@ class ListingDialogsTest {
 
     private val closed = mutableListOf<Unit>()
 
+    /** How many times the host was told the bid won the auction outright. */
+    private val won = mutableListOf<Unit>()
+
     @Before
     fun begin() {
         AppContext.set(context)
@@ -86,7 +89,8 @@ class ListingDialogsTest {
                     "-/bids/place" -> {
                         bids.incrementAndGet()
                         answer(
-                            """{"bid": {"id": "b1", "auction": "a1", "amount": 100, "status": "active"}, "outbid": false}""",
+                            """{"bid": {"id": "b1", "auction": "a1", "amount": 100, "status": "active"}, "outbid": false,
+                               "instant": ${instant in 1..100}}""",
                         )
                     }
                     "-/reports/create" -> {
@@ -167,6 +171,7 @@ class ListingDialogsTest {
                     open = false
                     closed += Unit
                 },
+                onInstantWin = { won += Unit },
             )
         }
         rule.waitForIdle()
@@ -236,6 +241,8 @@ class ListingDialogsTest {
         assertEquals(1, count(string(R.string.market_bid_dialog_instant_title)))
         rule.onNode(hasText(string(R.string.market_bid_dialog_instant_confirm)) and hasClickAction()).performClick()
         until { bids.get() == 1 }
+        until { closed.isNotEmpty() }
+        assertEquals("THE POINT (#356): the purchase goes on to the checkout", 1, won.size)
     }
 
     @Test
@@ -247,6 +254,7 @@ class ListingDialogsTest {
         until { closed.isNotEmpty() }
         assertEquals(1, bids.get())
         assertEquals(0, count(string(R.string.market_bid_dialog_instant_title)))
+        assertEquals("an ordinary bid stays on the listing", 0, won.size)
     }
 
     // The minimum follows the server's rule, a current bid above 0, whatever

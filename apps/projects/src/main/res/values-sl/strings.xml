@@ -344,4 +344,7 @@
     <string name="projects_create_attachments_failed">Ni bilo mogoče priložiti: %1$s</string>
     <string name="projects_activity_unknown">Neznano</string>
     <string name="projects_create_allow_search">Dovoli vsem iskanje projekta</string>
+    <string name="projects_create_attachment_unreadable">Neuspešno branje datoteke</string>
+    <string name="projects_request_merge_failed">Vej ni bilo mogoče združiti.</string>
+    <string name="projects_request_merge_unrecorded">Veje so bile združene, vendar zahteve za združitev še ni bilo mogoče označiti kot združene.</string>
 </resources>

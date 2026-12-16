@@ -697,4 +697,12 @@
     <string name="system_status_bluesky_relay">Releja e Bluesky</string>
     <string name="domain_handles">Pseudonimet</string>
     <string name="domain_handles_open">Hape për të gjithë</string>
+    <string name="system_settings_file_large">Skedari shumë i madh</string>
+    <string name="account_data_new">Eksport i ri</string>
+    <string name="sessions_tokens">Tokenë</string>
+    <string name="sessions_revoke_token_title">Të revokohet ky token?</string>
+    <string name="sessions_revoke_token_message">Asgjë që e përdor nuk do të mund të veprojë më në emrin tënd.</string>
+    <string name="domain_tls_off_title">Të çaktivizohen certifikatat automatike?</string>
+    <string name="domain_tls_off_message">Nuk është instaluar asnjë certifikatë për \"%1$s\", prandaj do të ndalojë shërbimin përmes HTTPS derisa të instaloni një.</string>
+    <string name="domain_tls_off">Çaktivizo</string>
 </resources>

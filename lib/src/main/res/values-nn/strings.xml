@@ -430,4 +430,11 @@
     <string name="auth_oauth_email_exists_unnamed">Det finst allereie ein konto med den e-postadressa. Logg inn fyrst, og kople deretter kontoen du brukte, frå autentiseringsinnstillingane dine.</string>
     <string name="auth_oauth_email_unverified_unnamed">E-postadressa på den kontoen er ikkje stadfesta</string>
     <string name="auth_oauth_already_linked_unnamed">Den kontoen er allereie kopla til ein annan brukar</string>
+    <string name="auth_unsent">Ingen kode vart send.</string>
+    <string name="auth_unsent_limit">Ingen kode vart send: det er bede om for mange kodar. Prøv igjen seinare.</string>
+    <string name="auth_unsent_delivery">Ingen kode vart send: e-posten kunne ikkje sendast. Prøv igjen seinare.</string>
+    <string name="auth_unsent_disabled">Ingen kode vart send: denne tenaren sender ikkje innloggingskodar på e-post.</string>
+    <string name="auth_unsent_signup">Ingen kode vart send: denne tenaren tek ikkje imot nye kontoar.</string>
+    <string name="auth_unsent_address">Ingen kode vart send: e-postadressa er ikkje gyldig.</string>
+    <string name="file_too_large">Fila er for stor</string>
 </resources>

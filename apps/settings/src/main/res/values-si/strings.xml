@@ -697,4 +697,12 @@
     <string name="system_status_bluesky_relay">Bluesky රිලේ</string>
     <string name="domain_handles">අන්වර්ථ නාම</string>
     <string name="domain_handles_open">සැමට විවෘත කරන්න</string>
+    <string name="system_settings_file_large">ගොනුව ඉතා විශාලයි</string>
+    <string name="account_data_new">නව අපනයනය</string>
+    <string name="sessions_tokens">ටෝකන</string>
+    <string name="sessions_revoke_token_title">මෙම ටෝකනය අහෝසි කරන්නද?</string>
+    <string name="sessions_revoke_token_message">එය භාවිත කරන කිසිවකට තවදුරටත් ඔබ වෙනුවෙන් ක්‍රියා කළ නොහැක.</string>
+    <string name="domain_tls_off_title">ස්වයංක්‍රීය සහතික ක්‍රියාවිරහිත කරන්නද?</string>
+    <string name="domain_tls_off_message">\"%1$s\" සඳහා සහතිකයක් ස්ථාපනය කර නොමැත, එබැවින් ඔබ එකක් ස්ථාපනය කරන තුරු එය HTTPS හරහා සේවය කිරීම නවතිනු ඇත.</string>
+    <string name="domain_tls_off">ක්‍රියාවිරහිත කරන්න</string>
 </resources>

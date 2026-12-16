@@ -1078,13 +1078,18 @@ fun AgendaList(
  * One row of the list view, each knowing the [day] it belongs to, which the
  * toolbar names the month of while it is the topmost row in view.
  */
-private sealed class Listed(val key: String, val day: LocalDate) {
+internal sealed class Listed(val key: String, val day: LocalDate) {
     /** The heading [day]'s rows sit under. */
     class Day(day: LocalDate) : Listed("day:$day", day)
 
-    /** An occurrence on [day]; [last] when nothing of its day follows it. */
+    /**
+     * An occurrence on [day]; [last] when nothing of its day follows it.
+     * Keyed by the occurrence's [Instance.identity], as the grids key it, so
+     * an occurrence a move draws under its mark stands apart from the one it
+     * lands on.
+     */
     class Event(day: LocalDate, val instance: Instance, val last: Boolean) :
-        Listed("$day-${instance.event}-${instance.occurrence}", day)
+        Listed("$day-${instance.identity.first}-${instance.identity.second}", day)
 }
 
 /**
@@ -1092,7 +1097,7 @@ private sealed class Listed(val key: String, val day: LocalDate) {
  * [opened], the day the list opened on, has its heading even when nothing is
  * on it; null while the list is searched.
  */
-private fun rows(
+internal fun rows(
     grouped: Map<LocalDate, List<Instance>>,
     opened: LocalDate?,
 ): List<Listed> = buildList {

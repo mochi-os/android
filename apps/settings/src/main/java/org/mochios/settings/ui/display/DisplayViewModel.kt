@@ -15,6 +15,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import org.mochios.android.api.MochiError
 import org.mochios.android.api.toMochiError
+import org.mochios.android.api.userMessage
 import org.mochios.android.auth.SessionManager
 import org.mochios.android.i18n.PreferencesManager
 import org.mochios.android.i18n.ThemeInfo
@@ -99,8 +100,12 @@ class DisplayViewModel @Inject constructor(
         }
     }
 
-    /** Reset only the supplied keys to their server defaults. */
-    fun reset(keys: List<String>, onSuccess: () -> Unit) {
+    /**
+     * Reset only the supplied keys to their server defaults. Asked for from a
+     * dialog, [onDone] hears null once reset, or why not, for the dialog,
+     * still open, to say; with none, a failure is said over the screen.
+     */
+    fun reset(keys: List<String>, onDone: ((String?) -> Unit)? = null) {
         if (_uiState.value.isResetting) return
         _uiState.value = _uiState.value.copy(isResetting = true, error = null)
         viewModelScope.launch {
@@ -113,11 +118,17 @@ class DisplayViewModel @Inject constructor(
                     defaultThemeId = preferences.defaultTheme(),
                 )
                 cacheActiveThemeAnchors()
-                onSuccess()
+                onDone?.invoke(null)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                _uiState.value = _uiState.value.copy(isResetting = false, error = e.toMochiError())
+                val error = e.toMochiError()
+                if (onDone != null) {
+                    _uiState.value = _uiState.value.copy(isResetting = false)
+                    onDone(error.userMessage())
+                } else {
+                    _uiState.value = _uiState.value.copy(isResetting = false, error = error)
+                }
             }
         }
     }

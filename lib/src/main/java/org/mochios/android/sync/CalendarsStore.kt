@@ -73,11 +73,14 @@ data class StoredEvent(
  * Where a sync got to: the server cursor of the last completed download, and
  * the calendars that download covered. A calendar switched on later is not in
  * the set, so the next run lists everything again rather than leaving the
- * calendar empty until one of its events happens to change.
+ * calendar empty until one of its events happens to change. [mapping] is the
+ * way of writing an event into rows ([CalendarsSyncCycle.MAPPING]) the rows
+ * were written under; rows written under an older one are written again.
  */
 data class SyncCursor(
     val version: Long = 0,
     val calendars: Set<String> = emptySet(),
+    val mapping: Int = 0,
 )
 
 /**

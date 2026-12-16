@@ -467,6 +467,7 @@
     <string name="staff_audit_action_order_refund_failed">A visszatérítés sikertelen</string>
     <string name="staff_audit_action_payment_refunded">Fizetés visszatérítve</string>
     <string name="staff_audit_action_payment_refund_failed">A fizetés visszatérítése sikertelen</string>
+    <string name="staff_audit_action_payment_refund_partial">Fizetés részben visszatérítve</string>
     <string name="staff_audit_reason_payment_unavailable">A fizetés nem lehetséges</string>
     <string name="staff_audit_reason_duplicate">A Stripe-fiók egy másik fiókhoz van kapcsolva</string>
     <string name="staff_audit_via_staff">A munkatársak visszatérítették</string>
@@ -492,4 +493,14 @@
         <item quantity="one">%1$s visszatérítve; %2$s terhelést nem sikerült visszatéríteni</item>
         <item quantity="other">%1$s visszatérítve; %2$s terhelést nem sikerült visszatéríteni</item>
     </plurals>
+    <string name="staff_listing_created">Létrehozva</string>
+    <string name="staff_listing_pricing">Árazás</string>
+    <string name="staff_listing_pricing_auction">Aukció</string>
+    <string name="staff_listing_pricing_fixed">Fix ár</string>
+    <string name="staff_listing_pricing_pwyw">Fizess, amennyit szeretnél</string>
+    <string name="staff_listing_pricing_subscription">Előfizetés</string>
+    <string name="staff_listing_type">Típus</string>
+    <string name="staff_listing_factor_ai_unavailable">MI-pontozás nem elérhető</string>
+    <string name="staff_listing_factor_no_factors">Alacsony pontszám alátámasztó tényezők nélkül</string>
+    <string name="staff_listing_factor_parse_error">Az MI válasza olvashatatlan</string>
 </resources>

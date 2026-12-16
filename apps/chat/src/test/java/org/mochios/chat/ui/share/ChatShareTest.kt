@@ -32,7 +32,8 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.mochios.android.auth.SessionManager
 import org.mochios.android.files.FileStore
-import org.mochios.android.share.SharedImages
+import org.mochios.android.share.Received
+import org.mochios.android.share.Shares
 import org.mochios.android.websocket.MochiWebSocket
 import org.mochios.android.websocket.SocketSession
 import org.mochios.chat.R
@@ -92,6 +93,7 @@ class ChatShareTest {
                     )
                     "/chat/c1/-/messages" -> ok("""{"messages": [{"id": "m1", "chat": "c1", "member": "b1", "name": "Bea", "body": "Hello", "created": 100}], "more": false}""")
                     "/chat/c1/-/read" -> ok("""{"read": 1}""")
+                    "/chat/c1/-/send" -> ok("""{"id": "m2"}""")
                     else -> MockResponse().setResponseCode(404)
                 }
             }
@@ -159,13 +161,13 @@ class ChatShareTest {
     fun `the chosen chat opens with the share and its images in its message box, and nothing is sent`() {
         val image = Uri.parse("content://photos.example/1")
         shadowOf(context.contentResolver).registerInputStream(image, ByteArrayInputStream("pixels".toByteArray()))
-        val token = SharedImages.hold(context, listOf(image))
-        val message = "Books\nhttps://here.example/forums/fp1"
+        val token = Shares.hold(context, Received("Books", "https://here.example/forums/fp1", listOf(image)))
+        val message = "Books\n\nhttps://here.example/forums/fp1"
         val store = ViewModelStore()
         val model = ViewModelProvider(store, object : ViewModelProvider.Factory {
             @Suppress("UNCHECKED_CAST")
             override fun <T : ViewModel> create(modelClass: Class<T>): T = ChatViewModel(
-                SavedStateHandle(mapOf("chatId" to "c1", "message" to message, "images" to token)),
+                SavedStateHandle(mapOf("chatId" to "c1", "share" to token)),
                 repository,
                 socket,
                 session,
@@ -185,7 +187,89 @@ class ChatShareTest {
         assertTrue("nothing is sent: $requests", requests.none { it.endsWith("/-/send") })
         // The chat's screen gone, its copies of the images go too.
         store.clear()
-        assertEquals(emptyList<String>(), SharedImages.folder(context).list().orEmpty().filter { it.startsWith(token) })
+        assertEquals(emptyList<String>(), Shares.folder(context).list().orEmpty().filter { it.startsWith(token) })
+    }
+
+    /**
+     * A share is taken once: the screen restored after its process went (a
+     * view model made again from what its handle saved) opens with what the
+     * message box held, not with the share, sent or replaced.
+     */
+    @Test
+    fun `a restored chat opens with what its message box held, not the share again`() {
+        val handle = SavedStateHandle(mapOf("chatId" to "c1", "message" to "Books"))
+        fun made(from: SavedStateHandle) = ChatViewModel(
+            from,
+            repository,
+            socket,
+            session,
+            PinnedChatsStore(context, session),
+            context,
+            UnreadChatsStore(context, session),
+        )
+        // What the saved state brings back: every value the handle held.
+        fun restored() = made(SavedStateHandle(handle.keys().associateWith { key -> handle.get<Any>(key) }))
+        val model = made(handle)
+        until("the conversation") { model.uiState.value.messages.isNotEmpty() }
+        assertEquals("Books", model.uiState.value.draft)
+        model.setDraft("Books, and a film")
+        settle()
+        val edited = restored()
+        until("the restored conversation") { edited.uiState.value.messages.isNotEmpty() }
+        assertEquals("THE POINT: what the box held", "Books, and a film", edited.uiState.value.draft)
+        model.sendMessage()
+        until("the send") { requests.contains("/chat/c1/-/send") && !model.uiState.value.isSending }
+        settle()
+        val sent = restored()
+        until("the restored conversation") { sent.uiState.value.messages.isNotEmpty() }
+        assertEquals("THE POINT: the share went, and does not come back", "", sent.uiState.value.draft)
+    }
+
+    /**
+     * A screen restored after its process went takes its share again, and
+     * opens with what the message box held of it: the words as edited and
+     * the images still in the box; nothing of a share already sent.
+     */
+    @Test
+    fun `a restored chat opens with what its message box held of a share, and nothing of a share sent`() {
+        val image = Uri.parse("content://photos.example/2")
+        shadowOf(context.contentResolver).registerInputStream(image, ByteArrayInputStream("pixels".toByteArray()))
+        val token = Shares.hold(context, Received("Books", "", listOf(image)))
+        val handle = SavedStateHandle(mapOf("chatId" to "c1", "share" to token))
+        fun made(from: SavedStateHandle) = ChatViewModel(
+            from,
+            repository,
+            socket,
+            session,
+            PinnedChatsStore(context, session),
+            context,
+            UnreadChatsStore(context, session),
+        )
+        fun restored() = made(SavedStateHandle(handle.keys().associateWith { key -> handle.get<Any>(key) }))
+        val model = made(handle)
+        until("the conversation") { model.uiState.value.messages.isNotEmpty() }
+        assertEquals("Books", model.uiState.value.draft)
+        val attached = model.uiState.value.pendingAttachments.single()
+        model.setDraft("Books, and a film")
+        settle()
+        val edited = restored()
+        until("the restored conversation") { edited.uiState.value.messages.isNotEmpty() }
+        assertEquals("THE POINT: the words as the box held them", "Books, and a film", edited.uiState.value.draft)
+        assertEquals("THE POINT: the share's image still in the box", listOf(attached), edited.uiState.value.pendingAttachments)
+        model.sendMessage()
+        until("the send") { requests.contains("/chat/c1/-/send") && !model.uiState.value.isSending }
+        settle()
+        val sent = restored()
+        until("the restored conversation") { sent.uiState.value.messages.isNotEmpty() }
+        assertEquals("THE POINT: the share went, and its words do not come back", "", sent.uiState.value.draft)
+        assertEquals("THE POINT: nor do its images", emptyList<Uri>(), sent.uiState.value.pendingAttachments)
+    }
+
+    private fun settle() {
+        repeat(15) {
+            shadowOf(Looper.getMainLooper()).idleFor(50, TimeUnit.MILLISECONDS)
+            Thread.sleep(10)
+        }
     }
 
     @Test

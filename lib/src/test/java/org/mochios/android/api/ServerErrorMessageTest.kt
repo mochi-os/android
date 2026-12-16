@@ -65,4 +65,23 @@ class ServerErrorMessageTest {
         val bare = HttpException(Response.error<Any>(409, "".toResponseBody(null))).toMochiError()
         assertEquals(MochiError.Unknown(code = 409), bare)
     }
+
+    /**
+     * A labelled refusal's key comes with it where the core sends one, so two
+     * refusals of one status are told apart; an older core sends none.
+     */
+    @Test
+    fun `a labelled refusal keeps its label key, and an older core's has none`() {
+        val labelled = runCatching {
+            Response.error<ApiResponse<Any>>(
+                409,
+                """{"error": "Everyone else has left this chat", "label": "errors.everyone_left"}""".toResponseBody(null),
+            ).unwrap()
+        }.exceptionOrNull()!!.toMochiError()
+        assertEquals(MochiError.Unknown("Everyone else has left this chat", 409, label = "errors.everyone_left"), labelled)
+        val older = runCatching {
+            Response.error<ApiResponse<Any>>(409, """{"error": "Everyone else has left this chat"}""".toResponseBody(null)).unwrap()
+        }.exceptionOrNull()!!.toMochiError()
+        assertEquals(MochiError.Unknown("Everyone else has left this chat", 409), older)
+    }
 }

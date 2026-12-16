@@ -388,4 +388,7 @@
         <item quantity="one">இதுவரை %s மூலம் சேர்க்கப்பட்டது; மீதமுள்ளவை தொடரும்</item>
         <item quantity="other">இதுவரை %s மூலங்கள் சேர்க்கப்பட்டன; மீதமுள்ளவை தொடரும்</item>
     </plurals>
+    <string name="feeds_post_publishing">உங்கள் பிற கணக்குகளுக்கு அனுப்பப்படுகிறது</string>
+    <string name="feeds_post_publish_failed">உங்கள் பதிவின் எல்லா நகல்களும் அனுப்பப்படவில்லை</string>
+    <string name="feeds_comment_not_sent">அனுப்பப்படவில்லை</string>
 </resources>

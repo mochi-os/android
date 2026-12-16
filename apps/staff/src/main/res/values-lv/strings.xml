@@ -468,6 +468,7 @@
     <string name="staff_audit_action_order_refund_failed">Atmaksa neizdevās</string>
     <string name="staff_audit_action_payment_refunded">Maksājums atmaksāts</string>
     <string name="staff_audit_action_payment_refund_failed">Maksājuma atmaksa neizdevās</string>
+    <string name="staff_audit_action_payment_refund_partial">Maksājums daļēji atmaksāts</string>
     <string name="staff_audit_reason_payment_unavailable">Maksājums nav pieejams</string>
     <string name="staff_audit_reason_duplicate">Stripe konts ir saistīts ar citu kontu</string>
     <string name="staff_audit_via_staff">Atmaksājis personāls</string>
@@ -494,4 +495,14 @@
         <item quantity="one">Atmaksāti %1$s; %2$s maksājumu neizdevās atmaksāt</item>
         <item quantity="other">Atmaksāti %1$s; %2$s maksājumus neizdevās atmaksāt</item>
     </plurals>
+    <string name="staff_listing_created">Izveidots</string>
+    <string name="staff_listing_pricing">Cenas</string>
+    <string name="staff_listing_pricing_auction">Izsole</string>
+    <string name="staff_listing_pricing_fixed">Fiksēta cena</string>
+    <string name="staff_listing_pricing_pwyw">Maksājiet, cik vēlaties</string>
+    <string name="staff_listing_pricing_subscription">Abonements</string>
+    <string name="staff_listing_type">Tips</string>
+    <string name="staff_listing_factor_ai_unavailable">AI vērtēšana nav pieejama</string>
+    <string name="staff_listing_factor_no_factors">Zems rezultāts bez pamatojošiem faktoriem</string>
+    <string name="staff_listing_factor_parse_error">AI atbilde nav nolasāma</string>
 </resources>

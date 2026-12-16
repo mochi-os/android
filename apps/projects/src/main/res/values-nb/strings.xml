@@ -338,4 +338,7 @@
     <string name="projects_create_attachments_failed">Kunne ikke legge ved: %1$s</string>
     <string name="projects_activity_unknown">Ukjent</string>
     <string name="projects_create_allow_search">Tillat hvem som helst å søke etter prosjekt</string>
+    <string name="projects_create_attachment_unreadable">Kunne ikke lese fil</string>
+    <string name="projects_request_merge_failed">Grenene kunne ikke flettes.</string>
+    <string name="projects_request_merge_unrecorded">Grenene ble flettet, men fletteforespørselen kunne ennå ikke merkes som flettet.</string>
 </resources>

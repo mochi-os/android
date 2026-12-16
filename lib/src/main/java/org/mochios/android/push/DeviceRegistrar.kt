@@ -12,6 +12,7 @@ import okhttp3.FormBody
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import org.mochios.android.api.Pinned
+import org.mochios.android.util.Failures
 
 /**
  * Registers this device with the server, or refreshes its name: the server
@@ -59,7 +60,7 @@ object DeviceRegistrar {
                 resp.isSuccessful
             }
         } catch (e: Exception) {
-            Log.w(TAG, "register failed: ${e.message}")
+            Failures.log(TAG, "register", e)
             false
         }
     }

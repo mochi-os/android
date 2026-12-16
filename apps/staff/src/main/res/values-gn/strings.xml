@@ -466,6 +466,7 @@
     <string name="staff_audit_action_order_refund_failed">Viru ñembojevy ndoikói</string>
     <string name="staff_audit_action_payment_refunded">Jehepyme\'ẽ oñembojevýma</string>
     <string name="staff_audit_action_payment_refund_failed">Jehepyme\'ẽ ñembojevy ndoikói</string>
+    <string name="staff_audit_action_payment_refund_partial">Jehepyme\'ẽ oñembojevy pehẽnguépe</string>
     <string name="staff_audit_reason_payment_unavailable">Jehepyme\'ẽ ndaipóri</string>
     <string name="staff_audit_reason_duplicate">Stripe cuenta ojoaju ambue cuenta ndive</string>
     <string name="staff_audit_via_staff">Mba\'apoharakuéra ombojevy viru</string>
@@ -490,4 +491,14 @@
     <plurals name="staff_payments_toast_unrefunded">
         <item quantity="other">Oñembojevy %1$s; ndaikatúi oñembojevy %2$s jehepyme\'ẽ</item>
     </plurals>
+    <string name="staff_listing_created">Oñemoheñói</string>
+    <string name="staff_listing_pricing">Repykue</string>
+    <string name="staff_listing_pricing_auction">Subasta</string>
+    <string name="staff_listing_pricing_fixed">Mba\'erepy fija</string>
+    <string name="staff_listing_pricing_pwyw">Ehepyme\'ẽ mboy reipotáva</string>
+    <string name="staff_listing_pricing_subscription">Suscripción</string>
+    <string name="staff_listing_type">Mba\'éichagua</string>
+    <string name="staff_listing_factor_ai_unavailable">AI puntaje ndaipóri</string>
+    <string name="staff_listing_factor_no_factors">Puntaje michĩ, mba\'e omoañetéva\'ỹre</string>
+    <string name="staff_listing_factor_parse_error">AI mbohovái ndaikatúi ojelee</string>
 </resources>

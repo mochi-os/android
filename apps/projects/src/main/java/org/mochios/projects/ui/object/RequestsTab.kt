@@ -270,9 +270,11 @@ private fun RequestDetailView(
     val mergeSuccess by viewModel.mergeSuccess.collectAsState()
     val uiState by viewModel.uiState.collectAsState()
     var showMergeDialog by remember { mutableStateOf(false) }
-    // Until the repositories are read, the repository by its fingerprint, never its id.
+    // The reader's own repository by its name now, then the name the request
+    // carries; the fingerprint, never the id, only where neither has one.
     val repositoryName = uiState.repositories
-        .firstOrNull { repo -> repo.id == request.repository }?.name
+        .firstOrNull { repo -> repo.id == request.repository }?.name?.takeIf { name -> name.isNotBlank() }
+        ?: request.name.takeIf { name -> name.isNotBlank() }
         ?: formatFingerprint(fingerprint(request.repository))
     val check = { viewModel.checkMerge(request.repository, request.source, request.target) }
 

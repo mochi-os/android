@@ -697,4 +697,12 @@
     <string name="system_status_bluesky_relay">ڕاژەکاری گواستنەوەی Bluesky</string>
     <string name="domain_handles">ناوەکانی بەکارهێنەر</string>
     <string name="domain_handles_open">کردنەوە بۆ هەمووان</string>
+    <string name="system_settings_file_large">فایل گەلێک گەورەیە</string>
+    <string name="account_data_new">هەناردەکردنی نوێ</string>
+    <string name="sessions_tokens">تۆکنەکان</string>
+    <string name="sessions_revoke_token_title">ئەم تۆکنە هەڵبوەشێنرێتەوە؟</string>
+    <string name="sessions_revoke_token_message">هیچ شتێک کە بەکاری دەهێنێت چیتر ناتوانێت لە جیاتی تۆ کار بکات.</string>
+    <string name="domain_tls_off_title">بڕوانامەی خۆکار بکوژێنرێتەوە؟</string>
+    <string name="domain_tls_off_message">هیچ بڕوانامەیەک بۆ \"%1$s\" دانەمەزراوە، بۆیە خزمەتگوزاری لەڕێی HTTPS ڕادەوەستێت تا یەکێک دابمەزرێنیت.</string>
+    <string name="domain_tls_off">کوژاندنەوە</string>
 </resources>

@@ -467,6 +467,7 @@
     <string name="staff_audit_action_order_refund_failed">Ukubuyiselwa kwemali kwehlulekile</string>
     <string name="staff_audit_action_payment_refunded">Inkokhelo ibuyiselwe</string>
     <string name="staff_audit_action_payment_refund_failed">Ukubuyiselwa kwenkokhelo kwehlulekile</string>
+    <string name="staff_audit_action_payment_refund_partial">Inkokhelo ibuyiselwe ngokwengxenye</string>
     <string name="staff_audit_reason_payment_unavailable">Inkokhelo ayitholakali</string>
     <string name="staff_audit_reason_duplicate">I-akhawunti ye-Stripe ixhunywe kwenye i-akhawunti</string>
     <string name="staff_audit_via_staff">Kubuyiselwe abasebenzi</string>
@@ -492,4 +493,14 @@
         <item quantity="one">Kubuyiselwe %1$s; izindleko ezingu-%2$s azikwazanga ukubuyiselwa</item>
         <item quantity="other">Kubuyiselwe %1$s; izindleko ezingu-%2$s azikwazanga ukubuyiselwa</item>
     </plurals>
+    <string name="staff_listing_created">Kudaliwe</string>
+    <string name="staff_listing_pricing">Intengo</string>
+    <string name="staff_listing_pricing_auction">Indali</string>
+    <string name="staff_listing_pricing_fixed">Intengo emisiwe</string>
+    <string name="staff_listing_pricing_pwyw">Khokha lokho okufunayo</string>
+    <string name="staff_listing_pricing_subscription">Ukubhalisa</string>
+    <string name="staff_listing_type">Uhlobo</string>
+    <string name="staff_listing_factor_ai_unavailable">Ukunikezwa kwamaphuzu nge-AI akutholakali</string>
+    <string name="staff_listing_factor_no_factors">Amaphuzu aphansi ngaphandle kwezici ezisekelayo</string>
+    <string name="staff_listing_factor_parse_error">Impendulo ye-AI ayifundeki</string>
 </resources>

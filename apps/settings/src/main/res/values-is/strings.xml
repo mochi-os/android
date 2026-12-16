@@ -697,4 +697,12 @@
     <string name="system_status_bluesky_relay">Bluesky-endurvarpi</string>
     <string name="domain_handles">Notandanöfn</string>
     <string name="domain_handles_open">Opna fyrir öllum</string>
+    <string name="system_settings_file_large">Skrá of stór</string>
+    <string name="account_data_new">Nýr útflutningur</string>
+    <string name="sessions_tokens">Tókn</string>
+    <string name="sessions_revoke_token_title">Afturkalla þetta tókn?</string>
+    <string name="sessions_revoke_token_message">Ekkert sem notar það getur lengur komið fram fyrir þína hönd.</string>
+    <string name="domain_tls_off_title">Slökkva á sjálfvirkum vottorðum?</string>
+    <string name="domain_tls_off_message">Ekkert vottorð hefur verið sett upp fyrir \"%1$s\", svo það hættir að vera afgreitt yfir HTTPS þar til þú setur upp eitt.</string>
+    <string name="domain_tls_off">Slökkva</string>
 </resources>

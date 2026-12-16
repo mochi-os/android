@@ -7,7 +7,6 @@ package org.mochios.android.notifications
 
 import android.content.Context
 import android.os.SystemClock
-import android.util.Log
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -24,6 +23,7 @@ import kotlinx.coroutines.launch
 import org.mochios.android.auth.SessionManager
 import org.mochios.android.model.WebSocketEvent
 import org.mochios.android.push.SystemNotifications
+import org.mochios.android.util.Failures
 import org.mochios.android.util.REFRESH_DEBOUNCE
 import org.mochios.android.websocket.MochiWebSocket
 import javax.inject.Inject
@@ -94,7 +94,7 @@ class NotificationsUnreadStore @Inject constructor(
             countedAt = SystemClock.elapsedRealtime()
         } catch (e: Exception) {
             currentCoroutineContext().ensureActive()
-            Log.w(TAG, "refresh failed: ${e.message}")
+            Failures.log(TAG, "refresh", e)
         }
     }
 

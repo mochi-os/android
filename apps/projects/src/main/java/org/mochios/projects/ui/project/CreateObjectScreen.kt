@@ -255,20 +255,22 @@ fun CreateObjectScreen(
                             .navigationBarsPadding()
                             .padding(horizontal = 16.dp, vertical = 12.dp)
                     ) {
-                        uiState.createError?.let { error ->
-                            Text(
-                                text = error.userMessage(),
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.error
-                            )
-                            Spacer(modifier = Modifier.height(8.dp))
-                        }
+                        // The files that did not attach, then why the first
+                        // of them did not; or why nothing was made.
                         if (uiState.unattached.isNotEmpty()) {
                             Text(
                                 text = stringResource(
                                     R.string.projects_create_attachments_failed,
                                     uiState.unattached.joinToString(", "),
                                 ),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.error
+                            )
+                            Spacer(modifier = Modifier.height(8.dp))
+                        }
+                        uiState.createError?.let { error ->
+                            Text(
+                                text = error.userMessage(),
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.error
                             )

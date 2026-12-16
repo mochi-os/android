@@ -7,6 +7,7 @@ package org.mochios.forums.ui.settings
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.test.ComposeTimeoutException
+import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.isToggleable
@@ -88,6 +89,12 @@ class ForumSettingsTabsTest {
     /** The group account the forum is published as, or "" for a forum that is no community. */
     @Volatile private var hosted = ""
 
+    /** Whether the moderation settings can be neither saved nor read, as with no connection. */
+    @Volatile private var cut = false
+
+    /** Whether the server refuses a save of the moderation settings, which it still reads. */
+    @Volatile private var refusing = false
+
     @Before
     fun begin() {
         AppContext.set(context)
@@ -121,10 +128,18 @@ class ForumSettingsTabsTest {
                     }
                     "f1/-/access/set" -> ok("""{"success": true}""")
                     "f1/-/moderation/queue" -> ok("""{"posts": [], "comments": []}""")
-                    "f1/-/moderation/settings" -> ok(
-                        """{"settings": {"post_limit": 10, "comment_limit": 5, "limit_window": 3600}}""",
-                    )
-                    "f1/-/moderation/settings/save" -> ok("""{"success": true}""")
+                    "f1/-/moderation/settings" -> if (cut) {
+                        MockResponse().setResponseCode(502).setBody("""{"error": "Unreachable"}""")
+                    } else {
+                        ok("""{"settings": {"post_limit": 10, "comment_limit": 5, "limit_window": 3600}}""")
+                    }
+                    "f1/-/moderation/settings/save" -> if (cut) {
+                        MockResponse().setResponseCode(502).setBody("""{"error": "Unreachable"}""")
+                    } else if (refusing) {
+                        refused()
+                    } else {
+                        ok("""{"success": true}""")
+                    }
                     "f1/-/publish" -> ok(
                         """{"published": false, "offered": true, "domains": ["example.com"]}""",
                     )
@@ -364,6 +379,49 @@ class ForumSettingsTabsTest {
         answered { true }
         // THE POINT: the reseed after the save does not write under the cursor.
         assertFalse(shown("10"))
+    }
+
+    @Test
+    fun `a switch whose save and reread both failed goes back, and the same change is sent again`() {
+        val model = moderation()
+        rule.mainClock.advanceTimeBy(500)
+        answered { true }
+        val reads = sent("/moderation/settings").size
+        val before = model.uiState.value.revision
+        cut = true
+        rule.onAllNodes(isToggleable())[0].performClick()
+        // The save refused, and the reread after it unanswered too.
+        answered { sent("/moderation/settings/save").size == 1 && sent("/moderation/settings").size > reads }
+        assertTrue("the reread's failure was handled", within { model.uiState.value.revision > before })
+        rule.waitForIdle()
+        // THE POINT: the switch shows what the forum is known to hold, not the edit it refused.
+        rule.onAllNodes(isToggleable())[0].assertIsOff()
+        cut = false
+        rule.onAllNodes(isToggleable())[0].performClick()
+        // THE POINT: the same change, made again, reaches the server.
+        assertTrue(within { sent("/moderation/settings/save").size == 2 })
+        assertTrue("moderation_posts=true" in sent("/moderation/settings/save").last().body.readUtf8())
+    }
+
+    @Test
+    fun `a switch whose save was refused goes back to the settings read again, and the same change is sent again`() {
+        val model = moderation()
+        rule.mainClock.advanceTimeBy(500)
+        answered { true }
+        val reads = sent("/moderation/settings").size
+        val before = model.uiState.value.revision
+        refusing = true
+        rule.onAllNodes(isToggleable())[0].performClick()
+        answered { sent("/moderation/settings/save").size == 1 && sent("/moderation/settings").size > reads }
+        // The reread answers the settings as they were, equal to those the tab showed.
+        assertTrue("the reread was taken", within { model.uiState.value.revision > before })
+        rule.waitForIdle()
+        // THE POINT: settings read again that equal those shown still put the switch back.
+        rule.onAllNodes(isToggleable())[0].assertIsOff()
+        refusing = false
+        rule.onAllNodes(isToggleable())[0].performClick()
+        assertTrue(within { sent("/moderation/settings/save").size == 2 })
+        assertTrue("moderation_posts=true" in sent("/moderation/settings/save").last().body.readUtf8())
     }
 
     private fun community(): CommunityViewModel {

@@ -685,4 +685,12 @@
     <string name="system_status_bluesky_relay">รีเลย์ Bluesky</string>
     <string name="domain_handles">ชื่อแฝง</string>
     <string name="domain_handles_open">เปิดให้ทุกคน</string>
+    <string name="system_settings_file_large">ไฟล์ใหญ่เกินไป</string>
+    <string name="account_data_new">ส่งออกใหม่</string>
+    <string name="sessions_tokens">โทเคน</string>
+    <string name="sessions_revoke_token_title">เพิกถอนโทเคนนี้หรือไม่?</string>
+    <string name="sessions_revoke_token_message">สิ่งที่ใช้โทเคนนี้จะไม่สามารถดำเนินการในนามของคุณได้อีก</string>
+    <string name="domain_tls_off_title">ปิดใบรับรองอัตโนมัติหรือไม่</string>
+    <string name="domain_tls_off_message">ยังไม่ได้ติดตั้งใบรับรองสำหรับ \"%1$s\" ดังนั้นจะหยุดให้บริการผ่าน HTTPS จนกว่าคุณจะติดตั้ง</string>
+    <string name="domain_tls_off">ปิด</string>
 </resources>

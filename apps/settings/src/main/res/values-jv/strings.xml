@@ -684,4 +684,12 @@
     <string name="system_status_bluesky_relay">Relay Bluesky</string>
     <string name="domain_handles">Jeneng panganggo</string>
     <string name="domain_handles_open">Bukak kanggo kabeh</string>
+    <string name="system_settings_file_large">File kegedhèn</string>
+    <string name="account_data_new">Ekspor anyar</string>
+    <string name="sessions_tokens">Token</string>
+    <string name="sessions_revoke_token_title">Cabut token iki?</string>
+    <string name="sessions_revoke_token_message">Apa wae sing nganggo iki ora bakal bisa tumindak atas jenengmu maneh.</string>
+    <string name="domain_tls_off_title">Mateni sertifikat otomatis?</string>
+    <string name="domain_tls_off_message">Ora ana sertifikat sing dipasang kanggo \"%1$s\", mula bakal mandheg dilayani liwat HTTPS nganti sampeyan masang siji.</string>
+    <string name="domain_tls_off">Pateni</string>
 </resources>

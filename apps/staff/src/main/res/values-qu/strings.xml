@@ -466,6 +466,7 @@
     <string name="staff_audit_action_order_refund_failed">Qullqi kutichiyqa mana atikurqanchu</string>
     <string name="staff_audit_action_payment_refunded">Pago kutichisqa</string>
     <string name="staff_audit_action_payment_refund_failed">Pago kutichiyqa mana atikurqanchu</string>
+    <string name="staff_audit_action_payment_refund_partial">Pago wakinlla kutichisqa</string>
     <string name="staff_audit_reason_payment_unavailable">Pagoqa mana kanchu</string>
     <string name="staff_audit_reason_duplicate">Stripe cuentaqa huk cuentawan tinkisqa</string>
     <string name="staff_audit_via_staff">Llamk\'aqkunam kutichirqanku</string>
@@ -490,4 +491,14 @@
     <plurals name="staff_payments_toast_unrefunded">
         <item quantity="other">%1$s kutichisqa; %2$s qullqi mañakuyta mana kutichiyta atikurqanchu</item>
     </plurals>
+    <string name="staff_listing_created">Kamarisqa</string>
+    <string name="staff_listing_pricing">Chaninkuna</string>
+    <string name="staff_listing_pricing_auction">Subasta</string>
+    <string name="staff_listing_pricing_fixed">Sayasqa chanin</string>
+    <string name="staff_listing_pricing_pwyw">Hayk\'a munaspaykim pagay</string>
+    <string name="staff_listing_pricing_subscription">Suscripción</string>
+    <string name="staff_listing_type">Layan</string>
+    <string name="staff_listing_factor_ai_unavailable">AI puntaje mana kanchu</string>
+    <string name="staff_listing_factor_no_factors">Pisi puntaje, mana yanapaq factorkunayuq</string>
+    <string name="staff_listing_factor_parse_error">AI kutichiyta mana ñawinchayta atikunchu</string>
 </resources>

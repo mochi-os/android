@@ -19,6 +19,8 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.mochios.android.files.FileStore
 import org.mochios.market.api.MarketApi
+import org.mochios.market.model.Listing
+import org.mochios.market.model.Photo
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
@@ -42,6 +44,12 @@ class MarketReadsTest {
     /** How many times each path has been asked for. */
     private val asked = ConcurrentHashMap<String, AtomicInteger>()
 
+    /** Whether a listing page's answer is a card, as a Comptroller from #351 on answers it. */
+    @Volatile private var cards = true
+
+    /** The limit each `audit/object` read asked for. */
+    private val limits = java.util.concurrent.ConcurrentLinkedQueue<String>()
+
     @Before
     fun begin() {
         server = MockWebServer()
@@ -57,7 +65,23 @@ class MarketReadsTest {
                     )
                     "-/categories/list" -> ok("""[{"id": "c1", "name": "Pots"}]""")
                     "-/listings/viewer/get" -> ok(
-                        """{"listing": {"id": "l1", "title": "Teapot"}}""",
+                        if (cards) {
+                            """{"listing": {"id": "l1", "title": "Teapot", "seller_name": "Ana", "photo": {"id": "p1"}}}"""
+                        } else {
+                            """{"listing": {"id": "l1", "title": "Teapot"}}"""
+                        },
+                    )
+                    "-/audit/object" -> {
+                        val url = request.requestUrl
+                        limits.add(url?.queryParameter("limit").orEmpty())
+                        if (url?.queryParameter("after") == null) {
+                            ok("""{"audit": [{"id": "e3"}, {"id": "e2"}], "total": 3, "next": "c1"}""")
+                        } else {
+                            ok("""{"audit": [{"id": "e2"}, {"id": "e1"}], "total": 3, "next": ""}""")
+                        }
+                    }
+                    "-/listings/viewer/batch" -> ok(
+                        """{"listings": [{"id": "l1", "title": "Teapot", "seller_name": "Ana", "photo": {"id": "p1"}}]}""",
                     )
                     else -> MockResponse().setResponseCode(404)
                 }
@@ -116,7 +140,36 @@ class MarketReadsTest {
         repository.getListing("l1")
         val recent = repository.getListingsByIds(listOf("l1"))
         assertEquals(listOf("l1"), recent.map { listing -> listing.id })
+        assertEquals("p1", recent.single().photo?.id)
         assertEquals(1, count("-/listings/viewer/get"))
+        assertEquals(0, count("-/listings/viewer/batch"))
+    }
+
+    @Test
+    fun `a listing page's bare row is not drawn on the strip, its card is`() = runBlocking {
+        cards = false
+        repository.remember(Listing(id = "l1", title = "Teapot", sellerName = "Ana", photo = Photo(id = "p1")))
+        repository.getListing("l1")
+        val recent = repository.getListingsByIds(listOf("l1"))
+        assertEquals("THE POINT (#351): the card the strip showed keeps its photo", "p1", recent.single().photo?.id)
+        assertEquals("Ana", recent.single().sellerName)
+    }
+
+    @Test
+    fun `a listing opened from elsewhere is drawn on the strip as the batch's card`() = runBlocking {
+        cards = false
+        repository.getListing("l1")
+        val recent = repository.getListingsByIds(listOf("l1"))
+        assertEquals("THE POINT (#351): not the photo-less row of the page", "p1", recent.single().photo?.id)
+        assertEquals(1, count("-/listings/viewer/batch"))
+    }
+
+    @Test
+    fun `an audit trail is read whole, page after page, each entry once`() = runBlocking {
+        val trail = repository.auditTrail("listing", "l1")
+        assertEquals("THE POINT (#359): the trail keeps its beginning", listOf("e3", "e2", "e1"), trail.map { entry -> entry.id })
+        assertEquals(2, count("-/audit/object"))
+        assertEquals(listOf("100", "100"), limits.toList())
     }
 
     @Test

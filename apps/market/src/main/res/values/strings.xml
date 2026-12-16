@@ -211,6 +211,7 @@
     <string name="market_checkout_shipping">Shipping</string>
     <string name="market_checkout_shipping_option">Shipping option</string>
     <string name="market_checkout_shipping_placeholder">Enter your country to see shipping options</string>
+    <string name="market_checkout_shipping_none">This listing does not ship to %1$s</string>
     <string name="market_checkout_shipping_zone">%1$s — %2$s</string>
     <string name="market_checkout_shipping_zone_with_days">%1$s — %2$s (%3$s)</string>
     <string name="market_checkout_start_failed">Could not start checkout</string>
@@ -338,6 +339,7 @@
     <string name="market_region_oceania">Oceania</string>
     <string name="market_region_south_america">South America</string>
     <string name="market_region_world">Worldwide</string>
+    <string name="market_region_field_no_results">No results found</string>
     <string name="market_editor_zone_save">Save zone</string>
     <string name="market_editor_zones_empty">No zones yet</string>
     <string name="market_empty_subtitle">Try adjusting or clearing your filters.</string>
@@ -400,6 +402,8 @@
     <string name="market_listing_detail_message">Message</string>
     <string name="market_listing_detail_not_found">Listing not found</string>
     <string name="market_listing_detail_opens">Bidding opens %1$s</string>
+    <string name="market_listing_detail_closing">Auction is closing…</string>
+    <string name="market_listing_detail_sale_lapsed">You did not pay in time, so this sale has lapsed.</string>
     <string name="market_listing_detail_place_bid">Place bid</string>
     <string name="market_listing_detail_report">Report listing</string>
     <string name="market_listing_detail_save">Save</string>

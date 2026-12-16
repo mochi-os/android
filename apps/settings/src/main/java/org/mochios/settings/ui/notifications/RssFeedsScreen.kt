@@ -153,7 +153,9 @@ fun RssFeedsScreen(
         CreateRssFeedDialog(
             busy = "create" in state.busy,
             onDismiss = { creating = false },
-            onCreate = { name, existing -> viewModel.create(name, existing) { creating = false } },
+            onCreate = { name, existing, refused ->
+                viewModel.create(name, existing) { reason -> if (reason == null) creating = false else refused(reason) }
+            },
         )
     }
 
@@ -271,27 +273,37 @@ private fun RssFeedCard(
     }
 }
 
+/**
+ * A new feed's name and whether it joins the categories the user has now.
+ * Open until the feed is made: a refusal, handed back to [onCreate]'s last
+ * argument, is said under the form.
+ */
 @Composable
-private fun CreateRssFeedDialog(
+internal fun CreateRssFeedDialog(
     busy: Boolean,
     onDismiss: () -> Unit,
-    onCreate: (name: String, existing: Boolean) -> Unit,
+    onCreate: (name: String, existing: Boolean, onRefused: (String) -> Unit) -> Unit,
 ) {
     var name by remember { mutableStateOf("") }
     var existing by remember { mutableStateOf(true) }
+    var failure by remember { mutableStateOf<String?>(null) }
     val fallback = stringResource(R.string.notifications_rss_default_name)
     MochiAlertDialog(
         onDismissRequest = onDismiss,
         title = stringResource(R.string.notifications_rss_create_title),
         confirmText = stringResource(R.string.notifications_rss_create),
-        onConfirm = { onCreate(name.trim().ifEmpty { fallback }, existing) },
+        onConfirm = {
+            failure = null
+            onCreate(name.trim().ifEmpty { fallback }, existing) { failure = it }
+        },
         confirmLoading = busy,
         dismissText = stringResource(MochiR.string.common_cancel),
+        error = failure,
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             MochiTextField(
                 value = name,
-                onValueChange = { name = it },
+                onValueChange = { name = it; failure = null },
                 label = { Text(stringResource(R.string.notifications_rss_name)) },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
@@ -302,7 +314,7 @@ private fun CreateRssFeedDialog(
                     style = MaterialTheme.typography.bodyMedium,
                     modifier = Modifier.weight(1f),
                 )
-                Switch(checked = existing, onCheckedChange = { existing = it })
+                Switch(checked = existing, onCheckedChange = { existing = it; failure = null })
             }
         }
     }

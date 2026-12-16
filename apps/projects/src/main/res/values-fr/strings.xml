@@ -338,4 +338,7 @@
     <string name="projects_create_attachments_failed">Impossible de joindre : %1$s</string>
     <string name="projects_activity_unknown">Inconnu</string>
     <string name="projects_create_allow_search">Autoriser tout le monde à rechercher le projet</string>
+    <string name="projects_create_attachment_unreadable">Échec de la lecture du fichier</string>
+    <string name="projects_request_merge_failed">Les branches n\'ont pas pu être fusionnées.</string>
+    <string name="projects_request_merge_unrecorded">Les branches ont été fusionnées, mais la merge request n\'a pas encore pu être marquée comme fusionnée.</string>
 </resources>

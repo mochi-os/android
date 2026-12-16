@@ -142,6 +142,13 @@ fun SystemBlocksScreen(
                             Row(modifier = Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(row.label, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
+                                    if (row.address.isNotEmpty()) {
+                                        Text(
+                                            row.address,
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        )
+                                    }
                                     Text(
                                         stringResource(if (row.person) R.string.blocks_person else R.string.blocks_server) +
                                             " · " + stringResource(R.string.account_created, format.formatTimestamp(row.created)),

@@ -699,4 +699,12 @@
     <string name="system_status_bluesky_relay">Bluesky-relé</string>
     <string name="domain_handles">Brukarnamn</string>
     <string name="domain_handles_open">Opne for alle</string>
+    <string name="system_settings_file_large">Fila er for stor</string>
+    <string name="account_data_new">Ny eksport</string>
+    <string name="sessions_tokens">Tokenar</string>
+    <string name="sessions_revoke_token_title">Trekkje tilbake dette tokenet?</string>
+    <string name="sessions_revoke_token_message">Ingenting som brukar det, kan lenger handle på vegner av deg.</string>
+    <string name="domain_tls_off_title">Slå av automatiske sertifikat?</string>
+    <string name="domain_tls_off_message">Det er ikkje installert noko sertifikat for \"%1$s\", så det vil slutte å bli levert over HTTPS til du installerer eitt.</string>
+    <string name="domain_tls_off">Slå av</string>
 </resources>

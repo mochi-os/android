@@ -388,4 +388,7 @@
         <item quantity="one">Kwengezwe umthombo ongu-%s kuze kube manje; okunye kuzolandela</item>
         <item quantity="other">Kwengezwe imithombo engu-%s kuze kube manje; okunye kuzolandela</item>
     </plurals>
+    <string name="feeds_post_publishing">Kuthunyelwa kwamanye ama-akhawunti akho</string>
+    <string name="feeds_post_publish_failed">Akuwona wonke amakhophi okuthunyelwe kwakho athunyelwe</string>
+    <string name="feeds_comment_not_sent">Akuthunyelwanga</string>
 </resources>

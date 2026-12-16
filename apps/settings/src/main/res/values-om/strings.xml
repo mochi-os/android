@@ -697,4 +697,12 @@
     <string name="system_status_bluesky_relay">Daddabarsaa Bluesky</string>
     <string name="domain_handles">Maqaalee fayyadamaa</string>
     <string name="domain_handles_open">Hundaaf bani</string>
+    <string name="system_settings_file_large">Faayiliin guddaa</string>
+    <string name="account_data_new">Alaa erguu haaraa</string>
+    <string name="sessions_tokens">Tokeniiwwan</string>
+    <string name="sessions_revoke_token_title">Token kana deebifachuu?</string>
+    <string name="sessions_revoke_token_message">Wanti isa fayyadamu kamiyyuu siif bakka bu\'ee hojjechuu hin danda\'u.</string>
+    <string name="domain_tls_off_title">Ragga ofumaan cufamuu?</string>
+    <string name="domain_tls_off_message">\"%1$s\" irratti ragaan tokko hin ijaaramne, kanaaf hanga tokko ijaartutti HTTPS irratti tajaajiluu ni dhaaba.</string>
+    <string name="domain_tls_off">Cufi</string>
 </resources>

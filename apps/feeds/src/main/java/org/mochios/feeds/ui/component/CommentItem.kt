@@ -7,20 +7,26 @@ package org.mochios.feeds.ui.component
 
 import org.mochios.android.api.OwnedAddress
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Block
 import androidx.compose.material.icons.outlined.Flag
 import androidx.compose.material.icons.outlined.MoreHoriz
 import androidx.compose.material.icons.automirrored.outlined.VolumeOff
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
@@ -31,6 +37,7 @@ import org.mochios.android.util.attachmentModel
 import org.mochios.android.ui.components.MochiDropdownMenu
 import org.mochios.android.ui.components.MochiDropdownMenuItem
 import org.mochios.android.ui.components.MochiIconButton
+import org.mochios.android.ui.components.MochiTextButton
 import org.mochios.android.util.addressed
 import org.mochios.android.util.attachmentAddress
 import org.mochios.android.util.isWebUrl
@@ -88,6 +95,10 @@ internal fun CommentItem(
     onCollapseParent: (() -> Unit)? = null,
     // The comment a shared link opens the post on.
     highlighted: Boolean = false,
+    // Sends again the reader's comment the feed's owner never answered, and
+    // whether that send is under way; null where it cannot be sent from here.
+    onRetry: (() -> Unit)? = null,
+    retrying: Boolean = false,
 ) {
     val anchor = comment.anchor
     val context = LocalContext.current
@@ -124,25 +135,48 @@ internal fun CommentItem(
         onToggleCollapse = onToggleCollapse,
         onCollapseParent = onCollapseParent,
         highlighted = highlighted,
-        selectionAction = onReply?.let { reply -> SelectionAction(replyLabel) { selected -> reply(selected) } },
+        selectionAction = onReply?.takeIf { !comment.pending }
+            ?.let { reply -> SelectionAction(replyLabel) { selected -> reply(selected) } },
     ) {
-        // Reactions and the action icons share one row: the ReactionBar
-        // (pills + add) followed by reply, edit for the comment's author, and
-        // delete for its author or a manager of the feed.
-        CommentActions(
-            onReply = onReply?.let { reply -> { reply(windowSelection(view)) } },
-            onShare = onShare,
-            onEdit = onEdit.takeIf { isMine },
-            onDelete = onDelete.takeIf { canManage || isMine },
-            reactions = {
-                ReactionBar(
-                    reactions = toReactionCounts(comment.reactions, comment.myReaction),
-                    onReact = onReact,
-                    onRemoveReaction = { onReact("none") },
-                    currentReaction = currentReactionType(comment.myReaction),
-                )
-            },
-        )
+        // The reader's comment the feed's owner never answered is not on the
+        // feed: it says so, with a way to send it again, and nothing more
+        // than delete is offered on it.
+        if (comment.pending) {
+            Text(
+                text = stringResource(R.string.feeds_comment_not_sent),
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.error,
+                modifier = Modifier.align(Alignment.CenterVertically),
+            )
+            if (onRetry != null) {
+                MochiTextButton(onClick = onRetry, enabled = !retrying) {
+                    if (retrying) {
+                        CircularProgressIndicator(modifier = Modifier.size(ButtonDefaults.IconSize), strokeWidth = 2.dp)
+                        Spacer(modifier = Modifier.width(ButtonDefaults.IconSpacing))
+                    }
+                    Text(stringResource(MochiR.string.common_retry))
+                }
+            }
+            CommentActions(onDelete = onDelete.takeIf { canManage || isMine })
+        } else {
+            // Reactions and the action icons share one row: the ReactionBar
+            // (pills + add) followed by reply, edit for the comment's author,
+            // and delete for its author or a manager of the feed.
+            CommentActions(
+                onReply = onReply?.let { reply -> { reply(windowSelection(view)) } },
+                onShare = onShare,
+                onEdit = onEdit.takeIf { isMine },
+                onDelete = onDelete.takeIf { canManage || isMine },
+                reactions = {
+                    ReactionBar(
+                        reactions = toReactionCounts(comment.reactions, comment.myReaction),
+                        onReact = onReact,
+                        onRemoveReaction = { onReact("none") },
+                        currentReaction = currentReactionType(comment.myReaction),
+                    )
+                },
+            )
+        }
         if (onModerate != null && outsider(comment)) {
             CommenterMenu(author = comment.name.ifEmpty { comment.authorId }, onModerate = onModerate)
         }

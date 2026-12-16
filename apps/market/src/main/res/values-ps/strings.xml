@@ -742,4 +742,8 @@
     <string name="market_checkout_unpaid">تادیه بشپړه نه شوه</string>
     <string name="market_checkout_check_failed">د تادیې په چک کولو کې پاتې راغلل</string>
     <string name="market_checkout_payment_processing">تادیه پروسس کېږي</string>
+    <string name="market_region_field_no_results">هیڅ پایله ونه موندل شوه</string>
+    <string name="market_checkout_shipping_none">دا لیسټینګ دې هیواد ته نه لیږل کېږي: %1$s</string>
+    <string name="market_listing_detail_closing">لیلام بندېږي…</string>
+    <string name="market_listing_detail_sale_lapsed">تاسو په وخت تادیه ونه کړه، نو دا پلور باطل شو.</string>
 </resources>

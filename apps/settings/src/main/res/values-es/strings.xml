@@ -700,4 +700,12 @@
     <string name="system_status_bluesky_relay">Retransmisor de Bluesky</string>
     <string name="domain_handles">Identificadores</string>
     <string name="domain_handles_open">Abrir a todos</string>
+    <string name="system_settings_file_large">Archivo demasiado grande</string>
+    <string name="account_data_new">Nueva exportación</string>
+    <string name="sessions_tokens">Tokens</string>
+    <string name="sessions_revoke_token_title">¿Revocar este token?</string>
+    <string name="sessions_revoke_token_message">Nada que lo use podrá volver a actuar en tu nombre.</string>
+    <string name="domain_tls_off_title">¿Desactivar los certificados automáticos?</string>
+    <string name="domain_tls_off_message">No se ha instalado ningún certificado para \"%1$s\", por lo que dejará de servirse por HTTPS hasta que instale uno.</string>
+    <string name="domain_tls_off">Desactivar</string>
 </resources>

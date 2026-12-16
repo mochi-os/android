@@ -356,4 +356,5 @@
     </plurals>
     <string name="wikis_settings_source_deleted">Il-wiki tas-sors tħassret.</string>
     <string name="wikis_editor_changed">Din il-paġna nbidlet x\'imkien ieħor.</string>
+    <string name="wikis_history_viewing_deleted">Qed tara l-istorja għal %1$s, il-paġna tħassret</string>
 </resources>

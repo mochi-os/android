@@ -430,4 +430,11 @@
     <string name="auth_oauth_email_exists_unnamed">Bu e-posta ile zaten bir hesap var. Önce giriş yapın, ardından kimlik doğrulama ayarlarınızdan kullandığınız hesabı bağlayın.</string>
     <string name="auth_oauth_email_unverified_unnamed">O hesabın e-postası doğrulanmamış</string>
     <string name="auth_oauth_already_linked_unnamed">Bu hesap zaten başka bir kullanıcıya bağlı</string>
+    <string name="auth_unsent">Kod gönderilmedi.</string>
+    <string name="auth_unsent_limit">Kod gönderilmedi: çok fazla kod istendi. Daha sonra yeniden deneyin.</string>
+    <string name="auth_unsent_delivery">Kod gönderilmedi: e-posta gönderilemedi. Daha sonra yeniden deneyin.</string>
+    <string name="auth_unsent_disabled">Kod gönderilmedi: bu sunucu giriş kodlarını e-postayla göndermiyor.</string>
+    <string name="auth_unsent_signup">Kod gönderilmedi: bu sunucu yeni hesap kabul etmiyor.</string>
+    <string name="auth_unsent_address">Kod gönderilmedi: e-posta adresi geçerli değil.</string>
+    <string name="file_too_large">Dosya çok büyük</string>
 </resources>

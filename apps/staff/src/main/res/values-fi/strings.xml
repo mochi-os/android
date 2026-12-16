@@ -467,6 +467,7 @@
     <string name="staff_audit_action_order_refund_failed">Hyvitys epäonnistui</string>
     <string name="staff_audit_action_payment_refunded">Maksu hyvitetty</string>
     <string name="staff_audit_action_payment_refund_failed">Maksun hyvitys epäonnistui</string>
+    <string name="staff_audit_action_payment_refund_partial">Maksu osittain hyvitetty</string>
     <string name="staff_audit_reason_payment_unavailable">Maksu ei ole käytettävissä</string>
     <string name="staff_audit_reason_duplicate">Stripe-tili on liitetty toiseen tiliin</string>
     <string name="staff_audit_via_staff">Henkilöstön hyvittämä</string>
@@ -492,4 +493,14 @@
         <item quantity="one">Palautettiin %1$s; %2$s veloituksen palautus epäonnistui</item>
         <item quantity="other">Palautettiin %1$s; %2$s veloituksen palautus epäonnistui</item>
     </plurals>
+    <string name="staff_listing_created">Luotu</string>
+    <string name="staff_listing_pricing">Hinnoittelu</string>
+    <string name="staff_listing_pricing_auction">Huutokauppa</string>
+    <string name="staff_listing_pricing_fixed">Kiinteä hinta</string>
+    <string name="staff_listing_pricing_pwyw">Maksa mitä haluat</string>
+    <string name="staff_listing_pricing_subscription">Tilaus</string>
+    <string name="staff_listing_type">Tyyppi</string>
+    <string name="staff_listing_factor_ai_unavailable">Tekoälyarviointi ei käytettävissä</string>
+    <string name="staff_listing_factor_no_factors">Matala pistemäärä ilman tukevia tekijöitä</string>
+    <string name="staff_listing_factor_parse_error">Tekoälyn vastaus lukukelvoton</string>
 </resources>

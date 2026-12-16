@@ -742,4 +742,8 @@
     <string name="market_checkout_unpaid">Ödeme tamamlanmadı</string>
     <string name="market_checkout_check_failed">Ödeme kontrol edilemedi</string>
     <string name="market_checkout_payment_processing">Ödeme işleniyor</string>
+    <string name="market_region_field_no_results">Sonuç bulunamadı</string>
+    <string name="market_checkout_shipping_none">Bu ilan bu ülkeye gönderilmiyor: %1$s</string>
+    <string name="market_listing_detail_closing">Açık artırma kapanıyor…</string>
+    <string name="market_listing_detail_sale_lapsed">Zamanında ödeme yapmadınız, bu nedenle bu satış geçersiz oldu.</string>
 </resources>

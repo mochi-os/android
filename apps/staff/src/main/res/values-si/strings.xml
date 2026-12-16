@@ -467,6 +467,7 @@
     <string name="staff_audit_action_order_refund_failed">මුදල් ආපසු ගෙවීම අසාර්ථක විය</string>
     <string name="staff_audit_action_payment_refunded">ගෙවීම ආපසු ගෙවන ලදී</string>
     <string name="staff_audit_action_payment_refund_failed">ගෙවීම ආපසු ගෙවීම අසාර්ථක විය</string>
+    <string name="staff_audit_action_payment_refund_partial">ගෙවීම අර්ධ වශයෙන් ආපසු ගෙවන ලදී</string>
     <string name="staff_audit_reason_payment_unavailable">ගෙවීම නොමැත</string>
     <string name="staff_audit_reason_duplicate">Stripe ගිණුම වෙනත් ගිණුමකට සම්බන්ධ කර ඇත</string>
     <string name="staff_audit_via_staff">කාර්ය මණ්ඩලය විසින් ආපසු ගෙවන ලදී</string>
@@ -492,4 +493,14 @@
         <item quantity="one">%1$s ආපසු ගෙවන ලදී; ගාස්තු %2$sක් ආපසු ගෙවිය නොහැකි විය</item>
         <item quantity="other">%1$s ආපසු ගෙවන ලදී; ගාස්තු %2$sක් ආපසු ගෙවිය නොහැකි විය</item>
     </plurals>
+    <string name="staff_listing_created">නිර්මාණය කරන ලදී</string>
+    <string name="staff_listing_pricing">මිල නියම කිරීම</string>
+    <string name="staff_listing_pricing_auction">වෙන්දේසිය</string>
+    <string name="staff_listing_pricing_fixed">ස්ථාවර මිල</string>
+    <string name="staff_listing_pricing_pwyw">ඔබට අවශ්‍ය ප්‍රමාණයකට ගෙවන්න</string>
+    <string name="staff_listing_pricing_subscription">දායකත්වය</string>
+    <string name="staff_listing_type">වර්ගය</string>
+    <string name="staff_listing_factor_ai_unavailable">AI ලකුණු දීම ලබා ගත නොහැක</string>
+    <string name="staff_listing_factor_no_factors">සහාය සාධක නොමැති අඩු ලකුණු</string>
+    <string name="staff_listing_factor_parse_error">AI ප්‍රතිචාරය කියවිය නොහැක</string>
 </resources>

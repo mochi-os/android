@@ -335,4 +335,7 @@
     <string name="projects_create_attachments_failed">Pa t kapab tache: %1$s</string>
     <string name="projects_activity_unknown">Enkoni</string>
     <string name="projects_create_allow_search">Pèmèt nenpòt moun chèche pwojè</string>
+    <string name="projects_create_attachment_unreadable">Echwe pou li fichye</string>
+    <string name="projects_request_merge_failed">Nou pa t kapab merge branch yo.</string>
+    <string name="projects_request_merge_unrecorded">Branch yo merge, men nou poko kapab make demand merge la kòm merge.</string>
 </resources>

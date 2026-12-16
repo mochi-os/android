@@ -119,13 +119,16 @@ object AssetHttpModule {
             asset = { app -> authRepository.get().assetBlocking(app) },
             jar = sessionManager.cookieJar,
             account = { sessionManager.account.value },
+            refused = { app, held -> authRepository.get().refused(app, held) },
         )
 
     /**
      * The asset client over [server], the user's server's origin, [token],
      * an app's token by name, [asset], an app's asset token by name, [jar],
      * the session's cookie jar, and [account], the account the session signs
-     * in ([SessionManager.account]), when known.
+     * in ([SessionManager.account]), when known. [refused] is told an app and
+     * the asset token a request for it carried when the server refused that
+     * request (401 or 403), so a token it no longer honours costs one image.
      */
     internal fun assetClient(
         server: () -> String,
@@ -133,6 +136,7 @@ object AssetHttpModule {
         asset: (String) -> String?,
         jar: CookieJar,
         account: () -> String?,
+        refused: (app: String, token: String) -> Unit = { _, _ -> },
     ): OkHttpClient =
         OkHttpClient.Builder()
             .cookieJar(foreign(jar) { url -> isServerOrigin(url, server()) })
@@ -164,9 +168,14 @@ object AssetHttpModule {
                     return@addNetworkInterceptor chain.proceed(request)
                 }
                 if (mark != account().orEmpty()) return@addNetworkInterceptor chain.proceed(request)
-                val sent = credentialed(request, token, asset, jar)
+                var carried: Pair<String, String>? = null
+                val sent = credentialed(request, token, { app -> asset(app)?.also { held -> carried = app to held } }, jar)
                 if (mark != account().orEmpty()) return@addNetworkInterceptor chain.proceed(request)
-                chain.proceed(sent)
+                val response = chain.proceed(sent)
+                if (response.code == 401 || response.code == 403) {
+                    carried?.let { (app, held) -> refused(app, held) }
+                }
+                response
             }
             .build()
 

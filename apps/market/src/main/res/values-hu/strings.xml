@@ -744,4 +744,8 @@
     <string name="market_checkout_unpaid">A fizetés nem teljesült</string>
     <string name="market_checkout_check_failed">Nem sikerült ellenőrizni a fizetést</string>
     <string name="market_checkout_payment_processing">Fizetés feldolgozása folyamatban</string>
+    <string name="market_region_field_no_results">Nincs találat</string>
+    <string name="market_checkout_shipping_none">Ez a hirdetés nem szállít ebbe az országba: %1$s</string>
+    <string name="market_listing_detail_closing">Az aukció zárul…</string>
+    <string name="market_listing_detail_sale_lapsed">Nem fizetett időben, ezért ez az eladás megszűnt.</string>
 </resources>

@@ -335,4 +335,7 @@
     <string name="projects_create_attachments_failed">Ora bisa nglampirké: %1$s</string>
     <string name="projects_activity_unknown">Ora dimangerteni</string>
     <string name="projects_create_allow_search">Idini sapa waé nggolèki proyek</string>
+    <string name="projects_create_attachment_unreadable">Gagal maca file</string>
+    <string name="projects_request_merge_failed">Branch ora bisa di-merge.</string>
+    <string name="projects_request_merge_unrecorded">Branch wis di-merge, nanging panjaluk merge durung bisa ditandhani wis di-merge.</string>
 </resources>

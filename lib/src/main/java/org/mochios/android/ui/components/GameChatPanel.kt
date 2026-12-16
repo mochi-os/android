@@ -38,6 +38,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshots.Snapshot
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -132,10 +134,34 @@ fun GameChatPanel(
         }
     }
 
+    // Hold the reader's place across an older page. Its rows go in above
+    // what they were reading; with a row that is no message first in view
+    // (the load-more row, or a day's header the page shares) the list would
+    // keep that row and push the rest down a page, leaving the top in view
+    // to ask for the next page at once, and the next, through the whole
+    // history. The message first in view keeps its place on screen instead,
+    // so a page's arrival takes the top out of view.
+    val held = remember { Held() }
+    val oldest = grouped.firstNotNullOfOrNull { entry -> (entry as? GameChatEntry.Item)?.message?.id }
+    if (held.oldest != null && oldest != held.oldest) {
+        // The rows as last laid out, read without following them: the
+        // panel is not composed again for every scroll.
+        val seen = Snapshot.withoutReadObservation {
+            listState.layoutInfo.visibleItemsInfo.firstOrNull { item -> item.contentType == Kind.MESSAGE }
+        }
+        if (seen != null) {
+            val index = grouped.indexOfFirst { entry -> (entry as? GameChatEntry.Item)?.message?.id == seen.key }
+            if (index >= 0) listState.requestScrollToItem(index + if (hasMore) 1 else 0, -seen.offset)
+        }
+    }
+    held.oldest = oldest
+
     // Ask for the next older page while the top is in view. Keyed on what
     // the decision reads, so it is taken afresh: an effect started once would
     // keep the first composition's hasMore and isLoadingMore, asking again
-    // after the history ran out and never once it turned up.
+    // after the history ran out and never once it turned up. The top is
+    // judged once the rows are laid out: this runs before a page that has
+    // just come is, while the list still shows the top it was asked from.
     val nearTop by remember(listState) {
         derivedStateOf {
             val first = listState.layoutInfo.visibleItemsInfo.firstOrNull()?.index ?: return@derivedStateOf false
@@ -143,8 +169,12 @@ fun GameChatPanel(
         }
     }
     val currentOnLoadMore by rememberUpdatedState(onLoadMore)
+    val more by rememberUpdatedState(hasMore)
+    val loadingMore by rememberUpdatedState(isLoadingMore)
     LaunchedEffect(nearTop, hasMore, isLoadingMore) {
-        if (nearTop && hasMore && !isLoadingMore) currentOnLoadMore()
+        if (!(nearTop && hasMore && !isLoadingMore)) return@LaunchedEffect
+        withFrameNanos { }
+        if (nearTop && more && !loadingMore) currentOnLoadMore()
     }
 
     LazyColumn(
@@ -154,7 +184,7 @@ fun GameChatPanel(
         verticalArrangement = Arrangement.spacedBy(LocalSpacing.current.gap(2.dp)),
     ) {
         if (hasMore) {
-            item(key = "__load-more") {
+            item(key = "__load-more", contentType = Kind.LOAD) {
                 Box(
                     modifier = Modifier.fillMaxWidth().padding(vertical = LocalSpacing.current.gap(6.dp)),
                     contentAlignment = Alignment.Center,
@@ -179,7 +209,7 @@ fun GameChatPanel(
         grouped.forEach { entry ->
             when (entry) {
                 is GameChatEntry.DateHeader -> {
-                    item(key = "__day-${entry.dayKey}") {
+                    item(key = "__day-${entry.dayKey}", contentType = Kind.DAY) {
                         DateSeparator(entry.epochSeconds)
                     }
                 }
@@ -187,7 +217,7 @@ fun GameChatPanel(
                     val message = entry.message
                     val isSent = currentUserIdentity.isNotEmpty() &&
                         message.member == currentUserIdentity
-                    item(key = message.id) {
+                    item(key = message.id, contentType = Kind.MESSAGE) {
                         when (message.type) {
                             "system" -> SystemMessageRow(message)
                             "move" -> {
@@ -207,6 +237,14 @@ fun GameChatPanel(
             }
         }
     }
+}
+
+/** What a row of the panel's list is: the load-more row, a day's header or a message. */
+private enum class Kind { LOAD, DAY, MESSAGE }
+
+/** The oldest message the panel last showed, so it can tell an older page's rows came in above. */
+private class Held {
+    var oldest: String? = null
 }
 
 /**

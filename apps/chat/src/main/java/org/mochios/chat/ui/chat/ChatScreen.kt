@@ -465,7 +465,7 @@ private fun ChatContent(
     val searchMatches = uiState.searchMatches
     val searchMatchIndex = uiState.searchMatchIndex
         .coerceIn(0, (searchMatches.size - 1).coerceAtLeast(0))
-    val activeMatch = searchMatches.getOrNull(searchMatchIndex)
+    val activeMatch = uiState.activeMatch
     val activeMatchId = activeMatch?.id
 
     LaunchedEffect(Unit) {
@@ -521,12 +521,21 @@ private fun ChatContent(
         }
     }
 
-    // The active match on screen: a reply in a thread opens its thread, a
-    // message of the main timeline not yet loaded is looked for page by page.
-    LaunchedEffect(activeMatch, uiState.messages) {
-        val match = activeMatch ?: return@LaunchedEffect
+    // The active match on screen, once each time it is chosen: a reply in a
+    // thread opens its thread, a message of the main timeline is scrolled to,
+    // or looked for page by page while it is not loaded. Until then each
+    // change to the list may be the one that brings it; after, a change
+    // leaves the reader where they are, and a thread they closed closed.
+    val seeking = uiState.seeking
+    LaunchedEffect(seeking, seeking?.let { uiState.messages }) {
+        val match = seeking ?: return@LaunchedEffect
         val idx = if (match.thread.isEmpty()) messageLazyIndex(grouped, uiState.more, match.id) else -1
-        if (idx >= 0) listState.animateScrollToItem(idx) else viewModel.seekMatch()
+        if (idx >= 0) {
+            listState.animateScrollToItem(idx)
+            viewModel.found(match)
+        } else {
+            viewModel.seekMatch()
+        }
     }
 
     Scaffold(

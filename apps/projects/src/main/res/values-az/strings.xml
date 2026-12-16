@@ -338,4 +338,7 @@
     <string name="projects_create_attachments_failed">Qoşmaq mümkün olmadı: %1$s</string>
     <string name="projects_activity_unknown">Naməlum</string>
     <string name="projects_create_allow_search">Hər kəsə layihə axtarmağa icazə ver</string>
+    <string name="projects_create_attachment_unreadable">Faylı oxumaq alınmadı</string>
+    <string name="projects_request_merge_failed">Budaqları birləşdirmək mümkün olmadı.</string>
+    <string name="projects_request_merge_unrecorded">Budaqlar birləşdirildi, lakin birləşmə sorğusu hələ birləşdirilmiş kimi qeyd edilə bilmədi.</string>
 </resources>

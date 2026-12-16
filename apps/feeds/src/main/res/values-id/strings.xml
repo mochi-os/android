@@ -371,4 +371,7 @@
     <plurals name="feeds_import_sources_more">
         <item quantity="other">Sejauh ini %s sumber ditambahkan; sisanya menyusul</item>
     </plurals>
+    <string name="feeds_post_publishing">Mengirim ke akun Anda yang lain</string>
+    <string name="feeds_post_publish_failed">Tidak semua salinan postingan Anda terkirim</string>
+    <string name="feeds_comment_not_sent">Tidak terkirim</string>
 </resources>

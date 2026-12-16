@@ -53,7 +53,7 @@ class ActionEventsTest {
             path.endsWith("-/accounts/list") -> ok("""{"accounts": [{"id": "a1", "name": "Ann", "status": "active"}], "total": 1}""")
             path.endsWith("-/accounts/suspend") -> ok("""{"id": "a1", "status": "suspended"}""")
             path.endsWith("-/listings/pending") -> ok("""{"listings": [{"id": "l1", "title": "Teapot"}], "total": 1}""")
-            path.endsWith("-/listings/approve") -> ok("""{"ok": true}""")
+            path.endsWith("-/listings/approve") -> ok("""{"id": "l1", "title": "Teapot", "status": "active", "moderation": "manual"}""")
             path.endsWith("-/reports/list") -> ok("""{"reports": [{"id": "r1", "status": "pending"}], "total": 1}""")
             path.endsWith("-/reports/action") -> ok("""{"id": "r1", "status": "dismissed"}""")
             else -> null

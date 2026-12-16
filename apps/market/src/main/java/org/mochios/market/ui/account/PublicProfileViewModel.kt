@@ -66,7 +66,7 @@ class PublicProfileViewModel @Inject constructor(
         viewModelScope.launch {
             _state.value = _state.value.copy(isLoading = true, error = null)
             try {
-                val account = repo.getAccount(accountId)
+                val account = repo.getProfile(accountId)
                 _state.value = _state.value.copy(
                     account = account,
                     isLoading = false,

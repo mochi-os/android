@@ -336,4 +336,5 @@
     </plurals>
     <string name="wikis_settings_source_deleted">Avota wiki ir izdzēsts.</string>
     <string name="wikis_editor_changed">Šī lapa tika mainīta citur.</string>
+    <string name="wikis_history_viewing_deleted">Tiek skatīta vēsture %1$s, lapa ir dzēsta</string>
 </resources>

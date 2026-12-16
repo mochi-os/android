@@ -338,4 +338,7 @@
     <string name="projects_create_attachments_failed">No se ha podido adjuntar: %1$s</string>
     <string name="projects_activity_unknown">Desconocido</string>
     <string name="projects_create_allow_search">Permitir a cualquiera buscar el proyecto</string>
+    <string name="projects_create_attachment_unreadable">Error al leer el archivo</string>
+    <string name="projects_request_merge_failed">No se han podido combinar las ramas.</string>
+    <string name="projects_request_merge_unrecorded">Las ramas se han combinado, pero todavía no se ha podido marcar la solicitud de merge como combinada.</string>
 </resources>

@@ -749,4 +749,8 @@
     <string name="market_checkout_unpaid">Platba nebyla dokončena</string>
     <string name="market_checkout_check_failed">Nepodařilo se ověřit platbu</string>
     <string name="market_checkout_payment_processing">Platba se zpracovává</string>
+    <string name="market_region_field_no_results">Nenalezeny žádné výsledky</string>
+    <string name="market_checkout_shipping_none">Tato nabídka se do této země nezasílá: %1$s</string>
+    <string name="market_listing_detail_closing">Aukce se uzavírá…</string>
+    <string name="market_listing_detail_sale_lapsed">Nezaplatili jste včas, a proto tento prodej propadl.</string>
 </resources>

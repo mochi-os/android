@@ -14,13 +14,19 @@ data class ApiResponse<T>(
     val data: T
 )
 
+/**
+ * The server's error body: [error] and [message], and an app's labelled
+ * refusal's [label] key (`errors.encryption_lost`) where the core sends one,
+ * so a client can tell two refusals of the same status apart.
+ */
 data class ApiError(
     val error: String? = null,
-    val message: String? = null
+    val message: String? = null,
+    val label: String? = null,
 )
 
 /**
- * A JSON body is the server's `{error, message}`, wrapped in [ApiException]
+ * A JSON body is the server's `{error, message, label}`, wrapped in [ApiException]
  * with its status. Anything else came from a proxy or gateway rather than
  * Mochi, so it becomes [MochiError.NetworkError] and the user gets the retry
  * screen.

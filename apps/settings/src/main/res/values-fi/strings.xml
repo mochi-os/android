@@ -697,4 +697,12 @@
     <string name="system_status_bluesky_relay">Blueskyn välittäjä</string>
     <string name="domain_handles">Käyttäjätunnukset</string>
     <string name="domain_handles_open">Avaa kaikille</string>
+    <string name="system_settings_file_large">Tiedosto on liian suuri</string>
+    <string name="account_data_new">Uusi vienti</string>
+    <string name="sessions_tokens">Tunnukset</string>
+    <string name="sessions_revoke_token_title">Mitätöidäänkö tämä tunnus?</string>
+    <string name="sessions_revoke_token_message">Mikään sitä käyttävä ei voi enää toimia puolestasi.</string>
+    <string name="domain_tls_off_title">Poistetaanko automaattiset varmenteet käytöstä?</string>
+    <string name="domain_tls_off_message">Kohteelle \"%1$s\" ei ole asennettu varmennetta, joten sen tarjoaminen HTTPS-yhteydellä lakkaa, kunnes asennat sellaisen.</string>
+    <string name="domain_tls_off">Poista käytöstä</string>
 </resources>

@@ -60,6 +60,8 @@ class AddMenuTest {
     private fun show() {
         rule.setContent {
             var state by remember { mutableStateOf(form) }
+            // Held as the editor's view model holds it: widened by what an edit fills.
+            var revealed by remember { mutableStateOf(form.filled()) }
             Column(Modifier.verticalScroll(rememberScrollState())) {
                 ContactFields(
                     form = state,
@@ -67,9 +69,12 @@ class AddMenuTest {
                     onChange = {
                         state = it
                         form = it
+                        revealed = revealed + it.filled()
                     },
                     xmpp = answer.value,
                     onEndXmpp = { ended += it },
+                    revealed = revealed,
+                    onRevealed = { revealed = it },
                 )
             }
         }

@@ -356,4 +356,5 @@
     </plurals>
     <string name="wikis_settings_source_deleted">Scriosadh an vicí foinse.</string>
     <string name="wikis_editor_changed">Athraíodh an leathanach seo in áit eile.</string>
+    <string name="wikis_history_viewing_deleted">Stair á féachaint do %1$s, tá an leathanach scriosta</string>
 </resources>

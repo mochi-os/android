@@ -205,8 +205,8 @@ fun NotificationPrefsScreen(
             others = others,
             busy = state.isDeletingCategory,
             onDismiss = { deleting = null },
-            onConfirm = { reassignTo ->
-                viewModel.deleteCategory(cat.id, reassignTo) { deleting = null }
+            onConfirm = { reassignTo, refused ->
+                viewModel.deleteCategory(cat.id, reassignTo) { reason -> if (reason == null) deleting = null else refused(reason) }
             },
         )
     }
@@ -532,19 +532,22 @@ private fun TopicRow(
 }
 
 @Composable
-private fun DeleteCategoryDialog(
+internal fun DeleteCategoryDialog(
     category: NotificationCategory,
     others: List<NotificationCategory>,
     busy: Boolean,
     onDismiss: () -> Unit,
-    onConfirm: (String) -> Unit,
+    onConfirm: (String, onRefused: (String) -> Unit) -> Unit,
 ) {
     val preferred = others.firstOrNull { it.default == 1 } ?: others.firstOrNull { it.id != "0" } ?: others.firstOrNull()
     var target by remember { mutableStateOf(preferred?.id ?: "0") }
     var menu by remember { mutableStateOf(false) }
+    // Why the deletion was refused, said in the dialog, which stays open.
+    var failure by remember { mutableStateOf<String?>(null) }
     MochiAlertDialog(
         onDismissRequest = { if (!busy) onDismiss() },
         title = stringResource(R.string.notifprefs_delete_title, category.shown),
+        error = failure,
         content = {
             Column {
                 Text(stringResource(R.string.notifprefs_reassign_label))
@@ -561,6 +564,7 @@ private fun DeleteCategoryDialog(
                             onClick = {
                                 target = other.id
                                 menu = false
+                                failure = null
                             },
                             selected = other.id == target,
                         )
@@ -569,7 +573,10 @@ private fun DeleteCategoryDialog(
             }
         },
         confirmText = stringResource(R.string.notifprefs_delete),
-        onConfirm = { onConfirm(target) },
+        onConfirm = {
+            failure = null
+            onConfirm(target) { failure = it }
+        },
         confirmLoading = busy,
         destructive = true,
         dismissText = stringResource(MochiR.string.common_cancel),

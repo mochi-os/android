@@ -33,8 +33,10 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
@@ -43,6 +45,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -53,6 +56,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import kotlinx.coroutines.launch
 import org.mochios.android.R as MochiR
 import org.mochios.android.api.userMessage
 import org.mochios.android.format.formatFingerprint
@@ -76,6 +80,10 @@ import org.mochios.staff.ui.components.ScoreColorChip
 import org.mochios.staff.ui.components.StaffStatusBadge
 import org.mochios.staff.ui.components.StaffUserAvatar
 import org.mochios.staff.ui.components.conditionRes
+import org.mochios.staff.ui.components.listingTypeRes
+import org.mochios.staff.ui.components.pricingRes
+import org.mochios.staff.ui.components.reportReasonLabel
+import org.mochios.staff.ui.components.systemFactorRes
 import org.mochios.staff.ui.dialog.ListingActionDialog
 import org.mochios.staff.ui.listings.ListingActionType
 import org.mochios.staff.ui.listings.listingActions
@@ -90,18 +98,32 @@ import org.mochios.staff.ui.listings.listingActions
 @Composable
 fun ListingScreen(
     onBack: () -> Unit,
-    onOpenHistory: (listing: String) -> Unit,
+    onOpenHistory: (listing: String, title: String) -> Unit,
+    onDecided: (listing: String) -> Unit,
     viewModel: ListingViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsState()
     val snackbar = remember { SnackbarHostState() }
     val resources = LocalResources.current
+    val decided by rememberUpdatedState(onDecided)
 
     LaunchedEffect(viewModel) {
         viewModel.events.collect { event ->
+            // Each message is shown in a coroutine of its own (the host
+            // queues them), so a decision reaches the list below at once
+            // rather than once the messages before it have gone.
             when (event) {
-                is ListingEvent.Toast -> snackbar.showSnackbar(resources.getString(event.messageRes))
-                is ListingEvent.Error -> snackbar.showSnackbar(event.error.userMessage())
+                is ListingEvent.Toast -> launch { snackbar.showSnackbar(resources.getString(event.messageRes)) }
+                is ListingEvent.Error -> launch { snackbar.showSnackbar(event.error.userMessage()) }
+                is ListingEvent.Stale -> launch {
+                    val result = snackbar.showSnackbar(
+                        message = event.error.userMessage(),
+                        actionLabel = resources.getString(MochiR.string.common_retry),
+                        duration = SnackbarDuration.Long,
+                    )
+                    if (result == SnackbarResult.ActionPerformed) viewModel.load()
+                }
+                is ListingEvent.Decided -> decided(event.listing)
             }
         }
     }
@@ -141,7 +163,7 @@ fun ListingScreen(
                 view != null -> ListingBody(
                     view = view,
                     onAction = viewModel::openAction,
-                    onOpenHistory = { onOpenHistory(view.listing.id) },
+                    onOpenHistory = { onOpenHistory(view.listing.id, view.listing.title) },
                 )
             }
         }
@@ -237,10 +259,37 @@ internal fun ListingBody(
             }
         }
 
+        if (listing.pricing.isNotBlank()) {
+            Section(title = stringResource(R.string.staff_listing_pricing)) {
+                Text(
+                    text = stringResource(pricingRes(listing.pricing) ?: R.string.staff_status_unknown),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+            }
+        }
+
         if (listing.condition.isNotBlank()) {
             Section(title = stringResource(R.string.staff_listing_condition)) {
                 Text(
                     text = stringResource(conditionRes(listing.condition) ?: R.string.staff_status_unknown),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+            }
+        }
+
+        if (listing.type.isNotBlank()) {
+            Section(title = stringResource(R.string.staff_listing_type)) {
+                Text(
+                    text = stringResource(listingTypeRes(listing.type) ?: R.string.staff_status_unknown),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+            }
+        }
+
+        if (listing.created > 0L) {
+            Section(title = stringResource(R.string.staff_listing_created)) {
+                Text(
+                    text = LocalFormat.current.formatTimestamp(listing.created),
                     style = MaterialTheme.typography.bodyMedium,
                 )
             }
@@ -260,7 +309,10 @@ internal fun ListingBody(
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             ScoreColorChip(score = factor.score.toInt())
                             Spacer(Modifier.width(8.dp))
-                            Text(text = factor.reason, style = MaterialTheme.typography.bodySmall)
+                            Text(
+                                text = systemFactorRes(factor.name)?.let { label -> stringResource(label) } ?: factor.reason,
+                                style = MaterialTheme.typography.bodySmall,
+                            )
                         }
                     }
                 }
@@ -356,7 +408,7 @@ private fun HistoryRow(entry: ModerationEntry, onOpen: () -> Unit) {
                 )
             }
             if (entry.reason.isNotBlank()) {
-                Text(text = entry.reason, style = MaterialTheme.typography.bodySmall)
+                Text(text = reportReasonLabel(entry.reason), style = MaterialTheme.typography.bodySmall)
             }
         }
     }

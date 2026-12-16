@@ -174,6 +174,7 @@ fun RevisionViewScreen(
                             slug = viewModel.slug,
                             revision = revision,
                             currentVersion = state.currentVersion,
+                            canRevert = state.permissions.edit,
                             hasPrevious = state.hasPrevious,
                             showDiff = state.showDiff,
                             previousRevision = state.previousRevision,
@@ -218,6 +219,9 @@ internal fun RevisionBody(
     onToggleDiff: () -> Unit,
     onRevert: () -> Unit,
     onInternalLink: (slug: String) -> Unit,
+    // A revert takes edit, which the server checks: a reader without it is
+    // offered none.
+    canRevert: Boolean = false,
 ) {
     val format = LocalFormat.current
     val createdLabel = format.formatTimestamp(revision.created)
@@ -286,7 +290,7 @@ internal fun RevisionBody(
                             )
                         }
                     }
-                    if (!isCurrent) {
+                    if (canRevert && !isCurrent) {
                         MochiOutlinedButton(onClick = onRevert) {
                             Icon(
                                 Icons.Default.Restore,

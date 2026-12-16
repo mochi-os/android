@@ -697,4 +697,12 @@
     <string name="system_status_bluesky_relay">Bluesky-relê</string>
     <string name="domain_handles">Gebruikersname</string>
     <string name="domain_handles_open">Oopmaak vir almal</string>
+    <string name="system_settings_file_large">Lêer te groot</string>
+    <string name="account_data_new">Nuwe uitvoer</string>
+    <string name="sessions_tokens">Tokens</string>
+    <string name="sessions_revoke_token_title">Herroep hierdie token?</string>
+    <string name="sessions_revoke_token_message">Niks wat dit gebruik, kan meer namens jou optree nie.</string>
+    <string name="domain_tls_off_title">Skakel outomatiese sertifikate af?</string>
+    <string name="domain_tls_off_message">Geen sertifikaat is vir \"%1$s\" geïnstalleer nie, dus sal dit ophou om oor HTTPS te bedien totdat jy een installeer.</string>
+    <string name="domain_tls_off">Skakel af</string>
 </resources>

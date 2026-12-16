@@ -430,4 +430,11 @@
     <string name="auth_oauth_email_exists_unnamed">Bu e-poçt ünvanı ilə hesab artıq mövcuddur. Əvvəlcə daxil olun, sonra istifadə etdiyiniz hesabı auth parametrlərinizdən əlaqələndirin.</string>
     <string name="auth_oauth_email_unverified_unnamed">Həmin hesabın e-poçtu təsdiqlənməyib</string>
     <string name="auth_oauth_already_linked_unnamed">Bu hesab artıq başqa istifadəçi ilə əlaqələndirilib</string>
+    <string name="auth_unsent">Heç bir kod göndərilmədi.</string>
+    <string name="auth_unsent_limit">Heç bir kod göndərilmədi: həddindən artıq kod istənilib. Bir az sonra yenidən cəhd edin.</string>
+    <string name="auth_unsent_delivery">Heç bir kod göndərilmədi: e-poçt göndərilə bilmədi. Bir az sonra yenidən cəhd edin.</string>
+    <string name="auth_unsent_disabled">Heç bir kod göndərilmədi: bu server giriş kodlarını e-poçtla göndərmir.</string>
+    <string name="auth_unsent_signup">Heç bir kod göndərilmədi: bu server yeni hesablar qəbul etmir.</string>
+    <string name="auth_unsent_address">Heç bir kod göndərilmədi: e-poçt ünvanı etibarlı deyil.</string>
+    <string name="file_too_large">Fayl çox böyükdür</string>
 </resources>

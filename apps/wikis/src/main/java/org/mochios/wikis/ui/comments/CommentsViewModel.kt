@@ -25,6 +25,7 @@ import org.mochios.android.auth.SessionManager
 import org.mochios.android.files.Upload
 import org.mochios.android.files.UploadTracker
 import org.mochios.android.model.WebSocketEvent
+import org.mochios.android.ui.components.quote
 import org.mochios.android.ui.components.quoteInto
 import org.mochios.android.util.REFRESH_DEBOUNCE
 import org.mochios.android.websocket.MochiWebSocket
@@ -39,7 +40,7 @@ import java.io.File
 import javax.inject.Inject
 
 /**
- * UI state for [CommentsScreen]. `replyingTo` / `replyDraft` live here so the
+ * UI state for [CommentsScreen]. `replyingTo` / `draft` live here so the
  * recursive thread composables read one source.
  */
 data class CommentsUiState(
@@ -59,8 +60,13 @@ data class CommentsUiState(
 
     /** ID of the comment whose reply textarea is currently active, or null. */
     val replyingTo: String? = null,
-    /** Working draft for the active reply textarea. */
-    val replyDraft: String = "",
+    /**
+     * The comment being written, a new one or a reply alike: Reply and its
+     * cancel change what it answers, never what was typed.
+     */
+    val draft: String = "",
+    /** The quote the last Reply put at the head of [draft], which the next one replaces. */
+    val quote: String = "",
     /**
      * Files picked for the comment being written, kept until the server has
      * the comment so a refused one keeps them.
@@ -281,7 +287,7 @@ class CommentsViewModel @Inject constructor(
                         repository.discardStaged(files)
                     }
                 }
-                _uiState.value = _uiState.value.copy(files = _uiState.value.files - picked.toSet())
+                _uiState.value = _uiState.value.copy(files = _uiState.value.files - picked.toSet(), quote = "")
                 if (parent != null) cancelReply()
                 onSent()
                 refreshComments()
@@ -331,28 +337,35 @@ class CommentsViewModel @Inject constructor(
 
     // ---------------- reply textarea state ----------------
 
+    /**
+     * Makes the comment being written a reply to [commentId], keeping what
+     * was typed and quoting [selectedText] at its head, in place of the quote
+     * an earlier Reply put there.
+     */
     fun requestStartReply(commentId: String, selectedText: String? = null) {
-        val draft = quoteInto("", selectedText)
-        _uiState.value = _uiState.value.copy(
+        val state = _uiState.value
+        _uiState.value = state.copy(
             replyingTo = commentId,
-            replyDraft = draft,
+            draft = quoteInto(state.draft, selectedText, state.quote),
+            quote = quote(selectedText),
         )
     }
 
+    /** Makes the comment being written a new one again; what was typed stays. */
     fun cancelReply() {
-        _uiState.value = _uiState.value.copy(replyingTo = null, replyDraft = "")
+        _uiState.value = _uiState.value.copy(replyingTo = null)
     }
 
-    fun updateReplyDraft(text: String) {
-        _uiState.value = _uiState.value.copy(replyDraft = text)
+    fun updateDraft(text: String) {
+        _uiState.value = _uiState.value.copy(draft = text)
     }
 
     /**
-     * Submit the current reply draft, with the picked files, as a reply under
+     * Submit the current draft, with the picked files, as a reply under
      * [parentId]; [onSent] as for [createComment].
      */
     fun submitReply(parentId: String, onSent: () -> Unit = {}) {
-        val draft = _uiState.value.replyDraft
+        val draft = _uiState.value.draft
         createComment(body = draft, parent = parentId, onSent = onSent)
     }
 }

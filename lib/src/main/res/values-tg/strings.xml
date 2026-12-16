@@ -430,4 +430,11 @@
     <string name="auth_oauth_email_exists_unnamed">Ҳисоб бо ин почтаи электронӣ аллакай вуҷуд дорад. Аввал ворид шавед, баъд ҳисоберо, ки истифода бурдед, аз танзимоти аутентификатсия пайваст кунед.</string>
     <string name="auth_oauth_email_unverified_unnamed">Почтаи электронии он ҳисоб тасдиқ нашудааст</string>
     <string name="auth_oauth_already_linked_unnamed">Он ҳисоб аллакай ба корбари дигар пайваст карда шудааст</string>
+    <string name="auth_unsent">Ягон код фиристода нашуд.</string>
+    <string name="auth_unsent_limit">Ягон код фиристода нашуд: аз ҳад зиёд код дархост шудааст. Баъдтар дубора кӯшиш кунед.</string>
+    <string name="auth_unsent_delivery">Ягон код фиристода нашуд: почтаи электронӣ фиристода нашуд. Баъдтар дубора кӯшиш кунед.</string>
+    <string name="auth_unsent_disabled">Ягон код фиристода нашуд: ин сервер кодҳои воридшавиро тавассути почтаи электронӣ намефиристад.</string>
+    <string name="auth_unsent_signup">Ягон код фиристода нашуд: ин сервер ҳисобҳои навро қабул намекунад.</string>
+    <string name="auth_unsent_address">Ягон код фиристода нашуд: суроғаи почтаи электронӣ нодуруст аст.</string>
+    <string name="file_too_large">Файл хеле калон</string>
 </resources>

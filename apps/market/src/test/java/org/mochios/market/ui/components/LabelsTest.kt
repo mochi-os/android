@@ -12,6 +12,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Rule
@@ -181,6 +182,25 @@ class LabelsTest {
             )
         }
         rule.onNodeWithText(text(R.string.market_price_reserve_unmet)).assertExists()
+    }
+
+    // A warning or a sanction from a report holds the report's reason code
+    // when staff wrote no notes; staff's own notes are shown as written.
+    @Test
+    fun `a stored moderation reason that is a report's reason is labelled`() {
+        assertEquals(text(R.string.market_report_reason_counterfeit), moderationReason("counterfeit", context.resources))
+        assertEquals("Sold fakes twice", moderationReason("Sold fakes twice", context.resources))
+        rule.setContent {
+            WarningsSection(
+                warnings = listOf(
+                    org.mochios.market.model.Warning(reason = "spam"),
+                    org.mochios.market.model.Warning(reason = "Photos misleading"),
+                ),
+            )
+        }
+        rule.onNodeWithText(text(R.string.market_report_reason_spam)).assertExists()
+        rule.onAllNodesWithText("spam").assertCountEquals(0)
+        rule.onNodeWithText("Photos misleading").assertExists()
     }
 
     @Test

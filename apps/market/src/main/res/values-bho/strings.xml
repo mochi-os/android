@@ -744,4 +744,8 @@
     <string name="market_checkout_unpaid">भुगतान पूरा ना भइल</string>
     <string name="market_checkout_check_failed">भुगतान जाँचे में विफल</string>
     <string name="market_checkout_payment_processing">भुगतान प्रोसेस हो रहल बा</string>
+    <string name="market_region_field_no_results">कवनो नतीजा ना मिलल</string>
+    <string name="market_checkout_shipping_none">ई लिस्टिंग एह देश में ना भेजल जाला: %1$s</string>
+    <string name="market_listing_detail_closing">नीलामी बंद हो रहल बा…</string>
+    <string name="market_listing_detail_sale_lapsed">रउआ समय पर भुगतान ना कइनी, एह से ई बिक्री रद्द हो गइल।</string>
 </resources>

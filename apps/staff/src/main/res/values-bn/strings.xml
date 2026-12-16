@@ -467,6 +467,7 @@
     <string name="staff_audit_action_order_refund_failed">রিফান্ড ব্যর্থ হয়েছে</string>
     <string name="staff_audit_action_payment_refunded">পেমেন্ট রিফান্ড করা হয়েছে</string>
     <string name="staff_audit_action_payment_refund_failed">পেমেন্ট রিফান্ড ব্যর্থ হয়েছে</string>
+    <string name="staff_audit_action_payment_refund_partial">পেমেন্ট আংশিকভাবে রিফান্ড করা হয়েছে</string>
     <string name="staff_audit_reason_payment_unavailable">পেমেন্ট উপলব্ধ নয়</string>
     <string name="staff_audit_reason_duplicate">Stripe অ্যাকাউন্ট অন্য অ্যাকাউন্টের সাথে যুক্ত</string>
     <string name="staff_audit_via_staff">স্টাফ রিফান্ড করেছেন</string>
@@ -492,4 +493,14 @@
         <item quantity="one">%1$s ফেরত দেওয়া হয়েছে; %2$sটি চার্জ ফেরত দেওয়া যায়নি</item>
         <item quantity="other">%1$s ফেরত দেওয়া হয়েছে; %2$sটি চার্জ ফেরত দেওয়া যায়নি</item>
     </plurals>
+    <string name="staff_listing_created">তৈরি হয়েছে</string>
+    <string name="staff_listing_pricing">মূল্য নির্ধারণ</string>
+    <string name="staff_listing_pricing_auction">নিলাম</string>
+    <string name="staff_listing_pricing_fixed">নির্দিষ্ট মূল্য</string>
+    <string name="staff_listing_pricing_pwyw">আপনি যা চান তা দিন</string>
+    <string name="staff_listing_pricing_subscription">সাবস্ক্রিপশন</string>
+    <string name="staff_listing_type">ধরন</string>
+    <string name="staff_listing_factor_ai_unavailable">AI স্কোরিং অনুপলব্ধ</string>
+    <string name="staff_listing_factor_no_factors">সহায়ক কারণ ছাড়া কম স্কোর</string>
+    <string name="staff_listing_factor_parse_error">AI-এর উত্তর পড়া যায়নি</string>
 </resources>

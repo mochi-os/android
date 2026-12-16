@@ -388,4 +388,7 @@
         <item quantity="one">Heta niha %s çavkanî hat zêdekirin; yên mayî dê paşê werin</item>
         <item quantity="other">Heta niha %s çavkanî hatin zêdekirin; yên mayî dê paşê werin</item>
     </plurals>
+    <string name="feeds_post_publishing">Tê şandin bo hesabên te yên din</string>
+    <string name="feeds_post_publish_failed">Hemû kopiyên şandiya te nehatin şandin</string>
+    <string name="feeds_comment_not_sent">Nehat şandin</string>
 </resources>

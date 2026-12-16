@@ -388,4 +388,7 @@
         <item quantity="one">اب تک %s سورس شامل کیا گیا؛ باقی بعد میں آئیں گے</item>
         <item quantity="other">اب تک %s سورسز شامل کیے گئے؛ باقی بعد میں آئیں گے</item>
     </plurals>
+    <string name="feeds_post_publishing">آپ کے دوسرے اکاؤنٹس پر بھیجا جا رہا ہے</string>
+    <string name="feeds_post_publish_failed">آپ کی پوسٹ کی تمام کاپیاں نہیں بھیجی گئیں</string>
+    <string name="feeds_comment_not_sent">نہیں بھیجا گیا</string>
 </resources>

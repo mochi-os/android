@@ -448,6 +448,9 @@
     <string name="staff_listing_untitled">無標題商品</string>
     <string name="staff_listing_condition">狀況</string>
     <string name="staff_listing_description">說明</string>
+    <string name="staff_listing_factor_ai_unavailable">AI 評分用唔到</string>
+    <string name="staff_listing_factor_no_factors">低分但冇支持因素</string>
+    <string name="staff_listing_factor_parse_error">讀唔到 AI 回應</string>
     <string name="staff_listing_factors">風險因素</string>
     <string name="staff_listing_condition_new">全新</string>
     <string name="staff_listing_condition_used">二手</string>
@@ -463,6 +466,7 @@
     <string name="staff_audit_action_order_refund_failed">退款失敗</string>
     <string name="staff_audit_action_payment_refunded">付款已退款</string>
     <string name="staff_audit_action_payment_refund_failed">付款退款失敗</string>
+    <string name="staff_audit_action_payment_refund_partial">付款已部分退款</string>
     <string name="staff_audit_reason_unreachable">連接唔到 Stripe 帳戶</string>
     <string name="staff_audit_reason_timeout">評價期已完</string>
     <string name="staff_audit_reason_payment_unavailable">付唔到款</string>
@@ -490,4 +494,11 @@
     <plurals name="staff_payments_toast_unrefunded">
         <item quantity="other">已退款 %1$s；有 %2$s 筆收費退唔到</item>
     </plurals>
+    <string name="staff_listing_created">已建立</string>
+    <string name="staff_listing_pricing">定價</string>
+    <string name="staff_listing_pricing_auction">拍賣</string>
+    <string name="staff_listing_pricing_fixed">固定價格</string>
+    <string name="staff_listing_pricing_pwyw">隨意付</string>
+    <string name="staff_listing_pricing_subscription">訂閱</string>
+    <string name="staff_listing_type">類型</string>
 </resources>

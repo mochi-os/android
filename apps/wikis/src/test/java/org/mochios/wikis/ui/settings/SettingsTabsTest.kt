@@ -5,18 +5,25 @@
 
 package org.mochios.wikis.ui.settings
 
-import android.content.ClipboardManager
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTextInput
 import androidx.lifecycle.SavedStateHandle
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -57,6 +64,12 @@ class SettingsTabsTest {
     /** The wiki's source: blank for a wiki of its own, the original's id for a replica. */
     @Volatile private var source = ""
 
+    /** The source's name as the settings answer it: blank when none is known. */
+    @Volatile private var sourceName = ""
+
+    /** Whether a redirect asked for is made. */
+    @Volatile private var accepted = false
+
     private val wiki = TestWiki { method, path ->
         when ("$method $path") {
             "GET /wikis/w1/-/info" ->
@@ -66,7 +79,11 @@ class SettingsTabsTest {
             } else {
                 refused(500, "Redirects unavailable")
             }
-            "POST /wikis/w1/-/redirect/set" -> refused(400, "Target page does not exist")
+            "POST /wikis/w1/-/redirect/set" -> if (accepted) {
+                ok("""{"source": "old", "target": "home"}""")
+            } else {
+                refused(400, "Target page does not exist")
+            }
             "GET /wikis/w1/-/replicas" -> if (readable) {
                 ok("""{"replicas": [{"id": "$REPLICA", "subscribed": 1700000000, "synced": 0}]}""")
             } else {
@@ -82,7 +99,7 @@ class SettingsTabsTest {
             "GET /wikis/-/users/search" -> refused(500, "Directory down")
             "GET /wikis/w1/-/settings" -> if (readable) {
                 // No source here: the tab takes it from the wiki's information.
-                ok("""{"settings": {"home": "start"}}""")
+                ok("""{"settings": {"home": "start", "name": "$sourceName"}}""")
             } else {
                 refused(500, "Settings unavailable")
             }
@@ -156,6 +173,48 @@ class SettingsTabsTest {
         )
         assertNull(model.uiState.value.error)
         rule.onNodeWithText(text(MochiR.string.common_retry)).assertDoesNotExist()
+    }
+
+    // Qualifiers without the class's display size: a MochiAlertDialog with
+    // text fields never idles under display qualifiers.
+    @Test
+    @Config(qualifiers = "en")
+    fun `a refused redirect keeps its dialog and both names, and one made closes it`() {
+        val model = RedirectsViewModel(handle(), wiki.repository)
+        until { !model.uiState.value.isLoading }
+        var open by mutableStateOf(true)
+        rule.setContent { RedirectsBody(viewModel = model, showAddDialog = open, onShowAddDialogChange = { open = it }) }
+        rule.onNode(hasSetTextAction() and hasText(text(R.string.wikis_redirect_source_label))).performTextInput("old")
+        rule.onNode(hasSetTextAction() and hasText(text(R.string.wikis_redirect_target_label))).performTextInput("missing")
+        rule.onNodeWithText(text(R.string.wikis_redirect_create_action)).performClick()
+        answered { wiki.count("POST /wikis/w1/-/redirect/set") == 1 && !model.uiState.value.creating }
+        rule.waitForIdle()
+        assertTrue("THE POINT: a refusal leaves the dialog open", open)
+        rule.onNode(hasSetTextAction() and hasText("old")).assertExists()
+        rule.onNode(hasSetTextAction() and hasText("missing")).assertExists()
+
+        accepted = true
+        rule.onNodeWithText(text(R.string.wikis_redirect_create_action)).performClick()
+        answered { !open }
+        assertEquals(2, wiki.count("POST /wikis/w1/-/redirect/set"))
+    }
+
+    @Test
+    fun `a redirect being made says whether it was`() {
+        val model = RedirectsViewModel(handle(), wiki.repository)
+        until { !model.uiState.value.isLoading }
+        val done = java.util.Collections.synchronizedList(mutableListOf<Boolean>())
+        model.create("old", "missing") { made -> done += made }
+        assertTrue("busy until the server answers", model.uiState.value.creating)
+        until { done.isNotEmpty() }
+        assertEquals(listOf(false), done.toList())
+        assertFalse(model.uiState.value.creating)
+
+        accepted = true
+        model.create("old", "home") { made -> done += made }
+        until { done.size == 2 }
+        assertEquals(listOf(false, true), done.toList())
+        assertFalse(model.uiState.value.creating)
     }
 
     // ---- Replicas ----
@@ -259,19 +318,28 @@ class SettingsTabsTest {
     }
 
     @Test
-    fun `a replica's subscription comes from the wiki, its source is copied with a tap, and it has no Delete`() {
+    fun `a replica's subscription comes from the wiki, its source is named, never its id, and it has no Delete`() {
         source = "src-wiki"
+        sourceName = "Original"
         val model = SettingsTabViewModel(handle(), wiki.repository)
         val settings = parent()
         rule.setContent { SettingsTab(parentViewModel = settings, onWikiDeleted = {}, viewModel = model) }
         shown("start")
         rule.onNodeWithText(text(R.string.wikis_settings_section_subscription)).assertExists()
         rule.onAllNodesWithText(text(R.string.wikis_settings_section_delete)).assertCountEquals(0)
+        rule.onNodeWithText("Original").assertExists()
+        rule.onAllNodesWithText("src-wiki", substring = true).assertCountEquals(0)
+    }
 
-        val clipboard = wiki.context.getSystemService(ClipboardManager::class.java)
-        rule.onNodeWithText("src-wiki").performClick()
-        rule.waitForIdle()
-        assertEquals("src-wiki", clipboard.primaryClip?.getItemAt(0)?.text?.toString())
+    @Test
+    fun `a replica whose source has no known name says it is unknown, never its id`() {
+        source = "src-wiki"
+        val model = SettingsTabViewModel(handle(), wiki.repository)
+        val settings = parent()
+        rule.setContent { SettingsTab(parentViewModel = settings, onWikiDeleted = {}, viewModel = model) }
+        shown("start")
+        rule.onNodeWithText(text(R.string.wikis_replica_unknown)).assertExists()
+        rule.onAllNodesWithText("src-wiki", substring = true).assertCountEquals(0)
     }
 
     @Test

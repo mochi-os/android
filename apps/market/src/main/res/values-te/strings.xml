@@ -742,4 +742,8 @@
     <string name="market_checkout_unpaid">చెల్లింపు పూర్తి కాలేదు</string>
     <string name="market_checkout_check_failed">చెల్లింపును తనిఖీ చేయడంలో విఫలమైంది</string>
     <string name="market_checkout_payment_processing">చెల్లింపు ప్రాసెస్ అవుతోంది</string>
+    <string name="market_region_field_no_results">ఫలితాలు కనుగొనబడలేదు</string>
+    <string name="market_checkout_shipping_none">ఈ లిస్టింగ్ ఈ దేశానికి పంపబడదు: %1$s</string>
+    <string name="market_listing_detail_closing">వేలం ముగుస్తోంది…</string>
+    <string name="market_listing_detail_sale_lapsed">మీరు సమయానికి చెల్లించలేదు, కాబట్టి ఈ విక్రయం రద్దయింది.</string>
 </resources>

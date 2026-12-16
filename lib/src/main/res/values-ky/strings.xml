@@ -430,4 +430,11 @@
     <string name="auth_oauth_email_exists_unnamed">Ошол email менен аккаунт мурунтан бар. Адегенде кириңиз, анан аутентификация жөндөөлөрүңүздөн колдонгон аккаунтуңузду байланыштырыңыз.</string>
     <string name="auth_oauth_email_unverified_unnamed">Ошол аккаунттун электрондук почтасы текшерилген эмес</string>
     <string name="auth_oauth_already_linked_unnamed">Бул аккаунт буга чейин башка колдонуучуга байланышкан</string>
+    <string name="auth_unsent">Код жөнөтүлгөн жок.</string>
+    <string name="auth_unsent_limit">Код жөнөтүлгөн жок: өтө көп код суралды. Кийинчерээк кайра аракет кылыңыз.</string>
+    <string name="auth_unsent_delivery">Код жөнөтүлгөн жок: катты жөнөтүү мүмкүн болбоду. Кийинчерээк кайра аракет кылыңыз.</string>
+    <string name="auth_unsent_disabled">Код жөнөтүлгөн жок: бул сервер кирүү коддорун электрондук почта аркылуу жөнөтпөйт.</string>
+    <string name="auth_unsent_signup">Код жөнөтүлгөн жок: бул сервер жаңы аккаунттарды кабыл албайт.</string>
+    <string name="auth_unsent_address">Код жөнөтүлгөн жок: электрондук почтанын дареги жараксыз.</string>
+    <string name="file_too_large">Файл өтө чоң</string>
 </resources>

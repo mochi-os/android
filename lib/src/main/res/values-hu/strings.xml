@@ -430,4 +430,11 @@
     <string name="auth_oauth_email_exists_unnamed">Már létezik fiók ezzel az e-mail-címmel. Először jelentkezzen be, majd csatolja a használt fiókot az auth beállításokban.</string>
     <string name="auth_oauth_email_unverified_unnamed">A fiók e-mail-címe nincs ellenőrizve</string>
     <string name="auth_oauth_already_linked_unnamed">Ez a fiók már egy másik felhasználóhoz van társítva</string>
+    <string name="auth_unsent">Nem küldtünk kódot.</string>
+    <string name="auth_unsent_limit">Nem küldtünk kódot: túl sok kódot kértek. Próbálja újra később.</string>
+    <string name="auth_unsent_delivery">Nem küldtünk kódot: az e-mailt nem sikerült elküldeni. Próbálja újra később.</string>
+    <string name="auth_unsent_disabled">Nem küldtünk kódot: ez a szerver nem küld bejelentkezési kódokat e-mailben.</string>
+    <string name="auth_unsent_signup">Nem küldtünk kódot: ez a szerver nem fogad új fiókokat.</string>
+    <string name="auth_unsent_address">Nem küldtünk kódot: az e-mail-cím nem érvényes.</string>
+    <string name="file_too_large">A fájl túl nagy</string>
 </resources>

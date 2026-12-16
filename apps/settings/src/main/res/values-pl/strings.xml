@@ -723,4 +723,12 @@
     <string name="system_status_bluesky_relay">Przekaźnik Bluesky</string>
     <string name="domain_handles">Pseudonimy</string>
     <string name="domain_handles_open">Otwórz dla wszystkich</string>
+    <string name="system_settings_file_large">Plik zbyt duży</string>
+    <string name="account_data_new">Nowy eksport</string>
+    <string name="sessions_tokens">Tokeny</string>
+    <string name="sessions_revoke_token_title">Odwołać ten token?</string>
+    <string name="sessions_revoke_token_message">Nic, co go używa, nie będzie już mogło działać w Twoim imieniu.</string>
+    <string name="domain_tls_off_title">Wyłączyć certyfikaty automatyczne?</string>
+    <string name="domain_tls_off_message">Dla \"%1$s\" nie zainstalowano żadnego certyfikatu, więc przestanie być obsługiwana przez HTTPS, dopóki go nie zainstalujesz.</string>
+    <string name="domain_tls_off">Wyłącz</string>
 </resources>

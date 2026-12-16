@@ -42,6 +42,13 @@ data class ContactEditUiState(
     val save: SaveStatus = SaveStatus.Idle,
     val isDeleting: Boolean = false,
     val form: ContactForm = ContactForm(),
+    /**
+     * The single fields the form shows: those a card read or an edit filled,
+     * and those added from the Add menu, each until it is removed. Held here,
+     * not by the screen, so a field added and not yet filled outlives a
+     * rotation or any other rebuild of the screen.
+     */
+    val shown: Set<Single> = emptySet(),
     val contact: Contact? = null,
     val books: List<Book> = emptyList(),
     val error: MochiError? = null,
@@ -51,6 +58,14 @@ data class ContactEditUiState(
      * device wrote the card first, so the form has been reloaded from it.
      */
     val conflict: String? = null,
+    /**
+     * Why the form has no card to save against: a save lost to another
+     * device, until the card the server now holds is read, then that read's
+     * failure if it failed. While set the edit cannot be saved, so leaving
+     * offers to discard it, and a failed read shows with Retry in place of
+     * the form.
+     */
+    val stale: MochiError? = null,
 
     val deleteRequested: Boolean = false,
     val deleted: Boolean = false,
@@ -193,7 +208,7 @@ class ContactEditViewModel @Inject constructor(
         val form = contactForm(contact.card, contact.book)
         etag = contact.etag
         baseline = Baseline(form.properties(), form.book)
-        _uiState.update { state -> state.copy(contact = contact, form = form) }
+        _uiState.update { state -> state.copy(contact = contact, form = form, shown = state.shown + form.filled(), stale = null) }
     }
 
     /**
@@ -206,7 +221,7 @@ class ContactEditViewModel @Inject constructor(
             try {
                 val contact = repository.getContact(source)
                 val form = contactForm(contact.card, contact.book)
-                _uiState.update { state -> state.copy(isLoading = false, form = form) }
+                _uiState.update { state -> state.copy(isLoading = false, form = form, shown = state.shown + form.filled()) }
             } catch (e: Exception) {
                 _uiState.update { state -> state.copy(isLoading = false, error = e.toMochiError()) }
             }
@@ -225,7 +240,12 @@ class ContactEditViewModel @Inject constructor(
                 apply(contact)
                 _uiState.update { state -> state.copy(isLoading = false, sent = sent) }
             } catch (e: Exception) {
-                _uiState.update { state -> state.copy(isLoading = false, error = e.toMochiError()) }
+                val failure = e.toMochiError()
+                // A form left with no card to save against keeps saying so,
+                // now by why the card could not be read.
+                _uiState.update { state ->
+                    state.copy(isLoading = false, error = failure, stale = state.stale?.let { failure })
+                }
             }
             fetchBooks()
         }
@@ -434,10 +454,16 @@ class ContactEditViewModel @Inject constructor(
         }
     }
 
+    /** The single fields to show: one added from the Add menu, or one removed. */
+    fun show(shown: Set<Single>) {
+        _uiState.update { state -> state.copy(shown = shown) }
+    }
+
     /** A change to the form, saved once typing rests. */
     fun updateForm(form: ContactForm) {
         val changed = form != _uiState.value.form
-        _uiState.value = _uiState.value.copy(form = form)
+        // A single field typed into stays shown though emptied to retype it.
+        _uiState.value = _uiState.value.copy(form = form, shown = _uiState.value.shown + form.filled())
         if (creating) return
         // A change not yet saved: "Saved" no longer holds.
         if (changed) _uiState.value = _uiState.value.copy(save = SaveStatus.Idle)
@@ -458,7 +484,14 @@ class ContactEditViewModel @Inject constructor(
     }
 
     private suspend fun send(): Outcome {
-        if (creating || !dirty()) return Outcome.NOTHING
+        if (creating) return Outcome.NOTHING
+        // No card to save against: the edit cannot be saved, and is not
+        // nothing, so leaving offers to discard it rather than going.
+        _uiState.value.stale?.let { why ->
+            _uiState.update { state -> state.copy(error = why) }
+            return Outcome.FAILED
+        }
+        if (!dirty()) return Outcome.NOTHING
         val form = _uiState.value.form
         // A contact keeps its name; a change without one waits for it.
         if (!form.valid) return Outcome.DROPPED
@@ -487,7 +520,9 @@ class ContactEditViewModel @Inject constructor(
             // server's message says so; the card it now holds replaces the
             // form, since saving over it is exactly what was refused.
             if (e is ApiException && e.code == 412) {
-                _uiState.update { state -> state.copy(isSaving = false, save = SaveStatus.Error, conflict = e.message) }
+                _uiState.update { state ->
+                    state.copy(isSaving = false, save = SaveStatus.Error, conflict = e.message, stale = e.toMochiError())
+                }
                 baseline = null
                 load()
                 Outcome.CONFLICTED
@@ -503,7 +538,9 @@ class ContactEditViewModel @Inject constructor(
      * save alone: a failure from before - a failed load, a refused switch -
      * never keeps the screen. A save that fails keeps it, saying why and
      * offering to leave without the edit; a change that cannot be saved, a
-     * contact left with no name, is dropped.
+     * contact left with no name, is dropped. A form with no card to save
+     * against ([ContactEditUiState.stale]) fails its save, so leaving it
+     * offers the same.
      */
     fun leave() {
         pause?.cancel()

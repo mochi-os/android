@@ -266,13 +266,19 @@ fun UserSettingsScreen(
         }
 
         if (showResetConfirm) {
+            // Why the reset was refused, said in the dialog, which stays open.
+            var failure by remember { mutableStateOf<String?>(null) }
             MochiAlertDialog(
                 onDismissRequest = { if (!uiState.isResetting) showResetConfirm = false },
                 title = stringResource(R.string.settings_reset_confirm_title),
                 text = stringResource(R.string.settings_reset_confirm_message),
+                error = failure,
                 confirmText = stringResource(R.string.settings_reset),
                 onConfirm = {
-                    viewModel.reset(REGIONAL_PREF_KEYS) { showResetConfirm = false }
+                    failure = null
+                    viewModel.reset(REGIONAL_PREF_KEYS) { reason ->
+                        if (reason == null) showResetConfirm = false else failure = reason
+                    }
                 },
                 confirmLoading = uiState.isResetting,
                 dismissText = stringResource(R.string.common_cancel),

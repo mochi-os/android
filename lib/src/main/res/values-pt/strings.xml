@@ -431,4 +431,11 @@
     <string name="auth_oauth_email_exists_unnamed">Já existe uma conta com esse e-mail. Inicie sessão primeiro e depois associe a conta que utilizou a partir das suas definições de autenticação.</string>
     <string name="auth_oauth_email_unverified_unnamed">O e-mail dessa conta não está verificado</string>
     <string name="auth_oauth_already_linked_unnamed">Essa conta já está ligada a outro utilizador</string>
+    <string name="auth_unsent">Não foi enviado nenhum código.</string>
+    <string name="auth_unsent_limit">Não foi enviado nenhum código: foram pedidos demasiados códigos. Tente novamente mais tarde.</string>
+    <string name="auth_unsent_delivery">Não foi enviado nenhum código: não foi possível enviar o e-mail. Tente novamente mais tarde.</string>
+    <string name="auth_unsent_disabled">Não foi enviado nenhum código: este servidor não envia códigos de início de sessão por e-mail.</string>
+    <string name="auth_unsent_signup">Não foi enviado nenhum código: este servidor não está a aceitar novas contas.</string>
+    <string name="auth_unsent_address">Não foi enviado nenhum código: o endereço de e-mail não é válido.</string>
+    <string name="file_too_large">Ficheiro demasiado grande</string>
 </resources>

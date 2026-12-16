@@ -15,6 +15,7 @@ import okhttp3.mockwebserver.MockWebServer
 import okhttp3.mockwebserver.RecordedRequest
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -65,6 +66,9 @@ class ScreensLeftTest {
     /** The request whose answer is held back while the screen is left. */
     @Volatile private var hold: Hold? = null
 
+    /** Whether a reset to the defaults is refused. */
+    @Volatile private var unsetRefused = false
+
     private fun json(body: String) = MockResponse().setBody(body).setHeader("Content-Type", "application/json")
 
     @Before
@@ -82,7 +86,8 @@ class ScreensLeftTest {
                     "_/shell" -> json("{}")
                     "_/languages" -> json("""{"languages": []}""")
                     "settings/-/user/preferences/data" -> json("""{"preferences": {"theme": ""}, "themes": [], "default_theme": null}""")
-                    "settings/-/user/preferences/unset" -> json("{}")
+                    "settings/-/user/preferences/unset" ->
+                        if (unsetRefused) json("""{"error": "Preferences are locked"}""").setResponseCode(400) else json("{}")
                     "settings/-/system/documents/list" -> json("""{"documents": [{"name": "terms", "language": "en"}]}""")
                     "settings/-/system/document/get" -> json("""{"name": "terms", "language": "en", "body": "Body"}""")
                     "settings/-/system/document/set" -> json("""{"ok": true}""")
@@ -186,9 +191,33 @@ class ScreensLeftTest {
         val model = DisplayViewModel(preferences(), SessionManager(context))
         until { !model.uiState.value.isLoading }
         val hold = held("settings/-/user/preferences/unset")
-        model.reset(listOf("theme")) {}
+        model.reset(listOf("theme"))
         val (left, after) = hold.leave(model) { model.uiState.value }
         assertEquals("THE POINT: nothing written once left, no error least of all", left, after)
+    }
+
+    /**
+     * A refused reset used to go to the screen's snackbar, under the
+     * confirmation still open: Display's, and Preferences' regional one.
+     */
+    @Test
+    fun `a refused reset is said to the dialog that asked, not the screen under it`() {
+        unsetRefused = true
+        val display = DisplayViewModel(preferences(), SessionManager(context))
+        until { !display.uiState.value.isLoading }
+        val shown = mutableListOf<String?>()
+        display.reset(listOf("theme")) { shown += it }
+        until { shown.isNotEmpty() && !display.uiState.value.isResetting }
+        assertEquals(listOf<String?>("Preferences are locked"), shown)
+        assertNull("THE POINT: not the screen's snackbar", display.uiState.value.error)
+
+        val regional = UserSettingsViewModel(preferences(), retrofit.create(LanguagesApi::class.java))
+        until { !regional.uiState.value.isLoading }
+        val said = mutableListOf<String?>()
+        regional.reset(listOf("timezone")) { said += it }
+        until { said.isNotEmpty() && !regional.uiState.value.isResetting }
+        assertEquals(listOf<String?>("Preferences are locked"), said)
+        assertNull("THE POINT: not the screen's snackbar", regional.uiState.value.error)
     }
 
     private fun category() = CategoryEditViewModel(retrofit.create(NotificationPrefsApi::class.java), Gson(), SavedStateHandle())

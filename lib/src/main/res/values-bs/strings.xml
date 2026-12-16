@@ -432,4 +432,11 @@
     <string name="auth_oauth_email_exists_unnamed">Račun s ovom email adresom već postoji. Prvo se prijavite, zatim povežite račun koji ste koristili iz vaših postavki autentifikacije.</string>
     <string name="auth_oauth_email_unverified_unnamed">Email tog računa nije verifikovan</string>
     <string name="auth_oauth_already_linked_unnamed">Taj račun je već povezan s drugim korisnikom</string>
+    <string name="auth_unsent">Nijedan kod nije poslat.</string>
+    <string name="auth_unsent_limit">Nijedan kod nije poslat: zatraženo je previše kodova. Pokušajte ponovo kasnije.</string>
+    <string name="auth_unsent_delivery">Nijedan kod nije poslat: e-pošta se nije mogla poslati. Pokušajte ponovo kasnije.</string>
+    <string name="auth_unsent_disabled">Nijedan kod nije poslat: ovaj server ne šalje kodove za prijavu e-poštom.</string>
+    <string name="auth_unsent_signup">Nijedan kod nije poslat: ovaj server ne prima nove račune.</string>
+    <string name="auth_unsent_address">Nijedan kod nije poslat: adresa e-pošte nije važeća.</string>
+    <string name="file_too_large">Datoteka prevelika</string>
 </resources>

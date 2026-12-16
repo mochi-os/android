@@ -697,4 +697,12 @@
     <string name="system_status_bluesky_relay">Bluesky релесі</string>
     <string name="domain_handles">Пайдаланушы аттары</string>
     <string name="domain_handles_open">Барлығына ашу</string>
+    <string name="system_settings_file_large">Файл тым үлкен</string>
+    <string name="account_data_new">Жаңа экспорт</string>
+    <string name="sessions_tokens">Токендер</string>
+    <string name="sessions_revoke_token_title">Бұл токенді қайтарып алу керек пе?</string>
+    <string name="sessions_revoke_token_message">Оны пайдаланатын ешнәрсе енді сіздің атыңыздан әрекет ете алмайды.</string>
+    <string name="domain_tls_off_title">Автоматты сертификаттар өшірілсін бе?</string>
+    <string name="domain_tls_off_message">\"%1$s\" үшін сертификат орнатылмаған, сондықтан сіз оны орнатқанша HTTPS арқылы қызмет көрсету тоқтайды.</string>
+    <string name="domain_tls_off">Өшіру</string>
 </resources>

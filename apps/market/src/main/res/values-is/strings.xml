@@ -742,4 +742,8 @@
     <string name="market_checkout_unpaid">Greiðslu ekki lokið</string>
     <string name="market_checkout_check_failed">Ekki tókst að athuga greiðsluna</string>
     <string name="market_checkout_payment_processing">Greiðsla í vinnslu</string>
+    <string name="market_region_field_no_results">Engar niðurstöður fundust</string>
+    <string name="market_checkout_shipping_none">Þessi auglýsing er ekki send til þessa lands: %1$s</string>
+    <string name="market_listing_detail_closing">Uppboðinu er að ljúka…</string>
+    <string name="market_listing_detail_sale_lapsed">Þú greiddir ekki í tæka tíð, svo þessi sala er fallin úr gildi.</string>
 </resources>

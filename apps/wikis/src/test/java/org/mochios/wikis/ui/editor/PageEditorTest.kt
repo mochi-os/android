@@ -18,6 +18,7 @@ import org.mochios.android.api.MochiError
 import org.mochios.wikis.ui.TestWiki
 import org.mochios.wikis.ui.ok
 import org.mochios.wikis.ui.refused
+import org.mochios.wikis.ui.settle
 import org.mochios.wikis.ui.until
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
@@ -92,6 +93,19 @@ class PageEditorTest {
     }
 
     @Test
+    fun `an untouched page is not sent`() {
+        val model = editor("home")
+        val events = wiki.collect(model.events)
+        until { model.uiState.value.title == "Home" }
+        model.setComment("Looked it over")
+        model.save("title", "slug", "create", "edit")
+        settle()
+        assertEquals("THE POINT: no revision that changes nothing", 0, wiki.count("POST /wikis/w1/-/pages/home/edit"))
+        assertTrue(events.isEmpty())
+        assertFalse(model.uiState.value.isSaving)
+    }
+
+    @Test
     fun `a page reached through a redirect is deleted under its own name`() {
         val model = editor("old")
         val events = wiki.collect(model.events)
@@ -118,6 +132,7 @@ class PageEditorTest {
             val model = PageEditorViewModel(SavedStateHandle(mapOf("wikiId" to "w1", "page" to "home")), answered.repository, answered.session)
             val events = answered.collect(model.events)
             until { model.uiState.value.title == "Home" }
+            model.setContent("Text, more")
             model.save("title", "slug", "create", "edit")
             until { events.isNotEmpty() }
             assertEquals(PageEditorEvent.Saved("moved"), events.single())

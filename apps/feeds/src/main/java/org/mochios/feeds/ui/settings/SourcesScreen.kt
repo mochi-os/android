@@ -15,9 +15,9 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.layout.size
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
+import org.mochios.android.files.FileStore
+import org.mochios.android.files.readText
 import org.mochios.android.i18n.Format
 import org.mochios.android.i18n.LocalFormat
 import androidx.compose.foundation.layout.padding
@@ -72,16 +72,17 @@ fun SourcesScreen(
     val scope = rememberCoroutineScope()
 
     // A Mastodon export of follows (following_accounts.csv), read here and
-    // sent as text: each address becomes a source.
+    // sent as text: each address becomes a source. It goes up in a form
+    // field, which core holds to its body cap, so a longer file is refused
+    // unread rather than read whole into memory.
     val importLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) {
             scope.launch {
-                val text = withContext(Dispatchers.IO) {
-                    runCatching {
-                        context.contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() }
-                    }.getOrNull()
+                when (val read = context.contentResolver.readText(uri, FileStore.FORM_LIMIT)) {
+                    is FileStore.Reading.Text -> if (read.text.isNotBlank()) viewModel.importFollows(read.text)
+                    FileStore.Reading.Large -> snackbarHostState.showSnackbar(resources.getString(MochiR.string.file_too_large))
+                    FileStore.Reading.Failed -> Unit
                 }
-                if (!text.isNullOrBlank()) viewModel.importFollows(text)
             }
         }
     }

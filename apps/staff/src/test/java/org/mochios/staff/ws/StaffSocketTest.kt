@@ -19,9 +19,11 @@ import org.junit.runner.RunWith
 import org.mochios.staff.StaffServer
 import org.mochios.staff.StaffServer.Companion.ok
 import org.mochios.staff.ui.appeals.AppealsViewModel
+import org.mochios.staff.ui.dashboard.DashboardViewModel
 import org.mochios.staff.ui.disputes.DisputesViewModel
 import org.mochios.staff.ui.listings.ListingsViewModel
 import org.mochios.staff.ui.moderation.ModerationLogViewModel
+import org.mochios.staff.ui.payments.PaymentsViewModel
 import org.mochios.staff.ui.reports.ReportsViewModel
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
@@ -44,6 +46,9 @@ class StaffSocketTest {
             path.endsWith("-/appeals/list") -> ok("""{"appeals": [], "total": 0, "next": ""}""")
             path.endsWith("-/listings/pending") -> ok("""{"listings": [], "total": 0, "next": ""}""")
             path.endsWith("-/moderation/log") -> ok("""{"log": [], "total": 0, "next": ""}""")
+            path.endsWith("-/payments/orphaned") -> ok("""{"payments": [], "total": 0, "next": ""}""")
+            path.endsWith("-/metrics/overview") -> ok("""{"listings": 0, "orders": 0, "revenue": []}""")
+            path.endsWith("-/metrics/activity") -> ok("""{"orders": [], "orders_total": 0, "next": ""}""")
             else -> null
         }
     }
@@ -96,6 +101,25 @@ class StaffSocketTest {
         server.idle()
         assertEquals(2, reads("-/reports/list"))
         assertEquals(2, reads("-/disputes/list"))
+    }
+
+    @Test
+    fun `a Stripe alert reads the payments and the overview again and no moderation list`() {
+        held { ReportsViewModel(server.repository, server.socket, server.session, SavedStateHandle()) }
+        held { DisputesViewModel(server.repository, server.socket, server.session, SavedStateHandle()) }
+        held { AppealsViewModel(server.repository, server.socket, server.session) }
+        held { ListingsViewModel(server.repository, server.socket, server.session, SavedStateHandle()) }
+        held { ModerationLogViewModel(server.repository, server.socket, server.session, SavedStateHandle()) }
+        held { PaymentsViewModel(server.repository, server.socket, server.session) }
+        held { DashboardViewModel(server.repository, SavedStateHandle(), server.socket, server.session) }
+        open()
+        val lists = listOf("-/reports/list", "-/disputes/list", "-/appeals/list", "-/listings/pending", "-/moderation/log")
+        server.until { (lists + "-/payments/orphaned" + "-/metrics/overview").all { path -> reads(path) == 1 } }
+
+        server.peer!!.send("""{"topic": "staff/stripe", "object": "pi_1"}""")
+        server.until { reads("-/payments/orphaned") == 2 && reads("-/metrics/overview") == 2 }
+        server.idle(800)
+        for (path in lists) assertEquals(path, 1, reads(path))
     }
 
     @Test

@@ -466,6 +466,7 @@
     <string name="staff_audit_action_order_refund_failed">환불 실패</string>
     <string name="staff_audit_action_payment_refunded">결제 환불됨</string>
     <string name="staff_audit_action_payment_refund_failed">결제 환불 실패</string>
+    <string name="staff_audit_action_payment_refund_partial">결제 일부 환불됨</string>
     <string name="staff_audit_reason_payment_unavailable">결제할 수 없음</string>
     <string name="staff_audit_reason_duplicate">Stripe 계정이 다른 계정에 연결됨</string>
     <string name="staff_audit_via_staff">스태프가 환불함</string>
@@ -490,4 +491,14 @@
     <plurals name="staff_payments_toast_unrefunded">
         <item quantity="other">%1$s을(를) 환불했어요. %2$s건은 환불하지 못했어요</item>
     </plurals>
+    <string name="staff_listing_created">생성됨</string>
+    <string name="staff_listing_pricing">가격 정책</string>
+    <string name="staff_listing_pricing_auction">경매</string>
+    <string name="staff_listing_pricing_fixed">고정 가격</string>
+    <string name="staff_listing_pricing_pwyw">원하는 금액 지불</string>
+    <string name="staff_listing_pricing_subscription">구독</string>
+    <string name="staff_listing_type">유형</string>
+    <string name="staff_listing_factor_ai_unavailable">AI 평가를 사용할 수 없음</string>
+    <string name="staff_listing_factor_no_factors">뒷받침하는 요인 없는 낮은 점수</string>
+    <string name="staff_listing_factor_parse_error">AI 응답을 읽을 수 없음</string>
 </resources>

@@ -388,4 +388,7 @@
         <item quantity="one">%s källa tillagd hittills; resten följer</item>
         <item quantity="other">%s källor tillagda hittills; resten följer</item>
     </plurals>
+    <string name="feeds_post_publishing">Skickar till dina andra konton</string>
+    <string name="feeds_post_publish_failed">Alla kopior av ditt inlägg skickades inte</string>
+    <string name="feeds_comment_not_sent">Inte skickad</string>
 </resources>

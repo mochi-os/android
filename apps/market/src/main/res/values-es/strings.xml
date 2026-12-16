@@ -742,4 +742,8 @@
     <string name="market_checkout_unpaid">Pago no completado</string>
     <string name="market_checkout_check_failed">Error al comprobar el pago</string>
     <string name="market_checkout_payment_processing">Pago en proceso</string>
+    <string name="market_region_field_no_results">No se han encontrado resultados</string>
+    <string name="market_checkout_shipping_none">Este anuncio no se envía a este país: %1$s</string>
+    <string name="market_listing_detail_closing">La subasta está cerrándose…</string>
+    <string name="market_listing_detail_sale_lapsed">No pagaste a tiempo, así que esta venta ha caducado.</string>
 </resources>

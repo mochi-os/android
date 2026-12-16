@@ -338,4 +338,7 @@
     <string name="projects_create_attachments_failed">پیوست کردن ممکن نشد: %1$s</string>
     <string name="projects_activity_unknown">ناشناخته</string>
     <string name="projects_create_allow_search">همه بتوانند پروژه را جست‌وجو کنند</string>
+    <string name="projects_create_attachment_unreadable">خواندن فایل ناموفق بود</string>
+    <string name="projects_request_merge_failed">شاخه‌ها ادغام نشدند.</string>
+    <string name="projects_request_merge_unrecorded">شاخه‌ها ادغام شدند، اما درخواست ادغام هنوز به‌عنوان ادغام‌شده علامت‌گذاری نشد.</string>
 </resources>

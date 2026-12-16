@@ -467,6 +467,7 @@
     <string name="staff_audit_action_order_refund_failed">Terugbetaling het misluk</string>
     <string name="staff_audit_action_payment_refunded">Betaling terugbetaal</string>
     <string name="staff_audit_action_payment_refund_failed">Terugbetaling van betaling het misluk</string>
+    <string name="staff_audit_action_payment_refund_partial">Betaling gedeeltelik terugbetaal</string>
     <string name="staff_audit_reason_payment_unavailable">Betaling nie beskikbaar nie</string>
     <string name="staff_audit_reason_duplicate">Stripe-rekening aan \'n ander rekening gekoppel</string>
     <string name="staff_audit_via_staff">Deur personeel terugbetaal</string>
@@ -492,4 +493,14 @@
         <item quantity="one">%1$s terugbetaal; %2$s betaling kon nie terugbetaal word nie</item>
         <item quantity="other">%1$s terugbetaal; %2$s betalings kon nie terugbetaal word nie</item>
     </plurals>
+    <string name="staff_listing_created">Geskep</string>
+    <string name="staff_listing_pricing">Prysbepaling</string>
+    <string name="staff_listing_pricing_auction">Veiling</string>
+    <string name="staff_listing_pricing_fixed">Vaste prys</string>
+    <string name="staff_listing_pricing_pwyw">Betaal wat jy wil</string>
+    <string name="staff_listing_pricing_subscription">Intekening</string>
+    <string name="staff_listing_type">Tipe</string>
+    <string name="staff_listing_factor_ai_unavailable">KI-telling nie beskikbaar nie</string>
+    <string name="staff_listing_factor_no_factors">Lae telling sonder ondersteunende faktore</string>
+    <string name="staff_listing_factor_parse_error">KI-antwoord onleesbaar</string>
 </resources>

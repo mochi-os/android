@@ -417,4 +417,7 @@
         <item quantity="two">נוספו %s מקורות עד כה; השאר בדרך</item>
         <item quantity="other">נוספו %s מקורות עד כה; השאר בדרך</item>
     </plurals>
+    <string name="feeds_post_publishing">שולח לחשבונות האחרים שלך</string>
+    <string name="feeds_post_publish_failed">לא כל העותקים של הפוסט שלך נשלחו</string>
+    <string name="feeds_comment_not_sent">לא נשלח</string>
 </resources>

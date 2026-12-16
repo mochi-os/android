@@ -39,9 +39,9 @@ object FeedsApp {
     // link to that comment does.
     const val POST = "feeds/post/{feedId}/{postId}?comment={comment}"
     const val POST_SOURCE = "feeds/postSource/{feedId}/{postId}?url={url}&expand={expand}"
-    // [text], [url] and [images] fill a new post with what another app
-    // shares, from a `feeds/share` link.
-    const val CREATE_POST = "feeds/createPost?feedId={feedId}&postId={postId}&text={text}&url={url}&images={images}"
+    // [share] fills a new post with what another app shares, from a
+    // `feeds/share` link; [text] and [url] with what a web link's query holds.
+    const val CREATE_POST = "feeds/createPost?feedId={feedId}&postId={postId}&text={text}&url={url}&share={share}"
     // [link] is an optional mochi:// share link to resolve on arrival, which is
     // how a notification about a feed the user does not hold reaches it.
     const val FIND_FEEDS = "feeds/findFeeds?link={link}"
@@ -62,7 +62,8 @@ object FeedsApp {
      * The screen a `/feeds/...` notification link opens: discovery for
      * `/feeds/find?link=<share link>` (a feed the user does not hold yet), a
      * new post filled in with what another app shares for
-     * `/feeds/share?text=&url=&images=`, the post for `/feeds/<feed>/<post>`,
+     * `/feeds/share?share=`, or a web link's `/feeds/share?text=&url=`, the
+     * post for `/feeds/<feed>/<post>`,
      * opened on one comment when the link names it with `?comment=`, else the
      * feed. Null for the bare app. [query] reads the link's query.
      */
@@ -77,7 +78,7 @@ object FeedsApp {
         feedId == "share" -> share(
             text = query("text").orEmpty(),
             url = query("url").orEmpty(),
-            images = query("images").orEmpty(),
+            share = query("share").orEmpty(),
         )
         feedId.isNullOrEmpty() -> null
         !postId.isNullOrEmpty() -> post(feedId, postId, comment)
@@ -99,14 +100,14 @@ object FeedsApp {
 
     /**
      * A new post filled in with what another app shares: [text], then [url]
-     * beneath it, and the images SharedImages holds under [images]. The user
-     * picks the feed.
+     * beneath it, and what Shares holds under [share]. The user picks the
+     * feed.
      */
-    fun share(text: String, url: String, images: String = ""): String {
+    fun share(text: String, url: String, share: String = ""): String {
         val params = listOfNotNull(
             text.takeIf { it.isNotEmpty() }?.let { "text=${Uri.encode(it)}" },
             url.takeIf { it.isNotEmpty() }?.let { "url=${Uri.encode(it)}" },
-            images.takeIf { it.isNotEmpty() }?.let { "images=${Uri.encode(it)}" },
+            share.takeIf { it.isNotEmpty() }?.let { "share=${Uri.encode(it)}" },
         )
         return if (params.isEmpty()) "feeds/createPost" else "feeds/createPost?${params.joinToString("&")}"
     }
@@ -242,7 +243,7 @@ fun NavGraphBuilder.feedsNavGraph(
 
     composable(
         route = FeedsApp.CREATE_POST,
-        arguments = listOf("feedId", "postId", "text", "url", "images").map { name ->
+        arguments = listOf("feedId", "postId", "text", "url", "share").map { name ->
             navArgument(name) {
                 type = NavType.StringType
                 nullable = true
@@ -252,7 +253,7 @@ fun NavGraphBuilder.feedsNavGraph(
     ) { entry ->
         // A post another app shares goes on to its feed once posted, as the
         // web's does; Back without posting returns to the app.
-        val shared = listOf("text", "url", "images").any { name -> entry.arguments?.getString(name) != null }
+        val shared = listOf("text", "url", "share").any { name -> entry.arguments?.getString(name) != null }
         CreatePostScreen(
             onNavigateBack = { navController.popBackStack() },
             onPosted = { feedId ->

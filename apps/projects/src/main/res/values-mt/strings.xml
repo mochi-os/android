@@ -347,4 +347,7 @@
     <string name="projects_create_attachments_failed">Ma setgħux jiġu mehmużin: %1$s</string>
     <string name="projects_activity_unknown">Mhux magħruf</string>
     <string name="projects_create_allow_search">Ippermetti lil kulħadd ifittex proġett</string>
+    <string name="projects_create_attachment_unreadable">Ma rnexxiex jinqara l-fajl</string>
+    <string name="projects_request_merge_failed">Il-fergħat ma setgħux jingħaqdu.</string>
+    <string name="projects_request_merge_unrecorded">Il-fergħat ingħaqdu, iżda l-merge request għadu ma setax jiġi mmarkat bħala magħqud.</string>
 </resources>

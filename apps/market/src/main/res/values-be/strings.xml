@@ -755,4 +755,8 @@
     <string name="market_checkout_unpaid">Аплата не завершана</string>
     <string name="market_checkout_check_failed">Не ўдалося праверыць плацёж</string>
     <string name="market_checkout_payment_processing">Плацёж апрацоўваецца</string>
+    <string name="market_region_field_no_results">Нічога не знойдзена</string>
+    <string name="market_checkout_shipping_none">Гэта аб\'ява не дастаўляецца ў гэту краіну: %1$s</string>
+    <string name="market_listing_detail_closing">Аўкцыён закрываецца…</string>
+    <string name="market_listing_detail_sale_lapsed">Вы не заплацілі своечасова, таму гэты продаж скасаваны.</string>
 </resources>

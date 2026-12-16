@@ -72,12 +72,12 @@ class RoutesTest {
     }
 
     @Test
-    fun `a share reaches the choice of chat with its words, address and images unchanged`() {
+    fun `a share reaches the choice of chat with its words, address and token unchanged`() {
         val (route, arguments) = open(ChatApp.share(AWKWARD, "https://here.example/e?a=1&b=2", "t1"))
         assertEquals(ChatApp.SHARE, route)
         assertEquals(AWKWARD, arguments.getString("text"))
         assertEquals("https://here.example/e?a=1&b=2", arguments.getString("url"))
-        assertEquals("t1", arguments.getString("images"))
+        assertEquals("t1", arguments.getString("share"))
     }
 
     @Test
@@ -88,7 +88,7 @@ class RoutesTest {
         assertEquals(ChatApp.CHAT, entry.destination.route)
         assertEquals(AWKWARD, entry.arguments?.getString("chatId"))
         assertEquals("Books\nhttps://here.example/forums/fp1", entry.arguments?.getString("message"))
-        assertEquals("t1", entry.arguments?.getString("images"))
+        assertEquals("t1", entry.arguments?.getString("share"))
         assertFalse("Back does not return to the choice", navigation.holds(ChatApp.SHARE))
         // A chat opened otherwise has nothing in its message box.
         open(ChatApp.chat("c2")).let { (_, arguments) -> assertEquals("", arguments.getString("message")) }
@@ -99,7 +99,7 @@ class RoutesTest {
         val (route, arguments) = open(ChatApp.newChat(AWKWARD, "t1"))
         assertEquals(ChatApp.NEW_CHAT, route)
         assertEquals(AWKWARD, arguments.getString("message"))
-        assertEquals("t1", arguments.getString("images"))
+        assertEquals("t1", arguments.getString("share"))
         assertEquals("", arguments.getString("friend"))
     }
 

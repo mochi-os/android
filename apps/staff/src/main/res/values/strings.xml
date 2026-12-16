@@ -285,8 +285,18 @@
     <string name="staff_listing_condition_new">New</string>
     <string name="staff_listing_condition_refurbished">Refurbished</string>
     <string name="staff_listing_condition_used">Used</string>
+    <string name="staff_listing_created">Created</string>
     <string name="staff_listing_description">Description</string>
+    <string name="staff_listing_factor_ai_unavailable">AI scoring unavailable</string>
+    <string name="staff_listing_factor_no_factors">Low score with no supporting factors</string>
+    <string name="staff_listing_factor_parse_error">AI response unreadable</string>
     <string name="staff_listing_factors">Risk factors</string>
+    <string name="staff_listing_pricing">Pricing</string>
+    <string name="staff_listing_pricing_auction">Auction</string>
+    <string name="staff_listing_pricing_fixed">Fixed price</string>
+    <string name="staff_listing_pricing_pwyw">Pay what you want</string>
+    <string name="staff_listing_pricing_subscription">Subscription</string>
+    <string name="staff_listing_type">Type</string>
     <string name="staff_listing_untitled">Untitled listing</string>
     <string name="staff_listings_action_approve_title">Approve listing</string>
     <string name="staff_listings_action_reject_title">Reject listing</string>
@@ -461,6 +471,7 @@
     <string name="staff_audit_action_order_refund_failed">Refund failed</string>
     <string name="staff_audit_action_payment_refunded">Payment refunded</string>
     <string name="staff_audit_action_payment_refund_failed">Payment refund failed</string>
+    <string name="staff_audit_action_payment_refund_partial">Payment partly refunded</string>
     <string name="staff_audit_reason_unreachable">Stripe account unreachable</string>
     <string name="staff_audit_reason_listing_removed">Listing removed</string>
     <string name="staff_audit_reason_timeout">Review period ended</string>

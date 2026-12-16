@@ -58,6 +58,7 @@ import org.mochios.calendars.ui.editor.defaultStart
 import org.mochios.calendars.ui.editor.draft
 import org.mochios.calendars.ui.editor.drafted
 import org.mochios.calendars.ui.editor.dropped
+import org.mochios.calendars.ui.editor.governing
 import org.mochios.calendars.ui.editor.instant
 import org.mochios.calendars.ui.editor.landings
 import org.mochios.calendars.ui.editor.matches
@@ -577,8 +578,10 @@ class CalendarViewModel @Inject constructor(
      * The list view's pages: how far the shown calendars reach, and each page
      * held, all asked for at once rather than one after another, so a new
      * day waits on one round trip. A page is a quarter, so even the whole cap's worth is read a
-     * page at a time — the server lists at most a year in one call. [read]
-     * is the listing this is, as [periods] takes it.
+     * page at a time — the server lists at most a year in one call. The list
+     * has no shorter range for the reader to choose, so a page the server cut
+     * is asked for again in parts ([CalendarsRepository.wholeEvents]), as the
+     * web's list does. [read] is the listing this is, as [periods] takes it.
      */
     private suspend fun pages(
         state: CalendarUiState,
@@ -594,7 +597,7 @@ class CalendarViewModel @Inject constructor(
         val requests = (first..last).map { index ->
             async {
                 val span = page(state.anchor, index, zone)
-                repository.listEvents(span.start, span.finish, shown, zone.id)
+                repository.wholeEvents(span.start, span.finish, shown, zone.id)
             }
         }
         val answers = requests.awaitAll()
@@ -663,7 +666,7 @@ class CalendarViewModel @Inject constructor(
                     val current = _uiState.value
                     val index = if (forward) current.latest + 1 else current.earliest - 1
                     val span = page(current.anchor, index, zone)
-                    val (instances, truncated) = repository.listEvents(span.start, span.finish, shown(), zone.id)
+                    val (instances, truncated) = repository.wholeEvents(span.start, span.finish, shown(), zone.id)
                     // The page lands in the state as it is now, so whatever
                     // changed while it was read stands; pages read again
                     // meanwhile for another day or range leave it no place.
@@ -1478,7 +1481,25 @@ class CalendarViewModel @Inject constructor(
             // zone skips the one its start reads; an override's is its own
             // start's.
             val given = instance.reading.takeIf { !instance.exception }
-            val placed = drafted(master, key, user, given)
+            // One no override names that an override for this and future
+            // occurrences governs was drawn from that override, at the
+            // place the listing gave it ([Instance.governor]): it is dragged
+            // from there, as the editor opens it ([governing]), so "This
+            // event" writes the override's details where it was dropped,
+            // "This and following" goes on from them, and the whole series
+            // moves as far as the drag, not by the override's offset too.
+            val governed = instance.governor?.takeIf { override == null }?.let { governor ->
+                val named = named(event.components, governor, user)
+                event.overrides().firstOrNull { matches(it, named, user) }
+            }?.let { ruling ->
+                val listed = if (instance.allday) {
+                    instance.date?.let { day -> runCatching { LocalDate.parse(day).atStartOfDay(ZoneOffset.UTC).toEpochSecond() }.getOrNull() } ?: key
+                } else {
+                    instance.start
+                }
+                governing(ruling, master, key, listed, user)
+            }
+            val placed = governed ?: drafted(master, key, user, given)
             // An override's own, which knows the occurrence it replaces, whose
             // month move a series' move by months follows ([dropped]), read as
             // its RECURRENCE-ID is written.
@@ -1494,7 +1515,7 @@ class CalendarViewModel @Inject constructor(
             // keeps the series' time of day.
             var chosen = scope
             if (chosen == Scope.FOLLOWING && event.recurring) {
-                val halves = split(event.components, change(placed, opened), key, user, given)
+                val halves = split(event.components, change(placed, opened), key, user, given, governed?.start)
                 if (halves != null) {
                     landed(land, master, halves.second.first(), key, user, given)
                     val (kept, following) = repository.splitEvent(
@@ -1517,6 +1538,7 @@ class CalendarViewModel @Inject constructor(
             val base = when {
                 chosen == Scope.ALL || !event.recurring -> draft(master, user)
                 override != null -> draft(override, user)
+                governed != null -> governed
                 else -> draft(master, user, key)
             }
             val form = change(base, opened).copy(occurrence = if (chosen == Scope.ONE) key else 0)

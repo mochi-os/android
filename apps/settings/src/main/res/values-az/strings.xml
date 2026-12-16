@@ -697,4 +697,12 @@
     <string name="system_status_bluesky_relay">Bluesky relayı</string>
     <string name="domain_handles">İstifadəçi adları</string>
     <string name="domain_handles_open">Hamı üçün aç</string>
+    <string name="system_settings_file_large">Fayl çox böyükdür</string>
+    <string name="account_data_new">Yeni ixrac</string>
+    <string name="sessions_tokens">Tokenlər</string>
+    <string name="sessions_revoke_token_title">Bu token geri çağırılsın?</string>
+    <string name="sessions_revoke_token_message">Ondan istifadə edən heç nə artıq sizin adınızdan hərəkət edə bilməyəcək.</string>
+    <string name="domain_tls_off_title">Avtomatik sertifikatlar söndürülsün?</string>
+    <string name="domain_tls_off_message">\"%1$s\" üçün sertifikat quraşdırılmayıb, ona görə də siz birini quraşdırana qədər HTTPS üzərindən xidmət dayanacaq.</string>
+    <string name="domain_tls_off">Söndür</string>
 </resources>

@@ -21,12 +21,21 @@ private const val TAG = "MochiFcm"
 /**
  * The fields an FCM message carries. A server holding this device's keys
  * ([FcmKeys]) seals them (RFC 8291) into the one field `encrypted`,
- * base64url, so Google relays ciphertext; one that predates the keys sends
- * them as the message's data. [open] answers the plaintext, or null when the
- * device holds no keys. Null for a sealed message that will not open.
+ * base64url, so Google relays ciphertext; a registration an earlier build
+ * made without keys is sent them as the message's data. [held] says whether
+ * the device holds keys, and [open] answers the plaintext, or null when it
+ * holds none. Null for a sealed message that will not open, and for one that
+ * is not sealed on a device that holds keys: every registration such a device
+ * makes gives the server its keys, and the server seals every message to a
+ * registration that holds them, so a message in the clear did not come from
+ * the user's server, and the seal is all that ties one to it.
  */
-internal fun fcmFields(data: Map<String, String>, open: (ByteArray) -> ByteArray?): Map<String, String>? {
-    val sealed = data["encrypted"] ?: return data
+internal fun fcmFields(data: Map<String, String>, held: Boolean, open: (ByteArray) -> ByteArray?): Map<String, String>? {
+    val sealed = data["encrypted"] ?: run {
+        if (!held) return data
+        Log.w(TAG, "FCM message is not sealed, though this device holds keys")
+        return null
+    }
     val plain = try {
         open(Base64.getUrlDecoder().decode(sealed))
     } catch (e: Exception) {
@@ -55,7 +64,8 @@ class MochiFirebaseMessagingService : FirebaseMessagingService() {
         EntryPointAccessors.fromApplication(applicationContext, PushEntryPoint::class.java)
 
     override fun onMessageReceived(message: RemoteMessage) {
-        val fields = fcmFields(message.data, FcmKeys(applicationContext)::open) ?: return
+        val keys = FcmKeys(applicationContext)
+        val fields = fcmFields(message.data, keys.held(), keys::open) ?: return
         deliverPush(applicationContext, fields, null)
     }
 

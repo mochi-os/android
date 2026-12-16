@@ -99,7 +99,6 @@ fun DesignScreen(
     val context = LocalContext.current
     val snackbarHostState = remember { SnackbarHostState() }
     val importedMsg = stringResource(R.string.crm_design_imported)
-    val importFailedMsg = stringResource(R.string.crm_design_import_failed)
     val exportSavedMsg = stringResource(R.string.crm_design_export_saved)
     val exportFailedMsg = stringResource(R.string.crm_export_failed)
 
@@ -137,8 +136,8 @@ fun DesignScreen(
     }
 
     LaunchedEffect(uiState.importFailed) {
-        if (uiState.importFailed) {
-            snackbarHostState.showSnackbar(importFailedMsg)
+        uiState.importFailed?.let { message ->
+            snackbarHostState.showSnackbar(context.getString(message))
             viewModel.clearImportFailed()
         }
     }

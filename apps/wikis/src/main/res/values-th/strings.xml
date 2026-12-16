@@ -323,4 +323,5 @@
     </plurals>
     <string name="wikis_settings_source_deleted">วิกิต้นทางถูกลบแล้ว</string>
     <string name="wikis_editor_changed">หน้านี้ถูกเปลี่ยนแปลงจากที่อื่น</string>
+    <string name="wikis_history_viewing_deleted">กำลังดูประวัติของ %1$s หน้านี้ถูกลบแล้ว</string>
 </resources>

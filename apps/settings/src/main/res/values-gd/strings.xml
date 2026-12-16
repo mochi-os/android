@@ -723,4 +723,12 @@
     <string name="system_status_bluesky_relay">Ath-sheachadan Bluesky</string>
     <string name="domain_handles">Ainmean-cleachdaiche</string>
     <string name="domain_handles_open">Fosgail do na h-uile</string>
+    <string name="system_settings_file_large">Tha am faidhle ro mhòr</string>
+    <string name="account_data_new">Às-phortadh ùr</string>
+    <string name="sessions_tokens">Tòcanan</string>
+    <string name="sessions_revoke_token_title">A bheil thu airson an tòcan seo a chùl-ghairm?</string>
+    <string name="sessions_revoke_token_message">Cha bhi rud sam bith a chleachdas e comasach air obrachadh às do leth tuilleadh.</string>
+    <string name="domain_tls_off_title">A bheil thu airson teisteanasan fèin-obrachail a chur dheth?</string>
+    <string name="domain_tls_off_message">Cha deach teisteanas a stàladh airson \"%1$s\", mar sin sguiridh e de bhith ga fhrithealadh thar HTTPS gus an stàlaich thu fear.</string>
+    <string name="domain_tls_off">Cuir dheth</string>
 </resources>

@@ -68,4 +68,10 @@
     <string name="auth_oauth_suspended">Tu cuenta fue suspendida</string>
     <string name="auth_oauth_failed">Error al iniciar sesión, intentá de nuevo</string>
     <string name="auth_oauth_email_exists_unnamed">Ya existe una cuenta con ese correo. Inicia sesión primero y luego vincula la cuenta que usaste desde la configuración de autenticación.</string>
+    <string name="auth_unsent">No se envió ningún código.</string>
+    <string name="auth_unsent_limit">No se envió ningún código: se pidieron demasiados códigos. Vuelve a intentarlo más tarde.</string>
+    <string name="auth_unsent_delivery">No se envió ningún código: no se pudo enviar el correo electrónico. Vuelve a intentarlo más tarde.</string>
+    <string name="auth_unsent_disabled">No se envió ningún código: este servidor no envía códigos de inicio de sesión por correo electrónico.</string>
+    <string name="auth_unsent_signup">No se envió ningún código: este servidor no acepta cuentas nuevas.</string>
+    <string name="auth_unsent_address">No se envió ningún código: la dirección de correo electrónico no es válida.</string>
 </resources>

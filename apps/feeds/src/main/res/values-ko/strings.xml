@@ -367,4 +367,7 @@
     <plurals name="feeds_import_sources_more">
         <item quantity="other">지금까지 소스 %s개를 추가했어요. 나머지도 곧 추가돼요</item>
     </plurals>
+    <string name="feeds_post_publishing">다른 계정으로 보내는 중</string>
+    <string name="feeds_post_publish_failed">게시물의 일부 사본을 보내지 못했습니다</string>
+    <string name="feeds_comment_not_sent">전송되지 않음</string>
 </resources>

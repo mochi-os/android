@@ -741,4 +741,8 @@
     <string name="market_checkout_unpaid">Ordainketa ez da osatu</string>
     <string name="market_checkout_check_failed">Ezin izan da ordainketa egiaztatu</string>
     <string name="market_checkout_payment_processing">Ordainketa prozesatzen</string>
+    <string name="market_region_field_no_results">Ez da emaitzarik aurkitu</string>
+    <string name="market_checkout_shipping_none">Zerrendapen hau ez da herrialde honetara bidaltzen: %1$s</string>
+    <string name="market_listing_detail_closing">Enkantea ixten ari da…</string>
+    <string name="market_listing_detail_sale_lapsed">Ez duzu garaiz ordaindu, beraz salmenta hau iraungi egin da.</string>
 </resources>

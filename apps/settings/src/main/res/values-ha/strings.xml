@@ -697,4 +697,12 @@
     <string name="system_status_bluesky_relay">Mai watsawa na Bluesky</string>
     <string name="domain_handles">Sunayen mai amfani</string>
     <string name="domain_handles_open">Buɗe wa kowa</string>
+    <string name="system_settings_file_large">Fayil ya yi yawa</string>
+    <string name="account_data_new">Sabuwar fitarwa</string>
+    <string name="sessions_tokens">Tokens</string>
+    <string name="sessions_revoke_token_title">A janye wannan token?</string>
+    <string name="sessions_revoke_token_message">Babu abin da ke amfani da shi da zai iya yin aiki a madadinka kuma.</string>
+    <string name="domain_tls_off_title">A kashe takardun shaida ta atomatik?</string>
+    <string name="domain_tls_off_message">Ba a shigar da takardar shaida ba don \"%1$s\", saboda haka zai daina hidima ta HTTPS har sai ka shigar da ɗaya.</string>
+    <string name="domain_tls_off">Kashe</string>
 </resources>

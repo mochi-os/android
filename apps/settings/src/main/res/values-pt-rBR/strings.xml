@@ -295,4 +295,7 @@
     <string name="networks_restoring">Ainda não foi movida para cá</string>
     <string name="networks_move_here">Mover para cá</string>
     <string name="domain_handles_open">Abrir para todos</string>
+    <string name="system_settings_file_large">Arquivo muito grande</string>
+    <string name="sessions_revoke_token_message">Nada que o use poderá agir em seu nome novamente.</string>
+    <string name="domain_tls_off_message">Nenhum certificado foi instalado para \"%1$s\", portanto ele deixará de ser servido por HTTPS até que você instale um.</string>
 </resources>

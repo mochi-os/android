@@ -338,4 +338,7 @@
     <string name="projects_create_attachments_failed">No s\'ha pogut adjuntar: %1$s</string>
     <string name="projects_activity_unknown">Desconegut</string>
     <string name="projects_create_allow_search">Permet que qualsevol cerqui el projecte</string>
+    <string name="projects_create_attachment_unreadable">No s\'ha pogut llegir el fitxer</string>
+    <string name="projects_request_merge_failed">No s\'han pogut fusionar les branques.</string>
+    <string name="projects_request_merge_unrecorded">Les branques s\'han fusionat, però encara no s\'ha pogut marcar la sol·licitud de fusió com a fusionada.</string>
 </resources>

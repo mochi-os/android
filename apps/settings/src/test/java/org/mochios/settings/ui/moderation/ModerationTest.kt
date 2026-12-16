@@ -195,6 +195,25 @@ class ModerationTest {
     }
 
     @Test
+    fun `a blocked person is shown by their name with their address beneath, or their address alone`() {
+        val rows = blockRows(
+            SystemBlocks(
+                domains = listOf(BlockedDomain("m.example", 1)),
+                people = listOf(
+                    BlockedPerson("https://a.example/users/zed", name = "Zed", address = "@zed@a.example", created = 2),
+                    BlockedPerson("https://b.example/users/amy", address = "@amy@b.example", created = 3),
+                    BlockedPerson("xmpp:troll@chat.example", created = 4),
+                ),
+            ),
+        )
+        // Sorted by what is shown, not by the id the server keeps.
+        assertEquals(listOf("@amy@b.example", "m.example", "troll@chat.example", "Zed"), rows.map { it.label })
+        assertEquals(listOf("", "", "", "@zed@a.example"), rows.map { it.address })
+        // Unblocking still names the person as the server keeps them.
+        assertEquals("https://a.example/users/zed", rows.last().key)
+    }
+
+    @Test
     fun `servers are listed by name`() {
         val hosts = hostsOrdered(SystemHosts(fediverse = listOf(FediverseHost("z.example"), FediverseHost("a.example")), xmpp = XmppHealth(links = listOf(XmppLink("b.example", "x.example"), XmppLink("b.example", "a.example")))))
         assertEquals(listOf("a.example", "z.example"), hosts.fediverse.map { it.host })

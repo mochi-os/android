@@ -152,11 +152,11 @@ class PublishingViewModel @Inject constructor(
         _moving.update { it + (account.id to on) }
         change(account.id, R.string.feeds_publish_failed) {
             try {
-                // The list as it stands when this runs: a toggle queued behind
-                // another starts from what that one saved.
+                // Only this account is sent, so a change made meanwhile in
+                // another page or on another device is not undone; the list
+                // shown is the one the server answers with.
                 val state = _publish.value ?: return@change
-                val next = if (on) (state.publish + account.id).distinct() else state.publish - account.id
-                val saved = repository.setPublish(feedId, next)
+                val saved = repository.setPublish(feedId, account.id, on)
                 _publish.value = (_publish.value ?: state).copy(publish = saved.publish)
                 val count = saved.kept[account.id] ?: 0
                 if (!on && count > 0) _kept.value = KeptCopies(account, count)

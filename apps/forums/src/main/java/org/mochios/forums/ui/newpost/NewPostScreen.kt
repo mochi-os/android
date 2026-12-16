@@ -103,6 +103,7 @@ fun NewPostScreen(
     val title by viewModel.title.collectAsState()
     val body by viewModel.body.collectAsState()
     val link by viewModel.link.collectAsState()
+    val canSubmit by viewModel.canSubmit.collectAsState()
     val sensitive by viewModel.sensitive.collectAsState()
     val language by viewModel.language.collectAsState()
     val destination by viewModel.destination.collectAsState()
@@ -185,8 +186,9 @@ fun NewPostScreen(
                     }
                     MochiButton(
                         onClick = { viewModel.submit() },
-                        enabled = title.isNotBlank() && body.isNotBlank() && !uiState.isPosting && linkError(link) == null &&
-                            (!isEditing || uiState.original is Original.Loaded),
+                        // The view model's rule, the one submit keeps: a title,
+                        // and words, a link or a file under it.
+                        enabled = canSubmit,
                         modifier = Modifier.fillMaxWidth(),
                     ) {
                         if (uiState.isPosting) {

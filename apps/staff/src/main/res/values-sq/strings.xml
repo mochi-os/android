@@ -467,6 +467,7 @@
     <string name="staff_audit_action_order_refund_failed">Rimbursimi dështoi</string>
     <string name="staff_audit_action_payment_refunded">Pagesa u rimbursua</string>
     <string name="staff_audit_action_payment_refund_failed">Rimbursimi i pagesës dështoi</string>
+    <string name="staff_audit_action_payment_refund_partial">Pagesa u rimbursua pjesërisht</string>
     <string name="staff_audit_reason_payment_unavailable">Pagesa nuk është e disponueshme</string>
     <string name="staff_audit_reason_duplicate">Llogaria Stripe është e lidhur me një llogari tjetër</string>
     <string name="staff_audit_via_staff">Rimbursuar nga stafi</string>
@@ -492,4 +493,14 @@
         <item quantity="one">U rimbursuan %1$s; %2$s pagesë nuk mund të rimbursohej</item>
         <item quantity="other">U rimbursuan %1$s; %2$s pagesa nuk mund të rimbursoheshin</item>
     </plurals>
+    <string name="staff_listing_created">U krijua</string>
+    <string name="staff_listing_pricing">Çmimet</string>
+    <string name="staff_listing_pricing_auction">Ankand</string>
+    <string name="staff_listing_pricing_fixed">Çmim fiks</string>
+    <string name="staff_listing_pricing_pwyw">Paguani sa dëshironi</string>
+    <string name="staff_listing_pricing_subscription">Abonimi</string>
+    <string name="staff_listing_type">Lloji</string>
+    <string name="staff_listing_factor_ai_unavailable">Vlerësimi me AI nuk disponohet</string>
+    <string name="staff_listing_factor_no_factors">Rezultat i ulët pa faktorë mbështetës</string>
+    <string name="staff_listing_factor_parse_error">Përgjigjja e AI-së është e palexueshme</string>
 </resources>

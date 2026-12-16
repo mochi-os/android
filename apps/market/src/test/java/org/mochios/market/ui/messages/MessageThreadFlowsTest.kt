@@ -46,6 +46,9 @@ class MessageThreadFlowsTest {
     /** How long a send takes to answer. */
     @Volatile private var sendDelay = 0L
 
+    /** Whether a send is refused. */
+    @Volatile private var refuse = false
+
     @Volatile private var threadPhoto = "null"
 
     @Before
@@ -61,6 +64,10 @@ class MessageThreadFlowsTest {
             MockResponse().setBody(body).setBodyDelay(readDelay, TimeUnit.MILLISECONDS)
         }
         server.on("-/messages/send") {
+            if (refuse) {
+                return@on MockResponse().setResponseCode(400).setBody("""{"error": "Not sent"}""")
+                    .setBodyDelay(sendDelay, TimeUnit.MILLISECONDS)
+            }
             val saved = """{"id": "m2", "thread": "t1", "body": "Still for sale?"}"""
             messages.add(saved)
             MockResponse().setBody("""{"data": $saved}""").setBodyDelay(sendDelay, TimeUnit.MILLISECONDS)
@@ -130,6 +137,39 @@ class MessageThreadFlowsTest {
         settle(2_500)
         val ids = model.state.value.messages.map { it.id }
         assertTrue("the sent message stays: $ids", "m2" in ids)
+    }
+
+    @Test
+    fun `words typed while a message is sent survive its answer`() {
+        val model = model("listingId" to "l1", "threadId" to "t1")
+        loaded(model)
+        sendDelay = 800
+        model.updateDraft("Still for sale?")
+        model.sendMessage()
+        assertEquals("the message leaves the composer as it is sent", "", model.state.value.draft)
+        until("the send to arrive") { server.of("-/messages/send").isNotEmpty() }
+        model.updateDraft("And the price?")
+        until("the answer") { !model.state.value.isSending }
+        assertEquals("THE POINT (#360): the next message is kept", "And the price?", model.state.value.draft)
+        assertTrue("m2" in model.state.value.messages.map { it.id })
+    }
+
+    @Test
+    fun `a send that fails puts its text back, ahead of anything typed since`() {
+        val model = model("listingId" to "l1", "threadId" to "t1")
+        loaded(model)
+        refuse = true
+        model.updateDraft("Still for sale?")
+        model.sendMessage()
+        until("the refusal") { server.of("-/messages/send").size == 1 && !model.state.value.isSending }
+        assertEquals("Still for sale?", model.state.value.draft)
+
+        sendDelay = 800
+        model.sendMessage()
+        until("the second send to arrive") { server.of("-/messages/send").size == 2 }
+        model.updateDraft("Hello?")
+        until("the refusal") { !model.state.value.isSending }
+        assertEquals("neither text is lost", "Still for sale?\nHello?", model.state.value.draft)
     }
 
     @Test

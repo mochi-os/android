@@ -742,4 +742,8 @@
     <string name="market_checkout_unpaid">ಪಾವತಿ ಪೂರ್ಣಗೊಂಡಿಲ್ಲ</string>
     <string name="market_checkout_check_failed">ಪಾವತಿಯನ್ನು ಪರಿಶೀಲಿಸಲು ವಿಫಲವಾಗಿದೆ</string>
     <string name="market_checkout_payment_processing">ಪಾವತಿ ಪ್ರಕ್ರಿಯೆಯಲ್ಲಿದೆ</string>
+    <string name="market_region_field_no_results">ಯಾವುದೇ ಫಲಿತಾಂಶ ಕಂಡುಬಂದಿಲ್ಲ</string>
+    <string name="market_checkout_shipping_none">ಈ ಲಿಸ್ಟಿಂಗ್ ಈ ದೇಶಕ್ಕೆ ರವಾನೆಯಾಗುವುದಿಲ್ಲ: %1$s</string>
+    <string name="market_listing_detail_closing">ಹರಾಜು ಮುಚ್ಚುತ್ತಿದೆ…</string>
+    <string name="market_listing_detail_sale_lapsed">ನೀವು ಸಮಯಕ್ಕೆ ಸರಿಯಾಗಿ ಪಾವತಿಸಲಿಲ್ಲ, ಆದ್ದರಿಂದ ಈ ಮಾರಾಟ ರದ್ದಾಗಿದೆ.</string>
 </resources>

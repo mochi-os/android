@@ -24,6 +24,8 @@ import org.mochios.android.files.FileStore
 import org.mochios.android.i18n.AppContext
 import org.mochios.market.R
 import org.mochios.market.api.MarketApi
+import org.mochios.market.model.Subscription
+import org.mochios.market.model.SubscriptionStatus
 import org.mochios.market.repository.MarketRepository
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
@@ -61,7 +63,12 @@ class PastDueAndWithdrawTest {
                 sent += path to URLDecoder.decode(request.body.readUtf8(), "UTF-8")
                 return when (path) {
                     "-/subscriptions/mine" -> ok(
-                        """{"subscriptions": [{"id": "s1", "listing": "l1", "status": "past_due", "amount": 500, "currency": "gbp"}], "total": 1}""",
+                        """{"subscriptions": [{"id": "s1", "listing": "l1", "status": "past_due", "amount": 500, "currency": "gbp",
+                            "title": "Coffee club", "listing_type": "physical", "seller_fingerprint": "abc234xyz"}], "total": 1}""",
+                    )
+                    // An older Comptroller answers an action with the bare row.
+                    "-/subscriptions/cancel" -> ok(
+                        """{"id": "s1", "listing": "l1", "status": "cancelled", "amount": 500, "currency": "gbp", "cancelled": 1700000000}""",
                     )
                     "-/subscriptions/portal" -> ok(
                         """{"url": "https://billing.stripe.com/p/session/x", "redirect": "/market/-/redirect?id=r1"}""",
@@ -119,6 +126,49 @@ class PastDueAndWithdrawTest {
         val portal = sent.first { (path, _) -> path == "-/subscriptions/portal" }.second
         assertTrue(portal, "id=s1" in portal)
         assertTrue(portal, "return=mochi://market/checkout/success?kind=subscription" in portal)
+    }
+
+    @Test
+    fun `a past-due subscription scheduled to end is offered Cancel, not the portal or Reactivate`() {
+        val due = Subscription(id = "s1", status = SubscriptionStatus.PAST_DUE)
+        assertEquals(listOf(SubscriptionAction.UPDATE_PAYMENT, SubscriptionAction.CANCEL), subscriptionActions(due))
+        val scheduled = due.copy(cancelled = 1700000000, listingStatus = "removed")
+        assertEquals(
+            "THE POINT (#347 #348): the portal refuses it, reactivation too; a cancel is taken and stops Stripe's retries",
+            listOf(SubscriptionAction.CANCEL),
+            subscriptionActions(scheduled),
+        )
+        assertEquals(
+            "from a Comptroller that sends no listing status, the same",
+            listOf(SubscriptionAction.CANCEL),
+            subscriptionActions(scheduled.copy(listingStatus = null)),
+        )
+    }
+
+    @Test
+    fun `a running subscription scheduled to end is reactivated only while its listing is for sale`() {
+        val ending = Subscription(id = "s1", status = SubscriptionStatus.ACTIVE, cancelled = 1700000000)
+        assertEquals(listOf(SubscriptionAction.REACTIVATE), subscriptionActions(ending.copy(listingStatus = "active")))
+        assertEquals("an older Comptroller: offered", listOf(SubscriptionAction.REACTIVATE), subscriptionActions(ending))
+        assertEquals("THE POINT (#348): its listing removed, nothing", emptyList<SubscriptionAction>(),
+            subscriptionActions(ending.copy(listingStatus = "removed")))
+        assertEquals(
+            listOf(SubscriptionAction.PAUSE, SubscriptionAction.CANCEL),
+            subscriptionActions(Subscription(id = "s1", status = SubscriptionStatus.ACTIVE)),
+        )
+    }
+
+    @Test
+    fun `a cancelled subscription keeps its title and seller from the list`() {
+        val model = MySubscriptionsViewModel(SavedStateHandle(), repository())
+        until { !model.uiState.value.isLoading }
+        model.cancel("s1")
+        until { model.uiState.value.subscriptions.single().status == SubscriptionStatus.CANCELLED }
+        val row = model.uiState.value.subscriptions.single()
+        assertEquals("THE POINT (#353): the bare answer does not untitle the row", "Coffee club", row.title)
+        assertEquals("physical", row.listingType)
+        assertEquals("abc234xyz", row.sellerFingerprint)
+        assertEquals(1700000000L, row.cancelled)
     }
 
     @Test

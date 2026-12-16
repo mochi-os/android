@@ -466,6 +466,7 @@
     <string name="staff_audit_action_order_refund_failed">ငွေပြန်အမ်းခြင်း မအောင်မြင်ပါ</string>
     <string name="staff_audit_action_payment_refunded">ငွေပေးချေမှုကို ပြန်အမ်းပြီး</string>
     <string name="staff_audit_action_payment_refund_failed">ငွေပေးချေမှု ပြန်အမ်းခြင်း မအောင်မြင်ပါ</string>
+    <string name="staff_audit_action_payment_refund_partial">ငွေပေးချေမှုကို တစ်စိတ်တစ်ပိုင်း ပြန်အမ်းပြီး</string>
     <string name="staff_audit_reason_payment_unavailable">ငွေပေးချေ၍ မရပါ</string>
     <string name="staff_audit_reason_duplicate">Stripe အကောင့်ကို အခြားအကောင့်နှင့် ချိတ်ဆက်ထားသည်</string>
     <string name="staff_audit_via_staff">ဝန်ထမ်းမှ ပြန်အမ်းပြီး</string>
@@ -490,4 +491,14 @@
     <plurals name="staff_payments_toast_unrefunded">
         <item quantity="other">%1$s ပြန်အမ်းပြီးပါပြီ; ငွေတောင်းခံမှု %2$s ခုကို ပြန်အမ်း၍ မရပါ</item>
     </plurals>
+    <string name="staff_listing_created">ဖန်တီးပြီး</string>
+    <string name="staff_listing_pricing">စျေးနှုန်း</string>
+    <string name="staff_listing_pricing_auction">လေလံ</string>
+    <string name="staff_listing_pricing_fixed">ပုံသေစျေးနှုန်း</string>
+    <string name="staff_listing_pricing_pwyw">သင်ပေးချင်သည်ကိုပေး</string>
+    <string name="staff_listing_pricing_subscription">စာရင်းသွင်းမှု</string>
+    <string name="staff_listing_type">အမျိုးအစား</string>
+    <string name="staff_listing_factor_ai_unavailable">AI အမှတ်ပေးခြင်း မရရှိနိုင်ပါ</string>
+    <string name="staff_listing_factor_no_factors">ထောက်ခံသည့်အချက်မရှိသော ရမှတ်နိမ့်</string>
+    <string name="staff_listing_factor_parse_error">AI တုံ့ပြန်ချက်ကို ဖတ်၍မရပါ</string>
 </resources>

@@ -697,4 +697,12 @@
     <string name="system_status_bluesky_relay">Αναμεταδότης Bluesky</string>
     <string name="domain_handles">Ονόματα χρήστη</string>
     <string name="domain_handles_open">Άνοιγμα σε όλους</string>
+    <string name="system_settings_file_large">Το αρχείο είναι πολύ μεγάλο</string>
+    <string name="account_data_new">Νέα εξαγωγή</string>
+    <string name="sessions_tokens">Διακριτικά</string>
+    <string name="sessions_revoke_token_title">Ανάκληση αυτού του διακριτικού;</string>
+    <string name="sessions_revoke_token_message">Τίποτα που το χρησιμοποιεί δεν θα μπορεί πλέον να ενεργεί εκ μέρους σας.</string>
+    <string name="domain_tls_off_title">Απενεργοποίηση αυτόματων πιστοποιητικών;</string>
+    <string name="domain_tls_off_message">Δεν έχει εγκατασταθεί πιστοποιητικό για το \"%1$s\", επομένως θα σταματήσει να εξυπηρετείται μέσω HTTPS μέχρι να εγκαταστήσετε ένα.</string>
+    <string name="domain_tls_off">Απενεργοποίηση</string>
 </resources>

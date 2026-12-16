@@ -742,4 +742,8 @@
     <string name="market_checkout_unpaid">Töleg tamamlanmady</string>
     <string name="market_checkout_check_failed">Tölegi barlap bolmady</string>
     <string name="market_checkout_payment_processing">Töleg işlenýär</string>
+    <string name="market_region_field_no_results">Netije tapylmady</string>
+    <string name="market_checkout_shipping_none">Bu sanaw bu ýurda iberilmeýär: %1$s</string>
+    <string name="market_listing_detail_closing">Auksion ýapylýar…</string>
+    <string name="market_listing_detail_sale_lapsed">Siz wagtynda tölemediňiz, şonuň üçin bu satuw ýatyryldy.</string>
 </resources>

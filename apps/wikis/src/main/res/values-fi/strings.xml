@@ -326,4 +326,5 @@
     </plurals>
     <string name="wikis_settings_source_deleted">Lähdewiki on poistettu.</string>
     <string name="wikis_editor_changed">Tätä sivua muutettiin muualla.</string>
+    <string name="wikis_history_viewing_deleted">Tarkastellaan kohteen %1$s historiaa, sivu on poistettu</string>
 </resources>

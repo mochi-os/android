@@ -468,6 +468,7 @@
     <string name="staff_audit_action_order_refund_failed">Rambursarea a eșuat</string>
     <string name="staff_audit_action_payment_refunded">Plată rambursată</string>
     <string name="staff_audit_action_payment_refund_failed">Rambursarea plății a eșuat</string>
+    <string name="staff_audit_action_payment_refund_partial">Plată rambursată parțial</string>
     <string name="staff_audit_reason_payment_unavailable">Plata nu este disponibilă</string>
     <string name="staff_audit_reason_duplicate">Contul Stripe este asociat altui cont</string>
     <string name="staff_audit_via_staff">Rambursat de personal</string>
@@ -494,4 +495,14 @@
         <item quantity="few">S-au rambursat %1$s; %2$s plăți nu au putut fi rambursate</item>
         <item quantity="other">S-au rambursat %1$s; %2$s de plăți nu au putut fi rambursate</item>
     </plurals>
+    <string name="staff_listing_created">Creat</string>
+    <string name="staff_listing_pricing">Prețuri</string>
+    <string name="staff_listing_pricing_auction">Licitație</string>
+    <string name="staff_listing_pricing_fixed">Preț fix</string>
+    <string name="staff_listing_pricing_pwyw">Plătește cât vrei</string>
+    <string name="staff_listing_pricing_subscription">Abonament</string>
+    <string name="staff_listing_type">Tip</string>
+    <string name="staff_listing_factor_ai_unavailable">Evaluarea AI nu este disponibilă</string>
+    <string name="staff_listing_factor_no_factors">Scor scăzut fără factori justificativi</string>
+    <string name="staff_listing_factor_parse_error">Răspunsul AI nu poate fi citit</string>
 </resources>

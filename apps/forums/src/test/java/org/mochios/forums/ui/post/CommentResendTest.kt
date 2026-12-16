@@ -185,17 +185,50 @@ class CommentResendTest {
         assertNotEquals("THE POINT: the second is a comment of its own", first, second)
     }
 
+    // Listed in the thread, the first was made though its answer was lost: the
+    // send is settled as made, the composer told it was sent, and nothing goes again.
     @Test
-    fun `a comment sent again once the first shows goes under a new id`() {
+    fun `a failed send the thread comes to list is settled as made, not sent again`() {
         val model = opened()
         failures.set(1)
-        send(model)
+        var cleared = 0
+        model.submitComment("Hello") { cleared += 1 }
+        until { ids.size == 1 && !model.uiState.value.isSending }
+        settle()
+        assertEquals("the failed send keeps its draft", 0, cleared)
         val first = ids.single()
         shown = first
         model.refresh()
         until { model.uiState.value.comments.any { it.id == first } }
         settle()
+        assertEquals("THE POINT: the composer is told the comment was sent", 1, cleared)
+
+        // The same words written afresh are a comment of their own.
         send(model)
-        assertNotEquals("THE POINT: the second is a comment of its own", first, ids.last())
+        assertNotEquals("a new comment goes under a new id", first, ids.last())
+    }
+
+    // A thread read again before the retry no longer gives the retry a new id.
+    @Test
+    fun `a failed send re-sent after the thread is read again keeps its id`() {
+        val model = opened()
+        failures.set(1)
+        send(model)
+        val first = ids.single()
+        model.refresh()
+        settle()
+        send(model)
+        assertEquals("THE POINT: the resend carries the first send's id", first, ids.last())
+    }
+
+    @Test
+    fun `a draft cleared after a failed send forgets its id`() {
+        val model = opened()
+        failures.set(1)
+        send(model)
+        val first = ids.single()
+        model.draftCleared()
+        send(model)
+        assertNotEquals("THE POINT: a new id", first, ids.last())
     }
 }

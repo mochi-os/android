@@ -434,4 +434,11 @@
     <string name="auth_oauth_email_exists_unnamed">Уліковы запіс з такім email ужо існуе. Спачатку ўвайдзіце, потым звяжыце ўліковы запіс, які вы выкарыстоўвалі, з налад аўтэнтыфікацыі.</string>
     <string name="auth_oauth_email_unverified_unnamed">Email гэтага ўліковага запісу не пацверджаны</string>
     <string name="auth_oauth_already_linked_unnamed">Гэты ўліковы запіс ужо прывязаны да іншага карыстальніка</string>
+    <string name="auth_unsent">Код не адпраўлены.</string>
+    <string name="auth_unsent_limit">Код не адпраўлены: запытана занадта шмат кодаў. Паспрабуйце пазней.</string>
+    <string name="auth_unsent_delivery">Код не адпраўлены: не ўдалося адправіць ліст. Паспрабуйце пазней.</string>
+    <string name="auth_unsent_disabled">Код не адпраўлены: гэты сервер не адпраўляе коды для ўваходу па электроннай пошце.</string>
+    <string name="auth_unsent_signup">Код не адпраўлены: гэты сервер не прымае новыя ўліковыя запісы.</string>
+    <string name="auth_unsent_address">Код не адпраўлены: адрас электроннай пошты несапраўдны.</string>
+    <string name="file_too_large">Файл занадта вялікі</string>
 </resources>

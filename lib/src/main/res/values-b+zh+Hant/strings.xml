@@ -430,4 +430,11 @@
     <string name="auth_oauth_email_exists_unnamed">該電子郵件已存在帳號。請先登入，然後從驗證設定中連結您所使用的帳號。</string>
     <string name="auth_oauth_email_unverified_unnamed">該帳號的電子郵件未經驗證</string>
     <string name="auth_oauth_already_linked_unnamed">該帳戶已連結至其他使用者</string>
+    <string name="auth_unsent">未發送驗證碼。</string>
+    <string name="auth_unsent_limit">未發送驗證碼：要求的驗證碼過多。請稍後再試。</string>
+    <string name="auth_unsent_delivery">未發送驗證碼：無法發送電子郵件。請稍後再試。</string>
+    <string name="auth_unsent_disabled">未發送驗證碼：此伺服器不透過電子郵件發送登入驗證碼。</string>
+    <string name="auth_unsent_signup">未發送驗證碼：此伺服器不接受新帳戶。</string>
+    <string name="auth_unsent_address">未發送驗證碼：電子郵件地址無效。</string>
+    <string name="file_too_large">檔案過大</string>
 </resources>

@@ -92,7 +92,7 @@ class NetworksDialogsTest {
         )
         val linked = mutableListOf<Triple<String, Map<String, String>, Boolean>>()
         rule.setContent {
-            LinkDialog(providers = providers, busy = false, onLink = { type, fields, oauth -> linked += Triple(type, fields, oauth) }, onDismiss = {})
+            LinkDialog(providers = providers, busy = false, onLink = { type, fields, oauth, _ -> linked += Triple(type, fields, oauth) }, onDismiss = {})
         }
         rule.onNodeWithText("Server URL").performTextInput("mastodon.social")
         rule.onNodeWithText(text(org.mochios.android.R.string.common_continue)).performClick()
@@ -107,7 +107,7 @@ class NetworksDialogsTest {
         )
         val linked = mutableListOf<String>()
         rule.setContent {
-            LinkDialog(providers = providers, busy = false, onLink = { type, _, _ -> linked += type }, onDismiss = {}, initial = "mastodon")
+            LinkDialog(providers = providers, busy = false, onLink = { type, _, _, _ -> linked += type }, onDismiss = {}, initial = "mastodon")
         }
         rule.onNodeWithText("Mastodon").assertExists()
         rule.onNodeWithText("Server URL").performTextInput("mastodon.social")
@@ -123,7 +123,7 @@ class NetworksDialogsTest {
                 parent = alice,
                 busy = false,
                 check = { name, domain -> Result.success(Availability(available = name == "alice_news", name = name, domain = domain)) },
-                onAdd = { added += it },
+                onAdd = { name, _ -> added += name },
                 onDismiss = {},
             )
         }
@@ -140,7 +140,7 @@ class NetworksDialogsTest {
                 parent = alice,
                 busy = false,
                 check = { _, _ -> Result.failure(MochiError.Unknown("Checks are paused")) },
-                onAdd = {},
+                onAdd = { _, _ -> },
                 onDismiss = {},
             )
         }
@@ -207,7 +207,7 @@ class NetworksDialogsTest {
                     val free = name == "alicia_y"
                     Result.success(Availability(available = free, reason = if (free) "" else "taken", name = name, domain = domain))
                 },
-                onMove = { name, _ -> moved += name },
+                onMove = { name, _, _ -> moved += name },
                 onDismiss = {},
             )
         }
@@ -250,7 +250,7 @@ class NetworksDialogsTest {
                 busy = busy,
                 // Every name of their own is taken, by them.
                 check = { name, domain -> Result.success(Availability(available = false, reason = "taken", name = name, domain = domain)) },
-                onMove = { name, _ -> moved += name },
+                onMove = { name, _, _ -> moved += name },
                 onDismiss = { dismissed++ },
             )
         }
@@ -299,7 +299,7 @@ class NetworksDialogsTest {
                     asked += domain
                     Result.success(Availability(available = true, name = name, domain = domain))
                 },
-                onMove = { name, domain -> moved += name to domain },
+                onMove = { name, domain, _ -> moved += name to domain },
                 onDismiss = {},
             )
         }
@@ -330,7 +330,7 @@ class NetworksDialogsTest {
                 busy = false,
                 // The user may not reserve on the given domain.
                 check = { name, domain -> Result.success(Availability(available = false, reason = "domain", name = name, domain = domain)) },
-                onMove = { name, domain -> moved += name to domain },
+                onMove = { name, domain, _ -> moved += name to domain },
                 onDismiss = {},
             )
         }
@@ -355,7 +355,7 @@ class NetworksDialogsTest {
                 offered = { domain -> listOf(Handle(domain = domain, name = "alice", kind = "handle")) },
                 busy = false,
                 check = { name, domain -> Result.success(Availability(available = false, reason = "taken", name = name, domain = domain)) },
-                onMove = { name, domain -> moved += name to domain },
+                onMove = { name, domain, _ -> moved += name to domain },
                 onDismiss = {},
             )
         }
@@ -410,7 +410,7 @@ class NetworksDialogsTest {
                 field = "Account elsewhere",
                 placeholder = "",
                 busy = false,
-                onSave = { list, done -> saved += list; done() },
+                onSave = { list, done -> saved += list; done(null) },
                 onDismiss = {},
             )
         }
@@ -425,7 +425,7 @@ class NetworksDialogsTest {
         val chosen = mutableListOf<String>()
         val account = NetworkAccount(id = "f1", type = "fediverse", hosted = true, home = "private")
         val feeds = listOf(NetworkFeed(id = "p", name = "Notes", privacy = "public"), NetworkFeed(id = "private", name = "Diary", privacy = "private"))
-        rule.setContent { HomeDialog(account = account, feeds = feeds, busy = false, onSave = { chosen += it }, onDismiss = {}) }
+        rule.setContent { HomeDialog(account = account, feeds = feeds, busy = false, onSave = { choice, _ -> chosen += choice }, onDismiss = {}) }
         // A private home feed is not one of the choices: the field reads None.
         rule.onNodeWithText(text(R.string.networks_home_none)).performClick()
         rule.onNodeWithText("Diary").assertDoesNotExist()
@@ -660,5 +660,164 @@ class NetworksDialogsTest {
         assertEquals(0, replaced.size)
         rule.onNodeWithText(text(R.string.networks_replace)).performClick()
         assertEquals(1, replaced.size)
+    }
+
+    /** A field marked in error. */
+    private val wrong = hasSetTextAction() and SemanticsMatcher.keyIsDefined(SemanticsProperties.Error)
+
+    /** A line under a dialog's form marked in error, saying [words]. */
+    private fun said(words: String) = hasText(words) and SemanticsMatcher.keyIsDefined(SemanticsProperties.Error) and !hasSetTextAction()
+
+    @Test
+    fun `a refused move is said on its address's field, the dialog left open, and cleared once edited`() {
+        var dismissed = 0
+        rule.setContent {
+            MoveDialog(
+                account = NetworkAccount(id = "f1", type = "fediverse", hosted = true, identifier = "@alice@a.example"),
+                busy = false,
+                onMove = { _, refused -> refused("That account does not name this one as an alias") },
+                onDismiss = { dismissed++ },
+            )
+        }
+        rule.onNode(hasSetTextAction()).performTextInput("@alice@b.example")
+        rule.onNodeWithText(text(R.string.networks_move_action)).performClick()
+        // THE POINT: in the dialog that asked, on the field it is about.
+        rule.onNode(wrong).assertExists()
+        rule.onNodeWithText("That account does not name this one as an alias", useUnmergedTree = true).assertExists()
+        assertEquals(0, dismissed)
+        rule.onNode(hasSetTextAction()).performTextInput("x")
+        rule.onNode(wrong).assertDoesNotExist()
+    }
+
+    @Test
+    fun `a refused alias is said on the field it was typed in, a refused removal under the list`() {
+        rule.setContent {
+            ListDialog(
+                title = "Aliases",
+                initial = listOf("@a@b.example"),
+                field = "Account elsewhere",
+                placeholder = "",
+                busy = false,
+                onSave = { list, done -> done(if (list.isEmpty()) "Removals are paused" else "No such account") },
+                onDismiss = {},
+            )
+        }
+        rule.onNode(hasSetTextAction()).performTextInput("@c@d.example")
+        rule.onNodeWithText(common(org.mochios.android.R.string.common_add)).performClick()
+        rule.onNode(wrong).assertExists()
+        rule.onNodeWithText("No such account", useUnmergedTree = true).assertExists()
+        // The entry typed stays, to be corrected.
+        rule.onNode(hasSetTextAction() and hasText("@c@d.example")).assertExists()
+        rule.onNodeWithContentDescription(text(R.string.networks_remove_entry, "@a@b.example")).performClick()
+        rule.onNode(wrong).assertDoesNotExist()
+        rule.onNode(said("Removals are paused")).assertExists()
+        rule.onNodeWithText("@a@b.example").assertExists()
+    }
+
+    @Test
+    fun `a refused name or profile name is said on its field`() {
+        var which by mutableStateOf("name")
+        rule.setContent {
+            if (which == "name") {
+                AddNameDialog(
+                    parent = alice,
+                    busy = false,
+                    check = { name, domain -> Result.success(Availability(available = true, name = name, domain = domain)) },
+                    onAdd = { _, refused -> refused("Names are paused") },
+                    onDismiss = {},
+                )
+            } else {
+                ProfileDialog(
+                    account = NetworkAccount(id = "b1", type = "bluesky", hosted = true, label = "Work"),
+                    busy = false,
+                    onSave = { _, refused -> refused("That name is too long") },
+                    onDismiss = {},
+                )
+            }
+        }
+        rule.onNode(hasSetTextAction()).performTextInput("news")
+        shown(text(R.string.networks_available))
+        rule.onNodeWithText(text(org.mochios.android.R.string.common_add)).performClick()
+        rule.onNode(wrong).assertExists()
+        rule.onNodeWithText("Names are paused", useUnmergedTree = true).assertExists()
+        which = "profile"
+        rule.waitForIdle()
+        rule.onNode(hasSetTextAction()).performTextReplacement("Workplace")
+        rule.onNodeWithText(common(org.mochios.android.R.string.common_save)).performClick()
+        rule.onNode(wrong).assertExists()
+        rule.onNodeWithText("That name is too long", useUnmergedTree = true).assertExists()
+    }
+
+    @Test
+    fun `a refused link, home feed or move here is said under the form, where it may be any field's`() {
+        var which by mutableStateOf("link")
+        val providers = listOf(
+            NetworkProvider(type = "lemmy", link = NetworkLink(flow = "form", fields = listOf(ProviderField(name = "server", label = "Server URL", required = true)))),
+        )
+        rule.setContent {
+            when (which) {
+                "link" -> LinkDialog(providers = providers, busy = false, onLink = { _, _, _, refused -> refused("Wrong password") }, onDismiss = {})
+                "home" -> HomeDialog(
+                    account = NetworkAccount(id = "f1", type = "fediverse", hosted = true),
+                    feeds = emptyList(),
+                    busy = false,
+                    onSave = { _, refused -> refused("The feed is not public") },
+                    onDismiss = {},
+                )
+                else -> HandleDialog(
+                    initial = "alice",
+                    fixed = "a.example",
+                    domains = listOf("a.example"),
+                    offered = { listOf(Handle(domain = "a.example", name = "alice", kind = "handle")) },
+                    busy = false,
+                    check = { name, domain -> Result.success(Availability(available = false, reason = "taken", name = name, domain = domain)) },
+                    onMove = { _, _, refused -> refused("The account now goes onto another domain") },
+                    onDismiss = {},
+                )
+            }
+        }
+        rule.onNodeWithText("Server URL").performTextInput("lemmy.world")
+        rule.onNodeWithText(text(R.string.networks_link_action)).performClick()
+        rule.onNode(said("Wrong password")).assertExists()
+        rule.onNode(wrong).assertDoesNotExist()
+        // Edited, the form is tried afresh.
+        rule.onNodeWithText("Server URL").performTextInput("x")
+        rule.onNode(said("Wrong password")).assertDoesNotExist()
+
+        which = "home"
+        rule.waitForIdle()
+        rule.onNodeWithText(common(org.mochios.android.R.string.common_save)).performClick()
+        rule.onNode(said("The feed is not public")).assertExists()
+
+        which = "handle"
+        rule.waitForIdle()
+        shown(text(R.string.networks_available))
+        button(R.string.networks_move_here, R.string.networks_move_here).performClick()
+        rule.onNode(said("The account now goes onto another domain")).assertExists()
+        rule.onNode(wrong).assertDoesNotExist()
+    }
+
+    @Test
+    fun `a refused key change or password is said in its dialog`() {
+        var keys by mutableStateOf(true)
+        val account = NetworkAccount(id = "b1", type = "bluesky", hosted = true)
+        rule.setContent {
+            if (keys) {
+                KeysDialog(
+                    state = KeysDialogState(account, keys = emptyList(), refusal = "Keys are locked"),
+                    busy = emptySet(),
+                    onReplace = {},
+                    onRecovery = {},
+                    onRetry = {},
+                    onDismiss = {},
+                )
+            } else {
+                PasswordDialog(state = PasswordDialogState(account.copy(home = "n"), refusal = "Not now"), feeds = emptyList(), busy = false, onMake = { _, _ -> }, onDismiss = {})
+            }
+        }
+        rule.onNode(said("Keys are locked")).assertExists()
+        keys = false
+        rule.waitForIdle()
+        rule.onNode(said("Not now")).assertExists()
     }
 }

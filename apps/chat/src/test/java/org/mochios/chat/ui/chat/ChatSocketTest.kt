@@ -77,6 +77,9 @@ class ChatSocketTest {
     /** How many earlier replies m2 has than its bubble shows. */
     @Volatile private var earlier = 0
 
+    /** The members' receipts the newest page carries. */
+    @Volatile private var receipts = """[{"member": "b1", "name": "Bea", "delivered": 100, "displayed": 100}]"""
+
     /** Held, the next answer to a messages read is written and then waits for it. */
     @Volatile private var hold: CountDownLatch? = null
 
@@ -118,7 +121,7 @@ class ChatSocketTest {
                                  "answers": [{"id": "r1", "chat": "c1", "member": "b1", "name": "Bea", "body": "First reply", "created": 150, "thread": "m2"}],
                                  "attachments": [{"id": "f1", "name": "a.png", "size": 3, "type": "image/png"}],
                                  "reactions": {"love": 2}, "reaction": "love"}
-                            ], "more": false, "gaps": [{"member": "b1", "name": "Bea", "created": 150}]}""",
+                            ], "more": false, "gaps": [{"member": "b1", "name": "Bea", "created": 150}], "receipts": $receipts}""",
                         )
                     }
                     path == "/chat/c1/-/read" -> {
@@ -407,6 +410,35 @@ class ChatSocketTest {
         assertEquals(60L, model.message("m1")?.edited)
     }
 
+    /**
+     * A receipt frame is not one the newest page is read again for: the
+     * page's watermarks are folded into those held, so one the frame moved on
+     * while the page was read stays where the frame put it.
+     */
+    @Test
+    fun `a receipt frame that lands while the newest page is read is not undone by it`() {
+        val model = open()
+        assertEquals(100L, model.uiState.value.receipts.single().displayed)
+        val fetched = timeline.get()
+        // The page is written with Bea at 100, and Cy newly a member.
+        receipts = """[{"member": "b1", "name": "Bea", "delivered": 100, "displayed": 100}, {"member": "c1", "name": "Cy", "delivered": 0, "displayed": 0}]"""
+        hold = CountDownLatch(1)
+        val gate = hold!!
+        model.refresh()
+        until { timeline.get() == fetched + 1 }
+        // Bea reads the user's message after that answer was written.
+        send("""{"event": "receipt", "member": "b1", "delivered": 200, "displayed": 200}""")
+        until { model.uiState.value.receipts.find { it.member == "b1" }?.displayed == 200L }
+        gate.countDown()
+        until { model.uiState.value.receipts.any { it.member == "c1" } }
+        settle()
+        assertEquals("the page's members", listOf("b1", "c1"), model.uiState.value.receipts.map { it.member })
+        val bea = model.uiState.value.receipts.first { it.member == "b1" }
+        assertEquals("THE POINT: the frame's watermark is not moved back", 200L, bea.displayed)
+        assertEquals(200L, bea.delivered)
+        assertEquals("Bea", bea.name)
+    }
+
     @Test
     fun `a read of the open thread that a frame lands during is read again, not shown over the frame`() {
         val model = open()
@@ -614,6 +646,31 @@ class ChatSocketTest {
             assertEquals("not for the user's own", before, reads.get())
             send("""{"id": "m7", "created": 600, "member": "b1", "name": "Bea", "body": "Read me"}""")
             until { reads.get() > before }
+        } finally {
+            VisibleEntity.hide(shown)
+        }
+    }
+
+    /**
+     * A message arriving by frame is held unread for a reader up the list,
+     * as one a refresh brings is, until they come down to it.
+     */
+    @Test
+    fun `a message arriving while the reader is up the list is marked read only once they come down`() {
+        val shown = Any()
+        VisibleEntity.show(shown, "chat", "c1", marksRead = true, socketKey = "k1")
+        try {
+            val model = open()
+            val before = reads.get()
+            model.atBottom(false)
+            send("""{"id": "m7", "created": 600, "member": "b1", "name": "Bea", "body": "Up the list"}""")
+            until { model.message("m7") != null }
+            settle()
+            assertEquals("THE POINT: not read up the list", before, reads.get())
+            model.atBottom(true)
+            until { reads.get() > before }
+            settle()
+            assertEquals("read once", before + 1, reads.get())
         } finally {
             VisibleEntity.hide(shown)
         }

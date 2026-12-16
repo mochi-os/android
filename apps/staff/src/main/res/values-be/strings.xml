@@ -471,6 +471,7 @@
     <string name="staff_audit_action_order_refund_failed">Не ўдалося вярнуць сродкі</string>
     <string name="staff_audit_action_payment_refunded">Аплата вернута</string>
     <string name="staff_audit_action_payment_refund_failed">Не ўдалося вярнуць аплату</string>
+    <string name="staff_audit_action_payment_refund_partial">Аплата вернута часткова</string>
     <string name="staff_audit_reason_payment_unavailable">Аплата недаступная</string>
     <string name="staff_audit_reason_duplicate">Уліковы запіс Stripe звязаны з іншым уліковым запісам</string>
     <string name="staff_audit_via_staff">Сродкі вернуты персаналам</string>
@@ -498,4 +499,14 @@
         <item quantity="many">Вернута %1$s; не ўдалося вярнуць %2$s плацяжоў</item>
         <item quantity="other">Вернута %1$s; не ўдалося вярнуць %2$s плацяжу</item>
     </plurals>
+    <string name="staff_listing_created">Створана</string>
+    <string name="staff_listing_pricing">Цэны</string>
+    <string name="staff_listing_pricing_auction">Аўкцыён</string>
+    <string name="staff_listing_pricing_fixed">Фіксаваная цана</string>
+    <string name="staff_listing_pricing_pwyw">Заплаціць колькі хочаце</string>
+    <string name="staff_listing_pricing_subscription">Падпіска</string>
+    <string name="staff_listing_type">Тып</string>
+    <string name="staff_listing_factor_ai_unavailable">Ацэнка AI недаступная</string>
+    <string name="staff_listing_factor_no_factors">Нізкі лік без пацвярджальных фактараў</string>
+    <string name="staff_listing_factor_parse_error">Адказ AI немагчыма прачытаць</string>
 </resources>

@@ -323,4 +323,5 @@
     </plurals>
     <string name="wikis_settings_source_deleted">Jatorrizko wiki-a ezabatu egin da.</string>
     <string name="wikis_editor_changed">Orri hau beste nonbait aldatu da.</string>
+    <string name="wikis_history_viewing_deleted">%1$s-ren historia ikusten, orria ezabatu egin da</string>
 </resources>

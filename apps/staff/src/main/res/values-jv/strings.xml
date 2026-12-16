@@ -466,6 +466,7 @@
     <string name="staff_audit_action_order_refund_failed">Refund gagal</string>
     <string name="staff_audit_action_payment_refunded">Pembayaran wis di-refund</string>
     <string name="staff_audit_action_payment_refund_failed">Refund pembayaran gagal</string>
+    <string name="staff_audit_action_payment_refund_partial">Pembayaran wis di-refund sebagéyan</string>
     <string name="staff_audit_reason_payment_unavailable">Pembayaran ora kasedhiya</string>
     <string name="staff_audit_reason_duplicate">Akun Stripe disambungaké menyang akun liya</string>
     <string name="staff_audit_via_staff">Di-refund déning staf</string>
@@ -490,4 +491,14 @@
     <plurals name="staff_payments_toast_unrefunded">
         <item quantity="other">%1$s wis dibalèkaké; %2$s tagihan ora bisa dibalèkaké</item>
     </plurals>
+    <string name="staff_listing_created">Digawé</string>
+    <string name="staff_listing_pricing">Rega</string>
+    <string name="staff_listing_pricing_auction">Lélang</string>
+    <string name="staff_listing_pricing_fixed">Rega tetep</string>
+    <string name="staff_listing_pricing_pwyw">Mbayar sapira sing kokarepaké</string>
+    <string name="staff_listing_pricing_subscription">Langganan</string>
+    <string name="staff_listing_type">Jenis</string>
+    <string name="staff_listing_factor_ai_unavailable">Skor AI ora kasedhiya</string>
+    <string name="staff_listing_factor_no_factors">Skor endhek tanpa faktor pendhukung</string>
+    <string name="staff_listing_factor_parse_error">Wangsulan AI ora bisa diwaca</string>
 </resources>

@@ -742,4 +742,8 @@
     <string name="market_checkout_unpaid">கட்டணம் முடிக்கப்படவில்லை</string>
     <string name="market_checkout_check_failed">கட்டணத்தைச் சரிபார்க்க முடியவில்லை</string>
     <string name="market_checkout_payment_processing">கட்டணம் செயலாக்கப்படுகிறது</string>
+    <string name="market_region_field_no_results">முடிவுகள் எதுவும் இல்லை</string>
+    <string name="market_checkout_shipping_none">இந்தப் பட்டியல் இந்த நாட்டிற்கு அனுப்பப்படாது: %1$s</string>
+    <string name="market_listing_detail_closing">ஏலம் முடிவடைகிறது…</string>
+    <string name="market_listing_detail_sale_lapsed">நீங்கள் உரிய நேரத்தில் பணம் செலுத்தவில்லை, எனவே இந்த விற்பனை காலாவதியானது.</string>
 </resources>

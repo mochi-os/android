@@ -723,4 +723,12 @@
     <string name="system_status_bluesky_relay">Relej Bluesky</string>
     <string name="domain_handles">Vzdevki</string>
     <string name="domain_handles_open">Odpri za vse</string>
+    <string name="system_settings_file_large">Datoteka je prevelika</string>
+    <string name="account_data_new">Nov izvoz</string>
+    <string name="sessions_tokens">Žetoni</string>
+    <string name="sessions_revoke_token_title">Želite odvzeti ta žeton?</string>
+    <string name="sessions_revoke_token_message">Nič, kar ga uporablja, ne bo več moglo delovati v vašem imenu.</string>
+    <string name="domain_tls_off_title">Želite izklopiti samodejna potrdila?</string>
+    <string name="domain_tls_off_message">Za \"%1$s\" ni nameščenega nobenega potrdila, zato ne bo več na voljo prek HTTPS, dokler ga ne namestite.</string>
+    <string name="domain_tls_off">Izklopi</string>
 </resources>

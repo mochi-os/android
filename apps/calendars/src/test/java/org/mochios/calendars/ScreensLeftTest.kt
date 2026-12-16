@@ -181,10 +181,10 @@ class ScreensLeftTest {
         })
         val model = CalendarViewModel(context, repository, London)
         until { !model.uiState.value.isLoading }
-        val before = context.cacheDir.list().orEmpty().toSet()
+        val before = cached()
         model.import(Calendar(id = "c1", name = "Home", default = true), picked)
         leave(model)
-        assertEquals("THE POINT: no copy is left in the cache", before, context.cacheDir.list().orEmpty().toSet())
+        assertEquals("THE POINT: no copy is left in the cache", before, cached())
     }
 
     // The create's cancellation was mapped as a failure and said over the
@@ -238,4 +238,8 @@ class ScreensLeftTest {
         assertNull("THE POINT: no failure said once left", model.uiState.value.error)
         assertTrue("nothing written over the save in flight", model.uiState.value.isSaving)
     }
+
+    // Every file under the cache: a picked file is staged in a directory of its own.
+    private fun cached(): Set<String> =
+        context.cacheDir.walk().filter { file -> file.isFile }.map { file -> file.relativeTo(context.cacheDir).path }.toSet()
 }

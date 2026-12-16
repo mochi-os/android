@@ -60,6 +60,6 @@ class LinkRouteTest {
         assertEquals("staff/listings/view/l1", StaffApp.listing("l1"))
         assertEquals("staff/listings/view/a%2Fb", StaffApp.listing("a/b"))
         assertNull(StaffApp.listing(".."))
-        assertEquals("staff/moderation?listing=l1", StaffApp.moderation("l1"))
+        assertEquals("staff/moderation?listing=l1&title=Teapot", StaffApp.moderation("l1", "Teapot"))
     }
 }

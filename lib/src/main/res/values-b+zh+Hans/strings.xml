@@ -430,4 +430,11 @@
     <string name="auth_oauth_email_exists_unnamed">该邮箱已存在账号。请先登录，然后从认证设置中关联您所使用的账号。</string>
     <string name="auth_oauth_email_unverified_unnamed">该账号的邮箱未经验证</string>
     <string name="auth_oauth_already_linked_unnamed">该账户已关联到其他用户</string>
+    <string name="auth_unsent">未发送验证码。</string>
+    <string name="auth_unsent_limit">未发送验证码：请求的验证码过多。请稍后再试。</string>
+    <string name="auth_unsent_delivery">未发送验证码：无法发送电子邮件。请稍后再试。</string>
+    <string name="auth_unsent_disabled">未发送验证码：此服务器不通过电子邮件发送登录验证码。</string>
+    <string name="auth_unsent_signup">未发送验证码：此服务器不接受新账户。</string>
+    <string name="auth_unsent_address">未发送验证码：电子邮件地址无效。</string>
+    <string name="file_too_large">文件过大</string>
 </resources>

@@ -326,4 +326,5 @@
     </plurals>
     <string name="wikis_settings_source_deleted">Изходното уики е изтрито.</string>
     <string name="wikis_editor_changed">Тази страница е променена другаде.</string>
+    <string name="wikis_history_viewing_deleted">Преглед на история за %1$s, страницата е изтрита</string>
 </resources>

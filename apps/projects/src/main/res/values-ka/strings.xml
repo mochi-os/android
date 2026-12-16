@@ -338,4 +338,7 @@
     <string name="projects_create_attachments_failed">მიმაგრება ვერ მოხერხდა: %1$s</string>
     <string name="projects_activity_unknown">უცნობი</string>
     <string name="projects_create_allow_search">ნებისმიერს პროექტის ძიების ნება დართე</string>
+    <string name="projects_create_attachment_unreadable">ფაილის წაკითხვა ვერ მოხერხდა</string>
+    <string name="projects_request_merge_failed">ტოტების შერწყმა ვერ მოხერხდა.</string>
+    <string name="projects_request_merge_unrecorded">ტოტები შეერწყა, მაგრამ შერწყმის მოთხოვნის შერწყმულად მონიშვნა ჯერ ვერ მოხერხდა.</string>
 </resources>

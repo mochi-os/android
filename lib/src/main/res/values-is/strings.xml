@@ -430,4 +430,11 @@
     <string name="auth_oauth_email_exists_unnamed">Það er þegar reikningur með þessu netfangi. Skráðu þig fyrst inn og tengdu síðan reikninginn sem þú notaðir úr auðkenningarstillingunum þínum.</string>
     <string name="auth_oauth_email_unverified_unnamed">Netfang þess reiknings er ekki staðfest</string>
     <string name="auth_oauth_already_linked_unnamed">Sá reikningur er nú þegar tengdur öðrum notanda</string>
+    <string name="auth_unsent">Enginn kóði var sendur.</string>
+    <string name="auth_unsent_limit">Enginn kóði var sendur: beðið hefur verið um of marga kóða. Reyndu aftur síðar.</string>
+    <string name="auth_unsent_delivery">Enginn kóði var sendur: ekki tókst að senda tölvupóstinn. Reyndu aftur síðar.</string>
+    <string name="auth_unsent_disabled">Enginn kóði var sendur: þessi þjónn sendir ekki innskráningarkóða með tölvupósti.</string>
+    <string name="auth_unsent_signup">Enginn kóði var sendur: þessi þjónn tekur ekki við nýjum aðgöngum.</string>
+    <string name="auth_unsent_address">Enginn kóði var sendur: netfangið er ekki gilt.</string>
+    <string name="file_too_large">Skrá of stór</string>
 </resources>

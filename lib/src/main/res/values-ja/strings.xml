@@ -430,4 +430,11 @@
     <string name="auth_oauth_email_exists_unnamed">そのメールアドレスのアカウントは既に存在します。先にサインインしてから、認証設定から使用したアカウントを連携してください。</string>
     <string name="auth_oauth_email_unverified_unnamed">そのアカウントのメールアドレスは認証されていません</string>
     <string name="auth_oauth_already_linked_unnamed">そのアカウントはすでに別のユーザーにリンクされています</string>
+    <string name="auth_unsent">コードは送信されませんでした。</string>
+    <string name="auth_unsent_limit">コードは送信されませんでした。コードのリクエストが多すぎます。しばらくしてからもう一度お試しください。</string>
+    <string name="auth_unsent_delivery">コードは送信されませんでした。メールを送信できませんでした。しばらくしてからもう一度お試しください。</string>
+    <string name="auth_unsent_disabled">コードは送信されませんでした。このサーバーはログインコードをメールで送信しません。</string>
+    <string name="auth_unsent_signup">コードは送信されませんでした。このサーバーは新しいアカウントを受け付けていません。</string>
+    <string name="auth_unsent_address">コードは送信されませんでした。メールアドレスが無効です。</string>
+    <string name="file_too_large">ファイルが大きすぎます</string>
 </resources>

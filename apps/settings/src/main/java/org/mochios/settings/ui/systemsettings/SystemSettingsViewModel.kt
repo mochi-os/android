@@ -28,6 +28,9 @@ import org.mochios.settings.ui.login.SettingsStepUpClient
 import org.mochios.settings.ui.login.StepUpController
 import javax.inject.Inject
 
+/** The most a file setting's text may be, in bytes: core's bound on a "text" value. */
+internal const val FILE_LIMIT = 1_000_000
+
 data class SystemSettingsUiState(
     val isLoading: Boolean = true,
     val settings: List<SystemSetting> = emptyList(),
@@ -110,15 +113,19 @@ class SystemSettingsViewModel @Inject constructor(
         }
     }
 
-    /** Set a file setting to the text of the document at [uri], as the web
-     *  uploads one. */
+    /**
+     * Set a file setting to the text of the document at [uri], as the web
+     * uploads one. A document longer than a setting may hold is refused
+     * before any step-up is asked for, and never read whole.
+     */
     fun upload(name: String, uri: Uri) {
         viewModelScope.launch {
-            val text = files.readText(uri)
-            if (text == null) {
-                _uiState.update { it.copy(error = MochiError.Local(R.string.system_settings_read_failed)) }
-            } else {
-                setValue(name, text)
+            when (val read = files.readText(uri, FILE_LIMIT)) {
+                is FileStore.Reading.Text -> setValue(name, read.text)
+                FileStore.Reading.Large ->
+                    _uiState.update { it.copy(error = MochiError.Local(R.string.system_settings_file_large)) }
+                FileStore.Reading.Failed ->
+                    _uiState.update { it.copy(error = MochiError.Local(R.string.system_settings_read_failed)) }
             }
         }
     }

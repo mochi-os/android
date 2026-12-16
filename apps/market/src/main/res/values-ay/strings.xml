@@ -737,4 +737,8 @@
     <string name="market_checkout_unpaid">Pago janiw tukuyatäkiti</string>
     <string name="market_checkout_check_failed">Janiw pago uñakipañ atkiti</string>
     <string name="market_checkout_payment_processing">Pago lurasiski</string>
+    <string name="market_region_field_no_results">Janiw resultadonakax jikxatasiti</string>
+    <string name="market_checkout_shipping_none">Aka listadox janiw aka markar apayatäkiti: %1$s</string>
+    <string name="market_listing_detail_closing">Subasta jist\'antaskiwa…</string>
+    <string name="market_listing_detail_sale_lapsed">Janiw pachaparu payllkasmati, ukatwa aka aljawix tukusxi.</string>
 </resources>

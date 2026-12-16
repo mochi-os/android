@@ -429,4 +429,11 @@
     <string name="auth_oauth_email_exists_unnamed">គណនីដែលមានអ៊ីមែលនោះមានរួចហើយ។ សូមចូលជាមុនសិន បន្ទាប់មកភ្ជាប់គណនីដែលអ្នកបានប្រើ ពីការកំណត់ការផ្ទៀងផ្ទាត់របស់អ្នក។</string>
     <string name="auth_oauth_email_unverified_unnamed">អ៊ីមែលនៃគណនីនោះមិនបានផ្ទៀងផ្ទាត់</string>
     <string name="auth_oauth_already_linked_unnamed">គណនីនោះត្រូវបានភ្ជាប់ទៅអ្នកប្រើប្រាស់ផ្សេងទៀតរួចហើយ</string>
+    <string name="auth_unsent">មិនបានផ្ញើកូដទេ។</string>
+    <string name="auth_unsent_limit">មិនបានផ្ញើកូដទេ៖ មានការស្នើសុំកូដច្រើនពេក។ សូមព្យាយាមម្ដងទៀតនៅពេលក្រោយ។</string>
+    <string name="auth_unsent_delivery">មិនបានផ្ញើកូដទេ៖ មិនអាចផ្ញើអ៊ីមែលបានទេ។ សូមព្យាយាមម្ដងទៀតនៅពេលក្រោយ។</string>
+    <string name="auth_unsent_disabled">មិនបានផ្ញើកូដទេ៖ ម៉ាស៊ីនមេនេះមិនផ្ញើកូដចូលតាមអ៊ីមែលទេ។</string>
+    <string name="auth_unsent_signup">មិនបានផ្ញើកូដទេ៖ ម៉ាស៊ីនមេនេះមិនទទួលគណនីថ្មីទេ។</string>
+    <string name="auth_unsent_address">មិនបានផ្ញើកូដទេ៖ អាសយដ្ឋានអ៊ីមែលមិនត្រឹមត្រូវទេ។</string>
+    <string name="file_too_large">ឯកសារធំពេក</string>
 </resources>

@@ -26,6 +26,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.mochios.android.api.MochiError
 import org.mochios.android.files.FileStore
+import org.mochios.android.files.Staging
 import org.mochios.android.i18n.AppContext
 import org.mochios.calendars.api.CalendarsApi
 import org.mochios.calendars.api.MenuApi
@@ -133,8 +134,9 @@ class ImportRetryTest {
         return Uri.fromFile(file)
     }
 
-    /** The staged copies in the cache. */
-    private fun staged() = context.cacheDir.listFiles().orEmpty().filter { it.name.startsWith("holidays") }
+    /** The staged copies in the cache's directory for picked files. */
+    private fun staged() =
+        File(context.cacheDir, Staging.PICKED).listFiles().orEmpty().filter { it.name.startsWith("holidays") }
 
     @Test
     fun `a failed import stays open on the reason, and Retry imports the same file`() {

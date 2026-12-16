@@ -697,4 +697,12 @@
     <string name="system_status_bluesky_relay">Relay ng Bluesky</string>
     <string name="domain_handles">Mga palayaw</string>
     <string name="domain_handles_open">Buksan sa lahat</string>
+    <string name="system_settings_file_large">Masyadong malaki ang file</string>
+    <string name="account_data_new">Bagong export</string>
+    <string name="sessions_tokens">Mga token</string>
+    <string name="sessions_revoke_token_title">Bawiin ang token na ito?</string>
+    <string name="sessions_revoke_token_message">Wala nang anumang gumagamit nito ang makakakilos para sa iyo.</string>
+    <string name="domain_tls_off_title">I-off ang awtomatikong mga sertipiko?</string>
+    <string name="domain_tls_off_message">Walang sertipikong na-install para sa \"%1$s\", kaya titigil itong maghatid sa HTTPS hanggang mag-install ka ng isa.</string>
+    <string name="domain_tls_off">I-off</string>
 </resources>

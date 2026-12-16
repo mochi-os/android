@@ -102,6 +102,13 @@ class ListViewTest {
     @Volatile private var failures = 0
     @Volatile private var failFrom = Long.MAX_VALUE
 
+    /**
+     * Days an event's share of a listing reaches, as the server cuts one; a
+     * listing longer than this answers its first [share] days alone, marked
+     * cut. Zero answers every listing whole.
+     */
+    @Volatile private var share = 0L
+
     private fun noon(day: LocalDate) = day.atTime(12, 0).atZone(london).toEpochSecond()
 
     @Before
@@ -125,10 +132,12 @@ class ListViewTest {
                             failures--
                             return MockResponse().setResponseCode(500).setBody("""{"error": "down"}""")
                         }
-                        val listed = events.filter { noon(it.first) in start until finish }.joinToString(",") { (day, title) ->
+                        val cut = share > 0 && finish - start > share * 86_400
+                        val until = if (cut) start + share * 86_400 else finish
+                        val listed = events.filter { noon(it.first) in start until until }.joinToString(",") { (day, title) ->
                             """{"event": "e-$title", "calendar": "c1", "colour": "#ff0000", "summary": "$title", "start": ${noon(day)}, "finish": ${noon(day) + length}${if (title in allday) ", \"allday\": true, \"date\": \"$day\"" else ""}}"""
                         }
-                        ok("""{"instances": [$listed], "truncated": false}""")
+                        ok("""{"instances": [$listed], "truncated": $cut, "full": false}""")
                     }
                     else -> MockResponse().setResponseCode(404)
                 }
@@ -245,6 +254,44 @@ class ListViewTest {
         waitFor("Spring")
         // Three pages back: two with nothing on them, then the one with the spring event.
         assertEquals(before + 3, listings().size)
+    }
+
+    /**
+     * The list has no shorter range to offer, so a page the server cut at an
+     * event's share of it is asked for again in halves until none is cut and
+     * the halves joined, as the web's list does: a daily event is listed
+     * through the whole page, and nothing says the list is cut.
+     */
+    @Test
+    fun `a page cut at an event's share is asked for again in parts and joined`() {
+        val days = org.mochios.calendars.ui.calendar.PAGE.toInt()
+        events = (0 until days).map { anchor.plusDays(it.toLong()) to "Standup" }
+        share = 7
+        first = noon(anchor)
+        last = noon(anchor.plusDays(days - 1L))
+        val model = show()
+        // Reading the nodes is what lets the main thread run the answers.
+        rule.waitUntil(10_000) {
+            rule.onRoot().fetchSemanticsNode()
+            model.uiState.value.let { state -> !state.isLoading && state.instances.isNotEmpty() }
+        }
+        assertEquals("THE POINT: the whole page", days, model.uiState.value.instances.count { it.summary == "Standup" })
+        assertTrue(!model.uiState.value.truncated)
+    }
+
+    /**
+     * A move of a series from one occurrence on draws its occurrences under
+     * a mark of their own, and one may land on the start of an occurrence the
+     * move leaves: the list keys each row as the grids do, by the
+     * occurrence's identity, so the two rows of one event, day and
+     * occurrence are told apart and the list composes them both.
+     */
+    @Test
+    fun `a moved occurrence drawn on a kept one's start has a row key of its own`() {
+        val kept = org.mochios.calendars.model.Instance(event = "e1", calendar = "c1", summary = "Daily", start = noon(anchor), finish = noon(anchor) + 3_600)
+        val moved = kept.copy(mark = "e1:moved:1")
+        val keys = org.mochios.calendars.ui.calendar.rows(mapOf(anchor to listOf(kept, moved)), anchor).map { row -> row.key }
+        assertEquals(keys.size, keys.toSet().size)
     }
 
     @Test

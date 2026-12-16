@@ -326,4 +326,5 @@
     </plurals>
     <string name="wikis_settings_source_deleted">דער מקור־וויקי איז אויסגעמעקט געוואָרן.</string>
     <string name="wikis_editor_changed">דאָס זײַטל איז געביטן געוואָרן ערגעץ אַנדערש.</string>
+    <string name="wikis_history_viewing_deleted">זען געשיכטע פֿאַר %1$s, דער בלאַט איז אויסגעמעקט געוואָרן</string>
 </resources>

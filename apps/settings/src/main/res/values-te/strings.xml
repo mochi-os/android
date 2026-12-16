@@ -697,4 +697,12 @@
     <string name="system_status_bluesky_relay">Bluesky రిలే</string>
     <string name="domain_handles">హ్యాండిల్‌లు</string>
     <string name="domain_handles_open">అందరికీ తెరవండి</string>
+    <string name="system_settings_file_large">ఫైల్ చాలా పెద్దది</string>
+    <string name="account_data_new">కొత్త ఎగుమతి</string>
+    <string name="sessions_tokens">టోకెన్‌లు</string>
+    <string name="sessions_revoke_token_title">ఈ టోకెన్‌ను ఉపసంహరించాలా?</string>
+    <string name="sessions_revoke_token_message">దీన్ని ఉపయోగించే ఏదీ ఇకపై మీ తరపున పని చేయలేదు.</string>
+    <string name="domain_tls_off_title">స్వయంచాలక ధ్రువపత్రాలను ఆఫ్ చేయాలా?</string>
+    <string name="domain_tls_off_message">\"%1$s\" కోసం ఏ ధ్రువపత్రమూ ఇన్‌స్టాల్ చేయబడలేదు, కాబట్టి మీరు ఒకటి ఇన్‌స్టాల్ చేసే వరకు అది HTTPS ద్వారా సేవలందించడం ఆపేస్తుంది.</string>
+    <string name="domain_tls_off">ఆఫ్ చేయి</string>
 </resources>

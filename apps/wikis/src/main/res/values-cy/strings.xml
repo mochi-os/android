@@ -366,4 +366,5 @@
     </plurals>
     <string name="wikis_settings_source_deleted">Mae\'r wici ffynhonnell wedi\'i dileu.</string>
     <string name="wikis_editor_changed">Newidiwyd y dudalen hon yn rhywle arall.</string>
+    <string name="wikis_history_viewing_deleted">Yn gweld hanes ar gyfer %1$s, mae\'r dudalen wedi\'i dileu</string>
 </resources>

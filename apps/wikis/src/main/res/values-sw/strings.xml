@@ -323,4 +323,5 @@
     </plurals>
     <string name="wikis_settings_source_deleted">Wiki chanzo imefutwa.</string>
     <string name="wikis_editor_changed">Ukurasa huu ulibadilishwa mahali pengine.</string>
+    <string name="wikis_history_viewing_deleted">Inaonyesha historia ya %1$s, ukurasa umefutwa</string>
 </resources>

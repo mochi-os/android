@@ -742,4 +742,8 @@
     <string name="market_checkout_unpaid">പേയ്മെന്റ് പൂർത്തിയായിട്ടില്ല</string>
     <string name="market_checkout_check_failed">പേയ്മെന്റ് പരിശോധിക്കുന്നതിൽ പരാജയപ്പെട്ടു</string>
     <string name="market_checkout_payment_processing">പേയ്മെന്റ് പ്രോസസ്സ് ചെയ്യുന്നു</string>
+    <string name="market_region_field_no_results">ഫലങ്ങളൊന്നും കണ്ടെത്തിയില്ല</string>
+    <string name="market_checkout_shipping_none">ഈ ലിസ്റ്റിംഗ് ഈ രാജ്യത്തേക്ക് അയയ്ക്കുന്നില്ല: %1$s</string>
+    <string name="market_listing_detail_closing">ലേലം അവസാനിക്കുന്നു…</string>
+    <string name="market_listing_detail_sale_lapsed">നിങ്ങൾ സമയത്ത് പണമടച്ചില്ല, അതിനാൽ ഈ വിൽപ്പന റദ്ദായി.</string>
 </resources>

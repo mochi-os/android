@@ -87,7 +87,8 @@ fun listingPhotoAddress(listing: String, photo: String, thumbnail: Boolean = fal
 
 /**
  * One risk factor behind a listing's moderation score, as the scorer wrote it
- * into the listing's `factors`: [reason] is its own words.
+ * into the listing's `factors`: [reason] is its own words. A factor named in
+ * [SYSTEM_FACTORS] is the Comptroller's own, which the console names itself.
  */
 data class ListingFactor(
     val name: String = "",
@@ -95,7 +96,18 @@ data class ListingFactor(
     val reason: String = "",
 )
 
-/** A listing's `factors` column read as its factors; none for one never scored or not readable. */
+/**
+ * The factors the Comptroller writes itself when there was no usable AI score
+ * (moderation.star score_listing). Their stored reason is its English, or
+ * nothing on newer rows, so a console labels them by name.
+ */
+val SYSTEM_FACTORS = setOf("ai_unavailable", "parse_error", "no_factors")
+
+/**
+ * A listing's `factors` column read as its factors; none for one never scored
+ * or not readable. A factor with no reason is kept only when it is one of the
+ * [SYSTEM_FACTORS], which need none.
+ */
 fun parseFactors(factors: String): List<ListingFactor> {
     if (factors.isBlank()) return emptyList()
     val array = try {
@@ -109,6 +121,6 @@ fun parseFactors(factors: String): List<ListingFactor> {
             name = factor.optString("name"),
             score = factor.optDouble("score", 0.0),
             reason = factor.optString("reason"),
-        ).takeIf { read -> read.reason.isNotBlank() }
+        ).takeIf { read -> read.reason.isNotBlank() || read.name in SYSTEM_FACTORS }
     }
 }

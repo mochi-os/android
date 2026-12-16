@@ -346,4 +346,5 @@
     </plurals>
     <string name="wikis_settings_source_deleted">Chaidh an uicipeid tùsail a sguabadh às.</string>
     <string name="wikis_editor_changed">Chaidh an duilleag seo atharrachadh an àite eile.</string>
+    <string name="wikis_history_viewing_deleted">Ag amharc air eachdraidh airson %1$s, chaidh an duilleag a sguabadh às</string>
 </resources>

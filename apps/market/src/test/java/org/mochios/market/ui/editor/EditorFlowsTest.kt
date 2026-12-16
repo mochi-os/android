@@ -102,6 +102,28 @@ class EditorFlowsTest {
     }
 
     @Test
+    fun `the form takes no edit while its publish saves, and one tap publishes once`() {
+        val hold = java.util.concurrent.CountDownLatch(1)
+        server.on("-/listings/update") {
+            hold.await(5, java.util.concurrent.TimeUnit.SECONDS)
+            okhttp3.mockwebserver.MockResponse().setBody("""{"data": {"id": "l1", "title": "Lamp"}}""")
+        }
+        val model = editor()
+        model.setPriceText("100.00")
+        model.publish()
+        assertEquals("Publish is under way from the tap", SaveStatus.SAVING, model.state.value.publishStatus)
+        until("the save") { server.of("-/listings/update").isNotEmpty() }
+        model.setPriceText("250.00")
+        model.publish()
+        assertEquals("THE POINT (#355): no edit the save does not carry is shown", "100.00", model.state.value.priceText)
+        hold.countDown()
+        until("the publish") { server.of("-/listings/publish").isNotEmpty() }
+        settle(1_500)
+        assertEquals("10000", server.of("-/listings/update").single().fields["price"])
+        assertEquals("one publish for one save", 1, server.of("-/listings/publish").size)
+    }
+
+    @Test
     fun `an auction is priced by its starting bid, which the form asks for`() {
         val model = blank()
         model.setTitle("Lamp")

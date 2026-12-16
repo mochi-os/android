@@ -326,4 +326,5 @@
     </plurals>
     <string name="wikis_settings_source_deleted">ਸਰੋਤ ਵਿੱਕੀ ਮਿਟਾ ਦਿੱਤੀ ਗਈ ਹੈ।</string>
     <string name="wikis_editor_changed">ਇਹ ਪੰਨਾ ਕਿਤੇ ਹੋਰ ਬਦਲਿਆ ਗਿਆ ਹੈ।</string>
+    <string name="wikis_history_viewing_deleted">%1$s ਦਾ ਇਤਿਹਾਸ ਵੇਖ ਰਹੇ ਹੋ, ਪੰਨਾ ਮਿਟਾ ਦਿੱਤਾ ਗਿਆ ਹੈ</string>
 </resources>

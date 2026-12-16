@@ -749,4 +749,8 @@
     <string name="market_checkout_unpaid">Plaćanje nije dovršeno</string>
     <string name="market_checkout_check_failed">Provjera plaćanja nije uspjela</string>
     <string name="market_checkout_payment_processing">Plaćanje se obrađuje</string>
+    <string name="market_region_field_no_results">Nema rezultata</string>
+    <string name="market_checkout_shipping_none">Ovaj se oglas ne šalje u ovu zemlju: %1$s</string>
+    <string name="market_listing_detail_closing">Aukcija se zatvara…</string>
+    <string name="market_listing_detail_sale_lapsed">Niste platili na vrijeme, pa je ova prodaja istekla.</string>
 </resources>

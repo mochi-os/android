@@ -388,4 +388,7 @@
         <item quantity="one">आतापर्यंत %s स्रोत जोडला; उर्वरित नंतर येतील</item>
         <item quantity="other">आतापर्यंत %s स्रोत जोडले; उर्वरित नंतर येतील</item>
     </plurals>
+    <string name="feeds_post_publishing">तुमच्या इतर खात्यांवर पाठवत आहे</string>
+    <string name="feeds_post_publish_failed">तुमच्या पोस्टच्या सर्व प्रती पाठवल्या गेल्या नाहीत</string>
+    <string name="feeds_comment_not_sent">पाठवले नाही</string>
 </resources>

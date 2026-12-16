@@ -468,6 +468,7 @@
     <string name="staff_audit_action_order_refund_failed">Povrat nije uspio</string>
     <string name="staff_audit_action_payment_refunded">Plaćanje vraćeno</string>
     <string name="staff_audit_action_payment_refund_failed">Povrat plaćanja nije uspio</string>
+    <string name="staff_audit_action_payment_refund_partial">Plaćanje djelimično vraćeno</string>
     <string name="staff_audit_reason_payment_unavailable">Plaćanje nije dostupno</string>
     <string name="staff_audit_reason_duplicate">Stripe račun je povezan s drugim računom</string>
     <string name="staff_audit_via_staff">Vratilo osoblje</string>
@@ -494,4 +495,14 @@
         <item quantity="few">Vraćeno %1$s; %2$s naplate nisu mogle biti vraćene</item>
         <item quantity="other">Vraćeno %1$s; %2$s naplata nije moglo biti vraćeno</item>
     </plurals>
+    <string name="staff_listing_created">Kreirano</string>
+    <string name="staff_listing_pricing">Cjenovnik</string>
+    <string name="staff_listing_pricing_auction">Aukcija</string>
+    <string name="staff_listing_pricing_fixed">Fiksna cijena</string>
+    <string name="staff_listing_pricing_pwyw">Plati koliko želiš</string>
+    <string name="staff_listing_pricing_subscription">Pretplata</string>
+    <string name="staff_listing_type">Tip</string>
+    <string name="staff_listing_factor_ai_unavailable">AI ocjenjivanje nedostupno</string>
+    <string name="staff_listing_factor_no_factors">Nizak rezultat bez potkrepljujućih faktora</string>
+    <string name="staff_listing_factor_parse_error">AI odgovor nečitljiv</string>
 </resources>

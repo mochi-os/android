@@ -110,16 +110,16 @@ fun ModerationTab(
     var focused by remember { mutableStateOf<NumberBox?>(null) }
     // The edit last sent, so a pause and a focus loss do not both send it.
     var sent by remember { mutableStateOf<ModerationSettings?>(null) }
-    var seeded by remember { mutableStateOf<ModerationSettings?>(null) }
+    var seeded by remember { mutableStateOf<Int?>(null) }
 
     val saved = uiState.settings
     // The controls follow what the forum holds - after a load, a save, or a
-    // refused save's reread - but never the box being typed in: rewriting it
-    // would put a value under the moderator's cursor mid-edit. By identity: a
-    // refused save's reread equals what was seeded, and must still put the
-    // controls back.
-    if (saved != null && saved !== seeded) {
-        seeded = saved
+    // failed save, read again or not - but never the box being typed in:
+    // rewriting it would put a value under the moderator's cursor mid-edit. By
+    // revision: a failed save leaves settings equal to what was seeded, and
+    // must still put the controls back.
+    if (saved != null && uiState.revision != seeded) {
+        seeded = uiState.revision
         sent = null
         moderationPosts = saved.moderationPosts
         moderationComments = saved.moderationComments

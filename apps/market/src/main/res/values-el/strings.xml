@@ -744,4 +744,8 @@
     <string name="market_checkout_unpaid">Η πληρωμή δεν ολοκληρώθηκε</string>
     <string name="market_checkout_check_failed">Αποτυχία ελέγχου της πληρωμής</string>
     <string name="market_checkout_payment_processing">Η πληρωμή βρίσκεται σε επεξεργασία</string>
+    <string name="market_region_field_no_results">Δεν βρέθηκαν αποτελέσματα</string>
+    <string name="market_checkout_shipping_none">Αυτή η καταχώριση δεν αποστέλλεται σε αυτή τη χώρα: %1$s</string>
+    <string name="market_listing_detail_closing">Η δημοπρασία κλείνει…</string>
+    <string name="market_listing_detail_sale_lapsed">Δεν πληρώσατε εγκαίρως, οπότε αυτή η πώληση έληξε.</string>
 </resources>

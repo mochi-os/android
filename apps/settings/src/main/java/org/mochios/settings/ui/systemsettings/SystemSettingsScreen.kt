@@ -384,8 +384,33 @@ internal fun SettingRow(
 
         when {
             setting.readOnly -> ReadOnlyValue(setting)
-            // Before the pattern branches: a secret's pattern is "line", which
-            // would otherwise land it in the plain text field.
+            // A file's text is uploaded, a secret's (fcm.service_account) as
+            // much as any other's, as the web does: it is a whole document,
+            // not a line to paste. Whether one is stored is read from `set`
+            // for a secret, whose value the server blanks.
+            isFileUpload(setting) -> Row(verticalAlignment = Alignment.CenterVertically) {
+                if (pending?.isNotBlank() ?: hasStoredValue(setting)) {
+                    Text(
+                        stringResource(R.string.system_settings_configured),
+                        style = MaterialTheme.typography.bodyMedium,
+                        modifier = Modifier.weight(1f),
+                    )
+                    MochiOutlinedButton(onClick = onChooseFile, enabled = !isSaving) {
+                        Text(stringResource(R.string.system_settings_replace))
+                    }
+                    Spacer(Modifier.size(8.dp))
+                    MochiOutlinedButton(onClick = { onSave("") }, enabled = !isSaving) {
+                        Text(stringResource(R.string.system_settings_clear))
+                    }
+                } else {
+                    MochiOutlinedButton(onClick = onChooseFile, enabled = !isSaving) {
+                        Text(stringResource(R.string.system_settings_choose_file))
+                    }
+                }
+            }
+            // Before the other pattern branches: a single-line secret's
+            // pattern is "line", which would otherwise land it in the plain
+            // text field.
             setting.secret -> Row(verticalAlignment = Alignment.CenterVertically) {
                 SecretField(
                     configured = setting.set,
@@ -454,26 +479,6 @@ internal fun SettingRow(
                 disabled = isSaving,
                 onPick = onSave,
             )
-            isFileUpload(setting) -> Row(verticalAlignment = Alignment.CenterVertically) {
-                if (shown.isNotBlank()) {
-                    Text(
-                        stringResource(R.string.system_settings_configured),
-                        style = MaterialTheme.typography.bodyMedium,
-                        modifier = Modifier.weight(1f),
-                    )
-                    MochiOutlinedButton(onClick = onChooseFile, enabled = !isSaving) {
-                        Text(stringResource(R.string.system_settings_replace))
-                    }
-                    Spacer(Modifier.size(8.dp))
-                    MochiOutlinedButton(onClick = { onSave("") }, enabled = !isSaving) {
-                        Text(stringResource(R.string.system_settings_clear))
-                    }
-                } else {
-                    MochiOutlinedButton(onClick = onChooseFile, enabled = !isSaving) {
-                        Text(stringResource(R.string.system_settings_choose_file))
-                    }
-                }
-            }
             else -> Row(verticalAlignment = Alignment.CenterVertically) {
                 MochiTextField(
                     value = pending ?: localValue,

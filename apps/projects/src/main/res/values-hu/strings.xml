@@ -338,4 +338,7 @@
     <string name="projects_create_attachments_failed">Nem sikerült csatolni: %1$s</string>
     <string name="projects_activity_unknown">Ismeretlen</string>
     <string name="projects_create_allow_search">Bárki kereshet a projektre</string>
+    <string name="projects_create_attachment_unreadable">Nem sikerült olvasni a fájlt</string>
+    <string name="projects_request_merge_failed">Az ágakat nem sikerült egyesíteni.</string>
+    <string name="projects_request_merge_unrecorded">Az ágak egyesítése megtörtént, de az egyesítési kérést még nem sikerült egyesítettként megjelölni.</string>
 </resources>

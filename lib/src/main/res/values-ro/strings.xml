@@ -432,4 +432,11 @@
     <string name="auth_oauth_email_exists_unnamed">Există deja un cont cu acel email. Autentifică-te mai întâi, apoi conectează contul pe care l-ai folosit din setările de autentificare.</string>
     <string name="auth_oauth_email_unverified_unnamed">Email-ul acelui cont nu este verificat</string>
     <string name="auth_oauth_already_linked_unnamed">Acel cont este deja conectat la alt utilizator</string>
+    <string name="auth_unsent">Nu a fost trimis niciun cod.</string>
+    <string name="auth_unsent_limit">Nu a fost trimis niciun cod: s-au cerut prea multe coduri. Încercați din nou mai târziu.</string>
+    <string name="auth_unsent_delivery">Nu a fost trimis niciun cod: e-mailul nu a putut fi trimis. Încercați din nou mai târziu.</string>
+    <string name="auth_unsent_disabled">Nu a fost trimis niciun cod: acest server nu trimite coduri de autentificare prin e-mail.</string>
+    <string name="auth_unsent_signup">Nu a fost trimis niciun cod: acest server nu acceptă conturi noi.</string>
+    <string name="auth_unsent_address">Nu a fost trimis niciun cod: adresa de e-mail nu este validă.</string>
+    <string name="file_too_large">Fișier prea mare</string>
 </resources>

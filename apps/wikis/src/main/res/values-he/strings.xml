@@ -346,4 +346,5 @@
     </plurals>
     <string name="wikis_settings_source_deleted">ויקי המקור נמחק.</string>
     <string name="wikis_editor_changed">הדף הזה שונה במקום אחר.</string>
+    <string name="wikis_history_viewing_deleted">צופה בהיסטוריה של %1$s, הדף נמחק</string>
 </resources>

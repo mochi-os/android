@@ -742,4 +742,8 @@
     <string name="market_checkout_unpaid">Betalningen slutfördes inte</string>
     <string name="market_checkout_check_failed">Kunde inte kontrollera betalningen</string>
     <string name="market_checkout_payment_processing">Betalningen behandlas</string>
+    <string name="market_region_field_no_results">Inga resultat hittades</string>
+    <string name="market_checkout_shipping_none">Den här annonsen skickas inte till det här landet: %1$s</string>
+    <string name="market_listing_detail_closing">Auktionen stängs…</string>
+    <string name="market_listing_detail_sale_lapsed">Du betalade inte i tid, så den här försäljningen har förfallit.</string>
 </resources>

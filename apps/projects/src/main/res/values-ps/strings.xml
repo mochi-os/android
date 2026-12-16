@@ -338,4 +338,7 @@
     <string name="projects_create_attachments_failed">ضمیمه کول ونشول: %1$s</string>
     <string name="projects_activity_unknown">نامعلوم</string>
     <string name="projects_create_allow_search">هر چا ته اجازه ورکړئ چې د پروژې لټون وکړي</string>
+    <string name="projects_create_attachment_unreadable">د فایل لوستلو پاتې راغلل</string>
+    <string name="projects_request_merge_failed">څانګې یوځای نه شوې.</string>
+    <string name="projects_request_merge_unrecorded">څانګې یوځای شوې، خو د یوځای کولو غوښتنه لا تر اوسه د یوځای شوې په توګه نښه نه شوه.</string>
 </resources>

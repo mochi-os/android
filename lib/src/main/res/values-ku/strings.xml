@@ -430,4 +430,11 @@
     <string name="auth_oauth_email_exists_unnamed">Hesabek bi wê e-nameyê jixwe heye. Pêşî têkeve, paşê hesabê ku te bikar anî ji mîhengên xwe yên Auth ve girêbide.</string>
     <string name="auth_oauth_email_unverified_unnamed">E-nameya wî hesabî nehatiye verifîkirin</string>
     <string name="auth_oauth_already_linked_unnamed">Ew hesab jixwe bi bikarhênerekî din ve girêdayî ye</string>
+    <string name="auth_unsent">Tu kod nehat şandin.</string>
+    <string name="auth_unsent_limit">Tu kod nehat şandin: gelek zêde kod hatin xwestin. Paşê dîsa biceribîne.</string>
+    <string name="auth_unsent_delivery">Tu kod nehat şandin: e-name nehat şandin. Paşê dîsa biceribîne.</string>
+    <string name="auth_unsent_disabled">Tu kod nehat şandin: ev pêşkêşkar kodên têketinê bi e-nameyê naşîne.</string>
+    <string name="auth_unsent_signup">Tu kod nehat şandin: ev pêşkêşkar hesabên nû qebûl nake.</string>
+    <string name="auth_unsent_address">Tu kod nehat şandin: navnîşana e-nameyê ne derbasdar e.</string>
+    <string name="file_too_large">Pel pir mezin e</string>
 </resources>

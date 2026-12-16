@@ -430,4 +430,11 @@
     <string name="auth_oauth_email_exists_unnamed">حسابی با این ایمیل از قبل وجود دارد. ابتدا وارد شوید، سپس حسابی را که استفاده کردید از تنظیمات احراز هویت خود متصل کنید.</string>
     <string name="auth_oauth_email_unverified_unnamed">ایمیل آن حساب تأیید نشده است</string>
     <string name="auth_oauth_already_linked_unnamed">آن حساب از پیش به کاربر دیگری پیوند داده شده است</string>
+    <string name="auth_unsent">هیچ کدی ارسال نشد.</string>
+    <string name="auth_unsent_limit">هیچ کدی ارسال نشد: تعداد کدهای درخواست‌شده بیش از حد است. بعداً دوباره امتحان کنید.</string>
+    <string name="auth_unsent_delivery">هیچ کدی ارسال نشد: ارسال ایمیل ممکن نشد. بعداً دوباره امتحان کنید.</string>
+    <string name="auth_unsent_disabled">هیچ کدی ارسال نشد: این سرور کدهای ورود را با ایمیل نمی‌فرستد.</string>
+    <string name="auth_unsent_signup">هیچ کدی ارسال نشد: این سرور حساب جدید نمی‌پذیرد.</string>
+    <string name="auth_unsent_address">هیچ کدی ارسال نشد: نشانی ایمیل معتبر نیست.</string>
+    <string name="file_too_large">فایل بسیار بزرگ است</string>
 </resources>

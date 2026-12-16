@@ -7,6 +7,8 @@ package org.mochios.wikis.ui.editor
 
 import androidx.activity.OnBackPressedDispatcher
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isRoot
@@ -29,6 +31,8 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mochios.wikis.navigation.WikisApp
+import org.mochios.wikis.navigation.leaveEditors
+import org.mochios.wikis.navigation.openWikis
 import org.mochios.wikis.ui.TestWiki
 import org.mochios.wikis.ui.ok
 import org.robolectric.RobolectricTestRunner
@@ -175,6 +179,18 @@ class PageEditorLeaveTest {
         assertEquals(WikisApp.HOME, showing())
     }
 
+    /** Save on an untouched page used to send it, and the server wrote a revision that changed nothing. */
+    @Test
+    fun `an existing page offers Save only once it is changed`() {
+        open()
+        val save = rule.onNodeWithText(text(org.mochios.wikis.R.string.wikis_editor_save))
+        save.assertIsNotEnabled()
+        edit("Text", "Text, more")
+        save.assertIsEnabled()
+        edit("Text, more", "Text")
+        save.assertIsNotEnabled()
+    }
+
     /** A new page's back used to leave for the wiki's home and drop what was typed. */
     @Test
     fun `a new page with a title typed asks before it is dropped`() {
@@ -188,5 +204,70 @@ class PageEditorLeaveTest {
         rule.onNodeWithText(text(MochiR.string.common_discard)).performClick()
         rule.waitForIdle()
         assertEquals("the wiki's home, as leaving a blank page does", WikisApp.PAGE_VIEW, showing())
+    }
+
+    /** A link to another page, followed as the app's router follows one. */
+    private fun link() {
+        rule.runOnIdle {
+            navigation.leaveEditors {
+                navigation.openWikis()
+                navigation.navigate(WikisApp.pageView("w1", "other"))
+            }
+        }
+        rule.waitForIdle()
+    }
+
+    /** The linked page, over the wiki list, as a link opens it. */
+    private fun linked() {
+        assertEquals(WikisApp.PAGE_VIEW, showing())
+        assertEquals("other", navigation.currentBackStackEntry?.arguments?.getString("page"))
+        assertEquals(WikisApp.HOME, navigation.previousBackStackEntry?.destination?.route)
+    }
+
+    /** A link used to pop the editor with everything above the list, and the edit with it. */
+    @Test
+    fun `a link followed with unsaved edits asks first, and goes once they are discarded`() {
+        open()
+        edit("Text", "Text, more")
+        link()
+        asking().assertExists()
+        assertEquals("THE POINT: the editor stays while it asks", WikisApp.PAGE_EDIT, showing())
+
+        rule.onNodeWithText(text(MochiR.string.common_cancel)).performClick()
+        rule.waitForIdle()
+        asking().assertDoesNotExist()
+        assertEquals("kept: the editor stays, and the link is dropped", WikisApp.PAGE_EDIT, showing())
+        rule.onNode(hasSetTextAction() and hasText("Text, more")).assertExists()
+
+        link()
+        rule.onNodeWithText(text(MochiR.string.common_discard)).performClick()
+        rule.waitForIdle()
+        asking().assertDoesNotExist()
+        linked()
+    }
+
+    @Test
+    fun `a link followed with nothing changed goes at once`() {
+        open()
+        link()
+        asking().assertDoesNotExist()
+        linked()
+    }
+
+    /** The editor beneath a page opened over it was popped unseen, with its edit. */
+    @Test
+    fun `an editor under a page opened over it comes back to ask before a link drops its edits`() {
+        open()
+        edit("Text", "Text, more")
+        rule.runOnIdle { navigation.navigate(WikisApp.pageView("w1", "home")) }
+        rule.waitForIdle()
+        assertEquals(WikisApp.PAGE_VIEW, showing())
+
+        link()
+        asking().assertExists()
+        assertEquals("THE POINT: the editor comes back to ask", WikisApp.PAGE_EDIT, showing())
+        rule.onNodeWithText(text(MochiR.string.common_discard)).performClick()
+        rule.waitForIdle()
+        linked()
     }
 }

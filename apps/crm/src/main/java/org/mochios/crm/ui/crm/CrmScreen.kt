@@ -860,6 +860,9 @@ private fun CrmContent(
                     details != null -> {
                         val filteredObjects = viewModel.getFilteredObjects()
                         val allObjects = uiState.objects
+                        val shownPeople = remember(uiState.people, uiState.named) {
+                            peopleShown(uiState.people, uiState.named)
+                        }
                         when (activeView?.viewtype) {
                             "board" -> {
                                 if (reordering) {
@@ -871,7 +874,7 @@ private fun CrmContent(
                                 BoardView(
                                     objects = allObjects,
                                     crmDetails = details,
-                                    people = uiState.people,
+                                    people = shownPeople,
                                     visibleIds = viewModel.getVisibleObjectIds(),
                                     view = activeView,
                                     viewModel = viewModel,
@@ -885,7 +888,7 @@ private fun CrmContent(
                                 TreeView(
                                     objects = filteredObjects,
                                     crmDetails = details,
-                                    people = uiState.people,
+                                    people = shownPeople,
                                     allObjects = allObjects,
                                     view = activeView,
                                     viewModel = viewModel,

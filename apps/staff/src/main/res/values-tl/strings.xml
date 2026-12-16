@@ -469,6 +469,7 @@
     <string name="staff_audit_action_order_refund_failed">Nabigo ang refund</string>
     <string name="staff_audit_action_payment_refunded">Na-refund ang bayad</string>
     <string name="staff_audit_action_payment_refund_failed">Nabigo ang refund ng bayad</string>
+    <string name="staff_audit_action_payment_refund_partial">Bahagyang na-refund ang bayad</string>
     <string name="staff_audit_reason_payment_unavailable">Hindi available ang pagbabayad</string>
     <string name="staff_audit_reason_duplicate">Naka-link ang Stripe account sa ibang account</string>
     <string name="staff_audit_via_staff">Na-refund ng mga kawani</string>
@@ -494,4 +495,14 @@
         <item quantity="one">Na-refund ang %1$s; hindi ma-refund ang %2$s singil</item>
         <item quantity="other">Na-refund ang %1$s; hindi ma-refund ang %2$s singil</item>
     </plurals>
+    <string name="staff_listing_created">Nagawa</string>
+    <string name="staff_listing_pricing">Pagpepresyo</string>
+    <string name="staff_listing_pricing_auction">Subasta</string>
+    <string name="staff_listing_pricing_fixed">Tiyak na presyo</string>
+    <string name="staff_listing_pricing_pwyw">Magbayad ng gusto mo</string>
+    <string name="staff_listing_type">Uri</string>
+    <string name="staff_listing_factor_ai_unavailable">Hindi available ang AI scoring</string>
+    <string name="staff_listing_factor_no_factors">Mababang score na walang sumusuportang salik</string>
+    <string name="staff_listing_factor_parse_error">Hindi mabasa ang sagot ng AI</string>
+    <string name="staff_listing_pricing_subscription">Subscription</string>
 </resources>

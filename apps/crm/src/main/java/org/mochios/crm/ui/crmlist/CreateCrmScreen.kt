@@ -68,10 +68,9 @@ fun CreateCrmScreen(
     }
 
     // An unreadable or non-JSON pick used to do nothing at all.
-    val importFailed = stringResource(R.string.crm_design_import_failed)
     LaunchedEffect(uiState.backupReadFailed) {
-        if (uiState.backupReadFailed) {
-            Toast.makeText(context, importFailed, Toast.LENGTH_LONG).show()
+        uiState.backupReadFailed?.let { message ->
+            Toast.makeText(context, context.getString(message), Toast.LENGTH_LONG).show()
             viewModel.consumeBackupReadFailed()
         }
     }

@@ -78,6 +78,18 @@ class OfferTest {
     }
 
     @Test
+    fun `a winner who did not pay in time is told the sale lapsed, with nothing to pay`() {
+        fun overdue(mine: Boolean, order: MyOrder? = null) = detail(
+            pricing = PricingModel.AUCTION,
+            order = order,
+            auction = Auction(id = "a1", status = AuctionStatus.PAYMENT_OVERDUE, mine = mine),
+        )
+        assertEquals("THE POINT (#358): no Complete purchase the Comptroller refuses", Offer.Lapsed, overdue(mine = true).offer("buyer"))
+        assertEquals(Offer.Order("o1"), overdue(mine = true, order = MyOrder("o1", "paid")).offer("buyer"))
+        assertEquals(Offer.Ended, overdue(mine = false).offer("buyer"))
+    }
+
+    @Test
     fun `the seller is offered nothing to buy`() {
         assertEquals(Offer.None, detail().offer("seller"))
     }

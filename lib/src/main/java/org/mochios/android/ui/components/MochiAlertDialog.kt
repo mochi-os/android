@@ -5,6 +5,7 @@
 
 package org.mochios.android.ui.components
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
@@ -22,6 +23,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.error
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -44,6 +49,9 @@ private val ConfirmSpinnerStroke = 2.dp
 
 /** Space between a heading and the supporting line under it. */
 private val SubtitleGap = 4.dp
+
+/** Space between the body and a refusal's reason under it. */
+private val ErrorGap = 12.dp
 
 /**
  * Every dialog in the app. Use it instead of `AlertDialog` everywhere, the same way
@@ -101,7 +109,12 @@ private val SubtitleGap = 4.dp
  * @param containerColor Dialog background.
  * @param properties Platform dialog behaviour, chiefly the dismissal rules.
  * @param content The dialog's body, for anything a single [text] cannot say — a form,
- *   a list of options, a message with an error line under it.
+ *   a list of options.
+ * @param error Why what the dialog asked for was refused, drawn under its body and
+ *   announced, while the dialog stays open for another try. A refusal that belongs to
+ *   one field goes on that field instead (`isError` and `supportingText`); this is for
+ *   the rest, so a dialog kept open on a failure never leaves its reason in a snackbar
+ *   underneath it. The caller clears it when the user edits or tries again.
  */
 @Composable
 fun MochiAlertDialog(
@@ -126,8 +139,11 @@ fun MochiAlertDialog(
     ),
     containerColor: Color = AlertDialogDefaults.containerColor,
     properties: DialogProperties = DialogProperties(),
+    error: String? = null,
     content: (@Composable () -> Unit)? = null,
 ) {
+    val body: (@Composable () -> Unit)? = content ?: text?.let { { Text(it) } }
+    val reason = error?.takeIf { it.isNotEmpty() }
     AlertDialog(
         onDismissRequest = onDismissRequest,
         confirmButton = {
@@ -185,7 +201,29 @@ fun MochiAlertDialog(
                 }
             }
         },
-        text = content ?: text?.let { { Text(it) } },
+        text = if (reason == null) {
+            body
+        } else {
+            {
+                Column {
+                    // Measured after the reason, so a long scrolling body
+                    // cannot push it out of the dialog.
+                    if (body != null) {
+                        Box(Modifier.weight(1f, fill = false)) { body() }
+                        Spacer(Modifier.height(LocalSpacing.current.gap(ErrorGap)))
+                    }
+                    Text(
+                        reason,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.error,
+                        modifier = Modifier.semantics {
+                            error(reason)
+                            liveRegion = LiveRegionMode.Polite
+                        },
+                    )
+                }
+            }
+        },
         shape = shape,
         containerColor = containerColor,
         tonalElevation = 0.dp,

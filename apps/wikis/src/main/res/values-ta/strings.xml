@@ -326,4 +326,5 @@
     </plurals>
     <string name="wikis_settings_source_deleted">மூல wiki நீக்கப்பட்டது.</string>
     <string name="wikis_editor_changed">இந்தப் பக்கம் வேறு இடத்தில் மாற்றப்பட்டது.</string>
+    <string name="wikis_history_viewing_deleted">%1$s-ன் வரலாற்றைப் பார்க்கிறீர்கள், பக்கம் நீக்கப்பட்டது</string>
 </resources>

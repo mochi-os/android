@@ -430,17 +430,8 @@ private fun AddAccessDialog(
     var selectedName by remember { mutableStateOf("") }
     var level by remember { mutableStateOf(defaultLevel) }
     var levelExpanded by remember { mutableStateOf(false) }
-    // Whether this dialog has asked for the groups: until it has, an empty
-    // list is one not loaded yet, not a feature without groups.
-    var requested by remember { mutableStateOf(false) }
+    val requested = rememberRequested(tab, groups, groupsLoading, onLoadGroups)
     val spacing = LocalSpacing.current
-
-    LaunchedEffect(tab) {
-        if (loadsGroups(tab, groups, groupsLoading)) {
-            requested = true
-            onLoadGroups()
-        }
-    }
 
     MochiAlertDialog(
         onDismissRequest = { if (!busy) onDismiss() },
@@ -634,6 +625,27 @@ internal fun groupsShown(
 /** Whether opening [tab] asks for the groups: the group segment, none in hand and none on the way. */
 internal fun loadsGroups(tab: Int, groups: List<AccessCandidate>, loading: Boolean): Boolean =
     tab == 1 && groups.isEmpty() && !loading
+
+/**
+ * Whether the groups have been asked for since the dialog opened the group
+ * segment ([groupsShown]), asking for them as it opens when none are in hand
+ * or on the way ([loadsGroups]). A load already on the way, as an earlier
+ * dialog's may be, counts as asked: its answer of none reads as none.
+ */
+@Composable
+internal fun rememberRequested(
+    tab: Int,
+    groups: List<AccessCandidate>,
+    loading: Boolean,
+    onLoadGroups: () -> Unit,
+): Boolean {
+    var requested by remember { mutableStateOf(false) }
+    LaunchedEffect(tab) {
+        if (tab == 1) requested = true
+        if (loadsGroups(tab, groups, loading)) onLoadGroups()
+    }
+    return requested
+}
 
 /** The line confirming the chosen subject, by name and never by id. */
 internal fun chosenLabel(subject: String, name: String, labels: AccessLabels, unknownGroup: String): String =

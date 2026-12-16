@@ -685,4 +685,12 @@
     <string name="system_status_bluesky_relay">Bluesky リレー</string>
     <string name="domain_handles">ハンドル</string>
     <string name="domain_handles_open">全員に開放</string>
+    <string name="system_settings_file_large">ファイルが大きすぎます</string>
+    <string name="account_data_new">新しいエクスポート</string>
+    <string name="sessions_tokens">トークン</string>
+    <string name="sessions_revoke_token_title">このトークンを取り消しますか？</string>
+    <string name="sessions_revoke_token_message">これを使っているものは、今後あなたとして操作できなくなります。</string>
+    <string name="domain_tls_off_title">証明書の自動取得をオフにしますか？</string>
+    <string name="domain_tls_off_message">\"%1$s\" には証明書がインストールされていないため、インストールするまで HTTPS での配信が停止します。</string>
+    <string name="domain_tls_off">オフにする</string>
 </resources>

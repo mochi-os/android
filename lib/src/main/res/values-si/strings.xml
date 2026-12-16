@@ -430,4 +430,11 @@
     <string name="auth_oauth_email_exists_unnamed">එම ඊමේල් සහිත ගිණුමක් දැනටමත් පවතී. පළමුව පුරනය වන්න, ඉන්පසු ඔබේ සත්‍යාපන සැකසුම් වලින් ඔබ භාවිත කළ ගිණුම සම්බන්ධ කරන්න.</string>
     <string name="auth_oauth_email_unverified_unnamed">එම ගිණුමේ ඊමේල් සත්‍යාපනය කර නැත</string>
     <string name="auth_oauth_already_linked_unnamed">එම ගිණුම දැනටමත් වෙනත් පරිශීලකයෙකුට සම්බන්ධ කර ඇත</string>
+    <string name="auth_unsent">කිසිදු කේතයක් යවා නැත.</string>
+    <string name="auth_unsent_limit">කිසිදු කේතයක් යවා නැත: ඉල්ලා ඇති කේත ගණන වැඩිය. පසුව නැවත උත්සාහ කරන්න.</string>
+    <string name="auth_unsent_delivery">කිසිදු කේතයක් යවා නැත: විද්‍යුත් තැපෑල යැවිය නොහැකි විය. පසුව නැවත උත්සාහ කරන්න.</string>
+    <string name="auth_unsent_disabled">කිසිදු කේතයක් යවා නැත: මෙම සේවාදායකය පිවිසුම් කේත විද්‍යුත් තැපෑලෙන් නොයවයි.</string>
+    <string name="auth_unsent_signup">කිසිදු කේතයක් යවා නැත: මෙම සේවාදායකය නව ගිණුම් භාර නොගනී.</string>
+    <string name="auth_unsent_address">කිසිදු කේතයක් යවා නැත: විද්‍යුත් තැපැල් ලිපිනය වලංගු නැත.</string>
+    <string name="file_too_large">ගොනුව ඉතා විශාලයි</string>
 </resources>

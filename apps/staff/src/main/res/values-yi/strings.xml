@@ -465,6 +465,7 @@
     <string name="staff_audit_action_order_refund_failed">אומקער איז דורכגעפֿאַלן</string>
     <string name="staff_audit_action_payment_refunded">באַצאָלונג אומגעקערט</string>
     <string name="staff_audit_action_payment_refund_failed">אומקער פֿון באַצאָלונג איז דורכגעפֿאַלן</string>
+    <string name="staff_audit_action_payment_refund_partial">באַצאָלונג טיילווייַז אומגעקערט</string>
     <string name="staff_audit_reason_payment_unavailable">באַצאָלונג נישט פֿאַראַן</string>
     <string name="staff_audit_reason_duplicate">Stripe־קאָנטע פֿאַרבונדן מיט אַן אַנדער קאָנטע</string>
     <string name="staff_audit_via_staff">אומגעקערט פֿון פּערסאָנאַל</string>
@@ -490,4 +491,14 @@
         <item quantity="one">%1$s צוריקגעצאָלט; %2$s אָפּצאָל האָט מען ניט געקענט צוריקצאָלן</item>
         <item quantity="other">%1$s צוריקגעצאָלט; %2$s אָפּצאָלן האָט מען ניט געקענט צוריקצאָלן</item>
     </plurals>
+    <string name="staff_listing_created">באַשאַפֿן</string>
+    <string name="staff_listing_pricing">פּרײַזן</string>
+    <string name="staff_listing_pricing_auction">ליציטאַציע</string>
+    <string name="staff_listing_pricing_fixed">פֿעסטער פּרײַז</string>
+    <string name="staff_listing_pricing_pwyw">באַצאָל וואָס איר ווילט</string>
+    <string name="staff_listing_pricing_subscription">אַבאָנעמענט</string>
+    <string name="staff_listing_type">טיפּ</string>
+    <string name="staff_listing_factor_ai_unavailable">AI־אָפּשאַצונג נישט פֿאַראַן</string>
+    <string name="staff_listing_factor_no_factors">נידעריקע צאָל אָן שטיצנדיקע פֿאַקטאָרן</string>
+    <string name="staff_listing_factor_parse_error">AI־ענטפֿער נישט לייענבאַר</string>
 </resources>

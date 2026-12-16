@@ -749,4 +749,8 @@
     <string name="market_checkout_unpaid">התשלום לא הושלם</string>
     <string name="market_checkout_check_failed">בדיקת התשלום נכשלה</string>
     <string name="market_checkout_payment_processing">התשלום בעיבוד</string>
+    <string name="market_region_field_no_results">לא נמצאו תוצאות</string>
+    <string name="market_checkout_shipping_none">מודעה זו אינה נשלחת למדינה זו: %1$s</string>
+    <string name="market_listing_detail_closing">המכירה הפומבית נסגרת…</string>
+    <string name="market_listing_detail_sale_lapsed">לא שילמת בזמן, ולכן המכירה הזו פקעה.</string>
 </resources>

@@ -367,4 +367,7 @@
     <plurals name="feeds_import_sources_more">
         <item quantity="other">ເພີ່ມແລ້ວ %s ແຫຼ່ງ; ສ່ວນທີ່ເຫຼືອຈະຕາມມາ</item>
     </plurals>
+    <string name="feeds_post_publishing">ກຳລັງສົ່ງໄປຫາບັນຊີອື່ນຂອງທ່ານ</string>
+    <string name="feeds_post_publish_failed">ສຳເນົາບາງສ່ວນຂອງໂພສຂອງທ່ານບໍ່ໄດ້ຖືກສົ່ງ</string>
+    <string name="feeds_comment_not_sent">ບໍ່ໄດ້ສົ່ງ</string>
 </resources>

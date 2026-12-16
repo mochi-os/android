@@ -696,4 +696,12 @@
     <string name="system_status_bluesky_relay">Релеи Bluesky</string>
     <string name="domain_handles">Тахаллусҳо</string>
     <string name="domain_handles_open">Барои ҳама кушодан</string>
+    <string name="system_settings_file_large">Файл хеле калон</string>
+    <string name="account_data_new">Содироти нав</string>
+    <string name="sessions_tokens">Токенҳо</string>
+    <string name="sessions_revoke_token_title">Ин токенро бозхонд кунед?</string>
+    <string name="sessions_revoke_token_message">Ҳеҷ чизе, ки онро истифода мебарад, дигар наметавонад аз номи шумо амал кунад.</string>
+    <string name="domain_tls_off_title">Сертификатҳои худкор хомӯш карда шаванд?</string>
+    <string name="domain_tls_off_message">Барои \"%1$s\" ягон сертификат насб нашудааст, бинобар ин то он даме ки шумо якеро насб накунед, хизматрасонӣ тавассути HTTPS қатъ мешавад.</string>
+    <string name="domain_tls_off">Хомӯш кардан</string>
 </resources>

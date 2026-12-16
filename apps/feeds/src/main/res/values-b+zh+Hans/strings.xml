@@ -367,4 +367,7 @@
     <plurals name="feeds_import_sources_more">
         <item quantity="other">目前已添加 %s 个来源，其余稍后添加</item>
     </plurals>
+    <string name="feeds_post_publishing">正在发送到你的其他账户</string>
+    <string name="feeds_post_publish_failed">你的帖子有部分副本未能发送</string>
+    <string name="feeds_comment_not_sent">未发送</string>
 </resources>

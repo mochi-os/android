@@ -101,6 +101,7 @@ internal fun auditActionRes(action: String): Int? = when (action) {
     "payment.orphaned" -> R.string.staff_audit_action_payment_orphaned
     "payment.refunded" -> R.string.staff_audit_action_payment_refunded
     "payment.refund_failed" -> R.string.staff_audit_action_payment_refund_failed
+    "payment.refund_partial" -> R.string.staff_audit_action_payment_refund_partial
 
     // Reports / reviews
     "report.created" -> R.string.staff_audit_action_report_created

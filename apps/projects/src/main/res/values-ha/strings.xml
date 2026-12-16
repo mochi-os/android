@@ -338,4 +338,7 @@
     <string name="projects_create_attachments_failed">Ba a iya haɗawa ba: %1$s</string>
     <string name="projects_activity_unknown">Ba a sani ba</string>
     <string name="projects_create_allow_search">Ba kowa damar nemo project</string>
+    <string name="projects_create_attachment_unreadable">An gaza karanta fayil</string>
+    <string name="projects_request_merge_failed">Ba a iya merge rassan ba.</string>
+    <string name="projects_request_merge_unrecorded">An merge rassan, amma har yanzu ba a iya yi wa merge request alamar an merge ba.</string>
 </resources>

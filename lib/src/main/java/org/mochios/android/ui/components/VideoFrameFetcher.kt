@@ -6,6 +6,7 @@
 package org.mochios.android.ui.components
 
 import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.media.MediaDataSource
 import android.media.MediaMetadataRetriever
 import android.os.Build
@@ -14,12 +15,10 @@ import coil3.ImageLoader
 import coil3.asImage
 import coil3.decode.DataSource
 import coil3.decode.DecodeUtils
-import coil3.decode.ImageSource
 import coil3.disk.DiskCache
 import coil3.fetch.FetchResult
 import coil3.fetch.Fetcher
 import coil3.fetch.ImageFetchResult
-import coil3.fetch.SourceFetchResult
 import coil3.key.Keyer
 import coil3.request.Options
 import coil3.size.pxOrElse
@@ -94,6 +93,9 @@ class VideoFrameFetcher(
     class Frame(val bitmap: Bitmap, val sampled: Boolean)
 
     override suspend fun fetch(): FetchResult? {
+        // The account in turn as the load began: a frame fetched for it is
+        // kept for no one once another is ([RevalidatingCacheStrategy.moved]).
+        val generation = RevalidatingCacheStrategy.generation
         val local = picked(data.url)
         val bounds = bounds()
         // A frame at one size is not a frame at another, so the size is part
@@ -104,7 +106,7 @@ class VideoFrameFetcher(
         val kept = !local && name != null
         if (kept) cached(key)?.let { return it }
         val frame = share(key) { decode(local, bounds) } ?: return null
-        if (kept) store(key, frame.bitmap)
+        if (kept) store(key, frame, generation)
         return ImageFetchResult(
             image = frame.bitmap.asImage(),
             isSampled = frame.sampled,
@@ -118,32 +120,45 @@ class VideoFrameFetcher(
         return options.size.width.pxOrElse { screen } to options.size.height.pxOrElse { screen }
     }
 
-    /** The frame stored for [key], for Coil to decode at the size asked for. */
+    /**
+     * The frame stored for [key], marked sampled as it was when decoded from
+     * the clip: the memory cache takes a frame not sampled as good for every
+     * size, and a small one read back so would be drawn stretched in a larger
+     * tile rather than decoded again. A frame stored with no mark counts as
+     * sampled.
+     */
     private fun cached(key: String): FetchResult? {
         if (!options.diskCachePolicy.readEnabled) return null
         val cache = diskCache() ?: return null
-        val snapshot = cache.openSnapshot(key) ?: return null
-        return SourceFetchResult(
-            source = ImageSource(file = snapshot.data, fileSystem = cache.fileSystem, diskCacheKey = key, closeable = snapshot),
-            mimeType = FRAME_TYPE,
-            dataSource = DataSource.DISK,
-        )
+        return cache.openSnapshot(key)?.use { snapshot ->
+            val bitmap = cache.fileSystem.read(snapshot.data) { BitmapFactory.decodeStream(inputStream()) } ?: return null
+            val sampled = runCatching { cache.fileSystem.read(snapshot.metadata) { readUtf8() } }.getOrNull() != WHOLE
+            ImageFetchResult(image = bitmap.asImage(), isSampled = sampled, dataSource = DataSource.DISK)
+        }
     }
 
-    private fun store(key: String, bitmap: Bitmap) {
+    /**
+     * Keeps [frame] on disk under [key], with whether it is sampled, unless
+     * the account has changed since the load began under [generation]; one
+     * the change overtook as it was written goes again.
+     */
+    private fun store(key: String, frame: Frame, generation: Long) {
         if (!options.diskCachePolicy.writeEnabled) return
+        if (RevalidatingCacheStrategy.moved(generation)) return
         val cache = diskCache() ?: return
         val editor = cache.openEditor(key) ?: return
         try {
             cache.fileSystem.write(editor.data) {
-                bitmap.compress(Bitmap.CompressFormat.JPEG, FRAME_QUALITY, outputStream())
+                frame.bitmap.compress(Bitmap.CompressFormat.JPEG, FRAME_QUALITY, outputStream())
             }
+            cache.fileSystem.write(editor.metadata) { writeUtf8(if (frame.sampled) SAMPLED else WHOLE) }
             editor.commit()
         } catch (e: Exception) {
             // The frame is shown either way; only the copy for later is lost.
             editor.abort()
             if (e is CancellationException) throw e
         }
+        if (RevalidatingCacheStrategy.moved(generation)) runCatching { cache.remove(key) }
     }
 
     private fun decode(local: Boolean, bounds: Pair<Int, Int>): Frame? {
@@ -245,8 +260,12 @@ class VideoFrameFetcher(
     }
 
     private companion object {
-        const val FRAME_TYPE = "image/jpeg"
         const val FRAME_QUALITY = 90
+
+        // What a stored frame's metadata says of it: scaled down from the
+        // clip's own frame, or that frame whole.
+        const val SAMPLED = "sampled"
+        const val WHOLE = "whole"
     }
 }
 

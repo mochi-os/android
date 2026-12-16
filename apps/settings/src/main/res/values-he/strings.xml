@@ -715,4 +715,12 @@
     <string name="system_status_bluesky_relay">ממסר Bluesky</string>
     <string name="domain_handles">שמות משתמש</string>
     <string name="domain_handles_open">פתח לכולם</string>
+    <string name="system_settings_file_large">הקובץ גדול מדי</string>
+    <string name="account_data_new">ייצוא חדש</string>
+    <string name="sessions_tokens">אסימונים</string>
+    <string name="sessions_revoke_token_title">לשלול את האסימון הזה?</string>
+    <string name="sessions_revoke_token_message">שום דבר שמשתמש בו לא יוכל עוד לפעול בשמך.</string>
+    <string name="domain_tls_off_title">לכבות אישורים אוטומטיים?</string>
+    <string name="domain_tls_off_message">לא הותקן אישור עבור \"%1$s\", ולכן הוא יפסיק להיות מוגש ב-HTTPS עד שתתקין אחד.</string>
+    <string name="domain_tls_off">כבה</string>
 </resources>

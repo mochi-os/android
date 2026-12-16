@@ -430,4 +430,11 @@
     <string name="auth_oauth_email_exists_unnamed">Веќе постои сметка со таа е-пошта. Прво најави се, потоа поврзи ја сметката што ја користеше од твоите поставки за автентикација.</string>
     <string name="auth_oauth_email_unverified_unnamed">Е-поштата на таа сметка не е потврдена</string>
     <string name="auth_oauth_already_linked_unnamed">Таа сметка веќе е поврзана со друг корисник</string>
+    <string name="auth_unsent">Не е испратен код.</string>
+    <string name="auth_unsent_limit">Не е испратен код: побарани се премногу кодови. Обидете се повторно подоцна.</string>
+    <string name="auth_unsent_delivery">Не е испратен код: е-поштата не можеше да се испрати. Обидете се повторно подоцна.</string>
+    <string name="auth_unsent_disabled">Не е испратен код: овој сервер не испраќа кодови за најава по е-пошта.</string>
+    <string name="auth_unsent_signup">Не е испратен код: овој сервер не прима нови сметки.</string>
+    <string name="auth_unsent_address">Не е испратен код: адресата на е-пошта не е валидна.</string>
+    <string name="file_too_large">Датотеката е премногу голема</string>
 </resources>

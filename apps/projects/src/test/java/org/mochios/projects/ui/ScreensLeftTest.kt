@@ -289,7 +289,9 @@ class ScreensLeftTest {
         return Uri.fromFile(File(folder, "notes.txt").apply { writeText("notes") })
     }
 
-    private fun cached(): Set<String> = context.cacheDir.list().orEmpty().toSet()
+    // Every file under the cache: a picked file is staged in a directory of its own.
+    private fun cached(): Set<String> =
+        context.cacheDir.walk().filter { file -> file.isFile }.map { file -> file.relativeTo(context.cacheDir).path }.toSet()
 
     // The upload's finally deleted its staged copies through the IO
     // dispatcher, which a cancelled coroutine refuses at once: the copies

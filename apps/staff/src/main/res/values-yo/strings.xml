@@ -466,6 +466,7 @@
     <string name="staff_audit_action_order_refund_failed">Dídá owó padà kùnà</string>
     <string name="staff_audit_action_payment_refunded">A ti dá ìsanwó padà</string>
     <string name="staff_audit_action_payment_refund_failed">Dídá ìsanwó padà kùnà</string>
+    <string name="staff_audit_action_payment_refund_partial">A ti dá apá kan ìsanwó padà</string>
     <string name="staff_audit_reason_payment_unavailable">Ìsanwó kò sí</string>
     <string name="staff_audit_reason_duplicate">Àkọọ́lẹ̀ Stripe ti so mọ́ àkọọ́lẹ̀ mìíràn</string>
     <string name="staff_audit_via_staff">Òṣìṣẹ́ ti dá owó padà</string>
@@ -490,4 +491,14 @@
     <plurals name="staff_payments_toast_unrefunded">
         <item quantity="other">A ti dá %1$s padà; a kò lè dá ìsanwó %2$s padà</item>
     </plurals>
+    <string name="staff_listing_created">Tí a dá</string>
+    <string name="staff_listing_pricing">Ìpinnu iye</string>
+    <string name="staff_listing_pricing_auction">Ìpolówó-ọjà</string>
+    <string name="staff_listing_pricing_fixed">Iye tó dúró</string>
+    <string name="staff_listing_pricing_pwyw">Sanwó iye tí o fẹ́</string>
+    <string name="staff_listing_pricing_subscription">Ìforúkọsílẹ̀</string>
+    <string name="staff_listing_type">Irú</string>
+    <string name="staff_listing_factor_ai_unavailable">Ìdíwọ̀n AI kò sí</string>
+    <string name="staff_listing_factor_no_factors">Àmì kékeré láìsí àwọn ìdí àtìlẹ́yìn</string>
+    <string name="staff_listing_factor_parse_error">Kò ṣeé ka ìdáhùn AI</string>
 </resources>

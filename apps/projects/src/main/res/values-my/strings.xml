@@ -335,4 +335,7 @@
     <string name="projects_create_attachments_failed">ပူးတွဲ၍ မရပါ: %1$s</string>
     <string name="projects_activity_unknown">မသိရသော</string>
     <string name="projects_create_allow_search">မည်သူမဆို ပရောဂျက် ကို ရှာဖွေခွင့်ပြုမည်</string>
+    <string name="projects_create_attachment_unreadable">ဖိုင် ဖတ်၍ မရပါ</string>
+    <string name="projects_request_merge_failed">ဘရန့်ချ်များကို ပေါင်းစည်း၍ မရပါ။</string>
+    <string name="projects_request_merge_unrecorded">ဘရန့်ချ်များကို ပေါင်းစည်းပြီးပါပြီ၊ သို့သော် ပေါင်းစည်းမှုတောင်းဆိုချက်ကို ပေါင်းစည်းပြီးအဖြစ် မှတ်သား၍ မရသေးပါ။</string>
 </resources>

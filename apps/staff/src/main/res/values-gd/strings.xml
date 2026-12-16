@@ -469,6 +469,7 @@
     <string name="staff_audit_action_order_refund_failed">Dh\'fhàillig an ath-dhìoladh</string>
     <string name="staff_audit_action_payment_refunded">Chaidh am pàigheadh ath-dhìoladh</string>
     <string name="staff_audit_action_payment_refund_failed">Dh\'fhàillig ath-dhìoladh a\' phàighidh</string>
+    <string name="staff_audit_action_payment_refund_partial">Chaidh am pàigheadh ath-dhìoladh gu ìre</string>
     <string name="staff_audit_reason_payment_unavailable">Chan eil pàigheadh ri fhaighinn</string>
     <string name="staff_audit_reason_duplicate">Tha cunntas Stripe ceangailte ri cunntas eile</string>
     <string name="staff_audit_via_staff">Air ath-dhìoladh leis an luchd-obrach</string>
@@ -496,4 +497,14 @@
         <item quantity="few">Chaidh %1$s a thilleadh; cha b\' urrainn dhuinn %2$s cosgais a thilleadh</item>
         <item quantity="other">Chaidh %1$s a thilleadh; cha b\' urrainn dhuinn %2$s cosgais a thilleadh</item>
     </plurals>
+    <string name="staff_listing_created">Cruthaichte</string>
+    <string name="staff_listing_pricing">Prìsean</string>
+    <string name="staff_listing_pricing_auction">Reic-tairgse</string>
+    <string name="staff_listing_pricing_fixed">Prìs shuidhichte</string>
+    <string name="staff_listing_pricing_pwyw">Pàigh na thogras tu</string>
+    <string name="staff_listing_pricing_subscription">Fo-sgrìobhadh</string>
+    <string name="staff_listing_type">Seòrsa</string>
+    <string name="staff_listing_factor_ai_unavailable">Chan eil sgòradh AI ri làimh</string>
+    <string name="staff_listing_factor_no_factors">Sgòr ìosal gun factaran taice</string>
+    <string name="staff_listing_factor_parse_error">Cha ghabh freagairt AI leughadh</string>
 </resources>

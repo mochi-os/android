@@ -325,4 +325,5 @@
     </plurals>
     <string name="wikis_settings_source_deleted">Wiki sumber geus dihapus.</string>
     <string name="wikis_editor_changed">Kaca ieu dirobah di tempat séjén.</string>
+    <string name="wikis_history_viewing_deleted">Nempo riwayat pikeun %1$s, kaca parantos dihapus</string>
 </resources>

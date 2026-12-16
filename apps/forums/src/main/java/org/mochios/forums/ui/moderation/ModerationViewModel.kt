@@ -47,6 +47,14 @@ data class ModerationUiState(
     val log: List<ModerationLogEntry> = emptyList(),
     val restrictions: List<Restriction> = emptyList(),
     val settings: ModerationSettings? = null,
+    /**
+     * Counts each time [settings] were read, saved or kept after a save that
+     * failed: the settings tab puts its controls back on each. Not the
+     * settings' identity: a state equal to the one held is never passed on, and
+     * a refused save's reread, or the settings kept when it went unread, equal
+     * what the tab was seeded from.
+     */
+    val revision: Int = 0,
     /** Snackbar/toast message resource for a finished action. */
     val actionMessage: Int? = null,
     /** A tab or the settings failed to load; a refused action is a [ModerationViewModel.failures] event. */
@@ -210,7 +218,7 @@ class ModerationViewModel @Inject constructor(
         viewModelScope.launch {
             try {
                 val settings = repository.moderationSettings(forumId)
-                _uiState.value = _uiState.value.copy(settings = settings)
+                _uiState.value = _uiState.value.copy(settings = settings, revision = _uiState.value.revision + 1)
             } catch (e: Exception) {
                 _uiState.value = _uiState.value.copy(error = e.toMochiError())
             }
@@ -223,6 +231,7 @@ class ModerationViewModel @Inject constructor(
                 repository.saveModerationSettings(forumId, settings)
                 _uiState.value = _uiState.value.copy(
                     settings = settings,
+                    revision = _uiState.value.revision + 1,
                     actionMessage = R.string.forums_moderation_settings_updated,
                 )
             } catch (e: Exception) {
@@ -233,10 +242,15 @@ class ModerationViewModel @Inject constructor(
                     // Awaited first, as loadTab does: the error shown above may
                     // be cleared while this read is on its way.
                     val held = repository.moderationSettings(forumId)
-                    _uiState.value = _uiState.value.copy(settings = held)
+                    _uiState.value = _uiState.value.copy(settings = held, revision = _uiState.value.revision + 1)
                 } catch (e: CancellationException) {
                     throw e
                 } catch (_: Exception) {
+                    // Unread as well, as with no connection: the controls go
+                    // back to what the forum is known to hold, and the tab lets
+                    // go of the edit it last sent, so the same edit made again
+                    // is sent again.
+                    _uiState.value = _uiState.value.copy(revision = _uiState.value.revision + 1)
                 }
             }
         }

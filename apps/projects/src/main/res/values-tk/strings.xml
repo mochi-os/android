@@ -338,4 +338,7 @@
     <string name="projects_create_attachments_failed">Goşup bolmady: %1$s</string>
     <string name="projects_activity_unknown">Näbelli</string>
     <string name="projects_create_allow_search">Islendik adamyň proýekt gözlemegine rugsat bermek</string>
+    <string name="projects_create_attachment_unreadable">Faýl okalmady</string>
+    <string name="projects_request_merge_failed">Şahalary birleşdirip bolmady.</string>
+    <string name="projects_request_merge_unrecorded">Şahalar birleşdirildi, emma birleşdirme haýyşyny entek birleşdirilen diýip bellemek mümkin bolmady.</string>
 </resources>

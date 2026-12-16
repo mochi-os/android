@@ -47,6 +47,12 @@
     <string name="auth_server_url">伺服器網址</string>
     <string name="auth_email">電郵</string>
     <string name="auth_email_code">電郵驗證碼</string>
+    <string name="auth_unsent">冇傳送驗證碼。</string>
+    <string name="auth_unsent_limit">冇傳送驗證碼：要求嘅驗證碼太多。請稍後再試。</string>
+    <string name="auth_unsent_delivery">冇傳送驗證碼：電郵傳送唔到。請稍後再試。</string>
+    <string name="auth_unsent_disabled">冇傳送驗證碼：呢個伺服器唔會用電郵傳送登入驗證碼。</string>
+    <string name="auth_unsent_signup">冇傳送驗證碼：呢個伺服器暫時唔接受新帳戶。</string>
+    <string name="auth_unsent_address">冇傳送驗證碼：電郵地址無效。</string>
     <string name="auth_link_rules">守則</string>
     <string name="common_copy">複製</string>
     <string name="comment_edited">（已編輯）</string>
@@ -429,4 +435,5 @@
     <string name="auth_oauth_email_exists_unnamed">已經有帳戶用緊呢個電郵。請先登入，再喺驗證設定度連結你用過嘅帳戶。</string>
     <string name="auth_oauth_email_unverified_unnamed">嗰個帳戶嘅電郵未經驗證</string>
     <string name="auth_oauth_already_linked_unnamed">呢個帳戶已經連結咗另一個用戶</string>
+    <string name="file_too_large">檔案太大</string>
 </resources>

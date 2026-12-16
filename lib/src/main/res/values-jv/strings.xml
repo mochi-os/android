@@ -429,4 +429,11 @@
     <string name="auth_oauth_email_exists_unnamed">Akun karo email iku wis ana. Mlebu dhisik, banjur sambungaké akun sing sampéyan gunakaké saka setèlan auth sampéyan.</string>
     <string name="auth_oauth_email_unverified_unnamed">Email ing akun kuwi durung diverifikasi</string>
     <string name="auth_oauth_already_linked_unnamed">Akun kuwi wis ditautaké menyang panganggo liya</string>
+    <string name="auth_unsent">Ora ana kode sing dikirim.</string>
+    <string name="auth_unsent_limit">Ora ana kode sing dikirim: kakehan kode sing dijaluk. Coba maneh mengko.</string>
+    <string name="auth_unsent_delivery">Ora ana kode sing dikirim: email ora bisa dikirim. Coba maneh mengko.</string>
+    <string name="auth_unsent_disabled">Ora ana kode sing dikirim: server iki ora ngirim kode mlebu liwat email.</string>
+    <string name="auth_unsent_signup">Ora ana kode sing dikirim: server iki ora nampa akun anyar.</string>
+    <string name="auth_unsent_address">Ora ana kode sing dikirim: alamat email ora valid.</string>
+    <string name="file_too_large">File kegedhèn</string>
 </resources>

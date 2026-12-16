@@ -737,4 +737,8 @@
     <string name="market_checkout_unpaid">ການຊຳລະເງິນບໍ່ສຳເລັດ</string>
     <string name="market_checkout_check_failed">ກວດສອບການຊຳລະເງິນລົ້ມເຫຼວ</string>
     <string name="market_checkout_payment_processing">ກຳລັງປະມວນຜົນການຊຳລະເງິນ</string>
+    <string name="market_region_field_no_results">ບໍ່ພົບຜົນລັບ</string>
+    <string name="market_checkout_shipping_none">ການລົງປະກາດຂາຍນີ້ບໍ່ຈັດສົ່ງໄປປະເທດນີ້: %1$s</string>
+    <string name="market_listing_detail_closing">ການປະມູນກຳລັງປິດ…</string>
+    <string name="market_listing_detail_sale_lapsed">ທ່ານບໍ່ໄດ້ຈ່າຍເງິນທັນເວລາ, ສະນັ້ນການຂາຍນີ້ໝົດອາຍຸແລ້ວ.</string>
 </resources>

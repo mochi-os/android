@@ -684,4 +684,12 @@
     <string name="system_status_bluesky_relay">Bluesky ထပ်ဆင့်ပို့ဆာဗာ</string>
     <string name="domain_handles">သုံးစွဲသူအမည်များ</string>
     <string name="domain_handles_open">အားလုံးအတွက် ဖွင့်ရန်</string>
+    <string name="system_settings_file_large">ဖိုင် ကြီးလွန်းသည်</string>
+    <string name="account_data_new">ထုတ်ယူမှု အသစ်</string>
+    <string name="sessions_tokens">တိုကင်များ</string>
+    <string name="sessions_revoke_token_title">ဤတိုကင်ကို ရုပ်သိမ်းမလား?</string>
+    <string name="sessions_revoke_token_message">၎င်းကို အသုံးပြုသည့် မည်သည့်အရာမျှ သင့်ကိုယ်စား ဆောင်ရွက်နိုင်တော့မည် မဟုတ်ပါ။</string>
+    <string name="domain_tls_off_title">အလိုအလျောက် လက်မှတ်များကို ပိတ်မလား။</string>
+    <string name="domain_tls_off_message">\"%1$s\" အတွက် လက်မှတ်တစ်ခုမျှ ထည့်သွင်းထားခြင်း မရှိသဖြင့် သင်တစ်ခုထည့်သွင်းသည်အထိ HTTPS ဖြင့် ဝန်ဆောင်မှုပေးခြင်း ရပ်တန့်သွားပါမည်။</string>
+    <string name="domain_tls_off">ပိတ်ရန်</string>
 </resources>

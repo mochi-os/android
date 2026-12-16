@@ -8,6 +8,8 @@ package org.mochios.wikis.model
 data class WikiSettings(
     val home: String = "",
     val source: String? = null,
+    /** A replica's source by name, as the directory gives it; blank when none is known. */
+    val name: String = "",
     val extra: Map<String, String> = emptyMap(),
 )
 

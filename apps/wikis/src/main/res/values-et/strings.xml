@@ -326,4 +326,5 @@
     </plurals>
     <string name="wikis_settings_source_deleted">Lähteviki on kustutatud.</string>
     <string name="wikis_editor_changed">Seda lehte muudeti mujal.</string>
+    <string name="wikis_history_viewing_deleted">Vaatan ajalugu lehele %1$s, leht on kustutatud</string>
 </resources>

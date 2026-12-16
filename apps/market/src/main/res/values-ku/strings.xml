@@ -742,4 +742,8 @@
     <string name="market_checkout_unpaid">Dayîn temam nebû</string>
     <string name="market_checkout_check_failed">Kontrolkirina dayînê neserkeftî bû</string>
     <string name="market_checkout_payment_processing">Dayîn tê pêvajokirin</string>
+    <string name="market_region_field_no_results">Encam nehat dîtin</string>
+    <string name="market_checkout_shipping_none">Ev lîste ji vî welatî re nayê şandin: %1$s</string>
+    <string name="market_listing_detail_closing">Mezad tê girtin…</string>
+    <string name="market_listing_detail_sale_lapsed">Te di wextê xwe de pere neda, ji ber vê yekê ev firotin betal bû.</string>
 </resources>

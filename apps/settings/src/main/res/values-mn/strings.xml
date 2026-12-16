@@ -697,4 +697,12 @@
     <string name="system_status_bluesky_relay">Bluesky дамжуулагч</string>
     <string name="domain_handles">Хэрэглэгчийн нэрс</string>
     <string name="domain_handles_open">Бүгдэд нээх</string>
+    <string name="system_settings_file_large">Файл хэт том</string>
+    <string name="account_data_new">Шинэ экспорт</string>
+    <string name="sessions_tokens">Токенууд</string>
+    <string name="sessions_revoke_token_title">Энэ токеныг хүчингүй болгох уу?</string>
+    <string name="sessions_revoke_token_message">Үүнийг ашигладаг юу ч цаашид таны нэрийн өмнөөс үйлдэл хийж чадахгүй.</string>
+    <string name="domain_tls_off_title">Автомат гэрчилгээг унтраах уу?</string>
+    <string name="domain_tls_off_message">\"%1$s\"-д гэрчилгээ суулгаагүй тул та нэгийг суулгах хүртэл HTTPS-ээр үйлчлэхээ болино.</string>
+    <string name="domain_tls_off">Унтраах</string>
 </resources>

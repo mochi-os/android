@@ -326,4 +326,5 @@
     </plurals>
     <string name="wikis_settings_source_deleted">Викии манбаъ нест карда шуд.</string>
     <string name="wikis_editor_changed">Ин саҳифа дар ҷои дигар тағйир дода шудааст.</string>
+    <string name="wikis_history_viewing_deleted">Дидани таърих барои %1$s, саҳифа нест карда шудааст</string>
 </resources>

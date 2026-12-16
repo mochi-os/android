@@ -323,4 +323,5 @@
     </plurals>
     <string name="wikis_settings_source_deleted">Wiki nguồn đã bị xóa.</string>
     <string name="wikis_editor_changed">Trang này đã được thay đổi ở nơi khác.</string>
+    <string name="wikis_history_viewing_deleted">Đang xem lịch sử của %1$s, trang đã bị xóa</string>
 </resources>

@@ -388,4 +388,7 @@
         <item quantity="one">Bisher %s Quelle hinzugefügt; der Rest folgt</item>
         <item quantity="other">Bisher %s Quellen hinzugefügt; der Rest folgt</item>
     </plurals>
+    <string name="feeds_post_publishing">Wird an Ihre anderen Konten gesendet</string>
+    <string name="feeds_post_publish_failed">Nicht alle Kopien Ihres Beitrags wurden gesendet</string>
+    <string name="feeds_comment_not_sent">Nicht gesendet</string>
 </resources>

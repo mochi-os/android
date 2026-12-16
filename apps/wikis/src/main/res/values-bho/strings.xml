@@ -326,4 +326,5 @@
     </plurals>
     <string name="wikis_settings_source_deleted">स्रोत विकी मिटा दिहल गइल बा।</string>
     <string name="wikis_editor_changed">ई पन्ना कहीं अउरी बदल दिहल गइल।</string>
+    <string name="wikis_history_viewing_deleted">%1$s खातिर इतिहास देखावल जा रहल बा, पन्ना हटा दिहल गइल बा</string>
 </resources>

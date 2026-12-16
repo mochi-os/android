@@ -9,7 +9,12 @@ import android.content.Context
 import com.google.gson.Gson
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.sync.Semaphore
+import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import org.mochios.android.api.ApiError
@@ -38,6 +43,7 @@ import org.mochios.calendars.model.TokenResponse
 import org.mochios.calendars.model.TokensResponse
 import org.mochios.calendars.model.Event
 import org.mochios.calendars.model.Instance
+import org.mochios.calendars.model.InstancesResponse
 import org.mochios.calendars.model.LinkResponse
 import org.mochios.calendars.model.Preferences
 import org.mochios.calendars.model.GrantResponse
@@ -291,6 +297,54 @@ class CalendarsRepository @Inject constructor(
     }
 
     /**
+     * Every occurrence between [start] and [finish], as [listEvents] gives
+     * them, asked for until none is left out, as the web's list asks. The
+     * server cuts an answer at the most one listing holds ([InstancesResponse.full]),
+     * when what it left out can fall anywhere in the range, or else at one
+     * event's share of the range, the same number of occurrences whatever the
+     * range, so a shorter range holds more of the series. A cut range longer
+     * than a week is asked for again as two halves, each in turn halved while
+     * it is cut, and their answers joined, an occurrence crossing the middle
+     * kept once; below a week a range is halved, down to a day, only while
+     * its answer is full, so a series dense enough to fill a week's share is
+     * not asked for again day by day. The parts are asked for [PARTS] at a
+     * time. The second of the pair says a part's own answer is still cut.
+     */
+    suspend fun wholeEvents(
+        start: Long,
+        finish: Long,
+        calendars: List<String>,
+        timezone: String,
+    ): Pair<List<Instance>, Boolean> {
+        val answer = whole(start, finish, calendars.joinToString(","), timezone, Semaphore(PARTS))
+        return answer.instances to answer.truncated
+    }
+
+    private suspend fun whole(
+        start: Long,
+        finish: Long,
+        calendars: String,
+        timezone: String,
+        gate: Semaphore,
+    ): InstancesResponse {
+        val data = gate.withPermit { call { api.listEvents(start, finish, calendars, timezone).unwrap() } }
+        val span = finish - start
+        if (!data.truncated || span <= DAY || (span <= WEEK && !data.full)) return data
+        val middle = start + span / 2
+        val halves = coroutineScope {
+            listOf(
+                async { whole(start, middle, calendars, timezone, gate) },
+                async { whole(middle, finish, calendars, timezone, gate) },
+            ).awaitAll()
+        }
+        return data.copy(
+            instances = halves.flatMap { half -> half.instances }.distinctBy { instance -> instance.identity },
+            truncated = halves.any { half -> half.truncated },
+            full = halves.any { half -> half.full },
+        )
+    }
+
+    /**
      * Where the named calendars' events begin and end; an empty [calendars]
      * means all of them. The list view pages between these, and pages on
      * regardless when something recurs without an end.
@@ -396,11 +450,19 @@ class CalendarsRepository @Inject constructor(
      * server moved on, so the event is read again and the cut applied to
      * that copy; given the event as the caller [stored] it, the cut is
      * written over that copy alone and a 412 is the caller's to answer. A
-     * floating series reads, and is cut, in the [user]'s zone.
+     * floating series reads, and is cut, in the [user]'s zone. [given] is the
+     * reading the listing gives the occurrence where its zone skips it, which
+     * a floating series is cut before.
      */
-    suspend fun truncateEvent(event: String, occurrence: Long, stored: Event? = null, user: String = CalendarsMapping.UTC): Event? {
+    suspend fun truncateEvent(
+        event: String,
+        occurrence: Long,
+        stored: Event? = null,
+        user: String = CalendarsMapping.UTC,
+        given: String? = null,
+    ): Event? {
         suspend fun cut(current: Event): Event? {
-            val components = truncated(current.components, occurrence, user)
+            val components = truncated(current.components, occurrence, user, given)
             if (components == null) {
                 deleteEvent(event, current.etag)
                 return null
@@ -476,5 +538,14 @@ class CalendarsRepository @Inject constructor(
 
     private companion object {
         val TEXT = "text/plain".toMediaType()
+
+        /** The shortest range [wholeEvents] halves a full answer to. */
+        const val DAY = 86_400L
+
+        /** The shortest range [wholeEvents] halves an answer cut at one event's share to. */
+        const val WEEK = 7 * DAY
+
+        /** How many of a cut range's parts [wholeEvents] asks for at once. */
+        const val PARTS = 4
     }
 }

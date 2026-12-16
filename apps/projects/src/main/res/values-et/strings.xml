@@ -338,4 +338,7 @@
     <string name="projects_create_attachments_failed">Manustamine ebaõnnestus: %1$s</string>
     <string name="projects_activity_unknown">Tundmatu</string>
     <string name="projects_create_allow_search">Luba kõigil otsida projekti</string>
+    <string name="projects_create_attachment_unreadable">Faili lugemine ebaõnnestus</string>
+    <string name="projects_request_merge_failed">Harusid ei õnnestunud liita.</string>
+    <string name="projects_request_merge_unrecorded">Harud liideti, kuid liitmistaotlust ei õnnestunud veel liidetuks märkida.</string>
 </resources>

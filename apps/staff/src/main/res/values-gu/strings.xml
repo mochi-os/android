@@ -467,6 +467,7 @@
     <string name="staff_audit_action_order_refund_failed">રિફંડ નિષ્ફળ થયું</string>
     <string name="staff_audit_action_payment_refunded">પેમેન્ટ રિફંડ થયું</string>
     <string name="staff_audit_action_payment_refund_failed">પેમેન્ટનું રિફંડ નિષ્ફળ થયું</string>
+    <string name="staff_audit_action_payment_refund_partial">પેમેન્ટ આંશિક રીતે રિફંડ થયું</string>
     <string name="staff_audit_reason_payment_unavailable">પેમેન્ટ ઉપલબ્ધ નથી</string>
     <string name="staff_audit_reason_duplicate">Stripe એકાઉન્ટ બીજા એકાઉન્ટ સાથે જોડાયેલું છે</string>
     <string name="staff_audit_via_staff">સ્ટાફ દ્વારા રિફંડ થયું</string>
@@ -492,4 +493,14 @@
         <item quantity="one">%1$s રિફંડ થયું; %2$s ચાર્જ રિફંડ થઈ શક્યો નહીં</item>
         <item quantity="other">%1$s રિફંડ થયું; %2$s ચાર્જ રિફંડ થઈ શક્યા નહીં</item>
     </plurals>
+    <string name="staff_listing_created">બનાવ્યું</string>
+    <string name="staff_listing_pricing">પ્રાઇસિંગ</string>
+    <string name="staff_listing_pricing_auction">હરાજી</string>
+    <string name="staff_listing_pricing_fixed">નિશ્ચિત કિંમત</string>
+    <string name="staff_listing_pricing_pwyw">તમને જે જોઈએ તે ચૂકવો</string>
+    <string name="staff_listing_pricing_subscription">સબ્સ્ક્રિપ્શન</string>
+    <string name="staff_listing_type">પ્રકાર</string>
+    <string name="staff_listing_factor_ai_unavailable">AI સ્કોરિંગ અનુપલબ્ધ</string>
+    <string name="staff_listing_factor_no_factors">સહાયક પરિબળો વિના ઓછો સ્કોર</string>
+    <string name="staff_listing_factor_parse_error">AI જવાબ વાંચી શકાતો નથી</string>
 </resources>

@@ -335,4 +335,7 @@
     <string name="projects_create_attachments_failed">មិនអាចភ្ជាប់បានទេ៖ %1$s</string>
     <string name="projects_activity_unknown">មិនស្គាល់</string>
     <string name="projects_create_allow_search">អនុញ្ញាតឱ្យអ្នកណាក៏អាចស្វែងរកគម្រោង</string>
+    <string name="projects_create_attachment_unreadable">បរាជ័យក្នុងការអានឯកសារ</string>
+    <string name="projects_request_merge_failed">មិនអាចបញ្ចូលមែកធាងបានទេ។</string>
+    <string name="projects_request_merge_unrecorded">មែកធាងត្រូវបានបញ្ចូលហើយ ប៉ុន្តែការស្នើសុំបញ្ចូលមិនទាន់អាចសម្គាល់ថាបានបញ្ចូលនៅឡើយទេ។</string>
 </resources>

@@ -326,4 +326,5 @@
     </plurals>
     <string name="wikis_settings_source_deleted">Nabura na ang pinagmulang wiki.</string>
     <string name="wikis_editor_changed">Binago ang pahinang ito sa ibang lugar.</string>
+    <string name="wikis_history_viewing_deleted">Tinitingnan ang kasaysayan ng %1$s, binura na ang pahina</string>
 </resources>

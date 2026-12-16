@@ -207,11 +207,17 @@ class MessageThreadViewModel @Inject constructor(
      * Send the draft. A read under way is dropped, since its answer may predate
      * the message, and read again once the message is in; the message joins
      * the list once, whatever a read brought meanwhile.
+     *
+     * As in Chat, the text leaves the composer as the send starts, so
+     * whatever is typed meanwhile belongs to the next message and the answer
+     * does not clear it. A send that fails puts its text back: alone if the
+     * composer is still empty, else ahead of what was typed since, so neither
+     * is lost.
      */
     fun sendMessage() {
         val trimmed = _state.value.draft.trim()
         if (trimmed.isEmpty() || _state.value.isSending || resolvedThreadId.isEmpty()) return
-        _state.value = _state.value.copy(isSending = true)
+        _state.value = _state.value.copy(isSending = true, draft = "")
         val interrupted = refreshing?.isActive == true
         refreshing?.cancel()
         viewModelScope.launch {
@@ -220,7 +226,6 @@ class MessageThreadViewModel @Inject constructor(
                     repo.sendMessage(resolvedThreadId, trimmed).also { saved ->
                         val messages = _state.value.messages
                         _state.value = _state.value.copy(
-                            draft = "",
                             isSending = false,
                             messages = if (messages.any { it.id == saved.id }) messages else messages + saved,
                         )
@@ -230,7 +235,11 @@ class MessageThreadViewModel @Inject constructor(
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                _state.value = _state.value.copy(isSending = false)
+                val typed = _state.value.draft
+                _state.value = _state.value.copy(
+                    isSending = false,
+                    draft = if (typed.isBlank()) trimmed else trimmed + "\n" + typed,
+                )
                 _events.send(MessageThreadEvent.Error(e.toMochiError()))
             }
             if (interrupted) refresh()

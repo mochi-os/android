@@ -326,4 +326,5 @@
     </plurals>
     <string name="wikis_settings_source_deleted">سرچینه ویکي ړنګ شوی.</string>
     <string name="wikis_editor_changed">دا پاڼه بل ځای کې بدله شوې ده.</string>
+    <string name="wikis_history_viewing_deleted">د %1$s لپاره تاریخ ښکاره کیږي، پاڼه ړنګه شوې ده</string>
 </resources>

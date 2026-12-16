@@ -5,6 +5,7 @@
 
 package org.mochios.crm.ui.crmlist
 
+import android.net.Uri
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.isToggleable
@@ -31,7 +32,13 @@ import org.mochios.crm.R
 import org.mochios.crm.until
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import java.io.ByteArrayInputStream
+import java.io.ByteArrayOutputStream
+import java.util.zip.ZipEntry
+import java.util.zip.ZipOutputStream
+import org.mochios.android.R as MochiR
 
 /**
  * The CRM list says when an unsubscribe or a pull fails over it, and a new
@@ -141,5 +148,35 @@ class CrmListTest {
         assertEquals("Allow anyone to view CRM", context.getString(R.string.crm_create_public))
         assertTrue(rule.onAllNodesWithText(context.getString(R.string.crm_create_allow_search)).fetchSemanticsNodes().isNotEmpty())
         assertTrue(rule.onAllNodesWithText(context.getString(R.string.crm_create_public)).fetchSemanticsNodes().isNotEmpty())
+    }
+
+    /** A picked document the test serves as [bytes]. */
+    private fun document(name: String, bytes: ByteArray): Uri {
+        val uri = Uri.parse("content://org.example.documents/$name")
+        shadowOf(context.contentResolver).registerInputStreamSupplier(uri) { ByteArrayInputStream(bytes) }
+        return uri
+    }
+
+    @Test
+    fun `a backup past what the server imports is refused unread, and one that is no backup says so`() {
+        // A zip whose JSON inflates one megabyte past the server's import limit.
+        val bomb = ByteArrayOutputStream().also { bytes ->
+            ZipOutputStream(bytes).use { zip ->
+                zip.putNextEntry(ZipEntry("crm.json"))
+                val block = ByteArray(1 shl 20) { ' '.code.toByte() }
+                repeat((BACKUP_LIMIT shr 20) + 1) { zip.write(block) }
+                zip.closeEntry()
+            }
+        }.toByteArray()
+        val model = CreateCrmViewModel(server.repository())
+        model.readBackup(document("large.zip", bomb))
+        until("the large backup's refusal") { model.uiState.value.backupReadFailed != null }
+        assertEquals("THE POINT: said too large", MochiR.string.file_too_large, model.uiState.value.backupReadFailed)
+        assertNull(model.uiState.value.backupPrefill)
+
+        model.consumeBackupReadFailed()
+        model.readBackup(document("notes.txt", "not a backup".toByteArray()))
+        until("the stray file's refusal") { model.uiState.value.backupReadFailed != null }
+        assertEquals(R.string.crm_design_import_failed, model.uiState.value.backupReadFailed)
     }
 }

@@ -209,4 +209,26 @@ class SystemSettingsSaveTest {
         assertEquals(MochiError.Local(R.string.system_settings_read_failed), model.uiState.value.error)
         assertFalse(model.stepUp.visible.value)
     }
+
+    @Test
+    fun `a document longer than a setting holds is refused before any step-up, and not read past the limit`() {
+        val document = Uri.parse("content://org.mochios.test/huge.log")
+        var given = 0L
+        // Endless, as a large file is to a reader that would take it whole.
+        shadowOf(context.contentResolver).registerInputStream(document, object : java.io.InputStream() {
+            override fun read(): Int = 'x'.code.also { given++ }
+            override fun read(b: ByteArray, off: Int, len: Int): Int {
+                java.util.Arrays.fill(b, off, off + len, 'x'.code.toByte())
+                given += len
+                return len
+            }
+        })
+        val model = model()
+        model.upload("fcm.firebase_config", document)
+        until { model.uiState.value.error != null }
+        assertEquals(MochiError.Local(R.string.system_settings_file_large), model.uiState.value.error)
+        assertFalse(model.stepUp.visible.value)
+        assertEquals(FILE_LIMIT + 1L, given)
+        assertEquals(emptyList<String>(), saved)
+    }
 }

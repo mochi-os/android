@@ -466,6 +466,7 @@
     <string name="staff_audit_action_order_refund_failed">การคืนเงินล้มเหลว</string>
     <string name="staff_audit_action_payment_refunded">คืนเงินการชำระเงินแล้ว</string>
     <string name="staff_audit_action_payment_refund_failed">การคืนเงินการชำระเงินล้มเหลว</string>
+    <string name="staff_audit_action_payment_refund_partial">คืนเงินการชำระเงินบางส่วนแล้ว</string>
     <string name="staff_audit_reason_payment_unavailable">ไม่สามารถชำระเงินได้</string>
     <string name="staff_audit_reason_duplicate">บัญชี Stripe เชื่อมโยงกับบัญชีอื่นอยู่</string>
     <string name="staff_audit_via_staff">ทีมงานคืนเงินแล้ว</string>
@@ -490,4 +491,14 @@
     <plurals name="staff_payments_toast_unrefunded">
         <item quantity="other">คืนเงิน %1$s แล้ว; ไม่สามารถคืนเงิน %2$s รายการได้</item>
     </plurals>
+    <string name="staff_listing_created">สร้างแล้ว</string>
+    <string name="staff_listing_pricing">การกำหนดราคา</string>
+    <string name="staff_listing_pricing_auction">การประมูล</string>
+    <string name="staff_listing_pricing_fixed">ราคาคงที่</string>
+    <string name="staff_listing_pricing_pwyw">จ่ายตามที่คุณต้องการ</string>
+    <string name="staff_listing_pricing_subscription">การสมัครสมาชิก</string>
+    <string name="staff_listing_type">ประเภท</string>
+    <string name="staff_listing_factor_ai_unavailable">การให้คะแนนด้วย AI ไม่พร้อมใช้งาน</string>
+    <string name="staff_listing_factor_no_factors">คะแนนต่ำโดยไม่มีปัจจัยสนับสนุน</string>
+    <string name="staff_listing_factor_parse_error">อ่านคำตอบของ AI ไม่ได้</string>
 </resources>

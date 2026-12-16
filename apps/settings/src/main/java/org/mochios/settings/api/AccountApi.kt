@@ -299,8 +299,8 @@ interface AccountApi {
     @GET("settings/-/user/account/export/status")
     suspend fun exportStatus(): Response<ExportResponse>
 
-    /** The built bundle itself, not a JSON envelope; the server deletes it as
-     *  it serves it. @Streaming keeps it off the heap. */
+    /** The built bundle itself, not a JSON envelope; the server keeps it until
+     *  it expires or a new export replaces it. @Streaming keeps it off the heap. */
     @Streaming
     @GET("settings/-/user/account/export/download")
     suspend fun downloadExport(@Query("file") file: String): Response<ResponseBody>

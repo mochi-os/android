@@ -742,4 +742,8 @@
     <string name="market_checkout_unpaid">ادائیگی مکمل نہیں ہوئی</string>
     <string name="market_checkout_check_failed">ادائیگی چیک کرنے میں ناکامی</string>
     <string name="market_checkout_payment_processing">ادائیگی پر کارروائی ہو رہی ہے</string>
+    <string name="market_region_field_no_results">کوئی نتیجہ نہیں ملا</string>
+    <string name="market_checkout_shipping_none">یہ لسٹنگ اس ملک میں نہیں بھیجی جاتی: %1$s</string>
+    <string name="market_listing_detail_closing">نیلامی بند ہو رہی ہے…</string>
+    <string name="market_listing_detail_sale_lapsed">آپ نے وقت پر ادائیگی نہیں کی، اس لیے یہ فروخت منسوخ ہو گئی۔</string>
 </resources>

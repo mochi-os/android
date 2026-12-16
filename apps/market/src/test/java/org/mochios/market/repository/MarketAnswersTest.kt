@@ -107,6 +107,21 @@ class MarketAnswersTest {
     }
 
     @Test
+    fun `a profile is read from the public profile, the user's own with its listings and sales`() {
+        server.data("-/accounts/get", """{"id": "me", "name": "Ana", "stripe": "acct_1"}""")
+        server.data(
+            "-/accounts/profile",
+            """{"id": "me", "name": "Ana", "sales": 4, "listings": [{"id": "l1", "title": "Lamp", "photo": "p1"}]}""",
+        )
+        val profile = runBlocking { repository.getProfile("me") }
+        assertEquals("THE POINT (#342): the profile route, as any visitor reads it", 1, server.of("-/accounts/profile").size)
+        assertEquals("me", server.of("-/accounts/profile").single().fields["id"])
+        assertEquals(0, server.of("-/accounts/get").size)
+        assertEquals(4L, profile.sales)
+        assertEquals(listOf("l1"), profile.listings.map { it.id })
+    }
+
+    @Test
     fun `the shipping regions are read once`() {
         server.data("-/shipping/regions", """{"countries": ["GB"], "groups": {"world": []}}""")
         val first = runBlocking { repository.shippingRegions() }

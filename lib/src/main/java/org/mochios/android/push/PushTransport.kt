@@ -24,6 +24,7 @@ import org.mochios.android.BuildConfig
 import org.mochios.android.api.Pinned
 import org.mochios.android.auth.AuthRepository
 import org.mochios.android.auth.SessionManager
+import org.mochios.android.util.Failures
 import org.mochios.android.util.catching
 
 /**
@@ -131,7 +132,7 @@ object PushTransport {
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
-            Log.w(TAG, "owed push account removals not settled: ${e.message}")
+            Failures.log(TAG, "Settling owed push account removals", e)
         }
 
         val authRepository = deps.authRepository()
@@ -143,7 +144,7 @@ object PushTransport {
             // transport.
             throw e
         } catch (e: Exception) {
-            Log.w(TAG, "fetchSetup failed: ${e.javaClass.simpleName}: ${e.message}", e)
+            Failures.log(TAG, "fetchSetup", e)
             null
         }
         // The transport is the decision everything below branches on, and is all

@@ -430,4 +430,11 @@
     <string name="auth_oauth_email_exists_unnamed">उस ईमेल वाला खाता पहले से मौजूद है। पहले साइन इन करें, फिर अपनी ऑथ सेटिंग्स से वह खाता लिंक करें जिसका आपने इस्तेमाल किया था।</string>
     <string name="auth_oauth_email_unverified_unnamed">उस खाते का ईमेल सत्यापित नहीं है</string>
     <string name="auth_oauth_already_linked_unnamed">वह अकाउंट पहले से दूसरे यूज़र से लिंक है</string>
+    <string name="auth_unsent">कोई कोड नहीं भेजा गया।</string>
+    <string name="auth_unsent_limit">कोई कोड नहीं भेजा गया: बहुत अधिक कोड माँगे गए हैं। बाद में फिर से कोशिश करें।</string>
+    <string name="auth_unsent_delivery">कोई कोड नहीं भेजा गया: ईमेल नहीं भेजा जा सका। बाद में फिर से कोशिश करें।</string>
+    <string name="auth_unsent_disabled">कोई कोड नहीं भेजा गया: यह सर्वर ईमेल से लॉगिन कोड नहीं भेजता।</string>
+    <string name="auth_unsent_signup">कोई कोड नहीं भेजा गया: यह सर्वर नए खाते नहीं ले रहा है।</string>
+    <string name="auth_unsent_address">कोई कोड नहीं भेजा गया: ईमेल पता मान्य नहीं है।</string>
+    <string name="file_too_large">फ़ाइल बहुत बड़ी है</string>
 </resources>

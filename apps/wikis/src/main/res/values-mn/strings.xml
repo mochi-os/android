@@ -326,4 +326,5 @@
     </plurals>
     <string name="wikis_settings_source_deleted">Эх wiki устгагдсан.</string>
     <string name="wikis_editor_changed">Энэ хуудсыг өөр газар өөрчилсөн байна.</string>
+    <string name="wikis_history_viewing_deleted">%1$s-н түүхийг үзэж байна, хуудас устгагдсан</string>
 </resources>

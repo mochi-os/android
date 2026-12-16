@@ -697,4 +697,12 @@
     <string name="system_status_bluesky_relay">Bluesky ਰਿਲੇ</string>
     <string name="domain_handles">ਉਪਭੋਗਤਾ ਨਾਮ</string>
     <string name="domain_handles_open">ਸਭ ਲਈ ਖੋਲ੍ਹੋ</string>
+    <string name="system_settings_file_large">ਫਾਈਲ ਬਹੁਤ ਵੱਡੀ ਹੈ</string>
+    <string name="account_data_new">ਨਵਾਂ ਨਿਰਯਾਤ</string>
+    <string name="sessions_tokens">ਟੋਕਨ</string>
+    <string name="sessions_revoke_token_title">ਕੀ ਇਹ ਟੋਕਨ ਵਾਪਸ ਲੈਣਾ ਹੈ?</string>
+    <string name="sessions_revoke_token_message">ਇਸਨੂੰ ਵਰਤਣ ਵਾਲੀ ਕੋਈ ਵੀ ਚੀਜ਼ ਹੁਣ ਤੁਹਾਡੀ ਤਰਫ਼ੋਂ ਕੰਮ ਨਹੀਂ ਕਰ ਸਕੇਗੀ।</string>
+    <string name="domain_tls_off_title">ਆਟੋਮੈਟਿਕ ਸਰਟੀਫਿਕੇਟ ਬੰਦ ਕਰਨੇ ਹਨ?</string>
+    <string name="domain_tls_off_message">\"%1$s\" ਲਈ ਕੋਈ ਸਰਟੀਫਿਕੇਟ ਇੰਸਟਾਲ ਨਹੀਂ ਕੀਤਾ ਗਿਆ, ਇਸ ਲਈ ਜਦੋਂ ਤੱਕ ਤੁਸੀਂ ਇੱਕ ਇੰਸਟਾਲ ਨਹੀਂ ਕਰਦੇ ਇਹ HTTPS ਉੱਤੇ ਸੇਵਾ ਦੇਣਾ ਬੰਦ ਕਰ ਦੇਵੇਗਾ।</string>
+    <string name="domain_tls_off">ਬੰਦ ਕਰੋ</string>
 </resources>

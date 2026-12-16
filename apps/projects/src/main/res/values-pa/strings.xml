@@ -338,4 +338,7 @@
     <string name="projects_create_attachments_failed">ਨੱਥੀ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ: %1$s</string>
     <string name="projects_activity_unknown">ਅਣਜਾਣ</string>
     <string name="projects_create_allow_search">ਕਿਸੇ ਨੂੰ ਵੀ ਪ੍ਰੋਜੈਕਟ ਖੋਜਣ ਦੀ ਆਗਿਆ ਦਿਓ</string>
+    <string name="projects_create_attachment_unreadable">ਫਾਈਲ ਪੜ੍ਹਨ ਵਿੱਚ ਅਸਫਲ</string>
+    <string name="projects_request_merge_failed">ਬ੍ਰਾਂਚਾਂ ਮਰਜ ਨਹੀਂ ਹੋ ਸਕੀਆਂ।</string>
+    <string name="projects_request_merge_unrecorded">ਬ੍ਰਾਂਚਾਂ ਮਰਜ ਹੋ ਗਈਆਂ, ਪਰ ਮਰਜ ਬੇਨਤੀ ਨੂੰ ਅਜੇ ਮਰਜ ਹੋਈ ਵਜੋਂ ਚਿੰਨ੍ਹਿਤ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ।</string>
 </resources>

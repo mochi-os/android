@@ -430,4 +430,11 @@
     <string name="auth_oauth_email_exists_unnamed">Es existiert bereits ein Konto mit dieser E-Mail. Melden Sie sich zuerst an und verknüpfen Sie dann das verwendete Konto in Ihren Auth-Einstellungen.</string>
     <string name="auth_oauth_email_unverified_unnamed">Die E-Mail dieses Kontos ist nicht verifiziert</string>
     <string name="auth_oauth_already_linked_unnamed">Dieses Konto ist bereits mit einem anderen Benutzer verknüpft</string>
+    <string name="auth_unsent">Es wurde kein Code gesendet.</string>
+    <string name="auth_unsent_limit">Es wurde kein Code gesendet: Es wurden zu viele Codes angefordert. Versuchen Sie es später erneut.</string>
+    <string name="auth_unsent_delivery">Es wurde kein Code gesendet: Die E-Mail konnte nicht gesendet werden. Versuchen Sie es später erneut.</string>
+    <string name="auth_unsent_disabled">Es wurde kein Code gesendet: Dieser Server sendet keine Anmeldecodes per E-Mail.</string>
+    <string name="auth_unsent_signup">Es wurde kein Code gesendet: Dieser Server nimmt keine neuen Konten an.</string>
+    <string name="auth_unsent_address">Es wurde kein Code gesendet: Die E-Mail-Adresse ist ungültig.</string>
+    <string name="file_too_large">Datei zu groß</string>
 </resources>

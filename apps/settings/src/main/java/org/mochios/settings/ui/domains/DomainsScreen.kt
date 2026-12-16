@@ -172,12 +172,14 @@ fun DomainsScreen(
                                 viewModel.updateRoute(domain.domain, path, method, target, priority, enabled)
                             },
                             onRouteDelete = { path -> viewModel.deleteRoute(domain.domain, path) },
-                            onDelegationCreate = { path, owner, onCreated ->
-                                viewModel.createDelegation(domain.domain, path, owner, onCreated)
+                            onDelegationCreate = { path, owner, onDone ->
+                                viewModel.createDelegation(domain.domain, path, owner, onDone)
                             },
                             onDelegationDelete = { path, owner ->
                                 viewModel.deleteDelegation(domain.domain, path, owner)
                             },
+                            routeTargetsError = state.routeTargetsError,
+                            userSearchError = state.userSearchError,
                         )
                     }
                 }
@@ -219,8 +221,10 @@ internal fun DomainCard(
     onRouteCreate: (path: String, method: String, target: String, priority: Int) -> Unit,
     onRouteUpdate: (path: String, method: String, target: String, priority: Int, enabled: Boolean) -> Unit,
     onRouteDelete: (path: String) -> Unit,
-    onDelegationCreate: (path: String, owner: String, onCreated: () -> Unit) -> Unit,
+    onDelegationCreate: (path: String, owner: String, onDone: (String?) -> Unit) -> Unit,
     onDelegationDelete: (path: String, owner: String) -> Unit,
+    routeTargetsError: String? = null,
+    userSearchError: String? = null,
 ) {
     // Saved, so the card stays open while the list is read again after an
     // action, and when it scrolls away and back.
@@ -230,6 +234,7 @@ internal fun DomainCard(
         if (expanded && details == null) onExpand()
     }
     var showDeleteDomain by remember { mutableStateOf(false) }
+    var confirmTls by remember { mutableStateOf(false) }
     var showAddRoute by remember { mutableStateOf(false) }
     var editRoute by remember { mutableStateOf<Route?>(null) }
     var showAddDelegation by remember { mutableStateOf(false) }
@@ -290,7 +295,13 @@ internal fun DomainCard(
                                 modifier = Modifier.weight(1f),
                                 style = MaterialTheme.typography.bodyMedium,
                             )
-                            Switch(checked = domain.tls == 1, onCheckedChange = onTls)
+                            // Turning the automatic certificates off stops the
+                            // domain answering over HTTPS unless a certificate
+                            // was installed by hand, so only then is it asked.
+                            Switch(
+                                checked = domain.tls == 1,
+                                onCheckedChange = { on -> if (!on && !domain.certificate) confirmTls = true else onTls(on) },
+                            )
                         }
                         if (openable(domain, details)) {
                             Row(
@@ -420,11 +431,26 @@ internal fun DomainCard(
             dismissText = stringResource(MochiR.string.common_cancel),
         )
     }
+    if (confirmTls) {
+        MochiAlertDialog(
+            onDismissRequest = { confirmTls = false },
+            title = stringResource(R.string.domain_tls_off_title),
+            text = stringResource(R.string.domain_tls_off_message, domain.domain),
+            confirmText = stringResource(R.string.domain_tls_off),
+            destructive = true,
+            onConfirm = {
+                confirmTls = false
+                onTls(false)
+            },
+            dismissText = stringResource(MochiR.string.common_cancel),
+        )
+    }
     if (showAddRoute) {
         RouteDialog(
             initial = null,
             apps = apps,
             entities = entities,
+            error = routeTargetsError,
             onDismiss = { showAddRoute = false },
             onConfirm = { path, method, target, priority, _ ->
                 showAddRoute = false
@@ -437,6 +463,7 @@ internal fun DomainCard(
             initial = route,
             apps = apps,
             entities = entities,
+            error = routeTargetsError,
             onDismiss = { editRoute = null },
             onConfirm = { _, method, target, priority, enabled ->
                 editRoute = null
@@ -449,13 +476,18 @@ internal fun DomainCard(
         // refusal keeps what was typed and the user picked, as the web does.
         DelegationDialog(
             userResults = userResults,
+            searchError = userSearchError,
             busy = isDelegating,
             onSearch = onUserSearch,
             onDismiss = { onClearUserResults(); showAddDelegation = false },
-            onConfirm = { path, owner ->
-                onDelegationCreate(path, owner) {
-                    onClearUserResults()
-                    showAddDelegation = false
+            onConfirm = { path, owner, onFailed ->
+                onDelegationCreate(path, owner) { reason ->
+                    if (reason == null) {
+                        onClearUserResults()
+                        showAddDelegation = false
+                    } else {
+                        onFailed(reason)
+                    }
                 }
             },
         )
@@ -514,14 +546,18 @@ private fun RouteRow(route: Route, onEdit: () -> Unit, onDelete: () -> Unit) {
                 )
             }
         }
-        MochiIconButton(onClick = onEdit) {
-            Icon(Icons.Default.Edit, contentDescription = stringResource(R.string.route_edit))
-        }
-        MochiIconButton(onClick = { confirm = true }) {
-            Icon(
-                Icons.Default.Delete,
-                contentDescription = stringResource(R.string.route_delete),
-            )
+        // A delegate sees the administrator's routes on their domain, which
+        // only the administrator may change.
+        if (route.manageable) {
+            MochiIconButton(onClick = onEdit) {
+                Icon(Icons.Default.Edit, contentDescription = stringResource(R.string.route_edit))
+            }
+            MochiIconButton(onClick = { confirm = true }) {
+                Icon(
+                    Icons.Default.Delete,
+                    contentDescription = stringResource(R.string.route_delete),
+                )
+            }
         }
     }
     if (confirm) {
@@ -611,6 +647,7 @@ internal fun RouteDialog(
     entities: List<org.mochios.settings.api.RouteEntity>,
     onDismiss: () -> Unit,
     onConfirm: (path: String, method: String, target: String, priority: Int, enabled: Boolean) -> Unit,
+    error: String? = null,
 ) {
     var path by remember { mutableStateOf(initial?.path ?: "") }
     var method by remember { mutableStateOf(initial?.method ?: "app") }
@@ -688,6 +725,8 @@ internal fun RouteDialog(
         },
         confirmEnabled = target.isNotBlank(),
         dismissText = stringResource(MochiR.string.common_cancel),
+        // The pickers' lists are read as the dialog opens.
+        error = error,
     )
 }
 
@@ -799,13 +838,16 @@ private fun TargetPicker(
 @Composable
 private fun DelegationDialog(
     userResults: List<org.mochios.settings.api.UserSearchResult>,
+    searchError: String?,
     busy: Boolean,
     onSearch: (String) -> Unit,
     onDismiss: () -> Unit,
-    onConfirm: (path: String, owner: String) -> Unit,
+    onConfirm: (path: String, owner: String, onFailed: (String) -> Unit) -> Unit,
 ) {
     var path by remember { mutableStateOf("") }
     var query by remember { mutableStateOf("") }
+    // Why the server would not make the delegation, until the next try.
+    var failure by remember { mutableStateOf<String?>(null) }
     // The picked user: null until a search result is tapped. Selecting clears the
     // dropdown; editing the query again re-opens the search.
     var selected by remember { mutableStateOf<org.mochios.settings.api.UserSearchResult?>(null) }
@@ -820,10 +862,15 @@ private fun DelegationDialog(
                     onValueChange = {
                         query = it
                         selected = null
+                        failure = null
                         onSearch(it)
                     },
                     singleLine = true,
                     label = { Text(stringResource(R.string.domain_delegation_user)) },
+                    // A search that failed is said here, never read as there
+                    // being no such user.
+                    isError = searchError != null,
+                    supportingText = searchError?.let { { Text(it) } },
                     modifier = Modifier.fillMaxWidth(),
                 )
                 // Show matches while the user is typing and hasn't picked one yet.
@@ -847,17 +894,19 @@ private fun DelegationDialog(
                 Spacer(Modifier.height(8.dp))
                 MochiTextField(
                     value = path,
-                    onValueChange = { path = it },
+                    onValueChange = { path = it; failure = null },
                     singleLine = true,
                     label = { Text(stringResource(R.string.domain_delegation_path)) },
                     modifier = Modifier.fillMaxWidth(),
                 )
             }
         },
+        error = failure,
         confirmText = stringResource(R.string.domain_delegation_add),
         onConfirm = {
             val uid = selected?.uid ?: return@MochiAlertDialog
-            onConfirm(path.trim(), uid)
+            failure = null
+            onConfirm(path.trim(), uid) { failure = it }
         },
         confirmEnabled = selected != null,
         confirmLoading = busy,

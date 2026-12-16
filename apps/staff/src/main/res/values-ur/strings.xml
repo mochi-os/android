@@ -467,6 +467,7 @@
     <string name="staff_audit_action_order_refund_failed">رقم کی واپسی ناکام رہی</string>
     <string name="staff_audit_action_payment_refunded">ادائیگی واپس کر دی گئی</string>
     <string name="staff_audit_action_payment_refund_failed">ادائیگی کی واپسی ناکام رہی</string>
+    <string name="staff_audit_action_payment_refund_partial">ادائیگی جزوی طور پر واپس کر دی گئی</string>
     <string name="staff_audit_reason_payment_unavailable">ادائیگی دستیاب نہیں</string>
     <string name="staff_audit_reason_duplicate">Stripe اکاؤنٹ کسی دوسرے اکاؤنٹ سے منسلک ہے</string>
     <string name="staff_audit_via_staff">عملے نے رقم واپس کی</string>
@@ -492,4 +493,14 @@
         <item quantity="one">%1$s واپس کر دیے گئے؛ %2$s ادائیگی واپس نہیں ہو سکی</item>
         <item quantity="other">%1$s واپس کر دیے گئے؛ %2$s ادائیگیاں واپس نہیں ہو سکیں</item>
     </plurals>
+    <string name="staff_listing_created">بنایا گیا</string>
+    <string name="staff_listing_pricing">قیمتیں</string>
+    <string name="staff_listing_pricing_auction">نیلامی</string>
+    <string name="staff_listing_pricing_fixed">مقررہ قیمت</string>
+    <string name="staff_listing_pricing_pwyw">جو چاہیں ادا کریں</string>
+    <string name="staff_listing_pricing_subscription">سبسکرپشن</string>
+    <string name="staff_listing_type">قسم</string>
+    <string name="staff_listing_factor_ai_unavailable">AI اسکورنگ دستیاب نہیں</string>
+    <string name="staff_listing_factor_no_factors">معاون عوامل کے بغیر کم سکور</string>
+    <string name="staff_listing_factor_parse_error">AI کا جواب پڑھا نہیں جا سکا</string>
 </resources>

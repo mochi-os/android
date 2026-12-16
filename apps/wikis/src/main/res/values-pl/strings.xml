@@ -346,4 +346,5 @@
     </plurals>
     <string name="wikis_settings_source_deleted">Źródłowe wiki zostało usunięte.</string>
     <string name="wikis_editor_changed">Ta strona została zmieniona gdzie indziej.</string>
+    <string name="wikis_history_viewing_deleted">Wyświetlanie historii %1$s, strona została usunięta</string>
 </resources>

@@ -430,4 +430,11 @@
     <string name="auth_oauth_email_exists_unnamed">해당 이메일로 등록된 계정이 이미 있습니다. 먼저 로그인한 후, 인증 설정에서 사용한 계정을 연결하세요.</string>
     <string name="auth_oauth_email_unverified_unnamed">해당 계정의 이메일이 인증되지 않았습니다</string>
     <string name="auth_oauth_already_linked_unnamed">해당 계정은 이미 다른 사용자에 연결되어 있어요</string>
+    <string name="auth_unsent">코드를 보내지 않았어요.</string>
+    <string name="auth_unsent_limit">코드를 보내지 않았어요: 너무 많은 코드가 요청되었어요. 나중에 다시 시도하세요.</string>
+    <string name="auth_unsent_delivery">코드를 보내지 않았어요: 이메일을 보낼 수 없었어요. 나중에 다시 시도하세요.</string>
+    <string name="auth_unsent_disabled">코드를 보내지 않았어요: 이 서버는 로그인 코드를 이메일로 보내지 않아요.</string>
+    <string name="auth_unsent_signup">코드를 보내지 않았어요: 이 서버는 새 계정을 받지 않아요.</string>
+    <string name="auth_unsent_address">코드를 보내지 않았어요: 이메일 주소가 올바르지 않아요.</string>
+    <string name="file_too_large">파일이 너무 커요</string>
 </resources>

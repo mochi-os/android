@@ -40,6 +40,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -57,6 +58,7 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import kotlinx.coroutines.flow.collectLatest
 import org.mochios.android.ui.components.DiscardDialog
@@ -70,7 +72,6 @@ import org.mochios.android.ui.components.MarkdownToolbar
 import org.mochios.android.ui.components.MarkdownToolbarSeparator
 import org.mochios.android.ui.components.MochiIconButton
 import org.mochios.android.ui.components.MochiTextField
-import org.mochios.android.ui.components.rememberDiscardGuard
 import org.mochios.wikis.R
 import org.mochios.android.R as MochiR
 import org.mochios.wikis.navigation.WikisApp
@@ -142,9 +143,18 @@ fun PageEditorScreen(
     }
     // Back and the top bar's arrow both ask before dropping unsaved edits. A
     // new page's back always goes through here, to land where leaveEditor
-    // says rather than on whatever the stack holds beneath.
+    // says rather than on whatever the stack holds beneath. The guard is kept
+    // with this screen's entry, so a followed link asks through it too
+    // (leaveEditors), even from under a screen opened over this one.
+    val holder: EditorGuard = viewModel()
+    DisposableEffect(holder, viewModel) {
+        holder.unsaved = { unsaved(viewModel.isNew, viewModel.uiState.value) }
+        // A question still held as the screen goes, with the activity
+        // recreated, would answer on a navigation that went with it.
+        onDispose { holder.guard.keep() }
+    }
     val unsaved = unsaved(viewModel.isNew, state)
-    val guard = rememberDiscardGuard()
+    val guard = holder.guard
     val leave: () -> Unit = { guard.request(unsaved, leaveEditor) }
     BackHandler(enabled = viewModel.isNew || unsaved, onBack = leave)
 
@@ -280,7 +290,9 @@ fun PageEditorScreen(
                                 editFailed = editFailedMsg,
                             )
                         },
-                        enabled = !state.isSaving,
+                        // An existing page has nothing to save until it is
+                        // changed, as on the web.
+                        enabled = !state.isSaving && (viewModel.isNew || unsaved),
                         modifier = Modifier
                             .fillMaxWidth()
                             .imePadding()

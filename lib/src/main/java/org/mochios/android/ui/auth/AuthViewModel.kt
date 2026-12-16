@@ -43,6 +43,8 @@ data class AuthUiState(
     val totpCode: String = "",
     val mfaPartial: String? = null,
     val mfaRemaining: List<String> = emptyList(),
+    /** Why the server emailed no code where the emailed code remains ([AuthResult.NeedsMfa.unsent]). */
+    val mfaUnsent: String? = null,
     val mfaEmailCode: String = "",
     val mfaTotpCode: String = "",
     val identityName: String = "",
@@ -243,6 +245,7 @@ class AuthViewModel @Inject constructor(
             totpCode = "",
             mfaPartial = null,
             mfaRemaining = emptyList(),
+            mfaUnsent = null,
             mfaEmailCode = "",
             mfaTotpCode = "",
             identityName = "",
@@ -255,14 +258,21 @@ class AuthViewModel @Inject constructor(
         )
     }
 
+    // The app's entry into the flow this view model last entered ([enter]).
+    private var entered: Long? = null
+
     /**
-     * The flow entered ([AuthNavigation]): back to the email step as
-     * [resetForLogin] puts it, keeping a pending network sign-in that came
-     * back with the process ([restored]), as one the system ended while the
-     * user fetched the emailed code. One held from earlier in this process
-     * was left behind by a flow since left, and goes.
+     * The flow shown for the app's [entry] into it ([AuthNavigation]): for an
+     * entry not yet entered, back to the email step as [resetForLogin] puts
+     * it, keeping a pending network sign-in that came back with the process
+     * ([restored]), as one the system ended while the user fetched the
+     * emailed code. One held from earlier in this process was left behind by
+     * a flow since left, and goes. The flow shown again for the same entry,
+     * as the activity recreated shows it, keeps where it is.
      */
-    fun enter() {
+    fun enter(entry: Long) {
+        if (entered == entry) return
+        entered = entry
         val token = networkToken
         val proof = networkProof
         val network = _uiState.value.networkHeld
@@ -611,7 +621,7 @@ class AuthViewModel @Inject constructor(
             try {
                 val verifier = OAuthPkce.generateVerifier()
                 val challenge = OAuthPkce.challengeFor(verifier)
-                val begun = authRepository.beginOAuth(provider, scheme, challenge, server, handle)
+                val begun = authRepository.beginOAuth(provider, scheme, challenge, server, handle, join = networkToken != null)
                 // Record verifier and nonce only once the server answers: a
                 // verifier left by a failed /begin satisfies the ceremony check
                 // with no nonce to disagree.
@@ -726,7 +736,8 @@ class AuthViewModel @Inject constructor(
                 _uiState.value = _uiState.value.copy(
                     isLoading = false,
                     mfaPartial = result.partial,
-                    mfaRemaining = result.remaining
+                    mfaRemaining = result.remaining,
+                    mfaUnsent = result.unsent
                 )
             }
             is AuthResult.Pending -> {

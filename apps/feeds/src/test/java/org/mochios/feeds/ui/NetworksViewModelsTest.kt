@@ -41,7 +41,8 @@ import org.mochios.feeds.R
 import org.mochios.android.share.EXTRA_ADDRESS
 import org.mochios.android.share.EXTRA_WORDS
 import org.mochios.android.share.ShareSheet
-import org.mochios.android.share.SharedImages
+import org.mochios.android.share.Received
+import org.mochios.android.share.Shares
 import org.mochios.feeds.api.FeedsApi
 import org.mochios.feeds.api.MenuApi
 import org.mochios.feeds.repository.FeedsRepository
@@ -50,6 +51,7 @@ import org.mochios.feeds.ui.feed.FeedViewModel
 import org.mochios.feeds.ui.find.FindFeedsViewModel
 import org.mochios.feeds.ui.post.CreatePostScreen
 import org.mochios.feeds.ui.post.CreatePostViewModel
+import org.mochios.feeds.ui.post.EditState
 import org.mochios.feeds.ui.post.PostDetailViewModel
 import org.mochios.feeds.ui.settings.FeedSettingsViewModel
 import org.mochios.feeds.ui.settings.PublishEvent
@@ -139,6 +141,9 @@ class NetworksViewModelsTest {
     /** Holds the first publish list save back until a test lets it go. */
     @Volatile private var publishGate: java.util.concurrent.CountDownLatch? = null
 
+    /** The feed's publish list as the server holds it, which a change of one account alters. */
+    @Volatile private var publishList = listOf("l1")
+
     /** Whether granting a permission is refused. */
     @Volatile private var grantRefused = false
 
@@ -190,6 +195,7 @@ class NetworksViewModelsTest {
                     "/feeds/f1/-/p1/comment/create" -> ok("""{"comment": {"id": "c2"}}""")
                     "/feeds/-/read-all" -> ok("""{"ok": true, "read": 1, "feeds": 2}""")
                     "/feeds/f1/-/post/create" -> ok(createAnswer)
+                    "/feeds/f1/-/p1/edit" -> ok("""{"success": true, "unsent": ["@me@social.example received the post without a.png"]}""")
                     "/feeds/f1/-/privacy" -> ok("""{"privacy": "private"}""")
                     "/feeds/f1/-/share" -> ok("""{"link": "mochi://12D3KooWPeer/f1"}""")
                     "/feeds/f1/-/publish" -> if (publishFailed) {
@@ -204,9 +210,15 @@ class NetworksViewModelsTest {
                     "/feeds/f1/-/publish/set" -> {
                         publishGate?.await(5, TimeUnit.SECONDS)
                         if (publishRefused) return MockResponse().setResponseCode(500).setBody("""{"error": "Not now"}""")
-                        // The list saved is the one sent.
-                        val saved = java.net.URLDecoder.decode(body.substringAfter("accounts="), "UTF-8")
-                        raw("""{"publish": $saved, "kept": {"l1": 3}}""")
+                        // The one account sent is put on or taken off the
+                        // list the server holds, and that list is answered.
+                        val fields = body.split("&").associate { pair ->
+                            java.net.URLDecoder.decode(pair.substringBefore("="), "UTF-8") to
+                                java.net.URLDecoder.decode(pair.substringAfter("="), "UTF-8")
+                        }
+                        val account = fields["account"].orEmpty()
+                        publishList = if (fields["on"] == "true") (publishList + account).distinct() else publishList - account
+                        raw("""{"publish": ${Gson().toJson(publishList)}, "kept": {"l1": 3}}""")
                     }
                     "/feeds/f1/-/publish/forget" -> raw("""{"deleted": 3}""")
                     "/feeds/f1/-/generator/set" -> raw("""{"generators": {"b2": "at://did/app.bsky.feed.generator/f1"}}""")
@@ -406,8 +418,10 @@ class NetworksViewModelsTest {
         }
     }
 
+    // A new post's copies are made after its answer, so what one went without
+    // is on the post card and in a notification, never said by the form.
     @Test
-    fun `what a post's copies went without is said once it is made`() {
+    fun `a new post says nothing of its copies, which are made after it`() {
         createAnswer = """{"id": "p9", "unsent": ["@me@social.example received the post without a.png"]}"""
         val model = CreatePostViewModel(SavedStateHandle(mapOf("feedId" to "f1")), repository, context)
         until("the publish list") { model.publish.value != null }
@@ -415,6 +429,19 @@ class NetworksViewModelsTest {
         model.setBody("Hello")
         model.createPost()
         until("the post") { model.postSuccess.value }
+        rule.waitForIdle()
+        assertEquals(emptyList<String>(), model.unsent.value)
+        assertNull(ShadowToast.getTextOfLatestToast())
+    }
+
+    @Test
+    fun `what an edited post's copies went without is said once it is saved`() {
+        val model = CreatePostViewModel(SavedStateHandle(mapOf("feedId" to "f1", "postId" to "p1")), repository, context)
+        until("the post to edit") { model.edit.value is EditState.Loaded }
+        rule.setContent { CreatePostScreen(onNavigateBack = {}, viewModel = model) }
+        model.setBody("Hello again")
+        model.createPost()
+        until("the save") { model.postSuccess.value }
         assertEquals(listOf("@me@social.example received the post without a.png"), model.unsent.value)
         rule.waitForIdle()
         assertEquals("@me@social.example received the post without a.png", ShadowToast.getTextOfLatestToast())
@@ -451,24 +478,30 @@ class NetworksViewModelsTest {
     }
 
     @Test
-    fun `a post another app shares takes the images shared with it, once, and lets them go with the screen`() {
+    fun `a post another app shares takes the words and images shared with it, once, and lets them go with the screen`() {
         val image = Uri.parse("content://photos.example/1")
         shadowOf(context.contentResolver).registerInputStream(image, java.io.ByteArrayInputStream("pixels".toByteArray()))
-        val token = SharedImages.hold(context, listOf(image))
+        val token = Shares.hold(context, Received("The garden", "https://here.example/g", listOf(image)))
         val store = ViewModelStore()
+        val saved = SavedStateHandle(mapOf("share" to token))
         val model = ViewModelProvider(store, object : ViewModelProvider.Factory {
             @Suppress("UNCHECKED_CAST")
             override fun <T : ViewModel> create(modelClass: Class<T>): T =
-                CreatePostViewModel(SavedStateHandle(mapOf("text" to "The garden", "images" to token)), repository, context) as T
+                CreatePostViewModel(saved, repository, context) as T
         })[CreatePostViewModel::class.java]
-        assertEquals("The garden", model.body.value)
+        assertEquals("The garden\n\nhttps://here.example/g", model.body.value)
         val attached = model.attachments.value.single()
         assertEquals("pixels", context.contentResolver.openInputStream(attached)!!.use { it.readBytes().decodeToString() })
-        // A second screen opened from the same link finds them taken.
-        val again = CreatePostViewModel(SavedStateHandle(mapOf("text" to "The garden", "images" to token)), repository, context)
+        // A second screen opened from the same link finds it taken.
+        val again = CreatePostViewModel(SavedStateHandle(mapOf("share" to token)), repository, context)
+        assertEquals("", again.body.value)
         assertEquals(emptyList<Uri>(), again.attachments.value)
+        // The screen restored after its process ended, its saved state with it, reads it again.
+        val restored = CreatePostViewModel(SavedStateHandle(saved.keys().associateWith { key -> saved.get<Any>(key) }), repository, context)
+        assertEquals("THE POINT", "The garden\n\nhttps://here.example/g", restored.body.value)
+        assertEquals(1, restored.attachments.value.size)
         store.clear()
-        assertEquals(emptyList<String>(), SharedImages.folder(context).list().orEmpty().filter { it.startsWith(token) })
+        assertEquals(emptyList<String>(), Shares.folder(context).list().orEmpty().filter { it.startsWith(token) })
     }
 
     /**
@@ -523,7 +556,7 @@ class NetworksViewModelsTest {
         val account = model.publish.value!!.accounts.first { it.id == "l1" }
         model.toggle(account, false)
         until("the kept copies") { model.kept.value != null }
-        assertEquals("""accounts=%5B%5D""", sent("/feeds/f1/-/publish/set"))
+        assertEquals("account=l1&on=false", sent("/feeds/f1/-/publish/set"))
         assertEquals(3, model.kept.value!!.count)
         model.forget(account)
         until("the deletion") { events.any { it is PublishEvent.Deleted } }
@@ -901,6 +934,21 @@ class NetworksViewModelsTest {
         gate.countDown()
         until("both saves") { requests.count { it.first == "/feeds/f1/-/publish/set" } == 2 && model.busy.value.isEmpty() }
         assertEquals(listOf("b2"), model.publish.value!!.publish)
+    }
+
+    // A switch sends its own account alone, so an account put on the list in
+    // another page or on another device since this one was read stays there.
+    @Test
+    fun `a publish switch changes its own account and leaves one put on elsewhere`() {
+        val model = PublishingViewModel(SavedStateHandle(mapOf("feedId" to "f1")), repository, downloads)
+        model.loadPublish()
+        until("the publish list") { model.publish.value != null }
+        assertEquals(listOf("l1"), model.publish.value!!.publish)
+        publishList = listOf("l1", "b2")
+        model.toggle(model.publish.value!!.accounts.first { it.id == "l1" }, false)
+        until("the save") { sent("/feeds/f1/-/publish/set") != null && model.busy.value.isEmpty() }
+        assertEquals("THE POINT: only the account switched is sent", "account=l1&on=false", sent("/feeds/f1/-/publish/set"))
+        assertEquals("THE POINT: the account put on elsewhere stays", listOf("b2"), model.publish.value!!.publish)
     }
     // A publish switch moves when tapped, not once the server has answered,
     // and goes back when the change is refused.

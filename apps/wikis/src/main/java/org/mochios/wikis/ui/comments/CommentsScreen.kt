@@ -37,7 +37,6 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -153,7 +152,7 @@ fun CommentsScreen(
                                 viewModel.requestStartReply(commentId, selectedText)
                             },
                             onCancelReply = { viewModel.cancelReply() },
-                            onReplyDraftChange = { viewModel.updateReplyDraft(it) },
+                            onDraftChange = { viewModel.updateDraft(it) },
                             onSubmitReply = { parentId, sent ->
                                 viewModel.submitReply(parentId, sent)
                             },
@@ -184,7 +183,7 @@ private fun CommentsBody(
     onRemoveFile: (Uri) -> Unit,
     onStartReply: (commentId: String, selectedText: String?) -> Unit,
     onCancelReply: () -> Unit,
-    onReplyDraftChange: (String) -> Unit,
+    onDraftChange: (String) -> Unit,
     onSubmitReply: (commentId: String, sent: () -> Unit) -> Unit,
     onEdit: ((commentId: String, body: String, saved: () -> Unit) -> Unit)?,
     onDelete: ((commentId: String) -> Unit)?,
@@ -242,46 +241,48 @@ private fun CommentsBody(
         if (canCompose) {
             val replyingTo = state.replyingTo
             val target = replyingTo?.let { id -> findComment(state.comments, id) }
-            key(replyingTo) {
-                CommentForm(
-                    onSubmit = { body, sent ->
-                        if (replyingTo != null) {
-                            onSubmitReply(replyingTo, sent)
-                        } else {
-                            onCreate(body, sent)
-                        }
-                    },
-                    resolveFileName = resolveFileName,
-                    files = state.files,
-                    onAddFiles = onAddFiles,
-                    onRemoveFile = onRemoveFile,
-                    isSending = state.isSending,
-                    initialText = if (replyingTo != null) state.replyDraft else "",
-                    onTextChange = if (replyingTo != null) onReplyDraftChange else null,
-                    placeholder = stringResource(
-                        if (replyingTo != null) R.string.wikis_comment_form_placeholder_reply
-                        else R.string.wikis_comment_form_placeholder_new
-                    ),
-                    autoFocus = replyingTo != null,
-                    upload = upload,
-                    banner = target?.let { comment ->
-                        {
-                            ReplyComposerBanner(
-                                label = stringResource(
-                                    R.string.wikis_comment_replying_to,
-                                    personName(comment.name, fingerprint(comment.author)),
-                                ),
-                                preview = comment.body,
-                                cancelLabel = stringResource(
-                                    R.string.wikis_comment_clear_reply
-                                ),
-                                onCancel = onCancelReply,
-                            )
-                        }
-                    },
-                    windowInsets = ComposeBarDefaults.WindowInsets,
-                )
-            }
+            // One composer for a new comment and a reply, fed from the view
+            // model's one draft: Reply and its cancel change what it answers,
+            // never what was typed.
+            CommentForm(
+                onSubmit = { body, sent ->
+                    if (replyingTo != null) {
+                        onSubmitReply(replyingTo, sent)
+                    } else {
+                        onCreate(body, sent)
+                    }
+                },
+                resolveFileName = resolveFileName,
+                files = state.files,
+                onAddFiles = onAddFiles,
+                onRemoveFile = onRemoveFile,
+                isSending = state.isSending,
+                initialText = state.draft,
+                onTextChange = onDraftChange,
+                placeholder = stringResource(
+                    if (replyingTo != null) R.string.wikis_comment_form_placeholder_reply
+                    else R.string.wikis_comment_form_placeholder_new
+                ),
+                autoFocus = replyingTo != null,
+                focusKey = replyingTo,
+                upload = upload,
+                banner = target?.let { comment ->
+                    {
+                        ReplyComposerBanner(
+                            label = stringResource(
+                                R.string.wikis_comment_replying_to,
+                                personName(comment.name, fingerprint(comment.author)),
+                            ),
+                            preview = comment.body,
+                            cancelLabel = stringResource(
+                                R.string.wikis_comment_clear_reply
+                            ),
+                            onCancel = onCancelReply,
+                        )
+                    }
+                },
+                windowInsets = ComposeBarDefaults.WindowInsets,
+            )
         }
     }
 }

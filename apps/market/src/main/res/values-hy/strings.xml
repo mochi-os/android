@@ -742,4 +742,8 @@
     <string name="market_checkout_unpaid">Վճարումը չի ավարտվել</string>
     <string name="market_checkout_check_failed">Չհաջողվեց ստուգել վճարումը</string>
     <string name="market_checkout_payment_processing">Վճարումը մշակվում է</string>
+    <string name="market_region_field_no_results">Արդյունքներ չեն գտնվել</string>
+    <string name="market_checkout_shipping_none">Այս հայտարարությունը չի առաքվում այս երկիր՝ %1$s</string>
+    <string name="market_listing_detail_closing">Աճուրդը փակվում է…</string>
+    <string name="market_listing_detail_sale_lapsed">Դուք ժամանակին չեք վճարել, ուստի այս վաճառքը չեղարկվել է։</string>
 </resources>

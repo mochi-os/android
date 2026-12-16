@@ -700,4 +700,12 @@
     <string name="system_status_bluesky_relay">Relais Bluesky</string>
     <string name="domain_handles">Identifiants</string>
     <string name="domain_handles_open">Ouvrir à tous</string>
+    <string name="system_settings_file_large">Fichier trop volumineux</string>
+    <string name="account_data_new">Nouvelle exportation</string>
+    <string name="sessions_tokens">Jetons</string>
+    <string name="sessions_revoke_token_title">Révoquer ce jeton ?</string>
+    <string name="sessions_revoke_token_message">Rien de ce qui l\'utilise ne pourra plus agir en votre nom.</string>
+    <string name="domain_tls_off_title">Désactiver les certificats automatiques ?</string>
+    <string name="domain_tls_off_message">Aucun certificat n\'a été installé pour \"%1$s\", il cessera donc d\'être servi en HTTPS jusqu\'à ce que vous en installiez un.</string>
+    <string name="domain_tls_off">Désactiver</string>
 </resources>

@@ -151,7 +151,7 @@ class MySubscriptionsViewModel @Inject constructor(
                 _uiState.value = _uiState.value.copy(
                     mutatingId = null,
                     subscriptions = _uiState.value.subscriptions.map {
-                        if (it.id == updated.id) updated else it
+                        if (it.id == updated.id) it.answered(updated) else it
                     },
                 )
             } catch (e: Exception) {

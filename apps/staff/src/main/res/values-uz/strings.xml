@@ -469,6 +469,7 @@
     <string name="staff_audit_action_order_refund_failed">Pulni qaytarib boʻlmadi</string>
     <string name="staff_audit_action_payment_refunded">Toʻlov qaytarildi</string>
     <string name="staff_audit_action_payment_refund_failed">Toʻlovni qaytarib boʻlmadi</string>
+    <string name="staff_audit_action_payment_refund_partial">Toʻlov qisman qaytarildi</string>
     <string name="staff_audit_reason_payment_unavailable">Toʻlov mavjud emas</string>
     <string name="staff_audit_reason_duplicate">Stripe hisobi boshqa hisobga bogʻlangan</string>
     <string name="staff_audit_via_staff">Xodimlar tomonidan qaytarildi</string>
@@ -494,4 +495,14 @@
         <item quantity="one">%1$s qaytarildi; %2$s ta to\'lovni qaytarib bo\'lmadi</item>
         <item quantity="other">%1$s qaytarildi; %2$s ta to\'lovni qaytarib bo\'lmadi</item>
     </plurals>
+    <string name="staff_listing_created">Yaratildi</string>
+    <string name="staff_listing_pricing">Narxlar</string>
+    <string name="staff_listing_pricing_auction">Auksion</string>
+    <string name="staff_listing_pricing_fixed">Belgilangan narx</string>
+    <string name="staff_listing_pricing_pwyw">Xohlagan narxingizni toʻlang</string>
+    <string name="staff_listing_pricing_subscription">Obuna</string>
+    <string name="staff_listing_type">Tur</string>
+    <string name="staff_listing_factor_ai_unavailable">AI baholash mavjud emas</string>
+    <string name="staff_listing_factor_no_factors">Tasdiqlovchi omillarsiz past ball</string>
+    <string name="staff_listing_factor_parse_error">AI javobini o\'qib bo\'lmadi</string>
 </resources>

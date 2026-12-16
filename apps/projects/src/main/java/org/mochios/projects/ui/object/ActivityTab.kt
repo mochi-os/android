@@ -150,7 +150,9 @@ internal fun activityLine(entry: Activity, fields: List<ProjectField>): Activity
             }
             "user" -> nobody
             "enumerated", "object" -> unknown
-            null -> stored
+            // An attachment's name; for a field the class no longer has, what
+            // it held cannot be read, so the phrase stands alone.
+            null -> stored.takeIf { entry.action == "attached" }
             else -> fieldDisplay(type, stored, format)?.text ?: stored
         }
     }

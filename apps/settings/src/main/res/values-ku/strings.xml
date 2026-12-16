@@ -697,4 +697,12 @@
     <string name="system_status_bluesky_relay">Relêya Bluesky</string>
     <string name="domain_handles">Navên bikarhêner</string>
     <string name="domain_handles_open">Ji bo hemû kesan veke</string>
+    <string name="system_settings_file_large">Pel pir mezin e</string>
+    <string name="account_data_new">Hinardekirina nû</string>
+    <string name="sessions_tokens">Token</string>
+    <string name="sessions_revoke_token_title">Vê tokenê vekişîne?</string>
+    <string name="sessions_revoke_token_message">Tiştê ku wê bi kar tîne êdî nikare li şûna te tevbigere.</string>
+    <string name="domain_tls_off_title">Sertîfîkayên otomatîk werin girtin?</string>
+    <string name="domain_tls_off_message">Ji bo \"%1$s\" tu sertîfîka nehatiye sazkirin, ji ber vê yekê heta ku hûn yekê saz nekin dê bi HTTPS neyê pêşkêşkirin.</string>
+    <string name="domain_tls_off">Bigire</string>
 </resources>

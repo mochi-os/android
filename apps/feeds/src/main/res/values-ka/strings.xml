@@ -388,4 +388,7 @@
         <item quantity="one">ჯერჯერობით დაემატა %s წყარო; დანარჩენი მოგვიანებით</item>
         <item quantity="other">ჯერჯერობით დაემატა %s წყარო; დანარჩენი მოგვიანებით</item>
     </plurals>
+    <string name="feeds_post_publishing">იგზავნება თქვენს სხვა ანგარიშებზე</string>
+    <string name="feeds_post_publish_failed">თქვენი პოსტის ყველა ასლი არ გაიგზავნა</string>
+    <string name="feeds_comment_not_sent">არ გაიგზავნა</string>
 </resources>

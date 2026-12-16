@@ -26,11 +26,14 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.mochios.android.api.MochiError
 import org.mochios.android.api.toMochiError
+import org.mochios.android.R as MochiR
+import org.mochios.android.files.FileStore
 import org.mochios.android.files.Upload
 import org.mochios.android.files.UploadTracker
 import org.mochios.android.util.NaturalCompare
 import org.mochios.android.util.catching
 import org.mochios.android.util.slugify
+import org.mochios.projects.R
 import org.mochios.projects.model.Project
 import org.mochios.projects.model.Template
 import org.mochios.projects.repository.ProjectsRepository
@@ -42,6 +45,9 @@ private fun JsonObject.jsonString(key: String): String? =
         ?.asString
         ?.takeIf { value -> value.isNotBlank() }
 
+/** The most of a backup's text the server imports (its IMPORT_MAXIMUM); a longer file is refused unread. */
+internal const val BACKUP_LIMIT = 64 shl 20
+
 data class CreateProjectUiState(
     val templates: List<Template> = emptyList(),
     // Every server has templates, so none means they could not be fetched:
@@ -50,8 +56,8 @@ data class CreateProjectUiState(
     val templatesError: MochiError? = null,
     val isCreating: Boolean = false,
     val error: MochiError? = null,
-    // The picked file could not be read as a backup; the screen says so once.
-    val backupReadFailed: Boolean = false,
+    // What to say, once, of a picked file not taken as a backup: unreadable or too large.
+    val backupReadFailed: Int? = null,
     val createdProjectId: String? = null
 )
 
@@ -131,11 +137,15 @@ class CreateProjectViewModel @Inject constructor(
      */
     fun readBackup(uri: Uri) {
         viewModelScope.launch {
-            val content = repository.readTextOrZippedFile(uri)
+            val read = repository.readTextOrZippedFile(uri, BACKUP_LIMIT)
+            val content = (read as? FileStore.Reading.Text)?.text
             val root = content
                 ?.let { text -> runCatching { JsonParser.parseString(text).asJsonObject }.getOrNull() }
             if (content == null || root == null) {
-                _uiState.value = _uiState.value.copy(backupReadFailed = true)
+                _uiState.value = _uiState.value.copy(
+                    backupReadFailed = if (read == FileStore.Reading.Large) MochiR.string.file_too_large
+                    else R.string.projects_design_import_failed
+                )
                 return@launch
             }
             val project = root.getAsJsonObject("project")
@@ -152,7 +162,7 @@ class CreateProjectViewModel @Inject constructor(
 
     /** The screen has shown the unreadable-backup notice. */
     fun consumeBackupReadFailed() {
-        _uiState.value = _uiState.value.copy(backupReadFailed = false)
+        _uiState.value = _uiState.value.copy(backupReadFailed = null)
     }
 
     /** Clears the pending-navigation id once the screen has opened the project. */

@@ -430,4 +430,11 @@
     <string name="auth_oauth_email_exists_unnamed">اس ای میل کے ساتھ ایک اکاؤنٹ پہلے سے موجود ہے۔ پہلے سائن ان کریں، پھر اپنی تصدیق کی ترتیبات سے وہ اکاؤنٹ لنک کریں جو آپ نے استعمال کیا تھا۔</string>
     <string name="auth_oauth_email_unverified_unnamed">اس اکاؤنٹ کا ای میل تصدیق شدہ نہیں ہے</string>
     <string name="auth_oauth_already_linked_unnamed">وہ اکاؤنٹ پہلے سے کسی اور صارف سے منسلک ہے</string>
+    <string name="auth_unsent">کوئی کوڈ نہیں بھیجا گیا۔</string>
+    <string name="auth_unsent_limit">کوئی کوڈ نہیں بھیجا گیا: بہت زیادہ کوڈ مانگے گئے ہیں۔ بعد میں دوبارہ کوشش کریں۔</string>
+    <string name="auth_unsent_delivery">کوئی کوڈ نہیں بھیجا گیا: ای میل نہیں بھیجی جا سکی۔ بعد میں دوبارہ کوشش کریں۔</string>
+    <string name="auth_unsent_disabled">کوئی کوڈ نہیں بھیجا گیا: یہ سرور ای میل کے ذریعے لاگ ان کوڈ نہیں بھیجتا۔</string>
+    <string name="auth_unsent_signup">کوئی کوڈ نہیں بھیجا گیا: یہ سرور نئے اکاؤنٹ قبول نہیں کر رہا۔</string>
+    <string name="auth_unsent_address">کوئی کوڈ نہیں بھیجا گیا: ای میل پتہ درست نہیں ہے۔</string>
+    <string name="file_too_large">فائل بہت بڑی ہے</string>
 </resources>

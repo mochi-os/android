@@ -437,4 +437,11 @@
     <string name="auth_oauth_email_exists_unnamed">Diġà jeżisti kont b\'dak l-email. Idħol l-ewwel, imbagħad illinkja l-kont li użajt mis-settings tal-awtentikazzjoni tiegħek.</string>
     <string name="auth_oauth_email_unverified_unnamed">L-email ta\' dak il-kont mhux ivverifikat</string>
     <string name="auth_oauth_already_linked_unnamed">Dak il-kont diġà huwa konness ma\' utent ieħor</string>
+    <string name="auth_unsent">Ma ntbagħat l-ebda kodiċi.</string>
+    <string name="auth_unsent_limit">Ma ntbagħat l-ebda kodiċi: intalbu wisq kodiċijiet. Erġa\' pprova aktar tard.</string>
+    <string name="auth_unsent_delivery">Ma ntbagħat l-ebda kodiċi: l-email ma setgħetx tintbagħat. Erġa\' pprova aktar tard.</string>
+    <string name="auth_unsent_disabled">Ma ntbagħat l-ebda kodiċi: dan is-server ma jibgħatx kodiċijiet tal-login bl-email.</string>
+    <string name="auth_unsent_signup">Ma ntbagħat l-ebda kodiċi: dan is-server mhux qed jaċċetta kontijiet ġodda.</string>
+    <string name="auth_unsent_address">Ma ntbagħat l-ebda kodiċi: l-indirizz tal-email mhuwiex validu.</string>
+    <string name="file_too_large">Fajl kbir wisq</string>
 </resources>

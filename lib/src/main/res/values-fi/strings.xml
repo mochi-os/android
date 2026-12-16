@@ -430,4 +430,11 @@
     <string name="auth_oauth_email_exists_unnamed">Tällä sähköpostilla on jo tili. Kirjaudu ensin sisään, ja yhdistä sitten käyttämäsi tili tunnistautumisasetuksissa.</string>
     <string name="auth_oauth_email_unverified_unnamed">Sen tilin sähköpostia ei ole vahvistettu</string>
     <string name="auth_oauth_already_linked_unnamed">Tili on jo liitetty toiseen käyttäjään</string>
+    <string name="auth_unsent">Koodia ei lähetetty.</string>
+    <string name="auth_unsent_limit">Koodia ei lähetetty: koodeja on pyydetty liian monta. Yritä myöhemmin uudelleen.</string>
+    <string name="auth_unsent_delivery">Koodia ei lähetetty: sähköpostia ei voitu lähettää. Yritä myöhemmin uudelleen.</string>
+    <string name="auth_unsent_disabled">Koodia ei lähetetty: tämä palvelin ei lähetä kirjautumiskoodeja sähköpostitse.</string>
+    <string name="auth_unsent_signup">Koodia ei lähetetty: tämä palvelin ei ota vastaan uusia tilejä.</string>
+    <string name="auth_unsent_address">Koodia ei lähetetty: sähköpostiosoite ei ole kelvollinen.</string>
+    <string name="file_too_large">Tiedosto on liian suuri</string>
 </resources>

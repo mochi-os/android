@@ -763,4 +763,8 @@
     <string name="market_checkout_unpaid">Ħlas mhux komplut</string>
     <string name="market_checkout_check_failed">Ma rnexxiex jiġi ċċekkjat il-ħlas</string>
     <string name="market_checkout_payment_processing">Ħlas qed jiġi pproċessat</string>
+    <string name="market_region_field_no_results">Ma nstab l-ebda riżultat</string>
+    <string name="market_checkout_shipping_none">Dan l-elenku ma jintbagħatx f\'dan il-pajjiż: %1$s</string>
+    <string name="market_listing_detail_closing">L-irkant qed jagħlaq…</string>
+    <string name="market_listing_detail_sale_lapsed">Ma ħallastx fil-ħin, għalhekk dan il-bejgħ skada.</string>
 </resources>

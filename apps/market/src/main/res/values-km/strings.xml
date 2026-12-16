@@ -737,4 +737,8 @@
     <string name="market_checkout_unpaid">ការទូទាត់មិនបានបញ្ចប់</string>
     <string name="market_checkout_check_failed">បរាជ័យក្នុងការពិនិត្យការទូទាត់</string>
     <string name="market_checkout_payment_processing">កំពុងដំណើរការការទូទាត់</string>
+    <string name="market_region_field_no_results">រកមិនឃើញលទ្ធផល</string>
+    <string name="market_checkout_shipping_none">ការដាក់លក់នេះមិនដឹកជញ្ជូនទៅប្រទេសនេះទេ៖ %1$s</string>
+    <string name="market_listing_detail_closing">ការដេញថ្លៃកំពុងបិទ…</string>
+    <string name="market_listing_detail_sale_lapsed">អ្នកមិនបានបង់ប្រាក់ទាន់ពេល ដូច្នេះការលក់នេះបានផុតសុពលភាព។</string>
 </resources>

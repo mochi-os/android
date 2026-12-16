@@ -200,7 +200,12 @@ class SystemUsersViewModel @Inject constructor(
         refresh()
     }
 
-    fun create(username: String, role: String, onDone: (Boolean) -> Unit) {
+    /**
+     * Create a user from the dialog that asked: [onDone] hears null once
+     * made, or why not, for the dialog, still open, to say. [update] and
+     * [delete] answer the same way.
+     */
+    fun create(username: String, role: String, onDone: (String?) -> Unit) {
         createGated(role, stepUp) { token ->
             mutate(
                 success = SystemUsersToast.USER_CREATED,
@@ -210,7 +215,7 @@ class SystemUsersViewModel @Inject constructor(
         }
     }
 
-    fun update(uid: String, username: String?, role: String?, onDone: (Boolean) -> Unit) {
+    fun update(uid: String, username: String?, role: String?, onDone: (String?) -> Unit) {
         stepUp.request { token ->
             mutate(
                 success = SystemUsersToast.USER_UPDATED,
@@ -220,7 +225,7 @@ class SystemUsersViewModel @Inject constructor(
         }
     }
 
-    fun delete(uid: String, onDone: (Boolean) -> Unit) {
+    fun delete(uid: String, onDone: (String?) -> Unit) {
         stepUp.request { token ->
             mutate(
                 success = SystemUsersToast.USER_DELETED,
@@ -230,6 +235,7 @@ class SystemUsersViewModel @Inject constructor(
         }
     }
 
+    /** Suspend or reinstate a user from the list, where a failure is said in the snackbar. */
     fun toggleStatus(user: SystemUser, onDone: (Boolean) -> Unit) {
         val suspended = user.status == "suspended"
         val ok = if (suspended) SystemUsersToast.SUSPENSION_REMOVED else SystemUsersToast.USER_SUSPENDED
@@ -237,7 +243,8 @@ class SystemUsersViewModel @Inject constructor(
             mutate(
                 success = ok,
                 fallback = R.string.system_users_toast_status_failed,
-                onDone = onDone,
+                onDone = { reason -> onDone(reason == null) },
+                said = true,
             ) {
                 val pinned = stepUpClient.pin(token)
                 if (suspended) api.activate(user.uid, token, pinned).unwrapRaw()
@@ -293,11 +300,17 @@ class SystemUsersViewModel @Inject constructor(
         _uiState.value = _uiState.value.copy(toast = null, sessionsRevokedCount = 0)
     }
 
-    /** Run an action; a failure is said once, with [fallback] as its words where the server gives none. */
+    /**
+     * Run an action; [onDone] hears null once it is done, or why it failed,
+     * with [fallback] as the words where the server gives none. The failure
+     * is the dialog's that asked, to say while it stays open; one asked for
+     * from the list, [said], is said once in the snackbar as well.
+     */
     private fun mutate(
         success: SystemUsersToast,
         fallback: Int,
-        onDone: (Boolean) -> Unit,
+        onDone: (String?) -> Unit,
+        said: Boolean = false,
         block: suspend () -> Unit,
     ) {
         viewModelScope.launch {
@@ -306,13 +319,14 @@ class SystemUsersViewModel @Inject constructor(
                 block()
                 _uiState.value = _uiState.value.copy(mutating = false, toast = success)
                 refresh()
-                onDone(true)
+                onDone(null)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
                 _uiState.value = _uiState.value.copy(mutating = false)
-                _messages.emit(failure(e, fallback))
-                onDone(false)
+                val reason = failure(e, fallback)
+                if (said) _messages.emit(reason)
+                onDone(reason)
             }
         }
     }

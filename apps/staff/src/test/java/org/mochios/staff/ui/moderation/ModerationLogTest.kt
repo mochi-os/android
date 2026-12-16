@@ -18,6 +18,7 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.mochios.staff.R
 import org.mochios.staff.StaffServer
 import org.mochios.staff.StaffServer.Companion.ok
 import org.robolectric.RobolectricTestRunner
@@ -34,11 +35,16 @@ class ModerationLogTest {
     @get:Rule
     val rule = createComposeRule()
 
+    /** Whether the log answers no entries, as a search that matches none does. */
+    @Volatile private var empty = false
+
     private val server = StaffServer { request ->
-        if (request.requestUrl!!.encodedPath.endsWith("-/moderation/log")) {
-            ok("""{"log": [{"id": "m1", "listing": "l1", "listing_title": "Teapot", "action": "hold"}], "total": 1, "next": ""}""")
-        } else {
-            null
+        when {
+            !request.requestUrl!!.encodedPath.endsWith("-/moderation/log") -> null
+            empty -> ok("""{"log": [], "total": 0, "next": ""}""")
+            else -> ok("""{"log": [{"id": "m1", "listing": "l1", "listing_title": "Teapot", "action": "hold"},
+                {"id": "m2", "listing": "l2", "listing_title": "Lamp", "action": "warning", "reason": "spam"},
+                {"id": "m3", "listing": "l3", "listing_title": "Mug", "action": "removed", "reason": "Sold elsewhere"}], "total": 3, "next": ""}""")
         }
     }
 
@@ -65,6 +71,33 @@ class ModerationLogTest {
         model.clearListing()
         server.until { log().size == 2 && !model.state.value.isLoading }
         assertNull(log().last().requestUrl!!.queryParameter("listing"))
+    }
+
+    @Test
+    fun `opened for a listing, the chip names it by the title it was opened with, with no search to empty it`() {
+        empty = true
+        val model = model(
+            SavedStateHandle(mapOf(ModerationLogViewModel.KEY_LISTING to "l1", ModerationLogViewModel.KEY_TITLE to "Kettle")),
+        )
+        rule.setContent { ModerationLogScreen(navController = rememberNavController(), viewModel = model) }
+        rule.onNodeWithText("Kettle").assertExists()
+        rule.onNodeWithText(server.context.getString(R.string.staff_listing_untitled)).assertDoesNotExist()
+        rule.onNode(hasSetTextAction()).assertDoesNotExist()
+        assertNull(log().last().requestUrl!!.queryParameter("query"))
+
+        model.clearListing()
+        rule.waitForIdle()
+        rule.onNode(hasSetTextAction()).assertExists()
+        rule.onNodeWithText("Kettle").assertDoesNotExist()
+    }
+
+    @Test
+    fun `a stored report reason code is shown by its label, other text as stored`() {
+        val model = model()
+        rule.setContent { ModerationLogScreen(navController = rememberNavController(), viewModel = model) }
+        rule.onNodeWithText(server.context.getString(R.string.staff_reports_reason_spam)).assertExists()
+        rule.onNodeWithText("spam").assertDoesNotExist()
+        rule.onNodeWithText("Sold elsewhere").assertExists()
     }
 
     @Test

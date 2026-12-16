@@ -388,4 +388,7 @@
         <item quantity="one">ഇതുവരെ %s സ്രോതസ്സ് ചേർത്തു; ബാക്കിയുള്ളവ പിന്നാലെ വരും</item>
         <item quantity="other">ഇതുവരെ %s സ്രോതസ്സുകൾ ചേർത്തു; ബാക്കിയുള്ളവ പിന്നാലെ വരും</item>
     </plurals>
+    <string name="feeds_post_publishing">നിങ്ങളുടെ മറ്റ് അക്കൗണ്ടുകളിലേക്ക് അയയ്ക്കുന്നു</string>
+    <string name="feeds_post_publish_failed">നിങ്ങളുടെ പോസ്റ്റിന്റെ എല്ലാ പകർപ്പുകളും അയച്ചിട്ടില്ല</string>
+    <string name="feeds_comment_not_sent">അയച്ചിട്ടില്ല</string>
 </resources>

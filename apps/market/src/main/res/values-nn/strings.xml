@@ -744,4 +744,8 @@
     <string name="market_checkout_unpaid">Betaling ikkje fullført</string>
     <string name="market_checkout_check_failed">Klarte ikkje sjekka betalinga</string>
     <string name="market_checkout_payment_processing">Betaling vert behandla</string>
+    <string name="market_region_field_no_results">Ingen resultat funne</string>
+    <string name="market_checkout_shipping_none">Denne oppføringa vert ikkje send til dette landet: %1$s</string>
+    <string name="market_listing_detail_closing">Auksjonen vert avslutta…</string>
+    <string name="market_listing_detail_sale_lapsed">Du betalte ikkje i tide, så dette salet har falle bort.</string>
 </resources>

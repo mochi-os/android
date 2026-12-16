@@ -388,4 +388,7 @@
         <item quantity="one">अब तक %s स्रोत जोड़ल गइल; बाकी आवत बा</item>
         <item quantity="other">अब तक %s स्रोत जोड़ल गइलें; बाकी आवत बा</item>
     </plurals>
+    <string name="feeds_post_publishing">रउआ दोसर खाता पर भेजल जा रहल बा</string>
+    <string name="feeds_post_publish_failed">रउआ पोस्ट के सगरी कॉपी ना भेजल गइल</string>
+    <string name="feeds_comment_not_sent">ना भेजल गइल</string>
 </resources>

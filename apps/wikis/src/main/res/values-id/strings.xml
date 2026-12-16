@@ -324,4 +324,5 @@
     </plurals>
     <string name="wikis_settings_source_deleted">Wiki sumber telah dihapus.</string>
     <string name="wikis_editor_changed">Halaman ini diubah di tempat lain.</string>
+    <string name="wikis_history_viewing_deleted">Melihat riwayat %1$s, halaman telah dihapus</string>
 </resources>

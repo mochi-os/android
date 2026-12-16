@@ -326,4 +326,5 @@
     </plurals>
     <string name="wikis_settings_source_deleted">ویکی منبع حذف شده است.</string>
     <string name="wikis_editor_changed">این صفحه در جای دیگری تغییر کرده است.</string>
+    <string name="wikis_history_viewing_deleted">نمایش تاریخچه برای %1$s، صفحه حذف شده است</string>
 </resources>

@@ -189,7 +189,7 @@ class PushDeliveryTest {
     /** What core seals: the same value core's fcm_test.go makes, so a change on either side fails one of them. */
     @Test
     fun `a sealed FCM message is opened and posted`() {
-        val fields = fcmFields(mapOf("encrypted" to SEALED), exampleKeys())
+        val fields = fcmFields(mapOf("encrypted" to SEALED), true, exampleKeys())
         assertEquals("Meet at noon", fields?.get("body"))
         post(pushOf(fields!!, null)!!)
         val notification = posted("t1")!!
@@ -198,14 +198,15 @@ class PushDeliveryTest {
         assertEquals("chat", notification.channelId)
     }
 
-    /** A server that predates the keys sends the fields themselves. */
+    // Every registration a device with keys makes gives the server those
+    // keys, and the server seals every message to them: one in the clear
+    // came from whoever can send to the installation (the relay, or a holder
+    // of the server's Firebase credentials), with a title and link of their
+    // choosing.
     @Test
-    fun `a plain FCM message is posted as it came`() {
+    fun `a plain FCM message is refused on a device that holds keys`() {
         val data = mapOf("title" to "Bob", "body" to "Hello", "link" to "/chat/c2", "tag" to "t2", "app" to published, "id" to "n2")
-        val fields = fcmFields(data, exampleKeys())
-        assertEquals(data, fields)
-        post(pushOf(fields!!, null)!!)
-        assertEquals("Hello", shown(posted("t2")!!, Notification.EXTRA_TEXT))
+        assertNull("THE POINT", fcmFields(data, true, exampleKeys()))
     }
 
     @Test
@@ -213,9 +214,9 @@ class PushDeliveryTest {
         val sealed = decode(SEALED)
         sealed[120] = (sealed[120].toInt() xor 1).toByte()
         val altered = Base64.getUrlEncoder().withoutPadding().encodeToString(sealed)
-        assertNull(fcmFields(mapOf("encrypted" to altered), exampleKeys()))
-        assertNull("no keys held", fcmFields(mapOf("encrypted" to SEALED), exampleKeys(held = false)))
-        assertNull("not base64", fcmFields(mapOf("encrypted" to "!!"), exampleKeys()))
+        assertNull(fcmFields(mapOf("encrypted" to altered), true, exampleKeys()))
+        assertNull("no keys held", fcmFields(mapOf("encrypted" to SEALED), false, exampleKeys(held = false)))
+        assertNull("not base64", fcmFields(mapOf("encrypted" to "!!"), true, exampleKeys()))
     }
 
     @Test

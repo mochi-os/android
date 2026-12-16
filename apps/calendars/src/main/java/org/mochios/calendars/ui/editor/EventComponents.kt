@@ -257,7 +257,8 @@ private val MANAGED = setOf(
  * them.
  * [Scope.ONE] keeps the master as it stands and replaces just the
  * override for the occurrence the user opened, adding one when there was
- * none. [Scope.FOLLOWING] is two events, which [split] builds; here it reads
+ * none; one there for this and future occurrences goes on governing those
+ * after it ([reanchored]). [Scope.FOLLOWING] is two events, which [split] builds; here it reads
  * as the whole series, which is what it is on the series' first occurrence.
  * A floating time in [carried] is read in [user]'s zone. [given] is the
  * reading the listing gives the occurrence the form was opened on where its
@@ -308,9 +309,9 @@ fun components(
         val whole = !allday.first && allday.second
         val listing = if (whole) voided(master, user) else master
         val stale = if (whole) emptySet() else void(master, user).map { shift(CalendarsMapping.moment(it, user) / 1000, it) }.toSet()
-        val series = pruned(relisted(head, listing, Long.MIN_VALUE, shift, user), user, stale)
+        val series = ended(pruned(relisted(head, listing, Long.MIN_VALUE, shift, user), user, stale), master, shift, user, landed.recurrence.rule == null)
         return listOf(series) +
-            carried(kept, head, Long.MIN_VALUE, shift, user) { was, now -> !names(master, was, user) || names(series, now, user) }
+            carried(kept, head, Long.MIN_VALUE, shift, user, keep = { was, now -> !names(master, was, user) || names(series, now, user) })
     }
     val own = overrides.firstOrNull { matches(it, form.occurrence, user) }
     // A new override's reminders are the ones the form showed, the series'.
@@ -322,7 +323,10 @@ fun components(
         identifier = if (form.occurrence > 0) naming("RECURRENCE-ID", master, form.occurrence, user, given) else null,
         alarmed = own ?: master,
     )
-    return listOf(master) + overrides.filterNot { matches(it, form.occurrence, user) } + replaced
+    // An override for this and future occurrences found there goes on
+    // governing those after this one ([reanchored]); the edit is this one's alone.
+    val anchored = own?.takeIf { form.occurrence > 0 && ranged(it) }?.let { reanchored(it, master, form.occurrence, user, overrides) }
+    return listOf(master) + overrides.filterNot { matches(it, form.occurrence, user) } + listOfNotNull(anchored) + replaced
 }
 
 /**
@@ -495,9 +499,11 @@ fun copied(instance: Instance, user: String, reminder: Int): EventForm {
  * that repeats by its listed dates alone, with no rule, loses those from the
  * occurrence on. Null when the occurrence is the series' first, since nothing
  * would be left, or when the event is no series. A floating time is read in
- * the [user]'s zone.
+ * the [user]'s zone. [given] is the reading the listing gives the occurrence
+ * where its zone skips it ([Instance.reading]), which a floating series is
+ * cut before ([floatingBefore]).
  */
-fun truncated(carried: List<EventComponent>, occurrence: Long, user: String = CalendarsMapping.UTC): List<EventComponent>? {
+fun truncated(carried: List<EventComponent>, occurrence: Long, user: String = CalendarsMapping.UTC, given: String? = null): List<EventComponent>? {
     val events = carried.filter { it.name.equals("VEVENT", ignoreCase = true) }
     val master = events.firstOrNull { !it.exception() } ?: return null
     val starts = master.property("DTSTART") ?: return null
@@ -509,13 +515,17 @@ fun truncated(carried: List<EventComponent>, occurrence: Long, user: String = Ca
     // clock reads for a floating one, which UNTIL must be as well.
     val allday = CalendarsMapping.date(starts)
     val loose = CalendarsMapping.floating(starts)
-    val until = CalendarsMapping.stamp(
-        "UNTIL",
-        (occurrence - if (allday) 86_400L else 1L) * 1000,
-        if (loose) user else CalendarsMapping.UTC,
-        allday,
-        loose,
-    ).value
+    val until = if (loose && !allday) {
+        floatingBefore(master, occurrence, user, given)
+    } else {
+        CalendarsMapping.stamp(
+            "UNTIL",
+            (occurrence - if (allday) 86_400L else 1L) * 1000,
+            if (loose) user else CalendarsMapping.UTC,
+            allday,
+            loose,
+        ).value
+    }
     val parts = rule.split(";").filterNot {
         it.uppercase().startsWith("UNTIL=") || it.uppercase().startsWith("COUNT=")
     } + "UNTIL=$until"
@@ -525,6 +535,38 @@ fun truncated(carried: List<EventComponent>, occurrence: Long, user: String = Ca
     } + before
     val kept = events.filter { it.exception() && key(it, user).let { at -> at == 0L || at < occurrence } }
     return listOf(master.copy(properties = properties)) + kept
+}
+
+/**
+ * The floating `UNTIL` that cuts [master]'s floating series just before the
+ * occurrence at [occurrence], as the [user]'s clock reads. The server bounds
+ * a floating `UNTIL` by the readings the rule builds at, not by the instants
+ * they resolve to, so it is the second before the reading the occurrence is
+ * written at ([occurred], from [given] where the listing gives it): an
+ * occurrence at 02:30 on New York's 10 March 2024, which the clocks skip and
+ * the server places at 03:30, is cut at 02:29:59, where the reading of the
+ * second before, 03:29:59, would let it in. Where no reading names it, the
+ * second time a reading the clocks read twice comes round, it is the last
+ * reading that names an instant before it: London's second 01:30 on 27
+ * October 2024 is cut at 01:59:59, the end of the first hour, keeping the
+ * first 01:30, where the reading of the second before, 01:29:59, would cut
+ * it off. The web client cuts a floating series the same way.
+ */
+private fun floatingBefore(master: EventComponent, occurrence: Long, user: String, given: String? = null): String {
+    val zone = zoneOf(user)
+    occurred(master, occurrence, zone, user, given)?.let { reading ->
+        return CalendarsMapping.stamp("UNTIL", reading.minusSeconds(1), "", true).value
+    }
+    val named = { clock: LocalDateTime -> CalendarsMapping.placed(clock, zone) < occurrence }
+    var last = LocalDateTime.ofInstant(Instant.ofEpochSecond(occurrence - 1), zone)
+    // By as long as the clocks went back, every reading names the
+    // occurrence or later.
+    var beyond = last.plusSeconds(occurrence - CalendarsMapping.placed(last, zone))
+    while (ChronoUnit.SECONDS.between(last, beyond) > 1) {
+        val middle = last.plusSeconds(ChronoUnit.SECONDS.between(last, beyond) / 2)
+        if (named(middle)) last = middle else beyond = middle
+    }
+    return CalendarsMapping.stamp("UNTIL", last, "", true).value
 }
 
 /**
@@ -538,13 +580,18 @@ fun truncated(carried: List<EventComponent>, occurrence: Long, user: String = Ca
  * ([shifting]), except the override of the occurrence the form was opened on,
  * which the form replaces, and one that then names none of its occurrences;
  * a new event that does not repeat takes none of them. The new rule's
- * weekdays move as its start did ([turn]), and it keeps the old one's end; a
- * `COUNT` is left for the
+ * weekdays move as its start did ([turn]), and it keeps the old one's end,
+ * moved with it ([ended]); a `COUNT` is left for the
  * server to shorten by the occurrences the old event keeps ([counted]). Null
  * when the occurrence is the series' first, which makes the edit one of the
  * whole series. [given] is the reading the listing gives the occurrence where its
- * zone skips it ([occurred]). A move its rule cannot carry is refused
- * ([Immovable]).
+ * zone skips it ([occurred]). [listed] is where the listing placed an
+ * occurrence an override for this and future occurrences governs, which the
+ * form opened on ([governing]): the form starts there, at the override's
+ * offset from the series' time, so the overrides carried name the new
+ * series' occurrences as far on as its start, offset included, while their
+ * own times move only as far as the form moved from where it opened. A move
+ * its rule cannot carry is refused ([Immovable]).
  */
 fun split(
     carried: List<EventComponent>,
@@ -552,8 +599,9 @@ fun split(
     occurrence: Long,
     user: String,
     given: String? = null,
+    listed: Long? = null,
 ): Pair<List<EventComponent>, List<EventComponent>>? {
-    val before = truncated(carried, occurrence, user) ?: return null
+    val before = truncated(carried, occurrence, user, given) ?: return null
     val events = carried.filter { it.name.equals("VEVENT", ignoreCase = true) }
     val master = events.first { !it.exception() }
     val source = repeats(master, user)
@@ -596,8 +644,13 @@ fun split(
     val series = relisted(head, listing, occurrence, shift, user, opened)
         .let { if (second) seconded(it, form.start, user) else it }
         .let { pruned(it, user) }
+        .let { ended(it, master, shift, user, form.recurrence.rule == null) }
+    // Opened where a governing override drew the occurrence, the overrides'
+    // own times move only as far as the form moved from there: short of
+    // their occurrences by that override's offset from the series' time.
+    val offset = listed?.let { at -> ChronoUnit.SECONDS.between(cut, clock(at, source)) } ?: 0L
     // An override whose occurrence the new series no longer has goes.
-    val kept = carried(unopened(events.filter { it.exception() }, form, user), head, occurrence, shift, user, opened)
+    val kept = carried(unopened(events.filter { it.exception() }, form, user), head, occurrence, shift, user, opened, less = offset)
         .filter { override -> override.property("RECURRENCE-ID")?.let { names(series, it, user) } == true }
     return before to listOf(counted(series, master, occurrence, second, user)) + kept
 }
@@ -1044,13 +1097,13 @@ internal fun clocking(rule: String, start: LocalDateTime, from: LocalDateTime, t
 /**
  * [repeat], the repeat of a series copied from [master]'s to start where
  * [moved] does, with its times of day and days moved as a save of the whole
- * series moves them ([turn]), while its weekdays are the ones [master]'s rule
+ * series moves them ([turn]), and its end ([ended]), while its weekdays are the ones [master]'s rule
  * names; one its rule cannot carry is refused ([Immovable]). Made all day, it
  * drops the times of day its rule names as the save does ([unclocked]).
  */
 private fun rolled(repeat: Recurrence, moved: EventForm, master: EventComponent, user: String): Recurrence {
     val zone = moved.zone.start.ifBlank { CalendarsMapping.UTC }
-    val loose = moved.floating.isNotBlank() && zone == moved.floating
+    val loose = floats(moved)
     val written = repeat.rule(zone, moved.allday, loose) ?: return repeat
     val target = repeats(moved, user)
     val to = live(moved.reading.start, moved.start, target.id) ?: LocalDateTime.ofInstant(Instant.ofEpochSecond(moved.start), target)
@@ -1059,10 +1112,19 @@ private fun rolled(repeat: Recurrence, moved: EventForm, master: EventComponent,
     val rule = if (moved.allday && master.property("DTSTART")?.let { CalendarsMapping.date(it) } == false) unclocked(written, start) else written
     // As the occurrence moved where a move by months set the start, as the
     // save turns it ([EventForm.span]).
-    val now = if (bare(rule) != bare(master.value("RRULE"))) {
+    val turned = if (bare(rule) != bare(master.value("RRULE"))) {
         rule
     } else {
         turning(clocking(rule, start, moved.span?.from ?: start, moved.span?.to ?: to) ?: throw Immovable(), start.toLocalDate(), to.toLocalDate(), moved.span)?.rule ?: throw Immovable()
+    }
+    // Its end moves with it, as the save moves it ([ended]), where the
+    // settings did not write it.
+    val allday = (master.property("DTSTART")?.let { CalendarsMapping.date(it) } ?: false) to moved.allday
+    val now = if (repeat.rule == null) {
+        turned
+    } else {
+        val shift = shifting(begins(master, user), moved.start, repeats(master, user), target, user, start, to, allday = allday)
+        ended(turned, master.value("RRULE"), CalendarsMapping.stamp("DTSTART", moved.start * 1000, zone, moved.allday, loose), shift, user)
     }
     if (now == written) return repeat
     // The settings take the weekdays and week start the move gave them while
@@ -1829,6 +1891,76 @@ internal fun drafted(master: EventComponent, occurrence: Long, user: String, giv
 }
 
 /**
+ * The form of the occurrence of [master]'s series at [occurrence] that an
+ * override for this and future occurrences, [ruling], governs, as the listing
+ * draws it ([Instance.governor]): that override moved onto [at], where the
+ * listing places the occurrence (an all-day one's date as its UTC midnight,
+ * as a form holds a day), its length, zones, details and reminders its own,
+ * its repeat the series'. A drag moves such an occurrence from it, so a
+ * change starts from what was drawn, and the editor opens on it.
+ */
+internal fun governing(ruling: EventComponent, master: EventComponent, occurrence: Long, at: Long, user: String): EventForm {
+    val own = draft(ruling, user)
+    return own.copy(
+        start = at,
+        finish = at + (own.finish - own.start),
+        reading = Reading(),
+        recurrence = draft(master, user).recurrence,
+        occurrence = occurrence,
+    )
+}
+
+/**
+ * The override for this and future occurrences in [carried] that governs the
+ * occurrence of its series at [occurrence], as the listing reads it: the last
+ * one named before it. Null where none is.
+ */
+internal fun governor(carried: List<EventComponent>, occurrence: Long, user: String): EventComponent? =
+    carried.filter { it.name.equals("VEVENT", ignoreCase = true) && it.exception() && ranged(it) }
+        .map { override -> override to key(override, user) }
+        .filter { (_, at) -> at < occurrence }
+        .maxByOrNull { (_, at) -> at }
+        ?.first
+
+/**
+ * [form], the editor's form on an occurrence an override for this and
+ * future occurrences governs, as a save of the whole series takes it: the
+ * series' own form, [beneath], the master moved onto the occurrence, with
+ * the change the user made to the form since it opened on [ruled], the
+ * governing override's ([governing]). A detail left as the override had it
+ * stays the series' own, and the series moves as far as the occurrence was
+ * moved from where it was drawn, not by the override's offset from it, so a
+ * save that changed nothing of the series writes it as it was; the override
+ * goes on governing the occurrences after, moved with the series. The
+ * repeat is the series' in both. The web client saves one the same way.
+ */
+internal fun rebased(form: EventForm, ruled: EventForm, beneath: EventForm): EventForm {
+    val zoned = form.zone != ruled.zone || form.floating != ruled.floating
+    val described = form.description != ruled.description
+    val details = form.copy(
+        title = if (form.title != ruled.title) form.title else beneath.title,
+        location = if (form.location != ruled.location) form.location else beneath.location,
+        colour = if (form.colour != ruled.colour) form.colour else beneath.colour,
+        url = if (form.url != ruled.url) form.url else beneath.url,
+        tentative = if (form.tentative != ruled.tentative) form.tentative else beneath.tentative,
+        description = if (described) form.description else beneath.description,
+        original = if (described) form.original else beneath.original,
+        reminders = if (form.reminders != ruled.reminders) form.reminders else beneath.reminders,
+        zone = if (zoned) form.zone else beneath.zone,
+        floating = if (zoned) form.floating else beneath.floating,
+    )
+    // Made all day or timed, the form's own times say where.
+    if (form.allday != ruled.allday) return details
+    val start = form.start - (ruled.start - beneath.start)
+    val length = if (form.finish - form.start == ruled.finish - ruled.start) beneath.finish - beneath.start else form.finish - form.start
+    return details.copy(
+        start = start,
+        finish = start + length,
+        reading = if (start == beneath.start && !zoned) beneath.reading else Reading(),
+    )
+}
+
+/**
  * How a date the series carries moves as the series moves ([shifting]): its
  * reading on [source]'s clock moves on by [distance] seconds and is placed on
  * [target]'s, where the server places it ([CalendarsMapping.placed]). A date
@@ -1857,7 +1989,7 @@ private class Shift(
     private val opening: LocalTime = LocalTime.MIDNIGHT,
     val allday: Pair<Boolean, Boolean> = false to false,
     private val own: Boolean = false,
-    private val days: Long = 0,
+    val days: Long = 0,
 ) {
     /** Nothing moves: no distance, no weekday turned, one zone under whichever names, and all day before and after or neither. */
     val still = distance == 0L && ruled == null && Zones.same(source.id, target.id) && allday.first == allday.second
@@ -1957,15 +2089,16 @@ private class Shift(
      * occurrence keeps its place beside it; else as every date does. A date
      * it holds, an all-day override's, is read at the occurrence's own time
      * of day, so it moves by the days the occurrence's day moves: one of a
-     * 23:00 occurrence moved two hours goes to the next day with it.
+     * 23:00 occurrence moved two hours goes to the next day with it. It
+     * moves [less] seconds short of that ([carried]).
      */
-    fun beside(seconds: Long, property: EventProperty?): Shift {
+    fun beside(seconds: Long, property: EventProperty?, less: Long = 0): Shift {
         val was = base(seconds, property)
         // An occurrence of a series made all day lands at its day's midnight
         // ([dated]), and its override keeps its place beside it.
         val now = if (whole && !(property != null && CalendarsMapping.date(property))) dated(was).atStartOfDay() else ruled?.takeIf { it.gives(was) }?.land(was)
         val along = now?.let { ChronoUnit.SECONDS.between(was, it) } ?: distance
-        return Shift(along, source, target, user, opening = was.toLocalTime(), allday = allday, own = true)
+        return Shift(along - less, source, target, user, opening = was.toLocalTime(), allday = allday, own = true)
     }
 
     /**
@@ -2268,7 +2401,7 @@ private fun repeats(master: EventComponent, user: String): ZoneId =
  */
 private fun repeats(form: EventForm, user: String): ZoneId {
     val zone = form.zone.start.ifBlank { CalendarsMapping.UTC }
-    val loose = form.floating.isNotBlank() && zone == form.floating
+    val loose = floats(form)
     return zoneOf(CalendarsMapping.zone(CalendarsMapping.stamp("DTSTART", form.start * 1000, zone, form.allday, loose), user))
 }
 
@@ -2281,6 +2414,77 @@ private fun relisted(head: EventComponent, master: EventComponent, from: Long, s
     if (!recurs(head)) return head
     val (_, after) = dates(master.properties, from, shift, user, opened, head.property("DTSTART")) { names(master, it, user) }
     return head.copy(properties = head.properties.filterNot { listed(it) } + after)
+}
+
+/**
+ * [series] with its rule's `UNTIL` moved with it, as [shift] moves the dates
+ * it carries, so a moved series keeps the occurrences it had, as one ending
+ * after a `COUNT` does: a series "This and following" cut, then moved an
+ * hour earlier, gains no occurrence on the day it was cut at, and one ending
+ * on a day loses its last when moved a day later no more than it gains one
+ * when moved a day earlier. [master]'s `UNTIL` is read on the clock the
+ * series repeated on, moved as far as its start, and written in the form the
+ * series' start now takes: a date for a series of whole days, as its clock
+ * reads for a floating one, else in UTC. A series turned all day or back
+ * already ends on the last day it let in, in its new form
+ * ([Recurrence.rule]), which moves by the days its start's day moved. A rule
+ * the [settings] wrote in this save ends where the form showed, and stays.
+ * The web client moves an `UNTIL` the same way.
+ */
+private fun ended(series: EventComponent, master: EventComponent, shift: Shift, user: String, settings: Boolean): EventComponent {
+    if (settings) return series
+    val rule = series.property("RRULE") ?: return series
+    val starts = series.property("DTSTART") ?: return series
+    val now = ended(rule.value, master.value("RRULE"), starts, shift, user)
+    if (now == rule.value) return series
+    return series.copy(properties = series.properties.map { if (it === rule) it.copy(value = now) else it })
+}
+
+/** [rule], a series' rule as a move wrote it, its `UNTIL` moved from [was]'s as [ended] moves a series'; [starts] is the series' start. */
+private fun ended(rule: String, was: String, starts: EventProperty, shift: Shift, user: String): String {
+    if (shift.still) return rule
+    val parts = rule.split(";")
+    val index = parts.indexOfFirst { part -> part.substringBefore('=').trim().equals("UNTIL", ignoreCase = true) }
+    if (index < 0) return rule
+    val written = moving(parts[index].substringAfter('=').trim(), was, starts, shift, user) ?: return rule
+    return parts.toMutableList().apply { this[index] = "UNTIL=$written" }.joinToString(";")
+}
+
+/**
+ * The `UNTIL` [now], a series' rule's end as the save wrote it, moved with
+ * the series as [ended] says, from [was], the rule it was moved from, and
+ * written in the form [starts], the series' start, takes. Null where either
+ * will not read.
+ */
+private fun moving(now: String, was: String, starts: EventProperty, shift: Shift, user: String): String? {
+    val date = CalendarsMapping.date(starts)
+    val loose = CalendarsMapping.floating(starts)
+    if (shift.allday.first != shift.allday.second) {
+        // Already the last day it lets in, in the series' new form: on by
+        // the days its start's day moved, at the same reading.
+        if (shift.days == 0L) return now
+        val single = property("UNTIL", now)
+        if (CalendarsMapping.date(single)) {
+            val day = Instant.ofEpochSecond(CalendarsMapping.moment(single) / 1000).atZone(ZoneOffset.UTC).toLocalDate()
+            return CalendarsMapping.stamp("UNTIL", day.plusDays(shift.days).atStartOfDay(ZoneOffset.UTC).toEpochSecond() * 1000, CalendarsMapping.UTC, true).value
+        }
+        val reading = CalendarsMapping.reading(single) ?: return null
+        if (loose) return CalendarsMapping.stamp("UNTIL", reading.plusDays(shift.days), "", true).value
+        val zone = zoneOf(CalendarsMapping.zone(starts, user))
+        val read = LocalDateTime.ofInstant(Instant.ofEpochSecond(CalendarsMapping.moment(single) / 1000), zone)
+        return CalendarsMapping.stamp("UNTIL", CalendarsMapping.placed(read.plusDays(shift.days), zone) * 1000, CalendarsMapping.UTC, false).value
+    }
+    val value = was.split(";").firstOrNull { part -> part.substringBefore('=').trim().equals("UNTIL", ignoreCase = true) }
+        ?.substringAfter('=')?.trim()?.takeIf { it.isNotEmpty() } ?: return null
+    val single = property("UNTIL", value)
+    val seconds = CalendarsMapping.moment(single, user) / 1000
+    if (seconds == 0L) return null
+    val moved = shift(seconds, single)
+    return when {
+        date -> CalendarsMapping.stamp("UNTIL", moved * 1000, CalendarsMapping.UTC, true).value
+        loose -> CalendarsMapping.stamp("UNTIL", shift.clock(seconds, single) ?: LocalDateTime.ofInstant(Instant.ofEpochSecond(moved), zoneOf(user)), "", true).value
+        else -> CalendarsMapping.stamp("UNTIL", moved * 1000, CalendarsMapping.UTC, false).value
+    }
 }
 
 /**
@@ -2450,8 +2654,10 @@ private fun period(property: EventProperty): Map<String, List<String>> =
  * repeats on. The override of the occurrence cut at, [from], moves as that
  * occurrence does, [cut]: dragged from a date listed at another time of day
  * than the series', it goes with the drag. One [keep] refuses, from the
- * occurrence it replaced to the one it replaces, goes. The web client moves
- * them the same way.
+ * occurrence it replaced to the one it replaces, goes. Each one's own start
+ * moves [less] seconds short of its occurrence, the offset an override for
+ * this and future occurrences gave the occurrence the move was made from
+ * ([split]). The web client moves them the same way.
  */
 private fun carried(
     overrides: List<EventComponent>,
@@ -2461,6 +2667,7 @@ private fun carried(
     user: String,
     cut: Shift = shift,
     keep: (EventProperty, EventProperty) -> Boolean = { _, _ -> true },
+    less: Long = 0,
 ): List<EventComponent> {
     val out = mutableListOf<EventComponent>()
     // Each occurrence an override lands on, and the one it replaced.
@@ -2508,7 +2715,7 @@ private fun carried(
         val opens = item.property("DTSTART")
         // As far on as its occurrence, which a turned rule may take to
         // another day than the start's move ([Shift.beside]).
-        val along = moving.beside(at, named)
+        val along = moving.beside(at, named, less)
         val start = along(opened.start, opens)
         // Its end follows its start by the override's length in elapsed
         // time, the length the listing gives it: one written at readings the
@@ -2585,8 +2792,9 @@ private fun naming(name: String, master: EventComponent, occurrence: Long, user:
 /**
  * The tree with one occurrence excluded: its override dropped and its start
  * added to the master's `EXDATE` ([naming], [given] the reading the listing
- * gives it), which is how an occurrence is taken out of a series. A floating
- * series is read in the [user]'s zone.
+ * gives it), which is how an occurrence is taken out of a series. An
+ * override there for this and future occurrences goes on governing those
+ * after it ([reanchored]). A floating series is read in the [user]'s zone.
  */
 fun excluded(
     carried: List<EventComponent>,
@@ -2597,8 +2805,59 @@ fun excluded(
     val events = carried.filter { it.name.equals("VEVENT", ignoreCase = true) }
     val master = events.firstOrNull { !it.exception() } ?: return carried
     val exdate = naming("EXDATE", master, occurrence, user, given)
-    val kept = events.filter { it.exception() && !matches(it, occurrence, user) }
-    return listOf(master.copy(properties = master.properties + exdate)) + kept
+    val overrides = events.filter { it.exception() }
+    val kept = overrides.filter { !matches(it, occurrence, user) }
+    // An override for this and future occurrences goes on governing those
+    // after this one ([reanchored]).
+    val anchored = overrides.firstOrNull { matches(it, occurrence, user) && ranged(it) }?.let { reanchored(it, master, occurrence, user, overrides) }
+    return listOf(master.copy(properties = master.properties + exdate)) + kept + listOfNotNull(anchored)
+}
+
+/** Whether [override] stands for its occurrence and every later one: its `RECURRENCE-ID` carries `RANGE=THISANDFUTURE`. */
+private fun ranged(override: EventComponent): Boolean =
+    override.property("RECURRENCE-ID")?.parameter("RANGE").equals("THISANDFUTURE", ignoreCase = true)
+
+/**
+ * [range], an override for this and future occurrences found at
+ * [occurrence], once a change of that occurrence alone, an edit or a delete,
+ * takes the occurrence from it: it goes on governing the later ones, so it
+ * moves on to the next occurrence of [master]'s series it governs, the first
+ * after this one with no override of its own, before any later override for
+ * this and future occurrences takes over. Its `RECURRENCE-ID` names that
+ * occurrence, its `RANGE` kept, and its own start and end move on as far as
+ * that occurrence is from this one on the clock the series repeats on, so
+ * the occurrences after keep the time and details they were listed with.
+ * Null where it governs none after this one. [overrides] are the series'.
+ * The web client re-anchors one the same way.
+ */
+private fun reanchored(range: EventComponent, master: EventComponent, occurrence: Long, user: String, overrides: List<EventComponent>): EventComponent? {
+    val source = repeats(master, user)
+    val named = range.property("RECURRENCE-ID") ?: return null
+    // An all-day series' occurrences are named by their days, at their UTC midnights.
+    val whole = master.property("DTSTART")?.let { CalendarsMapping.date(it) } ?: false
+    val placed = { at: LocalDateTime ->
+        if (whole) at.toLocalDate().atStartOfDay(ZoneOffset.UTC).toEpochSecond() else CalendarsMapping.placed(at, source)
+    }
+    val was = if (whole) {
+        Instant.ofEpochSecond(occurrence).atZone(ZoneOffset.UTC).toLocalDate().atStartOfDay()
+    } else {
+        reading(named, occurrence, source, user) ?: LocalDateTime.ofInstant(Instant.ofEpochSecond(occurrence), source)
+    }
+    // The next override for this and future occurrences, which takes over from its own.
+    val bound = overrides.filter { it !== range && ranged(it) }.map { key(it, user) }.filter { it > occurrence }.minOrNull() ?: Long.MAX_VALUE
+    var after = was
+    var next: LocalDateTime? = null
+    // An occurrence with an override of its own is that override's, not the range's.
+    var left = overrides.size + 1
+    while (next == null && left-- > 0) {
+        val found = following(master, after, user) ?: return null
+        val at = placed(found)
+        if (at >= bound) return null
+        if (overrides.none { matches(it, at, user) }) next = found else after = found
+    }
+    val to = next ?: return null
+    val shift = shifting(occurrence, placed(to), source, source, user, was, to, allday = whole to whole)
+    return carried(listOf(range), master, occurrence, shift, user).singleOrNull()
 }
 
 /**
@@ -2680,16 +2939,31 @@ internal fun dated(moment: Long, user: String, date: String? = null): LocalDate 
         ?: Instant.ofEpochSecond(moment).atZone(zoneOf(user)).toLocalDate()
 
 /**
+ * Whether [form] is written floating, its times naming no zone: only while
+ * both its ends are still in the zone it was read in ([EventForm.floating]).
+ * Floating belongs to the event, not to an end, as RFC 5545 has `DTEND`
+ * float exactly when `DTSTART` does: once either end is given another zone,
+ * both are pinned, the one left alone under the zone it was read in. The
+ * web client decides it the same way.
+ */
+internal fun floats(form: EventForm): Boolean {
+    if (form.floating.isBlank()) return false
+    val zone = form.zone.start.ifBlank { CalendarsMapping.UTC }
+    val ends = form.zone.finish.ifBlank { zone }
+    return zone == form.floating && ends == form.floating
+}
+
+/**
  * One `VEVENT` from the form. [carried] is the component as the server last
  * sent it, whose properties the editor has no field for are kept.
  * [recurrence] says whether this component owns the series' `RRULE`;
  * [identifier] is an override's `RECURRENCE-ID`, null for any other.
  * [start] is the component's own start: the occurrence's for an override and
  * the master's for the series. Each end is stamped in its own zone, so
- * `DTSTART` and `DTEND` may carry different `TZID`s, and an end still in the
- * zone a floating event was read in is written floating. [alarmed] holds the
- * alarms the form's reminders were read from, [carried]'s own unless this is
- * a new override, whose are its series'.
+ * `DTSTART` and `DTEND` may carry different `TZID`s, and both ends are
+ * written floating while the form [floats]. [alarmed] holds the alarms the
+ * form's reminders were read from, [carried]'s own unless this is a new
+ * override, whose are its series'.
  */
 private fun component(
     form: EventForm,
@@ -2701,7 +2975,7 @@ private fun component(
 ): EventComponent {
     val zone = form.zone.start.ifBlank { CalendarsMapping.UTC }
     val ends = form.zone.finish.ifBlank { zone }
-    val loose = form.floating.isNotBlank() && zone == form.floating
+    val loose = floats(form)
     val rule = if (recurrence) form.recurrence.rule(zone, form.allday, loose) else null
     // A series of listed dates alone, with no rule, keeps them, as the
     // repeat setting cannot say them; an RRULE the editor dropped takes its
@@ -2731,7 +3005,6 @@ private fun component(
     // from London's first 01:30 on 27 October 2024, its reading would name
     // the first, so a start there goes in UTC (CalendarsMapping.exact), which
     // loses the zone it was shown in: no other form names that instant.
-    val loosely = form.floating.isNotBlank() && ends == form.floating
     val opens = if (form.allday || start != form.start) null else live(form.reading.start, start, zone)
     val starts = opens?.let { CalendarsMapping.stamp("DTSTART", it, zone, loose) }
         ?: if (rule != null || dates.any { it.name.equals("RDATE", ignoreCase = true) }) {
@@ -2752,12 +3025,12 @@ private fun component(
     // leaves the event in that zone. In another zone than its start's it
     // goes in UTC, which loses the zone it was shown in. The web client
     // writes both ends the same way.
-    if (closes == null && !form.allday && CalendarsMapping.held(finish, ends) && (loosely || Zones.same(ends, zone))) {
+    if (closes == null && !form.allday && CalendarsMapping.held(finish, ends) && (loose || Zones.same(ends, zone))) {
         properties.add(property("DURATION", CalendarsMapping.duration(finish - begins)))
     } else {
         properties.add(
-            closes?.let { CalendarsMapping.stamp("DTEND", it, ends, loosely) }
-                ?: CalendarsMapping.exact("DTEND", finish * 1000, ends, form.allday, loosely),
+            closes?.let { CalendarsMapping.stamp("DTEND", it, ends, loose) }
+                ?: CalendarsMapping.exact("DTEND", finish * 1000, ends, form.allday, loose),
         )
     }
     if (form.location.isNotBlank()) properties.add(property("LOCATION", form.location.trim()))

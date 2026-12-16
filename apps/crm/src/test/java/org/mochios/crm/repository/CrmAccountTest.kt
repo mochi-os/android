@@ -6,6 +6,7 @@
 package org.mochios.crm.repository
 
 import android.os.Looper
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.runBlocking
 import okhttp3.mockwebserver.Dispatcher
 import okhttp3.mockwebserver.MockResponse
@@ -136,6 +137,31 @@ class CrmAccountTest {
         hold!!.countDown()
         read.join(5_000)
         assertNotNull(fresh.getCachedCrmInfo("x1"))
+    }
+
+    // A move waiting its turn went out under whichever account was
+    // signed in when the turn came.
+    @Test
+    fun `a write waiting its turn when another account signs in is not sent`() {
+        held()
+        val sent = mutableListOf<String>()
+        val dropped = mutableListOf<String>()
+        val release = CompletableDeferred<Unit>()
+        repository.queue("x1", dropped = { dropped += "first" }) {
+            sent += "first"
+            release.await()
+        }
+        repository.queue("x1", dropped = { dropped += "second" }) { sent += "second" }
+        until { sent == listOf("first") }
+        runBlocking { session.setBoundAccount("second") }
+        until { repository.getCachedObjects("x1") == null }
+        release.complete(Unit)
+        until { dropped.isNotEmpty() }
+        assertEquals(listOf("first"), sent)
+        assertEquals(listOf("second"), dropped)
+        repository.queue("x1", dropped = { dropped += "third" }) { sent += "third" }
+        until { sent.size == 2 }
+        assertEquals(listOf("first", "third"), sent)
     }
 
     @Test

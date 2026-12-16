@@ -124,7 +124,7 @@ fun SettingsTab(
         val source = wikiInfo?.source
         if (!source.isNullOrBlank()) {
             SubscriptionSection(
-                source = source,
+                name = state.settings.name,
                 gone = wikiInfo?.gone == 1,
                 isSyncing = state.isSyncing,
                 onSync = { viewModel.sync() },
@@ -260,7 +260,7 @@ private fun IdentitySection(
 
 @Composable
 private fun SubscriptionSection(
-    source: String,
+    name: String,
     gone: Boolean,
     isSyncing: Boolean,
     onSync: () -> Unit,
@@ -281,10 +281,9 @@ private fun SubscriptionSection(
             }
         },
     ) {
-        // The source wiki's entity id, copied with a tap as the Entity ID row
-        // is: the replica here is another entity, so no route here opens it.
+        // The source wiki by name, as the web shows it, never its entity id.
         IdentityRow(label = stringResource(R.string.wikis_settings_field_source)) {
-            DataChip(value = source, truncate = Truncate.MIDDLE)
+            Text(name.ifBlank { stringResource(R.string.wikis_replica_unknown) })
         }
     }
 }

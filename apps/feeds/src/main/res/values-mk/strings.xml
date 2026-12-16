@@ -388,4 +388,7 @@
         <item quantity="one">Досега е додаден %s извор; останатите следуваат</item>
         <item quantity="other">Досега се додадени %s извори; останатите следуваат</item>
     </plurals>
+    <string name="feeds_post_publishing">Се испраќа до вашите други сметки</string>
+    <string name="feeds_post_publish_failed">Не беа испратени сите копии од вашата објава</string>
+    <string name="feeds_comment_not_sent">Не е испратено</string>
 </resources>

@@ -325,6 +325,7 @@ fun PostScreen(
             onRemoveAttachment = { uri -> viewModel.removeCommentAttachment(uri) },
             resolveFileName = viewModel::fileName,
             onSend = { text, sent -> viewModel.submitComment(text, anchor = att.id, onSent = sent) },
+            onDraftCleared = viewModel::draftCleared,
         )
     }
     val anchorCounts = remember(uiState.comments) {
@@ -556,7 +557,10 @@ fun PostScreen(
                         Reading(draftState) { text ->
                             ComposeBar(
                                 value = text,
-                                onValueChange = { value -> draft = value },
+                                onValueChange = { value ->
+                                    draft = value
+                                    if (value.text.isBlank()) viewModel.draftCleared()
+                                },
                                 // The words stay until the server has the comment,
                                 // and stay when it is refused. Anything typed while
                                 // it went is kept too.
@@ -1224,6 +1228,8 @@ private fun AttachmentComments(
     resolveFileName: suspend (Uri) -> String,
     // The text to send, and what to do once the server has it.
     onSend: (String, () -> Unit) -> Unit,
+    // The draft was emptied: a send that failed is let go with it.
+    onDraftCleared: () -> Unit = {},
 ) {
     var showAll by rememberSaveable(attachmentId) { mutableStateOf(false) }
     val collapsed = rememberCollapsedComments()
@@ -1319,7 +1325,10 @@ private fun AttachmentComments(
                         }
                     }),
                     value = text,
-                    onValueChange = { draft = it },
+                    onValueChange = { value ->
+                        draft = value
+                        if (value.text.isBlank()) onDraftCleared()
+                    },
                     onSend = {
                         val sent = draft.text
                         onSend(sent) {

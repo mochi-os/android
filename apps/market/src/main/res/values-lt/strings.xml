@@ -749,4 +749,8 @@
     <string name="market_checkout_unpaid">Mokėjimas neužbaigtas</string>
     <string name="market_checkout_check_failed">Nepavyko patikrinti mokėjimo</string>
     <string name="market_checkout_payment_processing">Mokėjimas apdorojamas</string>
+    <string name="market_region_field_no_results">Rezultatų nerasta</string>
+    <string name="market_checkout_shipping_none">Šis skelbimas į šią šalį nesiunčiamas: %1$s</string>
+    <string name="market_listing_detail_closing">Aukcionas baigiasi…</string>
+    <string name="market_listing_detail_sale_lapsed">Nesumokėjote laiku, todėl šis pardavimas nebegalioja.</string>
 </resources>

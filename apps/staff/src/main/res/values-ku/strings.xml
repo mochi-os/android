@@ -467,6 +467,7 @@
     <string name="staff_audit_action_order_refund_failed">Vegerandin bi ser neket</string>
     <string name="staff_audit_action_payment_refunded">Dayîn hat vegerandin</string>
     <string name="staff_audit_action_payment_refund_failed">Vegerandina dayînê bi ser neket</string>
+    <string name="staff_audit_action_payment_refund_partial">Dayîn bi qismî hat vegerandin</string>
     <string name="staff_audit_reason_payment_unavailable">Dayîn ne berdest e</string>
     <string name="staff_audit_reason_duplicate">Hesabê Stripe bi hesabekî din ve girêdayî ye</string>
     <string name="staff_audit_via_staff">Ji aliyê karmendan ve hat vegerandin</string>
@@ -492,4 +493,14 @@
         <item quantity="one">%1$s hate vegerandin; %2$s heq nehatin vegerandin</item>
         <item quantity="other">%1$s hate vegerandin; %2$s heq nehatin vegerandin</item>
     </plurals>
+    <string name="staff_listing_created">Hat çêkirin</string>
+    <string name="staff_listing_pricing">Bedeldanî</string>
+    <string name="staff_listing_pricing_auction">Mezad</string>
+    <string name="staff_listing_pricing_fixed">Buhayê sabit</string>
+    <string name="staff_listing_pricing_pwyw">Bide ku tu dixwazî</string>
+    <string name="staff_listing_pricing_subscription">Abonetî</string>
+    <string name="staff_listing_type">Cure</string>
+    <string name="staff_listing_factor_ai_unavailable">Pûandana AI ne berdest e</string>
+    <string name="staff_listing_factor_no_factors">Skora nizm bê faktorên piştgir</string>
+    <string name="staff_listing_factor_parse_error">Bersiva AI nayê xwendin</string>
 </resources>

@@ -685,4 +685,12 @@
     <string name="system_status_bluesky_relay">Bluesky 中繼</string>
     <string name="domain_handles">帳號代碼</string>
     <string name="domain_handles_open">向所有人開放</string>
+    <string name="system_settings_file_large">檔案過大</string>
+    <string name="account_data_new">新的匯出</string>
+    <string name="sessions_tokens">權杖</string>
+    <string name="sessions_revoke_token_title">撤銷此權杖？</string>
+    <string name="sessions_revoke_token_message">任何使用它的程式都將無法再代表你操作。</string>
+    <string name="domain_tls_off_title">要關閉自動取得憑證嗎？</string>
+    <string name="domain_tls_off_message">\"%1$s\" 尚未安裝憑證，因此在您安裝憑證之前將停止透過 HTTPS 提供服務。</string>
+    <string name="domain_tls_off">關閉</string>
 </resources>

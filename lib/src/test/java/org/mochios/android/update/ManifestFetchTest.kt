@@ -160,6 +160,32 @@ class ManifestFetchTest {
         assertEquals("modest skew is allowed", "1.17", fetch()!!.version)
     }
 
+    /**
+     * Both are read before anything vouches for them, so the host decides how
+     * much is sent: past its ceiling either is refused, not read on until the
+     * process runs out of memory.
+     */
+    @Test
+    fun `a manifest or signature past its ceiling is refused though signed`() {
+        serve()
+        // Spaces after the JSON still parse, and are signed with it.
+        body += " ".repeat((UpdateChecker.MANIFEST_MAXIMUM - body.length).toInt())
+        signature = sign(body)
+        assertEquals("CONTROL: a manifest at its ceiling", "1.17", fetch()!!.version)
+        body += " "
+        signature = sign(body)
+        // THE POINT: one byte more is refused.
+        refused()
+
+        serve()
+        val signed = checkNotNull(signature)
+        signature = signed + " ".repeat((UpdateChecker.SIGNATURE_MAXIMUM - signed.length).toInt())
+        assertEquals("CONTROL: a signature at its ceiling", "1.17", fetch()!!.version)
+        signature += " "
+        // THE POINT: one byte more is refused.
+        refused()
+    }
+
     @Test
     fun `a refused manifest does not raise the watermark`() {
         serve(version = "99/a", generated = now)

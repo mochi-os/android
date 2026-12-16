@@ -27,12 +27,14 @@ import org.mochios.android.files.UploadTracker
 import org.mochios.android.model.Attachment
 import org.mochios.android.model.User
 import org.mochios.android.util.catching
+import org.mochios.projects.R
 import org.mochios.projects.lib.ActiveViewStore
 import org.mochios.projects.model.Person
 import org.mochios.projects.model.ProjectDetails
 import org.mochios.projects.model.ProjectObject
 import org.mochios.projects.model.ProjectView
 import org.mochios.projects.repository.ProjectsRepository
+import java.io.File
 import javax.inject.Inject
 
 data class CreateObjectUiState(
@@ -259,29 +261,46 @@ class CreateObjectViewModel @Inject constructor(
             // hold the new object.
             repository.invalidateCache(projectId)
             val missing = mutableListOf<String>()
+            // Why the first of them did not go, said beside their names.
+            var reason: MochiError? = null
             // One request per file, so one failure loses neither the object
             // nor the other files.
             val pending = uris.filter { uri -> uri !in attached }
             tracker.track(pending) {
-                val staged = pending.map { uri -> uri to repository.stageFile(uri) }
-                tracker.expect(staged.mapNotNull { (_, file) -> file })
-                for ((uri, file) in staged) {
-                    val sent = file != null && succeeds {
-                        repository.createAttachment(projectId, objectId, listOf(file), tracker)
+                // One finally for the staging and the uploads alike: the form
+                // left while a file is staged or sent leaves no copy behind.
+                val staged = mutableListOf<Pair<Uri, File?>>()
+                try {
+                    for (uri in pending) staged += uri to repository.stageFile(uri)
+                    tracker.expect(staged.mapNotNull { (_, file) -> file })
+                    for ((uri, file) in staged) {
+                        val failure = if (file == null) {
+                            MochiError.Local(R.string.projects_create_attachment_unreadable)
+                        } else {
+                            failure { repository.createAttachment(projectId, objectId, listOf(file), tracker) }
+                        }
+                        if (failure == null) {
+                            attached += uri
+                        } else {
+                            missing += repository.fileName(uri).ifBlank { uri.lastPathSegment.orEmpty() }
+                            reason = reason ?: failure
+                        }
                     }
-                    if (sent) attached += uri else missing += repository.fileName(uri).ifBlank { uri.lastPathSegment.orEmpty() }
+                } finally {
+                    repository.discardStaged(staged.mapNotNull { (_, file) -> file })
                 }
-                repository.discardStaged(staged.mapNotNull { (_, file) -> file })
             }
             // A copy's attachments are copied by the server, which holds the
             // bytes.
             val copying = copies.filter { id -> id !in copiedOnto }
             if (copying.isNotEmpty()) {
-                if (succeeds { repository.copyAttachments(projectId, objectId, copying) }) {
+                val failure = failure { repository.copyAttachments(projectId, objectId, copying) }
+                if (failure == null) {
                     copiedOnto += copying
                 } else {
                     val names = _uiState.value.copied.associate { attachment -> attachment.id to attachment.name }
                     missing += copying.map { id -> names[id].orEmpty() }
+                    reason = reason ?: failure
                 }
             }
             if (missing.isEmpty()) {
@@ -294,18 +313,23 @@ class CreateObjectViewModel @Inject constructor(
                     createdObjectId = objectId.takeIf { id -> id.isNotBlank() },
                 )
             } else {
-                _uiState.value = _uiState.value.copy(isCreating = false, created = objectId, unattached = missing)
+                _uiState.value = _uiState.value.copy(
+                    isCreating = false,
+                    created = objectId,
+                    unattached = missing,
+                    createError = reason,
+                )
             }
         }
     }
 
-    /** Whether [block] ran without failing; a cancellation still cancels. */
-    private suspend fun succeeds(block: suspend () -> Unit): Boolean = try {
+    /** Why [block] failed, or null when it did not; a cancellation still cancels. */
+    private suspend fun failure(block: suspend () -> Unit): MochiError? = try {
         block()
-        true
+        null
     } catch (e: CancellationException) {
         throw e
-    } catch (_: Exception) {
-        false
+    } catch (e: Exception) {
+        e.toMochiError()
     }
 }

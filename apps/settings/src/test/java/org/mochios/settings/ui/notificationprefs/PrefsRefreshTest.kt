@@ -6,6 +6,12 @@
 package org.mochios.settings.ui.notificationprefs
 
 import android.os.Looper
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import okhttp3.mockwebserver.Dispatcher
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
@@ -16,9 +22,12 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mochios.android.i18n.AppContext
+import org.mochios.android.notifications.NotificationCategory
+import org.mochios.settings.R
 import org.mochios.settings.api.NotificationPrefsApi
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
@@ -76,6 +85,7 @@ class PrefsRefreshTest {
                         else json("""[{"app": {"id": "feeds", "name": "Feeds"}, "topic": "post", "object": "f1", "category": "1"}]""")
                     }
                     "settings/-/notifications/topics/set/category" -> json("{}")
+                    "settings/-/notifications/categories/delete" -> json("""{"error": "The category is still in use"}""", 400)
                     else -> MockResponse().setResponseCode(404)
                 }
         }
@@ -125,5 +135,32 @@ class PrefsRefreshTest {
         assertFalse(model.uiState.value.topicsLoaded)
         assertNull("not the list's snackbar error", model.uiState.value.error)
         assertNotNull(model.uiState.value.topicsError)
+    }
+
+    @get:Rule
+    val rule = createComposeRule()
+
+    @Test
+    fun `a refused category deletion is said in its dialog, not the snackbar under it`() {
+        val model = model()
+        val answers = mutableListOf<String?>()
+        model.deleteCategory("1", "0") { answers += it }
+        until { answers.isNotEmpty() && !model.uiState.value.isDeletingCategory }
+        assertEquals(listOf<String?>("The category is still in use"), answers)
+        assertNull("THE POINT: not the screen's snackbar error", model.uiState.value.error)
+
+        var dismissed = 0
+        rule.setContent {
+            DeleteCategoryDialog(
+                category = NotificationCategory(id = "1", label = "Normal"),
+                others = listOf(NotificationCategory(id = "2", label = "Quiet")),
+                busy = false,
+                onDismiss = { dismissed++ },
+                onConfirm = { _, refused -> refused("The category is still in use") },
+            )
+        }
+        rule.onNodeWithText(context.getString(R.string.notifprefs_delete)).performClick()
+        rule.onNode(hasText("The category is still in use") and SemanticsMatcher.keyIsDefined(SemanticsProperties.Error)).assertExists()
+        assertEquals(0, dismissed)
     }
 }

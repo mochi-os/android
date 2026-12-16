@@ -338,4 +338,7 @@
     <string name="projects_create_attachments_failed">Тіркеу мүмкін болмады: %1$s</string>
     <string name="projects_activity_unknown">Белгісіз</string>
     <string name="projects_create_allow_search">Кез келгенге жобаны іздеуге рұқсат ету</string>
+    <string name="projects_create_attachment_unreadable">Файлды оқу сәтсіз аяқталды</string>
+    <string name="projects_request_merge_failed">Тармақтарды біріктіру мүмкін болмады.</string>
+    <string name="projects_request_merge_unrecorded">Тармақтар біріктірілді, бірақ біріктіру сұрауын әлі біріктірілген деп белгілеу мүмкін болмады.</string>
 </resources>

@@ -12,7 +12,7 @@ import androidx.navigation.NavType
 import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
 import androidx.navigation.navDeepLink
-import org.mochios.android.share.SharedImages
+import org.mochios.android.share.Shares
 import org.mochios.android.share.shareMessage
 import org.mochios.android.ui.components.LastViewedStore
 import org.mochios.android.util.leaveRouter
@@ -36,13 +36,14 @@ object ChatApp {
     // they can't shadow the literal HOME / NEW_CHAT routes — `chat/list`
     // would otherwise match `chat/{chatId}` with chatId='list' and route to
     // the detail screen rendering NotFoundState.
-    // [message] and [images] fill the chat's message box with what another
-    // app shares, from a `chat/share` link; nothing is sent until the user
-    // sends it. A new chat started from that choice carries them on.
-    const val CHAT = "chat/chat/{chatId}?message={message}&images={images}"
-    const val NEW_CHAT = "chat/new?friend={friend}&account={account}&address={address}&name={name}&message={message}&images={images}"
+    // [share] fills the chat's message box with what another app shares,
+    // from a `chat/share` link, and [message] with what a web link's query
+    // holds; nothing is sent until the user sends it. A new chat started from
+    // that choice carries them on.
+    const val CHAT = "chat/chat/{chatId}?message={message}&share={share}"
+    const val NEW_CHAT = "chat/new?friend={friend}&account={account}&address={address}&name={name}&message={message}&share={share}"
     const val CHAT_SETTINGS = "chat/chat/{chatId}/settings"
-    const val SHARE = "chat/share?text={text}&url={url}&images={images}"
+    const val SHARE = "chat/share?text={text}&url={url}&share={share}"
 
     // Every value a builder puts in a route is escaped with Uri.encode, which
     // Navigation undoes once as it fills the destination's arguments, so a
@@ -50,22 +51,22 @@ object ChatApp {
     fun chat(chatId: String) = "chat/chat/${Uri.encode(chatId)}"
 
     /**
-     * The chat, its message box filled with [message] and the images
-     * [SharedImages] holds under [images].
+     * The chat, its message box filled with [message] and what [Shares]
+     * holds under [share].
      */
-    fun chat(chatId: String, message: String, images: String): String =
-        "chat/chat/${Uri.encode(chatId)}" + query("message" to message, "images" to images)
+    fun chat(chatId: String, message: String, share: String): String =
+        "chat/chat/${Uri.encode(chatId)}" + query("message" to message, "share" to share)
     fun newChat(friendId: String = "") = if (friendId.isEmpty()) "chat/new" else "chat/new?friend=${Uri.encode(friendId)}"
 
-    /** A new chat, whose message box opens filled with [message] and [images], as [chat]'s does. */
-    fun newChat(message: String, images: String): String = "chat/new" + query("message" to message, "images" to images)
+    /** A new chat, whose message box opens filled with [message] and [share], as [chat]'s does. */
+    fun newChat(message: String, share: String): String = "chat/new" + query("message" to message, "share" to share)
 
     /**
      * The choice of chat for what another app shares: [text], then [url] on
-     * a line of its own, and the images [SharedImages] holds under [images].
+     * a line of its own, and what [Shares] holds under [share].
      */
-    fun share(text: String, url: String, images: String): String =
-        "chat/share" + query("text" to text, "url" to url, "images" to images)
+    fun share(text: String, url: String, share: String): String =
+        "chat/share" + query("text" to text, "url" to url, "share" to share)
 
     private fun query(vararg values: Pair<String, String>): String {
         val filled = values.filter { (_, value) -> value.isNotEmpty() }
@@ -91,7 +92,7 @@ fun NavGraphBuilder.chatNavGraph(
 
     composable(
         route = ChatApp.CHAT,
-        arguments = listOf("chatId", "message", "images").map { name ->
+        arguments = listOf("chatId", "message", "share").map { name ->
             navArgument(name) {
                 type = NavType.StringType
                 defaultValue = ""
@@ -125,7 +126,7 @@ fun NavGraphBuilder.chatNavGraph(
     // network with the account to reach it through, as people hands it over.
     composable(
         route = ChatApp.NEW_CHAT,
-        arguments = listOf("friend", "account", "address", "name", "message", "images").map { name ->
+        arguments = listOf("friend", "account", "address", "name", "message", "share").map { name ->
             navArgument(name) {
                 type = NavType.StringType
                 defaultValue = ""
@@ -134,13 +135,13 @@ fun NavGraphBuilder.chatNavGraph(
         },
     ) { entry ->
         val message = entry.arguments?.getString("message").orEmpty()
-        val images = entry.arguments?.getString("images").orEmpty()
+        val share = entry.arguments?.getString("share").orEmpty()
         NewChatScreen(
             onBack = { navController.popBackStack() },
             onChatCreated = { chatId ->
-                if (message.isNotEmpty() || images.isNotEmpty()) {
+                if (message.isNotEmpty() || share.isNotEmpty()) {
                     // Started from a share: the chat opens with it in its message box.
-                    navController.openShared(chatId, message, images)
+                    navController.openShared(chatId, message, share)
                 } else {
                     navController.popBackStack()
                     navController.navigate(ChatApp.chat(chatId)) {
@@ -157,7 +158,7 @@ fun NavGraphBuilder.chatNavGraph(
     // box it fills, or to start one.
     composable(
         route = ChatApp.SHARE,
-        arguments = listOf("text", "url", "images").map { name ->
+        arguments = listOf("text", "url", "share").map { name ->
             navArgument(name) {
                 type = NavType.StringType
                 defaultValue = ""
@@ -166,11 +167,11 @@ fun NavGraphBuilder.chatNavGraph(
         },
     ) { entry ->
         val message = shareMessage(entry.arguments?.getString("text").orEmpty(), entry.arguments?.getString("url").orEmpty())
-        val images = entry.arguments?.getString("images").orEmpty()
+        val share = entry.arguments?.getString("share").orEmpty()
         ChatShareScreen(
             onBack = { navController.popBackStack() },
-            onChoose = { chatId -> navController.openShared(chatId, message, images) },
-            onNewChat = { navController.navigate(ChatApp.newChat(message, images)) },
+            onChoose = { chatId -> navController.openShared(chatId, message, share) },
+            onNewChat = { navController.navigate(ChatApp.newChat(message, share)) },
         )
     }
 
@@ -203,11 +204,11 @@ fun NavGraphBuilder.chatNavGraph(
 }
 
 /**
- * Open [chatId] with [message] and [images] in its message box, in place of
- * the choice of chat, and of a new chat started from it: Back leaves the
+ * Open [chatId] with [message] and the [share] in its message box, in place
+ * of the choice of chat, and of a new chat started from it: Back leaves the
  * chat as a drawer pick's does. Nothing is sent until the user sends it.
  */
-internal fun NavController.openShared(chatId: String, message: String, images: String) {
+internal fun NavController.openShared(chatId: String, message: String, share: String) {
     popBackStack(ChatApp.SHARE, inclusive = true)
-    openInPlace(ChatApp.ROUTER, ChatApp.CHAT, ChatApp.chat(chatId, message, images))
+    openInPlace(ChatApp.ROUTER, ChatApp.CHAT, ChatApp.chat(chatId, message, share))
 }

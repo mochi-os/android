@@ -467,6 +467,7 @@
     <string name="staff_audit_action_order_refund_failed">Tagasimakse ebaõnnestus</string>
     <string name="staff_audit_action_payment_refunded">Makse tagastatud</string>
     <string name="staff_audit_action_payment_refund_failed">Makse tagastamine ebaõnnestus</string>
+    <string name="staff_audit_action_payment_refund_partial">Makse osaliselt tagastatud</string>
     <string name="staff_audit_reason_payment_unavailable">Makse pole saadaval</string>
     <string name="staff_audit_reason_duplicate">Stripe\'i konto on seotud teise kontoga</string>
     <string name="staff_audit_via_staff">Töötajad maksid tagasi</string>
@@ -492,4 +493,14 @@
         <item quantity="one">Tagastati %1$s; %2$s makse tagastamine ebaõnnestus</item>
         <item quantity="other">Tagastati %1$s; %2$s makse tagastamine ebaõnnestus</item>
     </plurals>
+    <string name="staff_listing_created">Loodud</string>
+    <string name="staff_listing_pricing">Hinnakiri</string>
+    <string name="staff_listing_pricing_auction">Oksjon</string>
+    <string name="staff_listing_pricing_fixed">Fikseeritud hind</string>
+    <string name="staff_listing_pricing_pwyw">Maksa nii palju kui soovid</string>
+    <string name="staff_listing_pricing_subscription">Tellimus</string>
+    <string name="staff_listing_type">Tüüp</string>
+    <string name="staff_listing_factor_ai_unavailable">AI-hindamine pole saadaval</string>
+    <string name="staff_listing_factor_no_factors">Madal skoor ilma toetavate teguriteta</string>
+    <string name="staff_listing_factor_parse_error">AI vastus on loetamatu</string>
 </resources>

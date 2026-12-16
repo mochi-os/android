@@ -338,4 +338,7 @@
     <string name="projects_create_attachments_failed">एट्याच गर्न सकिएन: %1$s</string>
     <string name="projects_activity_unknown">अज्ञात</string>
     <string name="projects_create_allow_search">जोसुकैलाई परियोजना खोज्न अनुमति दिनुहोस्</string>
+    <string name="projects_create_attachment_unreadable">फाइल पढ्न असफल</string>
+    <string name="projects_request_merge_failed">ब्रान्चहरू मर्ज गर्न सकिएन।</string>
+    <string name="projects_request_merge_unrecorded">ब्रान्चहरू मर्ज भए, तर मर्ज अनुरोधलाई अझै मर्ज गरिएको भनी चिन्ह लगाउन सकिएन।</string>
 </resources>

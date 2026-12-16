@@ -430,4 +430,11 @@
     <string name="auth_oauth_email_exists_unnamed">Υπάρχει ήδη λογαριασμός με αυτό το email. Συνδεθείτε πρώτα, στη συνέχεια συνδέστε τον λογαριασμό που χρησιμοποιήσατε από τις ρυθμίσεις ταυτοποίησης.</string>
     <string name="auth_oauth_email_unverified_unnamed">Το email αυτού του λογαριασμού δεν έχει επαληθευτεί</string>
     <string name="auth_oauth_already_linked_unnamed">Αυτός ο λογαριασμός είναι ήδη συνδεδεμένος με άλλον χρήστη</string>
+    <string name="auth_unsent">Δεν στάλθηκε κωδικός.</string>
+    <string name="auth_unsent_limit">Δεν στάλθηκε κωδικός: ζητήθηκαν πάρα πολλοί κωδικοί. Δοκιμάστε ξανά αργότερα.</string>
+    <string name="auth_unsent_delivery">Δεν στάλθηκε κωδικός: δεν ήταν δυνατή η αποστολή του email. Δοκιμάστε ξανά αργότερα.</string>
+    <string name="auth_unsent_disabled">Δεν στάλθηκε κωδικός: αυτός ο διακομιστής δεν στέλνει κωδικούς σύνδεσης μέσω email.</string>
+    <string name="auth_unsent_signup">Δεν στάλθηκε κωδικός: αυτός ο διακομιστής δεν δέχεται νέους λογαριασμούς.</string>
+    <string name="auth_unsent_address">Δεν στάλθηκε κωδικός: η διεύθυνση email δεν είναι έγκυρη.</string>
+    <string name="file_too_large">Το αρχείο είναι πολύ μεγάλο</string>
 </resources>

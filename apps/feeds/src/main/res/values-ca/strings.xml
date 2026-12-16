@@ -391,4 +391,7 @@
         <item quantity="one">De moment s\'ha afegit %s font; la resta vindrà després</item>
         <item quantity="other">De moment s\'han afegit %s fonts; la resta vindrà després</item>
     </plurals>
+    <string name="feeds_post_publishing">S\'està enviant als vostres altres comptes</string>
+    <string name="feeds_post_publish_failed">No s\'han enviat totes les còpies de la vostra publicació</string>
+    <string name="feeds_comment_not_sent">No enviat</string>
 </resources>

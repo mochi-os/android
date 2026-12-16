@@ -95,9 +95,25 @@ internal fun childHandles(handles: List<Handle>, parent: Handle): List<Handle> =
     handles.filter { it.kind == "handle" && it.parent == parent.name && it.domain == parent.domain }
         .sortedWith(compareBy(NaturalCompare) { it.name })
 
-/** Whether the user may still reserve a handle: the server hosts a network and the limit allows it. */
+/**
+ * Whether the user may still reserve a handle: the server hosts a network, the
+ * user has a domain to reserve on, and the limit allows it. A user who holds
+ * handles still adds names under them, which core judges by the handle.
+ */
 internal fun mayReserve(data: NetworksData): Boolean =
-    data.networks.isNotEmpty() && (data.handles.unlimited || data.handles.counted < data.handles.limit)
+    data.networks.isNotEmpty() && data.domains.isNotEmpty() &&
+        (data.handles.unlimited || data.handles.counted < data.handles.limit)
+
+/**
+ * What a handle's network switch is busy and moved under: the whole handle,
+ * since a name is unique only on its domain, so the same name on another of
+ * the server's domains has a switch of its own. The view model's change and
+ * the card both read it here, so the two cannot drift apart.
+ */
+internal fun networkKey(handle: Handle, network: String): String = "${handle.domain}/${handle.name}/$network"
+
+/** What a handle's release is busy under, its own, so another handle's release queues behind it. */
+internal fun releaseKey(handle: Handle): String = "release:${handle.domain}/${handle.name}"
 
 /** The hosted account a network made of a handle, if switched on. */
 internal fun hostedAccount(accounts: List<NetworkAccount>, handle: Handle, network: String): NetworkAccount? =

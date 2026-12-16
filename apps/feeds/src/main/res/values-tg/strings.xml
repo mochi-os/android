@@ -380,4 +380,7 @@
     <plurals name="feeds_import_sources_more">
         <item quantity="other">То ҳол %s манбаъ илова шуд; боқимонда баъдтар илова мешавад</item>
     </plurals>
+    <string name="feeds_post_publishing">Ба ҳисобҳои дигари шумо фиристода мешавад</string>
+    <string name="feeds_post_publish_failed">На ҳамаи нусхаҳои паёми шумо фиристода шуданд</string>
+    <string name="feeds_comment_not_sent">Фиристода нашуд</string>
 </resources>

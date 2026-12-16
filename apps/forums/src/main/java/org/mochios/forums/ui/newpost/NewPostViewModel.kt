@@ -13,8 +13,11 @@ import com.google.gson.Gson
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import org.mochios.android.api.MochiError
 import org.mochios.android.api.toMochiError
@@ -41,6 +44,24 @@ internal fun linkError(link: String): Int? {
     val web = value.startsWith("http://", ignoreCase = true) || value.startsWith("https://", ignoreCase = true)
     return if (web) null else R.string.forums_link_not_web
 }
+
+/**
+ * Whether a post may be sent, the rule the web composer keeps: a title, and
+ * something under it - words, a link, or a file (new, or one an edit keeps) -
+ * with a good link; not while one is being sent; and an edit only over the
+ * post as it was read.
+ */
+internal fun submittable(
+    title: String,
+    body: String,
+    link: String,
+    files: Int,
+    posting: Boolean,
+    editing: Boolean,
+    original: Original?,
+): Boolean =
+    title.isNotBlank() && (body.isNotBlank() || link.isNotBlank() || files > 0) &&
+        linkError(link) == null && !posting && (!editing || original is Original.Loaded)
 
 /** Where the post an edit changes stands: on its way, read, or refused. */
 sealed interface Original {
@@ -128,6 +149,27 @@ class NewPostViewModel @Inject constructor(
     /** Where the post goes, in a community on another network; null for a forum of ours. */
     private val _destination = MutableStateFlow<Destination?>(null)
     val destination: StateFlow<Destination?> = _destination.asStateFlow()
+
+    /** The files the post will carry: those picked, and those an edit keeps. */
+    private val files = combine(_attachments, _existingAttachments, _removedExistingIds) { picked, existing, removed ->
+        picked.size + existing.count { attachment -> attachment.id !in removed }
+    }
+
+    /** Whether the post may be sent ([submittable]): the button and [submit] share it. */
+    val canSubmit: StateFlow<Boolean> = combine(_title, _body, _link, files, _uiState) { title, body, link, count, state ->
+        submittable(title, body, link, count, state.isPosting, isEditing, state.original)
+    }.stateIn(viewModelScope, SharingStarted.Eagerly, false)
+
+    /** [submittable] for the form as it stands now. */
+    private fun submittableNow(): Boolean = submittable(
+        _title.value,
+        _body.value,
+        _link.value,
+        _attachments.value.size + _existingAttachments.value.count { attachment -> attachment.id !in _removedExistingIds.value },
+        _uiState.value.isPosting,
+        isEditing,
+        _uiState.value.original,
+    )
 
     init {
         if (isEditing) {
@@ -264,11 +306,10 @@ class NewPostViewModel @Inject constructor(
     fun submit() {
         val title = _title.value
         val body = _body.value
-        if (linkError(_link.value) != null) return
-        val original = _uiState.value.original
         // An edit goes only over the post as it was read: before then the form
         // holds none of its attachments or marks, and would clear them.
-        if (isEditing && original !is Original.Loaded) return
+        if (!submittableNow()) return
+        val original = _uiState.value.original
         val link = _link.value.trim()
         // An edit sends only the marks changed, so clearing one reaches the
         // server and the rest are left as they are; a new post sends only

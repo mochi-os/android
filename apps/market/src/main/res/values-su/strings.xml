@@ -737,4 +737,8 @@
     <string name="market_checkout_unpaid">Pamayaran teu acan réngsé</string>
     <string name="market_checkout_check_failed">Gagal mariksa pamayaran</string>
     <string name="market_checkout_payment_processing">Pamayaran keur diprosés</string>
+    <string name="market_region_field_no_results">Teu aya hasil</string>
+    <string name="market_checkout_shipping_none">Daptar ieu henteu dikirim ka nagara ieu: %1$s</string>
+    <string name="market_listing_detail_closing">Lélang keur ditutup…</string>
+    <string name="market_listing_detail_sale_lapsed">Anjeun henteu mayar pas waktuna, jadi jualan ieu tos kadaluwarsa.</string>
 </resources>

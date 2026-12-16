@@ -207,7 +207,11 @@ class AccountExportTest {
         val destination = Uri.parse("content://org.mochios.test/b.zip")
         shadowOf(context.contentResolver).registerOutputStream(destination, ByteArrayOutputStream())
         model.saveExport("b.zip", destination)
-        assertEquals("the download consumes it", Export.None, model.uiState.value.export)
+        assertEquals(
+            "THE POINT: the server keeps the bundle, so a save leaves it offered, for a save that failed",
+            Export.Ready("b.zip"),
+            model.uiState.value.export,
+        )
     }
 
     @Test

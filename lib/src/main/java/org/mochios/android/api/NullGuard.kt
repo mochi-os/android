@@ -127,11 +127,13 @@ internal class NullGuard(
      */
     private fun shapeOf(raw: Class<*>): Shape = try {
         val klass: KClass<*> = raw.kotlin
+        // A primitive field is never null, so it is never required, but it is
+        // kept: the constructor is called with the value Gson read for it.
         val properties = properties(klass).mapNotNull { property ->
             val field = property.javaField ?: return@mapNotNull null
-            if (Modifier.isStatic(field.modifiers) || field.type.isPrimitive) return@mapNotNull null
+            if (Modifier.isStatic(field.modifiers)) return@mapNotNull null
             field.isAccessible = true
-            property.name to Pair(field, required(property.returnType, field))
+            property.name to Pair(field, !field.type.isPrimitive && required(property.returnType, field))
         }.toMap()
         val constructor = klass.primaryConstructor?.also { it.isAccessible = true }
         Shape(

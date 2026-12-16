@@ -92,7 +92,7 @@ class ObjectInstantTest {
                     path.endsWith("/merge") -> {
                         writes.add(path to request.body.readUtf8())
                         merging.await(5, TimeUnit.SECONDS)
-                        ok("{}")
+                        ok("""{"success": true, "recorded": true}""")
                     }
                     path.contains("/requests/") && path.endsWith("/update") -> {
                         writes.add(path to request.body.readUtf8())
@@ -227,18 +227,22 @@ class ObjectInstantTest {
         assertEquals(false, model.uiState.value.isWatching)
     }
 
+    // The merge names its request, and the server records it merged in the
+    // same call: a sheet closed while the merge runs leaves nothing for the
+    // client to send after it, and the merge is still reported done.
     @Test
-    fun `a merge still marks its request merged when the sheet closes while it runs`() {
+    fun `a merge closed while it runs names the request of the object it began on`() {
         model.performMerge("r1", "feature", "main", "Merge", "merge", "q1")
         until { writes.any { it.first.endsWith("/merge") } }
         model.close()
         merging.countDown()
-        until { writes.any { it.first.endsWith("/requests/q1/update") } || failures.isNotEmpty() }
-        assertEquals(
-            "THE POINT: the request of the object the merge began on",
-            "/projects/p1/-/objects/o1/requests/q1/update",
-            writes.firstOrNull { it.first.endsWith("/requests/q1/update") }?.first,
-        )
+        until { model.mergeSuccess.value || failures.isNotEmpty() }
+        val sent = writes.first { it.first.endsWith("/merge") }.second
+        assertTrue("THE POINT: the merge names the request, which the server records", sent.contains("request=q1"))
+        assertTrue("and the project the merge began on", sent.contains("project=p1"))
+        assertEquals("no status update follows: the server alone sets a request merged", null,
+            writes.firstOrNull { it.first.endsWith("/requests/q1/update") })
+        assertTrue("and the merge is reported done", model.mergeSuccess.value && failures.isEmpty())
     }
 
     @Test

@@ -467,6 +467,7 @@
     <string name="staff_audit_action_order_refund_failed">Reembolso fallido</string>
     <string name="staff_audit_action_payment_refunded">Pago reembolsado</string>
     <string name="staff_audit_action_payment_refund_failed">Falló el reembolso del pago</string>
+    <string name="staff_audit_action_payment_refund_partial">Pago reembolsado parcialmente</string>
     <string name="staff_audit_reason_payment_unavailable">Pago no disponible</string>
     <string name="staff_audit_reason_duplicate">Cuenta de Stripe vinculada a otra cuenta</string>
     <string name="staff_audit_via_staff">Reembolsado por el personal</string>
@@ -492,4 +493,14 @@
         <item quantity="one">Se reembolsaron %1$s; no se pudo reembolsar %2$s cargo</item>
         <item quantity="other">Se reembolsaron %1$s; no se pudieron reembolsar %2$s cargos</item>
     </plurals>
+    <string name="staff_listing_created">Creado</string>
+    <string name="staff_listing_pricing">Precios</string>
+    <string name="staff_listing_pricing_auction">Subasta</string>
+    <string name="staff_listing_pricing_fixed">Precio fijo</string>
+    <string name="staff_listing_pricing_pwyw">Paga lo que quieras</string>
+    <string name="staff_listing_pricing_subscription">Suscripción</string>
+    <string name="staff_listing_type">Tipo</string>
+    <string name="staff_listing_factor_ai_unavailable">Puntuación por IA no disponible</string>
+    <string name="staff_listing_factor_no_factors">Puntuación baja sin factores que la respalden</string>
+    <string name="staff_listing_factor_parse_error">Respuesta de la IA ilegible</string>
 </resources>

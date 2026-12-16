@@ -434,4 +434,11 @@
     <string name="auth_oauth_email_exists_unnamed">כבר קיים חשבון עם כתובת המייל הזו. התחבר תחילה, ולאחר מכן קשר את החשבון שבו השתמשת מהגדרות האימות שלך.</string>
     <string name="auth_oauth_email_unverified_unnamed">האימייל של החשבון הזה לא אומת</string>
     <string name="auth_oauth_already_linked_unnamed">החשבון הזה כבר מקושר למשתמש אחר</string>
+    <string name="auth_unsent">לא נשלח קוד.</string>
+    <string name="auth_unsent_limit">לא נשלח קוד: התבקשו יותר מדי קודים. נסה שוב מאוחר יותר.</string>
+    <string name="auth_unsent_delivery">לא נשלח קוד: לא ניתן היה לשלוח את האימייל. נסה שוב מאוחר יותר.</string>
+    <string name="auth_unsent_disabled">לא נשלח קוד: השרת הזה לא שולח קודי התחברות באימייל.</string>
+    <string name="auth_unsent_signup">לא נשלח קוד: השרת הזה לא מקבל חשבונות חדשים.</string>
+    <string name="auth_unsent_address">לא נשלח קוד: כתובת האימייל אינה תקינה.</string>
+    <string name="file_too_large">הקובץ גדול מדי</string>
 </resources>

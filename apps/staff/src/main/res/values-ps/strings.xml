@@ -467,6 +467,7 @@
     <string name="staff_audit_action_order_refund_failed">بیرته ورکول ناکام شول</string>
     <string name="staff_audit_action_payment_refunded">تادیه بیرته ورکړل شوه</string>
     <string name="staff_audit_action_payment_refund_failed">د تادیې بیرته ورکول ناکام شول</string>
+    <string name="staff_audit_action_payment_refund_partial">تادیه په برخه ییز ډول بیرته ورکړل شوه</string>
     <string name="staff_audit_reason_payment_unavailable">تادیه شتون نه لري</string>
     <string name="staff_audit_reason_duplicate">د Stripe حساب له بل حساب سره تړلی دی</string>
     <string name="staff_audit_via_staff">د کارمندانو لخوا بیرته ورکړل شو</string>
@@ -492,4 +493,14 @@
         <item quantity="one">%1$s بېرته ورکړل شول؛ %2$s تادیه بېرته ورنه کړل شوه</item>
         <item quantity="other">%1$s بېرته ورکړل شول؛ %2$s تادیه بېرته ورنه کړل شوه</item>
     </plurals>
+    <string name="staff_listing_created">جوړ شو</string>
+    <string name="staff_listing_pricing">د بیې ټاکنه</string>
+    <string name="staff_listing_pricing_auction">نیلام</string>
+    <string name="staff_listing_pricing_fixed">ثابته بیه</string>
+    <string name="staff_listing_pricing_pwyw">هغه څه چې تاسو غواړئ ورکړئ</string>
+    <string name="staff_listing_pricing_subscription">ګډون</string>
+    <string name="staff_listing_type">ډول</string>
+    <string name="staff_listing_factor_ai_unavailable">د AI نمره ورکول نه شته</string>
+    <string name="staff_listing_factor_no_factors">ټیټه نمره پرته له ملاتړي عواملو</string>
+    <string name="staff_listing_factor_parse_error">د AI ځواب نه لوستل کېږي</string>
 </resources>

@@ -315,7 +315,8 @@ class PageViewModel @Inject constructor(
                 refreshJob?.cancel()
                 subscription?.let { id -> webSocket.unsubscribe(id) }
                 subscription = null
-                _uiState.value = _uiState.value.copy(isDeleting = false)
+                // isDeleting stays set: the confirmation's button stays busy
+                // until the screen has left with the page.
                 _events.emit(PageViewEvent.Deleted)
             } catch (e: Exception) {
                 _uiState.value = _uiState.value.copy(isDeleting = false)

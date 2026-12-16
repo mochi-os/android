@@ -346,4 +346,5 @@
     </plurals>
     <string name="wikis_settings_source_deleted">Zdrojová wiki bola odstránená.</string>
     <string name="wikis_editor_changed">Táto stránka bola zmenená inde.</string>
+    <string name="wikis_history_viewing_deleted">Zobrazuje sa história pre %1$s, stránka bola odstránená</string>
 </resources>

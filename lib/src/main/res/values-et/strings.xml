@@ -430,4 +430,11 @@
     <string name="auth_oauth_email_exists_unnamed">Selle e-posti aadressiga konto on juba olemas. Logi esmalt sisse, seejärel seo kasutatud konto oma autentimisseadetes.</string>
     <string name="auth_oauth_email_unverified_unnamed">Selle konto e-post pole kontrollitud</string>
     <string name="auth_oauth_already_linked_unnamed">See konto on juba lingitud teise kasutajaga</string>
+    <string name="auth_unsent">Koodi ei saadetud.</string>
+    <string name="auth_unsent_limit">Koodi ei saadetud: koode on küsitud liiga palju. Proovi hiljem uuesti.</string>
+    <string name="auth_unsent_delivery">Koodi ei saadetud: e-kirja ei õnnestunud saata. Proovi hiljem uuesti.</string>
+    <string name="auth_unsent_disabled">Koodi ei saadetud: see server ei saada sisselogimiskoode e-postiga.</string>
+    <string name="auth_unsent_signup">Koodi ei saadetud: see server ei võta uusi kontosid vastu.</string>
+    <string name="auth_unsent_address">Koodi ei saadetud: e-posti aadress ei ole kehtiv.</string>
+    <string name="file_too_large">Fail on liiga suur</string>
 </resources>

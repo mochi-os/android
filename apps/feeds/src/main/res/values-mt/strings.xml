@@ -456,4 +456,7 @@
         <item quantity="many">S\'issa %s sors miżjud; il-bqija ġejjin</item>
         <item quantity="other">S\'issa %s sors miżjud; il-bqija ġejjin</item>
     </plurals>
+    <string name="feeds_post_publishing">Qed jintbagħat lill-kontijiet l-oħra tiegħek</string>
+    <string name="feeds_post_publish_failed">Mhux il-kopji kollha tal-post tiegħek intbagħtu</string>
+    <string name="feeds_comment_not_sent">Ma ntbagħatx</string>
 </resources>

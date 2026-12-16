@@ -742,4 +742,8 @@
     <string name="market_checkout_unpaid">Toʻlov yakunlanmadi</string>
     <string name="market_checkout_check_failed">Toʻlovni tekshirib boʻlmadi</string>
     <string name="market_checkout_payment_processing">Toʻlov qayta ishlanmoqda</string>
+    <string name="market_region_field_no_results">Natija topilmadi</string>
+    <string name="market_checkout_shipping_none">Bu eʼlon ushbu davlatga yetkazilmaydi: %1$s</string>
+    <string name="market_listing_detail_closing">Auksion yopilmoqda…</string>
+    <string name="market_listing_detail_sale_lapsed">Siz oʻz vaqtida toʻlamadingiz, shuning uchun bu savdo bekor boʻldi.</string>
 </resources>

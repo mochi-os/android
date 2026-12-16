@@ -434,4 +434,11 @@
     <string name="auth_oauth_email_exists_unnamed">Účet s týmto e-mailom už existuje. Najprv sa prihláste a potom prepojte použitý účet z nastavení autentifikácie.</string>
     <string name="auth_oauth_email_unverified_unnamed">E-mail tohto účtu nie je overený</string>
     <string name="auth_oauth_already_linked_unnamed">Tento účet je už prepojený s iným používateľom</string>
+    <string name="auth_unsent">Nebol odoslaný žiadny kód.</string>
+    <string name="auth_unsent_limit">Nebol odoslaný žiadny kód: bolo vyžiadaných príliš veľa kódov. Skúste to znova neskôr.</string>
+    <string name="auth_unsent_delivery">Nebol odoslaný žiadny kód: e-mail sa nepodarilo odoslať. Skúste to znova neskôr.</string>
+    <string name="auth_unsent_disabled">Nebol odoslaný žiadny kód: tento server neposiela prihlasovacie kódy e-mailom.</string>
+    <string name="auth_unsent_signup">Nebol odoslaný žiadny kód: tento server neprijíma nové účty.</string>
+    <string name="auth_unsent_address">Nebol odoslaný žiadny kód: e-mailová adresa nie je platná.</string>
+    <string name="file_too_large">Súbor je príliš veľký</string>
 </resources>

@@ -353,11 +353,12 @@ private fun FilterRow(
 
 /**
  * A listing as a row of the web's listings table: its title over when it was
- * listed, then its price, its status, Appeal while moderation has rejected it,
- * and a menu of what can be done with it in that state.
+ * listed, then its price, its status, Appeal while moderation has rejected it
+ * and no appeal is undecided, and a menu of what can be done with it in that
+ * state.
  */
 @Composable
-private fun ListingRow(
+internal fun ListingRow(
     listing: Listing,
     onClick: () -> Unit,
     onEdit: () -> Unit,
@@ -374,7 +375,7 @@ private fun ListingRow(
         subtitle = format.formatDateTime(listing.created),
         badges = {
             ListingStatusBadge(listing = listing)
-            if (listing.shownStatus() == ListingStatus.REJECTED) {
+            if (listing.shownStatus() == ListingStatus.REJECTED && listing.appealPending != true) {
                 MochiOutlinedButton(
                     onClick = onAppeal,
                     shape = RoundedCornerShape(8.dp),

@@ -367,4 +367,7 @@
     <plurals name="feeds_import_sources_more">
         <item quantity="other">暫時加咗 %s 個來源；其餘嘅之後會到</item>
     </plurals>
+    <string name="feeds_post_publishing">傳送緊去你嘅其他帳戶</string>
+    <string name="feeds_post_publish_failed">你嘅貼文有部分副本傳送唔到</string>
+    <string name="feeds_comment_not_sent">未傳送</string>
 </resources>

@@ -739,4 +739,8 @@
     <string name="market_checkout_unpaid">Thanh toán chưa hoàn tất</string>
     <string name="market_checkout_check_failed">Không kiểm tra được thanh toán</string>
     <string name="market_checkout_payment_processing">Đang xử lý thanh toán</string>
+    <string name="market_region_field_no_results">Không tìm thấy kết quả</string>
+    <string name="market_checkout_shipping_none">Tin đăng này không giao đến quốc gia này: %1$s</string>
+    <string name="market_listing_detail_closing">Phiên đấu giá đang đóng…</string>
+    <string name="market_listing_detail_sale_lapsed">Bạn đã không thanh toán đúng hạn nên giao dịch bán này đã hết hiệu lực.</string>
 </resources>

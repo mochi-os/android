@@ -697,4 +697,12 @@
     <string name="system_status_bluesky_relay">Bluesky-ის რელე</string>
     <string name="domain_handles">მომხმარებლის სახელები</string>
     <string name="domain_handles_open">ყველასთვის გახსნა</string>
+    <string name="system_settings_file_large">ფაილი ძალიან დიდია</string>
+    <string name="account_data_new">ახალი ექსპორტი</string>
+    <string name="sessions_tokens">ტოკენები</string>
+    <string name="sessions_revoke_token_title">გაიწვიოს ეს ტოკენი?</string>
+    <string name="sessions_revoke_token_message">ვერაფერი, რაც მას იყენებს, ვეღარ იმოქმედებს თქვენი სახელით.</string>
+    <string name="domain_tls_off_title">გამოირთოს ავტომატური სერტიფიკატები?</string>
+    <string name="domain_tls_off_message">\"%1$s\"-ისთვის სერტიფიკატი დაყენებული არ არის, ამიტომ ის შეწყვეტს HTTPS-ით მომსახურებას, სანამ არ დააყენებთ.</string>
+    <string name="domain_tls_off">გამორთვა</string>
 </resources>

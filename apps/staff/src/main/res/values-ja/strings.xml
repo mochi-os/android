@@ -466,6 +466,7 @@
     <string name="staff_audit_action_order_refund_failed">返金に失敗しました</string>
     <string name="staff_audit_action_payment_refunded">支払いを返金しました</string>
     <string name="staff_audit_action_payment_refund_failed">支払いの返金に失敗しました</string>
+    <string name="staff_audit_action_payment_refund_partial">支払いを一部返金しました</string>
     <string name="staff_audit_reason_payment_unavailable">支払いを利用できません</string>
     <string name="staff_audit_reason_duplicate">Stripeアカウントが別のアカウントに連携されています</string>
     <string name="staff_audit_via_staff">スタッフが返金</string>
@@ -490,4 +491,14 @@
     <plurals name="staff_payments_toast_unrefunded">
         <item quantity="other">%1$sを返金しました。%2$s件の請求は返金できませんでした</item>
     </plurals>
+    <string name="staff_listing_created">作成日</string>
+    <string name="staff_listing_pricing">価格設定</string>
+    <string name="staff_listing_pricing_auction">オークション</string>
+    <string name="staff_listing_pricing_fixed">定額</string>
+    <string name="staff_listing_pricing_pwyw">好きな金額を支払う</string>
+    <string name="staff_listing_pricing_subscription">サブスクリプション</string>
+    <string name="staff_listing_type">タイプ</string>
+    <string name="staff_listing_factor_ai_unavailable">AIによる評価を利用できません</string>
+    <string name="staff_listing_factor_no_factors">裏付けとなる要因のない低スコア</string>
+    <string name="staff_listing_factor_parse_error">AIの応答を読み取れません</string>
 </resources>

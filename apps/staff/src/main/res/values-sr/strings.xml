@@ -468,6 +468,7 @@
     <string name="staff_audit_action_order_refund_failed">Повраћај није успео</string>
     <string name="staff_audit_action_payment_refunded">Уплата враћена</string>
     <string name="staff_audit_action_payment_refund_failed">Повраћај уплате није успео</string>
+    <string name="staff_audit_action_payment_refund_partial">Уплата делимично враћена</string>
     <string name="staff_audit_reason_payment_unavailable">Плаћање није доступно</string>
     <string name="staff_audit_reason_duplicate">Stripe налог је повезан са другим налогом</string>
     <string name="staff_audit_via_staff">Вратило особље</string>
@@ -494,4 +495,14 @@
         <item quantity="few">Враћено %1$s; %2$s наплате није било могуће вратити</item>
         <item quantity="other">Враћено %1$s; %2$s наплата није било могуће вратити</item>
     </plurals>
+    <string name="staff_listing_created">Креирано</string>
+    <string name="staff_listing_pricing">Цене</string>
+    <string name="staff_listing_pricing_auction">Аукција</string>
+    <string name="staff_listing_pricing_fixed">Фиксна цена</string>
+    <string name="staff_listing_pricing_pwyw">Платите колико желите</string>
+    <string name="staff_listing_pricing_subscription">Претплата</string>
+    <string name="staff_listing_type">Тип</string>
+    <string name="staff_listing_factor_ai_unavailable">AI оцењивање није доступно</string>
+    <string name="staff_listing_factor_no_factors">Низак резултат без поткрепљујућих фактора</string>
+    <string name="staff_listing_factor_parse_error">AI одговор није читљив</string>
 </resources>

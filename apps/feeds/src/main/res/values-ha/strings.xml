@@ -388,4 +388,7 @@
         <item quantity="one">An ƙara tushe %s zuwa yanzu; sauran na biye</item>
         <item quantity="other">An ƙara tushe %s zuwa yanzu; sauran na biye</item>
     </plurals>
+    <string name="feeds_post_publishing">Ana aikawa zuwa sauran asusunka</string>
+    <string name="feeds_post_publish_failed">Ba a aika duk kwafin saƙonka ba</string>
+    <string name="feeds_comment_not_sent">Ba a aika ba</string>
 </resources>

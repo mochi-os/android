@@ -388,4 +388,7 @@
         <item quantity="one">Engadiuse %s fonte ata agora; o resto chegará despois</item>
         <item quantity="other">Engadíronse %s fontes ata agora; o resto chegará despois</item>
     </plurals>
+    <string name="feeds_post_publishing">Enviando ás túas outras contas</string>
+    <string name="feeds_post_publish_failed">Non se enviaron todas as copias da túa publicación</string>
+    <string name="feeds_comment_not_sent">Non enviado</string>
 </resources>

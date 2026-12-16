@@ -84,6 +84,9 @@ class DomainsFailuresTest {
     /** Whether the list says the viewer is an administrator, rather than a delegate. */
     @Volatile private var admin = true
 
+    /** Whether the user search and the route targets' lists fail. */
+    @Volatile private var searchFails = false
+
     private fun form(body: String): Map<String, String> = body.split("&").filter { it.contains("=") }.associate {
         val (key, value) = it.split("=", limit = 2)
         URLDecoder.decode(key, "UTF-8") to URLDecoder.decode(value, "UTF-8")
@@ -138,6 +141,8 @@ class DomainsFailuresTest {
                         verifyGate?.await(5, TimeUnit.SECONDS)
                         json("""{"verified": $verified}""")
                     }
+                    "settings/-/domains/user/search", "settings/-/domains/apps", "settings/-/domains/entities" ->
+                        if (searchFails) json("""{"error": "Search is down"}""", 500) else json("""{"users": [], "apps": [], "entities": []}""")
                     else -> MockResponse().setResponseCode(404)
                 }
         })
@@ -270,20 +275,42 @@ class DomainsFailuresTest {
     fun `a delegation is made only with a step-up's proof, and a cancelled step-up makes none`() {
         val model = model()
         var created = 0
-        val made = gated(model, "settings/-/domains/delegation/create") { model.createDelegation("a.example", "/blog", "u2") { created++ } }
+        val refusals = CopyOnWriteArrayList<String>()
+        val answer: (String?) -> Unit = { if (it == null) created++ else refusals += it }
+        val made = gated(model, "settings/-/domains/delegation/create") { model.createDelegation("a.example", "/blog", "u2", answer) }
         // THE POINT: a path of the hostname goes to another account, so the delegation carries the proof.
         assertEquals(listOf(mapOf("domain" to "a.example", "path" to "/blog", "owner" to "u2", "token" to "proof")), made)
         assertTrue(messages.isEmpty())
         // Told it was made once, for the attempt that went through.
         assertEquals(1, created)
         assertTrue(model.uiState.value.delegating.isEmpty())
-        // A refusal says the server's reason and does not say it was made, so its dialog stays.
+        // A refusal does not say it was made, so its dialog stays, and the
+        // server's reason goes to that dialog, not the snackbar under it.
         gatedRefused = true
-        model.createDelegation("a.example", "/blog", "u2") { created++ }
+        model.createDelegation("a.example", "/blog", "u2", answer)
         model.stepUp.prove("again")
-        until { messages.isNotEmpty() && model.uiState.value.delegating.isEmpty() }
-        assertEquals(listOf("That path is delegated already"), messages)
+        until { refusals.isNotEmpty() && model.uiState.value.delegating.isEmpty() }
+        assertEquals(listOf("That path is delegated already"), refusals)
+        assertTrue(messages.isEmpty())
         assertEquals(1, created)
+    }
+
+    @Test
+    fun `a failed user search and a failed read of the route targets are said in their dialogs`() {
+        searchFails = true
+        val model = model()
+        until { !model.uiState.value.isLoading }
+        model.searchUsers("bo")
+        until { model.uiState.value.userSearchError != null }
+        assertEquals("Search is down", model.uiState.value.userSearchError)
+        // A new search, or the dialog closing, takes it away.
+        model.clearUserResults()
+        assertEquals(null, model.uiState.value.userSearchError)
+        model.loadRouteTargets()
+        until { model.uiState.value.routeTargetsError != null }
+        assertEquals("Search is down", model.uiState.value.routeTargetsError)
+        settle()
+        assertTrue("THE POINT: not the snackbar under the dialog", messages.isEmpty())
     }
 
     // #416: what decides which account a hostname serves, or whether it is

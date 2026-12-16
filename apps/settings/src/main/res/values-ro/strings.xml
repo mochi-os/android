@@ -710,4 +710,12 @@
     <string name="system_status_bluesky_relay">Releul Bluesky</string>
     <string name="domain_handles">Pseudonime</string>
     <string name="domain_handles_open">Deschide pentru toți</string>
+    <string name="system_settings_file_large">Fișier prea mare</string>
+    <string name="account_data_new">Export nou</string>
+    <string name="sessions_tokens">Tokenuri</string>
+    <string name="sessions_revoke_token_title">Revoci acest token?</string>
+    <string name="sessions_revoke_token_message">Nimic din ce îl folosește nu va mai putea acționa în numele tău.</string>
+    <string name="domain_tls_off_title">Dezactivați certificatele automate?</string>
+    <string name="domain_tls_off_message">Nu a fost instalat niciun certificat pentru \"%1$s\", așa că va înceta să fie servit prin HTTPS până când instalați unul.</string>
+    <string name="domain_tls_off">Dezactivează</string>
 </resources>

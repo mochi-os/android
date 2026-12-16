@@ -338,4 +338,7 @@
     <string name="projects_create_attachments_failed">ಲಗತ್ತಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ: %1$s</string>
     <string name="projects_activity_unknown">ಅಜ್ಞಾತ</string>
     <string name="projects_create_allow_search">ಯಾರಾದರೂ ಪ್ರಾಜೆಕ್ಟ್ ಹುಡುಕಲು ಅನುಮತಿಸಿ</string>
+    <string name="projects_create_attachment_unreadable">ಫೈಲ್ ಓದಲು ವಿಫಲವಾಗಿದೆ</string>
+    <string name="projects_request_merge_failed">ಬ್ರಾಂಚ್‌ಗಳನ್ನು ಮರ್ಜ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.</string>
+    <string name="projects_request_merge_unrecorded">ಬ್ರಾಂಚ್‌ಗಳನ್ನು ಮರ್ಜ್ ಮಾಡಲಾಗಿದೆ, ಆದರೆ ಮರ್ಜ್ ರಿಕ್ವೆಸ್ಟ್ ಅನ್ನು ಇನ್ನೂ ಮರ್ಜ್ ಆಗಿದೆ ಎಂದು ಗುರುತಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.</string>
 </resources>

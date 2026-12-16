@@ -237,6 +237,14 @@ internal fun auditReasonRes(action: String, reason: String): Int? = when (action
     else -> null
 }
 
+/**
+ * A stored moderation reason in words, as a warning or an account sanction
+ * holds it: the report's reason, by its label, when staff wrote no notes of
+ * their own; otherwise staff's words as written.
+ */
+internal fun moderationReason(reason: String, resources: Resources): String =
+    reportReasonRes(reason)?.let { res -> resources.getString(res) } ?: reason
+
 /** A report's reason, by the reasons a reporter picks from. */
 @StringRes
 private fun reportReasonRes(reason: String): Int? = when (reason) {

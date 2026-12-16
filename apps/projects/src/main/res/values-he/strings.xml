@@ -342,4 +342,7 @@
     <string name="projects_create_attachments_failed">לא ניתן היה לצרף: %1$s</string>
     <string name="projects_activity_unknown">לא ידוע</string>
     <string name="projects_create_allow_search">אפשר לכולם לחפש את הפרויקט</string>
+    <string name="projects_create_attachment_unreadable">קריאת הקובץ נכשלה</string>
+    <string name="projects_request_merge_failed">לא ניתן היה למזג את הענפים.</string>
+    <string name="projects_request_merge_unrecorded">הענפים מוזגו, אך עדיין לא ניתן היה לסמן את בקשת המיזוג כממוזגת.</string>
 </resources>

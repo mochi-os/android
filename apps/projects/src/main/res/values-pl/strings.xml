@@ -344,4 +344,7 @@
     <string name="projects_create_attachments_failed">Nie udało się dołączyć: %1$s</string>
     <string name="projects_activity_unknown">Nieznany</string>
     <string name="projects_create_allow_search">Zezwól każdemu na wyszukiwanie projektu</string>
+    <string name="projects_create_attachment_unreadable">Nie udało się odczytać pliku</string>
+    <string name="projects_request_merge_failed">Nie udało się scalić gałęzi.</string>
+    <string name="projects_request_merge_unrecorded">Gałęzie zostały scalone, ale żądania scalenia nie udało się jeszcze oznaczyć jako scalonego.</string>
 </resources>

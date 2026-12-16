@@ -742,4 +742,8 @@
     <string name="market_checkout_unpaid">ચુકવણી પૂર્ણ થઈ નથી</string>
     <string name="market_checkout_check_failed">ચુકવણી તપાસવામાં નિષ્ફળ</string>
     <string name="market_checkout_payment_processing">ચુકવણી પ્રક્રિયામાં છે</string>
+    <string name="market_region_field_no_results">કોઈ પરિણામ મળ્યું નથી</string>
+    <string name="market_checkout_shipping_none">આ લિસ્ટિંગ આ દેશમાં મોકલવામાં આવતું નથી: %1$s</string>
+    <string name="market_listing_detail_closing">હરાજી બંધ થઈ રહી છે…</string>
+    <string name="market_listing_detail_sale_lapsed">તમે સમયસર ચુકવણી કરી નથી, તેથી આ વેચાણ રદ થયું છે.</string>
 </resources>

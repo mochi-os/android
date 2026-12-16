@@ -429,4 +429,11 @@
     <string name="auth_oauth_email_exists_unnamed">ထို အီးမေးလ် ဖြင့် အကောင့်တစ်ခု ရှိပြီးဖြစ်သည်။ အရင် အကောင့်ဝင်ပြီး အထောက်အထားစိစစ်ခြင်း ဆက်တင်များမှ သင်အသုံးပြုခဲ့သော အကောင့်ကို ချိတ်ဆက်ပါ။</string>
     <string name="auth_oauth_email_unverified_unnamed">ထိုအကောင့်၏ အီးမေးလ်ကို အတည်ပြုမထားပါ</string>
     <string name="auth_oauth_already_linked_unnamed">ထိုအကောင့်ကို အခြားသုံးစွဲသူနှင့် ချိတ်ဆက်ထားပြီးဖြစ်သည်</string>
+    <string name="auth_unsent">ကုဒ် မပို့ခဲ့ပါ။</string>
+    <string name="auth_unsent_limit">ကုဒ် မပို့ခဲ့ပါ: ကုဒ်များ အလွန်များစွာ တောင်းဆိုထားသည်။ နောက်မှ ထပ်စမ်းကြည့်ပါ။</string>
+    <string name="auth_unsent_delivery">ကုဒ် မပို့ခဲ့ပါ: အီးမေးလ် ပို့၍ မရပါ။ နောက်မှ ထပ်စမ်းကြည့်ပါ။</string>
+    <string name="auth_unsent_disabled">ကုဒ် မပို့ခဲ့ပါ: ဤဆာဗာသည် ဝင်ရောက်ရန်ကုဒ်များကို အီးမေးလ်ဖြင့် မပို့ပါ။</string>
+    <string name="auth_unsent_signup">ကုဒ် မပို့ခဲ့ပါ: ဤဆာဗာသည် အကောင့်အသစ်များ လက်မခံပါ။</string>
+    <string name="auth_unsent_address">ကုဒ် မပို့ခဲ့ပါ: အီးမေးလ်လိပ်စာ မမှန်ကန်ပါ။</string>
+    <string name="file_too_large">ဖိုင် ကြီးလွန်းသည်</string>
 </resources>

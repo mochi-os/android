@@ -756,4 +756,8 @@
     <string name="market_checkout_unpaid">Платіж не завершено</string>
     <string name="market_checkout_check_failed">Не вдалося перевірити платіж</string>
     <string name="market_checkout_payment_processing">Платіж обробляється</string>
+    <string name="market_region_field_no_results">Результатів не знайдено</string>
+    <string name="market_checkout_shipping_none">Це оголошення не доставляється в цю країну: %1$s</string>
+    <string name="market_listing_detail_closing">Аукціон закривається…</string>
+    <string name="market_listing_detail_sale_lapsed">Ви не сплатили вчасно, тому цей продаж анульовано.</string>
 </resources>

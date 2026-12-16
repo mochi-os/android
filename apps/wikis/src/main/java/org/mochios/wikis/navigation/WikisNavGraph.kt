@@ -6,6 +6,7 @@
 package org.mochios.wikis.navigation
 
 import android.net.Uri
+import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
@@ -17,6 +18,7 @@ import org.mochios.android.util.leaveRouter
 import org.mochios.wikis.ui.attachments.AttachmentsScreen
 import org.mochios.wikis.ui.changes.ChangesListScreen
 import org.mochios.wikis.ui.comments.CommentsScreen
+import org.mochios.wikis.ui.editor.EditorGuard
 import org.mochios.wikis.ui.editor.PageEditorScreen
 import org.mochios.wikis.ui.find.FindWikisScreen
 import org.mochios.wikis.ui.history.PageHistoryScreen
@@ -99,18 +101,21 @@ object WikisApp {
  * Leave the [router] for the wiki list, with [page] - the page last viewed -
  * opened over it, so Back from the page lands on the list as it does from a
  * wiki opened there. Only while the router is still on top: a link opened over
- * it as the app started is what the user asked for.
+ * it as the app started is what the user asked for. Answers whether it left
+ * the router.
  */
-fun NavController.reopen(router: NavBackStackEntry, page: String?) {
-    if (currentBackStackEntry?.id != router.id) return
+fun NavController.reopen(router: NavBackStackEntry, page: String?): Boolean {
+    if (currentBackStackEntry?.id != router.id) return false
     leaveRouter(router, WikisApp.HOME)
     page?.let { route -> navigate(route) }
+    return true
 }
 
 /**
  * Open the wiki list for a link: the copy already on the stack, dropping what
  * is above it, or one in place of the router when the app started there, so
  * Back from the list cannot uncover the router and reopen the last page.
+ * A page editor's unsaved edits are asked about first, in [leaveEditors].
  */
 fun NavController.openWikis() {
     when {
@@ -120,6 +125,36 @@ fun NavController.openWikis() {
         }
         else -> navigate(WikisApp.HOME) { launchSingleTop = true }
     }
+}
+
+/**
+ * Follow a link's [navigation] once no page editor on the stack would drop
+ * unsaved edits to it. With an editor on the stack, the wiki screens above the
+ * list are left first, from the top, as a link to the list leaves them, and an
+ * editor holding unsaved edits asks on the way, as its Back does: keeping them
+ * keeps that editor and drops the link, discarding them goes on down. With no
+ * editor on the stack the link goes at once.
+ */
+fun NavController.leaveEditors(navigation: () -> Unit) {
+    if (!holds(WikisApp.PAGE_EDIT) && !holds(WikisApp.NEW_PAGE)) return navigation()
+    while (true) {
+        val entry = currentBackStackEntry ?: break
+        val route = entry.destination.route ?: break
+        val wikis = route.startsWith("${WikisApp.HOME}/")
+        if (!wikis || route == WikisApp.ROUTER) break
+        if (route == WikisApp.PAGE_EDIT || route == WikisApp.NEW_PAGE) {
+            val editor = ViewModelProvider(entry)[EditorGuard::class.java]
+            if (editor.unsaved()) {
+                editor.guard.request(true) {
+                    if (currentBackStackEntry?.id == entry.id) popBackStack()
+                    leaveEditors(navigation)
+                }
+                return
+            }
+        }
+        if (!popBackStack()) break
+    }
+    navigation()
 }
 
 fun NavGraphBuilder.wikisNavGraph(

@@ -685,4 +685,12 @@
     <string name="system_status_bluesky_relay">Àfisẹ́ Bluesky</string>
     <string name="domain_handles">Àwọn ìnagijẹ</string>
     <string name="domain_handles_open">Ṣí sílẹ̀ fún gbogbo ènìyàn</string>
+    <string name="system_settings_file_large">Fáìlì tóbi jù</string>
+    <string name="account_data_new">Ìkójáde tuntun</string>
+    <string name="sessions_tokens">Àwọn token</string>
+    <string name="sessions_revoke_token_title">Gba token yìí padà?</string>
+    <string name="sessions_revoke_token_message">Ohunkóhun tí ó ń lò ó kò ní lè ṣiṣẹ́ ní orúkọ rẹ mọ́.</string>
+    <string name="domain_tls_off_title">Pa àwọn ìwé ẹ̀rí aládàáṣe?</string>
+    <string name="domain_tls_off_message">Kò sí ìwé ẹ̀rí tí a fi sí \"%1$s\", nítorí náà yóò dá iṣẹ́ ìsìn lórí HTTPS dúró títí ìwọ yóò fi fi ọ̀kan sí i.</string>
+    <string name="domain_tls_off">Pa á</string>
 </resources>

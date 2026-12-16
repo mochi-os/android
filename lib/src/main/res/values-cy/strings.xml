@@ -439,4 +439,11 @@
     <string name="auth_oauth_email_exists_unnamed">Mae cyfrif gyda\'r e-bost hwnnw eisoes yn bodoli. Mewngofnodwch gyntaf, yna cysylltwch y cyfrif a ddefnyddiwyd gennych o\'ch gosodiadau dilysu.</string>
     <string name="auth_oauth_email_unverified_unnamed">Nid yw\'r e-bost ar y cyfrif hwnnw wedi\'i ddilysu</string>
     <string name="auth_oauth_already_linked_unnamed">Mae\'r cyfrif hwnnw eisoes wedi\'i gysylltu â defnyddiwr arall</string>
+    <string name="auth_unsent">Ni anfonwyd cod.</string>
+    <string name="auth_unsent_limit">Ni anfonwyd cod: gofynnwyd am ormod o godau. Rhowch gynnig arall arni yn nes ymlaen.</string>
+    <string name="auth_unsent_delivery">Ni anfonwyd cod: nid oedd modd anfon yr e-bost. Rhowch gynnig arall arni yn nes ymlaen.</string>
+    <string name="auth_unsent_disabled">Ni anfonwyd cod: nid yw\'r gweinydd hwn yn anfon codau mewngofnodi drwy e-bost.</string>
+    <string name="auth_unsent_signup">Ni anfonwyd cod: nid yw\'r gweinydd hwn yn derbyn cyfrifon newydd.</string>
+    <string name="auth_unsent_address">Ni anfonwyd cod: nid yw\'r cyfeiriad e-bost yn ddilys.</string>
+    <string name="file_too_large">Ffeil yn rhy fawr</string>
 </resources>

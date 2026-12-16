@@ -346,4 +346,5 @@
     </plurals>
     <string name="wikis_settings_source_deleted">Исходная вики удалена.</string>
     <string name="wikis_editor_changed">Эта страница была изменена в другом месте.</string>
+    <string name="wikis_history_viewing_deleted">История %1$s, страница удалена</string>
 </resources>

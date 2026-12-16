@@ -742,4 +742,8 @@
     <string name="market_checkout_unpaid">भुक्तानी पूरा भएन</string>
     <string name="market_checkout_check_failed">भुक्तानी जाँच गर्न असफल</string>
     <string name="market_checkout_payment_processing">भुक्तानी प्रशोधन हुँदैछ</string>
+    <string name="market_region_field_no_results">कुनै परिणाम फेला परेन</string>
+    <string name="market_checkout_shipping_none">यो सूची यस देशमा पठाइँदैन: %1$s</string>
+    <string name="market_listing_detail_closing">लिलाम बन्द हुँदैछ…</string>
+    <string name="market_listing_detail_sale_lapsed">तपाईंले समयमै भुक्तानी गर्नुभएन, त्यसैले यो बिक्री रद्द भयो।</string>
 </resources>

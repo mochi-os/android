@@ -465,7 +465,7 @@ class Latest(private val cache: MemoryCache) : MemoryCache by cache {
                 // Refused in the turn [clear] takes, which the account's
                 // change takes after moving on ([RevalidatingCacheStrategy.reset]):
                 // written before it, the image goes with what is cleared.
-                load != null && load.generation != RevalidatingCacheStrategy.generation -> Unit
+                load != null && RevalidatingCacheStrategy.moved(load.generation) -> Unit
                 version == null -> cache[key] = value
                 !version.superseded() -> {
                     note(version.copy, key)
@@ -810,6 +810,14 @@ class RevalidatingCacheStrategy(
         internal var generation = 0L
             private set
 
+        /**
+         * Whether the account has changed since a load began under
+         * [generation]: such a load stores nothing of what it fetched, and
+         * takes back what it wrote as the change came. Every kind the app
+         * caches asks this ([Storing], [VideoFrameFetcher]).
+         */
+        internal fun moved(generation: Long): Boolean = generation != this.generation
+
         /** The refusal standing for the copy under the disk cache [key], if any. */
         internal fun standing(key: String): Refusal? = refusals[key]
 
@@ -973,7 +981,7 @@ private class Storing(private val network: NetworkClient, private val now: () ->
         val key = entry?.name ?: request.url
         val generation = entry?.generation ?: RevalidatingCacheStrategy.generation
         return network.executeRequest(request) { response ->
-            if (generation != RevalidatingCacheStrategy.generation) throw unwritten(response, entry)
+            if (RevalidatingCacheStrategy.moved(generation)) throw unwritten(response, entry)
             storing.take(key) {
                 val lifetime = Lifetime()
                 // Whether the account changed as the answer was written.
@@ -1007,7 +1015,7 @@ private class Storing(private val network: NetworkClient, private val now: () ->
                     // so what is removed is this load's. One written before
                     // the caches were emptied went with them, and one being
                     // written as they were is not kept by the disk.
-                    moved = generation != RevalidatingCacheStrategy.generation
+                    moved = RevalidatingCacheStrategy.moved(generation)
                     if (moved) runCatching { entry?.disk?.remove(key) }
                 }
                 // The load is given what it was answered, read whole before
@@ -1067,7 +1075,7 @@ private class Storing(private val network: NetworkClient, private val now: () ->
             currentCoroutineContext().ensureActive()
             return storing.take(key) { block(held(entry) ?: throw e) }
         }
-        if (entry.generation != RevalidatingCacheStrategy.generation) throw unwritten(response, entry)
+        if (RevalidatingCacheStrategy.moved(entry.generation)) throw unwritten(response, entry)
         return storing.take(key) {
             if (response.code in REFUSALS) {
                 // The refusal cannot be stored over the copy either, for want

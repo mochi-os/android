@@ -41,17 +41,28 @@ class FileStore @Inject constructor(
     @param:ApplicationContext private val context: Context,
 ) {
 
+    private val staging = Staging(context, Staging.PICKED)
+
     // ---- Documents ----
 
-    suspend fun readText(uri: Uri): String? = withContext(Dispatchers.IO) {
-        try {
-            context.contentResolver.openInputStream(uri)
-                ?.bufferedReader()
-                ?.use { reader -> reader.readText() }
-        } catch (_: Exception) {
-            null
-        }
+    /** What a bounded read of a document found. */
+    sealed interface Reading {
+        data class Text(val text: String) : Reading
+
+        /** Longer than the limit asked for; nothing past it was kept. */
+        data object Large : Reading
+
+        /** Gone, not permitted, or failed part way. */
+        data object Failed : Reading
     }
+
+    /**
+     * Reads the document at [uri] as UTF-8 text, but never more than [limit]
+     * bytes of it: a longer one answers [Reading.Large] having read one byte
+     * past the limit, so a large file picked by mistake is refused rather
+     * than read whole into memory.
+     */
+    suspend fun readText(uri: Uri, limit: Int): Reading = context.contentResolver.readText(uri, limit)
 
     suspend fun writeText(uri: Uri, text: String): Boolean = withContext(Dispatchers.IO) {
         try {
@@ -64,18 +75,23 @@ class FileStore @Inject constructor(
     }
 
     /**
-     * Reads the document at [uri], unwrapping it first when it is a zip.
+     * Reads the document at [uri], unwrapping it first when it is a zip, and
+     * never more than [limit] bytes of the text: a longer one, or a zip whose
+     * text inflates past the limit, answers [Reading.Large].
      * Zip-ness is decided on the leading bytes: neither the name nor the
      * provider's type survives a trip through every file manager and mail app.
      */
-    suspend fun readTextOrZipped(uri: Uri): String? = withContext(Dispatchers.IO) {
+    suspend fun readTextOrZipped(uri: Uri, limit: Int): Reading = withContext(Dispatchers.IO) {
         try {
-            context.contentResolver.openInputStream(uri)?.use { input ->
-                val stream = input.buffered()
-                if (isZip(stream)) unzipText(stream) else stream.reader().readText()
+            val input = context.contentResolver.openInputStream(uri) ?: return@withContext Reading.Failed
+            input.use { opened ->
+                val stream = opened.buffered()
+                if (isZip(stream)) unzipText(stream, limit) else bounded(stream, limit)
             }
+        } catch (e: CancellationException) {
+            throw e
         } catch (_: Exception) {
-            null
+            Reading.Failed
         }
     }
 
@@ -320,21 +336,22 @@ class FileStore @Inject constructor(
     }
 
     /**
-     * The text in a zipped export: the JSON entry, else the first real file.
-     * Directories and `__MACOSX` are skipped.
+     * The text in a zipped export: the JSON entry, else the first real file,
+     * each read no further than one byte past [limit]. Directories and
+     * `__MACOSX` are skipped.
      */
-    private fun unzipText(stream: InputStream): String? {
+    private suspend fun unzipText(stream: InputStream, limit: Int): Reading {
         val zip = ZipInputStream(stream)
-        var fallback: String? = null
+        var fallback: Reading = Reading.Failed
         var entry = zip.nextEntry
         while (entry != null) {
             val name = entry.name
             if (!entry.isDirectory && !name.startsWith(MAC_METADATA_DIR)) {
                 if (name.endsWith(".json", ignoreCase = true)) {
-                    return zip.readBytes().decodeToString()
+                    return bounded(zip, limit)
                 }
-                if (fallback == null) {
-                    fallback = zip.readBytes().decodeToString()
+                if (fallback == Reading.Failed) {
+                    fallback = bounded(zip, limit)
                 }
             }
             entry = zip.nextEntry
@@ -365,26 +382,28 @@ class FileStore @Inject constructor(
     }
 
     /**
-     * [uri] copied into the cache, or null when it cannot be read: gone, no
-     * longer permitted, or failing part way. The provider says so by throwing
-     * as often as by answering null, and a copy cut short leaves nothing
-     * behind.
+     * [uri] copied into the cache's staging directory ([Staging.PICKED]), or
+     * null when it cannot be read: gone, no longer permitted, or failing part
+     * way. The provider is another app's code and can fail any way it likes,
+     * saying so by throwing (an unknown URI, a revoked grant, an unchecked
+     * exception of its own) as often as by answering null, and a copy cut
+     * short leaves nothing behind.
      */
     internal fun copyToCache(uri: Uri, fallbackName: String): File? {
         val resolver = context.contentResolver
         var target: File? = null
         return try {
-            // Two picked files can share a display name (and a crashed upload
-            // can leave a stale copy behind); writing to the same path would
-            // upload one file's bytes twice. Disambiguate with a counter before
-            // the extension.
-            var candidate = File(context.cacheDir, resolveName(uri, fallbackName))
+            val directory = staging.directory()
+            // Two picked files can share a display name; writing to the same
+            // path would upload one file's bytes twice. Disambiguate with a
+            // counter before the extension.
+            var candidate = File(directory, resolveName(uri, fallbackName))
             var counter = 2
             while (candidate.exists()) {
                 val extension = candidate.extension
                 val stem = candidate.nameWithoutExtension
                 val name = if (extension.isEmpty()) "$stem-$counter" else "$stem-$counter.$extension"
-                candidate = File(context.cacheDir, name)
+                candidate = File(directory, name)
                 counter++
             }
             target = candidate
@@ -392,16 +411,22 @@ class FileStore @Inject constructor(
                 candidate.outputStream().use { output -> input.copyTo(output) }
                 candidate
             }
-        } catch (e: IOException) {
+        } catch (e: CancellationException) {
             target?.delete()
-            null
-        } catch (e: SecurityException) {
+            throw e
+        } catch (e: Exception) {
             target?.delete()
             null
         }
     }
 
     companion object {
+
+        /**
+         * The most core takes in a request body that is not a file upload
+         * (its web_body_maximum): a text sent in a form field is no longer.
+         */
+        const val FORM_LIMIT = 1 shl 20
 
         /** Fallback content type when a real MIME type can't be determined. */
         const val DEFAULT_MIME = "application/octet-stream"

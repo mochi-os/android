@@ -388,4 +388,7 @@
         <item quantity="one">अहिलेसम्म %s स्रोत थपियो; बाँकी पछि आउनेछन्</item>
         <item quantity="other">अहिलेसम्म %s स्रोतहरू थपिए; बाँकी पछि आउनेछन्</item>
     </plurals>
+    <string name="feeds_post_publishing">तपाईंका अन्य खाताहरूमा पठाउँदै</string>
+    <string name="feeds_post_publish_failed">तपाईंको पोस्टका सबै प्रतिहरू पठाइएनन्</string>
+    <string name="feeds_comment_not_sent">पठाइएन</string>
 </resources>

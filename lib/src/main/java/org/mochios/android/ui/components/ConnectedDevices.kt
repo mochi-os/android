@@ -311,16 +311,21 @@ fun ConnectedDevicesScreen(
                     )
                 }
             }
+            // A failed read is said whatever is listed, with its retry: rows
+            // left from an earlier one may lack a device just added.
             val error = state.error
+            if (error != null) {
+                item(key = "error") {
+                    InlineErrorState(error = error, onRetry = devices::load)
+                }
+            }
             when {
                 state.isLoading && state.devices.isEmpty() -> item(key = "loading") {
                     Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                         CircularProgressIndicator()
                     }
                 }
-                error != null && state.devices.isEmpty() -> item(key = "error") {
-                    InlineErrorState(error = error, onRetry = devices::load)
-                }
+                error != null && state.devices.isEmpty() -> Unit
                 state.devices.isEmpty() -> item(key = "empty") {
                     Text(
                         text = stringResource(R.string.devices_empty),

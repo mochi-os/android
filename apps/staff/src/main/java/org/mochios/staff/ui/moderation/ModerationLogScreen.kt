@@ -58,6 +58,7 @@ import org.mochios.staff.model.ModerationEntry
 import org.mochios.staff.navigation.StaffApp
 import org.mochios.staff.ui.components.ScoreColorChip
 import org.mochios.staff.ui.components.StaffStatusBadge
+import org.mochios.staff.ui.components.reportReasonLabel
 
 /**
  * Read-only moderation feed, searched by listing title, and narrowed to one
@@ -78,7 +79,9 @@ fun ModerationLogScreen(
     }
 
     Column(Modifier.fillMaxSize()) {
-        FilterBar(
+        // The search matches listing titles, so within the one listing the
+        // log is narrowed to it could only match every entry or none.
+        if (state.listing == null) FilterBar(
             filters = emptyList(),
             search = {
                 MochiTextField(
@@ -109,8 +112,7 @@ fun ModerationLogScreen(
                 onClick = viewModel::clearListing,
                 label = {
                     Text(
-                        text = state.entries.firstOrNull()?.listingTitle?.ifBlank { null }
-                            ?: stringResource(R.string.staff_listing_untitled),
+                        text = state.title.ifBlank { stringResource(R.string.staff_listing_untitled) },
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -211,7 +213,7 @@ private fun ModerationRow(
                 )
                 Spacer(Modifier.width(8.dp))
                 Text(
-                    text = entry.reason,
+                    text = reportReasonLabel(entry.reason),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 2,

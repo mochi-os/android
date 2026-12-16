@@ -12,6 +12,7 @@ import okhttp3.mockwebserver.MockWebServer
 import okhttp3.mockwebserver.RecordedRequest
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -106,6 +107,24 @@ class SavedLockTest {
         read.join(5_000)
         save.join(5_000)
         assertEquals(1, adds.get())
+        assertEquals(setOf("l1", "l2"), repository.saved.value.map { listing -> listing.id }.toSet())
+    }
+
+    @Test
+    fun `a bookmark set while the list is read shows at once and survives the read's answer`() {
+        hold = CountDownLatch(1)
+        val read = thread { runBlocking { repository.refresh() } }
+        val deadline = System.currentTimeMillis() + 5_000
+        while (lists.get() == 0) {
+            check(System.currentTimeMillis() < deadline) { "timed out" }
+            Thread.sleep(10)
+        }
+        val save = thread { runBlocking { repository.toggle(Listing(id = "l2", title = "Kettle")) } }
+        save.join(3_000)
+        assertEquals("THE POINT (#352): the save did not wait on the read", 1, adds.get())
+        assertTrue("l2" in repository.saved.value.map { listing -> listing.id })
+        hold!!.countDown()
+        read.join(5_000)
         assertEquals(setOf("l1", "l2"), repository.saved.value.map { listing -> listing.id }.toSet())
     }
 

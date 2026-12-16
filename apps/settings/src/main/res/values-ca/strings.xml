@@ -700,4 +700,12 @@
     <string name="system_status_bluesky_relay">Repetidor de Bluesky</string>
     <string name="domain_handles">Identificadors</string>
     <string name="domain_handles_open">Obre a tothom</string>
+    <string name="system_settings_file_large">Fitxer massa gran</string>
+    <string name="account_data_new">Exportació nova</string>
+    <string name="sessions_tokens">Tokens</string>
+    <string name="sessions_revoke_token_title">Vols revocar aquest token?</string>
+    <string name="sessions_revoke_token_message">Res que l\'utilitzi no podrà actuar més en nom teu.</string>
+    <string name="domain_tls_off_title">Voleu desactivar els certificats automàtics?</string>
+    <string name="domain_tls_off_message">No s\'ha instal·lat cap certificat per a \"%1$s\", de manera que deixarà de servir-se per HTTPS fins que en instal·leu un.</string>
+    <string name="domain_tls_off">Desactiva</string>
 </resources>

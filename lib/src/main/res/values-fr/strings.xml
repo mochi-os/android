@@ -431,4 +431,11 @@
     <string name="auth_oauth_email_exists_unnamed">Un compte avec cet e-mail existe déjà. Connectez-vous d\'abord, puis liez le compte que vous avez utilisé depuis vos paramètres d\'authentification.</string>
     <string name="auth_oauth_email_unverified_unnamed">L\'e-mail de ce compte n\'est pas vérifié</string>
     <string name="auth_oauth_already_linked_unnamed">Ce compte est déjà lié à un autre utilisateur</string>
+    <string name="auth_unsent">Aucun code n\'a été envoyé.</string>
+    <string name="auth_unsent_limit">Aucun code n\'a été envoyé : trop de codes ont été demandés. Réessayez plus tard.</string>
+    <string name="auth_unsent_delivery">Aucun code n\'a été envoyé : l\'e-mail n\'a pas pu être envoyé. Réessayez plus tard.</string>
+    <string name="auth_unsent_disabled">Aucun code n\'a été envoyé : ce serveur n\'envoie pas de codes de connexion par e-mail.</string>
+    <string name="auth_unsent_signup">Aucun code n\'a été envoyé : ce serveur n\'accepte pas de nouveaux comptes.</string>
+    <string name="auth_unsent_address">Aucun code n\'a été envoyé : l\'adresse e-mail n\'est pas valide.</string>
+    <string name="file_too_large">Fichier trop volumineux</string>
 </resources>

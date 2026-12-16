@@ -74,6 +74,7 @@ import org.mochios.staff.ui.components.auditActionLabel
 import org.mochios.staff.ui.components.auditActor
 import org.mochios.staff.ui.components.auditDetail
 import org.mochios.staff.ui.components.auditObject
+import org.mochios.staff.ui.components.reportReasonLabel
 
 /**
  * Port of `apps/staff/web/src/features/dashboard/dashboard-page.tsx`. The
@@ -83,6 +84,7 @@ import org.mochios.staff.ui.components.auditObject
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DashboardScreen(
+    onOpenListing: (listing: String) -> Unit,
     viewModel: DashboardViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsState()
@@ -92,6 +94,7 @@ fun DashboardScreen(
         onLoadMore = viewModel::loadMore,
         onRetryOverview = viewModel::loadOverview,
         onRetryTab = viewModel::retryTab,
+        onOpenListing = onOpenListing,
     )
 }
 
@@ -102,6 +105,7 @@ private fun DashboardBody(
     onLoadMore: () -> Unit,
     onRetryOverview: () -> Unit,
     onRetryTab: () -> Unit,
+    onOpenListing: (listing: String) -> Unit,
 ) {
     val listState = rememberLazyListState()
     // Derive only the scroll position: `state` read inside this unkeyed
@@ -142,7 +146,7 @@ private fun DashboardBody(
                 InlineErrorState(error = error, onRetry = onRetryTab, modifier = Modifier.padding(horizontal = 16.dp))
             }
         } else {
-            renderTabRows(state)
+            renderTabRows(state, onOpenListing)
         }
         when (val load = state.loadOf(tab)) {
             is LoadState.Failed -> item("more-error") {
@@ -304,7 +308,7 @@ private fun ActivityTabs(current: String, onSelect: (String) -> Unit) {
     )
 }
 
-private fun LazyListScope.renderTabRows(state: DashboardUiState) {
+private fun LazyListScope.renderTabRows(state: DashboardUiState, onOpenListing: (listing: String) -> Unit) {
     val tab = state.currentTab
     // A tab not yet read shows its loader, not "nothing here".
     val settled = state.loaded(tab) && !state.isLoading(tab)
@@ -312,7 +316,7 @@ private fun LazyListScope.renderTabRows(state: DashboardUiState) {
         DashboardTab.ORDERS -> ordersRows(state.orders, settled)
         DashboardTab.LISTINGS -> listingsRows(state.listings, settled)
         DashboardTab.SIGNUPS -> signupsRows(state.signups, settled)
-        DashboardTab.MODERATION -> moderationRows(state.moderation, settled)
+        DashboardTab.MODERATION -> moderationRows(state.moderation, settled, onOpenListing)
         DashboardTab.AUDIT -> auditRows(state.audit, settled)
     }
 }
@@ -436,20 +440,25 @@ private fun SignupCard(signup: ActivitySignup) {
 
 // ---- Moderation ----
 
-private fun LazyListScope.moderationRows(items: List<ModerationEntry>, settled: Boolean) {
+private fun LazyListScope.moderationRows(
+    items: List<ModerationEntry>,
+    settled: Boolean,
+    onOpenListing: (listing: String) -> Unit,
+) {
     if (items.isEmpty()) {
         if (settled) item("moderation-empty") { EmptyRow(labelRes = R.string.staff_dashboard_empty_moderation) }
         return
     }
     items(items, key = { entry -> "moderation-${entry.id}" }) { entry ->
-        ModerationCard(entry = entry)
+        ModerationCard(entry = entry, onOpen = { onOpenListing(entry.listing) })
     }
 }
 
+/** A moderation entry, which opens the listing it is about, as the web's row links its title. */
 @Composable
-private fun ModerationCard(entry: ModerationEntry) {
+private fun ModerationCard(entry: ModerationEntry, onOpen: () -> Unit) {
     val format = LocalFormat.current
-    ActivityCard {
+    ActivityCard(onClick = onOpen) {
         CardTitleRow(
             title = entry.listingTitle.ifBlank { stringResource(R.string.staff_listing_untitled) },
         ) {
@@ -459,7 +468,7 @@ private fun ModerationCard(entry: ModerationEntry) {
         StaffStatusBadge(status = entry.action)
         if (entry.reason.isNotBlank()) {
             Spacer(Modifier.height(8.dp))
-            LabeledText(label = stringResource(R.string.staff_dashboard_col_reason), text = entry.reason)
+            LabeledText(label = stringResource(R.string.staff_dashboard_col_reason), text = reportReasonLabel(entry.reason))
         }
         Spacer(Modifier.height(8.dp))
         Byline(
@@ -509,14 +518,18 @@ internal fun AuditCard(entry: AuditEntry) {
 // ---- Shared card primitives ----
 
 @Composable
-private fun ActivityCard(content: @Composable ColumnScope.() -> Unit) {
-    MochiCard(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 16.dp),
-        shape = MaterialTheme.shapes.medium,
-    ) {
-        Column(modifier = Modifier.padding(16.dp), content = content)
+private fun ActivityCard(onClick: (() -> Unit)? = null, content: @Composable ColumnScope.() -> Unit) {
+    val modifier = Modifier
+        .fillMaxWidth()
+        .padding(horizontal = 16.dp)
+    if (onClick != null) {
+        MochiCard(onClick = onClick, modifier = modifier, shape = MaterialTheme.shapes.medium) {
+            Column(modifier = Modifier.padding(16.dp), content = content)
+        }
+    } else {
+        MochiCard(modifier = modifier, shape = MaterialTheme.shapes.medium) {
+            Column(modifier = Modifier.padding(16.dp), content = content)
+        }
     }
 }
 

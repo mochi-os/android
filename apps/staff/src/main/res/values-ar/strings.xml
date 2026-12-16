@@ -471,6 +471,7 @@
     <string name="staff_audit_action_order_refund_failed">فشل الاسترداد</string>
     <string name="staff_audit_action_payment_refunded">تم استرداد الدفعة</string>
     <string name="staff_audit_action_payment_refund_failed">فشل استرداد الدفعة</string>
+    <string name="staff_audit_action_payment_refund_partial">تم استرداد الدفعة جزئيًا</string>
     <string name="staff_audit_reason_payment_unavailable">الدفع غير متاح</string>
     <string name="staff_audit_reason_duplicate">حساب Stripe مرتبط بحساب آخر</string>
     <string name="staff_audit_via_staff">استردّه الموظفون</string>
@@ -500,4 +501,14 @@
         <item quantity="many">تم استرداد %1$s؛ تعذّر استرداد %2$s دفعة</item>
         <item quantity="other">تم استرداد %1$s؛ تعذّر استرداد %2$s دفعة</item>
     </plurals>
+    <string name="staff_listing_created">تم الإنشاء</string>
+    <string name="staff_listing_pricing">التسعير</string>
+    <string name="staff_listing_pricing_auction">المزاد</string>
+    <string name="staff_listing_pricing_fixed">سعر ثابت</string>
+    <string name="staff_listing_pricing_pwyw">ادفع ما تريد</string>
+    <string name="staff_listing_pricing_subscription">الاشتراك</string>
+    <string name="staff_listing_type">النوع</string>
+    <string name="staff_listing_factor_ai_unavailable">تقييم الذكاء الاصطناعي غير متاح</string>
+    <string name="staff_listing_factor_no_factors">نتيجة منخفضة بلا عوامل داعمة</string>
+    <string name="staff_listing_factor_parse_error">تعذّرت قراءة ردّ الذكاء الاصطناعي</string>
 </resources>

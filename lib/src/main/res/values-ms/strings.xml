@@ -430,4 +430,11 @@
     <string name="auth_oauth_email_exists_unnamed">Akaun dengan e-mel tersebut sudah wujud. Log masuk dahulu, kemudian pautkan akaun yang anda gunakan daripada tetapan auth anda.</string>
     <string name="auth_oauth_email_unverified_unnamed">E-mel pada akaun itu tidak disahkan</string>
     <string name="auth_oauth_already_linked_unnamed">Akaun itu telah dipautkan kepada pengguna lain</string>
+    <string name="auth_unsent">Tiada kod dihantar.</string>
+    <string name="auth_unsent_limit">Tiada kod dihantar: terlalu banyak kod telah diminta. Cuba lagi kemudian.</string>
+    <string name="auth_unsent_delivery">Tiada kod dihantar: e-mel tidak dapat dihantar. Cuba lagi kemudian.</string>
+    <string name="auth_unsent_disabled">Tiada kod dihantar: pelayan ini tidak menghantar kod log masuk melalui e-mel.</string>
+    <string name="auth_unsent_signup">Tiada kod dihantar: pelayan ini tidak menerima akaun baharu.</string>
+    <string name="auth_unsent_address">Tiada kod dihantar: alamat e-mel tidak sah.</string>
+    <string name="file_too_large">Fail terlalu besar</string>
 </resources>

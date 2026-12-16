@@ -430,4 +430,11 @@
     <string name="auth_oauth_email_exists_unnamed">Er bestaat al een account met dat e-mailadres. Log eerst in en koppel daarna het account dat je gebruikte via je auth-instellingen.</string>
     <string name="auth_oauth_email_unverified_unnamed">Het e-mailadres van dat account is niet geverifieerd</string>
     <string name="auth_oauth_already_linked_unnamed">Dat account is al gekoppeld aan een andere gebruiker</string>
+    <string name="auth_unsent">Er is geen code verzonden.</string>
+    <string name="auth_unsent_limit">Er is geen code verzonden: er zijn te veel codes aangevraagd. Probeer het later opnieuw.</string>
+    <string name="auth_unsent_delivery">Er is geen code verzonden: de e-mail kon niet worden verzonden. Probeer het later opnieuw.</string>
+    <string name="auth_unsent_disabled">Er is geen code verzonden: deze server verstuurt geen inlogcodes per e-mail.</string>
+    <string name="auth_unsent_signup">Er is geen code verzonden: deze server neemt geen nieuwe accounts aan.</string>
+    <string name="auth_unsent_address">Er is geen code verzonden: het e-mailadres is niet geldig.</string>
+    <string name="file_too_large">Bestand te groot</string>
 </resources>

@@ -742,4 +742,8 @@
     <string name="market_checkout_unpaid">Pagamento não concluído</string>
     <string name="market_checkout_check_failed">Falha ao verificar o pagamento</string>
     <string name="market_checkout_payment_processing">Pagamento em processamento</string>
+    <string name="market_region_field_no_results">Não foram encontrados resultados</string>
+    <string name="market_checkout_shipping_none">Este anúncio não é enviado para este país: %1$s</string>
+    <string name="market_listing_detail_closing">O leilão está a terminar…</string>
+    <string name="market_listing_detail_sale_lapsed">Não pagou a tempo, por isso esta venda caducou.</string>
 </resources>

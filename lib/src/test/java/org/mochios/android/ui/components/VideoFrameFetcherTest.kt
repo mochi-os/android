@@ -12,7 +12,6 @@ import android.net.Uri
 import coil3.decode.DataSource
 import coil3.disk.DiskCache
 import coil3.fetch.ImageFetchResult
-import coil3.fetch.SourceFetchResult
 import coil3.request.Options
 import coil3.size.Scale
 import coil3.size.Size
@@ -153,15 +152,68 @@ class VideoFrameFetcherTest {
         assertTrue(first is ImageFetchResult)
         assertEquals(1, keys.size)
 
-        val second = runBlocking { fetcher(address, options(40, 30), disk, decode).fetch() }
-        assertTrue("THE POINT: from disk, not the network", second is SourceFetchResult)
-        assertEquals(DataSource.DISK, (second as SourceFetchResult).dataSource)
-        second.source.close()
+        val second = runBlocking { fetcher(address, options(40, 30), disk, decode).fetch() } as ImageFetchResult
+        assertEquals("THE POINT: from disk, not the network", DataSource.DISK, second.dataSource)
         assertEquals("not decoded again", 1, keys.size)
+        // Read back as the frame decoded from the clip was, so the memory
+        // cache does not take it as good for a larger tile.
+        assertTrue("THE POINT: a frame stored scaled down reads back sampled", second.isSampled)
 
         runBlocking { fetcher(address, options(80, 60), disk, decode).fetch() }
         assertEquals("another size is another frame", 2, keys.size)
         assertNotEquals(keys[0], keys[1])
+        directory.deleteRecursively()
+    }
+
+    @Test
+    fun `a frame stored whole reads back whole, and one stored with no mark as sampled`() {
+        val directory = java.io.File(context.cacheDir, "frames-" + System.nanoTime())
+        val disk = DiskCache.Builder().directory(directory.toOkioPath()).build()
+        val keys = mutableListOf<String>()
+        val decode: suspend (String, () -> VideoFrameFetcher.Frame?) -> VideoFrameFetcher.Frame? = { key, _ ->
+            keys += key
+            VideoFrameFetcher.Frame(bitmap(40, 30), sampled = false)
+        }
+        val address = "/feeds/f1/-/attachments/v1"
+        runBlocking { fetcher(address, options(40, 30), disk, decode).fetch() }
+        val whole = runBlocking { fetcher(address, options(40, 30), disk, decode).fetch() } as ImageFetchResult
+        assertEquals(DataSource.DISK, whole.dataSource)
+        assertFalse("CONTROL: the clip's own frame stays good for every size", whole.isSampled)
+
+        // An entry stored before frames carried the mark.
+        disk.remove(keys.single())
+        val editor = disk.openEditor(keys.single())!!
+        disk.fileSystem.write(editor.data) { bitmap(40, 30).compress(Bitmap.CompressFormat.JPEG, 90, outputStream()) }
+        editor.commit()
+        val unmarked = runBlocking { fetcher(address, options(40, 30), disk, decode).fetch() } as ImageFetchResult
+        assertEquals(DataSource.DISK, unmarked.dataSource)
+        assertTrue("THE POINT: decoded again at a larger size, never stretched", unmarked.isSampled)
+        directory.deleteRecursively()
+    }
+
+    // A sign-out found by a refusal empties the caches while the screen is
+    // still up: a frame decoding then is shown, and kept for no one.
+    @Test
+    fun `a frame decoded as the account changes is not kept`() {
+        val directory = java.io.File(context.cacheDir, "frames-" + System.nanoTime())
+        val disk = DiskCache.Builder().directory(directory.toOkioPath()).build()
+        val clip = VideoFrame.of(OwnedAddress.of("/feeds/f1/-/attachments/v1")!!).under("alice")
+        val keys = mutableListOf<String>()
+        var change = false
+        val decode: suspend (String, () -> VideoFrameFetcher.Frame?) -> VideoFrameFetcher.Frame? = { key, _ ->
+            keys += key
+            if (change) RevalidatingCacheStrategy.reset()
+            VideoFrameFetcher.Frame(bitmap(40, 30), sampled = true)
+        }
+        runBlocking { VideoFrameFetcher(clip, options(40, 30), session(), { OkHttpClient() }, { disk }, decode).fetch() }
+        assertNotNull("CONTROL: kept while the account stays", disk.openSnapshot(keys.single())?.also { it.close() })
+        disk.clear()
+
+        change = true
+        val fetched = runBlocking { VideoFrameFetcher(clip, options(40, 30), session(), { OkHttpClient() }, { disk }, decode).fetch() }
+        assertTrue("the frame is still shown", fetched is ImageFetchResult)
+        assertNull("THE POINT: not on disk", disk.openSnapshot(keys.last())?.also { it.close() })
+        directory.deleteRecursively()
     }
 
     // One account's load of a clip, then another's: the second is decoded

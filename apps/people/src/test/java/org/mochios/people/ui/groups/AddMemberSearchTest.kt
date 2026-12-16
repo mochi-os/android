@@ -56,6 +56,15 @@ class AddMemberSearchTest {
                 return when (request.path.orEmpty().substringAfter("/people/").substringBefore("?")) {
                     "-/groups/get" -> ok("""{"group": {"id": "g1", "name": "Team"}, "members": []}""")
                     "-/users/search" -> ok("""{"results": [{"id": "u1", "name": "Ada"}]}""")
+                    // A private friend, in no directory; a friend the user
+                    // labelled; and a contact who is no friend.
+                    "-/contacts" -> ok(
+                        """{"contacts": [
+                            {"id": "c1", "person": "p9", "friend": true, "name": "José", "directory": ""},
+                            {"id": "c2", "person": "p8", "friend": true, "name": "Mum", "directory": "María López"},
+                            {"id": "c3", "person": "p7", "friend": false, "name": "Josef", "directory": "Josef"}
+                        ]}""",
+                    )
                     "-/groups/list" -> {
                         reached.countDown()
                         gate.await(5, TimeUnit.SECONDS)
@@ -102,5 +111,36 @@ class AddMemberSearchTest {
         assertEquals("ad", state.searchQuery)
         assertTrue("THE POINT: the overtaken search's people are not shown", state.searchResults.isEmpty())
         assertTrue("and the new search still reads as searching", state.searchLoading)
+    }
+
+    /**
+     * Only the directory's people were offered, so a friend whose profile is
+     * private, in no directory, could not be added to a group from Android.
+     */
+    @Test
+    fun `a private friend is offered, by the name they go by and without accents`() {
+        gate.countDown()
+        val model = AddMemberViewModel(SavedStateHandle(mapOf("id" to "g1")), repository)
+        model.search("jose")
+        until { !model.state.value.searchLoading }
+        assertEquals(
+            listOf("Ada" to "u1", "José" to "p9"),
+            model.state.value.searchResults.map { result -> result.name to result.id },
+        )
+        model.search("maria lo")
+        until { !model.state.value.searchLoading }
+        assertEquals(
+            "THE POINT: found by the directory's name, shown by the user's label",
+            listOf("Ada" to "u1", "Mum" to "p8"),
+            model.state.value.searchResults.map { result -> result.name to result.id },
+        )
+    }
+
+    @Test
+    fun `a search matches either case and accent, and a blank one everything`() {
+        assertTrue(searchMatches("José", "jose"))
+        assertTrue(searchMatches("María López", " MARIA lo "))
+        assertTrue(searchMatches("Anyone", "   "))
+        assertTrue(!searchMatches("Mum", "maria"))
     }
 }

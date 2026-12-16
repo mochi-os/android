@@ -467,6 +467,7 @@
     <string name="staff_audit_action_order_refund_failed">റീഫണ്ട് പരാജയപ്പെട്ടു</string>
     <string name="staff_audit_action_payment_refunded">പേയ്മെന്റ് റീഫണ്ട് ചെയ്തു</string>
     <string name="staff_audit_action_payment_refund_failed">പേയ്മെന്റ് റീഫണ്ട് പരാജയപ്പെട്ടു</string>
+    <string name="staff_audit_action_payment_refund_partial">പേയ്മെന്റ് ഭാഗികമായി റീഫണ്ട് ചെയ്തു</string>
     <string name="staff_audit_reason_payment_unavailable">പേയ്മെന്റ് ലഭ്യമല്ല</string>
     <string name="staff_audit_reason_duplicate">Stripe അക്കൗണ്ട് മറ്റൊരു അക്കൗണ്ടുമായി ബന്ധിപ്പിച്ചിരിക്കുന്നു</string>
     <string name="staff_audit_via_staff">സ്റ്റാഫ് റീഫണ്ട് ചെയ്തു</string>
@@ -492,4 +493,14 @@
         <item quantity="one">%1$s റീഫണ്ട് ചെയ്തു; %2$s ചാർജ് റീഫണ്ട് ചെയ്യാനായില്ല</item>
         <item quantity="other">%1$s റീഫണ്ട് ചെയ്തു; %2$s ചാർജ് റീഫണ്ട് ചെയ്യാനായില്ല</item>
     </plurals>
+    <string name="staff_listing_created">സൃഷ്ടിച്ചു</string>
+    <string name="staff_listing_pricing">വിലനിർണ്ണയം</string>
+    <string name="staff_listing_pricing_auction">ലേലം</string>
+    <string name="staff_listing_pricing_fixed">നിശ്ചിത വില</string>
+    <string name="staff_listing_pricing_pwyw">നിങ്ങൾക്ക് താൽപ്പര്യമുള്ളത് നൽകുക</string>
+    <string name="staff_listing_pricing_subscription">സബ്സ്ക്രിപ്ഷൻ</string>
+    <string name="staff_listing_type">തരം</string>
+    <string name="staff_listing_factor_ai_unavailable">AI സ്കോറിംഗ് ലഭ്യമല്ല</string>
+    <string name="staff_listing_factor_no_factors">പിന്തുണയ്ക്കുന്ന ഘടകങ്ങളില്ലാത്ത കുറഞ്ഞ സ്കോർ</string>
+    <string name="staff_listing_factor_parse_error">AI പ്രതികരണം വായിക്കാനാകുന്നില്ല</string>
 </resources>

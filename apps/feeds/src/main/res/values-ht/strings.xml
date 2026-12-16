@@ -377,4 +377,7 @@
     <plurals name="feeds_import_sources_more">
         <item quantity="other">%s sous ajoute pou kounye a; rès la ap vini</item>
     </plurals>
+    <string name="feeds_post_publishing">N ap voye bay lòt kont ou yo</string>
+    <string name="feeds_post_publish_failed">Se pa tout kopi piblikasyon ou a ki voye</string>
+    <string name="feeds_comment_not_sent">Pa voye</string>
 </resources>

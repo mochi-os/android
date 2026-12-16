@@ -432,4 +432,11 @@
     <string name="auth_oauth_email_exists_unnamed">Ja existeix un compte amb aquest correu. Inicia sessió primer i, després, vincula el compte que has fet servir des de la configuració d\'autenticació.</string>
     <string name="auth_oauth_email_unverified_unnamed">El correu d\'aquest compte no està verificat</string>
     <string name="auth_oauth_already_linked_unnamed">Aquest compte ja està vinculat a un altre usuari</string>
+    <string name="auth_unsent">No s\'ha enviat cap codi.</string>
+    <string name="auth_unsent_limit">No s\'ha enviat cap codi: s\'han demanat massa codis. Torneu-ho a provar més tard.</string>
+    <string name="auth_unsent_delivery">No s\'ha enviat cap codi: no s\'ha pogut enviar el correu electrònic. Torneu-ho a provar més tard.</string>
+    <string name="auth_unsent_disabled">No s\'ha enviat cap codi: aquest servidor no envia codis d\'inici de sessió per correu electrònic.</string>
+    <string name="auth_unsent_signup">No s\'ha enviat cap codi: aquest servidor no accepta comptes nous.</string>
+    <string name="auth_unsent_address">No s\'ha enviat cap codi: l\'adreça de correu electrònic no és vàlida.</string>
+    <string name="file_too_large">Fitxer massa gran</string>
 </resources>

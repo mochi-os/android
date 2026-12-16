@@ -685,4 +685,12 @@
     <string name="system_status_bluesky_relay">Relai Bluesky</string>
     <string name="domain_handles">Nama pengguna</string>
     <string name="domain_handles_open">Buka untuk semua</string>
+    <string name="system_settings_file_large">Berkas terlalu besar</string>
+    <string name="account_data_new">Ekspor baru</string>
+    <string name="sessions_tokens">Token</string>
+    <string name="sessions_revoke_token_title">Cabut token ini?</string>
+    <string name="sessions_revoke_token_message">Apa pun yang menggunakannya tidak akan bisa lagi bertindak atas nama Anda.</string>
+    <string name="domain_tls_off_title">Matikan sertifikat otomatis?</string>
+    <string name="domain_tls_off_message">Tidak ada sertifikat yang dipasang untuk \"%1$s\", sehingga tidak akan dilayani melalui HTTPS sampai Anda memasang satu.</string>
+    <string name="domain_tls_off">Matikan</string>
 </resources>

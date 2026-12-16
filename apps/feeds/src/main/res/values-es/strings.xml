@@ -389,4 +389,7 @@
         <item quantity="one">Se añadió %s fuente hasta ahora; el resto llegará después</item>
         <item quantity="other">Se han añadido %s fuentes hasta ahora; el resto llegará después</item>
     </plurals>
+    <string name="feeds_post_publishing">Enviando a tus otras cuentas</string>
+    <string name="feeds_post_publish_failed">No se enviaron todas las copias de tu publicación</string>
+    <string name="feeds_comment_not_sent">No enviado</string>
 </resources>

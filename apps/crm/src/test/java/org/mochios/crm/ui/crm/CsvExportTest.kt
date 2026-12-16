@@ -15,6 +15,7 @@ import org.mochios.android.websocket.MochiWebSocket
 import org.mochios.crm.CrmServer
 import org.mochios.crm.lib.ActiveViewStore
 import org.mochios.crm.lib.CollapsedColumnsStore
+import org.mochios.crm.model.Person
 import org.mochios.crm.until
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
@@ -60,7 +61,13 @@ class CsvExportTest {
         server.stop()
     }
 
-    private fun csv(): List<String> {
+    private fun csv(count: Int = 3): List<String> {
+        val model = loaded(count)
+        model.exportCsv(listOf("Kennung", "Klasse", "Elternteil"))
+        return model.uiState.value.pendingExport?.content.orEmpty().lines()
+    }
+
+    private fun loaded(count: Int = 3): CrmViewModel {
         val model = CrmViewModel(
             SavedStateHandle(mapOf("crmId" to "c1")),
             server.repository(),
@@ -70,11 +77,25 @@ class CsvExportTest {
             CollapsedColumnsStore(context),
         )
         until("the CRM") {
-            model.uiState.value.objects.size == 3 && model.uiState.value.crmDetails != null &&
+            model.uiState.value.objects.size == count && model.uiState.value.crmDetails != null &&
                 model.uiState.value.people.isNotEmpty()
         }
-        model.exportCsv(listOf("Kennung", "Klasse", "Elternteil"))
-        return model.uiState.value.pendingExport?.content.orEmpty().lines()
+        return model
+    }
+
+    // The attachments a backup would lack went on being reported after
+    // it was cancelled, so the next CSV was "exported without 2 attachments".
+    @Test
+    fun `a cancelled backup takes the attachments it would lack away with it`() {
+        server.data("c1/-/data/export/warm", """{"attachments": 3, "remaining": 0, "failed": 2}""")
+        val model = loaded()
+        model.exportCrm()
+        until("the backup waits for where it goes") { model.uiState.value.pendingExport != null }
+        assertEquals(2, model.uiState.value.exportMissing)
+        model.cancelExport()
+        assertEquals(0, model.uiState.value.exportMissing)
+        model.exportCsv(listOf("ID", "Class", "Parent"))
+        assertEquals(0, model.uiState.value.exportMissing)
     }
 
     @Test
@@ -88,5 +109,27 @@ class CsvExportTest {
         assertEquals("a,Company,,Acme,Bob,Lead", rows["a"])
         assertEquals("b,Company,,Globex,zed,", rows["b"])
         assertEquals("c,Company,,Initech,nameless,", rows["c"])
+    }
+
+    // A person picked from the directory since the roster was read is
+    // named by the items' own answer, which carries every person they name.
+    @Test
+    fun `a person the roster lacks is written by the name the items' answer gives`() {
+        server.data("c1/-/objects", """{"objects": [
+            {"id": "b", "class": "company", "parent": "", "rank": "a1", "values": {"name": "Globex", "owner": "zed"}},
+            {"id": "c", "class": "company", "parent": "", "rank": "a2", "values": {"name": "Initech", "owner": "nameless"}}
+            ], "watched": [], "people": {"zed": "Zed", "nameless": "Nina"}}""")
+        val rows = csv(count = 2).drop(1).associateBy { row -> row.substringBefore(",") }
+        assertEquals("b,Company,,Globex,Zed,", rows["b"])
+        assertEquals("c,Company,,Initech,Nina,", rows["c"])
+    }
+
+    @Test
+    fun `the roster comes first, then everyone else the items name`() {
+        val shown = peopleShown(
+            listOf(Person("bob", "Bob"), Person("nameless", "")),
+            mapOf("bob" to "Robert", "nameless" to "Nina", "zed" to "Zed"),
+        )
+        assertEquals(listOf(Person("bob", "Bob"), Person("nameless", "Nina"), Person("zed", "Zed")), shown)
     }
 }

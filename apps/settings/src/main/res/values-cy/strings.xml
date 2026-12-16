@@ -749,4 +749,12 @@
     <string name="system_status_bluesky_relay">Relái Bluesky</string>
     <string name="domain_handles">Enwau defnyddiwr</string>
     <string name="domain_handles_open">Agor i bawb</string>
+    <string name="system_settings_file_large">Ffeil yn rhy fawr</string>
+    <string name="account_data_new">Allforio newydd</string>
+    <string name="sessions_tokens">Tocynnau</string>
+    <string name="sessions_revoke_token_title">Dirymu\'r tocyn hwn?</string>
+    <string name="sessions_revoke_token_message">Ni fydd dim sy\'n ei ddefnyddio\'n gallu gweithredu fel chi mwyach.</string>
+    <string name="domain_tls_off_title">Diffodd tystysgrifau awtomatig?</string>
+    <string name="domain_tls_off_message">Nid oes tystysgrif wedi\'i gosod ar gyfer \"%1$s\", felly bydd yn peidio â gwasanaethu dros HTTPS nes i chi osod un.</string>
+    <string name="domain_tls_off">Diffodd</string>
 </resources>

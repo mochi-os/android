@@ -812,6 +812,113 @@ class EventComponentsTest {
         assertEquals(NEXT, CalendarsMapping.moment(gone[0].all("EXDATE").single()) / 1000)
     }
 
+    // ---- an override for this and future occurrences ----
+
+    /**
+     * Daily at 11:00 in London from 2 October 2026, [rule] its repeat, whose
+     * occurrences from the 5th on an override for this and future
+     * occurrences moved to 12:00 and renamed Later; with [also] beside it.
+     */
+    private fun ranging(rule: String = "FREQ=DAILY", vararg also: EventComponent) = listOf(
+        EventComponent(
+            name = "VEVENT",
+            properties = listOf(
+                property("UID", "uid-6@mochi"),
+                property("SUMMARY", "Stand-up"),
+                property("DTSTART", "20261002T110000", "TZID", LONDON),
+                property("DTEND", "20261002T120000", "TZID", LONDON),
+                property("RRULE", rule),
+            ),
+        ),
+        ruling("20261005"),
+    ) + also
+
+    /** An override for this and future occurrences from [day]'s, at 12:00 and renamed Later. */
+    private fun ruling(day: String) = EventComponent(
+        name = "VEVENT",
+        properties = listOf(
+            property("UID", "uid-6@mochi"),
+            property("SUMMARY", "Later"),
+            EventProperty("RECURRENCE-ID", mapOf("TZID" to listOf(LONDON), "RANGE" to listOf("THISANDFUTURE")), "${day}T110000"),
+            property("DTSTART", "${day}T120000", "TZID", LONDON),
+            property("DTEND", "${day}T130000", "TZID", LONDON),
+        ),
+    )
+
+    /** Each override's `RECURRENCE-ID`, its `RANGE`, its start and its title. */
+    private fun ruled(tree: List<EventComponent>) = tree.filter { it.exception() }.map { override ->
+        val named = override.property("RECURRENCE-ID")!!
+        listOf(named.value, named.parameter("RANGE"), override.value("DTSTART"), override.value("SUMMARY"))
+    }.sortedBy { it[0] }
+
+    /** The 5th at 11:00 in London, the occurrence the override for this and future occurrences names. */
+    private val FIFTH = utc("2026-10-05T10:00:00Z")
+
+    /**
+     * "This event" on the occurrence an override for this and future
+     * occurrences names writes the edit as that occurrence's alone and moves
+     * the override on to the next occurrence, its start a day on and its
+     * range kept, so the occurrences after the 5th stay at 12:00 and Later.
+     */
+    @Test
+    fun `this event on a range override's own occurrence keeps the later occurrences governed`() {
+        val tree = ranging()
+        val form = draft(tree[1], LONDON).copy(title = "Later, just this once", occurrence = FIFTH)
+        assertEquals(
+            "THE POINT: the range on from the 6th, the 5th's own",
+            listOf(
+                listOf("20261005T110000", null, "20261005T120000", "Later, just this once"),
+                listOf("20261006T110000", "THISANDFUTURE", "20261006T120000", "Later"),
+            ),
+            ruled(components(form, tree, Scope.ONE, LONDON)),
+        )
+    }
+
+    /** Deleting that occurrence alone leaves the later ones governed the same way. */
+    @Test
+    fun `this event deleted on a range override's own occurrence keeps the later occurrences governed`() {
+        val tree = excluded(ranging(), FIFTH, LONDON)
+        assertEquals("20261005T110000", tree[0].value("EXDATE"))
+        assertEquals(
+            "THE POINT: the range on from the 6th",
+            listOf(listOf("20261006T110000", "THISANDFUTURE", "20261006T120000", "Later")),
+            ruled(tree),
+        )
+    }
+
+    /**
+     * The range moves on to the first later occurrence with no override of
+     * its own; it goes where none follows, or where a later override for
+     * this and future occurrences takes over first.
+     */
+    @Test
+    fun `a range override moves past an occurrence with its own override, and goes where it governs nothing after`() {
+        val sixth = EventComponent(
+            name = "VEVENT",
+            properties = listOf(
+                property("UID", "uid-6@mochi"),
+                property("SUMMARY", "Sixth"),
+                property("RECURRENCE-ID", "20261006T110000", "TZID", LONDON),
+                property("DTSTART", "20261006T090000", "TZID", LONDON),
+                property("DTEND", "20261006T100000", "TZID", LONDON),
+            ),
+        )
+        assertEquals(
+            "THE POINT: past the 6th's own, onto the 7th",
+            listOf(
+                listOf("20261006T110000", null, "20261006T090000", "Sixth"),
+                listOf("20261007T110000", "THISANDFUTURE", "20261007T120000", "Later"),
+            ),
+            ruled(excluded(ranging("FREQ=DAILY", sixth), FIFTH, LONDON)),
+        )
+        assertEquals("the series' last occurrence: none follows", emptyList<List<String?>>(), ruled(excluded(ranging("FREQ=DAILY;COUNT=4"), FIFTH, LONDON)))
+        assertEquals(
+            "another range takes over from the 6th",
+            listOf(listOf("20261006T110000", "THISANDFUTURE", "20261006T120000", "Later")),
+            ruled(excluded(ranging("FREQ=DAILY", ruling("20261006")), FIFTH, LONDON)),
+        )
+    }
+
     // ---- a floating event, whose times name no zone ----
 
     private fun floating(rrule: String? = "FREQ=WEEKLY") = EventComponent(
@@ -852,6 +959,35 @@ class EventComponentsTest {
         assertEquals(property("DTSTART", "20260922T150000", "TZID", LONDON), tree[0].property("DTSTART"))
     }
 
+    /**
+     * Floating is the event's, not an end's: RFC 5545 has `DTEND` float
+     * exactly when `DTSTART` does. A floating event whose end alone is given
+     * another zone has both ends pinned, the start under the zone it was
+     * read in, so its length is the same wherever it is read.
+     */
+    @Test
+    fun `a floating event whose end alone is given a zone is pinned at both ends`() {
+        val read = draft(floating(null), NEW_YORK)
+        val tree = components(read.copy(zone = Zone(NEW_YORK, LONDON)), listOf(floating(null)), Scope.ALL, NEW_YORK)
+        assertEquals(property("DTSTART", "20260922T100000", "TZID", NEW_YORK), tree[0].property("DTSTART"))
+        assertEquals(LONDON, tree[0].property("DTEND")?.parameter("TZID"))
+        assertEquals(YORK + 3600, finish(tree[0]))
+    }
+
+    /**
+     * The mirror: both ends pinned through the start, then the end set back
+     * to the zone the event was read in. The start is still elsewhere, so
+     * the end stays pinned too, rather than floating beside a zoned start.
+     */
+    @Test
+    fun `a pinned floating event whose end is set back to the zone it was read in stays pinned at both ends`() {
+        val read = draft(floating(null), NEW_YORK)
+        val tree = components(read.copy(zone = Zone(LONDON, NEW_YORK)), listOf(floating(null)), Scope.ALL, NEW_YORK)
+        assertEquals(LONDON, tree[0].property("DTSTART")?.parameter("TZID"))
+        assertEquals(NEW_YORK, tree[0].property("DTEND")?.parameter("TZID"))
+        assertEquals(YORK + 3600, finish(tree[0]))
+    }
+
     @Test
     fun `a floating series names its occurrences floating`() {
         val read = draft(floating(), NEW_YORK, YORK_NEXT)
@@ -866,6 +1002,52 @@ class EventComponentsTest {
     fun `a floating series cut there ends floating, as its start is`() {
         val cut = truncated(listOf(floating()), YORK_NEXT, NEW_YORK)!!.first()
         assertEquals("FREQ=WEEKLY;UNTIL=20260929T095959", cut.value("RRULE"))
+    }
+
+    /** A floating daily series at the reading [time] from [day]. */
+    private fun loosely(day: String, time: String) = EventComponent(
+        name = "VEVENT",
+        properties = listOf(
+            property("UID", "uid-5@mochi"),
+            property("SUMMARY", "Early"),
+            property("DTSTART", "${day}T$time"),
+            property("DURATION", "PT30M"),
+            property("RRULE", "FREQ=DAILY"),
+        ),
+    )
+
+    /**
+     * The server bounds a floating UNTIL by the readings the rule builds at:
+     * cut at New York's 10 March 2024 occurrence, written at 02:30, which the
+     * clocks skip and the server places at 03:30, the series ends at 02:29:59,
+     * not at 03:29:59, which would let the cut occurrence in, whether or not
+     * the listing gives its reading.
+     */
+    @Test
+    fun `a floating series cut at a reading the clocks skip ends the second before that reading`() {
+        val series = loosely("20240301", "023000")
+        val cut = java.time.LocalDateTime.of(2024, 3, 10, 3, 30).atZone(ZoneId.of(NEW_YORK)).toEpochSecond()
+        assertEquals(
+            "THE POINT: before 02:30, as given and as found",
+            listOf("FREQ=DAILY;UNTIL=20240310T022959", "FREQ=DAILY;UNTIL=20240310T022959"),
+            listOf(
+                truncated(listOf(series), cut, NEW_YORK, "20240310T023000")!![0].value("RRULE"),
+                truncated(listOf(series), cut, NEW_YORK)!![0].value("RRULE"),
+            ),
+        )
+    }
+
+    /**
+     * Cut at the second time London's 01:30 comes round on 27 October 2024,
+     * which no reading names, a floating series ends at the last reading that
+     * names an instant before it, 01:59:59, keeping the first 01:30, which the
+     * reading of the second before, 01:29:59, would cut off.
+     */
+    @Test
+    fun `a floating series cut the second time a reading comes round keeps the first`() {
+        val series = loosely("20241020", "013000")
+        val second = java.time.Instant.parse("2024-10-27T01:30:00Z").epochSecond
+        assertEquals("FREQ=DAILY;UNTIL=20241027T015959", truncated(listOf(series), second, LONDON)!![0].value("RRULE"))
     }
 
     @Test
@@ -887,6 +1069,98 @@ class EventComponentsTest {
         assertEquals("20260925T100000,20260929T100000,20261006T100000", tree[0].value("RDATE"))
         val moved = components(shifted(read, 3600), listOf(listed()), Scope.ALL, LONDON)
         assertEquals("20260925T110000,20260929T110000,20261006T110000", moved[0].value("RDATE"))
+    }
+
+    // ---- a series' end moves with it ----
+
+    /** Wednesdays at 09:00 in London from 2 September 2026, cut at the 30th: the 2nd, 9th, 16th and 23rd. */
+    private fun cut(rule: String = "FREQ=WEEKLY;BYDAY=WE;UNTIL=20260930T075959Z") = EventComponent(
+        name = "VEVENT",
+        properties = listOf(
+            property("UID", "uid-3@mochi"),
+            property("SUMMARY", "Review"),
+            property("DTSTART", "20260902T090000", "TZID", LONDON),
+            property("DTEND", "20260902T100000", "TZID", LONDON),
+            property("RRULE", rule),
+        ),
+    )
+
+    /**
+     * A series moved whole keeps the occurrences it had, as one ending after
+     * a COUNT does: its `UNTIL` moves as far as its start, in the form it
+     * had. A cut series moved an hour earlier gains no occurrence on the day
+     * it was cut at, nor one moved a day earlier the day before it.
+     */
+    @Test
+    fun `a cut series moved whole moves its end with it`() {
+        val read = draft(cut(), LONDON)
+        assertEquals(
+            "THE POINT: an hour earlier, ending an hour earlier",
+            "FREQ=WEEKLY;BYDAY=WE;UNTIL=20260930T065959Z",
+            components(shifted(read, -3_600), listOf(cut()), Scope.ALL, LONDON)[0].value("RRULE"),
+        )
+        assertEquals(
+            "a day earlier, on Tuesdays, ending a day earlier",
+            "FREQ=WEEKLY;BYDAY=TU;UNTIL=20260929T075959Z",
+            components(advanced(read, -1), listOf(cut()), Scope.ALL, LONDON)[0].value("RRULE"),
+        )
+    }
+
+    @Test
+    fun `a series ending on a day moved a day later ends a day later, as a date, a floating time and in UTC`() {
+        val whole = EventComponent(
+            name = "VEVENT",
+            properties = listOf(
+                property("UID", "uid-4@mochi"),
+                property("SUMMARY", "Away"),
+                property("DTSTART", "20260901", "VALUE", "DATE"),
+                property("DTEND", "20260902", "VALUE", "DATE"),
+                property("RRULE", "FREQ=DAILY;UNTIL=20260910"),
+            ),
+        )
+        val loose = floating("FREQ=WEEKLY;UNTIL=20261020T235959")
+        assertEquals(
+            "THE POINT: each a day on, in its own form",
+            listOf("FREQ=DAILY;UNTIL=20260911", "FREQ=WEEKLY;UNTIL=20261021T235959", "FREQ=WEEKLY;BYDAY=TH;UNTIL=20261001T225959Z"),
+            listOf(
+                components(advanced(draft(whole, LONDON), 1), listOf(whole), Scope.ALL, LONDON)[0].value("RRULE"),
+                components(advanced(draft(loose, NEW_YORK), 1), listOf(loose), Scope.ALL, NEW_YORK)[0].value("RRULE"),
+                cut("FREQ=WEEKLY;BYDAY=WE;UNTIL=20260930T225959Z").let { timed -> components(advanced(draft(timed, LONDON), 1), listOf(timed), Scope.ALL, LONDON)[0].value("RRULE") },
+            ),
+        )
+    }
+
+    /**
+     * Made all day, the cut series' end is the last day it let in, the 29th
+     * (the 30th's 09:00 was cut); moved a day earlier with it, onto
+     * Tuesdays, it ends on the 28th, so the 29th, the cut's own week, gains
+     * no occurrence.
+     */
+    @Test
+    fun `a series made all day and moved a day earlier keeps its last day a day earlier`() {
+        val read = draft(cut(), LONDON)
+        val day = java.time.LocalDate.of(2026, 9, 1).atStartOfDay(ZoneOffset.UTC).toEpochSecond()
+        val whole = read.copy(allday = true, start = day, finish = day + 86_400, reading = Reading())
+        assertEquals(
+            "THE POINT: Tuesdays to the 28th",
+            "FREQ=WEEKLY;BYDAY=TU;UNTIL=20260928",
+            components(whole, listOf(cut()), Scope.ALL, LONDON)[0].value("RRULE"),
+        )
+    }
+
+    @Test
+    fun `a copy of a cut series moved an hour earlier ends an hour earlier, as the save would`() {
+        val read = draft(cut(), LONDON)
+        val copy = duplicate(shifted(read, -3_600), Scope.ALL, listOf(cut()), LONDON)
+        assertEquals("FREQ=WEEKLY;BYDAY=WE;UNTIL=20260930T065959Z", copy.recurrence.rule(LONDON))
+    }
+
+    @Test
+    fun `a series whose end the settings wrote in the save ends where the form shows`() {
+        val read = draft(cut(), LONDON)
+        val set = read.recurrence.copy(rule = null, frequency = Frequency.WEEKLY, days = setOf(3), ending = org.mochios.calendars.ui.editor.Ending.UNTIL, until = java.time.LocalDate.of(2026, 10, 14))
+        val tree = components(shifted(read, -3_600).copy(recurrence = set), listOf(cut()), Scope.ALL, LONDON)
+        assertTrue(tree[0].value("RRULE"), tree[0].value("RRULE").endsWith("UNTIL=20261014T225959Z"))
     }
 
     @Test
@@ -2777,6 +3051,17 @@ class EventComponentsTest {
             listOf("FREQ=WEEKLY;BYDAY=MO;UNTIL=20241021T085959Z", "20241022T100000", "FREQ=WEEKLY;BYDAY=TU"),
             listOf(before.value("RRULE"), after.value("DTSTART"), after.value("RRULE")),
         )
+    }
+
+    /**
+     * Mondays at 10:00 from 7 October 2024 ending on 4 November, cut at the
+     * 21st and moved a day later: the new series' end moves with it, so it
+     * keeps the 21st, the 28th and the 4th as the 22nd, the 29th and the 5th.
+     */
+    @Test
+    fun `this and following moved a day later moves the series' end a day later`() {
+        val (_, after) = onto(dated("20241007", "FREQ=WEEKLY;BYDAY=MO;UNTIL=20241104T235959Z"), "20241021")
+        assertEquals("THE POINT: ending a day later", "FREQ=WEEKLY;BYDAY=TU;UNTIL=20241105T235959Z", after.value("RRULE"))
     }
 
     @Test

@@ -136,16 +136,22 @@ class SystemUsersFailuresTest {
         return made
     }
 
-    /** A refusal used to show the server's reason, then "Failed to create user" queued behind it. */
+    /**
+     * A refusal used to show the server's reason, then "Failed to create user"
+     * queued behind it, and then in the snackbar under the dialog that asked.
+     */
     @Test
-    fun `a refused action says the server's reason once`() {
+    fun `a refused action says the server's reason once, to the dialog that asked`() {
         created = json("""{"error": "That address is taken"}""", 400)
         val model = model()
-        model.create("user0@a.example", "user") {}
-        until { messages.isNotEmpty() }
+        val answers = CopyOnWriteArrayList<String?>()
+        model.create("user0@a.example", "user") { answers += it }
+        until { answers.isNotEmpty() }
         val settled = System.currentTimeMillis() + 200
         until { System.currentTimeMillis() > settled }
-        assertEquals(listOf("That address is taken"), messages)
+        assertEquals(listOf<String?>("That address is taken"), answers)
+        // THE POINT: not in the snackbar the open dialog covers.
+        assertEquals(emptyList<String>(), messages)
         assertNull(model.uiState.value.error)
         assertNull(model.uiState.value.toast)
     }
@@ -154,9 +160,10 @@ class SystemUsersFailuresTest {
     fun `a failure the server gives no reason for is said in the action's own words`() {
         created = json("{}", 500)
         val model = model()
-        model.create("user0@a.example", "user") {}
-        until { messages.isNotEmpty() }
-        assertEquals(listOf(context.getString(R.string.system_users_toast_create_failed)), messages)
+        val answers = CopyOnWriteArrayList<String?>()
+        model.create("user0@a.example", "user") { answers += it }
+        until { answers.isNotEmpty() }
+        assertEquals(listOf<String?>(context.getString(R.string.system_users_toast_create_failed)), answers)
     }
 
     private fun shown(text: String) = rule.onAllNodes(hasText(text)).fetchSemanticsNodes().isNotEmpty()

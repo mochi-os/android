@@ -742,4 +742,8 @@
     <string name="market_checkout_unpaid">Malipo hayajakamilika</string>
     <string name="market_checkout_check_failed">Imeshindwa kukagua malipo</string>
     <string name="market_checkout_payment_processing">Malipo yanachakatwa</string>
+    <string name="market_region_field_no_results">Hakuna matokeo yaliyopatikana</string>
+    <string name="market_checkout_shipping_none">Orodha hii haisafirishwi kwenda nchi hii: %1$s</string>
+    <string name="market_listing_detail_closing">Mnada unafungwa…</string>
+    <string name="market_listing_detail_sale_lapsed">Hukulipa kwa wakati, kwa hivyo mauzo haya yamebatilika.</string>
 </resources>

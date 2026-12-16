@@ -742,4 +742,8 @@
     <string name="market_checkout_unpaid">Pagesa nuk u përfundua</string>
     <string name="market_checkout_check_failed">Kontrolli i pagesës dështoi</string>
     <string name="market_checkout_payment_processing">Pagesa po përpunohet</string>
+    <string name="market_region_field_no_results">Nuk u gjetën rezultate</string>
+    <string name="market_checkout_shipping_none">Kjo shpallje nuk dërgohet në këtë vend: %1$s</string>
+    <string name="market_listing_detail_closing">Ankandi po mbyllet…</string>
+    <string name="market_listing_detail_sale_lapsed">Nuk paguat në kohë, prandaj kjo shitje ka skaduar.</string>
 </resources>

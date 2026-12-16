@@ -434,4 +434,11 @@
     <string name="auth_oauth_email_exists_unnamed">Paskyra su tuo el. pašto adresu jau egzistuoja. Pirma prisijunkite, tada susiekite naudotą paskyrą iš autentifikavimo nustatymų.</string>
     <string name="auth_oauth_email_unverified_unnamed">Tos paskyros el. paštas nepatvirtintas</string>
     <string name="auth_oauth_already_linked_unnamed">Ši paskyra jau susieta su kitu vartotoju</string>
+    <string name="auth_unsent">Kodas nebuvo išsiųstas.</string>
+    <string name="auth_unsent_limit">Kodas nebuvo išsiųstas: paprašyta per daug kodų. Bandykite vėliau.</string>
+    <string name="auth_unsent_delivery">Kodas nebuvo išsiųstas: nepavyko išsiųsti el. laiško. Bandykite vėliau.</string>
+    <string name="auth_unsent_disabled">Kodas nebuvo išsiųstas: šis serveris nesiunčia prisijungimo kodų el. paštu.</string>
+    <string name="auth_unsent_signup">Kodas nebuvo išsiųstas: šis serveris nepriima naujų paskyrų.</string>
+    <string name="auth_unsent_address">Kodas nebuvo išsiųstas: el. pašto adresas netinkamas.</string>
+    <string name="file_too_large">Failas per didelis</string>
 </resources>

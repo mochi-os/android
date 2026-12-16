@@ -342,4 +342,7 @@
     <string name="projects_create_attachments_failed">Nepavyko pridėti: %1$s</string>
     <string name="projects_activity_unknown">Nežinoma</string>
     <string name="projects_create_allow_search">Leisti bet kam ieškoti projekto</string>
+    <string name="projects_create_attachment_unreadable">Nepavyko nuskaityti failo</string>
+    <string name="projects_request_merge_failed">Šakų sujungti nepavyko.</string>
+    <string name="projects_request_merge_unrecorded">Šakos sujungtos, tačiau sujungimo užklausos dar nepavyko pažymėti kaip sujungtos.</string>
 </resources>

@@ -388,4 +388,7 @@
         <item quantity="one">Häzirlikçe %s çeşme goşuldy; galanlary yzyndan geler</item>
         <item quantity="other">Häzirlikçe %s çeşme goşuldy; galanlary yzyndan geler</item>
     </plurals>
+    <string name="feeds_post_publishing">Beýleki hasaplaryňyza iberilýär</string>
+    <string name="feeds_post_publish_failed">Ýazgyňyzyň ähli nusgalary iberilmedi</string>
+    <string name="feeds_comment_not_sent">Iberilmedi</string>
 </resources>

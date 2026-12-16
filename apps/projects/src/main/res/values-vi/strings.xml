@@ -336,4 +336,7 @@
     <string name="projects_create_attachments_failed">Không thể đính kèm: %1$s</string>
     <string name="projects_activity_unknown">Không rõ</string>
     <string name="projects_create_allow_search">Cho phép mọi người tìm kiếm dự án</string>
+    <string name="projects_create_attachment_unreadable">Không đọc tệp được</string>
+    <string name="projects_request_merge_failed">Không thể hợp nhất các nhánh.</string>
+    <string name="projects_request_merge_unrecorded">Các nhánh đã được hợp nhất, nhưng chưa thể đánh dấu yêu cầu hợp nhất là đã hợp nhất.</string>
 </resources>

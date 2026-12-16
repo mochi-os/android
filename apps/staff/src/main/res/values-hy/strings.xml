@@ -469,6 +469,7 @@
     <string name="staff_audit_action_order_refund_failed">Գումարի վերադարձը ձախողվեց</string>
     <string name="staff_audit_action_payment_refunded">Վճարումը վերադարձվեց</string>
     <string name="staff_audit_action_payment_refund_failed">Վճարման վերադարձը ձախողվեց</string>
+    <string name="staff_audit_action_payment_refund_partial">Վճարումը մասնակիորեն վերադարձվեց</string>
     <string name="staff_audit_reason_payment_unavailable">Վճարումն անհասանելի է</string>
     <string name="staff_audit_reason_duplicate">Stripe հաշիվը կապված է այլ հաշվի հետ</string>
     <string name="staff_audit_via_staff">Վերադարձվել է անձնակազմի կողմից</string>
@@ -494,4 +495,14 @@
         <item quantity="one">Վերադարձվել է %1$s, իսկ %2$s վճար հնարավոր չեղավ վերադարձնել</item>
         <item quantity="other">Վերադարձվել է %1$s, իսկ %2$s վճար հնարավոր չեղավ վերադարձնել</item>
     </plurals>
+    <string name="staff_listing_created">Ստեղծված</string>
+    <string name="staff_listing_pricing">Գնագոյացում</string>
+    <string name="staff_listing_pricing_auction">Աճուրդ</string>
+    <string name="staff_listing_pricing_fixed">Ֆիքսված գին</string>
+    <string name="staff_listing_pricing_pwyw">Վճարեք որքան ցանկանում եք</string>
+    <string name="staff_listing_pricing_subscription">Բաժանորդագրություն</string>
+    <string name="staff_listing_type">Տեսակ</string>
+    <string name="staff_listing_factor_ai_unavailable">AI գնահատումն անհասանելի է</string>
+    <string name="staff_listing_factor_no_factors">Ցածր միավոր առանց հիմնավորող գործոնների</string>
+    <string name="staff_listing_factor_parse_error">AI պատասխանն անընթեռնելի է</string>
 </resources>

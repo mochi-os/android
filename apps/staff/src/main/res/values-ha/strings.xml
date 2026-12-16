@@ -467,6 +467,7 @@
     <string name="staff_audit_action_order_refund_failed">Mayar da kuɗi ya gaza</string>
     <string name="staff_audit_action_payment_refunded">An mayar da biyan kuɗi</string>
     <string name="staff_audit_action_payment_refund_failed">Mayar da biyan kuɗi ya gaza</string>
+    <string name="staff_audit_action_payment_refund_partial">An mayar da wani ɓangare na biyan kuɗi</string>
     <string name="staff_audit_reason_payment_unavailable">Biyan kuɗi ba ya samuwa</string>
     <string name="staff_audit_reason_duplicate">Asusun Stripe yana haɗe da wani asusu</string>
     <string name="staff_audit_via_staff">Ma\'aikata sun mayar da kuɗi</string>
@@ -492,4 +493,14 @@
         <item quantity="one">An mayar da %1$s; ba a iya mayar da caji %2$s ba</item>
         <item quantity="other">An mayar da %1$s; ba a iya mayar da caji %2$s ba</item>
     </plurals>
+    <string name="staff_listing_created">An ƙirƙira</string>
+    <string name="staff_listing_pricing">Farashin</string>
+    <string name="staff_listing_pricing_auction">Gwanjo</string>
+    <string name="staff_listing_pricing_fixed">Tsayayyen farashi</string>
+    <string name="staff_listing_pricing_pwyw">Biya abin da kake so</string>
+    <string name="staff_listing_pricing_subscription">Biyan kuɗi</string>
+    <string name="staff_listing_type">Nau\'i</string>
+    <string name="staff_listing_factor_ai_unavailable">Ƙimar AI ba ta samuwa</string>
+    <string name="staff_listing_factor_no_factors">Ƙaramin maki ba tare da dalilai masu goyan baya ba</string>
+    <string name="staff_listing_factor_parse_error">Ba a iya karanta amsar AI ba</string>
 </resources>

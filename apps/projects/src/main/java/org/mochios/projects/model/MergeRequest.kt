@@ -19,5 +19,7 @@ data class MergeRequest(
     val description: String = "",
     val draft: Boolean = false,
     val created: Long = 0,
-    val updated: Long = 0
+    val updated: Long = 0,
+    /** The repository's name, as the server knew it when the request was made. */
+    val name: String = "",
 )

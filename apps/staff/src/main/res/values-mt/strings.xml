@@ -472,6 +472,7 @@
     <string name="staff_audit_action_order_refund_failed">Ir-rifużjoni falliet</string>
     <string name="staff_audit_action_payment_refunded">Ħlas irrifondut</string>
     <string name="staff_audit_action_payment_refund_failed">Ir-rifużjoni tal-ħlas falliet</string>
+    <string name="staff_audit_action_payment_refund_partial">Ħlas irrifondut parzjalment</string>
     <string name="staff_audit_reason_payment_unavailable">Ħlas mhux disponibbli</string>
     <string name="staff_audit_reason_duplicate">Kont Stripe marbut ma\' kont ieħor</string>
     <string name="staff_audit_via_staff">Irrifondut mill-persunal</string>
@@ -500,4 +501,14 @@
         <item quantity="many">Ġew rimborżati %1$s; %2$s ħlas ma setgħux jiġu rimborżati</item>
         <item quantity="other">Ġew rimborżati %1$s; %2$s ħlas ma setgħux jiġu rimborżati</item>
     </plurals>
+    <string name="staff_listing_created">Maħluq</string>
+    <string name="staff_listing_pricing">Ipprezzar</string>
+    <string name="staff_listing_pricing_auction">Irkant</string>
+    <string name="staff_listing_pricing_fixed">Prezz fiss</string>
+    <string name="staff_listing_pricing_pwyw">Ħallas dak li trid</string>
+    <string name="staff_listing_pricing_subscription">Abbonament</string>
+    <string name="staff_listing_type">Tip</string>
+    <string name="staff_listing_factor_ai_unavailable">Il-valutazzjoni tal-AI mhix disponibbli</string>
+    <string name="staff_listing_factor_no_factors">Punteġġ baxx mingħajr fatturi ta\' sostenn</string>
+    <string name="staff_listing_factor_parse_error">It-tweġiba tal-AI ma tinqarax</string>
 </resources>

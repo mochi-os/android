@@ -244,13 +244,19 @@ fun DisplayScreen(
         }
 
         if (showResetConfirm) {
+            // Why the reset was refused, said in the dialog, which stays open.
+            var failure by remember { mutableStateOf<String?>(null) }
             MochiAlertDialog(
                 onDismissRequest = { if (!uiState.isResetting) showResetConfirm = false },
                 title = stringResource(R.string.settings_display_reset_confirm_title),
                 text = stringResource(R.string.settings_display_reset_confirm_message),
+                error = failure,
                 confirmText = stringResource(R.string.settings_reset),
                 onConfirm = {
-                    viewModel.reset(DISPLAY_RESET_KEYS) { showResetConfirm = false }
+                    failure = null
+                    viewModel.reset(DISPLAY_RESET_KEYS) { reason ->
+                        if (reason == null) showResetConfirm = false else failure = reason
+                    }
                 },
                 confirmLoading = uiState.isResetting,
                 dismissText = stringResource(R.string.common_cancel),
@@ -277,7 +283,7 @@ fun DisplayScreen(
                         // for none. A clear is an unset, not a set of "", which
                         // the server refuses as not one of its themes.
                         when (themePick(themeId, currentTheme)) {
-                            null -> viewModel.reset(listOf("theme")) {}
+                            null -> viewModel.reset(listOf("theme"))
                             else -> viewModel.set("theme", themeId)
                         }
                         showThemeSheet = false

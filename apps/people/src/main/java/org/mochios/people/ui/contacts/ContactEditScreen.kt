@@ -155,6 +155,8 @@ fun ContactEditScreen(
                         onChange = viewModel::updateForm,
                         lookups = uiState.handles,
                         onLookup = viewModel::lookup,
+                        revealed = uiState.shown,
+                        onRevealed = viewModel::show,
                     )
                 }
             }
@@ -169,6 +171,7 @@ fun ContactEditScreen(
             onCopy = { viewModel.copy() },
             onMerge = { viewModel.openMerge() },
             onChange = viewModel::updateForm,
+            onRevealed = viewModel::show,
             onLookup = viewModel::lookup,
             onXmppToggle = viewModel::toggleXmpp,
             onFriendToggle = { on ->
@@ -433,6 +436,8 @@ private fun EditScaffold(
     onCopy: () -> Unit,
     onMerge: () -> Unit,
     onChange: (ContactForm) -> Unit,
+    /** The single fields to show from now: one added from the Add menu, or one removed. */
+    onRevealed: (Set<Single>) -> Unit,
     onLookup: (String) -> Unit,
     onXmppToggle: (XmppContact, Boolean) -> Unit,
     onFriendToggle: (Boolean) -> Unit,
@@ -484,18 +489,21 @@ private fun EditScaffold(
         },
     ) { padding ->
         val failure = state.error
-        if (state.isLoading && state.contact == null) {
+        // No card to type into: none was read, or a save lost to another
+        // device and the card it now holds is not yet read.
+        val unread = state.contact == null || state.stale != null
+        if (state.isLoading && unread) {
             Box(modifier = Modifier.fillMaxSize().padding(padding)) {
                 LoadingState()
             }
-        } else if (state.contact == null && failure is MochiError.NotFoundError) {
+        } else if (unread && failure is MochiError.NotFoundError) {
             // Deleted on another device, or never there: nothing to retry.
             Box(modifier = Modifier.fillMaxSize().padding(padding)) {
                 NotFoundState(title = failure.userMessage(), onBack = onBack)
             }
-        } else if (state.contact == null && failure != null) {
-            // No card was read, so there is no form to type into: a blank one
-            // could never be saved.
+        } else if (unread && failure != null) {
+            // No card was read, so there is no form to type into: a blank one,
+            // or one left over from a save refused, could never be saved.
             Box(modifier = Modifier.fillMaxSize().padding(padding)) {
                 ErrorState(error = failure, onRetry = onRetry)
             }
@@ -524,6 +532,8 @@ private fun EditScaffold(
                         onLookup = onLookup,
                         xmpp = state.contact?.xmpp.orEmpty(),
                         onEndXmpp = { listed -> onXmppToggle(listed, false) },
+                        revealed = state.shown,
+                        onRevealed = onRevealed,
                         action = state.contact?.let { contact ->
                             @Composable {
                                 Column {
@@ -593,8 +603,17 @@ internal fun xmppListed(xmpp: Collection<XmppContact>, entry: MessagingEntry): X
     return xmpp.firstOrNull { listed -> listed.on && listed.address.lowercase() == address }
 }
 
-/** A messaging address as an XMPP address, for comparing with a list's. */
-internal fun xmppAddress(value: String): String = value.trim().removePrefix("xmpp:").lowercase()
+/**
+ * A messaging address as an XMPP address, for comparing with a list's: bare,
+ * as the server reads it (people's xmpp_address), with the scheme in any
+ * case dropped and anything from a query (`?message`) or a resource
+ * (`/phone`) cut, so a card holding either still names the listed contact.
+ */
+internal fun xmppAddress(value: String): String {
+    var address = value.trim()
+    if (address.startsWith("xmpp:", ignoreCase = true)) address = address.substring(5)
+    return address.substringBefore('?').substringBefore('/').lowercase()
+}
 
 /**
  * The XMPP contact a card's messaging addresses no longer name, though it is
@@ -681,19 +700,21 @@ internal fun ContactFields(
     xmpp: List<XmppContact> = emptyList(),
     /** Takes the contact off an XMPP account's contact list. */
     onEndXmpp: (XmppContact) -> Unit = {},
+    /**
+     * The single fields shown besides those the form fills: those added from
+     * the Add menu, or filled and since emptied, each until it is removed.
+     * The holder keeps them (the editor's view model), so they outlive the
+     * screen being rebuilt.
+     */
+    revealed: Set<Single>,
+    /** The single fields to show from now: one added, or one removed. */
+    onRevealed: (Set<Single>) -> Unit,
 ) {
     val emailTypes = EMAIL_TYPES.map { type -> type to stringResource(typeLabel(type)) }
     val phoneTypes = PHONE_TYPES.map { type -> type to stringResource(typeLabel(type)) }
     val addressTypes = ADDRESS_TYPES.map { type -> type to stringResource(typeLabel(type)) }
 
-    // The single fields shown: those the card fills, as it is read, and those
-    // added from the Add menu, each until it is removed.
-    val filled = form.filled()
-    var added by remember { mutableStateOf(emptySet<Single>()) }
-    LaunchedEffect(filled) {
-        if (!added.containsAll(filled)) added = added + filled
-    }
-    val shown = added + filled
+    val shown = revealed + form.filled()
     // An XMPP address on one of the user's contact lists that leaves the card
     // asks whether to take them off the list there too, keeping them unless
     // told: removed with its button, at once; changed in its field, once the
@@ -713,7 +734,7 @@ internal fun ContactFields(
         if (ending == null) xmppLeft(seen.values, answered, current)?.let { listed -> ending = null to listed }
     }
     val remove = { single: Single ->
-        added = added - single
+        onRevealed(revealed - single)
         onChange(form.emptied(single))
     }
 
@@ -764,7 +785,7 @@ internal fun ContactFields(
         form = form,
         onChange = onChange,
         hidden = Single.entries.filter { single -> single !in shown },
-        onReveal = { single -> added = added + single },
+        onReveal = { single -> onRevealed(revealed + single) },
     )
     Column {
         form.emails.forEachIndexed { index, entry ->

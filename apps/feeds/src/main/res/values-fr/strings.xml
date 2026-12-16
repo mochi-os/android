@@ -389,4 +389,7 @@
         <item quantity="one">%s source ajoutée pour l\'instant ; la suite arrive</item>
         <item quantity="other">%s sources ajoutées pour l\'instant ; la suite arrive</item>
     </plurals>
+    <string name="feeds_post_publishing">Envoi vers vos autres comptes</string>
+    <string name="feeds_post_publish_failed">Certaines copies de votre publication n\'ont pas été envoyées</string>
+    <string name="feeds_comment_not_sent">Non envoyé</string>
 </resources>

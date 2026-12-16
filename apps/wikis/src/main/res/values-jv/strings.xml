@@ -316,4 +316,5 @@
     </plurals>
     <string name="wikis_settings_source_deleted">Wiki sumber wis dibusak.</string>
     <string name="wikis_editor_changed">Kaca iki diowahi ing panggonan liya.</string>
+    <string name="wikis_history_viewing_deleted">Ndelok riwayat kanggo %1$s, kaca wis dibusak</string>
 </resources>

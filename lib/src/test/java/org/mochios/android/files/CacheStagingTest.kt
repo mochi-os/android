@@ -50,7 +50,9 @@ class CacheStagingTest {
         return uri
     }
 
-    private fun cached(): Set<String> = context.cacheDir.list().orEmpty().toSet()
+    /** Every file in the cache, by its path within it. */
+    private fun cached(): Set<String> =
+        context.cacheDir.walk().filter { file -> file.isFile }.map { file -> file.relativeTo(context.cacheDir).path }.toSet()
 
     /** A stream that gives some bytes and then fails, as a provider cut off mid-read does. */
     private fun broken(): InputStream = object : InputStream() {
@@ -151,6 +153,51 @@ class CacheStagingTest {
         }
         assertFalse("THE POINT: the cleanup runs in a cancelled coroutine", staged.exists())
         assertTrue("and returns, so what follows it in the finally runs too", after)
+    }
+
+    // The provider is another app's code: a document gone is as often an
+    // unchecked "Unknown URI" as a FileNotFoundException, and that escaped
+    // to a caller told to expect null, leaving the set's earlier copies.
+    @Test
+    fun `a provider that fails with an unchecked exception is answered as unreadable`() {
+        val unknown = document("unknown.pdf") { throw IllegalArgumentException("Unknown URI") }
+        assertNull("THE POINT", runBlocking { store.cacheFile(unknown, "unknown") })
+        val good = document("good.txt") { ByteArrayInputStream("hello".toByteArray()) }
+        val before = cached()
+        try {
+            runBlocking { store.cacheFiles(listOf(good, unknown)) }
+            fail("an unreadable document must not be dropped silently")
+        } catch (_: IOException) {
+        }
+        assertEquals("THE POINT: what was staged first is deleted", before, cached())
+    }
+
+    @Test
+    fun `a picked document is staged in a directory of its own`() {
+        val good = document("own.txt") { ByteArrayInputStream("hello".toByteArray()) }
+        val staged = runBlocking { store.cacheFile(good, "own") }!!
+        try {
+            assertEquals(File(context.cacheDir, Staging.PICKED), staged.parentFile)
+        } finally {
+            staged.delete()
+        }
+    }
+
+    // A process that ended during an upload left its copy, which nothing
+    // swept: no running transfer owns what a process before left.
+    @Test
+    fun `what an earlier process staged is gone at the first staging`() {
+        val left = File(File(context.cacheDir, Staging.PICKED), "left.pdf").apply {
+            parentFile!!.mkdirs()
+            writeText("an earlier upload's copy")
+        }
+        val good = document("next.txt") { ByteArrayInputStream("hello".toByteArray()) }
+        val fresh = FileStore(context)
+        val staged = runBlocking { fresh.cacheFile(good, "next") }!!
+        assertFalse("THE POINT", left.exists())
+        val second = runBlocking { fresh.cacheFile(good, "next") }!!
+        assertTrue("what this process staged is its own, and kept", staged.exists())
+        runBlocking { fresh.deleteAll(listOf(staged, second)) }
     }
 
     @Test

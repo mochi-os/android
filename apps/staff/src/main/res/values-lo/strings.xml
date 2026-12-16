@@ -466,6 +466,7 @@
     <string name="staff_audit_action_order_refund_failed">ການຄືນເງິນລົ້ມເຫຼວ</string>
     <string name="staff_audit_action_payment_refunded">ຄືນເງິນການຊຳລະແລ້ວ</string>
     <string name="staff_audit_action_payment_refund_failed">ການຄືນເງິນການຊຳລະລົ້ມເຫຼວ</string>
+    <string name="staff_audit_action_payment_refund_partial">ຄືນເງິນການຊຳລະບາງສ່ວນແລ້ວ</string>
     <string name="staff_audit_reason_payment_unavailable">ບໍ່ສາມາດຊຳລະເງິນໄດ້</string>
     <string name="staff_audit_reason_duplicate">ບັນຊີ Stripe ເຊື່ອມຕໍ່ກັບບັນຊີອື່ນ</string>
     <string name="staff_audit_via_staff">ພະນັກງານຄືນເງິນແລ້ວ</string>
@@ -490,4 +491,14 @@
     <plurals name="staff_payments_toast_unrefunded">
         <item quantity="other">ຄືນເງິນ %1$s ແລ້ວ; ບໍ່ສາມາດຄືນເງິນ %2$s ລາຍການໄດ້</item>
     </plurals>
+    <string name="staff_listing_created">ສ້າງແລ້ວ</string>
+    <string name="staff_listing_pricing">ລາຄາ</string>
+    <string name="staff_listing_pricing_auction">ການປະມູນ</string>
+    <string name="staff_listing_pricing_fixed">ລາຄາຄົງທີ່</string>
+    <string name="staff_listing_pricing_pwyw">ຈ່າຍຕາມທີ່ທ່ານຕ້ອງການ</string>
+    <string name="staff_listing_pricing_subscription">ການສະໝັກສະມາຊິກ</string>
+    <string name="staff_listing_type">ປະເພດ</string>
+    <string name="staff_listing_factor_ai_unavailable">ການໃຫ້ຄະແນນ AI ບໍ່ມີໃຫ້ບໍລິການ</string>
+    <string name="staff_listing_factor_no_factors">ຄະແນນຕ່ຳໂດຍບໍ່ມີປັດໄຈສະໜັບສະໜູນ</string>
+    <string name="staff_listing_factor_parse_error">ບໍ່ສາມາດອ່ານຄຳຕອບຂອງ AI ໄດ້</string>
 </resources>

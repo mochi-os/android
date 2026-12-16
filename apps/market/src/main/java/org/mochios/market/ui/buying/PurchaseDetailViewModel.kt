@@ -85,7 +85,7 @@ class PurchaseDetailViewModel @Inject constructor(
             try {
                 val detail = repository.getOrder(orderId)
                 val audit = catching {
-                    repository.auditObject(kind = "order", objectId = orderId).audit
+                    repository.auditTrail(kind = "order", objectId = orderId)
                 }.getOrDefault(emptyList())
                 _uiState.value = _uiState.value.copy(
                     isLoading = false,

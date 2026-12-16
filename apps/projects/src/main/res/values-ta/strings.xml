@@ -338,4 +338,7 @@
     <string name="projects_create_attachments_failed">இணைக்க முடியவில்லை: %1$s</string>
     <string name="projects_activity_unknown">தெரியாதது</string>
     <string name="projects_create_allow_search">திட்டத்தை யாராவது தேட அனுமதி</string>
+    <string name="projects_create_attachment_unreadable">கோப்பைப் படிக்க முடியவில்லை</string>
+    <string name="projects_request_merge_failed">கிளைகளை ஒன்றிணைக்க முடியவில்லை.</string>
+    <string name="projects_request_merge_unrecorded">கிளைகள் ஒன்றிணைக்கப்பட்டன, ஆனால் ஒன்றிணைப்பு கோரிக்கையை இன்னும் ஒன்றிணைக்கப்பட்டதாகக் குறிக்க முடியவில்லை.</string>
 </resources>

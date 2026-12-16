@@ -431,4 +431,11 @@
     <string name="auth_oauth_email_exists_unnamed">Esiste già un account con questa email. Accedi prima, poi collega l\'account che hai usato dalle impostazioni di autenticazione.</string>
     <string name="auth_oauth_email_unverified_unnamed">L\'email di quell\'account non è verificata</string>
     <string name="auth_oauth_already_linked_unnamed">Quell\'account è già collegato a un altro utente</string>
+    <string name="auth_unsent">Nessun codice è stato inviato.</string>
+    <string name="auth_unsent_limit">Nessun codice è stato inviato: sono stati richiesti troppi codici. Riprova più tardi.</string>
+    <string name="auth_unsent_delivery">Nessun codice è stato inviato: non è stato possibile inviare l\'email. Riprova più tardi.</string>
+    <string name="auth_unsent_disabled">Nessun codice è stato inviato: questo server non invia codici di accesso via email.</string>
+    <string name="auth_unsent_signup">Nessun codice è stato inviato: questo server non accetta nuovi account.</string>
+    <string name="auth_unsent_address">Nessun codice è stato inviato: l\'indirizzo email non è valido.</string>
+    <string name="file_too_large">File troppo grande</string>
 </resources>

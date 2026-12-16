@@ -430,4 +430,11 @@
     <string name="auth_oauth_email_exists_unnamed">บัญชีที่มีอีเมลนั้นมีอยู่แล้ว เข้าสู่ระบบก่อน จากนั้นเชื่อมบัญชีที่คุณใช้ จากการตั้งค่าการตรวจสอบสิทธิ์ของคุณ</string>
     <string name="auth_oauth_email_unverified_unnamed">อีเมลของบัญชีนั้นยังไม่ได้รับการยืนยัน</string>
     <string name="auth_oauth_already_linked_unnamed">บัญชีนั้นเชื่อมโยงกับผู้ใช้คนอื่นอยู่แล้ว</string>
+    <string name="auth_unsent">ไม่ได้ส่งรหัส</string>
+    <string name="auth_unsent_limit">ไม่ได้ส่งรหัส: มีการขอรหัสมากเกินไป ลองอีกครั้งในภายหลัง</string>
+    <string name="auth_unsent_delivery">ไม่ได้ส่งรหัส: ไม่สามารถส่งอีเมลได้ ลองอีกครั้งในภายหลัง</string>
+    <string name="auth_unsent_disabled">ไม่ได้ส่งรหัส: เซิร์ฟเวอร์นี้ไม่ส่งรหัสเข้าสู่ระบบทางอีเมล</string>
+    <string name="auth_unsent_signup">ไม่ได้ส่งรหัส: เซิร์ฟเวอร์นี้ไม่รับบัญชีใหม่</string>
+    <string name="auth_unsent_address">ไม่ได้ส่งรหัส: ที่อยู่อีเมลไม่ถูกต้อง</string>
+    <string name="file_too_large">ไฟล์ใหญ่เกินไป</string>
 </resources>

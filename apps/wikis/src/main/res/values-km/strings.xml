@@ -316,4 +316,5 @@
     </plurals>
     <string name="wikis_settings_source_deleted">វិគីប្រភពត្រូវបានលុប។</string>
     <string name="wikis_editor_changed">ទំព័រនេះត្រូវបានផ្លាស់ប្ដូរនៅកន្លែងផ្សេង។</string>
+    <string name="wikis_history_viewing_deleted">កំពុងមើលប្រវត្តិសម្រាប់ %1$s ទំព័រនេះត្រូវបានលុប</string>
 </resources>

@@ -551,6 +551,7 @@ private fun PostSourceSheet(
     val post by viewModel.post.collectAsState()
     val editingCommentId by viewModel.editingCommentId.collectAsState()
     val editCommentText by viewModel.editCommentText.collectAsState()
+    val retrying by viewModel.retrying.collectAsState()
     val currentUserId by viewModel.currentUserId.collectAsState()
     val collapsed = rememberCollapsedComments()
     val rows = remember(post?.comments, collapsed.ids) {
@@ -631,6 +632,8 @@ private fun PostSourceSheet(
                     collapsed = comment.id in collapsed,
                     onToggleCollapse = if (row.replies > 0) ({ collapsed.toggle(comment.id) }) else null,
                     onCollapseParent = row.parent?.let { parent -> { collapsed.collapse(parent) } },
+                    onRetry = { viewModel.retryComment(comment) },
+                    retrying = comment.id in retrying,
                 )
             }
         }

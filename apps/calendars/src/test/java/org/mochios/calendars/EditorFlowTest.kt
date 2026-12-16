@@ -371,9 +371,9 @@ class EditorFlowTest {
     /**
      * A daily series from the 2nd at 11:00 London whose occurrences from the
      * 5th on an override for this and future occurrences moved to 12:00 and
-     * renamed Later.
+     * renamed Later, with [also] beside them.
      */
-    private fun ranged() = ok(
+    private fun ranged(vararg also: String) = ok(
         """{"event": {"id": "e1", "calendar": "c1", "etag": "a", "recurring": true, "components": [
             {"name": "VEVENT", "properties": [
                 {"name": "UID", "params": {}, "value": "uid-1"},
@@ -388,7 +388,7 @@ class EditorFlowTest {
                 {"name": "RECURRENCE-ID", "params": {"TZID": ["Europe/London"], "RANGE": ["THISANDFUTURE"]}, "value": "20261005T110000"},
                 {"name": "DTSTART", "params": {"TZID": ["Europe/London"]}, "value": "20261005T120000"},
                 {"name": "DTEND", "params": {"TZID": ["Europe/London"]}, "value": "20261005T130000"}
-            ], "components": []}
+            ], "components": []}${also.joinToString("") { ", $it" }}
         ]}}""",
     )
 
@@ -420,6 +420,184 @@ class EditorFlowTest {
         assertTrue(body, body.contains("Later, again"))
         assertTrue("its own override names the 8th", body.contains("20261008T110000"))
         assertTrue("THE POINT: and starts where the governing override put it", body.contains("20261008T120000"))
+    }
+
+    /**
+     * What a save to [scope] of [ranged]'s 8th, opened from the override for
+     * this and future occurrences that governs it, writes after [change]:
+     * each component the write sends, the new series' for "This and
+     * following", as its properties' values by name.
+     */
+    private fun governed(
+        scope: org.mochios.calendars.ui.editor.Scope,
+        vararg also: String,
+        change: (EventEditViewModel) -> Unit,
+    ): List<Map<String, String>> {
+        respond("-/events/get", ranged(*also))
+        respond("-/events/update", ranged(*also))
+        respond(
+            "-/events/split",
+            ok(
+                """{"event": {"id": "e1", "calendar": "c1", "etag": "b", "recurring": true, "components": []},
+                    "following": {"id": "e7", "calendar": "c1", "etag": "w1", "recurring": true, "components": []}}""",
+            ),
+        )
+        val model = show(
+            "event" to "e1",
+            "occurrence" to utc("2026-10-08T10:00:00Z").toString(),
+            "override" to utc("2026-10-05T10:00:00Z").toString(),
+            "listed" to utc("2026-10-08T11:00:00Z").toString(),
+        )
+        waitFor("Later")
+        change(model)
+        model.save()
+        rule.waitUntil(5_000) { model.uiState.value.prompt != null }
+        model.scope(scope)
+        val whole = scope == org.mochios.calendars.ui.editor.Scope.ALL
+        val path = if (whole) "-/events/update" else "-/events/split"
+        answered { asked.contains(path) && !model.uiState.value.isSaving }
+        return com.google.gson.JsonParser.parseString(bodies[path]!!).asJsonObject
+            .getAsJsonArray(if (whole) "components" else "following")
+            .map { component ->
+                component.asJsonObject.getAsJsonArray("properties").associate { property ->
+                    property.asJsonObject.get("name").asString to property.asJsonObject.get("value").asString
+                }
+            }
+    }
+
+    /** Each written component's [names], its master's first. */
+    private fun List<Map<String, String>>.of(vararg names: String) =
+        sortedBy { it["RECURRENCE-ID"].orEmpty() }.map { component -> names.map { component[it] } }
+
+    /**
+     * "All events" from an occurrence an override for this and future
+     * occurrences governs, with only the title changed, writes the title
+     * alone: the series stays at 11:00, not moved by the override's hour
+     * past it, and the override stays as it was.
+     */
+    @Test
+    fun `all events from a governed occurrence with only its title changed writes the title alone`() {
+        val written = governed(org.mochios.calendars.ui.editor.Scope.ALL) { title().performTextReplacement("Renamed") }
+        assertEquals(
+            "THE POINT: the series at 11:00, the override where it was",
+            listOf(
+                listOf(null, "20261002T110000", "20261002T120000", "Renamed"),
+                listOf("20261005T110000", "20261005T120000", "20261005T130000", "Later"),
+            ),
+            written.of("RECURRENCE-ID", "DTSTART", "DTEND", "SUMMARY"),
+        )
+    }
+
+    /**
+     * Moved an hour, "All events" from it moves the series an hour, keeping
+     * the series' own title, and the override with it.
+     */
+    @Test
+    fun `all events from a governed occurrence moved an hour moves the series an hour`() {
+        val written = governed(org.mochios.calendars.ui.editor.Scope.ALL) { it.start(java.time.LocalDateTime.of(2026, 10, 8, 13, 0)) }
+        assertEquals(
+            "THE POINT: an hour on, as Stand-up",
+            listOf(
+                listOf(null, "20261002T120000", "20261002T130000", "Stand-up"),
+                listOf("20261005T120000", "20261005T130000", "20261005T140000", "Later"),
+            ),
+            written.of("RECURRENCE-ID", "DTSTART", "DTEND", "SUMMARY"),
+        )
+    }
+
+    /**
+     * "This and following" from it, moved an hour, goes on from the
+     * override's details at 13:00; an override of a later occurrence of its
+     * own names the new series' occurrence, two hours past the old, while
+     * its own time moves only the hour the user moved the form.
+     */
+    @Test
+    fun `this and following from a governed occurrence moves a later override by the user's move alone`() {
+        val early = """{"name": "VEVENT", "properties": [
+                {"name": "UID", "params": {}, "value": "uid-1"},
+                {"name": "SUMMARY", "params": {}, "value": "Early"},
+                {"name": "RECURRENCE-ID", "params": {"TZID": ["Europe/London"]}, "value": "20261010T110000"},
+                {"name": "DTSTART", "params": {"TZID": ["Europe/London"]}, "value": "20261010T090000"},
+                {"name": "DTEND", "params": {"TZID": ["Europe/London"]}, "value": "20261010T100000"}
+            ], "components": []}"""
+        val written = governed(org.mochios.calendars.ui.editor.Scope.FOLLOWING, early) { it.start(java.time.LocalDateTime.of(2026, 10, 8, 13, 0)) }
+        assertEquals(
+            "THE POINT: the 10th's override at 10:00, an hour on from 09:00",
+            listOf(
+                listOf(null, "20261008T130000", "Later"),
+                listOf("20261010T130000", "20261010T100000", "Early"),
+            ),
+            written.of("RECURRENCE-ID", "DTSTART", "SUMMARY"),
+        )
+    }
+
+    /**
+     * Saved for "All events" an hour later, the governed 8th goes on where
+     * the listing then draws it, 13:00, the series' 12:00 occurrence, still
+     * governed by the override, which the save moved with the series; a
+     * second save of the whole series, with only the title changed, then
+     * writes the title alone, leaving the series at 12:00.
+     */
+    @Test
+    fun `a second all events save from a governed occurrence goes on from its override`() {
+        val moved = ok(
+            """{"event": {"id": "e1", "calendar": "c1", "etag": "b", "recurring": true, "components": [
+                {"name": "VEVENT", "properties": [
+                    {"name": "UID", "params": {}, "value": "uid-1"},
+                    {"name": "SUMMARY", "params": {}, "value": "Stand-up"},
+                    {"name": "DTSTART", "params": {"TZID": ["Europe/London"]}, "value": "20261002T120000"},
+                    {"name": "DTEND", "params": {"TZID": ["Europe/London"]}, "value": "20261002T130000"},
+                    {"name": "RRULE", "params": {}, "value": "FREQ=DAILY"}
+                ], "components": []},
+                {"name": "VEVENT", "properties": [
+                    {"name": "UID", "params": {}, "value": "uid-1"},
+                    {"name": "SUMMARY", "params": {}, "value": "Later"},
+                    {"name": "RECURRENCE-ID", "params": {"TZID": ["Europe/London"], "RANGE": ["THISANDFUTURE"]}, "value": "20261005T120000"},
+                    {"name": "DTSTART", "params": {"TZID": ["Europe/London"]}, "value": "20261005T130000"},
+                    {"name": "DTEND", "params": {"TZID": ["Europe/London"]}, "value": "20261005T140000"}
+                ], "components": []}
+            ]}}""",
+        )
+        respond("-/events/get", ranged())
+        respond("-/events/update", moved)
+        val model = show(
+            "event" to "e1",
+            "occurrence" to utc("2026-10-08T10:00:00Z").toString(),
+            "override" to utc("2026-10-05T10:00:00Z").toString(),
+            "listed" to utc("2026-10-08T11:00:00Z").toString(),
+        )
+        waitFor("Later")
+        val updates = { asked.count { it == "-/events/update" } }
+        model.start(java.time.LocalDateTime.of(2026, 10, 8, 13, 0))
+        model.save()
+        rule.waitUntil(5_000) { model.uiState.value.prompt != null }
+        model.scope(org.mochios.calendars.ui.editor.Scope.ALL)
+        answered { updates() == 1 && !model.uiState.value.isSaving && model.uiState.value.etag == "b" }
+        assertEquals(
+            "THE POINT: drawn at 13:00, the series' 12:00",
+            listOf(utc("2026-10-08T12:00:00Z"), utc("2026-10-08T11:00:00Z")),
+            listOf(model.uiState.value.start, model.uiState.value.occurrence),
+        )
+        title().performTextReplacement("Renamed")
+        model.save()
+        rule.waitUntil(5_000) { model.uiState.value.prompt != null }
+        model.scope(org.mochios.calendars.ui.editor.Scope.ALL)
+        answered { updates() == 2 && !model.uiState.value.isSaving }
+        val written = com.google.gson.JsonParser.parseString(bodies["-/events/update"]!!).asJsonObject
+            .getAsJsonArray("components")
+            .map { component ->
+                component.asJsonObject.getAsJsonArray("properties").associate { property ->
+                    property.asJsonObject.get("name").asString to property.asJsonObject.get("value").asString
+                }
+            }
+        assertEquals(
+            "THE POINT: the series still at 12:00, renamed",
+            listOf(
+                listOf(null, "20261002T120000", "20261002T130000", "Renamed"),
+                listOf("20261005T120000", "20261005T130000", "20261005T140000", "Later"),
+            ),
+            written.of("RECURRENCE-ID", "DTSTART", "DTEND", "SUMMARY"),
+        )
     }
 
     /**
@@ -901,6 +1079,18 @@ class EditorFlowTest {
         val until = format.formatDate(java.time.LocalDate.of(2026, 12, 18).atTime(12, 0).toEpochSecond(java.time.ZoneOffset.UTC), "UTC")
         assertEquals("Stand-up\n\n$time\n\nEvery week, on Friday, until $until", shared(weekly))
         assertEquals("Stand-up\n\n$time", shared(weekly.copy(recurrence = Recurrence())))
+    }
+
+    private fun address(url: String): String =
+        eventShare(weekly.copy(url = url), "Europe/London", RuntimeEnvironment.getApplication().resources, java.util.Locale.UK, Format(UserPreferences())).url
+
+    // The URL field is free text, or written by an import or a CalDAV
+    // device: the web gives an address only for one web address.
+    @Test
+    fun `only one web address is shared as the event's address`() {
+        assertEquals("https://meet.example/s", address("  https://meet.example/s "))
+        assertEquals("http://meet.example/s", address("http://meet.example/s"))
+        assertEquals("THE POINT", listOf("", "", "", ""), listOf("javascript:alert(1)", "file:///sdcard/a", "https://meet.example/s\nsecond line", "Room 4").map(::address))
     }
 
     @Test

@@ -467,6 +467,7 @@
     <string name="staff_audit_action_order_refund_failed">फिर्ता असफल भयो</string>
     <string name="staff_audit_action_payment_refunded">भुक्तानी फिर्ता गरियो</string>
     <string name="staff_audit_action_payment_refund_failed">भुक्तानी फिर्ता असफल भयो</string>
+    <string name="staff_audit_action_payment_refund_partial">भुक्तानी आंशिक रूपमा फिर्ता गरियो</string>
     <string name="staff_audit_reason_payment_unavailable">भुक्तानी उपलब्ध छैन</string>
     <string name="staff_audit_reason_duplicate">Stripe खाता अर्को खातासँग जोडिएको छ</string>
     <string name="staff_audit_via_staff">कर्मचारीले फिर्ता गरेको</string>
@@ -492,4 +493,14 @@
         <item quantity="one">%1$s फिर्ता गरियो; %2$s शुल्क फिर्ता गर्न सकिएन</item>
         <item quantity="other">%1$s फिर्ता गरियो; %2$s शुल्क फिर्ता गर्न सकिएन</item>
     </plurals>
+    <string name="staff_listing_created">सिर्जना गरियो</string>
+    <string name="staff_listing_pricing">मूल्य निर्धारण</string>
+    <string name="staff_listing_pricing_auction">लिलामी</string>
+    <string name="staff_listing_pricing_fixed">निश्चित मूल्य</string>
+    <string name="staff_listing_pricing_pwyw">जति चाहनुहुन्छ तिर्नुहोस्</string>
+    <string name="staff_listing_pricing_subscription">सदस्यता</string>
+    <string name="staff_listing_type">प्रकार</string>
+    <string name="staff_listing_factor_ai_unavailable">AI स्कोरिङ अनुपलब्ध</string>
+    <string name="staff_listing_factor_no_factors">सहयोगी कारकबिनाको कम स्कोर</string>
+    <string name="staff_listing_factor_parse_error">AI को जवाफ पढ्न सकिएन</string>
 </resources>

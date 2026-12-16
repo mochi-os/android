@@ -323,4 +323,5 @@
     </plurals>
     <string name="wikis_settings_source_deleted">উৎস wiki মুছে ফেলা হয়েছে।</string>
     <string name="wikis_editor_changed">এই পৃষ্ঠাটি অন্য কোথাও পরিবর্তিত হয়েছে।</string>
+    <string name="wikis_history_viewing_deleted">%1$s-এর ইতিহাস দেখা হচ্ছে, পৃষ্ঠাটি মুছে ফেলা হয়েছে</string>
 </resources>

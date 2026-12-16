@@ -71,6 +71,7 @@ import org.mochios.projects.model.ProjectField
 import org.mochios.projects.ui.`object`.DeleteObjectDialog
 import org.mochios.projects.ui.project.Placement
 import org.mochios.projects.ui.project.ProjectViewModel
+import org.mochios.projects.ui.project.peopleShown
 import org.mochios.projects.util.HIERARCHY_ROOT
 import org.mochios.projects.util.parentAllowed
 import org.mochios.projects.util.objectTitle
@@ -100,7 +101,7 @@ fun TreeRow(
     val projectDetails = uiState.projectDetails
     val prefix = projectDetails?.project?.prefix ?: ""
     val cardFields = viewModel.getCardFields(obj.objectClass)
-    val people = uiState.people
+    val people = remember(uiState.people, uiState.named) { peopleShown(uiState.people, uiState.named) }
 
     val isBeingDragged by remember(dragState, obj.id) {
         derivedStateOf { dragState != null && dragState.isDragging(obj.id) }

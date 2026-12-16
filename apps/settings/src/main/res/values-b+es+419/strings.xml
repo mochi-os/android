@@ -96,4 +96,5 @@
     <string name="networks_recovery_unconfirmed">El directorio de identidades no confirmó esta clave, pero puede que la esté usando. Guárdala y crea otra más adelante si la cuenta sigue sin mostrar ninguna clave de recuperación.</string>
     <string name="networks_restoring">Aún no se ha movido aquí</string>
     <string name="networks_move_here">Mover aquí</string>
+    <string name="domain_tls_off_message">No se instaló ningún certificado para \"%1$s\", por lo que dejará de servirse por HTTPS hasta que instales uno.</string>
 </resources>

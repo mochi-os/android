@@ -32,15 +32,16 @@ abstract class FileRepository(protected val fileStore: FileStore) {
         fileStore.deleteAll(files)
     }
 
-    suspend fun readTextFile(uri: Uri): String? =
-        fileStore.readText(uri)
+    /** Reads a picked text document, no more than [limit] bytes of it. */
+    suspend fun readTextFile(uri: Uri, limit: Int): FileStore.Reading =
+        fileStore.readText(uri, limit)
 
     /**
-     * Reads a picked document, unwrapping a zipped export. Use this for any
-     * backup read-back.
+     * Reads a picked document, unwrapping a zipped export, no more than
+     * [limit] bytes of its text. Use this for any backup read-back.
      */
-    suspend fun readTextOrZippedFile(uri: Uri): String? =
-        fileStore.readTextOrZipped(uri)
+    suspend fun readTextOrZippedFile(uri: Uri, limit: Int): FileStore.Reading =
+        fileStore.readTextOrZipped(uri, limit)
 
     /** Whether a picked document is a zipped export rather than bare JSON. */
     suspend fun isArchive(uri: Uri): Boolean =

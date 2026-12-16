@@ -338,4 +338,7 @@
     <string name="projects_create_attachments_failed">Bijvoegen mislukt: %1$s</string>
     <string name="projects_activity_unknown">Onbekend</string>
     <string name="projects_create_allow_search">Iedereen toestaan te zoeken naar project</string>
+    <string name="projects_create_attachment_unreadable">Bestand lezen mislukt</string>
+    <string name="projects_request_merge_failed">De branches konden niet worden samengevoegd.</string>
+    <string name="projects_request_merge_unrecorded">De branches zijn samengevoegd, maar de merge request kon nog niet als samengevoegd worden gemarkeerd.</string>
 </resources>

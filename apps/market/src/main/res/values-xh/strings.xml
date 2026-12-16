@@ -742,4 +742,8 @@
     <string name="market_checkout_unpaid">Intlawulo ayigqitywanga</string>
     <string name="market_checkout_check_failed">Ayiphumelelanga ukujonga intlawulo</string>
     <string name="market_checkout_payment_processing">Intlawulo iyaqhutyekwa</string>
+    <string name="market_region_field_no_results">Akukho ziphumo zifunyenweyo</string>
+    <string name="market_checkout_shipping_none">Olu luhlu aluthunyelwa kweli lizwe: %1$s</string>
+    <string name="market_listing_detail_closing">Ifandesi iyavalwa…</string>
+    <string name="market_listing_detail_sale_lapsed">Awuhlawulanga ngexesha, ngoko ke le ntengiso iphelelwe lixesha.</string>
 </resources>

@@ -466,6 +466,7 @@
     <string name="staff_audit_action_order_refund_failed">ការសងប្រាក់វិញបានបរាជ័យ</string>
     <string name="staff_audit_action_payment_refunded">ការទូទាត់ត្រូវបានសងវិញ</string>
     <string name="staff_audit_action_payment_refund_failed">ការសងការទូទាត់វិញបានបរាជ័យ</string>
+    <string name="staff_audit_action_payment_refund_partial">ការទូទាត់ត្រូវបានសងវិញមួយផ្នែក</string>
     <string name="staff_audit_reason_payment_unavailable">ការទូទាត់មិនអាចប្រើបាន</string>
     <string name="staff_audit_reason_duplicate">គណនី Stripe ត្រូវបានភ្ជាប់ទៅគណនីផ្សេងទៀត</string>
     <string name="staff_audit_via_staff">បុគ្គលិកបានសងវិញ</string>
@@ -490,4 +491,14 @@
     <plurals name="staff_payments_toast_unrefunded">
         <item quantity="other">បានសងប្រាក់វិញ %1$s; មិនអាចសងប្រាក់វិញ %2$s ការគិតប្រាក់បានទេ</item>
     </plurals>
+    <string name="staff_listing_created">បានបង្កើត</string>
+    <string name="staff_listing_pricing">ការកំណត់តម្លៃ</string>
+    <string name="staff_listing_pricing_auction">ការដេញថ្លៃ</string>
+    <string name="staff_listing_pricing_fixed">តម្លៃថេរ</string>
+    <string name="staff_listing_pricing_pwyw">បង់តាមតែអ្នកចង់</string>
+    <string name="staff_listing_pricing_subscription">ការជាវ</string>
+    <string name="staff_listing_type">ប្រភេទ</string>
+    <string name="staff_listing_factor_ai_unavailable">ការដាក់ពិន្ទុ AI មិនអាចប្រើបាន</string>
+    <string name="staff_listing_factor_no_factors">ពិន្ទុទាបដោយគ្មានកត្តាគាំទ្រ</string>
+    <string name="staff_listing_factor_parse_error">មិនអាចអានការឆ្លើយតប AI បានទេ</string>
 </resources>

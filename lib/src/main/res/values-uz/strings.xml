@@ -431,4 +431,11 @@
     <string name="auth_oauth_email_exists_unnamed">Bu email bilan hisob allaqachon mavjud. Avval kiring, soʻngra autentifikatsiya sozlamalaridan foydalangan hisobingizni bogʻlang.</string>
     <string name="auth_oauth_email_unverified_unnamed">Oʻsha hisobning emaili tasdiqlanmagan</string>
     <string name="auth_oauth_already_linked_unnamed">Bu hisob allaqachon boshqa foydalanuvchiga bogʻlangan</string>
+    <string name="auth_unsent">Hech qanday kod yuborilmadi.</string>
+    <string name="auth_unsent_limit">Hech qanday kod yuborilmadi: juda koʻp kod soʻraldi. Keyinroq qayta urinib koʻring.</string>
+    <string name="auth_unsent_delivery">Hech qanday kod yuborilmadi: xatni yuborib boʻlmadi. Keyinroq qayta urinib koʻring.</string>
+    <string name="auth_unsent_disabled">Hech qanday kod yuborilmadi: bu server kirish kodlarini elektron pochta orqali yubormaydi.</string>
+    <string name="auth_unsent_signup">Hech qanday kod yuborilmadi: bu server yangi hisoblarni qabul qilmaydi.</string>
+    <string name="auth_unsent_address">Hech qanday kod yuborilmadi: elektron pochta manzili yaroqsiz.</string>
+    <string name="file_too_large">Fayl juda katta</string>
 </resources>

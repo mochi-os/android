@@ -467,6 +467,7 @@
     <string name="staff_audit_action_order_refund_failed">Враќањето не успеа</string>
     <string name="staff_audit_action_payment_refunded">Плаќањето е вратено</string>
     <string name="staff_audit_action_payment_refund_failed">Враќањето на плаќањето не успеа</string>
+    <string name="staff_audit_action_payment_refund_partial">Плаќањето е делумно вратено</string>
     <string name="staff_audit_reason_payment_unavailable">Плаќањето не е достапно</string>
     <string name="staff_audit_reason_duplicate">Сметката на Stripe е поврзана со друга сметка</string>
     <string name="staff_audit_via_staff">Вратено од кадарот</string>
@@ -492,4 +493,14 @@
         <item quantity="one">Вратени %1$s; %2$s наплата не можеше да се врати</item>
         <item quantity="other">Вратени %1$s; %2$s наплати не можеа да се вратат</item>
     </plurals>
+    <string name="staff_listing_created">Создадено</string>
+    <string name="staff_listing_pricing">Цени</string>
+    <string name="staff_listing_pricing_auction">Аукција</string>
+    <string name="staff_listing_pricing_fixed">Фиксна цена</string>
+    <string name="staff_listing_pricing_pwyw">Платете колку сакате</string>
+    <string name="staff_listing_pricing_subscription">Претплата</string>
+    <string name="staff_listing_type">Тип</string>
+    <string name="staff_listing_factor_ai_unavailable">AI оценувањето е недостапно</string>
+    <string name="staff_listing_factor_no_factors">Низок резултат без поткрепувачки фактори</string>
+    <string name="staff_listing_factor_parse_error">AI одговорот е нечитлив</string>
 </resources>

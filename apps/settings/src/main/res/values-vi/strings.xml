@@ -685,4 +685,12 @@
     <string name="system_status_bluesky_relay">Trình chuyển tiếp Bluesky</string>
     <string name="domain_handles">Biệt danh</string>
     <string name="domain_handles_open">Mở cho mọi người</string>
+    <string name="system_settings_file_large">Tệp quá lớn</string>
+    <string name="account_data_new">Bản xuất mới</string>
+    <string name="sessions_tokens">Token</string>
+    <string name="sessions_revoke_token_title">Thu hồi token này?</string>
+    <string name="sessions_revoke_token_message">Mọi thứ đang dùng token này sẽ không thể thay mặt bạn hành động nữa.</string>
+    <string name="domain_tls_off_title">Tắt chứng chỉ tự động?</string>
+    <string name="domain_tls_off_message">Chưa có chứng chỉ nào được cài đặt cho \"%1$s\", vì vậy nó sẽ ngừng phục vụ qua HTTPS cho đến khi bạn cài đặt một chứng chỉ.</string>
+    <string name="domain_tls_off">Tắt</string>
 </resources>

@@ -230,51 +230,70 @@ private fun SubscriptionRow(
                 )
             }
             MochiDropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-                if (sub.status == SubscriptionStatus.PAST_DUE) {
-                    MochiDropdownMenuItem(
-                        text = { Text(stringResource(R.string.market_subscriptions_action_update_payment)) },
-                        onClick = { menu = false; onUpdatePayment() },
-                        leadingIcon = { Icon(Icons.Outlined.CreditCard, contentDescription = null) },
-                    )
-                }
-                if (sub.status == SubscriptionStatus.ACTIVE && sub.cancelled == 0L) {
-                    MochiDropdownMenuItem(
-                        text = { Text(stringResource(R.string.market_subscriptions_action_pause)) },
-                        onClick = { menu = false; onPause() },
-                        leadingIcon = { Icon(Icons.Outlined.Pause, contentDescription = null) },
-                    )
-                }
-                if (sub.status == SubscriptionStatus.PAUSED && sub.cancelled == 0L) {
-                    MochiDropdownMenuItem(
-                        text = { Text(stringResource(R.string.market_subscriptions_action_resume)) },
-                        onClick = { menu = false; onResume() },
-                        leadingIcon = { Icon(Icons.Outlined.PlayArrow, contentDescription = null) },
-                    )
-                }
-                if (sub.cancelled > 0L && sub.status != SubscriptionStatus.CANCELLED) {
-                    MochiDropdownMenuItem(
-                        text = { Text(stringResource(R.string.market_subscriptions_action_reactivate)) },
-                        onClick = { menu = false; onReactivate() },
-                        leadingIcon = { Icon(Icons.Outlined.Refresh, contentDescription = null) },
-                    )
-                } else if (sub.status == SubscriptionStatus.CANCELLED) {
-                    MochiDropdownMenuItem(
-                        text = { Text(stringResource(R.string.market_subscriptions_action_resubscribe)) },
-                        onClick = {
-                            menu = false
-                            onResubscribe()
-                        },
-                        leadingIcon = { Icon(Icons.Default.Repeat, contentDescription = null) },
-                    )
-                } else if (sub.cancelled == 0L) {
-                    MochiDropdownMenuItem(
-                        text = { Text(stringResource(R.string.market_subscriptions_action_cancel)) },
-                        onClick = { menu = false; onCancelRequested() },
-                        leadingIcon = { Icon(Icons.Outlined.Cancel, contentDescription = null) },
-                    )
+                for (action in subscriptionActions(sub)) {
+                    when (action) {
+                        SubscriptionAction.UPDATE_PAYMENT -> MochiDropdownMenuItem(
+                            text = { Text(stringResource(R.string.market_subscriptions_action_update_payment)) },
+                            onClick = { menu = false; onUpdatePayment() },
+                            leadingIcon = { Icon(Icons.Outlined.CreditCard, contentDescription = null) },
+                        )
+                        SubscriptionAction.PAUSE -> MochiDropdownMenuItem(
+                            text = { Text(stringResource(R.string.market_subscriptions_action_pause)) },
+                            onClick = { menu = false; onPause() },
+                            leadingIcon = { Icon(Icons.Outlined.Pause, contentDescription = null) },
+                        )
+                        SubscriptionAction.RESUME -> MochiDropdownMenuItem(
+                            text = { Text(stringResource(R.string.market_subscriptions_action_resume)) },
+                            onClick = { menu = false; onResume() },
+                            leadingIcon = { Icon(Icons.Outlined.PlayArrow, contentDescription = null) },
+                        )
+                        SubscriptionAction.REACTIVATE -> MochiDropdownMenuItem(
+                            text = { Text(stringResource(R.string.market_subscriptions_action_reactivate)) },
+                            onClick = { menu = false; onReactivate() },
+                            leadingIcon = { Icon(Icons.Outlined.Refresh, contentDescription = null) },
+                        )
+                        SubscriptionAction.RESUBSCRIBE -> MochiDropdownMenuItem(
+                            text = { Text(stringResource(R.string.market_subscriptions_action_resubscribe)) },
+                            onClick = {
+                                menu = false
+                                onResubscribe()
+                            },
+                            leadingIcon = { Icon(Icons.Default.Repeat, contentDescription = null) },
+                        )
+                        SubscriptionAction.CANCEL -> MochiDropdownMenuItem(
+                            text = { Text(stringResource(R.string.market_subscriptions_action_cancel)) },
+                            onClick = { menu = false; onCancelRequested() },
+                            leadingIcon = { Icon(Icons.Outlined.Cancel, contentDescription = null) },
+                        )
+                    }
                 }
             }
         }
+    }
+}
+
+/** What a buyer can do to one of their subscriptions, from its row's menu. */
+internal enum class SubscriptionAction { UPDATE_PAYMENT, PAUSE, RESUME, REACTIVATE, RESUBSCRIBE, CANCEL }
+
+/**
+ * The actions [sub] offers, in menu order: each only where the Comptroller
+ * takes it. The billing portal, pause and resume refuse a subscription
+ * scheduled to end. A past-due one is cancelled at once whether or not it is
+ * scheduled to end, which stops Stripe retrying its unpaid renewal; and since
+ * that is the usual way one comes to be scheduled (its listing was removed),
+ * it is offered Cancel, never Reactivate. Reactivate needs the listing still
+ * for sale, where the row says (a Comptroller from before sends no status).
+ */
+internal fun subscriptionActions(sub: Subscription): List<SubscriptionAction> = buildList {
+    val pastDue = sub.status == SubscriptionStatus.PAST_DUE
+    val scheduled = sub.cancelled > 0L
+    if (pastDue && !scheduled) add(SubscriptionAction.UPDATE_PAYMENT)
+    if (sub.status == SubscriptionStatus.ACTIVE && !scheduled) add(SubscriptionAction.PAUSE)
+    if (sub.status == SubscriptionStatus.PAUSED && !scheduled) add(SubscriptionAction.RESUME)
+    when {
+        sub.status == SubscriptionStatus.CANCELLED -> add(SubscriptionAction.RESUBSCRIBE)
+        pastDue || !scheduled -> add(SubscriptionAction.CANCEL)
+        sub.listingStatus.isNullOrBlank() || sub.listingStatus == "active" -> add(SubscriptionAction.REACTIVATE)
     }
 }
 

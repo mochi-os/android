@@ -710,4 +710,12 @@
     <string name="system_status_bluesky_relay">Bluesky relej</string>
     <string name="domain_handles">Korisnička imena</string>
     <string name="domain_handles_open">Otvori za sve</string>
+    <string name="system_settings_file_large">Datoteka prevelika</string>
+    <string name="account_data_new">Novi izvoz</string>
+    <string name="sessions_tokens">Tokeni</string>
+    <string name="sessions_revoke_token_title">Opozvati ovaj token?</string>
+    <string name="sessions_revoke_token_message">Ništa što ga koristi više neće moći djelovati u vaše ime.</string>
+    <string name="domain_tls_off_title">Isključiti automatske certifikate?</string>
+    <string name="domain_tls_off_message">Za \"%1$s\" nije instaliran certifikat pa će se prestati posluživati putem HTTPS-a dok ga ne instalirate.</string>
+    <string name="domain_tls_off">Isključi</string>
 </resources>

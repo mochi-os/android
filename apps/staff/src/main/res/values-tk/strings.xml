@@ -467,6 +467,7 @@
     <string name="staff_audit_action_order_refund_failed">Yzyna gaýtarmak başa barmady</string>
     <string name="staff_audit_action_payment_refunded">Töleg yzyna gaýtaryldy</string>
     <string name="staff_audit_action_payment_refund_failed">Tölegi yzyna gaýtarmak başa barmady</string>
+    <string name="staff_audit_action_payment_refund_partial">Töleg bölekleýin yzyna gaýtaryldy</string>
     <string name="staff_audit_reason_payment_unavailable">Töleg elýeterli däl</string>
     <string name="staff_audit_reason_duplicate">Stripe hasaby başga hasaba baglanan</string>
     <string name="staff_audit_via_staff">Işgärler tarapyndan yzyna gaýtaryldy</string>
@@ -492,4 +493,14 @@
         <item quantity="one">%1$s yzyna gaýtaryldy; %2$s tölegi yzyna gaýtaryp bolmady</item>
         <item quantity="other">%1$s yzyna gaýtaryldy; %2$s tölegi yzyna gaýtaryp bolmady</item>
     </plurals>
+    <string name="staff_listing_created">Döredildi</string>
+    <string name="staff_listing_pricing">Bahalaşma</string>
+    <string name="staff_listing_pricing_auction">Auksion</string>
+    <string name="staff_listing_pricing_fixed">Bellenen baha</string>
+    <string name="staff_listing_pricing_pwyw">Islän zadyňy töle</string>
+    <string name="staff_listing_pricing_subscription">Abuna ýazgy</string>
+    <string name="staff_listing_type">Görnüş</string>
+    <string name="staff_listing_factor_ai_unavailable">AI bahalandyryşy elýeterli däl</string>
+    <string name="staff_listing_factor_no_factors">Goldaýan faktorlarsyz pes bal</string>
+    <string name="staff_listing_factor_parse_error">AI jogaby okalmaýar</string>
 </resources>

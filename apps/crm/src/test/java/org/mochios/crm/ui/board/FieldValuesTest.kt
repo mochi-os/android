@@ -35,6 +35,7 @@ import org.mochios.crm.model.CrmField
 import org.mochios.crm.model.CrmObject
 import org.mochios.crm.model.Person
 import org.mochios.crm.ui.crm.CrmViewModel
+import org.mochios.crm.ui.crm.peopleShown
 import org.mochios.crm.ui.tree.TreeView
 import org.mochios.crm.until
 import org.robolectric.RobolectricTestRunner
@@ -62,6 +63,9 @@ class FieldValuesTest {
 
     private val ada = "12C83B6Phg9Ap8bK58uqrzWKBYRXAo9pSzsHzSJnEsAnCnRpdob"
     private val tasks = """[{\"id\":\"a\",\"text\":\"Call\",\"done\":true},{\"id\":\"b\",\"text\":\"Mail\",\"done\":false}]"""
+
+    /** The names the objects' answer gives the people they name. */
+    private var named = "{}"
 
     private val format = Format(
         UserPreferences(
@@ -103,7 +107,7 @@ class FieldValuesTest {
             {"id": "a", "class": "company", "parent": "", "rank": "a0", "values": {"name": "Acme", "stage": "lead",
                 "owner": "$ada", "due": "1965-03-02", "amount": "1234.5", "active": "1", "closed": "0", "tasks": "$tasks"}},
             {"id": "b", "class": "company", "parent": "", "rank": "a1", "values": {"name": "Globex", "stage": "lead", "owner": "bob"}}
-            ], "watched": []}""")
+            ], "watched": [], "people": $named}""")
         val model = CrmViewModel(
             SavedStateHandle(mapOf("crmId" to "c1")),
             server.repository(),
@@ -174,6 +178,32 @@ class FieldValuesTest {
         }
         rule.waitForIdle()
         assertValues()
+    }
+
+    // A person picked from the directory since the roster was read
+    // showed by fingerprint, though the objects' answer names them. The
+    // board and the tree are handed the people as CrmScreen hands them.
+    @Test
+    fun `a person the roster lacks is named as the objects' answer names them`() {
+        named = """{"$ada": "Ada Lovelace", "bob": "Robert"}"""
+        val model = model("board")
+        rule.setContent {
+            CompositionLocalProvider(LocalFormat provides format) {
+                val state by model.uiState.collectAsState()
+                BoardView(
+                    objects = state.objects,
+                    view = model.getActiveView(),
+                    viewModel = model,
+                    crmDetails = state.crmDetails,
+                    people = peopleShown(state.people, state.named),
+                    onObjectClick = {},
+                )
+            }
+        }
+        rule.waitForIdle()
+        assertTrue("THE POINT: by the name the answer gives", shown("Ada Lovelace"))
+        assertFalse("not by fingerprint", shown(formatFingerprint(fingerprint(ada))))
+        assertTrue("the roster's own name first", shown("Bob"))
     }
 
     @Test

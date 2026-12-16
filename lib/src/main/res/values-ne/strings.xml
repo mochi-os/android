@@ -430,4 +430,11 @@
     <string name="auth_oauth_email_exists_unnamed">त्यो इमेल भएको खाता पहिले नै अवस्थित छ। पहिले साइन इन गर्नुहोस्, त्यसपछि आफ्नो प्रमाणीकरण सेटिङबाट तपाईंले प्रयोग गर्नुभएको खाता लिङ्क गर्नुहोस्।</string>
     <string name="auth_oauth_email_unverified_unnamed">त्यो खाताको इमेल प्रमाणित गरिएको छैन</string>
     <string name="auth_oauth_already_linked_unnamed">त्यो खाता पहिले नै अर्को प्रयोगकर्तासँग जोडिएको छ</string>
+    <string name="auth_unsent">कुनै कोड पठाइएन।</string>
+    <string name="auth_unsent_limit">कुनै कोड पठाइएन: धेरै कोडहरू मागिएका छन्। पछि फेरि प्रयास गर्नुहोस्।</string>
+    <string name="auth_unsent_delivery">कुनै कोड पठाइएन: इमेल पठाउन सकिएन। पछि फेरि प्रयास गर्नुहोस्।</string>
+    <string name="auth_unsent_disabled">कुनै कोड पठाइएन: यो सर्भरले इमेलबाट लगइन कोड पठाउँदैन।</string>
+    <string name="auth_unsent_signup">कुनै कोड पठाइएन: यो सर्भरले नयाँ खाता स्वीकार गर्दैन।</string>
+    <string name="auth_unsent_address">कुनै कोड पठाइएन: इमेल ठेगाना मान्य छैन।</string>
+    <string name="file_too_large">फाइल धेरै ठूलो</string>
 </resources>

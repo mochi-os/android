@@ -107,6 +107,12 @@ data class CrmUiState(
     val sortDirByView: Map<String, String> = emptyMap(),
     /** CRM members, for resolving user-field display names in list/board views. */
     val people: List<org.mochios.crm.model.Person> = emptyList(),
+    /**
+     * The names of the people the items' user fields name, by entity id, as
+     * the items' own answer gives them: one picked from the directory since
+     * [people] was read is named by it.
+     */
+    val named: Map<String, String> = emptyMap(),
     /** True while an export is being fetched, before the save dialog opens. */
     val isExporting: Boolean = false,
     /** An export waiting for the user to say where it goes. */
@@ -117,6 +123,20 @@ data class CrmUiState(
     /** Attachments the export could not fetch, which the saved file lacks. */
     val exportMissing: Int = 0,
 )
+
+/**
+ * Whom a user field's value shows as, on a card, a row or in a CSV: the
+ * roster [people], a blank name filled from [named], and after them everyone
+ * else [named] names, as the web's entityPeopleNames does.
+ */
+internal fun peopleShown(people: List<Person>, named: Map<String, String>): List<Person> {
+    if (named.isEmpty()) return people
+    val roster = people.map { person ->
+        if (person.name.isBlank()) named[person.id]?.let { name -> person.copy(name = name) } ?: person else person
+    }
+    val held = people.mapTo(HashSet()) { person -> person.id }
+    return roster + named.filterKeys { id -> id !in held }.map { (id, name) -> Person(id = id, name = name) }
+}
 
 @HiltViewModel
 class CrmViewModel @Inject constructor(
@@ -224,6 +244,7 @@ class CrmViewModel @Inject constructor(
                 _uiState.value = _uiState.value.copy(
                     crmDetails = cachedDetails,
                     objects = land(cachedObjects),
+                    named = repository.getNamed(crmId),
                     activeViewId = activeViewId,
                     isLoading = false
                 )
@@ -243,6 +264,7 @@ class CrmViewModel @Inject constructor(
                     crmDetails = details,
                     objects = land(objects, begun),
                     watched = watched,
+                    named = repository.getNamed(crmId),
                     people = people ?: _uiState.value.people,
                     activeViewId = activeViewId,
                     isLoading = false
@@ -355,6 +377,7 @@ class CrmViewModel @Inject constructor(
                 crmDetails = details,
                 objects = land(objects, begun),
                 watched = watched,
+                named = repository.getNamed(crmId),
                 people = people ?: _uiState.value.people
             )
         } catch (e: CancellationException) {
@@ -374,6 +397,7 @@ class CrmViewModel @Inject constructor(
                     crmDetails = details,
                     objects = land(objects, begun),
                     watched = watched,
+                    named = repository.getNamed(crmId),
                     people = people ?: _uiState.value.people,
                     isRefreshing = false,
                     error = null
@@ -729,7 +753,8 @@ class CrmViewModel @Inject constructor(
         val move = Move(objectId, field, value, after, before, rowField, rowValue, parent, clear, scope)
         pending += move
         _uiState.value = _uiState.value.copy(objects = drawn())
-        repository.queue(crmId) {
+        // Not sent once another account has signed in: let go of it unsaid.
+        repository.queue(crmId, dropped = { fail(move) }) {
             try {
                 // Read at its turn: a failed move before it may have taken
                 // one of its neighbours away.
@@ -1108,7 +1133,11 @@ class CrmViewModel @Inject constructor(
                 val begun = ++fetches
                 val objects = repository.getObjects(crmId)
                 val watched = repository.getWatched(crmId)
-                _uiState.value = _uiState.value.copy(objects = land(objects, begun), watched = watched)
+                _uiState.value = _uiState.value.copy(
+                    objects = land(objects, begun),
+                    watched = watched,
+                    named = repository.getNamed(crmId),
+                )
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Exception) { }
@@ -1653,7 +1682,9 @@ class CrmViewModel @Inject constructor(
     fun exportCsv(headings: List<String>) {
         val csv = buildCsv(headings)
         val name = _uiState.value.crmDetails?.crm?.name
+        // A CSV holds no attachments, so it lacks none.
         _uiState.value = _uiState.value.copy(
+            exportMissing = 0,
             pendingExport = PendingExport(
                 suggestedName = repository.exportDisplayName(name, "csv"),
                 mimeType = MIME_CSV,
@@ -1717,7 +1748,7 @@ class CrmViewModel @Inject constructor(
         return when (field.fieldtype) {
             "enumerated" -> getOptionsForObject(obj.objectClass, field.id)
                 .find { option -> option.id == value }?.name ?: value
-            "user" -> _uiState.value.people
+            "user" -> peopleShown(_uiState.value.people, _uiState.value.named)
                 .find { person -> person.id == value }?.name?.takeIf { name -> name.isNotBlank() } ?: value
             else -> value
         }
@@ -1755,9 +1786,12 @@ class CrmViewModel @Inject constructor(
         }
     }
 
-    /** Drops the pending export when the user backs out of the save dialog. */
+    /**
+     * Drops the pending export when the user backs out of the save dialog,
+     * and with it the attachments it would have lacked.
+     */
     fun cancelExport() {
-        _uiState.value = _uiState.value.copy(pendingExport = null)
+        _uiState.value = _uiState.value.copy(pendingExport = null, exportMissing = 0)
     }
 
     fun clearExportResult() {

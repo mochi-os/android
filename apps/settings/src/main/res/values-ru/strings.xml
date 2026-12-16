@@ -723,4 +723,12 @@
     <string name="system_status_bluesky_relay">Реле Bluesky</string>
     <string name="domain_handles">Псевдонимы</string>
     <string name="domain_handles_open">Открыть для всех</string>
+    <string name="system_settings_file_large">Файл слишком большой</string>
+    <string name="account_data_new">Новый экспорт</string>
+    <string name="sessions_tokens">Токены</string>
+    <string name="sessions_revoke_token_title">Отозвать этот токен?</string>
+    <string name="sessions_revoke_token_message">Ничто, что его использует, больше не сможет действовать от вашего имени.</string>
+    <string name="domain_tls_off_title">Выключить автоматические сертификаты?</string>
+    <string name="domain_tls_off_message">Для \"%1$s\" не установлен сертификат, поэтому обслуживание по HTTPS прекратится, пока вы его не установите.</string>
+    <string name="domain_tls_off">Выключить</string>
 </resources>

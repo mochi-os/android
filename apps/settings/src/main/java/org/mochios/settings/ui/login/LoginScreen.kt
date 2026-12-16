@@ -104,6 +104,7 @@ fun LoginScreen(
 ) {
     val state by viewModel.uiState.collectAsState()
     val totpSetup by viewModel.newTotpSetup.collectAsState()
+    val totpCheck by viewModel.totpCheck.collectAsState()
     val recoveryCodes by viewModel.newRecoveryCodes.collectAsState()
     val launchUrl by viewModel.oauthLaunchUrl.collectAsState()
     val context = LocalContext.current
@@ -221,7 +222,9 @@ fun LoginScreen(
         TotpSetupDialog(
             secret = setup.secret,
             url = setup.url,
+            check = totpCheck,
             onCancel = viewModel::cancelTotpSetup,
+            onEdit = viewModel::editTotpCode,
             onVerify = { code -> viewModel.verifyTotp(code) },
         )
     }
@@ -487,11 +490,16 @@ internal fun TotpSetupDialog(
     url: String,
     onCancel: () -> Unit,
     onVerify: (String) -> Unit,
+    check: TotpCheck = TotpCheck(),
+    onEdit: () -> Unit = {},
 ) {
     var code by remember { mutableStateOf("") }
+    // A wrong code is the code field's to say; any other failure goes under the form.
+    val wrong = check.failure?.takeIf { check.code }
     MochiAlertDialog(
         onDismissRequest = onCancel,
         title = stringResource(R.string.account_totp_setup_title),
+        error = check.failure?.takeIf { !check.code },
         content = {
             SecureWindow()
             Column {
@@ -535,8 +543,14 @@ internal fun TotpSetupDialog(
                 Spacer(Modifier.height(8.dp))
                 MochiTextField(
                     value = code,
-                    onValueChange = { code = codeDigits(it, 6) },
+                    onValueChange = {
+                        val digits = codeDigits(it, 6)
+                        if (digits != code) onEdit()
+                        code = digits
+                    },
                     label = { Text(stringResource(R.string.account_totp_code)) },
+                    isError = wrong != null,
+                    supportingText = wrong?.let { { Text(it) } },
                     singleLine = true,
                 )
             }
@@ -544,6 +558,7 @@ internal fun TotpSetupDialog(
         confirmText = stringResource(R.string.account_totp_verify),
         onConfirm = { onVerify(code) },
         confirmEnabled = code.length == 6,
+        confirmLoading = check.verifying,
         dismissText = stringResource(R.string.account_cancel),
     )
 }

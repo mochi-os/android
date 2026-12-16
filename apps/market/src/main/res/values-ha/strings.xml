@@ -742,4 +742,8 @@
     <string name="market_checkout_unpaid">Ba a kammala biyan kuɗi ba</string>
     <string name="market_checkout_check_failed">An gaza duba biyan kuɗin</string>
     <string name="market_checkout_payment_processing">Ana sarrafa biyan kuɗi</string>
+    <string name="market_region_field_no_results">Ba a sami sakamako ba</string>
+    <string name="market_checkout_shipping_none">Ba a aika wannan tallace zuwa wannan ƙasa: %1$s</string>
+    <string name="market_listing_detail_closing">Gwanjon yana rufewa…</string>
+    <string name="market_listing_detail_sale_lapsed">Ba ka biya a kan lokaci ba, don haka wannan cinikin ya lalace.</string>
 </resources>

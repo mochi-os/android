@@ -54,10 +54,25 @@ data class Post(
     val remote: String = "",
     /** The options the reader voted for in the post's poll. */
     val voted: List<Int> = emptyList(),
+    /**
+     * For the feed's owner, the post's copies on other networks while they
+     * are made, or what they went without; null once all are made.
+     */
+    val publishing: Publishing? = null,
 ) {
     /** A post from another network, whose author a boost names. */
     val elsewhere: Boolean get() = remote.isNotEmpty() && author.isNotEmpty()
 }
+
+/**
+ * A post's copies on other networks, made after it: [state] is "pending"
+ * while they are made and "failed" when some could not be, [unsent] then
+ * saying what each went without, a line each in the owner's language.
+ */
+data class Publishing(
+    val state: String = "",
+    val unsent: List<String> = emptyList(),
+)
 
 data class PostData(
     val checkin: PlaceData? = null,

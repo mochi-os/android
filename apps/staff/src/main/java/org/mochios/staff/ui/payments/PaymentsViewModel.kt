@@ -11,6 +11,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -18,13 +19,19 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
 import org.mochios.android.api.MochiError
 import org.mochios.android.api.toMochiError
+import org.mochios.android.auth.SessionManager
 import org.mochios.android.ui.components.LoadState
 import org.mochios.android.util.Paging
+import org.mochios.android.util.REFRESH_DEBOUNCE
 import org.mochios.android.util.append
+import org.mochios.android.websocket.MochiWebSocket
 import org.mochios.staff.R
 import org.mochios.staff.model.OrphanedPayment
 import org.mochios.staff.model.PaymentRefund
 import org.mochios.staff.repository.StaffRepository
+import org.mochios.staff.ws.STAFF_EVENTS
+import org.mochios.staff.ws.StaffEvent
+import org.mochios.staff.ws.staffEvent
 import javax.inject.Inject
 
 data class PaymentsUiState(
@@ -58,6 +65,8 @@ sealed interface PaymentsEvent {
 @HiltViewModel
 class PaymentsViewModel @Inject constructor(
     private val repo: StaffRepository,
+    private val webSocket: MochiWebSocket,
+    sessionManager: SessionManager,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(PaymentsUiState())
@@ -69,8 +78,41 @@ class PaymentsViewModel @Inject constructor(
     private var loadJob: Job? = null
     private var moreJob: Job? = null
 
+    /** The pending [loadLatest]; replaced by each newer staff event. */
+    private var eventJob: Job? = null
+
+    /** The staff-events subscription, held while this view model lives. */
+    private val subscription: String
+
     init {
         load()
+        // A Stripe alert is how a payment that reached no order is told of,
+        // so the list reads again on one, and on the socket opening again
+        // after missing what was sent meanwhile. Mirrors web's
+        // `useStaffEvents()` for `/_authenticated/payments`.
+        subscription = webSocket.subscribe(sessionManager.getServerUrlBlocking(), STAFF_EVENTS, app = "staff") { frame ->
+            when (staffEvent(frame)) {
+                StaffEvent.Stripe, is StaffEvent.Unknown -> loadLatest()
+                else -> Unit
+            }
+        }
+    }
+
+    override fun onCleared() {
+        super.onCleared()
+        webSocket.unsubscribe(subscription)
+    }
+
+    /**
+     * [load] after [REFRESH_DEBOUNCE] for a staff event, replacing the one
+     * pending, so a burst of events makes one request.
+     */
+    private fun loadLatest() {
+        eventJob?.cancel()
+        eventJob = viewModelScope.launch {
+            delay(REFRESH_DEBOUNCE)
+            load()
+        }
     }
 
     /** Reads the first page again, as the error state's retry does. */

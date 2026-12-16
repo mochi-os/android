@@ -30,16 +30,34 @@ import org.mochios.settings.api.ModerationApi
 import org.mochios.settings.api.SystemBlocks
 import javax.inject.Inject
 
-/** One block: what it names, as the server keeps it, whether a person, and since when. */
-data class BlockRow(val key: String, val person: Boolean, val created: Long) {
-    /** An XMPP address is shown without its scheme. */
-    val label: String get() = key.removePrefix("xmpp:")
-}
+/**
+ * One block: what it names, as the server keeps it, whether a person, since
+ * when, and how it is shown: a person by their name with their address
+ * beneath, by their address alone, or by their id only where their network
+ * gave neither, an XMPP address without its scheme.
+ */
+data class BlockRow(
+    val key: String,
+    val person: Boolean,
+    val created: Long,
+    val label: String = key.removePrefix("xmpp:"),
+    val address: String = "",
+)
 
-/** Servers and people together, by what they name. */
+/** Servers and people together, by how they are shown. */
 internal fun blockRows(blocks: SystemBlocks): List<BlockRow> =
-    (blocks.domains.map { BlockRow(it.domain, false, it.created) } + blocks.people.map { BlockRow(it.actor, true, it.created) })
-        .sortedWith(compareBy(NaturalCompare) { it.key })
+    (
+        blocks.domains.map { BlockRow(it.domain, false, it.created) } +
+            blocks.people.map {
+                BlockRow(
+                    key = it.actor,
+                    person = true,
+                    created = it.created,
+                    label = it.name.ifEmpty { it.address.ifEmpty { it.actor.removePrefix("xmpp:") } },
+                    address = if (it.name.isNotEmpty()) it.address else "",
+                )
+            }
+        ).sortedWith(compareBy(NaturalCompare) { it.label })
 
 data class SystemBlocksUiState(
     val isLoading: Boolean = true,

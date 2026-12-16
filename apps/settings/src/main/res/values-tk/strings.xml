@@ -697,4 +697,12 @@
     <string name="system_status_bluesky_relay">Bluesky geçirijisi</string>
     <string name="domain_handles">Lakamlar</string>
     <string name="domain_handles_open">Hemmeler üçin aç</string>
+    <string name="system_settings_file_large">Faýl gaty uly</string>
+    <string name="account_data_new">Täze eksport</string>
+    <string name="sessions_tokens">Tokenler</string>
+    <string name="sessions_revoke_token_title">Bu tokeni yzyna almalymy?</string>
+    <string name="sessions_revoke_token_message">Ony ulanýan hiç zat indi siziň adyňyzdan hereket edip bilmez.</string>
+    <string name="domain_tls_off_title">Awtomatik şahadatnamalar öçürülsünmi?</string>
+    <string name="domain_tls_off_message">\"%1$s\" üçin şahadatnama gurnalmady, şonuň üçin siz birini gurnaýançaňyz HTTPS arkaly hyzmat bes ediler.</string>
+    <string name="domain_tls_off">Öçür</string>
 </resources>

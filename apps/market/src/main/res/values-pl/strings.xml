@@ -756,4 +756,8 @@
     <string name="market_checkout_unpaid">Płatność nie została ukończona</string>
     <string name="market_checkout_check_failed">Nie udało się sprawdzić płatności</string>
     <string name="market_checkout_payment_processing">Płatność w toku</string>
+    <string name="market_region_field_no_results">Nie znaleziono wyników</string>
+    <string name="market_checkout_shipping_none">Ta oferta nie jest wysyłana do tego kraju: %1$s</string>
+    <string name="market_listing_detail_closing">Aukcja się zamyka…</string>
+    <string name="market_listing_detail_sale_lapsed">Nie zapłacono na czas, więc ta sprzedaż wygasła.</string>
 </resources>

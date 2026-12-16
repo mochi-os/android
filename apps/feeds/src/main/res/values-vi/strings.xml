@@ -367,4 +367,7 @@
     <plurals name="feeds_import_sources_more">
         <item quantity="other">Đã thêm %s nguồn; phần còn lại sẽ được thêm sau</item>
     </plurals>
+    <string name="feeds_post_publishing">Đang gửi đến các tài khoản khác của bạn</string>
+    <string name="feeds_post_publish_failed">Không phải mọi bản sao bài viết của bạn đều đã được gửi</string>
+    <string name="feeds_comment_not_sent">Chưa gửi</string>
 </resources>

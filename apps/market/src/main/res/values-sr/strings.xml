@@ -749,4 +749,8 @@
     <string name="market_checkout_unpaid">Плаћање није завршено</string>
     <string name="market_checkout_check_failed">Провера плаћања није успела</string>
     <string name="market_checkout_payment_processing">Плаћање се обрађује</string>
+    <string name="market_region_field_no_results">Није пронађен ниједан резултат</string>
+    <string name="market_checkout_shipping_none">Овај оглас се не шаље у ову земљу: %1$s</string>
+    <string name="market_listing_detail_closing">Аукција се затвара…</string>
+    <string name="market_listing_detail_sale_lapsed">Нисте платили на време, па је ова продаја истекла.</string>
 </resources>

@@ -45,6 +45,7 @@ class ProviderCalendarsStore(
             SyncCursor(
                 version = state.optLong(VERSION),
                 calendars = (0 until calendars.length()).mapNotNull { calendars.optString(it) }.toSet(),
+                mapping = state.optInt(MAPPING),
             )
         } catch (_: org.json.JSONException) {
             SyncCursor()
@@ -55,6 +56,7 @@ class ProviderCalendarsStore(
         val state = JSONObject()
             .put(VERSION, value.version)
             .put(CALENDARS, JSONArray(value.calendars.toList()))
+            .put(MAPPING, value.mapping)
         SyncStateContract.Helpers.set(
             provider,
             CalendarContract.SyncState.CONTENT_URI.adapter(account),
@@ -339,6 +341,7 @@ class ProviderCalendarsStore(
     private companion object {
         const val VERSION = "version"
         const val CALENDARS = "calendars"
+        const val MAPPING = "mapping"
 
         /** The colour the calendars app gives a calendar with none. */
         const val DEFAULT = "#60a5fa"

@@ -467,6 +467,7 @@
     <string name="staff_audit_action_order_refund_failed">ರಿಫಂಡ್ ವಿಫಲವಾಗಿದೆ</string>
     <string name="staff_audit_action_payment_refunded">ಪಾವತಿಯನ್ನು ರಿಫಂಡ್ ಮಾಡಲಾಗಿದೆ</string>
     <string name="staff_audit_action_payment_refund_failed">ಪಾವತಿಯ ರಿಫಂಡ್ ವಿಫಲವಾಗಿದೆ</string>
+    <string name="staff_audit_action_payment_refund_partial">ಪಾವತಿಯನ್ನು ಭಾಗಶಃ ರಿಫಂಡ್ ಮಾಡಲಾಗಿದೆ</string>
     <string name="staff_audit_reason_payment_unavailable">ಪಾವತಿ ಲಭ್ಯವಿಲ್ಲ</string>
     <string name="staff_audit_reason_duplicate">Stripe ಖಾತೆಯನ್ನು ಇನ್ನೊಂದು ಖಾತೆಗೆ ಲಿಂಕ್ ಮಾಡಲಾಗಿದೆ</string>
     <string name="staff_audit_via_staff">ಸಿಬ್ಬಂದಿ ರಿಫಂಡ್ ಮಾಡಿದ್ದಾರೆ</string>
@@ -492,4 +493,14 @@
         <item quantity="one">%1$s ಮರುಪಾವತಿಸಲಾಗಿದೆ; %2$s ಶುಲ್ಕವನ್ನು ಮರುಪಾವತಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ</item>
         <item quantity="other">%1$s ಮರುಪಾವತಿಸಲಾಗಿದೆ; %2$s ಶುಲ್ಕಗಳನ್ನು ಮರುಪಾವತಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ</item>
     </plurals>
+    <string name="staff_listing_created">ರಚಿಸಲಾಗಿದೆ</string>
+    <string name="staff_listing_pricing">ಪ್ರೈಸಿಂಗ್</string>
+    <string name="staff_listing_pricing_auction">ಹರಾಜು</string>
+    <string name="staff_listing_pricing_fixed">ನಿಗದಿತ ಬೆಲೆ</string>
+    <string name="staff_listing_pricing_pwyw">ನೀವು ಬಯಸಿದಷ್ಟು ಪಾವತಿಸಿ</string>
+    <string name="staff_listing_pricing_subscription">ಚಂದಾ</string>
+    <string name="staff_listing_type">ಪ್ರಕಾರ</string>
+    <string name="staff_listing_factor_ai_unavailable">AI ಸ್ಕೋರಿಂಗ್ ಲಭ್ಯವಿಲ್ಲ</string>
+    <string name="staff_listing_factor_no_factors">ಬೆಂಬಲಿಸುವ ಅಂಶಗಳಿಲ್ಲದ ಕಡಿಮೆ ಸ್ಕೋರ್</string>
+    <string name="staff_listing_factor_parse_error">AI ಪ್ರತಿಕ್ರಿಯೆ ಓದಲಾಗುತ್ತಿಲ್ಲ</string>
 </resources>

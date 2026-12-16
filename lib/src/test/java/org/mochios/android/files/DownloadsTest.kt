@@ -203,6 +203,23 @@ class DownloadsTest {
         assertArrayEquals(served, written("short.zip").readBytes())
     }
 
+    // A transfer ends with its process, which can end at any point and leave
+    // the staged copy: in the cache's root, nothing swept it, and the
+    // account's export stayed after its sign-out.
+    @Test
+    fun `what an earlier process staged is gone at the first save`() {
+        val left = File(File(context.cacheDir, Staging.DOWNLOADS), "download1.tmp").apply {
+            parentFile!!.mkdirs()
+            writeText("an earlier export")
+        }
+        val served = bytes(1_000)
+        server.enqueue(MockResponse().setBody(Buffer().write(served)))
+        finish(downloads.save(document("next.zip"), "next.zip") { api.file("next.zip").unwrapRaw() })
+        assertArrayEquals(served, written("next.zip").readBytes())
+        assertFalse("THE POINT", left.exists())
+        assertEquals("nor anything of this save", emptyList<String>(), File(context.cacheDir, Staging.DOWNLOADS).list().orEmpty().toList())
+    }
+
     @Test
     fun `the transfer outlives the screen that started it`() {
         val served = bytes(200_000)

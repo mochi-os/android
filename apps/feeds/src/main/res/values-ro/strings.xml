@@ -410,4 +410,7 @@
         <item quantity="few">Au fost adăugate %s surse până acum; restul urmează</item>
         <item quantity="other">Au fost adăugate %s de surse până acum; restul urmează</item>
     </plurals>
+    <string name="feeds_post_publishing">Se trimite către celelalte conturi ale tale</string>
+    <string name="feeds_post_publish_failed">Nu toate copiile postării tale au fost trimise</string>
+    <string name="feeds_comment_not_sent">Netrimis</string>
 </resources>

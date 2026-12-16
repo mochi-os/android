@@ -737,4 +737,8 @@
     <string name="market_checkout_unpaid">Ìsanwó kò parí</string>
     <string name="market_checkout_check_failed">Kò lè ṣàyẹ̀wò ìsanwó náà</string>
     <string name="market_checkout_payment_processing">A ń ṣiṣẹ́ lórí ìsanwó</string>
+    <string name="market_region_field_no_results">Kò sí àbájáde</string>
+    <string name="market_checkout_shipping_none">A kò fi àkójọ yìí ránṣẹ́ sí orílẹ̀-èdè yìí: %1$s</string>
+    <string name="market_listing_detail_closing">Ìtajà-ìdíje ń tilẹ̀kùn…</string>
+    <string name="market_listing_detail_sale_lapsed">O kò sanwó ní àkókò, nítorí náà títà yìí ti parí.</string>
 </resources>

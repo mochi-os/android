@@ -20,10 +20,13 @@ import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
+import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.mochios.android.api.MochiError
 import org.mochios.android.auth.SessionManager
+import org.mochios.android.i18n.AppContext
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
@@ -34,7 +37,13 @@ import org.robolectric.annotation.GraphicsMode
 private class Tokens(var devices: List<Device> = emptyList()) : DeviceTokens {
     val deleted = mutableListOf<String>()
 
-    override suspend fun list() = DeviceListing(devices, "someone@example.test")
+    /** Whether reading the list fails, as a dropped connection would. */
+    var failing = false
+
+    override suspend fun list(): DeviceListing {
+        if (failing) throw MochiError.ServerError(503, "Devices are unavailable")
+        return DeviceListing(devices, "someone@example.test")
+    }
 
     override suspend fun create(name: String): DeviceCreated {
         devices = devices + Device(hash = "h-$name", name = name, created = 1_700_000_000)
@@ -69,6 +78,11 @@ class ConnectedDevicesTest {
 
     /** The origin the session points at, which the address is built on. */
     private val origin: String = runBlocking { session.serverUrl.first().trimEnd('/') }
+
+    @Before
+    fun begin() {
+        AppContext.set(context)
+    }
 
     @After
     fun end() = scope.cancel()
@@ -147,6 +161,31 @@ class ConnectedDevicesTest {
         assertEquals(1, within(" · Never used"))
         assertEquals(1, within(" · Last used "))
         assertEquals(0, within("never"))
+    }
+
+    /**
+     * The list read again once a device is added fails: the rows from before
+     * lack the new device, so the failure is said beside them, with a retry.
+     */
+    @Test
+    fun `a reload that fails with devices listed says so and can be tried again`() {
+        val tokens = Tokens(listOf(Device(hash = "a", name = "Laptop", created = 1_700_000_000)))
+        val devices = show(tokens)
+        tokens.failing = true
+        rule.runOnIdle {
+            devices.setName("iPad")
+            devices.create()
+        }
+        until { devices.state.value.token != null && devices.state.value.error != null && !devices.state.value.isLoading }
+        assertEquals("THE POINT: the failure is said", 1, count("Devices are unavailable"))
+        assertEquals("the rows from before stay", 1, count("Laptop"))
+        assertEquals(0, count("iPad"))
+
+        tokens.failing = false
+        rule.onNodeWithText("Retry").performClick()
+        until { devices.state.value.error == null && !devices.state.value.isLoading }
+        assertEquals(1, count("iPad"))
+        assertEquals(0, count("Devices are unavailable"))
     }
 
     @Test

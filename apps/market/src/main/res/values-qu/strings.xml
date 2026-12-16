@@ -737,4 +737,8 @@
     <string name="market_checkout_unpaid">Pago mana tukusqachu</string>
     <string name="market_checkout_check_failed">Mana pagota qhawayta atinchu</string>
     <string name="market_checkout_payment_processing">Pago procesakuchkan</string>
+    <string name="market_region_field_no_results">Manam ima tarikunchu</string>
+    <string name="market_checkout_shipping_none">Kay listadoqa manam kay llaqtaman apachisqachu: %1$s</string>
+    <string name="market_listing_detail_closing">Subasta wichq\'akuchkanmi…</string>
+    <string name="market_listing_detail_sale_lapsed">Manam pachanpi pagarqankichu, chaymi kay rantikuy tukukun.</string>
 </resources>

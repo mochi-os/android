@@ -389,4 +389,7 @@
         <item quantity="one">Finora aggiunta %s sorgente; le altre seguiranno</item>
         <item quantity="other">Finora aggiunte %s sorgenti; le altre seguiranno</item>
     </plurals>
+    <string name="feeds_post_publishing">Invio agli altri tuoi account</string>
+    <string name="feeds_post_publish_failed">Non tutte le copie del tuo post sono state inviate</string>
+    <string name="feeds_comment_not_sent">Non inviato</string>
 </resources>

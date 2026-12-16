@@ -430,4 +430,11 @@
     <string name="auth_oauth_email_exists_unnamed">Chay email-niyuq cuenta ñam kanña. Ñawpaqta yaykuy, chaymanta llamk\'achisqayki cuentata autenticación wakichiykunaykipi t\'inkiy.</string>
     <string name="auth_oauth_email_unverified_unnamed">Chay cuentapa emailninqa mana takyachisqachu</string>
     <string name="auth_oauth_already_linked_unnamed">Chay cuentaqa huk apaykachaqman t\'inkisqaña</string>
+    <string name="auth_unsent">Manam ima códigopas kachasqachu.</string>
+    <string name="auth_unsent_limit">Manam ima códigopas kachasqachu: ancha achka códigokunatam mañakurqanku. Qhipaman kaqmanta llamiy.</string>
+    <string name="auth_unsent_delivery">Manam ima códigopas kachasqachu: emailta mana kachayta atikurqanchu. Qhipaman kaqmanta llamiy.</string>
+    <string name="auth_unsent_disabled">Manam ima códigopas kachasqachu: kay servidorqa manam yaykunapaq códigokunata emailwan kachanchu.</string>
+    <string name="auth_unsent_signup">Manam ima códigopas kachasqachu: kay servidorqa manam musuq cuentakunata chaskinchu.</string>
+    <string name="auth_unsent_address">Manam ima códigopas kachasqachu: email direcciónqa manam allinchu.</string>
+    <string name="file_too_large">Archivo nishu hatun</string>
 </resources>

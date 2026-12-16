@@ -434,4 +434,7 @@
         <item quantity="many">Пакуль дададзена %s крыніц; астатняе будзе пазней</item>
         <item quantity="other">Пакуль дададзена %s крыніцы; астатняе будзе пазней</item>
     </plurals>
+    <string name="feeds_post_publishing">Адпраўка на вашы іншыя ўліковыя запісы</string>
+    <string name="feeds_post_publish_failed">Не ўсе копіі вашай публікацыі былі адпраўлены</string>
+    <string name="feeds_comment_not_sent">Не адпраўлена</string>
 </resources>

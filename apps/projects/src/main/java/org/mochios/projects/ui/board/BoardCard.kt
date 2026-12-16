@@ -66,6 +66,7 @@ import org.mochios.projects.model.ProjectField
 import org.mochios.projects.model.ProjectObject
 import org.mochios.projects.ui.project.ProjectViewModel
 import org.mochios.projects.ui.project.drawnBeside
+import org.mochios.projects.ui.project.peopleShown
 import org.mochios.projects.util.objectTitle
 import org.mochios.android.R as MochiR
 import org.mochios.android.i18n.LocalFormat
@@ -117,7 +118,7 @@ fun BoardCard(
 
     val uiState by viewModel.uiState.collectAsState()
     val projectDetails = uiState.projectDetails
-    val people = uiState.people
+    val people = remember(uiState.people, uiState.named) { peopleShown(uiState.people, uiState.named) }
     val prefix = projectDetails?.project?.prefix ?: ""
     val cls = projectDetails?.classes?.find { it.id == obj.objectClass }
     val titleFieldId = cls?.title?.takeIf { it.isNotBlank() }

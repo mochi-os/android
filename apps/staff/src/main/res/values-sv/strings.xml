@@ -467,6 +467,7 @@
     <string name="staff_audit_action_order_refund_failed">Återbetalningen misslyckades</string>
     <string name="staff_audit_action_payment_refunded">Betalning återbetald</string>
     <string name="staff_audit_action_payment_refund_failed">Återbetalningen av betalningen misslyckades</string>
+    <string name="staff_audit_action_payment_refund_partial">Betalning delvis återbetald</string>
     <string name="staff_audit_reason_payment_unavailable">Betalning inte tillgänglig</string>
     <string name="staff_audit_reason_duplicate">Stripe-kontot är kopplat till ett annat konto</string>
     <string name="staff_audit_via_staff">Återbetald av personalen</string>
@@ -492,4 +493,14 @@
         <item quantity="one">Återbetalade %1$s; %2$s debitering kunde inte återbetalas</item>
         <item quantity="other">Återbetalade %1$s; %2$s debiteringar kunde inte återbetalas</item>
     </plurals>
+    <string name="staff_listing_created">Skapad</string>
+    <string name="staff_listing_pricing">Prissättning</string>
+    <string name="staff_listing_pricing_auction">Auktion</string>
+    <string name="staff_listing_pricing_fixed">Fast pris</string>
+    <string name="staff_listing_pricing_pwyw">Betala vad du vill</string>
+    <string name="staff_listing_pricing_subscription">Prenumeration</string>
+    <string name="staff_listing_type">Typ</string>
+    <string name="staff_listing_factor_ai_unavailable">AI-bedömning otillgänglig</string>
+    <string name="staff_listing_factor_no_factors">Låg poäng utan stödjande faktorer</string>
+    <string name="staff_listing_factor_parse_error">AI-svaret kan inte läsas</string>
 </resources>

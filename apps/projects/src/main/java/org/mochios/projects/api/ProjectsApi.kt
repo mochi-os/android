@@ -65,9 +65,15 @@ data class ProjectInfoResponse(
     val hierarchy: Map<String, List<String>> = emptyMap()
 )
 data class TemplateListResponse(val templates: List<Template> = emptyList())
+/**
+ * `-/objects`: the items, those the user watches, and [people], the name of
+ * every person the items' user fields name, by entity id, so one picked from
+ * the directory since the roster was read is named rather than shown by id.
+ */
 data class ObjectListResponse(
     val objects: List<ProjectObject> = emptyList(),
-    val watched: List<String> = emptyList()
+    val watched: List<String> = emptyList(),
+    val people: Map<String, String> = emptyMap(),
 )
 // `-/objects/:object` sends the values beside the object, not inside it.
 data class ObjectResponse(
@@ -208,10 +214,18 @@ data class MoveResponse(val success: Boolean = false, val ranks: List<MovedRank>
 // One key a move wrote; [updated] is the moved object's new time, on its row only.
 data class MovedRank(val id: String = "", val rank: String = "", val updated: Long? = null)
 
-// `-/repositories/{repository}/merge`: [recorded] when the server also marked
-// the merge request it was given merged; absent from a server that does not
-// take one, or when recording it failed after the merge.
-data class MergeResponse(val success: Boolean = false, val recorded: Boolean? = null)
+/**
+ * `-/repositories/{repository}/merge`: [success] false with the [conflicts]
+ * the merge met where the branches moved since they were checked; [recorded]
+ * whether the merge request it names is now merged, false where it is not
+ * (the owner not answering yet) and absent where none was named or from a
+ * server that takes none.
+ */
+data class MergeResponse(
+    val success: Boolean = false,
+    val recorded: Boolean? = null,
+    val conflicts: List<String> = emptyList(),
+)
 data class UserSearchResponse(val results: List<Person> = emptyList())
 data class GroupListResponse(val groups: List<Group> = emptyList())
 data class PreferenceResponse(@SerializedName("style") val preference: String = "unified")

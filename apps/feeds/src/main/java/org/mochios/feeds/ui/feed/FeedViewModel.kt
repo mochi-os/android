@@ -658,14 +658,32 @@ class FeedViewModel @Inject constructor(
                 // The reader asked for the list as it now is, from the top.
                 reached = null
                 _loadMoreError.value = null
+                // The list as read: no earlier failure describes it any more.
+                _error.value = null
                 // The fresh list incorporates any queued posts — a count left
                 // up would just promise posts the user now has.
                 newPosts.clear()
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
-                _error.value = e.toMochiError()
+                failed(e.toMochiError())
             } finally {
                 _isRefreshing.value = false
             }
+        }
+    }
+
+    /**
+     * A refresh that failed: over posts already shown it is said as an action's
+     * failure and the list stays; with none, the screen shows it in their
+     * place. `error` is kept for the list's present state alone, so a failure
+     * over a list shown does not wait there to replace the list once it empties.
+     */
+    private suspend fun failed(error: MochiError) {
+        if (_posts.value.isEmpty()) {
+            _error.value = error
+        } else {
+            _actionEvents.emit(FeedActionEvent.Failure(error))
         }
     }
 
@@ -1277,6 +1295,7 @@ class FeedViewModel @Inject constructor(
             val result = fetchPosts(forceRefresh = true)
             val merged = mergeReload(_posts.value, result.posts, reached) { post -> post.id } ?: return
             _posts.value = merged
+            _error.value = null
             _hasMore.value = result.hasMore
             nextCursor = result.nextCursor
             cursor = result.cursor

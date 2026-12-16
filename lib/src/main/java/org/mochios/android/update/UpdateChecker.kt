@@ -134,6 +134,13 @@ class UpdateChecker(
         // simply wrong manifest can consume.
         private const val APK_MAXIMUM = 256L * 1024 * 1024
 
+        // Ceilings on the manifest and its signature, which are read whole
+        // before anything vouches for them: past these, a body is refused
+        // rather than held. The manifest lists releases, a few hundred bytes
+        // each; the signature is 88 characters of base64.
+        internal const val MANIFEST_MAXIMUM = 256L * 1024
+        internal const val SIGNATURE_MAXIMUM = 1024L
+
         // The APK pull drops mid-stream on mobile data, so retry, each attempt
         // resuming from the partial. The budget is deliberately generous: 3
         // attempts surfaced a hard failure at ~90% on a drop-prone link.
@@ -429,6 +436,18 @@ class UpdateChecker(
         }
 
         /**
+         * [response]'s body as text, refused ([ManifestRefused]) once it runs
+         * past [limit] bytes, before more is held: whoever answers for the
+         * packages host decides how much it sends, and the body is read
+         * before its signature is checked.
+         */
+        private fun bounded(response: okhttp3.Response, limit: Long): String {
+            val source = response.body?.source() ?: return ""
+            if (source.request(limit + 1)) throw ManifestRefused("larger than $limit bytes")
+            return source.buffer.readUtf8()
+        }
+
+        /**
          * Whether [body] carries a valid detached ed25519 signature from
          * [key], fetched from [signatureUrl]. The manifest decides which
          * version to fetch and which SHA-256 to accept, so unverified it rests
@@ -439,7 +458,7 @@ class UpdateChecker(
             val encoded = try {
                 val req = Request.Builder().url(signatureUrl).get().build()
                 metaClient().newCall(req).execute().use { resp ->
-                    if (!resp.isSuccessful) null else resp.body?.string()?.trim()
+                    if (!resp.isSuccessful) null else bounded(resp, SIGNATURE_MAXIMUM).trim()
                 }
             } catch (_: Exception) {
                 null
@@ -536,7 +555,7 @@ class UpdateChecker(
             val req = Request.Builder().url("$base/versions.json").get().build()
             metaClient().newCall(req).execute().use { resp ->
                 if (!resp.isSuccessful) throw ManifestRefused("status ${resp.code}")
-                val body = resp.body?.string().orEmpty()
+                val body = bounded(resp, MANIFEST_MAXIMUM)
                 if (!manifest_verified(body, "$base/versions.json.sig", key, platform)) {
                     throw ManifestRefused("its signature does not verify")
                 }

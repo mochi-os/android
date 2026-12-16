@@ -418,4 +418,7 @@
         <item quantity="few">Zatiaľ pridané %s zdroje; ostatné budú nasledovať</item>
         <item quantity="other">Zatiaľ pridaných %s zdrojov; ostatné budú nasledovať</item>
     </plurals>
+    <string name="feeds_post_publishing">Odosiela sa na vaše ďalšie účty</string>
+    <string name="feeds_post_publish_failed">Nie všetky kópie vášho príspevku boli odoslané</string>
+    <string name="feeds_comment_not_sent">Neodoslané</string>
 </resources>

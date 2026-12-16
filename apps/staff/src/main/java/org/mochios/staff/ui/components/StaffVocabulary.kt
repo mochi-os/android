@@ -229,6 +229,37 @@ internal fun staffRoleRes(role: String): Int? = when (role) {
     else -> null
 }
 
+/** A listing's pricing model, by the Comptroller's `VALID_PRICING`. */
+@StringRes
+internal fun pricingRes(pricing: String): Int? = when (pricing) {
+    "fixed" -> R.string.staff_listing_pricing_fixed
+    "pwyw" -> R.string.staff_listing_pricing_pwyw
+    "subscription" -> R.string.staff_listing_pricing_subscription
+    "auction" -> R.string.staff_listing_pricing_auction
+    else -> null
+}
+
+/** Whether a listing is a physical good or a digital download, by the Comptroller's `VALID_TYPES`. */
+@StringRes
+internal fun listingTypeRes(type: String): Int? = when (type) {
+    "physical" -> R.string.staff_categories_type_physical
+    "digital" -> R.string.staff_categories_type_digital
+    else -> null
+}
+
+/**
+ * The factors the Comptroller writes itself when a listing has no usable AI
+ * score, by name; their stored reasons are the Comptroller's English (or, on
+ * newer rows, nothing). Any other factor is the scorer's, in its own words.
+ */
+@StringRes
+internal fun systemFactorRes(name: String): Int? = when (name) {
+    "ai_unavailable" -> R.string.staff_listing_factor_ai_unavailable
+    "parse_error" -> R.string.staff_listing_factor_parse_error
+    "no_factors" -> R.string.staff_listing_factor_no_factors
+    else -> null
+}
+
 /** A listing's condition, by the conditions a seller picks from. */
 @StringRes
 internal fun conditionRes(condition: String): Int? = when (condition) {

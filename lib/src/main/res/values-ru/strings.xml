@@ -434,4 +434,11 @@
     <string name="auth_oauth_email_exists_unnamed">Аккаунт с таким email уже существует. Сначала войдите, затем привяжите использованный аккаунт из настроек авторизации.</string>
     <string name="auth_oauth_email_unverified_unnamed">Email этого аккаунта не подтверждён</string>
     <string name="auth_oauth_already_linked_unnamed">Этот аккаунт уже привязан к другому пользователю</string>
+    <string name="auth_unsent">Код не отправлен.</string>
+    <string name="auth_unsent_limit">Код не отправлен: запрошено слишком много кодов. Попробуйте позже.</string>
+    <string name="auth_unsent_delivery">Код не отправлен: не удалось отправить письмо. Попробуйте позже.</string>
+    <string name="auth_unsent_disabled">Код не отправлен: этот сервер не отправляет коды для входа по электронной почте.</string>
+    <string name="auth_unsent_signup">Код не отправлен: этот сервер не принимает новые аккаунты.</string>
+    <string name="auth_unsent_address">Код не отправлен: адрес электронной почты недействителен.</string>
+    <string name="file_too_large">Файл слишком большой</string>
 </resources>

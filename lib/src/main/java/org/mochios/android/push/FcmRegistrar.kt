@@ -22,6 +22,7 @@ import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
 import org.json.JSONObject
 import org.mochios.android.api.Pinned
+import org.mochios.android.util.Failures
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
 
@@ -256,7 +257,7 @@ object FcmRegistrar {
             // taken as a failure, its caller would go on to UnifiedPush.
             throw e
         } catch (e: Exception) {
-            Log.w(TAG, "Posting FCM installation to server failed: ${e.message}")
+            Failures.log(TAG, "Posting the FCM installation to the server", e)
             Outcome.FAILED
         }
     }

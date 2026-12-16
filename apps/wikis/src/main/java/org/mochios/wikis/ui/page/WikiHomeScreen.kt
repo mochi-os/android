@@ -21,6 +21,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.SavedStateHandle
@@ -35,9 +36,13 @@ import kotlinx.coroutines.launch
 import org.mochios.android.api.MochiError
 import org.mochios.android.api.toMochiError
 import org.mochios.android.ui.components.ErrorState
+import org.mochios.android.ui.components.ForgetGone
 import org.mochios.wikis.model.WikiInfo
 import org.mochios.wikis.navigation.WikisApp
+import org.mochios.wikis.navigation.openWikis
 import org.mochios.wikis.repository.WikisRepository
+import org.mochios.wikis.ui.router.WIKIS_FEATURE
+import org.mochios.wikis.ui.router.forgetWiki
 import javax.inject.Inject
 
 /**
@@ -91,6 +96,20 @@ fun WikiHomeScreen(
 ) {
     val state by viewModel.uiState.collectAsState()
     val wikiHomeRoute = WikisApp.wikiHome(viewModel.wikiId)
+    val context = LocalContext.current
+
+    // A wiki that no longer answers is not opened at the next launch, nor is
+    // its page; one the router reopened gives way to the wiki list at once.
+    val missing = state.error is MochiError.NotFoundError
+    LaunchedEffect(missing) {
+        if (missing) forgetWiki(context, viewModel.wikiId, null)
+    }
+    ForgetGone(
+        feature = WIKIS_FEATURE,
+        id = viewModel.wikiId,
+        missing = missing,
+        onAll = { navController.openWikis() },
+    )
 
     // When info arrives, hop straight to the page view. The popUpTo on the
     // wiki-home route (this screen) with inclusive=true wipes the transient

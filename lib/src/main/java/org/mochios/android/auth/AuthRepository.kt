@@ -28,9 +28,15 @@ sealed class AuthResult {
 
     /** A login made for an account with no identity yet; [joined] as for [Success]. */
     data class NeedsIdentity(val joined: Boolean? = null) : AuthResult()
+    /**
+     * A login that needs the [remaining] factors, under [partial]. [unsent]
+     * is why the server emailed no code where the emailed code remains
+     * ([VerifyResponse.code]); null when it sent one or did not say.
+     */
     data class NeedsMfa(
         val partial: String,
-        val remaining: List<String>
+        val remaining: List<String>,
+        val unsent: String? = null
     ) : AuthResult()
 
     /**
@@ -108,11 +114,18 @@ class AuthRepository @Inject constructor(
 
     // Each login below carries [network], the token of a pending network
     // identity (AuthResult.Pending), when the app holds one, and [proof], the
-    // verifier it is bound to.
+    // verifier it is bound to, and then asks to join it ([joining]).
+
+    /**
+     * The join a login carrying [network] asks for: true where it carries
+     * one, as the user's own sign-in with that account is what left it, and
+     * left out otherwise, which a server joins nothing to.
+     */
+    private fun joining(network: String?): Boolean? = if (network != null) true else null
 
     suspend fun verifyCode(code: String, network: String? = null, proof: String? = null): AuthResult {
         val expected = sessionManager.generation
-        val response = authApi.verify(CodeRequest(code, network, proof))
+        val response = authApi.verify(CodeRequest(code, network, proof, joining(network)))
         extractSessionCookie(response, expected)
         val data = response.unwrapRaw()
         return mapVerifyResponse(data)
@@ -120,7 +133,7 @@ class AuthRepository @Inject constructor(
 
     suspend fun verifyTotp(email: String, code: String, network: String? = null, proof: String? = null): AuthResult {
         val expected = sessionManager.generation
-        val response = authApi.verifyTotp(TotpRequest(email, code, network, proof))
+        val response = authApi.verifyTotp(TotpRequest(email, code, network, proof, joining(network)))
         extractSessionCookie(response, expected)
         val data = response.unwrapRaw()
         return mapVerifyResponse(data)
@@ -128,7 +141,7 @@ class AuthRepository @Inject constructor(
 
     suspend fun completeMfa(partial: String, emailCode: String?, totpCode: String?, network: String? = null, proof: String? = null): AuthResult {
         val expected = sessionManager.generation
-        val response = authApi.completeMfa(MfaRequest(partial, emailCode, totpCode, network, proof))
+        val response = authApi.completeMfa(MfaRequest(partial, emailCode, totpCode, network, proof, joining(network)))
         extractSessionCookie(response, expected)
         val data = response.unwrapRaw()
         return mapVerifyResponse(data)
@@ -173,7 +186,8 @@ class AuthRepository @Inject constructor(
                     signature = signature
                 ),
                 network = network,
-                proof = proof
+                proof = proof,
+                join = joining(network)
             ),
             Pinned(origin),
         )
@@ -184,7 +198,7 @@ class AuthRepository @Inject constructor(
 
     suspend fun verifyRecoveryCode(username: String, code: String, network: String? = null, proof: String? = null): AuthResult {
         val expected = sessionManager.generation
-        val response = authApi.verifyRecoveryCode(RecoveryRequest(username, code, network, proof))
+        val response = authApi.verifyRecoveryCode(RecoveryRequest(username, code, network, proof, joining(network)))
         extractSessionCookie(response, expected)
         val data = response.unwrapRaw()
         return mapVerifyResponse(data)
@@ -266,20 +280,41 @@ class AuthRepository @Inject constructor(
     fun assetBlocking(app: String): String? = runBlocking { asset(app) }
 
     /**
+     * Drops [app]'s held asset token [token], which the server refused: a
+     * token it no longer honours would otherwise go with every image until
+     * the phone counted it out. Another token held since is kept.
+     */
+    fun refused(app: String, token: String) {
+        assets.computeIfPresent(app) { _, held -> held.takeUnless { it.token == token } }
+    }
+
+    /**
      * What [app] holds for the session of [moment] ([SessionManager.moment])
      * with life left: an asset token, or the answer that there is none.
      */
     private fun held(app: String, moment: SessionManager.Moment): HeldAsset? =
-        assets[app]?.takeIf { held -> held.moment == moment && held.until - System.currentTimeMillis() > ASSET_MARGIN }
+        assets[app]?.takeIf { held -> held.moment == moment && held.until - SystemClock.elapsedRealtime() > ASSET_MARGIN }
 
     private fun hold(app: String, moment: SessionManager.Moment, asset: String) {
-        // A server that issues none answers the same until a token would have
-        // ended: asked again, every image of the app would wait on a mint.
-        val until = if (asset.isBlank()) System.currentTimeMillis() + ASSET_LIFETIME else Token.expiry(asset) ?: return
-        assets[app] = HeldAsset(moment, asset.ifBlank { "" }, until)
+        // A token's life is counted on the phone's monotonic clock from its
+        // receipt, for as long as the server issued it for (its own two
+        // claims): the server's `exp` against the phone's wall clock sent
+        // expired tokens from a phone behind, and minted for every image on
+        // one far enough ahead. A token that names no issue is left to its
+        // `exp` on the phone's clock. A server that issues none answers the
+        // same until a token would have ended: asked again, every image of
+        // the app would wait on a mint.
+        val lifetime = when {
+            asset.isBlank() -> ASSET_LIFETIME
+            else -> Token.lifetime(asset) ?: Token.expiry(asset)?.let { expiry -> expiry - System.currentTimeMillis() } ?: return
+        }
+        assets[app] = HeldAsset(moment, asset.ifBlank { "" }, SystemClock.elapsedRealtime() + lifetime)
     }
 
-    /** An asset token, empty for none, the session it was minted for by its moment, and until when it stands. */
+    /**
+     * An asset token, empty for none, the session it was minted for by its
+     * moment, and until when it stands, on [SystemClock.elapsedRealtime].
+     */
     private class HeldAsset(val moment: SessionManager.Moment, val token: String, val until: Long)
 
     private val assets = ConcurrentHashMap<String, HeldAsset>()
@@ -367,6 +402,8 @@ class AuthRepository @Inject constructor(
      * Begin a sign-in ceremony. Hold the returned nonce; it is null against a
      * server that does not send one. A Mastodon sign-in names the account's
      * [server], a Bluesky one its [handle]; the other providers neither.
+     * [join] when the sign-in is adding a pending network identity the app
+     * holds to the account ([joining]).
      */
     suspend fun beginOAuth(
         provider: String,
@@ -374,10 +411,18 @@ class AuthRepository @Inject constructor(
         challenge: String,
         server: String? = null,
         handle: String? = null,
+        join: Boolean = false,
     ): OAuthBeginResponse {
         return authApi.oauthBegin(
             provider,
-            OAuthBeginRequest(mode = "mobile", scheme = scheme, challenge = challenge, server = server, handle = handle)
+            OAuthBeginRequest(
+                mode = "mobile",
+                scheme = scheme,
+                challenge = challenge,
+                server = server,
+                handle = handle,
+                join = if (join) true else null,
+            )
         ).unwrapRaw()
     }
 
@@ -459,7 +504,8 @@ class AuthRepository @Inject constructor(
         if (data.mfa == true && data.partial != null && data.remaining != null) {
             return AuthResult.NeedsMfa(
                 partial = data.partial,
-                remaining = data.remaining
+                remaining = data.remaining,
+                unsent = data.code?.takeIf { "email" in data.remaining }
             )
         }
         if (!data.hasIdentity) {

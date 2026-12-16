@@ -19,6 +19,7 @@ import org.mochios.android.api.MochiError
 import org.mochios.android.api.toMochiError
 import org.mochios.android.auth.SessionManager
 import org.mochios.android.ui.components.LoadState
+import org.mochios.wikis.model.PageHistoryResponse
 import org.mochios.wikis.model.Revision
 import org.mochios.wikis.model.WikiInfo
 import org.mochios.wikis.model.WikiPermissions
@@ -31,7 +32,10 @@ data class PageHistoryUiState(
     /** Where the next page of revisions stands: a failed one is held with its reason until retried. */
     val load: LoadState = LoadState.Idle,
     val revisions: List<Revision> = emptyList(),
+    /** The page's own version, which no row offers a revert to; 0 on a deleted page. */
     val currentVersion: Int = 0,
+    /** The page is deleted: every revision can restore it, and the header says so. */
+    val deleted: Boolean = false,
     /**
      * Where the next page starts, as the server named it; null once it said
      * no revision remains. A cursor, not a count: a revision saved while the
@@ -124,12 +128,12 @@ class PageHistoryViewModel @Inject constructor(
             try {
                 information.ensure()
                 val response = repository.getHistory(wikiId, slug, PAGE_SIZE, null)
-                val current = response.revisions.maxOfOrNull { it.version } ?: 0
                 _uiState.value = _uiState.value.copy(
                     isLoading = false,
                     load = LoadState.Idle,
                     revisions = response.revisions,
-                    currentVersion = current,
+                    currentVersion = current(response),
+                    deleted = response.deleted,
                     next = response.next,
                     error = null,
                 )
@@ -152,13 +156,16 @@ class PageHistoryViewModel @Inject constructor(
         viewModelScope.launch {
             try {
                 val response = repository.getHistory(wikiId, slug, PAGE_SIZE, state.next)
-                // De-dup against already-loaded versions, should a row be answered twice.
-                val seen = state.revisions.mapTo(mutableSetOf()) { it.version }
-                val merged = state.revisions + response.revisions.filter { it.version !in seen }
+                // De-dup by revision, should a row be answered twice: two
+                // revisions can share a version (a legacy history), and both
+                // stay.
+                val seen = state.revisions.mapTo(mutableSetOf()) { it.id }
+                val merged = state.revisions + response.revisions.filter { it.id.isEmpty() || it.id !in seen }
+                // The page's version is the first page's: a later page holds
+                // only older revisions.
                 _uiState.value = _uiState.value.copy(
                     load = LoadState.Idle,
                     revisions = merged,
-                    currentVersion = merged.maxOfOrNull { it.version } ?: state.currentVersion,
                     next = response.next,
                 )
             } catch (e: CancellationException) {
@@ -171,5 +178,16 @@ class PageHistoryViewModel @Inject constructor(
 
     companion object {
         private const val PAGE_SIZE = 50
+
+        /**
+         * The page's own version as the history answers it, 0 on a deleted
+         * page so no row is current. A server that names no version leaves
+         * the newest revision.
+         */
+        internal fun current(response: PageHistoryResponse): Int = when {
+            response.deleted -> 0
+            response.version > 0 -> response.version
+            else -> response.revisions.maxOfOrNull { it.version } ?: 0
+        }
     }
 }

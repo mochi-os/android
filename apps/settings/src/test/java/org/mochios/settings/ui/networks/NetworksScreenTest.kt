@@ -111,8 +111,8 @@ class NetworksScreenTest {
         val toggled = mutableListOf<String>()
         content(
             base,
-            busy = setOf("alice/bluesky", "f1"),
-            moving = mapOf("alice/bluesky" to true, "f1" to false),
+            busy = setOf("a.example/alice/bluesky", "f1"),
+            moving = mapOf("a.example/alice/bluesky" to true, "f1" to false),
             onToggle = { _, network, _ -> toggled += network },
         )
         val fediverse = rule.onNodeWithContentDescription(text(R.string.networks_network_for, "ActivityPub", "alice"))
@@ -144,11 +144,46 @@ class NetworksScreenTest {
     @Test
     fun `a network being switched on for a name cannot be switched again until it answers`() {
         val toggled = mutableListOf<String>()
-        content(base, busy = setOf("alice/bluesky"), onToggle = { _, network, _ -> toggled += network })
+        content(base, busy = setOf("a.example/alice/bluesky"), onToggle = { _, network, _ -> toggled += network })
         val bluesky = rule.onNodeWithContentDescription(text(R.string.networks_network_for, "Bluesky", "alice"))
         bluesky.assertIsEnabled()
         bluesky.performClick()
         assertEquals(emptyList<String>(), toggled)
+    }
+
+    @Test
+    fun `a switch moving for one handle leaves the same name on another domain as it is, and taking taps`() {
+        val other = alice.copy(domain = "b.example", addresses = alice.addresses.mapValues { it.value.replace("a.example", "b.example") })
+        val toggled = mutableListOf<String>()
+        content(
+            base.copy(domains = listOf("a.example", "b.example"), handles = Handles(handles = listOf(alice, other), limit = 2, counted = 2)),
+            busy = setOf(networkKey(alice, "bluesky")),
+            moving = mapOf(networkKey(alice, "bluesky") to true),
+            onToggle = { handle, network, _ -> toggled += "${handle.domain}/$network" },
+        )
+        val switches = rule.onAllNodesWithContentDescription(text(R.string.networks_network_for, "Bluesky", "alice"))
+        switches.assertCountEquals(2)
+        // THE POINT: only a.example's alice is moved and held.
+        switches[0].assertIsOn()
+        switches[1].assertIsOff()
+        switches[0].performClick()
+        switches[1].performClick()
+        assertEquals(listOf("b.example/bluesky"), toggled)
+    }
+
+    @Test
+    fun `a handle's release is not offered again while it runs, another handle's still is`() {
+        val bob = alice.copy(name = "bob", addresses = alice.addresses.mapValues { it.value.replace("alice", "bob") })
+        content(
+            base.copy(handles = Handles(handles = listOf(alice, bob), limit = 2, counted = 2)),
+            busy = setOf(releaseKey(alice)),
+        )
+        val menus = rule.onAllNodesWithContentDescription(text(R.string.networks_handle_actions))
+        menus[0].performClick()
+        rule.onNodeWithText(text(R.string.networks_release)).assertIsNotEnabled()
+        rule.onNodeWithText(text(R.string.networks_add_a_name)).performClick()
+        menus[1].performClick()
+        rule.onNodeWithText(text(R.string.networks_release)).assertIsEnabled()
     }
 
     @Test

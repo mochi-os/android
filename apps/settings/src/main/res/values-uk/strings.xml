@@ -723,4 +723,12 @@
     <string name="system_status_bluesky_relay">Ретранслятор Bluesky</string>
     <string name="domain_handles">Псевдоніми</string>
     <string name="domain_handles_open">Відкрити для всіх</string>
+    <string name="system_settings_file_large">Файл завеликий</string>
+    <string name="account_data_new">Новий експорт</string>
+    <string name="sessions_tokens">Токени</string>
+    <string name="sessions_revoke_token_title">Відкликати цей токен?</string>
+    <string name="sessions_revoke_token_message">Ніщо, що його використовує, більше не зможе діяти від вашого імені.</string>
+    <string name="domain_tls_off_title">Вимкнути автоматичні сертифікати?</string>
+    <string name="domain_tls_off_message">Для \"%1$s\" не встановлено сертифіката, тому обслуговування через HTTPS припиниться, доки ви його не встановите.</string>
+    <string name="domain_tls_off">Вимкнути</string>
 </resources>

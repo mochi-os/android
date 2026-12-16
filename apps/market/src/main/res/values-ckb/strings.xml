@@ -742,4 +742,8 @@
     <string name="market_checkout_unpaid">پارەدان تەواو نەبوو</string>
     <string name="market_checkout_check_failed">پشکنینی پارەدان سەرکەوتوو نەبوو</string>
     <string name="market_checkout_payment_processing">پارەدان لە پرۆسێسدایە</string>
+    <string name="market_region_field_no_results">هیچ ئەنجامێک نەدۆزرایەوە</string>
+    <string name="market_checkout_shipping_none">ئەم ناونووسکراوە بۆ ئەم وڵاتە نانێردرێت: %1$s</string>
+    <string name="market_listing_detail_closing">مەزادەکە دادەخرێت…</string>
+    <string name="market_listing_detail_sale_lapsed">لە کاتی خۆیدا پارەت نەدا، بۆیە ئەم فرۆشتنە بەسەرچوو.</string>
 </resources>

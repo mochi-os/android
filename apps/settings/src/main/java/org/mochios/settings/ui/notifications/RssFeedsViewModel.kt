@@ -19,6 +19,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import org.mochios.android.api.MochiError
 import org.mochios.android.api.toMochiError
+import org.mochios.android.api.userMessage
 import org.mochios.android.auth.SessionManager
 import org.mochios.android.notifications.NotificationsRepository
 import org.mochios.android.notifications.RssFeed
@@ -99,12 +100,16 @@ class RssFeedsViewModel @Inject constructor(
      * Create a feed named [name], added to every category the user has now
      * when [existing]; [created] then holds it, for its address to show.
      */
-    fun create(name: String, existing: Boolean, onCreated: () -> Unit) {
+    /**
+     * Make a feed from the dialog that asked: [onDone] hears null once made,
+     * or why not, for the dialog, still open, to say.
+     */
+    fun create(name: String, existing: Boolean, onDone: (String?) -> Unit) {
         if ("create" in _uiState.value.busy) return
-        work("create") {
+        work("create", failed = onDone) {
             val feed = repository.createRssFeed(name, existing)
             _uiState.value = _uiState.value.copy(created = feed)
-            onCreated()
+            onDone(null)
             reload()
         }
     }
@@ -158,8 +163,12 @@ class RssFeedsViewModel @Inject constructor(
         )
     }
 
-    /** Runs [action] with [key] busy, saying why if it fails. */
-    private fun work(key: String, action: suspend () -> Unit) {
+    /**
+     * Runs [action] with [key] busy, saying why if it fails: over the screen,
+     * or to [failed] where a dialog still open asked for it, since the
+     * screen's snackbar would be under the dialog.
+     */
+    private fun work(key: String, failed: ((String) -> Unit)? = null, action: suspend () -> Unit) {
         _uiState.value = _uiState.value.copy(busy = _uiState.value.busy + key)
         viewModelScope.launch {
             try {
@@ -167,7 +176,8 @@ class RssFeedsViewModel @Inject constructor(
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                _events.emit(RssFeedsEvent.Failure(e.toMochiError()))
+                val error = e.toMochiError()
+                if (failed != null) failed(error.userMessage()) else _events.emit(RssFeedsEvent.Failure(error))
             } finally {
                 _uiState.value = _uiState.value.copy(busy = _uiState.value.busy - key)
             }

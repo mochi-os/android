@@ -433,4 +433,11 @@
     <string name="auth_oauth_email_exists_unnamed">Účet s tímto e-mailem již existuje. Nejprve se přihlaste, poté propojte účet, který jste použili, z nastavení ověřování.</string>
     <string name="auth_oauth_email_unverified_unnamed">E-mail tohoto účtu není ověřen</string>
     <string name="auth_oauth_already_linked_unnamed">Tento účet je již propojen s jiným uživatelem</string>
+    <string name="auth_unsent">Žádný kód nebyl odeslán.</string>
+    <string name="auth_unsent_limit">Žádný kód nebyl odeslán: bylo vyžádáno příliš mnoho kódů. Zkuste to znovu později.</string>
+    <string name="auth_unsent_delivery">Žádný kód nebyl odeslán: e-mail se nepodařilo odeslat. Zkuste to znovu později.</string>
+    <string name="auth_unsent_disabled">Žádný kód nebyl odeslán: tento server neposílá přihlašovací kódy e-mailem.</string>
+    <string name="auth_unsent_signup">Žádný kód nebyl odeslán: tento server nepřijímá nové účty.</string>
+    <string name="auth_unsent_address">Žádný kód nebyl odeslán: e-mailová adresa není platná.</string>
+    <string name="file_too_large">Soubor je příliš velký</string>
 </resources>

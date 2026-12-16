@@ -697,4 +697,12 @@
     <string name="system_status_bluesky_relay">د Bluesky لېږدوونکی</string>
     <string name="domain_handles">مستعار نومونه</string>
     <string name="domain_handles_open">د ټولو لپاره پرانیستل</string>
+    <string name="system_settings_file_large">فایل ډیر لوی دی</string>
+    <string name="account_data_new">نوی صادرول</string>
+    <string name="sessions_tokens">ټوکنونه</string>
+    <string name="sessions_revoke_token_title">دا ټوکن بیرته اخلئ؟</string>
+    <string name="sessions_revoke_token_message">هیڅ شی چې دا کاروي نور به ستاسو په استازیتوب عمل ونه شي کړای.</string>
+    <string name="domain_tls_off_title">خودکاره سندونه بند شي؟</string>
+    <string name="domain_tls_off_message">د \"%1$s\" لپاره هیڅ سند نه دی نصب شوی، نو تر هغه چې تاسو یو نصب نه کړئ د HTTPS له لارې خدمت به ودریږي.</string>
+    <string name="domain_tls_off">بندول</string>
 </resources>

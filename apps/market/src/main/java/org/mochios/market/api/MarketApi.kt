@@ -83,6 +83,18 @@ interface MarketApi {
         @Query("id") id: String? = null,
     ): Response<ApiResponse<Account>>
 
+    /**
+     * An account's public profile, by id or fingerprint: what any visitor
+     * sees, its listings and sales with it, the user's own included.
+     * accounts/get answers the user's own id with their private record,
+     * which carries neither.
+     */
+    @FormUrlEncoded
+    @POST("-/accounts/profile")
+    suspend fun getProfile(
+        @Field("id") id: String,
+    ): Response<ApiResponse<Account>>
+
     /** Update the current seller account's profile / billing address. */
     @FormUrlEncoded
     @POST("-/accounts/update")

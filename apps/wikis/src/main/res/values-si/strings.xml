@@ -326,4 +326,5 @@
     </plurals>
     <string name="wikis_settings_source_deleted">මූලාශ්‍ර විකිය මකා ඇත.</string>
     <string name="wikis_editor_changed">මෙම පිටුව වෙනත් තැනක වෙනස් කර ඇත.</string>
+    <string name="wikis_history_viewing_deleted">%1$s සඳහා ඉතිහාසය බලමින්, මෙම පිටුව මකා ඇත</string>
 </resources>

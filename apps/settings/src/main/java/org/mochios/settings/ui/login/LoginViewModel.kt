@@ -19,10 +19,12 @@ import org.mochios.android.api.MochiError
 import org.mochios.android.api.Pinned
 import org.mochios.android.api.toMochiError
 import org.mochios.android.api.unwrapRaw
+import org.mochios.android.api.userMessage
 import org.mochios.android.auth.AuthRepository
 import org.mochios.android.auth.OAuthPkce
 import org.mochios.android.auth.PasskeyManager
 import org.mochios.android.auth.SessionManager
+import org.mochios.android.i18n.AppContext
 import org.mochios.android.util.NaturalCompare
 import org.mochios.android.util.catching
 import org.mochios.android.util.originOf
@@ -53,6 +55,16 @@ internal fun passkeyRename(draft: String, current: String): String? {
     val name = passkeyNameLimit(draft.trim())
     return if (name.isEmpty() || name == current) null else name
 }
+
+/**
+ * An authenticator code being checked as it is set up: whether the check is
+ * under way, and why the last one failed, a wrong [code] or otherwise.
+ */
+data class TotpCheck(
+    val verifying: Boolean = false,
+    val failure: String? = null,
+    val code: Boolean = false,
+)
 
 data class LoginUiState(
     val isLoading: Boolean = true,
@@ -92,6 +104,9 @@ class LoginViewModel @Inject constructor(
 
     private val _newTotpSetup = MutableStateFlow<TotpSetupResponse?>(null)
     val newTotpSetup: StateFlow<TotpSetupResponse?> = _newTotpSetup.asStateFlow()
+
+    private val _totpCheck = MutableStateFlow(TotpCheck())
+    val totpCheck: StateFlow<TotpCheck> = _totpCheck.asStateFlow()
 
     private val _newRecoveryCodes = MutableStateFlow<List<String>?>(null)
     val newRecoveryCodes: StateFlow<List<String>?> = _newRecoveryCodes.asStateFlow()
@@ -231,18 +246,42 @@ class LoginViewModel @Inject constructor(
         }
     }
 
-    fun verifyTotp(code: String) = mutate {
-        val ok = api.verifyTotp(code).unwrapRaw().ok == true
-        if (ok) {
-            _newTotpSetup.value = null
-            _uiState.value = _uiState.value.copy(totpEnabled = true)
-        } else {
-            _uiState.value = _uiState.value.copy(error = MochiError.Local(R.string.login_invalid_code))
+    /**
+     * Check the code the set-up dialog was given. It stays open until the
+     * code is taken: a wrong code is said on its field, any other failure
+     * under the form, never in the snackbar the dialog covers. One check at
+     * a time.
+     */
+    fun verifyTotp(code: String) {
+        if (_totpCheck.value.verifying) return
+        _totpCheck.value = TotpCheck(verifying = true)
+        viewModelScope.launch {
+            try {
+                val ok = api.verifyTotp(code).unwrapRaw().ok == true
+                if (ok) {
+                    _newTotpSetup.value = null
+                    _uiState.value = _uiState.value.copy(totpEnabled = true)
+                    _totpCheck.value = TotpCheck()
+                } else {
+                    _totpCheck.value = TotpCheck(failure = AppContext.get().getString(R.string.login_invalid_code), code = true)
+                }
+            } catch (e: CancellationException) {
+                _totpCheck.value = TotpCheck()
+                throw e
+            } catch (e: Exception) {
+                _totpCheck.value = TotpCheck(failure = e.toMochiError().userMessage())
+            }
         }
+    }
+
+    /** The code was edited: what was said of the last one no longer holds. */
+    fun editTotpCode() {
+        if (_totpCheck.value.failure != null) _totpCheck.value = _totpCheck.value.copy(failure = null, code = false)
     }
 
     fun cancelTotpSetup() {
         _newTotpSetup.value = null
+        _totpCheck.value = TotpCheck()
     }
 
     fun disableTotp() = requestStepUp { token ->

@@ -344,4 +344,7 @@
     <string name="projects_create_attachments_failed">Не вдалося прикріпити: %1$s</string>
     <string name="projects_activity_unknown">Невідомо</string>
     <string name="projects_create_allow_search">Дозволити всім шукати проєкт</string>
+    <string name="projects_create_attachment_unreadable">Не вдалося прочитати файл</string>
+    <string name="projects_request_merge_failed">Не вдалося злити гілки.</string>
+    <string name="projects_request_merge_unrecorded">Гілки злито, але запит на злиття поки не вдалося позначити як злитий.</string>
 </resources>

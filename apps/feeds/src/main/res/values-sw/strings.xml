@@ -388,4 +388,7 @@
         <item quantity="one">Chanzo %s kimeongezwa hadi sasa; vingine vinafuata</item>
         <item quantity="other">Vyanzo %s vimeongezwa hadi sasa; vingine vinafuata</item>
     </plurals>
+    <string name="feeds_post_publishing">Inatuma kwenye akaunti zako nyingine</string>
+    <string name="feeds_post_publish_failed">Si nakala zote za chapisho lako zilizotumwa</string>
+    <string name="feeds_comment_not_sent">Haijatumwa</string>
 </resources>

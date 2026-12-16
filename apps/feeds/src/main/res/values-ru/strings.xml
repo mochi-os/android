@@ -432,4 +432,7 @@
         <item quantity="many">Пока добавлено %s источников; остальные будут добавлены позже</item>
         <item quantity="other">Пока добавлено %s источника; остальные будут добавлены позже</item>
     </plurals>
+    <string name="feeds_post_publishing">Отправка в другие ваши аккаунты</string>
+    <string name="feeds_post_publish_failed">Не все копии вашей публикации были отправлены</string>
+    <string name="feeds_comment_not_sent">Не отправлено</string>
 </resources>

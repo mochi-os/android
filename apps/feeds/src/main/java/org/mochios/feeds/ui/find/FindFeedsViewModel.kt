@@ -201,6 +201,11 @@ class FindFeedsViewModel @Inject constructor(
             if (isProbeLink(query)) {
                 probe(query)
                 _searchResults.value = emptyList()
+            } else if (isWebAddress(query)) {
+                // A web address that names no feeds page is someone or
+                // something on another network: the lookup's alone.
+                _probeResult.value = null
+                _searchResults.value = emptyList()
             } else {
                 _probeResult.value = null
                 search(query)
@@ -226,8 +231,9 @@ class FindFeedsViewModel @Inject constructor(
     fun retry() = setSearchQuery(_searchQuery.value)
 
     /**
-     * Ask the server what feed [url] serves. Its 404 is an answer, nothing
-     * found there; any other failure is a failure to ask, said as such.
+     * Ask the server what feed [url] serves. Its refusal about the address is
+     * an answer, nothing found there (see [probeAnswered]); a failure to ask,
+     * no answer or the server's own failure, is said as such.
      */
     private suspend fun probe(url: String) {
         _isProbing.value = true
@@ -239,7 +245,7 @@ class FindFeedsViewModel @Inject constructor(
         } catch (e: Exception) {
             _probeResult.value = null
             val failure = e.toMochiError()
-            if (failure !is MochiError.NotFoundError) _probeError.value = failure
+            if (!probeAnswered(failure)) _probeError.value = failure
         } finally {
             _isProbing.value = false
         }
@@ -369,11 +375,30 @@ internal fun looksUpElsewhere(query: String): Boolean {
 }
 
 /** Whether a search is a link to resolve through the probe rather than a name
- *  to look up: a web URL, or a mochi:// share link, which reaches a private
- *  feed no directory lists. */
+ *  to look up: a mochi:// share link, which reaches a private feed no
+ *  directory lists, or a web address of a feeds page, `/feeds/<feed>`, the
+ *  only web address the probe resolves. Every other web address is for the
+ *  lookup ([looksUpElsewhere]): the two never both take one query. */
 internal fun isProbeLink(query: String): Boolean {
     val trimmed = query.trim()
-    return trimmed.startsWith("http://", ignoreCase = true) ||
-        trimmed.startsWith("https://", ignoreCase = true) ||
-        trimmed.startsWith("mochi://", ignoreCase = true)
+    if (trimmed.startsWith("mochi://", ignoreCase = true)) return true
+    if (!isWebAddress(trimmed)) return false
+    return trimmed.substringAfter("/feeds/", "").isNotEmpty()
+}
+
+/** Whether a search is a web address, http or https. */
+internal fun isWebAddress(query: String): Boolean {
+    val trimmed = query.trim()
+    return trimmed.startsWith("http://", ignoreCase = true) || trimmed.startsWith("https://", ignoreCase = true)
+}
+
+/**
+ * Whether a probe's failure is the server's answer about the address, a feed
+ * it cannot find or an address that names none (a 4xx), rather than a failure
+ * to ask: no answer, a session that has ended, or the server's own failure.
+ */
+internal fun probeAnswered(failure: MochiError): Boolean = when (failure) {
+    is MochiError.NotFoundError, is MochiError.ForbiddenError -> true
+    is MochiError.Unknown -> failure.code in 400..499
+    else -> false
 }

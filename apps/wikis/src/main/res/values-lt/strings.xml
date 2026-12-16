@@ -346,4 +346,5 @@
     </plurals>
     <string name="wikis_settings_source_deleted">Šaltinio vikis ištrintas.</string>
     <string name="wikis_editor_changed">Šis puslapis buvo pakeistas kitur.</string>
+    <string name="wikis_history_viewing_deleted">Peržiūrima istorija %1$s, puslapis ištrintas</string>
 </resources>

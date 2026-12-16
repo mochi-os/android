@@ -326,4 +326,5 @@
     </plurals>
     <string name="wikis_settings_source_deleted">A forráswikit törölték.</string>
     <string name="wikis_editor_changed">Ezt az oldalt máshol módosították.</string>
+    <string name="wikis_history_viewing_deleted">%1$s előzményeinek megtekintése, az oldal törölve lett</string>
 </resources>

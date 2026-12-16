@@ -430,4 +430,11 @@
     <string name="auth_oauth_email_exists_unnamed">Akaunti yenye barua pepe hiyo tayari ipo. Ingia kwanza, kisha unganisha akaunti uliyotumia kutoka mipangilio ya auth.</string>
     <string name="auth_oauth_email_unverified_unnamed">Barua pepe ya akaunti hiyo haijahakikiwa</string>
     <string name="auth_oauth_already_linked_unnamed">Akaunti hiyo tayari imeunganishwa na mtumiaji mwingine</string>
+    <string name="auth_unsent">Hakuna msimbo uliotumwa.</string>
+    <string name="auth_unsent_limit">Hakuna msimbo uliotumwa: misimbo mingi mno imeombwa. Jaribu tena baadaye.</string>
+    <string name="auth_unsent_delivery">Hakuna msimbo uliotumwa: barua pepe haikuweza kutumwa. Jaribu tena baadaye.</string>
+    <string name="auth_unsent_disabled">Hakuna msimbo uliotumwa: seva hii haitumi misimbo ya kuingia kwa barua pepe.</string>
+    <string name="auth_unsent_signup">Hakuna msimbo uliotumwa: seva hii haipokei akaunti mpya.</string>
+    <string name="auth_unsent_address">Hakuna msimbo uliotumwa: anwani ya barua pepe si sahihi.</string>
+    <string name="file_too_large">Faili kubwa sana</string>
 </resources>

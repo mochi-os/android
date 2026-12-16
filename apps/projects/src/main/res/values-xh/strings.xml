@@ -338,4 +338,7 @@
     <string name="projects_create_attachments_failed">Akukwazekanga ukuqhoboshela: %1$s</string>
     <string name="projects_activity_unknown">Akwaziwa</string>
     <string name="projects_create_allow_search">Vumela nabani na ukukhangela iprojekthi</string>
+    <string name="projects_create_attachment_unreadable">Ayiphumelelanga ukufunda ifayile</string>
+    <string name="projects_request_merge_failed">Amasebe akakwazanga ukudityaniswa.</string>
+    <string name="projects_request_merge_unrecorded">Amasebe adityanisiwe, kodwa isicelo sokudibanisa asikakwazi ukuphawulwa njengesidityanisiweyo.</string>
 </resources>

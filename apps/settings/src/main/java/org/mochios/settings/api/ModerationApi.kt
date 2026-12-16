@@ -71,6 +71,9 @@ data class BlockedDomain(
 data class BlockedPerson(
     val actor: String = "",
     val created: Long = 0,
+    // Who the person is, as their network said when they were blocked.
+    val name: String = "",
+    val address: String = "",
 )
 
 data class SystemBlocks(

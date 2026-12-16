@@ -45,7 +45,13 @@ data class VerifyResponse(
      * had expired or been spent, or another user holds it; the login is made
      * all the same. Null when none was carried.
      */
-    val joined: Boolean? = null
+    val joined: Boolean? = null,
+    /**
+     * Beside [mfa], where the emailed code remains: why the server sent none
+     * (too_many_codes, unable_to_send, email_disabled, signup_disabled,
+     * invalid_email). Null when one was sent, or by a server that does not say.
+     */
+    val code: String? = null
 )
 
 data class PasskeyBeginResponse(
@@ -104,7 +110,9 @@ data class OAuthBeginRequest(
     /** The account's server, for a sign-in with a Mastodon account. */
     val server: String? = null,
     /** The account's handle, for a sign-in with a Bluesky account. */
-    val handle: String? = null
+    val handle: String? = null,
+    /** True when the sign-in is adding a pending network identity to the account ([CodeRequest]). */
+    val join: Boolean? = null
 )
 
 data class OAuthBeginResponse(
@@ -141,16 +149,20 @@ data class OAuthGrantResponse(
 // identity ([VerifyResponse.token]), which the login joins to the user it
 // proves, and its [proof] the verifier that token is bound to: the one the
 // exchange that answered the token proved ([OAuthExchangeRequest.verifier]);
-// both null when the app holds none.
+// both null when the app holds none. Its [join] is true when the user's own
+// sign-in is adding the pending identity to their account, and left out
+// otherwise: the server joins the pending identity a browser holds to a
+// login that asks for it alone.
 data class EmailRequest(val email: String)
-data class CodeRequest(val code: String, val network: String? = null, val proof: String? = null)
-data class TotpRequest(val email: String, val code: String, val network: String? = null, val proof: String? = null)
+data class CodeRequest(val code: String, val network: String? = null, val proof: String? = null, val join: Boolean? = null)
+data class TotpRequest(val email: String, val code: String, val network: String? = null, val proof: String? = null, val join: Boolean? = null)
 data class MfaRequest(
     val partial: String,
     @SerializedName("email_code") val emailCode: String? = null,
     @SerializedName("totp_code") val totpCode: String? = null,
     val network: String? = null,
-    val proof: String? = null
+    val proof: String? = null,
+    val join: Boolean? = null
 )
 data class PasskeyFinishRequest(
     val ceremony: String,
@@ -159,7 +171,8 @@ data class PasskeyFinishRequest(
     val type: String,
     val response: PasskeyResponseData,
     val network: String? = null,
-    val proof: String? = null
+    val proof: String? = null,
+    val join: Boolean? = null
 )
 data class PasskeyResponseData(
     val clientDataJSON: String,
@@ -167,7 +180,7 @@ data class PasskeyResponseData(
     val signature: String
 )
 data class IdentityRequest(val name: String, val privacy: String = "public")
-data class RecoveryRequest(val username: String, val code: String, val network: String? = null, val proof: String? = null)
+data class RecoveryRequest(val username: String, val code: String, val network: String? = null, val proof: String? = null, val join: Boolean? = null)
 
 interface AuthApi {
 

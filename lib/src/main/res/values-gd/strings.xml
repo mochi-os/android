@@ -434,4 +434,11 @@
     <string name="auth_oauth_email_exists_unnamed">Tha cunntas leis a\' phost-d sin ann mar-thà. Clàraich a-steach an toiseach, an uair sin ceangail an cunntas a chleachd thu bho roghainnean dearbhachaidh agad.</string>
     <string name="auth_oauth_email_unverified_unnamed">Chan eil am post-d air a\' chunntas sin dearbhte</string>
     <string name="auth_oauth_already_linked_unnamed">Tha an cunntas sin ceangailte ri cleachdaiche eile mu thràth</string>
+    <string name="auth_unsent">Cha deach còd sam bith a chur.</string>
+    <string name="auth_unsent_limit">Cha deach còd sam bith a chur: chaidh cus chòdan iarraidh. Feuch ris a-rithist an ceann greis.</string>
+    <string name="auth_unsent_delivery">Cha deach còd sam bith a chur: cha b\' urrainn dhuinn am post-d a chur. Feuch ris a-rithist an ceann greis.</string>
+    <string name="auth_unsent_disabled">Cha deach còd sam bith a chur: cha chuir am frithealaiche seo còdan clàraidh a-steach air post-d.</string>
+    <string name="auth_unsent_signup">Cha deach còd sam bith a chur: chan eil am frithealaiche seo a\' gabhail ri cunntasan ùra.</string>
+    <string name="auth_unsent_address">Cha deach còd sam bith a chur: chan eil an seòladh puist-d dligheach.</string>
+    <string name="file_too_large">Tha am faidhle ro mhòr</string>
 </resources>

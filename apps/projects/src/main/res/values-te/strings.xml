@@ -338,4 +338,7 @@
     <string name="projects_create_attachments_failed">జతచేయడం సాధ్యపడలేదు: %1$s</string>
     <string name="projects_activity_unknown">తెలియదు</string>
     <string name="projects_create_allow_search">ప్రాజెక్ట్ కోసం ఎవరైనా శోధించడానికి అనుమతించండి</string>
+    <string name="projects_create_attachment_unreadable">ఫైల్‌ను చదవడంలో విఫలమైంది</string>
+    <string name="projects_request_merge_failed">బ్రాంచ్‌లను విలీనం చేయలేకపోయాము.</string>
+    <string name="projects_request_merge_unrecorded">బ్రాంచ్‌లు విలీనం చేయబడ్డాయి, కానీ మెర్జ్ రిక్వెస్ట్‌ను ఇంకా విలీనం చేయబడినట్లు గుర్తించలేకపోయాము.</string>
 </resources>

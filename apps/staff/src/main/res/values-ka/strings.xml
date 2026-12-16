@@ -469,6 +469,7 @@
     <string name="staff_audit_action_order_refund_failed">თანხის დაბრუნება ვერ მოხერხდა</string>
     <string name="staff_audit_action_payment_refunded">გადახდა დაბრუნდა</string>
     <string name="staff_audit_action_payment_refund_failed">გადახდის დაბრუნება ვერ მოხერხდა</string>
+    <string name="staff_audit_action_payment_refund_partial">გადახდა ნაწილობრივ დაბრუნდა</string>
     <string name="staff_audit_reason_payment_unavailable">გადახდა მიუწვდომელია</string>
     <string name="staff_audit_reason_duplicate">Stripe-ის ანგარიში სხვა ანგარიშთანაა დაკავშირებული</string>
     <string name="staff_audit_via_staff">დაბრუნებულია პერსონალის მიერ</string>
@@ -494,4 +495,14 @@
         <item quantity="one">დაბრუნდა %1$s; %2$s გადასახადის დაბრუნება ვერ მოხერხდა</item>
         <item quantity="other">დაბრუნდა %1$s; %2$s გადასახადის დაბრუნება ვერ მოხერხდა</item>
     </plurals>
+    <string name="staff_listing_created">შექმნილია</string>
+    <string name="staff_listing_pricing">ფასწარმოქმნა</string>
+    <string name="staff_listing_pricing_auction">აუქციონი</string>
+    <string name="staff_listing_pricing_fixed">ფიქსირებული ფასი</string>
+    <string name="staff_listing_pricing_pwyw">გადაიხადეთ რამდენიც გნებავთ</string>
+    <string name="staff_listing_pricing_subscription">გამოწერა</string>
+    <string name="staff_listing_type">ტიპი</string>
+    <string name="staff_listing_factor_ai_unavailable">AI შეფასება მიუწვდომელია</string>
+    <string name="staff_listing_factor_no_factors">დაბალი ქულა დამადასტურებელი ფაქტორების გარეშე</string>
+    <string name="staff_listing_factor_parse_error">AI-ის პასუხი წაუკითხავია</string>
 </resources>

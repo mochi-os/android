@@ -5,9 +5,9 @@
 
 package org.mochios.android.share
 
-import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -111,16 +111,18 @@ enum class Destination { FEED, CHAT }
 
 /**
  * The share [intent] carries, or null when it holds nothing to share: the
- * words and address one of Mochi's own apps put apart; else its text, a page
- * address alone taken as the address, with its subject, such as a page's
- * title, as the first line where the text does not hold it already; and its
- * images, each a content URI another app gave this one to read.
+ * words and address one of Mochi's own apps put apart, an address that is not
+ * one web address left out, as any app can name these extras; else its text,
+ * a page address alone taken as the address, with its subject, such as a
+ * page's title, as the first line where the text does not hold it already;
+ * and its images, each a content URI another app gave this one to read.
  */
 fun received(context: Context, intent: Intent): Received? {
     if (intent.action != Intent.ACTION_SEND && intent.action != Intent.ACTION_SEND_MULTIPLE) return null
     val images = images(context, intent)
     val (text, url) = if (intent.hasExtra(EXTRA_WORDS) || intent.hasExtra(EXTRA_ADDRESS)) {
-        intent.getStringExtra(EXTRA_WORDS).orEmpty().trim() to intent.getStringExtra(EXTRA_ADDRESS).orEmpty().trim()
+        val address = intent.getStringExtra(EXTRA_ADDRESS).orEmpty().trim()
+        intent.getStringExtra(EXTRA_WORDS).orEmpty().trim() to address.takeIf { isWebUrl(it) && it.none(Char::isWhitespace) }.orEmpty()
     } else {
         val body = intent.getCharSequenceExtra(Intent.EXTRA_TEXT)?.toString()?.trim().orEmpty()
         val subject = intent.getCharSequenceExtra(Intent.EXTRA_SUBJECT)?.toString()?.trim().orEmpty()
@@ -137,7 +139,7 @@ fun received(context: Context, intent: Intent): Received? {
 
 /**
  * The images a share holds: its stream, or streams, and its clip's items,
- * each once. Only content URIs, and none of this app's own providers: the
+ * each once. Only content URIs of another app's provider ([foreign]): the
  * activity is exported, so any app could name a file only Mochi may read and
  * have it posted.
  */
@@ -153,29 +155,44 @@ private fun images(context: Context, intent: Intent): List<Uri> {
     return (streams + clipped).distinct().filter { uri -> foreign(context, uri) }
 }
 
+/**
+ * Whether [uri] is read from another app's provider, as the resolver would
+ * open it. An authority naming a user (`0@...`) is opened as the provider
+ * after the `@`, which the package manager does not look up as such, so it is
+ * refused; so is one no provider answers to, as nothing says whose it is. A
+ * provider guarded by a permission this app holds, the contacts' and the
+ * calendar's, would be read with it, for a sender that may not hold it, and
+ * is refused too.
+ */
 private fun foreign(context: Context, uri: Uri): Boolean {
     if (uri.scheme != "content") return false
     val authority = uri.authority ?: return false
-    return context.packageManager.resolveContentProvider(authority, 0)?.packageName != context.packageName
+    if ('@' in authority) return false
+    val provider = context.packageManager.resolveContentProvider(authority, 0) ?: return false
+    if (provider.packageName == context.packageName) return false
+    val permission = provider.readPermission ?: return true
+    return context.checkSelfPermission(permission) != PackageManager.PERMISSION_GRANTED
 }
 
 /**
  * Open [received] at [destination]: Feeds' new post or Chat's choice of chat,
  * in that app's own task, through the nonce-gated link a tapped notification
- * opens. The images are copied first, while the grant to read them that came
- * with the share lasts: it ends with the activity it came to, and the copies
- * outlast the process. Reads files, so it runs off the main thread. Answers
- * whether the app was started.
+ * opens. The share is held first ([Shares]), its images copied while the
+ * grant to read them that came with the share lasts: it ends with the
+ * activity it came to, and the copies outlast the process. The link carries
+ * the share's token alone, so the intent stays small whatever is shared.
+ * Reads files, so it runs off the main thread. Answers whether the app was
+ * started.
  */
 fun deliver(context: Context, received: Received, destination: Destination): Boolean {
-    val images = SharedImages.hold(context, received.images)
+    val share = Shares.hold(context, received)
     val discard = {
-        SharedImages.take(context, images)
-        SharedImages.release(context, images)
+        Shares.take(context, share)
+        Shares.release(context, share)
     }
     val (app, link) = when (destination) {
-        Destination.FEED -> "feeds" to feedShareLink(received.text, received.url, images)
-        Destination.CHAT -> "chat" to chatShareLink(received.text, received.url, images)
+        Destination.FEED -> "feeds" to feedShareLink(share)
+        Destination.CHAT -> "chat" to chatShareLink(share)
     }
     val component = launcherComponentFor(context, app)
     if (component == null) {
@@ -191,11 +208,9 @@ fun deliver(context: Context, received: Received, destination: Destination): Boo
     return try {
         context.startActivity(intent)
         true
-    } catch (_: ActivityNotFoundException) {
-        store.consume(nonce)
-        discard()
-        false
-    } catch (_: SecurityException) {
+    } catch (_: RuntimeException) {
+        // No such activity, a launch the system will not allow, or a
+        // transaction it will not carry.
         store.consume(nonce)
         discard()
         false

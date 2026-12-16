@@ -58,8 +58,12 @@ data class DomainsUiState(
     // pickers render alphabetically.
     val apps: List<RouteApp> = emptyList(),
     val entities: List<RouteEntity> = emptyList(),
+    /** Why the pickers' lists could not be read, said in the route dialog. */
+    val routeTargetsError: String? = null,
     // Delegation user-search autocomplete results, keyed off the latest query.
     val userResults: List<UserSearchResult> = emptyList(),
+    /** Why the latest user search failed, said on the delegation dialog's user field. */
+    val userSearchError: String? = null,
 )
 
 @HiltViewModel
@@ -286,19 +290,26 @@ class DomainsViewModel @Inject constructor(
 
     /**
      * Hand [path] of [domain] to [owner], behind a step-up whose proof the
-     * delegation spends. [onCreated] runs only once the server has made it,
-     * so a step-up backed out of or a refusal leaves the dialog as it was.
+     * delegation spends. [onDone] hears null once the server has made it, or
+     * why it refused, which the dialog still open says; a step-up backed out
+     * of leaves the dialog as it was.
      */
-    fun createDelegation(domain: String, path: String, owner: String, onCreated: () -> Unit) = stepUp.request { token ->
-        mutate(R.string.domain_delegation_create_failed) {
+    fun createDelegation(domain: String, path: String, owner: String, onDone: (String?) -> Unit) = stepUp.request { token ->
+        viewModelScope.launch {
             _uiState.value = _uiState.value.copy(delegating = _uiState.value.delegating + domain)
             try {
                 api.createDelegation(domain, path, owner, token, stepUpClient.pin(token)).unwrapEmpty()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                onDone(failure(e, R.string.domain_delegation_create_failed))
+                return@launch
             } finally {
                 _uiState.value = _uiState.value.copy(delegating = _uiState.value.delegating - domain)
             }
-            onCreated()
+            onDone(null)
             loadDetails(domain)
+            refresh(quiet = true)
         }
     }
 
@@ -315,6 +326,8 @@ class DomainsViewModel @Inject constructor(
      *  once both lists are populated. */
     fun loadRouteTargets() {
         if (_uiState.value.apps.isNotEmpty() && _uiState.value.entities.isNotEmpty()) return
+        // Read as the route dialog opens, so a failure is said in it.
+        _uiState.value = _uiState.value.copy(routeTargetsError = null)
         viewModelScope.launch {
             try {
                 val apps = api.listApps().unwrapRaw().apps
@@ -323,7 +336,7 @@ class DomainsViewModel @Inject constructor(
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                _messages.emit(e.toMochiError().userMessage())
+                _uiState.value = _uiState.value.copy(routeTargetsError = e.toMochiError().userMessage())
             }
             try {
                 val entities = api.listEntities().unwrapRaw().entities
@@ -332,7 +345,7 @@ class DomainsViewModel @Inject constructor(
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                _messages.emit(e.toMochiError().userMessage())
+                _uiState.value = _uiState.value.copy(routeTargetsError = e.toMochiError().userMessage())
             }
         }
     }
@@ -345,6 +358,7 @@ class DomainsViewModel @Inject constructor(
         // one and overwrite the newer results.
         userSearchJob?.cancel()
         val q = query.trim()
+        _uiState.value = _uiState.value.copy(userSearchError = null)
         if (q.length < 2) {
             _uiState.value = _uiState.value.copy(userResults = emptyList())
             return
@@ -357,13 +371,16 @@ class DomainsViewModel @Inject constructor(
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                _messages.emit(e.toMochiError().userMessage())
+                // Said on the user field of the dialog it was typed in, not
+                // read as there being no such user.
+                _uiState.value = _uiState.value.copy(userResults = emptyList(), userSearchError = e.toMochiError().userMessage())
             }
         }
     }
 
     fun clearUserResults() {
-        _uiState.value = _uiState.value.copy(userResults = emptyList())
+        userSearchJob?.cancel()
+        _uiState.value = _uiState.value.copy(userResults = emptyList(), userSearchError = null)
     }
 
     /** Run an action, then read the list again quietly; a failure is said with [fallback] as its words. */

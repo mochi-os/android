@@ -73,11 +73,14 @@ fun StaffAuditTimeline(
     // would share state via the parent NavBackStackEntry-scoped Hilt VM.
     key(kind, objectId) {
         val viewModel: AuditTimelineHostViewModel = hiltViewModel(key = "audit:$kind:$objectId")
+        // The view model outlives the dialog (it is the screen's), so each
+        // showing reads the history afresh: an action taken since, or a read
+        // that failed, is not left as it was.
         LaunchedEffect(kind, objectId) {
             viewModel.load(kind, objectId)
         }
         val state by viewModel.state.collectAsState()
-        AuditTimelineBody(state = state, onMore = viewModel::loadMore, modifier = modifier)
+        AuditTimelineBody(state = state, onMore = viewModel::loadMore, onRetry = viewModel::retry, modifier = modifier)
     }
 }
 
@@ -85,6 +88,7 @@ fun StaffAuditTimeline(
 internal fun AuditTimelineBody(
     state: AuditTimelineUiState,
     onMore: () -> Unit,
+    onRetry: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     when {
@@ -99,6 +103,7 @@ internal fun AuditTimelineBody(
 
         state.error != null -> InlineErrorState(
             error = state.error,
+            onRetry = onRetry,
             modifier = modifier,
         )
 
@@ -221,13 +226,16 @@ internal class AuditTimelineHostViewModel @Inject constructor(
     private val _state = MutableStateFlow(AuditTimelineUiState())
     val state: StateFlow<AuditTimelineUiState> = _state.asStateFlow()
 
+    /** The object the history is of, for [loadMore] and [retry]. */
     private var lastKey: Pair<String, String>? = null
     private var job: Job? = null
 
+    /**
+     * Reads [kind] [objectId]'s history from its first page, whatever was
+     * read before: a read in flight is dropped, so the newest stands.
+     */
     fun load(kind: String, objectId: String) {
-        val key = kind to objectId
-        if (lastKey == key) return
-        lastKey = key
+        lastKey = kind to objectId
         job?.cancel()
         _state.value = AuditTimelineUiState(isLoading = true)
         job = viewModelScope.launch {
@@ -249,6 +257,12 @@ internal class AuditTimelineHostViewModel @Inject constructor(
                 )
             }
         }
+    }
+
+    /** Reads the history again from its first page, as the first page's error offers. */
+    fun retry() {
+        val (kind, objectId) = lastKey ?: return
+        load(kind, objectId)
     }
 
     /** Reads the next page of the history, from Load more or its retry. */

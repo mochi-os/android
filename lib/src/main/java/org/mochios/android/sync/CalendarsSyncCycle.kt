@@ -23,6 +23,8 @@ import java.util.UUID
  *    phone has changed, which the upload step resolves; events the server
  *    deleted are removed; the new cursor stored. A reset listing names every
  *    event the server holds, so a clean one it leaves out is removed too.
+ *    Rows written under an older [MAPPING] are listed and written again,
+ *    unchanged on the server or not.
  * 2. **Upload.** An event made on the phone is created; a changed one is
  *    read back from the server first, so the properties the phone has no
  *    column for survive the edit, and then updated with the phone's etag; a
@@ -104,9 +106,13 @@ class CalendarsSyncCycle(
 
         // ---- 1. Download ----
         val cursor = store.cursor()
+        // Rows written under an older way of writing them are written again,
+        // whatever their etag: an event unchanged on the server since keeps
+        // its rows otherwise, and they read as the old way wrote them.
+        val remap = cursor.mapping < MAPPING
         // A calendar switched on since the last run holds none of its events,
         // so the cursor is worth nothing for it and the listing starts over.
-        val whole = cursor.version == 0L || !cursor.calendars.containsAll(enabled)
+        val whole = cursor.version == 0L || remap || !cursor.calendars.containsAll(enabled)
         val since = if (whole) 0L else cursor.version
         val changes = source.changes(since)
 
@@ -162,13 +168,13 @@ class CalendarsSyncCycle(
                 }
                 when {
                     group == null -> store.write(calendar, event)
-                    group.etag != event.etag -> store.write(calendar, event, group.rows)
+                    group.etag != event.etag || remap -> store.write(calendar, event, group.rows)
                     else -> continue
                 }
                 downloaded++
             }
         }
-        store.cursor(SyncCursor(changes.version, enabled))
+        store.cursor(SyncCursor(changes.version, enabled, MAPPING))
 
         // ---- 2. Upload ----
         for (group in groups.filter { it.changed }) {
@@ -314,8 +320,17 @@ class CalendarsSyncCycle(
         else -> "local:${row.local}"
     }
 
-    private companion object {
+    companion object {
         /** A master names no master, so one hop is enough; the guard is for a cycle. */
-        const val DEPTH = 4
+        private const val DEPTH = 4
+
+        /**
+         * The way an event is written into rows ([CalendarsMapping]), kept
+         * with the cursor. Raise it when that changes in a way rows already
+         * on the phone would read wrongly by: the next download writes every
+         * event the phone has not changed again. 1 reads a time with no zone
+         * in the phone's own, where rows written before read it as UTC.
+         */
+        const val MAPPING = 1
     }
 }

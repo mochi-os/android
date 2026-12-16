@@ -10,8 +10,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.sync.Mutex
-import kotlinx.coroutines.sync.withLock
 import org.mochios.android.auth.SessionManager
 import java.util.concurrent.atomic.AtomicInteger
 import android.content.Context
@@ -29,6 +27,7 @@ import org.mochios.android.model.Attachment
 import org.mochios.android.model.Comment
 import org.mochios.android.files.FileRepository
 import org.mochios.android.files.FileStore
+import org.mochios.android.util.Turns
 import org.mochios.crm.api.CreateObjectRequest
 import org.mochios.crm.api.CrmsApi
 import org.mochios.crm.api.HierarchyRequest
@@ -75,6 +74,8 @@ class CrmsRepository @Inject constructor(
     private val objectsCache = ConcurrentHashMap<String, Pair<List<CrmObject>, Long>>()
     // Watched object ids for the local user, keyed by crm, from the last objects fetch.
     private val watchedCache = ConcurrentHashMap<String, List<String>>()
+    // The names of the people the items name, keyed by crm, from the last objects fetch.
+    private val namedCache = ConcurrentHashMap<String, Map<String, String>>()
     private val cacheMaxAge = 60_000L // 1 minute
 
     // The caches hold one account's CRMs, keyed by id alone, so they are
@@ -106,28 +107,21 @@ class CrmsRepository @Inject constructor(
         crmInfoCache.clear()
         objectsCache.clear()
         watchedCache.clear()
+        namedCache.clear()
     }
 
-    /**
-     * Where a CRM's moves and reparents wait their turn: a scope of the
-     * repository's own, so those still waiting when the board closes are
-     * sent all the same, and on the main thread, where the board that made
-     * them reads what each answers.
-     */
-    private val writes = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
-
-    /** Each CRM's turn to write, by CRM. */
-    private val turns = ConcurrentHashMap<String, Mutex>()
+    /** Where the board's moves and reparents wait their turn, by CRM. */
+    private val turns = Turns { generation.get() }
 
     /**
      * Runs [write] once every write [queue]d for [crmId] before it has run,
-     * outliving the screen that asked for it. Sent at once, a later drag
-     * could reach the server first, and a drop beside a card whose own move
-     * had not landed would go beside where it was; a board opened again on
-     * the CRM waits behind those the closed one left.
+     * outliving the screen that asked for it; a board opened again on the
+     * CRM waits behind those the closed one left. A write whose turn comes
+     * after the signed-in account has changed is not sent: [dropped] runs
+     * in its place.
      */
-    fun queue(crmId: String, write: suspend () -> Unit): Job =
-        writes.launch { turns.computeIfAbsent(crmId) { Mutex() }.withLock { write() } }
+    fun queue(crmId: String, dropped: () -> Unit = {}, write: suspend () -> Unit): Job =
+        turns.queue(crmId, dropped, write)
 
     fun getCachedCrmInfo(crmId: String): CrmDetails? {
         val (details, ts) = crmInfoCache[crmId] ?: return null
@@ -268,15 +262,23 @@ class CrmsRepository @Inject constructor(
         val response = api.getObjects(crmId).unwrap()
         objectsCache[crmId] = response.objects to System.currentTimeMillis()
         watchedCache[crmId] = response.watched
+        namedCache[crmId] = response.people
         if (generation.get() != started) {
             objectsCache.remove(crmId)
             watchedCache.remove(crmId)
+            namedCache.remove(crmId)
         }
         return response.objects
     }
 
     /** Watched object ids for the local user from the last [getObjects] fetch. */
     fun getWatched(crmId: String): List<String> = watchedCache[crmId] ?: emptyList()
+
+    /**
+     * The names of the people the items' user fields name, by entity id,
+     * from the last [getObjects] fetch.
+     */
+    fun getNamed(crmId: String): Map<String, String> = namedCache[crmId] ?: emptyMap()
 
     /** Creates an object with its [values] (field id to value) in one request. */
     suspend fun createObject(

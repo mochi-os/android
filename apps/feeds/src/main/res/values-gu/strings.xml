@@ -388,4 +388,7 @@
         <item quantity="one">અત્યાર સુધીમાં %s સ્રોત ઉમેર્યો; બાકીના પછી આવશે</item>
         <item quantity="other">અત્યાર સુધીમાં %s સ્રોતો ઉમેર્યા; બાકીના પછી આવશે</item>
     </plurals>
+    <string name="feeds_post_publishing">તમારા અન્ય ખાતાઓમાં મોકલી રહ્યા છીએ</string>
+    <string name="feeds_post_publish_failed">તમારી પોસ્ટની બધી નકલો મોકલાઈ નથી</string>
+    <string name="feeds_comment_not_sent">મોકલાયું નથી</string>
 </resources>

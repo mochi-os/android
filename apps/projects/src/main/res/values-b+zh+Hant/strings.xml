@@ -336,4 +336,7 @@
     <string name="projects_create_attachments_failed">無法附加：%1$s</string>
     <string name="projects_activity_unknown">未知</string>
     <string name="projects_create_allow_search">允許任何人搜尋專案</string>
+    <string name="projects_create_attachment_unreadable">讀取檔案失敗</string>
+    <string name="projects_request_merge_failed">無法合併這些分支。</string>
+    <string name="projects_request_merge_unrecorded">分支已合併，但暫時無法將合併請求標記為已合併。</string>
 </resources>

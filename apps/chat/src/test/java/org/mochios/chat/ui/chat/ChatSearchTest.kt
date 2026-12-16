@@ -16,11 +16,14 @@ import okhttp3.mockwebserver.MockWebServer
 import okhttp3.mockwebserver.RecordedRequest
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mochios.android.auth.SessionManager
 import org.mochios.android.files.FileStore
+import org.mochios.android.model.WebSocketEvent
 import org.mochios.android.websocket.MochiWebSocket
 import org.mochios.android.websocket.SocketSession
 import org.mochios.chat.api.ChatApi
@@ -75,7 +78,9 @@ class ChatSearchTest {
                             ok("""{"messages": [{"id": "p$page", "chat": "c1", "body": "Page $page", "created": $created}], "more": true, "cursor": "${created - 1}:p$page"}""")
                         }
                     }
-                    "/chat/c1/-/search" -> ok(
+                    "/chat/c1/-/search" -> if (request.requestUrl?.queryParameter("q") == "newest") ok(
+                        """{"query": "newest", "results": [{"id": "m0", "created": 100000, "thread": ""}], "roots": []}""",
+                    ) else ok(
                         """{"query": "needle", "results": [
                             {"id": "t9", "created": 50, "thread": "r9"},
                             {"id": "gone", "created": 10, "thread": ""}
@@ -156,6 +161,62 @@ class ChatSearchTest {
         assertEquals("The root", model.uiState.value.thread?.root?.body)
         assertEquals(listOf("t9"), model.uiState.value.thread?.replies?.map { it.id })
         assertEquals("the main timeline is not paged for it", 0, older.get())
+    }
+
+    /**
+     * A match's thread opens once each time the match is chosen: closed, it
+     * stays closed while messages arrive, until the match is chosen again.
+     */
+    @Test
+    fun `a thread closed on a match stays closed as the list changes, until the match is chosen again`() {
+        val model = searched()
+        val match = SearchMatch("t9", "r9")
+        assertEquals(match, model.uiState.value.seeking)
+        model.seekMatch()
+        settle()
+        assertEquals("r9", model.uiState.value.thread?.root?.id)
+        assertNull("brought on screen: the list no longer brings it", model.uiState.value.seeking)
+        model.closeThread()
+        // A message arrives, and the screen as it was asked again on each change to the list.
+        model.framed(WebSocketEvent(id = "m5", created = 100005, member = "b1", name = "Bea", body = "Later", thread = ""))
+        assertTrue(model.uiState.value.messages.any { message -> message.id == "m5" })
+        model.seekMatch()
+        settle()
+        assertNull("THE POINT: the thread the user closed stays closed", model.uiState.value.thread)
+        assertNull(model.uiState.value.seeking)
+        // Chosen again, even as the match it was, it is brought again.
+        model.setSearchMatchIndex(0)
+        assertEquals(match, model.uiState.value.seeking)
+        model.seekMatch()
+        settle()
+        assertEquals("r9", model.uiState.value.thread?.root?.id)
+    }
+
+    /**
+     * A match of the main timeline is scrolled to once each time it is chosen:
+     * once the screen has it on screen, a change to the list leaves the reader
+     * where they are.
+     */
+    @Test
+    fun `a match of the main timeline found is not sought again as the list changes`() {
+        val model = searched()
+        model.setSearchQuery("newest")
+        until("the match") { model.uiState.value.searchMatches == listOf(SearchMatch("m0")) }
+        val match = SearchMatch("m0")
+        assertEquals(match, model.uiState.value.seeking)
+        // Held: nothing is paged in for it, and the screen scrolls to it.
+        model.seekMatch()
+        settle()
+        assertEquals(0, older.get())
+        assertEquals(match, model.uiState.value.seeking)
+        model.found(match)
+        assertNull("THE POINT: found, the list no longer brings it", model.uiState.value.seeking)
+        model.framed(WebSocketEvent(id = "m5", created = 100005, member = "b1", name = "Bea", body = "Later", thread = ""))
+        assertNull(model.uiState.value.seeking)
+        // A match no longer active is not marked found.
+        model.setSearchMatchIndex(0)
+        model.found(SearchMatch("t9", "r9"))
+        assertEquals(match, model.uiState.value.seeking)
     }
 
     @Test

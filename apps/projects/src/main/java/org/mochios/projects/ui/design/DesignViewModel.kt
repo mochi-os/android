@@ -19,8 +19,11 @@ import kotlinx.coroutines.sync.withLock
 import org.mochios.android.api.MochiError
 import org.mochios.android.api.toMochiError
 import org.mochios.android.util.reorderedTo
+import org.mochios.android.R as MochiR
+import org.mochios.android.files.FileStore
 import org.mochios.android.files.PendingExport
 import org.mochios.android.files.SavedExport
+import org.mochios.projects.R
 import org.mochios.projects.model.ProjectDetails
 import org.mochios.projects.model.Template
 import org.mochios.projects.repository.ProjectsRepository
@@ -42,7 +45,8 @@ data class DesignUiState(
     // Design JSON read from a picked file, waiting on the replace confirmation.
     val pendingImport: PendingImport? = null,
     val importSuccess: Boolean = false,
-    val importFailed: Boolean = false
+    // What to say of a picked file that was not taken: unreadable or too large.
+    val importFailed: Int? = null
 )
 
 data class PendingImport(val json: String, val label: String)
@@ -244,9 +248,14 @@ class DesignViewModel @Inject constructor(
      */
     fun readImportFile(uri: Uri) {
         viewModelScope.launch {
-            val json = repository.readTextFile(uri)
+            // A design goes up in a form field, which core holds to its body cap.
+            val read = repository.readTextFile(uri, FileStore.FORM_LIMIT)
+            val json = (read as? FileStore.Reading.Text)?.text
             if (json.isNullOrBlank()) {
-                _uiState.value = _uiState.value.copy(importFailed = true)
+                _uiState.value = _uiState.value.copy(
+                    importFailed = if (read == FileStore.Reading.Large) MochiR.string.file_too_large
+                    else R.string.projects_design_import_failed
+                )
                 return@launch
             }
             val label = repository.fileName(uri)
@@ -269,7 +278,7 @@ class DesignViewModel @Inject constructor(
     }
 
     fun clearImportFailed() {
-        _uiState.value = _uiState.value.copy(importFailed = false)
+        _uiState.value = _uiState.value.copy(importFailed = null)
     }
 
     private fun importFromJson(jsonText: String) {

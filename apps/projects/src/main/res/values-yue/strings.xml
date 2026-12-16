@@ -336,4 +336,7 @@
         <item quantity="other">你確定要刪除「%1$s」同佢下面嘅 %2$s 個物件？呢個動作冇得還原。</item>
     </plurals>
     <string name="projects_activity_unknown">未知</string>
+    <string name="projects_create_attachment_unreadable">讀取唔到檔案</string>
+    <string name="projects_request_merge_failed">啲分支合併唔到。</string>
+    <string name="projects_request_merge_unrecorded">啲分支已經合併咗，但係暫時未能將合併請求標記為已合併。</string>
 </resources>

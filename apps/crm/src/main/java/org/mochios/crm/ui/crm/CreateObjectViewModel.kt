@@ -337,18 +337,20 @@ class CreateObjectViewModel @Inject constructor(
         val failures = mutableListOf<MochiError>()
         val waiting = uris.filter { uri -> uri !in uploaded }
         tracker.track(waiting) {
+            // One finally for the staging and the uploads alike: the form left
+            // while a later file is staged leaves no copy of an earlier one.
             val staged = mutableListOf<Pair<Uri, File>>()
-            for (uri in waiting) {
-                try {
-                    staged += uri to repository.stageFiles(listOf(uri)).single()
-                } catch (e: CancellationException) {
-                    throw e
-                } catch (e: Exception) {
-                    failures += e.toMochiError()
-                }
-            }
-            tracker.expect(staged.map { (_, file) -> file })
             try {
+                for (uri in waiting) {
+                    try {
+                        staged += uri to repository.stageFiles(listOf(uri)).single()
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (e: Exception) {
+                        failures += e.toMochiError()
+                    }
+                }
+                tracker.expect(staged.map { (_, file) -> file })
                 for ((uri, file) in staged) {
                     try {
                         repository.createAttachment(crmId, objectId, listOf(file), tracker)

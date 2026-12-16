@@ -684,4 +684,12 @@
     <string name="system_status_bluesky_relay">ຣີເລ Bluesky</string>
     <string name="domain_handles">ຊື່ຜູ້ໃຊ້</string>
     <string name="domain_handles_open">ເປີດໃຫ້ທຸກຄົນ</string>
+    <string name="system_settings_file_large">ໄຟລ໌ໃຫຍ່ເກີນໄປ</string>
+    <string name="account_data_new">ການສົ່ງອອກໃໝ່</string>
+    <string name="sessions_tokens">ໂທເຄັນ</string>
+    <string name="sessions_revoke_token_title">ຖອນໂທເຄັນນີ້ບໍ?</string>
+    <string name="sessions_revoke_token_message">ສິ່ງໃດທີ່ໃຊ້ມັນຈະບໍ່ສາມາດດຳເນີນການແທນທ່ານໄດ້ອີກ.</string>
+    <string name="domain_tls_off_title">ປິດໃບຮັບຮອງອັດຕະໂນມັດບໍ?</string>
+    <string name="domain_tls_off_message">ບໍ່ມີໃບຮັບຮອງຕິດຕັ້ງສຳລັບ \"%1$s\" ດັ່ງນັ້ນມັນຈະຢຸດໃຫ້ບໍລິການຜ່ານ HTTPS ຈົນກວ່າທ່ານຈະຕິດຕັ້ງໜຶ່ງອັນ.</string>
+    <string name="domain_tls_off">ປິດ</string>
 </resources>

@@ -388,4 +388,7 @@
         <item quantity="one">Şimdiye kadar %s kaynak eklendi; gerisi ardından gelecek</item>
         <item quantity="other">Şimdiye kadar %s kaynak eklendi; gerisi ardından gelecek</item>
     </plurals>
+    <string name="feeds_post_publishing">Diğer hesaplarınıza gönderiliyor</string>
+    <string name="feeds_post_publish_failed">Gönderinizin tüm kopyaları gönderilemedi</string>
+    <string name="feeds_comment_not_sent">Gönderilmedi</string>
 </resources>

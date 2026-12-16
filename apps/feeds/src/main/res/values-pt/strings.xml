@@ -391,4 +391,7 @@
         <item quantity="one">%s origem adicionada até agora; as restantes seguem-se</item>
         <item quantity="other">%s origens adicionadas até agora; as restantes seguem-se</item>
     </plurals>
+    <string name="feeds_post_publishing">A enviar para as suas outras contas</string>
+    <string name="feeds_post_publish_failed">Nem todas as cópias da sua publicação foram enviadas</string>
+    <string name="feeds_comment_not_sent">Não enviado</string>
 </resources>

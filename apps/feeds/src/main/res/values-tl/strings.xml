@@ -388,4 +388,7 @@
         <item quantity="one">%s source na ang naidagdag; susunod ang iba pa</item>
         <item quantity="other">%s na source na ang naidagdag; susunod ang iba pa</item>
     </plurals>
+    <string name="feeds_post_publishing">Ipinapadala sa iba mo pang account</string>
+    <string name="feeds_post_publish_failed">Hindi naipadala ang lahat ng kopya ng iyong post</string>
+    <string name="feeds_comment_not_sent">Hindi naipadala</string>
 </resources>

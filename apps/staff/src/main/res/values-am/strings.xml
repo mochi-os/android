@@ -467,6 +467,7 @@
     <string name="staff_audit_action_order_refund_failed">ተመላሽ ገንዘብ አልተሳካም</string>
     <string name="staff_audit_action_payment_refunded">ክፍያው ተመላሽ ተደርጓል</string>
     <string name="staff_audit_action_payment_refund_failed">የክፍያ ተመላሽ አልተሳካም</string>
+    <string name="staff_audit_action_payment_refund_partial">ክፍያው በከፊል ተመላሽ ተደርጓል</string>
     <string name="staff_audit_reason_payment_unavailable">ክፍያ አይገኝም</string>
     <string name="staff_audit_reason_duplicate">የStripe መለያ ከሌላ መለያ ጋር ተገናኝቷል</string>
     <string name="staff_audit_via_staff">በሰራተኞች ተመላሽ ተደርጓል</string>
@@ -492,4 +493,14 @@
         <item quantity="one">%1$s ተመላሽ ተደርጓል፤ %2$s ክፍያ ተመላሽ ሊደረግ አልቻለም</item>
         <item quantity="other">%1$s ተመላሽ ተደርጓል፤ %2$s ክፍያ ተመላሽ ሊደረግ አልቻለም</item>
     </plurals>
+    <string name="staff_listing_created">ተፈጥሯል</string>
+    <string name="staff_listing_pricing">ዋጋ አሰጣጥ</string>
+    <string name="staff_listing_pricing_auction">ጨረታ</string>
+    <string name="staff_listing_pricing_fixed">ቋሚ ዋጋ</string>
+    <string name="staff_listing_pricing_pwyw">የፈለጉትን ያህል ይክፈሉ</string>
+    <string name="staff_listing_pricing_subscription">ምዝገባ</string>
+    <string name="staff_listing_type">አይነት</string>
+    <string name="staff_listing_factor_ai_unavailable">የAI ውጤት አሰጣጥ አይገኝም</string>
+    <string name="staff_listing_factor_no_factors">ደጋፊ ምክንያቶች የሌሉት ዝቅተኛ ውጤት</string>
+    <string name="staff_listing_factor_parse_error">የAI ምላሽ ሊነበብ አልቻለም</string>
 </resources>

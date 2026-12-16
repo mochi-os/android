@@ -430,4 +430,11 @@
     <string name="auth_oauth_email_exists_unnamed">May account na nagamit na ang email na iyan. Mag-sign in muna, pagkatapos i-link ang account na ginamit mo mula sa iyong auth settings.</string>
     <string name="auth_oauth_email_unverified_unnamed">Hindi pa naka-verify ang email ng account na iyon</string>
     <string name="auth_oauth_already_linked_unnamed">Naka-link na ang account na iyon sa ibang user</string>
+    <string name="auth_unsent">Walang naipadalang code.</string>
+    <string name="auth_unsent_limit">Walang naipadalang code: masyadong maraming code ang hiniling. Subukan ulit mamaya.</string>
+    <string name="auth_unsent_delivery">Walang naipadalang code: hindi maipadala ang email. Subukan ulit mamaya.</string>
+    <string name="auth_unsent_disabled">Walang naipadalang code: hindi nagpapadala ang server na ito ng mga login code sa email.</string>
+    <string name="auth_unsent_signup">Walang naipadalang code: hindi tumatanggap ang server na ito ng mga bagong account.</string>
+    <string name="auth_unsent_address">Walang naipadalang code: hindi wasto ang email address.</string>
+    <string name="file_too_large">Masyadong malaki ang file</string>
 </resources>

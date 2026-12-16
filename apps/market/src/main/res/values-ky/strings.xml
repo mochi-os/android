@@ -742,4 +742,8 @@
     <string name="market_checkout_unpaid">Төлөм аяктаган жок</string>
     <string name="market_checkout_check_failed">Төлөмдү текшерүү ишке ашкан жок</string>
     <string name="market_checkout_payment_processing">Төлөм иштетилүүдө</string>
+    <string name="market_region_field_no_results">Натыйжа табылган жок</string>
+    <string name="market_checkout_shipping_none">Бул жарнама бул өлкөгө жеткирилбейт: %1$s</string>
+    <string name="market_listing_detail_closing">Аукцион жабылууда…</string>
+    <string name="market_listing_detail_sale_lapsed">Сиз өз убагында төлөгөн жоксуз, ошондуктан бул сатуу жокко чыкты.</string>
 </resources>

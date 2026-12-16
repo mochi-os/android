@@ -63,6 +63,9 @@ class FcmKeys internal constructor(
         return webPushOpen(message, held.secret, held.point, held.scalar)
     }
 
+    /** Whether the device holds keys that open: every device that registered with them does. */
+    fun held(): Boolean = read() != null
+
     /** Forget the keys, so the next registration is given new ones. */
     fun delete() {
         synchronized(LOCK) { prefs.edit().remove(KEY).commit() }

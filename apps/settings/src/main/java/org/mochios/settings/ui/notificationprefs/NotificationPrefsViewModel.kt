@@ -21,6 +21,7 @@ import org.mochios.android.api.MochiError
 import org.mochios.android.api.toMochiError
 import org.mochios.android.api.unwrapEmpty
 import org.mochios.android.api.unwrapRaw
+import org.mochios.android.api.userMessage
 import org.mochios.android.notifications.NotificationCategory
 import org.mochios.settings.api.DestinationsAvailable
 import org.mochios.settings.api.NotifTopic
@@ -120,14 +121,18 @@ class NotificationPrefsViewModel @Inject constructor(
         }
     }
 
-    fun deleteCategory(id: String, reassignTo: String, onSuccess: () -> Unit) {
+    /**
+     * Delete a category from the dialog that asked: [onDone] hears null once
+     * deleted, or why not, for the dialog, still open, to say.
+     */
+    fun deleteCategory(id: String, reassignTo: String, onDone: (String?) -> Unit) {
         if (_uiState.value.isDeletingCategory) return
         _uiState.value = _uiState.value.copy(isDeletingCategory = true)
         viewModelScope.launch {
             try {
                 api.deleteCategory(id = id, reassign = reassignTo).unwrapEmpty()
                 _uiState.value = _uiState.value.copy(isDeletingCategory = false)
-                onSuccess()
+                onDone(null)
                 refresh(quiet = true)
                 if (_uiState.value.topicsLoaded) {
                     loadTopics()
@@ -135,10 +140,8 @@ class NotificationPrefsViewModel @Inject constructor(
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                _uiState.value = _uiState.value.copy(
-                    isDeletingCategory = false,
-                    error = e.toMochiError(),
-                )
+                _uiState.value = _uiState.value.copy(isDeletingCategory = false)
+                onDone(e.toMochiError().userMessage())
             }
         }
     }

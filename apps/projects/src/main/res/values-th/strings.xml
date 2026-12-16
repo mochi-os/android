@@ -336,4 +336,7 @@
     <string name="projects_create_attachments_failed">ไม่สามารถแนบได้: %1$s</string>
     <string name="projects_activity_unknown">ไม่ทราบ</string>
     <string name="projects_create_allow_search">อนุญาตให้ใครก็ได้ค้นหาโครงการ</string>
+    <string name="projects_create_attachment_unreadable">ไม่สามารถอ่านไฟล์ได้</string>
+    <string name="projects_request_merge_failed">ไม่สามารถผสานสาขาได้</string>
+    <string name="projects_request_merge_unrecorded">ผสานสาขาแล้ว แต่ยังไม่สามารถทำเครื่องหมายคำขอผสานว่าผสานแล้วได้</string>
 </resources>

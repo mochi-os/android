@@ -7,6 +7,7 @@ package org.mochios.forums.ui.newpost
 
 import android.os.Looper
 import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
@@ -64,6 +65,9 @@ class NewPostEditTest {
     /** How many new posts the server fails before taking one. */
     @Volatile private var lost = 0
 
+    /** Whether the post read for an edit has no words, a link post's way. */
+    @Volatile private var bodyless = false
+
     /** Each request's path and body. */
     private val requests = ConcurrentLinkedQueue<Pair<String, String>>()
 
@@ -81,7 +85,7 @@ class NewPostEditTest {
                             MockResponse().setResponseCode(500).setBody("""{"error": "down"}""")
                         } else {
                             ok(
-                                """{"forum": {"id": "f1"}, "post": {"id": "p1", "forum": "f1", "title": "Old title", "body": "Body",""" +
+                                """{"forum": {"id": "f1"}, "post": {"id": "p1", "forum": "f1", "title": "Old title", "body": "${if (bodyless) "" else "Body"}",""" +
                                     """ "url": "https://there.example/a", "sensitive": 1, "language": "fr",""" +
                                     """ "attachments": [{"id": "a1", "name": "one.png", "type": "image/png", "caption": ""},""" +
                                     """ {"id": "a2", "name": "two.png", "type": "image/png", "caption": ""}]}, "comments": []}""",
@@ -246,6 +250,37 @@ class NewPostEditTest {
         wait { model.uiState.value.original is Original.Loaded }
         rule.waitForIdle()
         rule.onAllNodesWithText(context.getString(org.mochios.forums.R.string.forums_post_title_field)).assertCountEquals(1)
+    }
+
+    @Test
+    fun `an edit of a link post with no words is saved`() {
+        bodyless = true
+        val model = edit()
+        rule.setContent { NewPostScreen(onBack = {}, onPostCreated = { _, _ -> }, viewModel = model) }
+        wait { model.uiState.value.original is Original.Loaded }
+        wait { model.canSubmit.value }
+        rule.waitForIdle()
+        rule.onNode(hasText(context.getString(MochiR.string.common_save)) and hasClickAction()).assertIsEnabled()
+        model.setTitle("New title")
+        model.submit()
+        until { model.uiState.value.postSuccess }
+        assertEquals("THE POINT: the edit of a post with no words is sent", "New title", part(sent("/forums/f1/-/p1/edit")!!, "title"))
+    }
+
+    @Test
+    fun `a new post of a link alone is sent, and one of a title alone is not`() {
+        val model = NewPostViewModel(SavedStateHandle(mapOf("forumId" to "f1")), repository)
+        model.setTitle("A title")
+        settle()
+        assertFalse("a title alone carries nothing", model.canSubmit.value)
+        model.submit()
+        settle()
+        assertNull("and is not sent", sent("/forums/-/post/create"))
+        model.setLink("https://there.example/a")
+        until { model.canSubmit.value }
+        model.submit()
+        until { model.uiState.value.postSuccess }
+        assertEquals("THE POINT: a post of a link and no words is sent", "", part(sent("/forums/-/post/create")!!, "body"))
     }
 
     @Test

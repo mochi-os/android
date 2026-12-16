@@ -388,4 +388,7 @@
         <item quantity="one">%s kilde tilføjet indtil videre; resten følger</item>
         <item quantity="other">%s kilder tilføjet indtil videre; resten følger</item>
     </plurals>
+    <string name="feeds_post_publishing">Sender til dine andre konti</string>
+    <string name="feeds_post_publish_failed">Ikke alle kopier af dit indlæg blev sendt</string>
+    <string name="feeds_comment_not_sent">Ikke sendt</string>
 </resources>

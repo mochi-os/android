@@ -38,6 +38,7 @@ import org.mochios.android.util.UnsavedEdits
 import org.mochios.android.util.catching
 import org.mochios.android.websocket.MochiWebSocket
 import org.mochios.android.websocket.REOPEN
+import org.mochios.projects.R
 import org.mochios.projects.model.Activity
 import org.mochios.projects.model.Branch
 import org.mochios.projects.model.Link
@@ -688,19 +689,26 @@ class ObjectDetailViewModel @Inject constructor(
 
     /**
      * Merges the request's branches, and has the server record the request
-     * merged in the same call; a server that does not record it gets the
-     * status set in a second call.
+     * merged in the same call, which alone may set it merged. A merge that
+     * met conflicts the check did not see is said, with them; one done whose
+     * request is not recorded yet is said too.
      */
     fun performMerge(repo: String, source: String, target: String, message: String, method: String, requestId: String) {
         // Taken now: the sheet may close while the merge runs, and close()
         // forgets the open object.
         val projectId = currentProjectId
-        val objectId = currentObjectId
         viewModelScope.launch {
             try {
-                val recorded = repository.merge(projectId, repo, source, target, message, method, requestId)
-                if (!recorded) {
-                    repository.updateRequest(projectId, objectId, requestId, null, null, "merged", null)
+                val answer = repository.merge(projectId, repo, source, target, message, method, requestId)
+                if (!answer.success) {
+                    // The branches moved since the check: Merge is no longer
+                    // offered, and the conflicts are listed in its place.
+                    _mergeCheck.value = (_mergeCheck.value ?: MergeCheck()).copy(canMerge = false, conflicts = answer.conflicts)
+                    _actionFailed.tryEmit(MochiError.Local(R.string.projects_request_merge_failed))
+                    return@launch
+                }
+                if (answer.recorded != true) {
+                    _actionFailed.tryEmit(MochiError.Local(R.string.projects_request_merge_unrecorded))
                 }
                 _mergeSuccess.value = true
                 refreshSlice("requests") { loadRequests() }

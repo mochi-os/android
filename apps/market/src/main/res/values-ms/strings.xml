@@ -737,4 +737,8 @@
     <string name="market_checkout_unpaid">Pembayaran tidak selesai</string>
     <string name="market_checkout_check_failed">Gagal menyemak pembayaran</string>
     <string name="market_checkout_payment_processing">Pembayaran sedang diproses</string>
+    <string name="market_region_field_no_results">Tiada hasil dijumpai</string>
+    <string name="market_checkout_shipping_none">Penyenaraian ini tidak dihantar ke negara ini: %1$s</string>
+    <string name="market_listing_detail_closing">Lelongan sedang ditutup…</string>
+    <string name="market_listing_detail_sale_lapsed">Anda tidak membayar tepat pada masanya, jadi jualan ini telah luput.</string>
 </resources>

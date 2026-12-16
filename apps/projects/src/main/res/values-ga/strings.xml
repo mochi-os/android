@@ -347,4 +347,7 @@
     <string name="projects_create_attachments_failed">Theip ar cheangal: %1$s</string>
     <string name="projects_activity_unknown">Anaithnid</string>
     <string name="projects_create_allow_search">Ceadaigh d\'aon duine cuardach do thionscadal</string>
+    <string name="projects_create_attachment_unreadable">Theip ar léamh comhaid</string>
+    <string name="projects_request_merge_failed">Níorbh fhéidir na brainsí a chumasc.</string>
+    <string name="projects_request_merge_unrecorded">Cumascadh na brainsí, ach níorbh fhéidir an t-iarratas cumaisc a mharcáil mar chumasctha fós.</string>
 </resources>

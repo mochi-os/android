@@ -388,4 +388,7 @@
         <item quantity="one">تاکنون %s منبع افزوده شد؛ بقیه در پی می‌آیند</item>
         <item quantity="other">تاکنون %s منبع افزوده شد؛ بقیه در پی می‌آیند</item>
     </plurals>
+    <string name="feeds_post_publishing">در حال ارسال به حساب‌های دیگر شما</string>
+    <string name="feeds_post_publish_failed">همهٔ نسخه‌های پست شما ارسال نشد</string>
+    <string name="feeds_comment_not_sent">ارسال نشد</string>
 </resources>

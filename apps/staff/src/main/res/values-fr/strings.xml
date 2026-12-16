@@ -467,6 +467,7 @@
     <string name="staff_audit_action_order_refund_failed">Échec du remboursement</string>
     <string name="staff_audit_action_payment_refunded">Paiement remboursé</string>
     <string name="staff_audit_action_payment_refund_failed">Échec du remboursement du paiement</string>
+    <string name="staff_audit_action_payment_refund_partial">Paiement partiellement remboursé</string>
     <string name="staff_audit_reason_payment_unavailable">Paiement indisponible</string>
     <string name="staff_audit_reason_duplicate">Compte Stripe lié à un autre compte</string>
     <string name="staff_audit_via_staff">Remboursé par le personnel</string>
@@ -492,4 +493,14 @@
         <item quantity="one">Remboursement de %1$s effectué. %2$s paiement n\'a pas pu être remboursé</item>
         <item quantity="other">Remboursement de %1$s effectué. %2$s paiements n\'ont pas pu être remboursés</item>
     </plurals>
+    <string name="staff_listing_created">Créé</string>
+    <string name="staff_listing_pricing">Tarification</string>
+    <string name="staff_listing_pricing_auction">Enchère</string>
+    <string name="staff_listing_pricing_fixed">Prix fixe</string>
+    <string name="staff_listing_pricing_pwyw">Payez ce que vous voulez</string>
+    <string name="staff_listing_pricing_subscription">Abonnement</string>
+    <string name="staff_listing_type">Type</string>
+    <string name="staff_listing_factor_ai_unavailable">Évaluation par IA indisponible</string>
+    <string name="staff_listing_factor_no_factors">Score faible sans facteurs justificatifs</string>
+    <string name="staff_listing_factor_parse_error">Réponse de l\'IA illisible</string>
 </resources>

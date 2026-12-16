@@ -430,4 +430,11 @@
     <string name="auth_oauth_email_exists_unnamed">அந்த மின்னஞ்சலுடன் கணக்கு ஏற்கனவே உள்ளது. முதலில் உள்நுழைந்து, பின்னர் உங்கள் அங்கீகார அமைப்புகளிலிருந்து நீங்கள் பயன்படுத்திய கணக்கை இணைக்கவும்.</string>
     <string name="auth_oauth_email_unverified_unnamed">அந்தக் கணக்கின் மின்னஞ்சல் சரிபார்க்கப்படவில்லை</string>
     <string name="auth_oauth_already_linked_unnamed">அந்த கணக்கு ஏற்கனவே மற்றொரு பயனருடன் இணைக்கப்பட்டுள்ளது</string>
+    <string name="auth_unsent">குறியீடு எதுவும் அனுப்பப்படவில்லை.</string>
+    <string name="auth_unsent_limit">குறியீடு எதுவும் அனுப்பப்படவில்லை: மிக அதிகமான குறியீடுகள் கோரப்பட்டுள்ளன. பிறகு மீண்டும் முயலவும்.</string>
+    <string name="auth_unsent_delivery">குறியீடு எதுவும் அனுப்பப்படவில்லை: மின்னஞ்சலை அனுப்ப முடியவில்லை. பிறகு மீண்டும் முயலவும்.</string>
+    <string name="auth_unsent_disabled">குறியீடு எதுவும் அனுப்பப்படவில்லை: இந்தச் சேவையகம் உள்நுழைவுக் குறியீடுகளை மின்னஞ்சலில் அனுப்புவதில்லை.</string>
+    <string name="auth_unsent_signup">குறியீடு எதுவும் அனுப்பப்படவில்லை: இந்தச் சேவையகம் புதிய கணக்குகளை ஏற்கவில்லை.</string>
+    <string name="auth_unsent_address">குறியீடு எதுவும் அனுப்பப்படவில்லை: மின்னஞ்சல் முகவரி செல்லாது.</string>
+    <string name="file_too_large">கோப்பு மிகப் பெரியது</string>
 </resources>

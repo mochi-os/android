@@ -78,6 +78,7 @@ import org.mochios.android.i18n.formatTimestamp
 import org.mochios.android.ui.components.RssRevokeDialog
 import org.mochios.android.ui.components.EmptyState
 import org.mochios.android.ui.components.ErrorState
+import org.mochios.android.ui.components.ForgetGone
 import org.mochios.android.ui.components.MochiAlertDialog
 import org.mochios.android.ui.components.MochiButton
 import org.mochios.android.ui.components.MochiIconButton
@@ -88,6 +89,7 @@ import org.mochios.wikis.model.WikiInfo
 import org.mochios.wikis.model.WikiPage
 import org.mochios.wikis.model.WikiPermissions
 import org.mochios.wikis.navigation.WikisApp
+import org.mochios.wikis.navigation.openWikis
 import org.mochios.wikis.ui.components.LocalWikiContext
 import org.mochios.wikis.ui.components.MarkdownContent
 import org.mochios.wikis.ui.components.TagManager
@@ -97,6 +99,7 @@ import org.mochios.wikis.ui.components.WikiDrawerViewModel
 import org.mochios.wikis.ui.components.WikiNavDrawer
 import org.mochios.wikis.ui.dialog.RenamePageDialog
 import org.mochios.wikis.ui.router.RememberWikiPage
+import org.mochios.wikis.ui.router.WIKIS_FEATURE
 import org.mochios.wikis.ui.router.forgetWiki
 import org.mochios.wikis.ui.router.wikiNames
 import org.mochios.android.R as MochiR
@@ -137,12 +140,20 @@ fun PageViewScreen(
     // picked.
     RememberWikiPage(viewModel.wikiId, viewModel.slug, wikiNames(state.wiki))
 
-    // A wiki that no longer answers is not opened at the next launch.
-    LaunchedEffect(state.error) {
-        if (state.error is MochiError.NotFoundError && state.wiki == null) {
-            forgetWiki(context, viewModel.wikiId, null)
-        }
+    // A wiki that no longer answers is not opened at the next launch, nor is
+    // its page; one the router reopened gives way to the wiki list at once,
+    // as Feeds and Forums give way to theirs.
+    val wikiMissing = state.error is MochiError.NotFoundError && state.wiki == null
+    LaunchedEffect(wikiMissing) {
+        if (wikiMissing) forgetWiki(context, viewModel.wikiId, null)
     }
+    ForgetGone(
+        feature = WIKIS_FEATURE,
+        id = viewModel.wikiId,
+        missing = wikiMissing,
+        names = { wikiNames(state.wiki) },
+        onAll = { navController.openWikis() },
+    )
 
     val lifecycleOwner = LocalLifecycleOwner.current
     DisposableEffect(lifecycleOwner) {
@@ -157,7 +168,10 @@ fun PageViewScreen(
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
 
-    // Side-effect events from the ViewModel (clipboard, error toast).
+    // Side-effect events from the ViewModel (clipboard, error toast). Each
+    // snackbar is shown from its own coroutine: showSnackbar waits until the
+    // snackbar has gone, and the collector would hold every later event
+    // (a delete's, a copied feed address) that long.
     LaunchedEffect(Unit) {
         viewModel.events.collect { event ->
             when (event) {
@@ -169,7 +183,7 @@ fun PageViewScreen(
                         always = event.replaced,
                     )
                 }
-                is PageViewEvent.RssExists -> {
+                is PageViewEvent.RssExists -> launch {
                     // Replacing retires the URL already handed out, so it takes
                     // a deliberate tap rather than happening silently.
                     val chose = snackbar.showSnackbar(
@@ -181,13 +195,13 @@ fun PageViewScreen(
                         viewModel.copyRssUrl(event.mode, regenerate = true)
                     }
                 }
-                is PageViewEvent.RssRevoked -> snackbar.showSnackbar(rssRevokedMsg)
-                is PageViewEvent.ShowError -> {
+                is PageViewEvent.RssRevoked -> launch { snackbar.showSnackbar(rssRevokedMsg) }
+                is PageViewEvent.ShowError -> launch {
                     snackbar.showSnackbar(event.error.userMessage())
                 }
                 is PageViewEvent.Notice -> {
                     val text = resources.getString(event.messageRes, *event.args.toTypedArray())
-                    snackbar.showSnackbar(event.error?.messageOrFallback(text) ?: text)
+                    launch { snackbar.showSnackbar(event.error?.messageOrFallback(text) ?: text) }
                 }
                 PageViewEvent.Deleted -> {
                     showDeleteDialog = false

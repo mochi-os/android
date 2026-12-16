@@ -9,11 +9,17 @@ import android.content.ClipboardManager
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assert
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isDialog
+import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -69,6 +75,7 @@ class DomainCardTest {
         details: DomainDetailsData? = null,
         admin: Boolean = true,
         onAutomatic: (Boolean) -> Unit = {},
+        onTls: (Boolean) -> Unit = {},
     ) {
         rule.setContent {
             DomainCard(
@@ -87,7 +94,7 @@ class DomainCardTest {
                 onUserSearch = {},
                 onClearUserResults = {},
                 onVerify = {},
-                onTls = {},
+                onTls = onTls,
                 onAutomatic = onAutomatic,
                 onDelete = {},
                 onRouteCreate = { _, _, _, _ -> },
@@ -149,7 +156,7 @@ class DomainCardTest {
     @Test
     fun `the delegation dialog keeps what was typed until the delegation is made`() {
         val asked = mutableListOf<Pair<String, String>>()
-        var made: (() -> Unit)? = null
+        var made: ((String?) -> Unit)? = null
         var delegating by mutableStateOf(false)
         rule.setContent {
             DomainCard(
@@ -174,9 +181,9 @@ class DomainCardTest {
                 onRouteCreate = { _, _, _, _ -> },
                 onRouteUpdate = { _, _, _, _, _ -> },
                 onRouteDelete = {},
-                onDelegationCreate = { path, owner, onCreated ->
+                onDelegationCreate = { path, owner, onDone ->
                     asked += path to owner
-                    made = onCreated
+                    made = onDone
                 },
                 onDelegationDelete = { _, _ -> },
             )
@@ -199,9 +206,58 @@ class DomainCardTest {
         delegating = true
         rule.onNode(hasText(text(MochiR.string.common_cancel)) and hasAnyAncestor(isDialog())).assertIsNotEnabled()
         delegating = false
-        made!!()
+        // Refused: the reason is said in the dialog, which keeps what was typed.
+        made!!("That path is delegated already")
+        rule.waitForIdle()
+        rule.onNodeWithText("That path is delegated already").assert(SemanticsMatcher.keyIsDefined(SemanticsProperties.Error))
+        rule.onNodeWithText("/blog").assertExists()
+        // Tried again, the reason goes; made, the dialog closes.
+        rule.onNode(hasText(text(R.string.domain_delegation_add)) and hasAnyAncestor(isDialog())).performClick()
+        rule.waitForIdle()
+        rule.onNodeWithText("That path is delegated already").assertDoesNotExist()
+        made!!(null)
         rule.waitForIdle()
         rule.onNodeWithText(text(R.string.domain_delegation_add_title)).assertDoesNotExist()
+    }
+
+    @Test
+    fun `a failed user search is said on the user field, and a failed read of the targets in the route dialog`() {
+        val shown = domain.copy(verified = 1)
+        rule.setContent {
+            DomainCard(
+                domain = shown,
+                details = DomainDetailsData(domain = shown, admin = true),
+                isLoadingDetails = false,
+                detailsError = null,
+                isVerifying = false,
+                isAdmin = true,
+                isDelegating = false,
+                apps = emptyList(),
+                entities = emptyList(),
+                userResults = emptyList(),
+                onExpand = {},
+                onLoadRouteTargets = {},
+                onUserSearch = {},
+                onClearUserResults = {},
+                onVerify = {},
+                onTls = {},
+                onAutomatic = {},
+                onDelete = {},
+                onRouteCreate = { _, _, _, _ -> },
+                onRouteUpdate = { _, _, _, _, _ -> },
+                onRouteDelete = {},
+                onDelegationCreate = { _, _, _ -> },
+                onDelegationDelete = { _, _ -> },
+                routeTargetsError = "Apps could not be read",
+                userSearchError = "Search is down",
+            )
+        }
+        rule.onNodeWithContentDescription(text(MochiR.string.common_expand)).performClick()
+        rule.onNodeWithText(text(R.string.domain_delegation_add)).performClick()
+        rule.onNodeWithText("Search is down").assertExists()
+        rule.onNode(hasText(text(MochiR.string.common_cancel)) and hasAnyAncestor(isDialog())).performClick()
+        rule.onNodeWithText(text(R.string.route_add)).performClick()
+        rule.onNodeWithText("Apps could not be read").assert(SemanticsMatcher.keyIsDefined(SemanticsProperties.Error))
     }
 
     @Test
@@ -251,5 +307,84 @@ class DomainCardTest {
         assertEquals("feeds", routeTarget(Route(method = "app", target = "feeds")))
         assertEquals("https://example.org/a", routeTarget(Route(method = "redirect", target = "https://example.org/a")))
         assertEquals("Feeds", routeTarget(Route(method = "app", target = id, targetName = "Feeds")))
+    }
+
+    @Test
+    fun `turning automatic certificates off with none installed by hand asks first`() {
+        val asked = mutableListOf<Boolean>()
+        val shown = domain.copy(verified = 1, tls = 1)
+        card(shown = shown, details = DomainDetailsData(domain = shown, admin = true), onTls = { asked += it })
+        rule.onNodeWithContentDescription(text(MochiR.string.common_expand)).performClick()
+        rule.onNode(isToggleable()).performClick()
+        rule.waitForIdle()
+        assertEquals("THE POINT: nothing changes before it is confirmed", emptyList<Boolean>(), asked)
+        rule.onNodeWithText(text(R.string.domain_tls_off_title)).assertExists()
+        rule.onNode(hasText(text(MochiR.string.common_cancel)) and hasAnyAncestor(isDialog())).performClick()
+        rule.waitForIdle()
+        assertEquals("backed out of, nothing changes", emptyList<Boolean>(), asked)
+        rule.onNode(isToggleable()).performClick()
+        rule.onNode(hasText(text(R.string.domain_tls_off)) and hasAnyAncestor(isDialog())).performClick()
+        rule.waitForIdle()
+        assertEquals(listOf(false), asked)
+        rule.onNodeWithText(text(R.string.domain_tls_off_title)).assertDoesNotExist()
+    }
+
+    @Test
+    fun `turning them off with a certificate installed by hand, or on, asks nothing`() {
+        val asked = mutableListOf<Boolean>()
+        var shown by mutableStateOf(domain.copy(verified = 1, tls = 1, certificate = true))
+        rule.setContent {
+            DomainCard(
+                domain = shown,
+                details = DomainDetailsData(domain = shown, admin = true),
+                isLoadingDetails = false,
+                detailsError = null,
+                isVerifying = false,
+                isAdmin = true,
+                isDelegating = false,
+                apps = emptyList(),
+                entities = emptyList(),
+                userResults = emptyList(),
+                onExpand = {},
+                onLoadRouteTargets = {},
+                onUserSearch = {},
+                onClearUserResults = {},
+                onVerify = {},
+                onTls = { asked += it },
+                onAutomatic = {},
+                onDelete = {},
+                onRouteCreate = { _, _, _, _ -> },
+                onRouteUpdate = { _, _, _, _, _ -> },
+                onRouteDelete = {},
+                onDelegationCreate = { _, _, _ -> },
+                onDelegationDelete = { _, _ -> },
+            )
+        }
+        rule.onNodeWithContentDescription(text(MochiR.string.common_expand)).performClick()
+        rule.onNode(isToggleable()).performClick()
+        rule.waitForIdle()
+        assertEquals(listOf(false), asked)
+        rule.onNodeWithText(text(R.string.domain_tls_off_title)).assertDoesNotExist()
+        shown = shown.copy(tls = 0, certificate = false)
+        rule.onNode(isToggleable()).performClick()
+        rule.waitForIdle()
+        assertEquals(listOf(false, true), asked)
+        rule.onNodeWithText(text(R.string.domain_tls_off_title)).assertDoesNotExist()
+    }
+
+    @Test
+    fun `a route the caller may not change offers no edit or delete`() {
+        val shown = domain.copy(verified = 1)
+        val routes = listOf(
+            Route(domain = "a.example", path = "/admin", manageable = false),
+            Route(domain = "a.example", path = "/mine"),
+        )
+        card(shown = shown, details = DomainDetailsData(domain = shown, routes = routes), admin = false)
+        rule.onNodeWithContentDescription(text(MochiR.string.common_expand)).performClick()
+        rule.waitForIdle()
+        rule.onNodeWithText("/admin").assertExists()
+        // One pair of buttons, for the delegate's own route.
+        rule.onAllNodesWithContentDescription(text(R.string.route_edit)).assertCountEquals(1)
+        rule.onAllNodesWithContentDescription(text(R.string.route_delete)).assertCountEquals(1)
     }
 }

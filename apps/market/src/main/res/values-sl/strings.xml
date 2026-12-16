@@ -756,4 +756,8 @@
     <string name="market_checkout_unpaid">Plačilo ni dokončano</string>
     <string name="market_checkout_check_failed">Neuspešno preverjanje plačila</string>
     <string name="market_checkout_payment_processing">Plačilo se obdeluje</string>
+    <string name="market_region_field_no_results">Ni najdenih rezultatov</string>
+    <string name="market_checkout_shipping_none">Ta oglas se ne pošilja v to državo: %1$s</string>
+    <string name="market_listing_detail_closing">Dražba se zapira…</string>
+    <string name="market_listing_detail_sale_lapsed">Niste plačali pravočasno, zato je ta prodaja potekla.</string>
 </resources>

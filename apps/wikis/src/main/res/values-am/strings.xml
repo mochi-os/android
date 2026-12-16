@@ -326,4 +326,5 @@
     </plurals>
     <string name="wikis_settings_source_deleted">የምንጩ ዊኪ ተሰርዟል።</string>
     <string name="wikis_editor_changed">ይህ ገጽ በሌላ ቦታ ተቀይሯል።</string>
+    <string name="wikis_history_viewing_deleted">የ%1$s ታሪክን በመመልከት ላይ፣ ገጹ ተሰርዟል</string>
 </resources>

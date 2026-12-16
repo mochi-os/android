@@ -467,6 +467,7 @@
     <string name="staff_audit_action_order_refund_failed">రీఫండ్ విఫలమైంది</string>
     <string name="staff_audit_action_payment_refunded">పేమెంట్ రీఫండ్ చేయబడింది</string>
     <string name="staff_audit_action_payment_refund_failed">పేమెంట్ రీఫండ్ విఫలమైంది</string>
+    <string name="staff_audit_action_payment_refund_partial">పేమెంట్ పాక్షికంగా రీఫండ్ చేయబడింది</string>
     <string name="staff_audit_reason_payment_unavailable">పేమెంట్ అందుబాటులో లేదు</string>
     <string name="staff_audit_reason_duplicate">Stripe ఖాతా వేరొక ఖాతాకు లింక్ చేయబడింది</string>
     <string name="staff_audit_via_staff">సిబ్బంది రీఫండ్ చేశారు</string>
@@ -492,4 +493,14 @@
         <item quantity="one">%1$s రీఫండ్ చేయబడింది; %2$s ఛార్జీని రీఫండ్ చేయలేకపోయాం</item>
         <item quantity="other">%1$s రీఫండ్ చేయబడింది; %2$s ఛార్జీలను రీఫండ్ చేయలేకపోయాం</item>
     </plurals>
+    <string name="staff_listing_created">సృష్టించబడింది</string>
+    <string name="staff_listing_pricing">ధరల నిర్ణయం</string>
+    <string name="staff_listing_pricing_auction">వేలం</string>
+    <string name="staff_listing_pricing_fixed">నిర్ణీత ధర</string>
+    <string name="staff_listing_pricing_pwyw">మీకు కావలసినది చెల్లించండి</string>
+    <string name="staff_listing_pricing_subscription">చందా</string>
+    <string name="staff_listing_type">రకం</string>
+    <string name="staff_listing_factor_ai_unavailable">AI స్కోరింగ్ అందుబాటులో లేదు</string>
+    <string name="staff_listing_factor_no_factors">మద్దతు కారకాలు లేని తక్కువ స్కోర్</string>
+    <string name="staff_listing_factor_parse_error">AI ప్రతిస్పందనను చదవలేకపోయాం</string>
 </resources>

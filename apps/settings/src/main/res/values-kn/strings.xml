@@ -697,4 +697,12 @@
     <string name="system_status_bluesky_relay">Bluesky ರಿಲೇ</string>
     <string name="domain_handles">ಬಳಕೆದಾರಹೆಸರುಗಳು</string>
     <string name="domain_handles_open">ಎಲ್ಲರಿಗೂ ತೆರೆಯಿರಿ</string>
+    <string name="system_settings_file_large">ಫೈಲ್ ತುಂಬಾ ದೊಡ್ಡದಾಗಿದೆ</string>
+    <string name="account_data_new">ಹೊಸ ರಫ್ತು</string>
+    <string name="sessions_tokens">ಟೋಕನ್‌ಗಳು</string>
+    <string name="sessions_revoke_token_title">ಈ ಟೋಕನ್ ಹಿಂಪಡೆಯಬೇಕೆ?</string>
+    <string name="sessions_revoke_token_message">ಇದನ್ನು ಬಳಸುವ ಯಾವುದೂ ಇನ್ನು ಮುಂದೆ ನಿಮ್ಮ ಪರವಾಗಿ ಕಾರ್ಯನಿರ್ವಹಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ.</string>
+    <string name="domain_tls_off_title">ಸ್ವಯಂಚಾಲಿತ ಪ್ರಮಾಣಪತ್ರಗಳನ್ನು ಆಫ್ ಮಾಡುವುದೇ?</string>
+    <string name="domain_tls_off_message">\"%1$s\" ಗಾಗಿ ಯಾವುದೇ ಪ್ರಮಾಣಪತ್ರವನ್ನು ಸ್ಥಾಪಿಸಲಾಗಿಲ್ಲ, ಆದ್ದರಿಂದ ನೀವು ಒಂದನ್ನು ಸ್ಥಾಪಿಸುವವರೆಗೆ ಅದು HTTPS ಮೂಲಕ ಸೇವೆ ನೀಡುವುದನ್ನು ನಿಲ್ಲಿಸುತ್ತದೆ.</string>
+    <string name="domain_tls_off">ಆಫ್ ಮಾಡಿ</string>
 </resources>

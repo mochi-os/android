@@ -342,4 +342,7 @@
     <string name="projects_create_attachments_failed">Nepodarilo sa pripojiť: %1$s</string>
     <string name="projects_activity_unknown">Neznáme</string>
     <string name="projects_create_allow_search">Povoliť komukoľvek vyhľadávať projekt</string>
+    <string name="projects_create_attachment_unreadable">Nepodarilo sa prečítať súbor</string>
+    <string name="projects_request_merge_failed">Vetvy sa nepodarilo zlúčiť.</string>
+    <string name="projects_request_merge_unrecorded">Vetvy boli zlúčené, ale merge request sa zatiaľ nepodarilo označiť ako zlúčený.</string>
 </resources>

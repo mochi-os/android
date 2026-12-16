@@ -146,4 +146,24 @@ class CheckoutFlowsTest {
         assertEquals(listOf("s1", "s2", "s3"), model.uiState.value.options.map { it.id })
         assertEquals("s1", model.uiState.value.optionId)
     }
+
+    @Test
+    fun `a country no option ships to is said, and Pay waits`() {
+        server.data(
+            "-/listings/viewer/get",
+            """{"listing": {"id": "l1", "title": "Lamp", "price": 1000, "currency": "gbp", "pricing": "fixed",
+                "type": "physical", "status": "active", "shipping": 1},
+                "shipping": [{"id": "s1", "listing": "l1", "region": "GB", "price": 300, "currency": "gbp"}]}""",
+        )
+        val model = model()
+        model.onDeliveryChanged(DeliveryMethod.SHIPPING)
+        assertFalse("no country yet: every option, nothing to say", model.uiState.value.shipsNowhere)
+        model.onAddressChanged(name = "Ana", line1 = "1 Rue", city = "Paris", country = "FR")
+        val state = model.uiState.value
+        assertTrue("THE POINT (#346): a buyer in a country nothing ships to is told", state.shipsNowhere)
+        assertEquals(emptyList<String>(), state.options.map { it.id })
+        assertFalse(state.canSubmit)
+        model.onAddressChanged(name = "Ana", line1 = "1 Road", city = "York", country = "GB")
+        assertFalse("a country an option covers: the picker", model.uiState.value.shipsNowhere)
+    }
 }

@@ -47,4 +47,6 @@
     <string name="projects_request_delete_message">¿Seguro que quieres eliminar esta solicitud de fusión?</string>
     <string name="projects_create_attachments_failed">No se pudo adjuntar: %1$s</string>
     <string name="projects_create_allow_search">Permitir a cualquier persona buscar el proyecto</string>
+    <string name="projects_request_merge_failed">No se pudieron fusionar las ramas.</string>
+    <string name="projects_request_merge_unrecorded">Las ramas se fusionaron, pero todavía no se pudo marcar la solicitud de fusión como fusionada.</string>
 </resources>

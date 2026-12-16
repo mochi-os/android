@@ -430,4 +430,11 @@
     <string name="auth_oauth_email_exists_unnamed">Այդ էլփոստով հաշիվ արդեն գոյություն ունի։ Նախ մուտք գործեք, ապա կապեք ձեր օգտագործած հաշիվը ձեր նույնականացման կարգավորումներից։</string>
     <string name="auth_oauth_email_unverified_unnamed">Այդ հաշվի էլ. փոստը ստուգված չէ</string>
     <string name="auth_oauth_already_linked_unnamed">Այդ հաշիվն արդեն կապակցված է մեկ այլ օգտատիրոջ հետ</string>
+    <string name="auth_unsent">Կոդ չի ուղարկվել։</string>
+    <string name="auth_unsent_limit">Կոդ չի ուղարկվել՝ չափազանց շատ կոդեր են պահանջվել։ Փորձեք ավելի ուշ։</string>
+    <string name="auth_unsent_delivery">Կոդ չի ուղարկվել՝ նամակը չհաջողվեց ուղարկել։ Փորձեք ավելի ուշ։</string>
+    <string name="auth_unsent_disabled">Կոդ չի ուղարկվել՝ այս սերվերը մուտքի կոդեր էլ. փոստով չի ուղարկում։</string>
+    <string name="auth_unsent_signup">Կոդ չի ուղարկվել՝ այս սերվերը նոր հաշիվներ չի ընդունում։</string>
+    <string name="auth_unsent_address">Կոդ չի ուղարկվել՝ էլ. փոստի հասցեն վավեր չէ։</string>
+    <string name="file_too_large">Ֆայլը շատ մեծ է</string>
 </resources>

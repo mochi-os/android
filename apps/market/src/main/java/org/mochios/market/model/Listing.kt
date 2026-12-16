@@ -42,6 +42,12 @@ data class Listing(
     @SerializedName("seller_rating") val sellerRating: Double? = null,
     @SerializedName("seller_reviews") val sellerReviews: Long? = null,
     @SerializedName("seller_onboarded") val sellerOnboarded: Long? = null,
+    /**
+     * On a row of the seller's own listings (`listings/mine`): an appeal of
+     * this held or rejected listing is undecided, so another is refused.
+     * Null elsewhere, so a saved listing's snapshot does not carry it.
+     */
+    @SerializedName("appeal_pending") val appealPending: Boolean? = null,
 )
 
 /**

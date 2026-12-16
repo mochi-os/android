@@ -697,4 +697,12 @@
     <string name="system_status_bluesky_relay">Bluesky रिले</string>
     <string name="domain_handles">हैंडल</string>
     <string name="domain_handles_open">सभे खातिर खोलीं</string>
+    <string name="system_settings_file_large">फाइल बहुत बड़ बा</string>
+    <string name="account_data_new">नया निर्यात</string>
+    <string name="sessions_tokens">टोकन</string>
+    <string name="sessions_revoke_token_title">ई टोकन वापस लीं?</string>
+    <string name="sessions_revoke_token_message">एकर इस्तेमाल करे वाला कुछुओ अब रउआ ओर से काम ना कर पाई।</string>
+    <string name="domain_tls_off_title">स्वचालित प्रमाणपत्र बंद करीं?</string>
+    <string name="domain_tls_off_message">\"%1$s\" खातिर कवनो प्रमाणपत्र इंस्टॉल नइखे भइल, एह से जब ले रउआ एगो इंस्टॉल ना करीं तब ले ई HTTPS पर काम करल बंद कर दी।</string>
+    <string name="domain_tls_off">बंद करीं</string>
 </resources>

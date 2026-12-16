@@ -282,16 +282,19 @@ class ListingsViewModel @Inject constructor(
     }
 }
 
-/** Sends [pending] to the Comptroller, with [reason] and [notes] where given. */
+/**
+ * Sends [pending] to the Comptroller, with [reason] and [notes] where given;
+ * answers the listing row as the action left it.
+ */
 internal suspend fun submitListingAction(
     repository: StaffRepository,
     pending: PendingListingAction,
     reason: String,
     notes: String,
-) {
+): PendingListing {
     val id = pending.listing.id
     val written = notes.takeIf { it.isNotBlank() }
-    when (pending.type) {
+    return when (pending.type) {
         ListingActionType.APPROVE -> repository.approveListing(id, written)
         ListingActionType.REJECT -> repository.rejectListing(id, reason.takeIf { it.isNotBlank() }, written)
         ListingActionType.REMOVE -> repository.removeListing(id, reason.takeIf { it.isNotBlank() }, written)

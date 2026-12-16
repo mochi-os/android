@@ -340,4 +340,7 @@
     <string name="projects_create_attachments_failed">അറ്റാച്ച് ചെയ്യാനായില്ല: %1$s</string>
     <string name="projects_activity_unknown">അജ്ഞാതം</string>
     <string name="projects_create_allow_search">ആർക്കും പ്രോജക്റ്റ് തിരയാൻ അനുവദിക്കുക</string>
+    <string name="projects_create_attachment_unreadable">ഫയൽ വായിക്കുന്നതിൽ പരാജയപ്പെട്ടു</string>
+    <string name="projects_request_merge_failed">ബ്രാഞ്ചുകൾ മെർജ് ചെയ്യാൻ കഴിഞ്ഞില്ല.</string>
+    <string name="projects_request_merge_unrecorded">ബ്രാഞ്ചുകൾ മെർജ് ചെയ്തു, പക്ഷേ മെർജ് റിക്വസ്റ്റ് ഇതുവരെ മെർജ് ചെയ്തതായി അടയാളപ്പെടുത്താൻ കഴിഞ്ഞില്ല.</string>
 </resources>

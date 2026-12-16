@@ -326,4 +326,5 @@
     </plurals>
     <string name="wikis_settings_source_deleted">Die bronwiki is uitgevee.</string>
     <string name="wikis_editor_changed">Hierdie bladsy is elders verander.</string>
+    <string name="wikis_history_viewing_deleted">Bekyk geskiedenis vir %1$s, wat geskrap is</string>
 </resources>

@@ -35,6 +35,13 @@ data class PageHistoryResponse(
     val offset: Int = 0,
     /** Where the next page starts, to send back as `cursor`; null when no revision remains. */
     val next: String? = null,
+    /**
+     * The page's own version, 0 from a server that names none. A delete takes
+     * a version and saves no revision, so on a deleted page it is past the
+     * newest revision.
+     */
+    val version: Int = 0,
+    val deleted: Boolean = false,
 )
 
 data class PageRevisionResponse(

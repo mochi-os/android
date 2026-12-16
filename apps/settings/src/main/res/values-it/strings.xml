@@ -700,4 +700,12 @@
     <string name="system_status_bluesky_relay">Servizio di inoltro di Bluesky</string>
     <string name="domain_handles">Nomi utente</string>
     <string name="domain_handles_open">Apri a tutti</string>
+    <string name="system_settings_file_large">File troppo grande</string>
+    <string name="account_data_new">Nuova esportazione</string>
+    <string name="sessions_tokens">Token</string>
+    <string name="sessions_revoke_token_title">Revocare questo token?</string>
+    <string name="sessions_revoke_token_message">Nulla che lo usi potrà più agire per tuo conto.</string>
+    <string name="domain_tls_off_title">Disattivare i certificati automatici?</string>
+    <string name="domain_tls_off_message">Nessun certificato è stato installato per \"%1$s\", quindi smetterà di essere servito su HTTPS finché non ne installi uno.</string>
+    <string name="domain_tls_off">Disattiva</string>
 </resources>

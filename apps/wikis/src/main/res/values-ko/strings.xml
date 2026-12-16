@@ -323,4 +323,5 @@
     </plurals>
     <string name="wikis_settings_source_deleted">원본 위키가 삭제되었어요.</string>
     <string name="wikis_editor_changed">이 페이지가 다른 곳에서 변경되었습니다.</string>
+    <string name="wikis_history_viewing_deleted">%1$s의 기록 보기, 삭제된 페이지</string>
 </resources>

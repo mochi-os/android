@@ -326,4 +326,5 @@
     </plurals>
     <string name="wikis_settings_source_deleted">Upprunawiki hefur verið eytt.</string>
     <string name="wikis_editor_changed">Þessari síðu var breytt annars staðar.</string>
+    <string name="wikis_history_viewing_deleted">Skoðar sögu fyrir %1$s, síðunni hefur verið eytt</string>
 </resources>

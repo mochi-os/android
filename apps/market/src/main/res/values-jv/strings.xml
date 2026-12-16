@@ -737,4 +737,8 @@
     <string name="market_checkout_unpaid">Pembayaran durung rampung</string>
     <string name="market_checkout_check_failed">Gagal mriksa pembayaran</string>
     <string name="market_checkout_payment_processing">Pembayaran lagi diolah</string>
+    <string name="market_region_field_no_results">Ora ana asil</string>
+    <string name="market_checkout_shipping_none">Listing iki ora dikirim menyang negara iki: %1$s</string>
+    <string name="market_listing_detail_closing">Lelang lagi ditutup…</string>
+    <string name="market_listing_detail_sale_lapsed">Sampéyan ora mbayar pas wektuné, mula dodolan iki wis kedaluwarsa.</string>
 </resources>

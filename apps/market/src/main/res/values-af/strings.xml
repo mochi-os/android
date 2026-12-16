@@ -741,4 +741,8 @@
     <string name="market_checkout_unpaid">Betaling nie voltooi nie</string>
     <string name="market_checkout_check_failed">Kon nie die betaling nagaan nie</string>
     <string name="market_checkout_payment_processing">Betaling word verwerk</string>
+    <string name="market_region_field_no_results">Geen resultate gevind nie</string>
+    <string name="market_checkout_shipping_none">Hierdie lys word nie na hierdie land gestuur nie: %1$s</string>
+    <string name="market_listing_detail_closing">Veiling sluit tans…</string>
+    <string name="market_listing_detail_sale_lapsed">Jy het nie betyds betaal nie, dus het hierdie verkoping verval.</string>
 </resources>

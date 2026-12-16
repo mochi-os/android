@@ -430,4 +430,11 @@
     <string name="auth_oauth_email_exists_unnamed">Akun dengan email tersebut sudah ada. Masuk dulu, lalu tautkan akun yang Anda gunakan dari pengaturan auth Anda.</string>
     <string name="auth_oauth_email_unverified_unnamed">Email pada akun tersebut belum diverifikasi</string>
     <string name="auth_oauth_already_linked_unnamed">Akun tersebut sudah ditautkan ke pengguna lain</string>
+    <string name="auth_unsent">Tidak ada kode yang dikirim.</string>
+    <string name="auth_unsent_limit">Tidak ada kode yang dikirim: terlalu banyak kode yang diminta. Coba lagi nanti.</string>
+    <string name="auth_unsent_delivery">Tidak ada kode yang dikirim: email tidak dapat dikirim. Coba lagi nanti.</string>
+    <string name="auth_unsent_disabled">Tidak ada kode yang dikirim: server ini tidak mengirim kode masuk melalui email.</string>
+    <string name="auth_unsent_signup">Tidak ada kode yang dikirim: server ini tidak menerima akun baru.</string>
+    <string name="auth_unsent_address">Tidak ada kode yang dikirim: alamat email tidak valid.</string>
+    <string name="file_too_large">Berkas terlalu besar</string>
 </resources>

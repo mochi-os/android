@@ -741,4 +741,8 @@
     <string name="market_checkout_unpaid">Ödəniş tamamlanmadı</string>
     <string name="market_checkout_check_failed">Ödənişi yoxlamaq alınmadı</string>
     <string name="market_checkout_payment_processing">Ödəniş emal edilir</string>
+    <string name="market_region_field_no_results">Nəticə tapılmadı</string>
+    <string name="market_checkout_shipping_none">Bu elan bu ölkəyə göndərilmir: %1$s</string>
+    <string name="market_listing_detail_closing">Hərrac bağlanır…</string>
+    <string name="market_listing_detail_sale_lapsed">Vaxtında ödəmədiniz, buna görə bu satışın müddəti bitdi.</string>
 </resources>

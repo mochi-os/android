@@ -685,4 +685,12 @@
     <string name="system_status_bluesky_relay">Bluesky 中继</string>
     <string name="domain_handles">用户识别符</string>
     <string name="domain_handles_open">向所有人开放</string>
+    <string name="system_settings_file_large">文件过大</string>
+    <string name="account_data_new">新的导出</string>
+    <string name="sessions_tokens">令牌</string>
+    <string name="sessions_revoke_token_title">撤销此令牌？</string>
+    <string name="sessions_revoke_token_message">任何使用它的程序都将无法再代表你操作。</string>
+    <string name="domain_tls_off_title">要关闭自动获取证书吗？</string>
+    <string name="domain_tls_off_message">\"%1$s\" 尚未安装证书，因此在您安装证书之前将停止通过 HTTPS 提供服务。</string>
+    <string name="domain_tls_off">关闭</string>
 </resources>

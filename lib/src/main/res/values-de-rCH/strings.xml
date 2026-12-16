@@ -14,4 +14,5 @@
     <string name="reactivation_sign_out">Schliessen fortsetzen und abmelden</string>
     <string name="color_picker_white">Weiss</string>
     <string name="auth_network_finish">Geben Sie Ihre E-Mail-Adresse ein, um die Anmeldung mit %1$s abzuschliessen.</string>
+    <string name="file_too_large">Datei zu gross</string>
 </resources>

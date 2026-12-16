@@ -710,4 +710,12 @@
     <string name="system_status_bluesky_relay">Bluesky релеј</string>
     <string name="domain_handles">Надимци</string>
     <string name="domain_handles_open">Отвори за све</string>
+    <string name="system_settings_file_large">Датотека је превелика</string>
+    <string name="account_data_new">Нови извоз</string>
+    <string name="sessions_tokens">Токени</string>
+    <string name="sessions_revoke_token_title">Опозвати овај токен?</string>
+    <string name="sessions_revoke_token_message">Ништа што га користи више неће моћи да делује у ваше име.</string>
+    <string name="domain_tls_off_title">Искључити аутоматске сертификате?</string>
+    <string name="domain_tls_off_message">За \"%1$s\" није инсталиран сертификат, па ће престати да се услужује преко HTTPS-а док га не инсталирате.</string>
+    <string name="domain_tls_off">Искључи</string>
 </resources>

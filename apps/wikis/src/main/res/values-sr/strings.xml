@@ -336,4 +336,5 @@
     </plurals>
     <string name="wikis_settings_source_deleted">Изворни вики је обрисан.</string>
     <string name="wikis_editor_changed">Ова страница је промењена на другом месту.</string>
+    <string name="wikis_history_viewing_deleted">Преглед историје за %1$s, страница је обрисана</string>
 </resources>

@@ -23,6 +23,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.platform.LocalResources
 import org.mochios.android.i18n.LocalFormat
 import org.mochios.android.i18n.formatTimestamp
 import org.mochios.android.ui.components.MochiCard
@@ -33,9 +34,9 @@ import org.mochios.market.model.Warning as WarningModel
 fun WarningsSection(
     warnings: List<WarningModel>,
     modifier: Modifier = Modifier,
-    reasonLabel: (String) -> String = { it },
 ) {
     if (warnings.isEmpty()) return
+    val resources = LocalResources.current
     MochiCard(
         modifier = modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(
@@ -61,7 +62,7 @@ fun WarningsSection(
                 warnings.forEach { w ->
                     Column {
                         Text(
-                            text = reasonLabel(w.reason),
+                            text = moderationReason(w.reason, resources),
                             style = MaterialTheme.typography.bodyMedium,
                         )
                         if (w.created > 0L) {

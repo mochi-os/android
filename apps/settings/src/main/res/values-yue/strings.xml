@@ -687,4 +687,12 @@
     <string name="networks_move_here">搬過嚟呢度</string>
     <string name="domain_handles">帳號代碼</string>
     <string name="domain_handles_open">開放俾所有人</string>
+    <string name="system_settings_file_large">檔案太大</string>
+    <string name="account_data_new">新匯出</string>
+    <string name="sessions_tokens">權杖</string>
+    <string name="sessions_revoke_token_title">撤銷呢個權杖？</string>
+    <string name="sessions_revoke_token_message">用緊佢嘅嘢唔可以再以你嘅身分做嘢。</string>
+    <string name="domain_tls_off_title">關閉自動憑證？</string>
+    <string name="domain_tls_off_message">\"%1$s\" 未安裝任何憑證，所以喺你安裝之前，佢會停止經 HTTPS 提供服務。</string>
+    <string name="domain_tls_off">關閉</string>
 </resources>

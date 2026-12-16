@@ -80,6 +80,13 @@ data class CheckoutUiState(
     /** The shipping options a buyer in [addressCountry] may choose. */
     val options: List<ShippingOption> get() = optionsFor(addressCountry, shipping, regions)
 
+    /**
+     * Whether the buyer has given a country the listing ships to by none of
+     * its options, which the page says in place of an empty picker.
+     */
+    val shipsNowhere: Boolean
+        get() = addressCountry.isNotBlank() && shipping.isNotEmpty() && options.isEmpty()
+
     /** The option postage is charged for: only while delivery is by shipping. */
     val selectedOption: ShippingOption?
         get() = if (delivery == DeliveryMethod.SHIPPING) options.firstOrNull { it.id == optionId } else null

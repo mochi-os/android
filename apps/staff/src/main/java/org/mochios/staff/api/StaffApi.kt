@@ -23,6 +23,7 @@ import org.mochios.staff.model.ModerationLogResponse
 import org.mochios.staff.model.OkResponse
 import org.mochios.staff.model.OrphanedPaymentsResponse
 import org.mochios.staff.model.PaymentRefund
+import org.mochios.staff.model.PendingListing
 import org.mochios.staff.model.PendingListingsResponse
 import org.mochios.staff.model.ConversationResponse
 import org.mochios.staff.model.Report
@@ -218,31 +219,31 @@ interface StaffApi {
         @Query("id") id: String,
     ): Response<ApiResponse<ListingView>>
 
-    /** Approve a pending listing. */
+    /** Approve a pending listing. Answers the listing row as it now stands. */
     @FormUrlEncoded
     @POST("-/listings/approve")
     suspend fun approveListing(
         @Field("id") id: String,
         @Field("notes") notes: String? = null,
-    ): Response<ApiResponse<OkResponse>>
+    ): Response<ApiResponse<PendingListing>>
 
-    /** Reject a pending listing. */
+    /** Reject a pending listing. Answers the listing row as it now stands. */
     @FormUrlEncoded
     @POST("-/listings/reject")
     suspend fun rejectListing(
         @Field("id") id: String,
         @Field("reason") reason: String? = null,
         @Field("notes") notes: String? = null,
-    ): Response<ApiResponse<OkResponse>>
+    ): Response<ApiResponse<PendingListing>>
 
-    /** Take down an already-published listing. */
+    /** Take down an already-published listing. Answers the listing row as it now stands. */
     @FormUrlEncoded
     @POST("-/listings/remove")
     suspend fun removeListing(
         @Field("id") id: String,
         @Field("reason") reason: String? = null,
         @Field("notes") notes: String? = null,
-    ): Response<ApiResponse<OkResponse>>
+    ): Response<ApiResponse<PendingListing>>
 
     // ---- Moderation ----
 

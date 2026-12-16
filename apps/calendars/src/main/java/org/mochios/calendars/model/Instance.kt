@@ -154,9 +154,12 @@ fun regional(named: String?): String? {
 
 /**
  * The body of `-/events`. [truncated] means the range held more occurrences
- * than the server will list, so the view is showing part of it.
+ * than the server will list, so the view is showing part of it: an event
+ * took only its share of the range, or, where [full] says so, the listing
+ * stopped at the most one answer holds.
  */
 data class InstancesResponse(
     val instances: List<Instance> = emptyList(),
     val truncated: Boolean = false,
+    val full: Boolean = false,
 )

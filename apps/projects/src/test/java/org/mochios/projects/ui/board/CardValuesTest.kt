@@ -91,6 +91,9 @@ class CardValuesTest {
     /** A person the project's people do not name. */
     private val stranger = "1StrangerEntityIdNotInThePeopleListAtAll000000000"
 
+    /** The names the objects' answer gives the people they name. */
+    @Volatile private var named = "{}"
+
     private val format = Format(UserPreferences(dateFormat = DateFormat.DD_DOT_MM_YYYY))
 
     /** The project's objects. */
@@ -139,7 +142,7 @@ class CardValuesTest {
                         "views": [{"id": "v1", "name": "Board", "viewtype": "board", "columns": "status", "classes": ["task"]},
                             {"id": "v2", "name": "List", "viewtype": "list"}],
                         "hierarchy": {"task": [""], "bug": ["", "task"]}}"""
-                    "p1/-/objects" -> """{"objects": [$objects], "watched": []}"""
+                    "p1/-/objects" -> """{"objects": [$objects], "watched": [], "people": $named}"""
                     "p1/-/people" -> """{"people": [{"id": "known", "name": "Known Person"}]}"""
                     "-/list" -> """{"projects": [{"id": "p1", "fingerprint": "p1", "name": "Alpha project"}, {"id": "p2", "fingerprint": "p2", "name": "Beta project"}]}"""
                     else -> "{}"
@@ -252,6 +255,25 @@ class CardValuesTest {
         assertTrue(shows(formatFingerprint(fingerprint(stranger))))
         assertFalse("never by id", shows(stranger))
         assertEquals("an unticked box shows nothing", 1, rule.onAllNodesWithText("Signed off").fetchSemanticsNodes().size)
+    }
+
+    // A person picked from the directory since the project's people
+    // were read showed by fingerprint, though the objects' answer names them.
+    @Test
+    fun `a person the project's people lack is named as the objects' answer names them`() {
+        named = """{"$stranger": "Picked Person"}"""
+        board(project("v1"))
+        assertTrue("THE POINT: on a card", shows("Picked Person"))
+        assertFalse("not by fingerprint", shows(formatFingerprint(fingerprint(stranger))))
+        assertTrue("the project's own people as before", shows("Known Person"))
+    }
+
+    @Test
+    fun `a row names a person the project's people lack as the objects' answer does`() {
+        named = """{"$stranger": "Picked Person"}"""
+        tree(project("v2"))
+        assertTrue("THE POINT: on a row", shows("Picked Person"))
+        assertFalse(shows(formatFingerprint(fingerprint(stranger))))
     }
 
     // ---- Titles ----

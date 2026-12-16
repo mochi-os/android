@@ -52,6 +52,14 @@ class TokenTest {
     }
 
     @Test
+    fun `lifetime is the exp less the iat, on the server's clock alone`() {
+        assertEquals(1_800_000L, Token.lifetime(jwt("""{"exp":1700001800,"iat":1700000000}""")))
+        assertNull("no issue", Token.lifetime(jwt("""{"exp":1700001800}""")))
+        assertNull("no life", Token.lifetime(jwt("""{"exp":1700000000,"iat":1700000000}""")))
+        assertNull(Token.lifetime("not-a-jwt"))
+    }
+
+    @Test
     fun `a token without three segments, without exp or with garbage has no expiry`() {
         assertNull(Token.expiry("not-a-jwt"))
         assertNull(Token.expiry(jwt("""{"app":"feeds"}""")))

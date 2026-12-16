@@ -77,6 +77,9 @@ class ChatComposerTest {
     @Volatile private var sendStatus = 200
     @Volatile private var sendError = "The server could not take it"
 
+    /** The refusal's label key, where the core sends one. */
+    @Volatile private var sendLabel: String? = null
+
     @Before
     fun begin() {
         server = MockWebServer()
@@ -98,6 +101,7 @@ class ChatComposerTest {
                     "/chat/c1/-/send" -> {
                         sendGate?.await(5, TimeUnit.SECONDS)
                         if (sendStatus == 200) ok("""{"id": "n1"}""")
+                        else if (sendLabel != null) MockResponse().setResponseCode(sendStatus).setBody("""{"error": "$sendError", "label": "$sendLabel"}""")
                         else MockResponse().setResponseCode(sendStatus).setBody("""{"error": "$sendError"}""")
                     }
                     "/chat/c1/-/messages/edit" -> ok("""{"id": "m1", "edited": 200}""")
@@ -293,6 +297,54 @@ class ChatComposerTest {
         until("the send") { count("/chat/c1/-/send") == 2 && !model.uiState.value.isSending }
         assertEquals("body=secret&unencrypted=true", sent("/chat/c1/-/send"))
         assertNull(model.uiState.value.refusal)
+    }
+
+    /**
+     * A chat everyone else has left refuses a send with 410, or, from an older
+     * chat on a core that sends label keys, with 409 named errors.everyone_left:
+     * not the encryption refusal, so no offer to send unencrypted, but the
+     * failure said once and the members read again.
+     */
+    @Test
+    fun `a send refused because everyone else has left is said once and reads the members again`() {
+        for ((status, label) in listOf(410 to null, 409 to "errors.everyone_left")) {
+            val model = open()
+            sendStatus = status
+            sendError = "Everyone else has left this chat"
+            sendLabel = label
+            val viewed = count("/chat/c1/-/view")
+            model.setDraft("anyone?")
+            model.sendMessage()
+            until("the refusal") { !model.uiState.value.isSending && model.uiState.value.notice != null }
+            assertEquals("anyone?", model.uiState.value.draft)
+            assertNull("THE POINT: no unencrypted send offered for $status $label", model.uiState.value.refusal)
+            assertEquals("Everyone else has left this chat", model.uiState.value.notice?.message)
+            until("the members read again") { count("/chat/c1/-/view") > viewed }
+            model.clearNotice()
+            // A reply in a thread is refused alike.
+            model.openThread(model.uiState.value.messages.single())
+            until("the thread") { model.uiState.value.thread?.isLoading == false }
+            val again = count("/chat/c1/-/view")
+            model.setThreadDraft("anyone there?")
+            model.sendThreadReply()
+            until("the reply's refusal") { model.uiState.value.thread?.isSending == false && model.uiState.value.notice != null }
+            assertEquals("anyone there?", model.uiState.value.thread?.draft)
+            assertNull(model.uiState.value.thread?.refusal)
+            until("the members read again") { count("/chat/c1/-/view") > again }
+        }
+    }
+
+    /** A core that sends label keys names the encryption refusal; its 409 still offers the unencrypted send. */
+    @Test
+    fun `a send refused for want of encryption by its label key offers the unencrypted send`() {
+        val model = open()
+        refuseEncryption()
+        sendLabel = "errors.encryption_lost"
+        model.setDraft("secret")
+        model.sendMessage()
+        until("the refusal") { count("/chat/c1/-/send") == 1 && !model.uiState.value.isSending }
+        assertEquals("The message can no longer be encrypted for everyone in this conversation", model.uiState.value.refusal?.message)
+        assertNull(model.uiState.value.notice)
     }
 
     @Test

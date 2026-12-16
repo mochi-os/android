@@ -337,4 +337,7 @@
     <string name="projects_create_attachments_failed">Mana k\'askachiyta atikurqanchu: %1$s</string>
     <string name="projects_activity_unknown">Mana riqsisqa</string>
     <string name="projects_create_allow_search">Pipas proyectota maskananpaq saqiy</string>
+    <string name="projects_create_attachment_unreadable">Mana archivota ñawinchayta atinchu</string>
+    <string name="projects_request_merge_failed">Mana ramakunata hukllachayta atikurqanchu.</string>
+    <string name="projects_request_merge_unrecorded">Ramakunaqa hukllachasqañam, ichaqa hukllachana mañakuyqa manaraqmi hukllachasqa nispa marcakuyta atinchu.</string>
 </resources>

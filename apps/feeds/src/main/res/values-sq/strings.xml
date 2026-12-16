@@ -388,4 +388,7 @@
         <item quantity="one">Deri tani u shtua %s burim; të tjerat vijnë më pas</item>
         <item quantity="other">Deri tani u shtuan %s burime; të tjerat vijnë më pas</item>
     </plurals>
+    <string name="feeds_post_publishing">Po dërgohet te llogaritë e tjera tuaja</string>
+    <string name="feeds_post_publish_failed">Jo të gjitha kopjet e postimit tuaj u dërguan</string>
+    <string name="feeds_comment_not_sent">Nuk u dërgua</string>
 </resources>

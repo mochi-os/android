@@ -742,4 +742,8 @@
     <string name="market_checkout_unpaid">Kaffaltiin hin xumuramne</string>
     <string name="market_checkout_check_failed">Kaffaltii mirkaneessuun hin danda\'amne</string>
     <string name="market_checkout_payment_processing">Kaffaltiin hojjetamaa jira</string>
+    <string name="market_region_field_no_results">Bu\'aan hin argamne</string>
+    <string name="market_checkout_shipping_none">Tarreeffamni kun gara biyya kanaatti hin ergamu: %1$s</string>
+    <string name="market_listing_detail_closing">Gurgurtaan caaltuu cufamaa jira…</string>
+    <string name="market_listing_detail_sale_lapsed">Yeroon hin kaffalle, kanaaf gurgurtaan kun yeroon isaa darbeera.</string>
 </resources>

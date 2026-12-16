@@ -469,6 +469,7 @@
     <string name="staff_audit_action_order_refund_failed">گەڕاندنەوەی پارە سەرکەوتوو نەبوو</string>
     <string name="staff_audit_action_payment_refunded">پارەدانەکە گەڕێنرایەوە</string>
     <string name="staff_audit_action_payment_refund_failed">گەڕاندنەوەی پارەدان سەرکەوتوو نەبوو</string>
+    <string name="staff_audit_action_payment_refund_partial">پارەدانەکە بە بەشێک گەڕێنرایەوە</string>
     <string name="staff_audit_reason_payment_unavailable">پارەدان بەردەست نییە</string>
     <string name="staff_audit_reason_duplicate">هەژماری Stripe بە هەژمارێکی ترەوە بەستراوە</string>
     <string name="staff_audit_via_staff">ستاف گەڕاندییەوە</string>
@@ -494,4 +495,14 @@
         <item quantity="one">%1$s گەڕێنرایەوە؛ %2$s پارەدان نەگەڕێنرایەوە</item>
         <item quantity="other">%1$s گەڕێنرایەوە؛ %2$s پارەدان نەگەڕێنرایەوە</item>
     </plurals>
+    <string name="staff_listing_created">دروستکرا</string>
+    <string name="staff_listing_pricing">نرخدانان</string>
+    <string name="staff_listing_pricing_auction">مەزایدە</string>
+    <string name="staff_listing_pricing_fixed">نرخی جێگیر</string>
+    <string name="staff_listing_pricing_pwyw">ئەوەی دەتەوێت بیدە</string>
+    <string name="staff_listing_pricing_subscription">بەشداری</string>
+    <string name="staff_listing_type">جۆر</string>
+    <string name="staff_listing_factor_ai_unavailable">خاڵدانانی AI بەردەست نییە</string>
+    <string name="staff_listing_factor_no_factors">خاڵی نزم بێ هۆکاری پشتگیری</string>
+    <string name="staff_listing_factor_parse_error">وەڵامی AI ناخوێنرێتەوە</string>
 </resources>

@@ -37,6 +37,9 @@ import org.mochios.settings.ui.login.StepUpController
 import org.mochios.settings.ui.networks.failureText
 import javax.inject.Inject
 
+/** Why a gift was refused, and whether it is the user named who was not found. */
+data class GiveRefusal(val message: String, val user: Boolean = false)
+
 data class SystemHandlesUiState(
     val isLoading: Boolean = true,
     /** A page of the search, in the server's order: by domain, then each handle with the names under it. */
@@ -174,14 +177,20 @@ class SystemHandlesViewModel @Inject constructor(
         }
 
     /**
-     * Give a handle to the user [username] names, as if they had reserved it;
-     * [onGiven] runs once the server has it, to close the dialog.
+     * Give a handle to the user [username] names, as if they had reserved it.
+     * [onDone] hears null once the server has it, to close the dialog, or why
+     * it refused, for the dialog still open to say.
      */
-    fun give(username: String, name: String, domain: String, onGiven: () -> Unit) =
-        change("give", R.string.handles_give_failed) {
+    fun give(username: String, name: String, domain: String, onDone: (GiveRefusal?) -> Unit) =
+        change("give", R.string.handles_give_failed, onFailure = { e ->
+            // The server names only an unknown user by its status; every
+            // other refusal comes as its words alone.
+            val error = e.toMochiError()
+            onDone(GiveRefusal(failureText(e, R.string.handles_give_failed), user = error is MochiError.NotFoundError))
+        }) {
             api.give(username, name, domain).unwrapEmpty()
             say(R.string.handles_given)
-            onGiven()
+            onDone(null)
         }
 
     /** Release any user's handle once confirmed, behind a step-up whose proof the release spends. */
@@ -209,7 +218,11 @@ class SystemHandlesViewModel @Inject constructor(
     // runs waits here instead of being dropped, and shows as busy meanwhile.
     private val queue = Mutex()
 
-    private fun change(key: String, fallback: Int, block: suspend () -> Unit) {
+    /**
+     * Run [block] in its turn. A failure is said in the snackbar, or handed
+     * to [onFailure] where a dialog still open asked for the change.
+     */
+    private fun change(key: String, fallback: Int, onFailure: ((Exception) -> Unit)? = null, block: suspend () -> Unit) {
         // The same action tapped again while it waits or runs is the one tap.
         if (key in _uiState.value.busy) return
         _uiState.update { it.copy(busy = it.busy + key) }
@@ -220,7 +233,7 @@ class SystemHandlesViewModel @Inject constructor(
                 } catch (e: CancellationException) {
                     throw e
                 } catch (e: Exception) {
-                    _messages.emit(failureText(e, fallback))
+                    if (onFailure != null) onFailure(e) else _messages.emit(failureText(e, fallback))
                 } finally {
                     _uiState.update { it.copy(busy = it.busy - key) }
                 }

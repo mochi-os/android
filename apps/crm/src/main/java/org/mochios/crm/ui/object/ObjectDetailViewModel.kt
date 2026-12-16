@@ -145,6 +145,13 @@ class ObjectDetailViewModel @Inject constructor(
 
     private var currentCrmId: String = ""
     private var currentObjectId: String = ""
+
+    /**
+     * Counts the sheet's openings and closings, so a page of activity read for
+     * one opening is not kept by the next, even of the same object: its page
+     * count is the earlier opening's, and would skip a page.
+     */
+    private var activityEpoch = 0
     /** The in-flight detail fetch, cancelled when the sheet switches object. */
     private var loadJob: Job? = null
 
@@ -160,6 +167,7 @@ class ObjectDetailViewModel @Inject constructor(
      */
     fun close() {
         currentObjectId = ""
+        activityEpoch++
         refreshJobs.values.forEach { job -> job.cancel() }
         refreshJobs.clear()
     }
@@ -185,6 +193,7 @@ class ObjectDetailViewModel @Inject constructor(
             access = access,
             isLoading = carried == null,
         )
+        activityEpoch++
         subscribeWebSocket(crmId)
         // Cancel a fetch still in flight for the object we just left, or a slow
         // response for A lands after the sheet switched to B and puts one
@@ -470,13 +479,14 @@ class ObjectDetailViewModel @Inject constructor(
     private fun loadActivity() {
         val crmId = currentCrmId
         val objectId = currentObjectId
+        val epoch = activityEpoch
         if (_uiState.value.activity.pages == 0) {
             setActivity { it.copy(load = LoadState.Loading) }
         }
         viewModelScope.launch {
             try {
                 val page = repository.getActivity(crmId, objectId, ACTIVITY_PAGE, 0)
-                if (objectId != currentObjectId) return@launch
+                if (epoch != activityEpoch) return@launch
                 setActivity { shown ->
                     shown.copy(
                         entries = (page + shown.entries).distinctBy { entry -> entry.id },
@@ -488,7 +498,7 @@ class ObjectDetailViewModel @Inject constructor(
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                if (objectId != currentObjectId) return@launch
+                if (epoch != activityEpoch) return@launch
                 setActivity { shown ->
                     if (shown.pages == 0) shown.copy(load = LoadState.Failed(e.toMochiError())) else shown
                 }
@@ -512,11 +522,12 @@ class ObjectDetailViewModel @Inject constructor(
         if (!shown.more) return
         val crmId = currentCrmId
         val objectId = currentObjectId
+        val epoch = activityEpoch
         setActivity { it.copy(load = LoadState.Loading) }
         viewModelScope.launch {
             try {
                 val page = repository.getActivity(crmId, objectId, ACTIVITY_PAGE, shown.pages * ACTIVITY_PAGE)
-                if (objectId != currentObjectId) return@launch
+                if (epoch != activityEpoch) return@launch
                 setActivity { now ->
                     now.copy(
                         entries = (now.entries + page).distinctBy { entry -> entry.id },
@@ -528,7 +539,7 @@ class ObjectDetailViewModel @Inject constructor(
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                if (objectId != currentObjectId) return@launch
+                if (epoch != activityEpoch) return@launch
                 setActivity { now -> now.copy(load = LoadState.Failed(e.toMochiError())) }
             }
         }

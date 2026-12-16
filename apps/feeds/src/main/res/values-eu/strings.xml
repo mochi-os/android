@@ -388,4 +388,7 @@
         <item quantity="one">Orain arte %s iturri gehitu da; gainerakoak ondoren datoz</item>
         <item quantity="other">Orain arte %s iturri gehitu dira; gainerakoak ondoren datoz</item>
     </plurals>
+    <string name="feeds_post_publishing">Zure beste kontuetara bidaltzen</string>
+    <string name="feeds_post_publish_failed">Zure argitalpenaren kopia guztiak ez dira bidali</string>
+    <string name="feeds_comment_not_sent">Bidali gabe</string>
 </resources>

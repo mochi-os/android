@@ -430,4 +430,11 @@
     <string name="auth_oauth_email_exists_unnamed">ओह ईमेल वाला खाता पहिले से बा। पहिले साइन इन करीं, फिर आपन प्रमाणीकरण सेटिंग से ऊ खाता जोड़ीं जवना के रउआ इस्तेमाल कइलीं।</string>
     <string name="auth_oauth_email_unverified_unnamed">ओह खाता के ईमेल सत्यापित नइखे</string>
     <string name="auth_oauth_already_linked_unnamed">ऊ खाता पहिले से दूसरा उपयोगकर्ता से जुड़ल बा</string>
+    <string name="auth_unsent">कवनो कोड ना भेजल गइल।</string>
+    <string name="auth_unsent_limit">कवनो कोड ना भेजल गइल: बहुत ढेर कोड माँगल गइल बा। बाद में फेर कोसिस करीं।</string>
+    <string name="auth_unsent_delivery">कवनो कोड ना भेजल गइल: ईमेल ना भेजा सकल। बाद में फेर कोसिस करीं।</string>
+    <string name="auth_unsent_disabled">कवनो कोड ना भेजल गइल: ई सर्वर ईमेल से लॉगिन कोड ना भेजेला।</string>
+    <string name="auth_unsent_signup">कवनो कोड ना भेजल गइल: ई सर्वर नया खाता ना लेत बा।</string>
+    <string name="auth_unsent_address">कवनो कोड ना भेजल गइल: ईमेल पता सही नइखे।</string>
+    <string name="file_too_large">फाइल बहुत बड़ बा</string>
 </resources>

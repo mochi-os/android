@@ -326,4 +326,5 @@
     </plurals>
     <string name="wikis_settings_source_deleted">wiki-ی سەرچاوە سڕاوەتەوە.</string>
     <string name="wikis_editor_changed">ئەم لاپەڕەیە لە شوێنێکی تر گۆڕدراوە.</string>
+    <string name="wikis_history_viewing_deleted">بینینی مێژوو بۆ %1$s، پەڕەکە سڕاوەتەوە</string>
 </resources>

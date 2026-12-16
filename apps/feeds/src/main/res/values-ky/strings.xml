@@ -388,4 +388,7 @@
         <item quantity="one">Азырынча %s булак кошулду; калганы кийин</item>
         <item quantity="other">Азырынча %s булак кошулду; калганы кийин</item>
     </plurals>
+    <string name="feeds_post_publishing">Башка аккаунттарыңызга жөнөтүлүүдө</string>
+    <string name="feeds_post_publish_failed">Постуңуздун бардык көчүрмөлөрү жөнөтүлгөн жок</string>
+    <string name="feeds_comment_not_sent">Жөнөтүлгөн жок</string>
 </resources>

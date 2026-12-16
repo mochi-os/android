@@ -744,4 +744,8 @@
     <string name="market_checkout_unpaid">Zahlung nicht abgeschlossen</string>
     <string name="market_checkout_check_failed">Zahlung konnte nicht geprüft werden</string>
     <string name="market_checkout_payment_processing">Zahlung wird verarbeitet</string>
+    <string name="market_region_field_no_results">Keine Ergebnisse gefunden</string>
+    <string name="market_checkout_shipping_none">Dieses Angebot wird nicht in dieses Land versandt: %1$s</string>
+    <string name="market_listing_detail_closing">Auktion wird beendet…</string>
+    <string name="market_listing_detail_sale_lapsed">Sie haben nicht rechtzeitig bezahlt, daher ist dieser Kauf verfallen.</string>
 </resources>

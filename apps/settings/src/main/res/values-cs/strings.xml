@@ -714,4 +714,12 @@
     <string name="system_status_bluesky_relay">Relé Bluesky</string>
     <string name="domain_handles">Uživatelská jména</string>
     <string name="domain_handles_open">Otevřít všem</string>
+    <string name="system_settings_file_large">Soubor je příliš velký</string>
+    <string name="account_data_new">Nový export</string>
+    <string name="sessions_tokens">Tokeny</string>
+    <string name="sessions_revoke_token_title">Odvolat tento token?</string>
+    <string name="sessions_revoke_token_message">Nic, co ho používá, už nebude moci jednat vaším jménem.</string>
+    <string name="domain_tls_off_title">Vypnout automatické certifikáty?</string>
+    <string name="domain_tls_off_message">Pro \"%1$s\" není nainstalován žádný certifikát, takže se přestane poskytovat přes HTTPS, dokud nějaký nenainstalujete.</string>
+    <string name="domain_tls_off">Vypnout</string>
 </resources>

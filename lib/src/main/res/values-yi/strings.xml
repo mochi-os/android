@@ -430,4 +430,11 @@
     <string name="auth_oauth_email_exists_unnamed">אַ קאָנטע מיט אָט דעם email עקזיסטירט שוין. צייכנט אָן ערשט, און דערנאָך פֿאַרבינדט די קאָנטע וואָס איר האָט גענוצט פֿון אײַערע אויטענטיפֿיקאַציע־אײַנשטעלונגען.</string>
     <string name="auth_oauth_email_unverified_unnamed">דער אי־מייל פֿון יענער קאָנטע איז נישט פֿאַריפֿיצירט</string>
     <string name="auth_oauth_already_linked_unnamed">די קאָנטע איז שוין פֿאַרבונדן צו אַן אַנדער באַניצער</string>
+    <string name="auth_unsent">קיין קאָד איז ניט געשיקט געוואָרן.</string>
+    <string name="auth_unsent_limit">קיין קאָד איז ניט געשיקט געוואָרן: מע האָט געבעטן צו פֿיל קאָדן. פּרוּווט נאָך אַ מאָל שפּעטער.</string>
+    <string name="auth_unsent_delivery">קיין קאָד איז ניט געשיקט געוואָרן: מע האָט ניט געקענט שיקן דעם בליצבריוו. פּרוּווט נאָך אַ מאָל שפּעטער.</string>
+    <string name="auth_unsent_disabled">קיין קאָד איז ניט געשיקט געוואָרן: דער דאָזיקער סערווער שיקט ניט קיין אײַנלאָגירן־קאָדן דורך בליצפּאָסט.</string>
+    <string name="auth_unsent_signup">קיין קאָד איז ניט געשיקט געוואָרן: דער דאָזיקער סערווער נעמט ניט אָן קיין נײַע קאָנטעס.</string>
+    <string name="auth_unsent_address">קיין קאָד איז ניט געשיקט געוואָרן: די בליצפּאָסט־אַדרעס איז ניט גילטיק.</string>
+    <string name="file_too_large">פֿײַל צו גרויס</string>
 </resources>

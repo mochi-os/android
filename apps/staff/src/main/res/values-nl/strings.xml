@@ -467,6 +467,7 @@
     <string name="staff_audit_action_order_refund_failed">Terugbetaling mislukt</string>
     <string name="staff_audit_action_payment_refunded">Betaling terugbetaald</string>
     <string name="staff_audit_action_payment_refund_failed">Terugbetaling van betaling mislukt</string>
+    <string name="staff_audit_action_payment_refund_partial">Betaling gedeeltelijk terugbetaald</string>
     <string name="staff_audit_reason_payment_unavailable">Betaling niet beschikbaar</string>
     <string name="staff_audit_reason_duplicate">Stripe-account gekoppeld aan een ander account</string>
     <string name="staff_audit_via_staff">Terugbetaald door medewerkers</string>
@@ -492,4 +493,14 @@
         <item quantity="one">%1$s terugbetaald; %2$s betaling kon niet worden terugbetaald</item>
         <item quantity="other">%1$s terugbetaald; %2$s betalingen konden niet worden terugbetaald</item>
     </plurals>
+    <string name="staff_listing_created">Aangemaakt</string>
+    <string name="staff_listing_pricing">Prijzen</string>
+    <string name="staff_listing_pricing_auction">Veiling</string>
+    <string name="staff_listing_pricing_fixed">Vaste prijs</string>
+    <string name="staff_listing_pricing_pwyw">Betaal wat je wilt</string>
+    <string name="staff_listing_pricing_subscription">Abonnement</string>
+    <string name="staff_listing_type">Type</string>
+    <string name="staff_listing_factor_ai_unavailable">AI-score niet beschikbaar</string>
+    <string name="staff_listing_factor_no_factors">Lage score zonder onderbouwende factoren</string>
+    <string name="staff_listing_factor_parse_error">AI-antwoord onleesbaar</string>
 </resources>

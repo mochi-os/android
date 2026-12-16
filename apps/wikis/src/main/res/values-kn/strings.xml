@@ -326,4 +326,5 @@
     </plurals>
     <string name="wikis_settings_source_deleted">ಮೂಲ ವಿಕಿಯನ್ನು ಅಳಿಸಲಾಗಿದೆ.</string>
     <string name="wikis_editor_changed">ಈ ಪುಟವನ್ನು ಬೇರೆಡೆ ಬದಲಾಯಿಸಲಾಗಿದೆ.</string>
+    <string name="wikis_history_viewing_deleted">%1$s ಇತಿಹಾಸವನ್ನು ವೀಕ್ಷಿಸಲಾಗುತ್ತಿದೆ, ಈ ಪುಟವನ್ನು ಅಳಿಸಲಾಗಿದೆ</string>
 </resources>

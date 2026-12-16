@@ -52,6 +52,8 @@ fun CommentForm(
     isSending: Boolean = false,
     /** The files of a comment being sent, shown until it is in. */
     upload: Upload? = null,
+    /** With [autoFocus], the field takes the focus again each time this changes (a reply to another comment). */
+    focusKey: Any? = null,
 ) {
     val focusRequester = remember { FocusRequester() }
 
@@ -63,7 +65,7 @@ fun CommentForm(
         if (body != initialText) body = initialText
     }
 
-    LaunchedEffect(autoFocus) {
+    LaunchedEffect(autoFocus, focusKey) {
         if (autoFocus) focusRequester.requestFocus()
     }
 

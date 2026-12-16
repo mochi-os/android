@@ -287,9 +287,10 @@ private fun birthday(property: ContactProperty): String {
 /**
  * The fields a contact has one of. Each shows once it holds a value or is
  * added from the Add menu, and stays until it is removed, so emptying one to
- * retype it does not take it away.
+ * retype it does not take it away. Which are shown is the editor's state
+ * ([ContactEditUiState.shown]), so it outlives the screen being rebuilt.
  */
-internal enum class Single { NICKNAME, BIRTHDAY, ORGANISATION, TITLE, URL, NOTE }
+enum class Single { NICKNAME, BIRTHDAY, ORGANISATION, TITLE, URL, NOTE }
 
 /** The single fields the form holds a value in. */
 internal fun ContactForm.filled(): Set<Single> = buildSet {

@@ -434,4 +434,11 @@
     <string name="auth_oauth_email_exists_unnamed">Обліковий запис із цією електронною поштою вже існує. Спочатку ввійдіть, потім зв\'яжіть використаний обліковий запис в налаштуваннях авторизації.</string>
     <string name="auth_oauth_email_unverified_unnamed">Email цього облікового запису не підтверджено</string>
     <string name="auth_oauth_already_linked_unnamed">Цей обліковий запис уже привʼязано до іншого користувача</string>
+    <string name="auth_unsent">Код не надіслано.</string>
+    <string name="auth_unsent_limit">Код не надіслано: запитано забагато кодів. Спробуйте пізніше.</string>
+    <string name="auth_unsent_delivery">Код не надіслано: не вдалося надіслати лист. Спробуйте пізніше.</string>
+    <string name="auth_unsent_disabled">Код не надіслано: цей сервер не надсилає коди для входу електронною поштою.</string>
+    <string name="auth_unsent_signup">Код не надіслано: цей сервер не приймає нові облікові записи.</string>
+    <string name="auth_unsent_address">Код не надіслано: адреса електронної пошти недійсна.</string>
+    <string name="file_too_large">Файл завеликий</string>
 </resources>

@@ -338,4 +338,7 @@
     <string name="projects_create_attachments_failed">Impossibile allegare: %1$s</string>
     <string name="projects_activity_unknown">Sconosciuto</string>
     <string name="projects_create_allow_search">Consenti a chiunque di cercare il progetto</string>
+    <string name="projects_create_attachment_unreadable">Impossibile leggere il file</string>
+    <string name="projects_request_merge_failed">Non è stato possibile unire i branch.</string>
+    <string name="projects_request_merge_unrecorded">I branch sono stati uniti, ma non è stato ancora possibile segnare la richiesta di merge come unita.</string>
 </resources>

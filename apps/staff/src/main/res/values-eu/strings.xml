@@ -467,6 +467,7 @@
     <string name="staff_audit_action_order_refund_failed">Itzulketak huts egin du</string>
     <string name="staff_audit_action_payment_refunded">Ordainketa itzulia</string>
     <string name="staff_audit_action_payment_refund_failed">Ordainketaren itzulketak huts egin du</string>
+    <string name="staff_audit_action_payment_refund_partial">Ordainketa partzialki itzulia</string>
     <string name="staff_audit_reason_payment_unavailable">Ordainketa ez dago erabilgarri</string>
     <string name="staff_audit_reason_duplicate">Stripe kontua beste kontu bati lotuta dago</string>
     <string name="staff_audit_via_staff">Langileek itzulia</string>
@@ -492,4 +493,14 @@
         <item quantity="one">%1$s itzuli dira; ezin izan da %2$s kobrantza itzuli</item>
         <item quantity="other">%1$s itzuli dira; ezin izan dira %2$s kobrantza itzuli</item>
     </plurals>
+    <string name="staff_listing_created">Sortua</string>
+    <string name="staff_listing_pricing">Prezioak</string>
+    <string name="staff_listing_pricing_auction">Enkantea</string>
+    <string name="staff_listing_pricing_fixed">Prezio finkoa</string>
+    <string name="staff_listing_pricing_pwyw">Ordaindu nahi duzuna</string>
+    <string name="staff_listing_pricing_subscription">Harpidetza</string>
+    <string name="staff_listing_type">Mota</string>
+    <string name="staff_listing_factor_ai_unavailable">AA bidezko puntuazioa ez dago erabilgarri</string>
+    <string name="staff_listing_factor_no_factors">Puntuazio baxua, oinarrizko faktorerik gabe</string>
+    <string name="staff_listing_factor_parse_error">AAren erantzuna ezin da irakurri</string>
 </resources>

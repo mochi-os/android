@@ -742,4 +742,8 @@
     <string name="market_checkout_unpaid">გადახდა არ დასრულებულა</string>
     <string name="market_checkout_check_failed">გადახდის შემოწმება ვერ მოხერხდა</string>
     <string name="market_checkout_payment_processing">გადახდა მუშავდება</string>
+    <string name="market_region_field_no_results">შედეგები ვერ მოიძებნა</string>
+    <string name="market_checkout_shipping_none">ეს განცხადება ამ ქვეყანაში არ იგზავნება: %1$s</string>
+    <string name="market_listing_detail_closing">აუქციონი იხურება…</string>
+    <string name="market_listing_detail_sale_lapsed">დროულად არ გადაიხადეთ, ამიტომ ეს გაყიდვა გაუქმდა.</string>
 </resources>

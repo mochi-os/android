@@ -430,4 +430,11 @@
     <string name="auth_oauth_email_exists_unnamed">Një llogari me atë email ekziston tashmë. Hyr së pari, pastaj lidh llogarinë që përdore nga cilësimet e tua të autentikimit.</string>
     <string name="auth_oauth_email_unverified_unnamed">Email-i i asaj llogarie nuk është i verifikuar</string>
     <string name="auth_oauth_already_linked_unnamed">Ajo llogari është lidhur tashmë me një përdorues tjetër</string>
+    <string name="auth_unsent">Nuk u dërgua asnjë kod.</string>
+    <string name="auth_unsent_limit">Nuk u dërgua asnjë kod: janë kërkuar shumë kode. Provoni përsëri më vonë.</string>
+    <string name="auth_unsent_delivery">Nuk u dërgua asnjë kod: email-i nuk mund të dërgohej. Provoni përsëri më vonë.</string>
+    <string name="auth_unsent_disabled">Nuk u dërgua asnjë kod: ky server nuk dërgon kode hyrjeje me email.</string>
+    <string name="auth_unsent_signup">Nuk u dërgua asnjë kod: ky server nuk pranon llogari të reja.</string>
+    <string name="auth_unsent_address">Nuk u dërgua asnjë kod: adresa e email-it nuk është e vlefshme.</string>
+    <string name="file_too_large">Skedari shumë i madh</string>
 </resources>

@@ -350,4 +350,7 @@
     <string name="projects_create_attachments_failed">تعذّر الإرفاق: %1$s</string>
     <string name="projects_activity_unknown">غير معروف</string>
     <string name="projects_create_allow_search">السماح لأي شخص بالبحث عن المشروع</string>
+    <string name="projects_create_attachment_unreadable">فشل قراءة الملف</string>
+    <string name="projects_request_merge_failed">تعذّر دمج الفروع.</string>
+    <string name="projects_request_merge_unrecorded">تم دمج الفروع، لكن تعذّر حتى الآن وضع علامة الدمج على طلب الدمج.</string>
 </resources>

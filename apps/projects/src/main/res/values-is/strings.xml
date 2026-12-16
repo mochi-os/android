@@ -338,4 +338,7 @@
     <string name="projects_create_attachments_failed">Ekki tókst að hengja við: %1$s</string>
     <string name="projects_activity_unknown">Óþekkt</string>
     <string name="projects_create_allow_search">Leyfa öllum að leita að verkefninu</string>
+    <string name="projects_create_attachment_unreadable">Tókst ekki að lesa skrá</string>
+    <string name="projects_request_merge_failed">Ekki tókst að sameina greinarnar.</string>
+    <string name="projects_request_merge_unrecorded">Greinarnar voru sameinaðar, en ekki tókst enn að merkja Merge Request sem sameinað.</string>
 </resources>

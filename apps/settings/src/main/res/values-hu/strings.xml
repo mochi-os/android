@@ -697,4 +697,12 @@
     <string name="system_status_bluesky_relay">Bluesky továbbító</string>
     <string name="domain_handles">Felhasználónevek</string>
     <string name="domain_handles_open">Megnyitás mindenkinek</string>
+    <string name="system_settings_file_large">A fájl túl nagy</string>
+    <string name="account_data_new">Új exportálás</string>
+    <string name="sessions_tokens">Tokenek</string>
+    <string name="sessions_revoke_token_title">Visszavonja ezt a tokent?</string>
+    <string name="sessions_revoke_token_message">Semmi, ami használja, nem járhat el többé az Ön nevében.</string>
+    <string name="domain_tls_off_title">Kikapcsolja az automatikus tanúsítványokat?</string>
+    <string name="domain_tls_off_message">A(z) \"%1$s\" tartományhoz nincs tanúsítvány telepítve, ezért nem lesz többé HTTPS-en kiszolgálva, amíg nem telepít egyet.</string>
+    <string name="domain_tls_off">Kikapcsolás</string>
 </resources>

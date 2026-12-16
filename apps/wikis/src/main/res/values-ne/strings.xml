@@ -326,4 +326,5 @@
     </plurals>
     <string name="wikis_settings_source_deleted">स्रोत विकी मेटाइएको छ।</string>
     <string name="wikis_editor_changed">यो पृष्ठ अन्यत्र परिवर्तन गरिएको छ।</string>
+    <string name="wikis_history_viewing_deleted">%1$s को इतिहास हेर्दै, पृष्ठ मेटाइएको छ</string>
 </resources>

@@ -742,4 +742,8 @@
     <string name="market_checkout_unpaid">באַצאָלונג נישט פֿאַרענדיקט</string>
     <string name="market_checkout_check_failed">ניט געלונגען צו קאָנטראָלירן די באַצאָלונג</string>
     <string name="market_checkout_payment_processing">באַצאָלונג ווערט פּראַצעסירט</string>
+    <string name="market_region_field_no_results">קײן רעזולטאַטן נישט געפֿונען</string>
+    <string name="market_checkout_shipping_none">די דאָזיקע רשימה ווערט נישט געשיקט קיין דעם לאַנד: %1$s</string>
+    <string name="market_listing_detail_closing">די אויקציע ווערט פֿאַרמאַכט…</string>
+    <string name="market_listing_detail_sale_lapsed">איר האָט נישט באַצאָלט אין צײַט, דעריבער איז דער פֿאַרקויף אָפּגעפֿאַלן.</string>
 </resources>

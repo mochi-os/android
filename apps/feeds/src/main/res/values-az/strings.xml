@@ -390,4 +390,7 @@
         <item quantity="one">İndiyədək %s mənbə əlavə edildi; qalanları ardınca gələcək</item>
         <item quantity="other">İndiyədək %s mənbə əlavə edildi; qalanları ardınca gələcək</item>
     </plurals>
+    <string name="feeds_post_publishing">Digər hesablarınıza göndərilir</string>
+    <string name="feeds_post_publish_failed">Yazınızın bütün nüsxələri göndərilmədi</string>
+    <string name="feeds_comment_not_sent">Göndərilmədi</string>
 </resources>

@@ -742,4 +742,8 @@
     <string name="market_checkout_unpaid">ਭੁਗਤਾਨ ਪੂਰਾ ਨਹੀਂ ਹੋਇਆ</string>
     <string name="market_checkout_check_failed">ਭੁਗਤਾਨ ਦੀ ਜਾਂਚ ਕਰਨ ਵਿੱਚ ਅਸਫਲ</string>
     <string name="market_checkout_payment_processing">ਭੁਗਤਾਨ ਪ੍ਰੋਸੈਸ ਹੋ ਰਿਹਾ ਹੈ</string>
+    <string name="market_region_field_no_results">ਕੋਈ ਨਤੀਜਾ ਨਹੀਂ ਮਿਲਿਆ</string>
+    <string name="market_checkout_shipping_none">ਇਹ ਲਿਸਟਿੰਗ ਇਸ ਦੇਸ਼ ਵਿੱਚ ਨਹੀਂ ਭੇਜੀ ਜਾਂਦੀ: %1$s</string>
+    <string name="market_listing_detail_closing">ਨਿਲਾਮੀ ਬੰਦ ਹੋ ਰਹੀ ਹੈ…</string>
+    <string name="market_listing_detail_sale_lapsed">ਤੁਸੀਂ ਸਮੇਂ ਸਿਰ ਭੁਗਤਾਨ ਨਹੀਂ ਕੀਤਾ, ਇਸ ਲਈ ਇਹ ਵਿਕਰੀ ਰੱਦ ਹੋ ਗਈ ਹੈ।</string>
 </resources>

@@ -17,10 +17,12 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.SavedStateHandle
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
@@ -42,6 +44,7 @@ import org.mochios.staff.ui.components.LocalStaffMe
 import org.mochios.staff.ui.components.StaffLayout
 import org.mochios.staff.ui.config.ConfigScreen
 import org.mochios.staff.ui.dashboard.DashboardScreen
+import org.mochios.staff.ui.dashboard.DashboardViewModel
 import org.mochios.staff.ui.disputes.DisputesScreen
 import org.mochios.staff.ui.listing.ListingScreen
 import org.mochios.staff.ui.listings.ListingsScreen
@@ -78,8 +81,9 @@ object StaffApp {
     const val TEAM = "staff/team"
     const val TEAM_ADD = "staff/team/add"
 
-    /** The moderation log's route, with the listing it may be opened for. */
-    internal const val MODERATION_ROUTE = "$MODERATION?${ModerationLogViewModel.KEY_LISTING}={${ModerationLogViewModel.KEY_LISTING}}"
+    /** The moderation log's route, with the listing it may be opened for and that listing's title. */
+    internal const val MODERATION_ROUTE = "$MODERATION?${ModerationLogViewModel.KEY_LISTING}={${ModerationLogViewModel.KEY_LISTING}}" +
+        "&${ModerationLogViewModel.KEY_TITLE}={${ModerationLogViewModel.KEY_TITLE}}"
 
     /** The screens the drawer opens, other than the dashboard. */
     private val sections = listOf(LISTINGS, APPEALS, REPORTS, DISPUTES, REVIEWS, MODERATION, CATEGORIES, ACCOUNTS, PAYMENTS, TEAM, CONFIG)
@@ -90,8 +94,9 @@ object StaffApp {
     /** Route of the console's view of the listing [id]; null for an id that cannot be one segment. */
     fun listing(id: String): String? = segment(id)?.let { part -> "staff/listings/view/$part" }
 
-    /** Route of the moderation log narrowed to the listing [id]. */
-    fun moderation(id: String): String = "$MODERATION?${ModerationLogViewModel.KEY_LISTING}=${Uri.encode(id)}"
+    /** Route of the moderation log narrowed to the listing [id], whose title is [title]. */
+    fun moderation(id: String, title: String): String =
+        "$MODERATION?${ModerationLogViewModel.KEY_LISTING}=${Uri.encode(id)}&${ModerationLogViewModel.KEY_TITLE}=${Uri.encode(title)}"
 
     /**
      * The screen a `/staff/<section>` link names, as the Comptroller's
@@ -113,18 +118,57 @@ object StaffApp {
 private const val CATEGORY_SAVED = "category_saved"
 private const val TEAM_MEMBER_ADDED = "team_member_added"
 
+/**
+ * Key the listing view sets on the screen below it once a moderator's
+ * decision on a listing (its id) has been taken there. No staff event tells
+ * of a moderator's own decision, so the listings queue would otherwise still
+ * show the listing undecided, with its actions offered, and the moderation
+ * log and the dashboard would lack the entry just written.
+ */
+internal const val LISTING_DECIDED = "listing_decided"
+
+/** Tells the screen below, whose state is [handle], that a decision on [listing] was taken. */
+internal fun tellListingDecided(handle: SavedStateHandle?, listing: String) {
+    handle?.set(LISTING_DECIDED, listing)
+}
+
+/**
+ * Reads the list again through [reload] when the listing view it opened has
+ * told it of a decision ([tellListingDecided]): the list comes back into
+ * composition as the view is left, so this sees what was set meanwhile. The
+ * key is cleared to null rather than removed, which would detach the flow
+ * and leave a later decision unseen while the list is still composed.
+ */
+@Composable
+internal fun ListingDecidedEffect(handle: SavedStateHandle, reload: () -> Unit) {
+    val current by rememberUpdatedState(reload)
+    LaunchedEffect(handle) {
+        handle.getStateFlow<String?>(LISTING_DECIDED, null).collect { listing ->
+            if (listing != null) {
+                handle[LISTING_DECIDED] = null
+                current()
+            }
+        }
+    }
+}
+
 fun NavGraphBuilder.staffNavGraph(
     navController: NavController,
     onOpenNotifications: () -> Unit,
 ) {
-    composable(StaffApp.HOME) {
+    composable(StaffApp.HOME) { entry ->
+        val viewModel: DashboardViewModel = hiltViewModel()
+        ListingDecidedEffect(entry.savedStateHandle, viewModel::listingDecided)
         StaffLayout(
             navController,
             StaffApp.HOME,
             R.string.staff_sidebar_dashboard,
             topBarActions = { NotificationBell(onClick = onOpenNotifications) },
         ) {
-            DashboardScreen()
+            DashboardScreen(
+                onOpenListing = { listing -> StaffApp.listing(listing)?.let { route -> navController.navigate(route) } },
+                viewModel = viewModel,
+            )
         }
     }
     composable(StaffApp.ACCOUNTS) {
@@ -149,8 +193,9 @@ fun NavGraphBuilder.staffNavGraph(
             )
         }
     }
-    composable(StaffApp.LISTINGS) {
+    composable(StaffApp.LISTINGS) { entry ->
         val viewModel: ListingsViewModel = hiltViewModel()
+        ListingDecidedEffect(entry.savedStateHandle, viewModel::reload)
         val state by viewModel.state.collectAsState()
         var filtersOpen by rememberSaveable { mutableStateOf(false) }
         StaffLayout(
@@ -178,7 +223,8 @@ fun NavGraphBuilder.staffNavGraph(
     ) {
         ListingScreen(
             onBack = { navController.popBackStack() },
-            onOpenHistory = { listing -> navController.navigate(StaffApp.moderation(listing)) },
+            onOpenHistory = { listing, title -> navController.navigate(StaffApp.moderation(listing, title)) },
+            onDecided = { listing -> tellListingDecided(navController.previousBackStackEntry?.savedStateHandle, listing) },
         )
     }
     composable(
@@ -189,10 +235,17 @@ fun NavGraphBuilder.staffNavGraph(
                 nullable = true
                 defaultValue = null
             },
+            navArgument(ModerationLogViewModel.KEY_TITLE) {
+                type = NavType.StringType
+                nullable = true
+                defaultValue = null
+            },
         ),
-    ) {
+    ) { entry ->
+        val viewModel: ModerationLogViewModel = hiltViewModel()
+        ListingDecidedEffect(entry.savedStateHandle, viewModel::reload)
         StaffLayout(navController, StaffApp.MODERATION, R.string.staff_sidebar_moderation) {
-            ModerationLogScreen(navController = navController)
+            ModerationLogScreen(navController = navController, viewModel = viewModel)
         }
     }
     composable(StaffApp.REPORTS) {

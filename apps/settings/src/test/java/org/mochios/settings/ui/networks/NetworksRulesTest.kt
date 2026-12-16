@@ -132,12 +132,15 @@ class NetworksRulesTest {
     }
 
     @Test
-    fun `a handle may be reserved only where a network is hosted and the limit allows`() {
-        val data = NetworksData(networks = listOf("fediverse"), handles = Handles(limit = 1, counted = 0))
+    fun `a handle may be reserved only where a network is hosted, a domain is offered and the limit allows`() {
+        val data = NetworksData(networks = listOf("fediverse"), domains = listOf("example.com"), handles = Handles(limit = 1, counted = 0))
         assertTrue(mayReserve(data))
         assertFalse(mayReserve(data.copy(handles = Handles(limit = 1, counted = 1))))
         assertTrue(mayReserve(data.copy(handles = Handles(limit = 1, counted = 1, unlimited = true))))
         assertFalse(mayReserve(data.copy(networks = emptyList())))
+        // No domain the user may reserve on: every name would be refused.
+        assertFalse(mayReserve(data.copy(domains = emptyList())))
+        assertFalse(mayReserve(data.copy(domains = emptyList(), handles = Handles(unlimited = true))))
     }
 
     @Test

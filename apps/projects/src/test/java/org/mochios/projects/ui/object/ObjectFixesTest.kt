@@ -16,6 +16,9 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextReplacement
 import com.google.gson.Gson
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import okhttp3.OkHttpClient
 import okhttp3.Response
@@ -33,6 +36,7 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.mochios.android.api.MochiError
 import org.mochios.android.auth.SessionManager
 import org.mochios.android.files.FileStore
 import org.mochios.android.format.formatFingerprint
@@ -51,6 +55,7 @@ import org.mochios.projects.R
 import org.mochios.projects.api.ProjectsApi
 import org.mochios.projects.model.Activity
 import org.mochios.projects.model.ActivityDisplay
+import org.mochios.projects.model.MergeCheck
 import org.mochios.projects.model.Project
 import org.mochios.projects.model.ProjectClass
 import org.mochios.projects.model.ProjectDetails
@@ -107,6 +112,12 @@ class ObjectFixesTest {
     /** Whether the merge answers that it recorded the request. */
     @Volatile private var records = true
 
+    /** Whether the merge meets a conflict the check did not see. */
+    @Volatile private var conflicted = false
+
+    /** The repository the merge request names. */
+    @Volatile private var repository = "repo1"
+
     private val asked = ConcurrentLinkedQueue<Pair<String, String>>()
 
     private val format = Format(UserPreferences(dateFormat = DateFormat.DD_DOT_MM_YYYY, timezone = "America/Los_Angeles"))
@@ -130,7 +141,8 @@ class ObjectFixesTest {
                         }
                     })
                 }
-                asked.add(request.path.orEmpty() to request.body.readUtf8())
+                val body = request.body.readUtf8()
+                asked.add(request.path.orEmpty() to body)
                 return when (path) {
                     "/projects/p1/-/objects/o1" -> ok("""{"object": {"id": "o1", "project": "p1", "class": "task"}, "values": {"title": "Old"}}""")
                     "/projects/p1/-/objects/o1/activity" -> {
@@ -144,13 +156,19 @@ class ObjectFixesTest {
                     }
                     "/projects/-/repositories" -> ok("""{"repositories": [{"id": "repo1", "name": "Website"}]}""")
                     "/projects/p1/-/objects/o1/requests" ->
-                        ok("""{"requests": [{"id": "r1", "object": "o1", "repository": "repo1", "source": "fix", "target": "main", "status": "open", "title": "Fix the header", "draft": $draft}]}""")
+                        ok("""{"requests": [{"id": "r1", "object": "o1", "repository": "$repository", "source": "fix", "target": "main", "status": "open", "title": "Fix the header", "draft": $draft, "name": "Shared site"}]}""")
                     "/projects/-/repositories/repo1/merge/check" ->
                         checkFailure?.let { (status, reason) ->
                             MockResponse().setResponseCode(status).setBody("""{"error": "$reason"}""")
                         } ?: ok("""{"mergeable": true, "conflicts": [], "ahead": 1, "behind": 0}""")
-                    "/projects/-/repositories/repo1/merge" ->
-                        ok(if (records) """{"success": true, "recorded": true}""" else """{"success": true}""")
+                    "/projects/-/repositories/repo1/merge" -> when {
+                        conflicted -> ok("""{"success": false, "conflicts": ["header.html"], "recorded": false}""")
+                        records -> ok("""{"success": true, "recorded": true}""")
+                        else -> ok("""{"success": true, "recorded": false}""")
+                    }
+                    // As the server does: only "open" is set by an update.
+                    "/projects/p1/-/objects/o1/requests/r1/update" ->
+                        if (body.contains("status=merged")) MockResponse().setResponseCode(400).setBody("""{"error": "Invalid status"}""") else ok("{}")
                     else -> ok("{}")
                 }
             }
@@ -281,6 +299,11 @@ class ObjectFixesTest {
             Activity(id = "title", action = "updated", field = "title", newvalue = "opt1"),
             Activity(id = "elsewhere", action = "updated", field = "other", newvalue = "v"),
             Activity(id = "gone", action = "linked", field = "relates", newvalue = "deadobject", display = ActivityDisplay()),
+            Activity(
+                id = "deleted", action = "updated", field = "removed",
+                oldvalue = "1StrangerEntityIdNotInThePeopleListAtAll000000000", newvalue = """[{"text":"One","done":true}]""",
+            ),
+            Activity(id = "attached", action = "attached", newvalue = "plan.png"),
         )
         val lines = mutableMapOf<String, ActivityLine>()
         rule.setContent {
@@ -306,6 +329,13 @@ class ObjectFixesTest {
         assertEquals("a text that looks like an option id stays text", "opt1", lines["title"]!!.after)
         assertEquals("a field of another class is not named", context.getString(R.string.projects_activity_made_change), lines["elsewhere"]!!.phrase)
         assertEquals("a link to an object gone is never its id", unknown, lines["gone"]!!.after)
+        // A field the class no longer has printed what it held raw.
+        assertEquals(
+            "THE POINT: a field gone from the class shows the phrase alone",
+            ActivityLine(context.getString(R.string.projects_activity_made_change), null, null),
+            lines["deleted"],
+        )
+        assertEquals("an attachment by its name", ActivityLine(context.getString(R.string.projects_activity_attached), null, "plan.png"), lines["attached"])
     }
 
     // ---- Merge requests ----
@@ -372,18 +402,60 @@ class ObjectFixesTest {
         assertTrue("and no second call sets its status", asked("/projects/p1/-/objects/o1/requests/r1/update").isEmpty())
     }
 
+    // A merge whose request was not recorded set the status itself,
+    // which the server refuses ("Invalid status"), so a merge done was said
+    // to have failed.
     @Test
-    fun `a merge on a server that does not record it sets the status itself`() {
+    fun `a merge whose request is not recorded yet is done, and says so`() {
         records = false
         open()
+        val failures = mutableListOf<MochiError>()
+        val watching = CoroutineScope(Dispatchers.Unconfined).launch { model.actionFailed.collect { error -> failures += error } }
+        val read = asked("/projects/p1/-/objects/o1/requests").size
         model.performMerge("repo1", "fix", "main", "Merge", "merge", "r1")
         until { model.mergeSuccess.value }
+        until { asked("/projects/p1/-/objects/o1/requests").size > read }
         settle()
-        assertEquals(
-            "THE POINT: the older server still has the request merged",
-            1,
-            asked("/projects/p1/-/objects/o1/requests/r1/update").count { (_, body) -> body.contains("status=merged") },
-        )
+        watching.cancel()
+        assertTrue("THE POINT: no status set by the client", asked("/projects/p1/-/objects/o1/requests/r1/update").isEmpty())
+        assertEquals(listOf<MochiError>(MochiError.Local(R.string.projects_request_merge_unrecorded)), failures)
+    }
+
+    @Test
+    fun `a merge that meets a conflict is not taken for done`() {
+        conflicted = true
+        open()
+        val failures = mutableListOf<MochiError>()
+        val watching = CoroutineScope(Dispatchers.Unconfined).launch { model.actionFailed.collect { error -> failures += error } }
+        model.performMerge("repo1", "fix", "main", "Merge", "merge", "r1")
+        until { failures.isNotEmpty() }
+        settle()
+        watching.cancel()
+        assertFalse("THE POINT: not merged", model.mergeSuccess.value)
+        assertEquals(listOf<MochiError>(MochiError.Local(R.string.projects_request_merge_failed)), failures)
+        assertEquals("the conflicts in place of Merge", MergeCheck(canMerge = false, conflicts = listOf("header.html")), model.mergeCheck.value)
+        assertTrue("no status set", asked("/projects/p1/-/objects/o1/requests/r1/update").isEmpty())
+    }
+
+    // A request on a repository not among the reader's own was named by
+    // fingerprint, though the request carries the repository's name.
+    @Test
+    fun `a request on another's repository is named as the request names it`() {
+        repository = "1OtherRepositoryEntityIdNotAmongTheReadersOwn0000"
+        requestsTab()
+        rule.onNodeWithText("Fix the header").performClick()
+        rule.waitForIdle()
+        assertTrue("THE POINT: by the name it carries", shows("Shared site"))
+        assertFalse("not by fingerprint", shows(formatFingerprint(fingerprint(repository))))
+    }
+
+    @Test
+    fun `the reader's own repository is named by its name now`() {
+        requestsTab()
+        rule.onNodeWithText("Fix the header").performClick()
+        rule.waitForIdle()
+        assertTrue(shows("Website"))
+        assertFalse(shows("Shared site"))
     }
 
     @Test

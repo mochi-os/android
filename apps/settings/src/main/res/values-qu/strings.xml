@@ -696,4 +696,12 @@
     <string name="system_status_bluesky_relay">Bluesky relaynin</string>
     <string name="domain_handles">Identificadorkuna</string>
     <string name="domain_handles_open">Llapanpaq kichay</string>
+    <string name="system_settings_file_large">Archivo nishu hatun</string>
+    <string name="account_data_new">Musuq exportay</string>
+    <string name="sessions_tokens">Tokenkuna</string>
+    <string name="sessions_revoke_token_title">Kay tokenta qichunkichu?</string>
+    <string name="sessions_revoke_token_message">Imapas chayta llamk\'achiqqa manaña qanpa rantiykipi ruwanqachu.</string>
+    <string name="domain_tls_off_title">¿Kikinmanta certificadokunata desactivankichu?</string>
+    <string name="domain_tls_off_message">\"%1$s\"-paq mana ima certificadopas instalasqachu, chayrayku HTTPS-wan servichiyta sayachinqa huk certificadota instalanaykikama.</string>
+    <string name="domain_tls_off">Desactivay</string>
 </resources>

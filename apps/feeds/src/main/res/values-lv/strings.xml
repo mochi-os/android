@@ -410,4 +410,7 @@
         <item quantity="one">Pagaidām pievienots %s avots; pārējie sekos</item>
         <item quantity="other">Pagaidām pievienoti %s avoti; pārējie sekos</item>
     </plurals>
+    <string name="feeds_post_publishing">Sūta uz jūsu citiem kontiem</string>
+    <string name="feeds_post_publish_failed">Ne visas jūsu ieraksta kopijas tika nosūtītas</string>
+    <string name="feeds_comment_not_sent">Nav nosūtīts</string>
 </resources>

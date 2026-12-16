@@ -116,6 +116,40 @@ class AssetMintTest {
         assertEquals(fresh, runBlocking { auth.asset("feeds") })
     }
 
+    /** A JWT issued [issued] seconds from now on the server's clock, to end [lasts] seconds later. */
+    private fun skewed(issued: Long, lasts: Long, mark: String): String {
+        val encoder = Base64.getUrlEncoder().withoutPadding()
+        val now = System.currentTimeMillis() / 1000
+        val payload = """{"exp": ${now + issued + lasts}, "iat": ${now + issued}, "mark": "$mark"}"""
+        return encoder.encodeToString("{}".toByteArray()) + "." + encoder.encodeToString(payload.toByteArray()) + ".sig"
+    }
+
+    // The server's clock is 50 minutes behind the phone's: its `exp` is 20
+    // minutes past on the phone's clock, which read the token as ended on
+    // arrival and minted again for every image.
+    @Test
+    fun `a token is held for its own life whatever the phone's clock reads`() {
+        val behind = skewed(-50 * 60, 30 * 60, "behind")
+        minted(behind)
+        assertEquals("THE POINT", behind, runBlocking { auth.asset("feeds") })
+        assertEquals(behind, runBlocking { auth.asset("feeds") })
+        assertEquals("asked once", 1, server.requestCount)
+    }
+
+    @Test
+    fun `a refused token is minted again, and a refusal of one held before is not`() {
+        val first = jwt(30 * 60, "first")
+        val second = jwt(30 * 60, "second")
+        minted(first)
+        minted(second)
+        assertEquals(first, runBlocking { auth.asset("feeds") })
+        auth.refused("feeds", first)
+        assertEquals("THE POINT: minted again", second, runBlocking { auth.asset("feeds") })
+        auth.refused("feeds", first)
+        assertEquals("the one held since stays", second, runBlocking { auth.asset("feeds") })
+        assertEquals(2, server.requestCount)
+    }
+
     @Test
     fun `one minted for another session is minted again`() {
         minted(jwt(30 * 60, "first"))

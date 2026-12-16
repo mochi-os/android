@@ -20,7 +20,9 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -46,6 +48,7 @@ import org.mochios.android.push.Departure
 import org.mochios.android.push.PushService
 import org.mochios.android.push.PushTransport
 import org.mochios.android.push.RegistrationStore
+import org.mochios.android.util.Failures
 import org.mochios.android.util.catching
 import org.mochios.android.util.serverOrigin
 import org.mochios.android.websocket.MochiWebSocket
@@ -68,8 +71,13 @@ sealed class AuthStage {
     /**
      * No usable session anywhere; user must run the AuthNavigation flow.
      * [failure] is why the sign-in just made was refused once it was made.
+     * [entry] counts the flow's entries: a new one each time the stage comes
+     * from where the flow was not on screen, the same while it stays on
+     * screen (through a start-up a sign-in it finished begins), so the host
+     * composes the flow afresh for each entry and the flow starts again once
+     * for it, whatever the activity saved and restored meanwhile.
      */
-    data class NeedsLogin(val failure: MochiError? = null) : AuthStage()
+    data class NeedsLogin(val failure: MochiError? = null, val entry: Long = 0) : AuthStage()
 
     /** Session in hand; fetching app JWT + theme + preferences + language. */
     data object Bootstrapping : AuthStage()
@@ -140,6 +148,34 @@ class AppBootstrapViewModel internal constructor(
     private var readyEpoch: Long = 0L
     private var remint: Job? = null
 
+    // The sign-in flow's entries ([AuthStage.NeedsLogin.entry]): the last
+    // given, the one whose flow handed on the sign-in the next start-up is
+    // for ([onAuthSuccess]), and the one whose flow stays on screen through
+    // the start-up under way, if its sign-in is what began it.
+    private var loginEpoch: Long = 0L
+    @Volatile
+    private var handing: Long? = null
+    @Volatile
+    private var handed: Long? = null
+
+    /**
+     * The sign-in stage, saying [failure]: the flow's entry on screen, while
+     * it is (the sign-in stage, or a start-up its sign-in began), a new entry
+     * otherwise.
+     */
+    @Synchronized
+    private fun login(failure: MochiError? = null): AuthStage.NeedsLogin {
+        val entry = when (val current = _stage.value) {
+            is AuthStage.NeedsLogin -> current.entry
+            AuthStage.Bootstrapping -> handed ?: ++loginEpoch
+            else -> ++loginEpoch
+        }
+        return AuthStage.NeedsLogin(failure, entry)
+    }
+
+    /** The sign-in flow's entry [stage] shows the flow for: see [AuthStage.NeedsLogin.entry]. */
+    fun entry(stage: AuthStage): Long = (stage as? AuthStage.NeedsLogin)?.entry ?: handed ?: 0L
+
     // The account a tapped sign-in prompt named, until the app's start takes
     // it up; see [reauthenticate].
     private var hinted: String? = null
@@ -185,7 +221,7 @@ class AppBootstrapViewModel internal constructor(
                         if (boundId != null && accounts.none { it.identity == boundId } && sessionManager.clearIfBound(boundId)) {
                             unreadStore.stop()
                             webSocket.disconnectAll()
-                            _stage.value = AuthStage.NeedsLogin()
+                            _stage.value = login()
                         }
                     }
 
@@ -288,12 +324,17 @@ class AppBootstrapViewModel internal constructor(
 
     /** User declined every offered account; show the login flow. */
     fun useDifferentServer() {
-        _stage.value = AuthStage.NeedsLogin()
+        _stage.value = login()
     }
 
-    /** AuthNavigation reports successful login. */
+    /**
+     * AuthNavigation reports successful login; so does the identity stage,
+     * once the identity is made. The flow's sign-in keeps the flow on screen
+     * through the start-up, as the same entry ([login]).
+     */
     fun onAuthSuccess() {
         justAuthenticated = true
+        handing = (_stage.value as? AuthStage.NeedsLogin)?.entry
         viewModelScope.launch { bootstrap() }
     }
 
@@ -317,7 +358,7 @@ class AppBootstrapViewModel internal constructor(
      * ([evaluate]) while it waits.
      */
     fun logout() {
-        _stage.value = AuthStage.NeedsLogin()
+        _stage.value = login()
         remint?.cancel()
         // Marked before the session is read, so an accounts change heard in
         // between does not take it up either.
@@ -400,6 +441,7 @@ class AppBootstrapViewModel internal constructor(
      */
     fun reactivate() {
         val purge = (_stage.value as? AuthStage.NeedsReactivation)?.purge ?: 0L
+        handed = null
         _stage.value = AuthStage.Bootstrapping
         viewModelScope.launch {
             try {
@@ -441,7 +483,7 @@ class AppBootstrapViewModel internal constructor(
 
     /** The stage offering [accounts] to sign in as: the sign-in screen when there are none. */
     private fun choice(accounts: List<MochiAccount.Snapshot>): AuthStage =
-        if (accounts.isEmpty()) AuthStage.NeedsLogin() else AuthStage.NeedsAccountChoice(accounts)
+        if (accounts.isEmpty()) login() else AuthStage.NeedsAccountChoice(accounts)
 
     /**
      * Make [snap] the signed-in account, its session kept as the one minted
@@ -455,7 +497,7 @@ class AppBootstrapViewModel internal constructor(
         if (session == null) {
             // The stage first: a server change drops the session held, and
             // the observer above re-evaluates only from the signed-in stages.
-            _stage.value = AuthStage.NeedsLogin()
+            _stage.value = login()
             sessionManager.setServerUrl(snap.server)
             return false
         }
@@ -471,6 +513,10 @@ class AppBootstrapViewModel internal constructor(
     }
 
     private suspend fun bootstrap() {
+        // Whether the flow handed on the sign-in this start-up is for, and
+        // so stays on screen through it.
+        handed = handing
+        handing = null
         _stage.value = AuthStage.Bootstrapping
         remint?.cancel()
 
@@ -496,7 +542,7 @@ class AppBootstrapViewModel internal constructor(
                 // Abandoned after a 401 or an unreachable mint, the read is
                 // cancelled, which is no failure: it is thrown on, not logged.
                 catching { authRepository.getIdentityInfo() }
-                    .onFailure { e -> Log.w(TAG, "getIdentityInfo failed at bootstrap", e) }
+                    .onFailure { e -> Failures.log(TAG, "Reading the identity at bootstrap", e) }
                     .getOrNull()
             },
             // The preferences, the theme among them, are a best-effort warm-up.
@@ -506,7 +552,7 @@ class AppBootstrapViewModel internal constructor(
             Startup.SignedOut -> {
                 // A session put in place since the mint was refused is another
                 // account's, which its own start takes up.
-                if (sessionManager.clearIfHeld(session)) _stage.value = AuthStage.NeedsLogin()
+                if (sessionManager.clearIfHeld(session)) _stage.value = login()
                 return
             }
             is Startup.Closing -> {
@@ -524,56 +570,13 @@ class AppBootstrapViewModel internal constructor(
             Startup.Stale -> return
             is Startup.Continue -> outcome
         }
-        val identityInfo = going.identity
-
-        // An identity is one server's. One the phone holds for another server,
-        // answered by this one, is not taken at its word: published, it would
-        // take that account's row and session, which the sibling apps, push
-        // and the contacts and calendar sync follow, to this server.
-        val claimed = identityInfo?.identity?.identity
-        if (session != null && !claimed.isNullOrBlank()) {
-            val holder = MochiAccount.elsewhere(context, claimed, sessionManager.serverUrl.first())
-            if (holder != null) {
-                refuse(session, holder)
-                return
-            }
-        }
-
+        // A mint that could not reach the server read nothing: the rest of the
+        // start waits on the remint ([remintWhenReachable]).
         val unreachable = going.unreachable
+        if (!unreachable && !settle(appName, session, going.identity)) return
         if (unreachable) {
-            Log.w(TAG, "Token mint unreachable; continuing with cached credentials", going.failure)
+            Log.w(TAG, "Token mint unreachable; continuing with cached credentials: ${going.failure?.let { failure -> Failures.kind(failure) }}")
             remintWhenReachable(appName, session)
-        }
-
-        // Prefetch the other apps' tokens so a launchpad or notification jump
-        // does not hit "app token required". Off the bootstrap path so Ready is
-        // not delayed; per-app failures are ignored.
-        if (!unreachable) {
-            prefetchApps
-                .filter { other -> other != appName }
-                .forEach { other ->
-                    viewModelScope.launch(Dispatchers.IO) {
-                        authRepository.fetchToken(other)
-                    }
-                }
-        }
-
-        // Republish every bootstrap so a missing account record self-heals.
-        // The local session is canonical; the account's sealed copy is what
-        // push and the account picker read. An identity found held for
-        // another server only as it was written is refused as above. A start
-        // cancelled does not go on to Ready.
-        val holder = try {
-            publishAccount(identityInfo?.identity, session)
-        } catch (e: CancellationException) {
-            throw e
-        } catch (e: Exception) {
-            Log.w(TAG, "Publishing the account failed", e)
-            null
-        }
-        if (holder != null && session != null) {
-            refuse(session, holder)
-            return
         }
 
         // The locale matters only after a fresh authentication; returning users
@@ -593,16 +596,95 @@ class AppBootstrapViewModel internal constructor(
             }
         }
 
+        // A start cancelled, as leaving the app cancels it, does not go on to Ready.
+        currentCoroutineContext().ensureActive()
         _stage.value = AuthStage.Ready(epoch = ++readyEpoch, recreateForLocale = recreate)
     }
 
     /**
+     * The part of a start for [session] that follows a minted token, given
+     * [identity], what was read with it: an identity the phone holds for
+     * another server is refused, the other apps' tokens are fetched ahead,
+     * and the account is published. False when the sign-in was refused.
+     */
+    private suspend fun settle(app: String, session: String?, identity: IdentityInfo?): Boolean {
+        // An identity is one server's. One the phone holds for another server,
+        // answered by this one, is not taken at its word: published, it would
+        // take that account's row and session, which the sibling apps, push
+        // and the contacts and calendar sync follow, to this server.
+        val claimed = identity?.identity?.identity
+        if (session != null && !claimed.isNullOrBlank()) {
+            val holder = MochiAccount.elsewhere(context, claimed, sessionManager.serverUrl.first())
+            if (holder != null) {
+                refuse(session, holder)
+                return false
+            }
+        }
+
+        // Prefetch the other apps' tokens so a launchpad or notification jump
+        // does not hit "app token required". Off the bootstrap path so Ready is
+        // not delayed; per-app failures are ignored.
+        prefetchApps
+            .filter { other -> other != app }
+            .forEach { other ->
+                viewModelScope.launch(Dispatchers.IO) {
+                    authRepository.fetchToken(other)
+                }
+            }
+
+        // Republish every bootstrap so a missing account record self-heals.
+        // The local session is canonical; the account's sealed copy is what
+        // push and the account picker read. An identity found held for
+        // another server only as it was written is refused as above. A start
+        // cancelled does not go on to Ready.
+        val holder = try {
+            publishAccount(identity?.identity, session)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Log.w(TAG, "Publishing the account failed", e)
+            null
+        }
+        if (holder != null && session != null) {
+            refuse(session, holder)
+            return false
+        }
+        return true
+    }
+
+    /**
+     * The rest of the start for [session] that a mint which could not reach
+     * the server left undone, once the remint's mint for [app] works: what
+     * [startup] reads beside a mint that works, then [settle]. Without it a
+     * sign-in whose first mint failed stays bound to no account, with no row
+     * on the phone, until the next launch. The stage moves only where what is
+     * read says so; a session replaced meanwhile is left to its own start.
+     */
+    private suspend fun resume(app: String, session: String?) {
+        if (session == null || sessionManager.currentToken.first() != session) return
+        val identity = catching { authRepository.getIdentityInfo() }
+            .onFailure { e -> Failures.log(TAG, "Reading the identity after the remint", e) }
+            .getOrNull()
+        catching { preferencesManager.refresh() }
+        if (sessionManager.currentToken.first() != session) return
+        when {
+            identity?.status?.status == "closing" -> _stage.value = AuthStage.NeedsReactivation(identity.status.purge)
+            identity != null && identity.identity.identity.isBlank() -> {
+                identifying = session
+                _stage.value = AuthStage.NeedsIdentity
+            }
+            else -> settle(app, session, identity)
+        }
+    }
+
+    /**
      * Retry the app's token mint after a transport failure, backing off to once
-     * a minute. A 401 clears [session], the session the start was for, which
-     * flips the stage back to login, unless another has been put in its place
-     * since; a session with no identity yet goes to making one. A mint the
-     * session was replaced during ([AuthRepository.Replaced]) ends the retries:
-     * each would then be for the session in its place, whose own start mints.
+     * a minute, and once it works finish the start ([resume]). A 401 clears
+     * [session], the session the start was for, which flips the stage back to
+     * login, unless another has been put in its place since; a session with no
+     * identity yet goes to making one. A mint the session was replaced during
+     * ([AuthRepository.Replaced]) ends the retries: each would then be for the
+     * session in its place, whose own start mints.
      */
     private fun remintWhenReachable(app: String, session: String?) {
         remint?.cancel()
@@ -611,7 +693,10 @@ class AppBootstrapViewModel internal constructor(
             while (true) {
                 delay(wait)
                 val result = authRepository.fetchToken(app, fresh = true)
-                if (result.isSuccess) return@launch
+                if (result.isSuccess) {
+                    resume(app, session)
+                    return@launch
+                }
                 val failure = result.exceptionOrNull()
                 if (failure is AuthRepository.Replaced) return@launch
                 if (failure is ApiException && failure.code == 401) {
@@ -637,8 +722,11 @@ class AppBootstrapViewModel internal constructor(
      */
     private suspend fun refuse(session: String, holder: String) {
         Log.w(TAG, "The server answers with an identity held for another server; not signing in")
-        _stage.value = AuthStage.NeedsLogin(MochiError.Local(R.string.auth_error_other_server, listOf(shown(holder))))
-        remint?.cancel()
+        _stage.value = login(MochiError.Local(R.string.auth_error_other_server, listOf(shown(holder))))
+        // Not the remint refusing it ([resume]): cancelled, it would not
+        // drop the session.
+        val running = currentCoroutineContext()[Job]
+        remint?.takeIf { job -> job !== running }?.cancel()
         sessionManager.dropSession(session)
     }
 

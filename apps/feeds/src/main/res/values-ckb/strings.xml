@@ -390,4 +390,7 @@
         <item quantity="one">تا ئێستا %s سەرچاوە زیادکرا؛ ئەوانی تر بەدوایدا دێن</item>
         <item quantity="other">تا ئێستا %s سەرچاوە زیادکران؛ ئەوانی تر بەدوایدا دێن</item>
     </plurals>
+    <string name="feeds_post_publishing">ناردن بۆ هەژمارەکانی ترت</string>
+    <string name="feeds_post_publish_failed">هەموو کۆپییەکانی پۆستەکەت نەنێردران</string>
+    <string name="feeds_comment_not_sent">نەنێردرا</string>
 </resources>

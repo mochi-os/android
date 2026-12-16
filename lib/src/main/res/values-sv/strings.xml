@@ -430,4 +430,11 @@
     <string name="auth_oauth_email_exists_unnamed">Ett konto med den e-postadressen finns redan. Logga in först, koppla sedan kontot du använde från dina auth-inställningar.</string>
     <string name="auth_oauth_email_unverified_unnamed">E-postadressen för det kontot är inte verifierad</string>
     <string name="auth_oauth_already_linked_unnamed">Det kontot är redan kopplat till en annan användare</string>
+    <string name="auth_unsent">Ingen kod skickades.</string>
+    <string name="auth_unsent_limit">Ingen kod skickades: för många koder har begärts. Försök igen senare.</string>
+    <string name="auth_unsent_delivery">Ingen kod skickades: e-postmeddelandet kunde inte skickas. Försök igen senare.</string>
+    <string name="auth_unsent_disabled">Ingen kod skickades: den här servern skickar inte inloggningskoder via e-post.</string>
+    <string name="auth_unsent_signup">Ingen kod skickades: den här servern tar inte emot nya konton.</string>
+    <string name="auth_unsent_address">Ingen kod skickades: e-postadressen är inte giltig.</string>
+    <string name="file_too_large">Filen är för stor</string>
 </resources>

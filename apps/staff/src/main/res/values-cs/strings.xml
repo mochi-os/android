@@ -468,6 +468,7 @@
     <string name="staff_audit_action_order_refund_failed">Vrácení peněz se nezdařilo</string>
     <string name="staff_audit_action_payment_refunded">Platba vrácena</string>
     <string name="staff_audit_action_payment_refund_failed">Vrácení platby se nezdařilo</string>
+    <string name="staff_audit_action_payment_refund_partial">Platba částečně vrácena</string>
     <string name="staff_audit_reason_payment_unavailable">Platba není k dispozici</string>
     <string name="staff_audit_reason_duplicate">Účet Stripe je propojen s jiným účtem</string>
     <string name="staff_audit_via_staff">Vráceno personálem</string>
@@ -494,4 +495,14 @@
         <item quantity="few">Vráceno %1$s; %2$s platby se nepodařilo vrátit</item>
         <item quantity="other">Vráceno %1$s; %2$s plateb se nepodařilo vrátit</item>
     </plurals>
+    <string name="staff_listing_created">Vytvořeno</string>
+    <string name="staff_listing_pricing">Ceník</string>
+    <string name="staff_listing_pricing_auction">Aukce</string>
+    <string name="staff_listing_pricing_fixed">Pevná cena</string>
+    <string name="staff_listing_pricing_pwyw">Zaplaťte, kolik chcete</string>
+    <string name="staff_listing_pricing_subscription">Předplatné</string>
+    <string name="staff_listing_type">Typ</string>
+    <string name="staff_listing_factor_ai_unavailable">Hodnocení AI není k dispozici</string>
+    <string name="staff_listing_factor_no_factors">Nízké skóre bez podpůrných faktorů</string>
+    <string name="staff_listing_factor_parse_error">Odpověď AI je nečitelná</string>
 </resources>

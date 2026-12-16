@@ -737,4 +737,8 @@
     <string name="market_checkout_unpaid">Jehepyme\'ẽ noñembohu\'ãi</string>
     <string name="market_checkout_check_failed">Ndaikatúi ojehechajey jehepyme\'ẽ</string>
     <string name="market_checkout_payment_processing">Jehepyme\'ẽ oñeprocesahína</string>
+    <string name="market_region_field_no_results">Ndojejuhúi mba\'eve</string>
+    <string name="market_checkout_shipping_none">Ko listado noñemondói ko tetãme: %1$s</string>
+    <string name="market_listing_detail_closing">Subasta oñembotyhína…</string>
+    <string name="market_listing_detail_sale_lapsed">Nde nerepagái ára oñeikotevẽvape, upévare ko ñemuha opáma.</string>
 </resources>

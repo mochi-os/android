@@ -388,4 +388,7 @@
         <item quantity="one">Seni lisati %s allikas; ülejäänud tulevad hiljem</item>
         <item quantity="other">Seni lisati %s allikat; ülejäänud tulevad hiljem</item>
     </plurals>
+    <string name="feeds_post_publishing">Saadetakse sinu teistele kontodele</string>
+    <string name="feeds_post_publish_failed">Kõiki sinu postituse koopiaid ei saadetud</string>
+    <string name="feeds_comment_not_sent">Saatmata</string>
 </resources>

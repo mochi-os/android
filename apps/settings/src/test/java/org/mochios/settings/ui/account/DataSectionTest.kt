@@ -84,6 +84,18 @@ class DataSectionTest {
         rule.onNodeWithText(text(R.string.account_data_download)).performClick()
         assertEquals(listOf("b.zip"), saved)
         rule.onNodeWithText(text(R.string.account_data_dialog_title)).assertDoesNotExist()
+        // Saved again, as the server keeps the bundle.
+        rule.onNodeWithText(text(R.string.account_data_download)).performClick()
+        assertEquals(listOf("b.zip", "b.zip"), saved)
+    }
+
+    @Test
+    fun `beside a built bundle a new export can be started`() {
+        val saved = mutableListOf<String>()
+        rule.setContent { DataSection(export = Export.Ready("b.zip"), onExport = {}, onSave = { saved += it }) }
+        rule.onNodeWithText(text(R.string.account_data_new)).performClick()
+        rule.onNodeWithText(text(R.string.account_data_dialog_title)).assertExists()
+        assertEquals("starting afresh saves nothing", emptyList<String>(), saved)
     }
 
     @Test

@@ -742,4 +742,8 @@
     <string name="market_checkout_unpaid">Makse pole lõpetatud</string>
     <string name="market_checkout_check_failed">Makse kontrollimine ebaõnnestus</string>
     <string name="market_checkout_payment_processing">Makset töödeldakse</string>
+    <string name="market_region_field_no_results">Tulemusi ei leitud</string>
+    <string name="market_checkout_shipping_none">Seda kuulutust sellesse riiki ei saadeta: %1$s</string>
+    <string name="market_listing_detail_closing">Oksjon sulgub…</string>
+    <string name="market_listing_detail_sale_lapsed">Sa ei maksnud õigeks ajaks, seega see müük aegus.</string>
 </resources>

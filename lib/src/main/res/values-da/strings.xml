@@ -432,4 +432,11 @@
     <string name="auth_oauth_email_exists_unnamed">En konto med den e-mail findes allerede. Log ind først, og link derefter den konto, du brugte, fra dine auth-indstillinger.</string>
     <string name="auth_oauth_email_unverified_unnamed">E-mailen på den konto er ikke verificeret</string>
     <string name="auth_oauth_already_linked_unnamed">Den konto er allerede tilknyttet en anden bruger</string>
+    <string name="auth_unsent">Der blev ikke sendt nogen kode.</string>
+    <string name="auth_unsent_limit">Der blev ikke sendt nogen kode: der er bedt om for mange koder. Prøv igen senere.</string>
+    <string name="auth_unsent_delivery">Der blev ikke sendt nogen kode: e-mailen kunne ikke sendes. Prøv igen senere.</string>
+    <string name="auth_unsent_disabled">Der blev ikke sendt nogen kode: denne server sender ikke loginkoder via e-mail.</string>
+    <string name="auth_unsent_signup">Der blev ikke sendt nogen kode: denne server tager ikke imod nye konti.</string>
+    <string name="auth_unsent_address">Der blev ikke sendt nogen kode: e-mailadressen er ikke gyldig.</string>
+    <string name="file_too_large">Fil for stor</string>
 </resources>

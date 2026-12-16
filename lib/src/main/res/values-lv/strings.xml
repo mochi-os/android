@@ -432,4 +432,11 @@
     <string name="auth_oauth_email_exists_unnamed">Konts ar šo e-pasta adresi jau eksistē. Vispirms pierakstieties un saistiet izmantoto kontu no autentifikācijas iestatījumiem.</string>
     <string name="auth_oauth_email_unverified_unnamed">Šī konta e-pasts nav verificēts</string>
     <string name="auth_oauth_already_linked_unnamed">Šis konts jau ir saistīts ar citu lietotāju</string>
+    <string name="auth_unsent">Kods netika nosūtīts.</string>
+    <string name="auth_unsent_limit">Kods netika nosūtīts: pieprasīts pārāk daudz kodu. Mēģiniet vēlreiz vēlāk.</string>
+    <string name="auth_unsent_delivery">Kods netika nosūtīts: e-pastu neizdevās nosūtīt. Mēģiniet vēlreiz vēlāk.</string>
+    <string name="auth_unsent_disabled">Kods netika nosūtīts: šis serveris nesūta pieteikšanās kodus pa e-pastu.</string>
+    <string name="auth_unsent_signup">Kods netika nosūtīts: šis serveris nepieņem jaunus kontus.</string>
+    <string name="auth_unsent_address">Kods netika nosūtīts: e-pasta adrese nav derīga.</string>
+    <string name="file_too_large">Fails ir pārāk liels</string>
 </resources>

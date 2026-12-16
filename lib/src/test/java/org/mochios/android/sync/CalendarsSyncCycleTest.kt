@@ -8,6 +8,7 @@ package org.mochios.android.sync
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -348,6 +349,35 @@ class CalendarsSyncCycleTest {
         val outcome = run(source, store)
         assertEquals(1, outcome.downloaded)
         assertEquals("e-a-2", store.rows.values.single().etag)
+    }
+
+    /**
+     * Rows written before the way of writing them changed (a floating time
+     * once read as UTC) are written again by the next download, though the
+     * event has not changed on the server since, and once only.
+     */
+    @Test
+    fun `rows written under an older mapping are written again, unchanged or not`() {
+        val source = FakeSource()
+        source.seed("a", "Stand-up")
+        val store = FakeStore()
+        run(source, store)
+        assertEquals("the mapping is kept with the cursor", CalendarsSyncCycle.MAPPING, store.cursor.mapping)
+        // As a phone that synced before the mapping was counted holds it.
+        store.cursor = store.cursor.copy(mapping = 0)
+        val before = store.rows.keys.single()
+        source.calls.clear()
+        val outcome = run(source, store)
+        assertTrue("a whole listing", "changes:0" in source.calls)
+        assertNotEquals("THE POINT: the unchanged event's row is written again", before, store.rows.keys.single())
+        assertEquals(1, outcome.downloaded)
+        assertEquals(CalendarsSyncCycle.MAPPING, store.cursor.mapping)
+
+        val after = store.rows.keys.single()
+        source.calls.clear()
+        run(source, store)
+        assertFalse("CONTROL: the cursor carries on", "changes:0" in source.calls)
+        assertEquals("CONTROL: written again once only", after, store.rows.keys.single())
     }
 
     @Test

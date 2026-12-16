@@ -696,4 +696,12 @@
     <string name="system_status_bluesky_relay">Bluesky relayapa</string>
     <string name="domain_handles">Apnaqiri sutinaka</string>
     <string name="domain_handles_open">Taqinitaki jist\'araña</string>
+    <string name="system_settings_file_large">Archivox sinti jach\'awa</string>
+    <string name="account_data_new">Machaq apsuña</string>
+    <string name="sessions_tokens">Tokenanaka</string>
+    <string name="sessions_revoke_token_title">¿Aka token aparma?</string>
+    <string name="sessions_revoke_token_message">Uka apnaqiri kunas janiw jumjam luraxaniti.</string>
+    <string name="domain_tls_off_title">¿Automático certificadonak desactivañati?</string>
+    <string name="domain_tls_off_message">\"%1$s\" ukatakix janiw kuna certificados instalatäkiti, ukatwa mä instalañkamax HTTPS tuqi irnaqañ tukuyani.</string>
+    <string name="domain_tls_off">Desactivaña</string>
 </resources>

@@ -326,4 +326,5 @@
     </plurals>
     <string name="wikis_settings_source_deleted">I-wiki yomthombo isusiwe.</string>
     <string name="wikis_editor_changed">Leli khasi lishintshiwe kwenye indawo.</string>
+    <string name="wikis_history_viewing_deleted">Kubukwa umlando we-%1$s, ikhasi lisusiwe</string>
 </resources>

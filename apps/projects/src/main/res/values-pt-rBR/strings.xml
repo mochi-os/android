@@ -108,4 +108,7 @@
         <item quantity="one">Tem certeza de que deseja excluir \"%1$s\" e o %2$s item abaixo dele? Esta ação não pode ser desfeita.</item>
         <item quantity="other">Tem certeza de que deseja excluir \"%1$s\" e os %2$s itens abaixo dele? Esta ação não pode ser desfeita.</item>
     </plurals>
+    <string name="projects_create_attachment_unreadable">Falha ao ler arquivo</string>
+    <string name="projects_request_merge_failed">Não foi possível mesclar os branches.</string>
+    <string name="projects_request_merge_unrecorded">Os branches foram mesclados, mas ainda não foi possível marcar a merge request como mesclada.</string>
 </resources>

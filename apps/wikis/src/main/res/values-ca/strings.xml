@@ -326,4 +326,5 @@
     </plurals>
     <string name="wikis_settings_source_deleted">S\'ha suprimit el wiki d\'origen.</string>
     <string name="wikis_editor_changed">Aquesta pàgina s\'ha canviat en un altre lloc.</string>
+    <string name="wikis_history_viewing_deleted">Visualitzant l\'historial de %1$s, la pàgina s\'ha suprimit</string>
 </resources>

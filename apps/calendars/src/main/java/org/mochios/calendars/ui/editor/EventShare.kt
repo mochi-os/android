@@ -9,6 +9,7 @@ import android.content.res.Resources
 import org.mochios.android.i18n.Format
 import org.mochios.android.share.Shared
 import org.mochios.android.util.Zones
+import org.mochios.android.util.isWebUrl
 import org.mochios.calendars.R
 import java.time.Instant
 import java.time.ZoneOffset
@@ -18,8 +19,10 @@ import java.util.Locale
  * An event as it is shared: its name (untitled where it has none), when it
  * is, how it repeats, its location and its description, each a paragraph of
  * its own, since a feed's post joins lines a single newline parts; and its
- * own address, often none. [own] is the user's zone, which a blank zone of
- * the event's means.
+ * own address, often none, and none where its URL field holds anything but
+ * one web address (free text, or written by an import or a CalDAV device),
+ * as on the web. [own] is the user's zone, which a blank zone of the event's
+ * means.
  */
 internal fun eventShare(state: EditorUiState, own: String, resources: Resources, locale: Locale, format: Format): Shared {
     val fields = listOf(
@@ -29,7 +32,8 @@ internal fun eventShare(state: EditorUiState, own: String, resources: Resources,
         state.location.trim(),
         state.description.trim(),
     )
-    return Shared(text = fields.filter { it.isNotEmpty() }.joinToString("\n\n"), url = state.url.trim())
+    val address = state.url.trim().takeIf { url -> isWebUrl(url) && url.none(Char::isWhitespace) }.orEmpty()
+    return Shared(text = fields.filter { it.isNotEmpty() }.joinToString("\n\n"), url = address)
 }
 
 /**

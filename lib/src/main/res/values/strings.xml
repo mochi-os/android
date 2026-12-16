@@ -29,6 +29,12 @@
     <string name="auth_mfa_title">Multi-factor authentication</string>
     <string name="auth_mfa_subtitle">Complete the remaining verification steps</string>
     <string name="auth_email_code">Email code</string>
+    <string name="auth_unsent">No code was sent.</string>
+    <string name="auth_unsent_limit">No code was sent: too many codes have been asked for. Try again later.</string>
+    <string name="auth_unsent_delivery">No code was sent: the email could not be sent. Try again later.</string>
+    <string name="auth_unsent_disabled">No code was sent: this server does not send login codes by email.</string>
+    <string name="auth_unsent_signup">No code was sent: this server is not taking new accounts.</string>
+    <string name="auth_unsent_address">No code was sent: the email address is not valid.</string>
     <string name="auth_recovery_code">Recovery code</string>
     <string name="auth_recover_account">Recover account</string>
     <string name="auth_login_title">Log in to Mochi</string>
@@ -525,4 +531,5 @@
     <string name="share_title">Share</string>
     <string name="share_feed">Post to a feed</string>
     <string name="share_chat">Send in a chat</string>
+    <string name="file_too_large">File too large</string>
 </resources>

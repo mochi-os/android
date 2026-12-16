@@ -338,4 +338,7 @@
     <string name="projects_create_attachments_failed">ማያያዝ አልተቻለም፦ %1$s</string>
     <string name="projects_activity_unknown">ያልታወቀ</string>
     <string name="projects_create_allow_search">ማንኛውም ሰው ፕሮጀክት እንዲፈልግ ፍቀድ</string>
+    <string name="projects_create_attachment_unreadable">ፋይል ማንበብ አልተሳካም</string>
+    <string name="projects_request_merge_failed">ቅርንጫፎቹን ማዋሃድ አልተቻለም።</string>
+    <string name="projects_request_merge_unrecorded">ቅርንጫፎቹ ተዋህደዋል፣ ነገር ግን የውህደት ጥያቄው ገና እንደተዋሃደ ምልክት ሊደረግበት አልቻለም።</string>
 </resources>

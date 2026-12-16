@@ -344,7 +344,7 @@ fun ListingDetailScreen(
                         offer = response.offer(currentUserId),
                         offset = state.offset,
                         downloadable = response.downloadable(currentUserId),
-                        onReload = { viewModel.load(listingId) },
+                        onReload = { viewModel.auctionDue(listingId) },
                         isSaved = isSaved,
                         isReported = isReported,
                         onPhotoTap = { i ->
@@ -396,7 +396,8 @@ fun ListingDetailScreen(
                                 Offer.Subscribed -> navController.navigate(MarketApp.SUBSCRIPTIONS)
                                 is Offer.Buy, Offer.Pay, Offer.Subscribe ->
                                     navController.open(MarketApp.checkout(listing.id))
-                                is Offer.Opens, Offer.Ended, Offer.None -> Unit
+                                Offer.Closing -> viewModel.auctionDue(listingId)
+                                is Offer.Opens, Offer.Ended, Offer.Lapsed, Offer.None -> Unit
                             }
                         },
                         onRelist = { viewModel.relistListing() },
@@ -480,6 +481,12 @@ fun ListingDetailScreen(
         detail = state.listing,
         viewModel = viewModel,
         onClose = { bidOpen = false },
+        // A bid the bidder confirmed as the buy-now purchase won the
+        // auction: on to pay for it, as the page's Buy it now does.
+        onInstantWin = {
+            val id = state.listing?.listing?.id ?: listingId
+            navController.open(MarketApp.checkout(id))
+        },
     )
 }
 
@@ -493,6 +500,7 @@ internal fun BidDialogHost(
     detail: ListingDetailResponse?,
     viewModel: ListingDetailViewModel,
     onClose: () -> Unit,
+    onInstantWin: () -> Unit,
 ) {
     var submitting by remember(open) { mutableStateOf(false) }
     var error by remember(open) { mutableStateOf<String?>(null) }
@@ -519,6 +527,7 @@ internal fun BidDialogHost(
                     submitting = false
                     error = failure.userMessage().ifEmpty { fallback }
                 },
+                onInstantWin = onInstantWin,
             )
         },
         onDismiss = onClose,
@@ -614,13 +623,19 @@ private fun ListingDetailContent(
         carouselUrls(photos, detail.listing)
     }
     // A running auction's page reads again as it closes, and a scheduled one's
-    // as it opens, so the outcome replaces the bid form.
-    when {
+    // as it opens, so the outcome replaces the bid form. Until an answer has
+    // the auction closed, one past its close says it is closing, with no bid
+    // form to send a bid the Comptroller would refuse.
+    val closing = when {
         auction?.status == AuctionStatus.ACTIVE && auction.closes > 0L ->
-            rememberRemaining(auction.closes, offset, onReload)
-        auction?.status == AuctionStatus.SCHEDULED && auction.opens > 0L ->
+            rememberRemaining(auction.closes, offset, onReload) == 0L
+        auction?.status == AuctionStatus.SCHEDULED && auction.opens > 0L -> {
             rememberRemaining(auction.opens, offset, onReload)
+            false
+        }
+        else -> false
     }
+    val shown = if (closing && offer == Offer.Bid) Offer.Closing else offer
     val showAppealPending = detail.appealPending &&
             currentUserId != null &&
             currentUserId == seller.id
@@ -813,7 +828,7 @@ private fun ListingDetailContent(
                     }
 
                     OfferActions(
-                        offer = offer,
+                        offer = shown,
                         pricing = listing.pricing,
                         onOffer = onOffer,
                         modifier = Modifier.fillMaxWidth(),
@@ -823,7 +838,7 @@ private fun ListingDetailContent(
                     // price, offer it alongside the bid CTA (mirrors web). A
                     // tap bids at the instant amount, which the server resolves
                     // as an instant win -> checkout.
-                    if (offer == Offer.Bid && auction != null && auction.instant > 0) {
+                    if (shown == Offer.Bid && auction != null && auction.instant > 0) {
                         MochiOutlinedButton(
                             onClick = onBuyNow,
                             modifier = Modifier.fillMaxWidth(),
@@ -905,6 +920,7 @@ private fun ListingDetailContent(
                     if (isOwner) {
                         OwnerActions(
                             listing = listing,
+                            appealPending = detail.appealPending,
                             onEdit = onEdit,
                             onDelete = onDelete,
                             onRelist = onRelist,
@@ -1065,11 +1081,14 @@ private fun DeliveryMethodChips(listing: Listing) {
  * The owner's actions on their listing, the same as the ⋯ menu on My
  * listings: a draft is edited or deleted; a rejected one is cleared from the
  * list or appealed; one otherwise removed is cleared from the list; anything
- * else is relisted or removed, and one live for sale shared.
+ * else is relisted or removed, and one live for sale shared. A held or
+ * rejected listing whose appeal is [appealPending] is not appealed again:
+ * the Comptroller refuses a second appeal while one is undecided.
  */
 @Composable
-private fun OwnerActions(
+internal fun OwnerActions(
     listing: Listing,
+    appealPending: Boolean,
     onEdit: () -> Unit,
     onDelete: () -> Unit,
     onRelist: () -> Unit,
@@ -1085,10 +1104,10 @@ private fun OwnerActions(
         }
         status == ListingStatus.REJECTED -> {
             OwnerAction(Icons.Outlined.Delete, R.string.market_listings_clear, onClear)
-            OwnerAction(Icons.Outlined.Flag, R.string.market_listings_appeal, onAppeal)
+            if (!appealPending) OwnerAction(Icons.Outlined.Flag, R.string.market_listings_appeal, onAppeal)
         }
         status == ListingStatus.HELD -> {
-            OwnerAction(Icons.Outlined.Flag, R.string.market_listings_appeal, onAppeal)
+            if (!appealPending) OwnerAction(Icons.Outlined.Flag, R.string.market_listings_appeal, onAppeal)
             OwnerAction(Icons.Outlined.Delete, R.string.market_listings_remove_listing, onDelete)
         }
         status == ListingStatus.REMOVED -> {
@@ -1257,6 +1276,25 @@ private fun OfferActions(
             style = MaterialTheme.typography.bodyMedium,
             modifier = modifier,
         )
+        Offer.Lapsed -> Text(
+            text = stringResource(R.string.market_listing_detail_sale_lapsed),
+            style = MaterialTheme.typography.bodyMedium,
+            modifier = modifier,
+        )
+        Offer.Closing -> Row(
+            modifier = modifier,
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Text(
+                text = stringResource(R.string.market_listing_detail_closing),
+                style = MaterialTheme.typography.bodyMedium,
+                modifier = Modifier.weight(1f),
+            )
+            MochiOutlinedButton(onClick = { onOffer(offer) }, shape = RoundedCornerShape(10.dp)) {
+                Text(stringResource(MochiR.string.common_refresh))
+            }
+        }
         Offer.None -> Unit
     }
 }

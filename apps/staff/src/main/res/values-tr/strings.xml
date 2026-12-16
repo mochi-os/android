@@ -467,6 +467,7 @@
     <string name="staff_audit_action_order_refund_failed">İade başarısız oldu</string>
     <string name="staff_audit_action_payment_refunded">Ödeme iade edildi</string>
     <string name="staff_audit_action_payment_refund_failed">Ödeme iadesi başarısız oldu</string>
+    <string name="staff_audit_action_payment_refund_partial">Ödeme kısmen iade edildi</string>
     <string name="staff_audit_reason_payment_unavailable">Ödeme kullanılamıyor</string>
     <string name="staff_audit_reason_duplicate">Stripe hesabı başka bir hesaba bağlı</string>
     <string name="staff_audit_via_staff">Personel tarafından iade edildi</string>
@@ -492,4 +493,14 @@
         <item quantity="one">%1$s iade edildi; %2$s ödeme iade edilemedi</item>
         <item quantity="other">%1$s iade edildi; %2$s ödeme iade edilemedi</item>
     </plurals>
+    <string name="staff_listing_created">Oluşturuldu</string>
+    <string name="staff_listing_pricing">Fiyatlandırma</string>
+    <string name="staff_listing_pricing_auction">Açık artırma</string>
+    <string name="staff_listing_pricing_fixed">Sabit fiyat</string>
+    <string name="staff_listing_pricing_pwyw">İstediğinizi ödeyin</string>
+    <string name="staff_listing_pricing_subscription">Abonelik</string>
+    <string name="staff_listing_type">Tür</string>
+    <string name="staff_listing_factor_ai_unavailable">AI puanlaması kullanılamıyor</string>
+    <string name="staff_listing_factor_no_factors">Destekleyici faktör içermeyen düşük puan</string>
+    <string name="staff_listing_factor_parse_error">AI yanıtı okunamadı</string>
 </resources>

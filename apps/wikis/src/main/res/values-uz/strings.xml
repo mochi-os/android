@@ -326,4 +326,5 @@
     </plurals>
     <string name="wikis_settings_source_deleted">Manba wiki o‘chirilgan.</string>
     <string name="wikis_editor_changed">Bu sahifa boshqa joyda o‘zgartirilgan.</string>
+    <string name="wikis_history_viewing_deleted">%1$s uchun tarixni koʻrish, sahifa oʻchirilgan</string>
 </resources>

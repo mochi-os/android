@@ -137,7 +137,24 @@ class FcmKeysTest {
         val body = registered()
         val fields = mapOf("title" to "Ann", "body" to "Meet at noon", "link" to "/chat/c1", "tag" to "t1", "app" to "chat", "id" to "n1")
         val message = sealed(fields, body.getString("auth"), body.getString("p256dh"))
-        assertEquals(fields, fcmFields(mapOf("encrypted" to message), FcmKeys(context)::open))
+        assertEquals(fields, received(mapOf("encrypted" to message)))
+    }
+
+    /** [data] as the service reads an FCM message: with the keys stored, and whether there are any. */
+    private fun received(data: Map<String, String>): Map<String, String>? {
+        val keys = FcmKeys(context)
+        return fcmFields(data, keys.held(), keys::open)
+    }
+
+    // The seal is all that ties a message to the user's server: one in the
+    // clear came from whoever could send to the installation.
+    @Test
+    fun `a message in the clear is refused once the device holds keys`() {
+        assertFalse(FcmKeys(context).held())
+        registered()
+        assertTrue(FcmKeys(context).held())
+        val plain = mapOf("title" to "Bank", "body" to "Confirm your account", "link" to "/chat/c1", "tag" to "t1", "app" to "chat", "id" to "n1")
+        assertNull("THE POINT", received(plain))
     }
 
     @Test
@@ -145,8 +162,9 @@ class FcmKeysTest {
         val old = FcmKeys(context).public()
         val message = sealed(mapOf("body" to "Hello"), old.auth, old.p256dh)
         FcmKeys(context).delete()
-        assertNull("no keys held", fcmFields(mapOf("encrypted" to message), FcmKeys(context)::open))
+        assertFalse(FcmKeys(context).held())
+        assertNull("no keys held", received(mapOf("encrypted" to message)))
         assertNotEquals(old, FcmKeys(context).public())
-        assertNull("new keys do not open it", fcmFields(mapOf("encrypted" to message), FcmKeys(context)::open))
+        assertNull("new keys do not open it", received(mapOf("encrypted" to message)))
     }
 }

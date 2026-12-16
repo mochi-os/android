@@ -326,4 +326,5 @@
     </plurals>
     <string name="wikis_settings_source_deleted">Το wiki προέλευσης διαγράφηκε.</string>
     <string name="wikis_editor_changed">Αυτή η σελίδα άλλαξε αλλού.</string>
+    <string name="wikis_history_viewing_deleted">Προβολή ιστορικού για %1$s, η σελίδα έχει διαγραφεί</string>
 </resources>

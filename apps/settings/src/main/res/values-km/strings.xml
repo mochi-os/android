@@ -684,4 +684,12 @@
     <string name="system_status_bluesky_relay">ម៉ាស៊ីនបញ្ជូនបន្ត Bluesky</string>
     <string name="domain_handles">ឈ្មោះអ្នកប្រើ</string>
     <string name="domain_handles_open">បើកឱ្យគ្រប់គ្នា</string>
+    <string name="system_settings_file_large">ឯកសារធំពេក</string>
+    <string name="account_data_new">ការនាំចេញថ្មី</string>
+    <string name="sessions_tokens">តូខឹន</string>
+    <string name="sessions_revoke_token_title">ដកហូតតូខឹននេះ?</string>
+    <string name="sessions_revoke_token_message">អ្វីដែលប្រើវានឹងលែងអាចធ្វើសកម្មភាពជំនួសអ្នកទៀតហើយ។</string>
+    <string name="domain_tls_off_title">បិទវិញ្ញាបនបត្រស្វ័យប្រវត្តិ?</string>
+    <string name="domain_tls_off_message">មិនមានវិញ្ញាបនបត្រត្រូវបានដំឡើងសម្រាប់ \"%1$s\" ទេ ដូច្នេះវានឹងឈប់ផ្តល់សេវាតាម HTTPS រហូតដល់អ្នកដំឡើងមួយ។</string>
+    <string name="domain_tls_off">បិទ</string>
 </resources>

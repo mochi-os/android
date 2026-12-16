@@ -65,6 +65,7 @@ import org.mochios.market.navigation.MarketApp
 import org.mochios.market.ui.components.MarketLayout
 import org.mochios.market.ui.components.FeeDisclosure
 import org.mochios.market.ui.components.formatPercent
+import org.mochios.market.ui.components.moderationReason
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -215,7 +216,7 @@ private fun StatusSummary(
             )
             if ((suspended || banned) && reason.isNotEmpty()) {
                 Text(
-                    text = reason,
+                    text = moderationReason(reason, LocalResources.current),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.error,
                 )

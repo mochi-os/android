@@ -430,4 +430,11 @@
     <string name="auth_oauth_email_exists_unnamed">Akun jeung email éta geus aya. Asup heula, terus hubungkeun akun anu anjeun anggo ti setélan auth anjeun.</string>
     <string name="auth_oauth_email_unverified_unnamed">Email dina akun éta tacan diverifikasi</string>
     <string name="auth_oauth_already_linked_unnamed">Akun éta tos ditalikeun ka pamaké séjén</string>
+    <string name="auth_unsent">Euweuh kode anu dikirim.</string>
+    <string name="auth_unsent_limit">Euweuh kode anu dikirim: kode anu dipénta loba teuing. Cobian deui engké.</string>
+    <string name="auth_unsent_delivery">Euweuh kode anu dikirim: email teu tiasa dikirim. Cobian deui engké.</string>
+    <string name="auth_unsent_disabled">Euweuh kode anu dikirim: server ieu henteu ngirim kode asup ngaliwatan email.</string>
+    <string name="auth_unsent_signup">Euweuh kode anu dikirim: server ieu henteu nampi akun anyar.</string>
+    <string name="auth_unsent_address">Euweuh kode anu dikirim: alamat email henteu valid.</string>
+    <string name="file_too_large">Berkas teuing gedé</string>
 </resources>

@@ -119,6 +119,7 @@ fun CommentsTab(
                         avatarUrlBuilder = avatarUrlBuilder,
                         drafts = drafts,
                         currentUserId = currentUserId,
+                        canComment = canComment,
                         onReply = if (canComment) {
                             { id, selected -> drafts.reply(target, id, selected) }
                         } else {
@@ -199,6 +200,8 @@ private fun CommentItem(
     avatarUrlBuilder: ((Comment) -> OwnedAddress?)?,
     drafts: CommentDrafts,
     currentUserId: String?,
+    /** Whether the reader may comment, which editing and deleting their own comments needs too. */
+    canComment: Boolean,
     /**
      * Null where the reader may not comment, so there is nothing to reply with.
      * Handed the comment and the text selected on the page, which the reply quotes, or null.
@@ -210,7 +213,8 @@ private fun CommentItem(
     onCollapseParent: (() -> Unit)? = null,
 ) {
     val edit = drafts.edit(comment.id)
-    val mine = currentUserId != null && comment.authorId == currentUserId
+    // The server refuses an edit or a delete without comment access.
+    val mine = canComment && currentUserId != null && comment.authorId == currentUserId
     var collapsed by rememberSaveable(comment.id) { mutableStateOf(false) }
     val replies = remember(comment) { replyCount(comment) { it.children } }
     // Reply quotes what is selected on the page, in this body or another, as on the web.
@@ -262,6 +266,7 @@ private fun CommentItem(
             avatarUrlBuilder = avatarUrlBuilder,
             drafts = drafts,
             currentUserId = currentUserId,
+            canComment = canComment,
             onReply = onReply,
             onEdit = onEdit,
             onDelete = onDelete,

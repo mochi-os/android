@@ -11,6 +11,7 @@ import org.junit.Test
 import org.mochios.android.sync.ContactProperty
 import org.mochios.android.sync.joinComponents
 import org.mochios.android.sync.splitComponents
+import org.mochios.people.model.XmppContact
 
 /**
  * The card-to-form mapping and back. A submission replaces every managed
@@ -359,6 +360,25 @@ class ContactFormTest {
     fun `removing the organisation takes its units too`() {
         val form = contactForm(listOf(ContactProperty("FN", emptyMap(), "Ada"), ContactProperty("ORG", emptyMap(), "Acme;Sales")))
         assertTrue(form.emptied(Single.ORGANISATION).properties().none { it.name == "ORG" })
+    }
+
+    /**
+     * A card's XMPP address with a query or a resource, which other clients
+     * write, was read whole: it never matched the bare address the server
+     * lists, so leaving any field asked to remove a contact nothing changed,
+     * and removing the row asked nothing.
+     */
+    @Test
+    fun `an XMPP address with a query or a resource still names the listed contact`() {
+        val listed = XmppContact(account = "me@x.example", address = "alice@example.org", subscription = "both")
+        for (value in listOf("xmpp:alice@example.org?message", "xmpp:Alice@Example.org/phone", "XMPP:alice@example.org", " alice@example.org ")) {
+            val entry = MessagingEntry(value = value, network = NETWORK_XMPP)
+            assertEquals(value, listed, xmppListed(listOf(listed), entry))
+            val form = ContactForm(name = "Alice", messaging = listOf(entry))
+            assertEquals(value, null, xmppLeft(listOf(listed), emptySet(), form))
+        }
+        // The row gone, the listed contact is asked about.
+        assertEquals(listed, xmppLeft(listOf(listed), emptySet(), ContactForm(name = "Alice")))
     }
 
     @Test

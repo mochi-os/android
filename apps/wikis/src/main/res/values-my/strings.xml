@@ -316,4 +316,5 @@
     </plurals>
     <string name="wikis_settings_source_deleted">မူရင်း wiki ကို ဖျက်ပြီးပါပြီ။</string>
     <string name="wikis_editor_changed">ဤစာမျက်နှာကို အခြားနေရာတွင် ပြောင်းလဲထားသည်။</string>
+    <string name="wikis_history_viewing_deleted">%1$s အတွက် သမိုင်းကြည့်ရှုနေသည်၊ ဤစာမျက်နှာကို ဖျက်ထားသည်</string>
 </resources>

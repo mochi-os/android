@@ -338,4 +338,7 @@
     <string name="projects_create_attachments_failed">Nuk mund të bashkëngjiteshin: %1$s</string>
     <string name="projects_activity_unknown">I panjohur</string>
     <string name="projects_create_allow_search">Lejo këdo të kërkojë për projekt</string>
+    <string name="projects_create_attachment_unreadable">Leximi i skedarit dështoi</string>
+    <string name="projects_request_merge_failed">Degët nuk mund të bashkoheshin.</string>
+    <string name="projects_request_merge_unrecorded">Degët u bashkuan, por kërkesa e bashkimit ende nuk mund të shënohej si e bashkuar.</string>
 </resources>

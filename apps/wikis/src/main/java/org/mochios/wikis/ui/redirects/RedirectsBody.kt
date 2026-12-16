@@ -123,11 +123,13 @@ fun RedirectsBody(
     }
 
     if (showAddDialog) {
+        // Stays open, its button spinning, until the server answers; only
+        // success closes it, so a refused redirect keeps both names.
         AddRedirectDialog(
+            busy = state.creating,
             onDismiss = { onShowAddDialogChange(false) },
             onCreate = { source, target ->
-                viewModel.create(source, target)
-                onShowAddDialogChange(false)
+                viewModel.create(source, target) { made -> if (made) onShowAddDialogChange(false) }
             },
         )
     }
@@ -280,6 +282,7 @@ private fun ValueChip(
 
 @Composable
 private fun AddRedirectDialog(
+    busy: Boolean,
     onDismiss: () -> Unit,
     onCreate: (String, String) -> Unit,
 ) {
@@ -287,7 +290,7 @@ private fun AddRedirectDialog(
     var target by remember { mutableStateOf("") }
 
     MochiAlertDialog(
-        onDismissRequest = onDismiss,
+        onDismissRequest = { if (!busy) onDismiss() },
         title = stringResource(R.string.wikis_redirect_create_title),
         content = {
             Column {
@@ -296,6 +299,7 @@ private fun AddRedirectDialog(
                     onValueChange = { source = it },
                     label = { Text(stringResource(R.string.wikis_redirect_source_label)) },
                     singleLine = true,
+                    enabled = !busy,
                     modifier = Modifier.fillMaxWidth(),
                 )
                 Spacer(Modifier.height(8.dp))
@@ -304,13 +308,16 @@ private fun AddRedirectDialog(
                     onValueChange = { target = it },
                     label = { Text(stringResource(R.string.wikis_redirect_target_label)) },
                     singleLine = true,
+                    enabled = !busy,
                     modifier = Modifier.fillMaxWidth(),
                 )
             }
         },
         confirmText = stringResource(R.string.wikis_redirect_create_action),
         onConfirm = { onCreate(source, target) },
-        confirmEnabled = source.isNotBlank() && target.isNotBlank(),
+        confirmEnabled = !busy && source.isNotBlank() && target.isNotBlank(),
+        confirmLoading = busy,
         dismissText = stringResource(MochiR.string.common_cancel),
+        dismissEnabled = !busy,
     )
 }

@@ -469,6 +469,7 @@
     <string name="staff_audit_action_order_refund_failed">Не удалось вернуть средства</string>
     <string name="staff_audit_action_payment_refunded">Платёж возвращён</string>
     <string name="staff_audit_action_payment_refund_failed">Не удалось вернуть платёж</string>
+    <string name="staff_audit_action_payment_refund_partial">Платёж возвращён частично</string>
     <string name="staff_audit_reason_payment_unavailable">Оплата недоступна</string>
     <string name="staff_audit_reason_duplicate">Аккаунт Stripe привязан к другому аккаунту</string>
     <string name="staff_audit_via_staff">Возвращено сотрудниками</string>
@@ -496,4 +497,14 @@
         <item quantity="many">Возвращено %1$s; не удалось вернуть %2$s платежей</item>
         <item quantity="other">Возвращено %1$s; не удалось вернуть %2$s платежа</item>
     </plurals>
+    <string name="staff_listing_created">Создано</string>
+    <string name="staff_listing_pricing">Тарифы</string>
+    <string name="staff_listing_pricing_auction">Аукцион</string>
+    <string name="staff_listing_pricing_fixed">Фиксированная цена</string>
+    <string name="staff_listing_pricing_pwyw">Заплатите сколько хотите</string>
+    <string name="staff_listing_pricing_subscription">Подписка</string>
+    <string name="staff_listing_type">Тип</string>
+    <string name="staff_listing_factor_ai_unavailable">Оценка ИИ недоступна</string>
+    <string name="staff_listing_factor_no_factors">Низкий счёт без подтверждающих факторов</string>
+    <string name="staff_listing_factor_parse_error">Ответ ИИ не удалось прочитать</string>
 </resources>

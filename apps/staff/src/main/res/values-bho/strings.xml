@@ -467,6 +467,7 @@
     <string name="staff_audit_action_order_refund_failed">रिफंड नाकाम भइल</string>
     <string name="staff_audit_action_payment_refunded">भुगतान रिफंड भइल</string>
     <string name="staff_audit_action_payment_refund_failed">भुगतान के रिफंड नाकाम भइल</string>
+    <string name="staff_audit_action_payment_refund_partial">भुगतान आंशिक रूप से रिफंड भइल</string>
     <string name="staff_audit_reason_payment_unavailable">भुगतान उपलब्ध नइखे</string>
     <string name="staff_audit_reason_duplicate">Stripe खाता दोसर खाता से जुड़ल बा</string>
     <string name="staff_audit_via_staff">स्टाफ द्वारा रिफंड भइल</string>
@@ -492,4 +493,14 @@
         <item quantity="one">%1$s लौटावल गइल; %2$s भुगतान ना लौटावल जा सकल</item>
         <item quantity="other">%1$s लौटावल गइल; %2$s भुगतान ना लौटावल जा सकल</item>
     </plurals>
+    <string name="staff_listing_created">बनावल गइल</string>
+    <string name="staff_listing_pricing">मूल्य निर्धारण</string>
+    <string name="staff_listing_pricing_auction">नीलामी</string>
+    <string name="staff_listing_pricing_fixed">तय कीमत</string>
+    <string name="staff_listing_pricing_pwyw">जेतना चाहीं तेतना भुगतान करीं</string>
+    <string name="staff_listing_pricing_subscription">सदस्यता</string>
+    <string name="staff_listing_type">प्रकार</string>
+    <string name="staff_listing_factor_ai_unavailable">AI स्कोरिंग उपलब्ध नइखे</string>
+    <string name="staff_listing_factor_no_factors">सहायक कारक बिना कम स्कोर</string>
+    <string name="staff_listing_factor_parse_error">AI जवाब पढ़ल ना जा सकल</string>
 </resources>

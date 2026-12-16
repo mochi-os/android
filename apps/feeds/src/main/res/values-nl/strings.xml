@@ -388,4 +388,7 @@
         <item quantity="one">Tot nu toe %s bron toegevoegd; de rest volgt</item>
         <item quantity="other">Tot nu toe %s bronnen toegevoegd; de rest volgt</item>
     </plurals>
+    <string name="feeds_post_publishing">Bezig met verzenden naar je andere accounts</string>
+    <string name="feeds_post_publish_failed">Niet alle kopieën van je post zijn verzonden</string>
+    <string name="feeds_comment_not_sent">Niet verzonden</string>
 </resources>

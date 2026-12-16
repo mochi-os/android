@@ -80,7 +80,7 @@ class PaymentsTest {
 
     @Test
     fun `a payment is refunded only once the refund is confirmed`() {
-        val model = PaymentsViewModel(server.repository)
+        val model = PaymentsViewModel(server.repository, server.socket, server.session)
         server.until { !model.state.value.isLoading }
         assertEquals(listOf(intent), model.state.value.payments.map { payment -> payment.id })
 
@@ -99,7 +99,7 @@ class PaymentsTest {
     @Test
     fun `a refund that left a charge unrefunded says so and keeps offering Refund`() {
         failed = 1
-        val model = PaymentsViewModel(server.repository)
+        val model = PaymentsViewModel(server.repository, server.socket, server.session)
         val seen = CopyOnWriteArrayList<PaymentsEvent>()
         model.viewModelScope.launch { model.events.collect { event -> seen += event } }
         server.until { !model.state.value.isLoading }

@@ -338,4 +338,7 @@
     <string name="projects_create_attachments_failed">Nehat pêvekirin: %1$s</string>
     <string name="projects_activity_unknown">Nediyar</string>
     <string name="projects_create_allow_search">Destûr bide her kesî ku li proje bigere</string>
+    <string name="projects_create_attachment_unreadable">Xwendina pelê neserkeftî bû</string>
+    <string name="projects_request_merge_failed">Şax nehatin tevlîkirin.</string>
+    <string name="projects_request_merge_unrecorded">Şax hatin tevlîkirin, lê daxwaza hevkirinê hêj nehat nîşankirin wekî tevlîkirî.</string>
 </resources>

@@ -338,4 +338,7 @@
     <string name="projects_create_attachments_failed">Hidhuu hin danda\'amne: %1$s</string>
     <string name="projects_activity_unknown">Hin beekamu</string>
     <string name="projects_create_allow_search">Eenyu iyyuu pirojektii barbaaduu hayyami</string>
+    <string name="projects_create_attachment_unreadable">Faayilii dubbisuu hin dandeenye</string>
+    <string name="projects_request_merge_failed">Damee makuun hin danda\'amne.</string>
+    <string name="projects_request_merge_unrecorded">Dameen makamaniiru, garuu iyyannoon daddabarsaa ammallee akka makametti mallattoo godhamuu hin dandeenye.</string>
 </resources>

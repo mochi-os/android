@@ -13,6 +13,9 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performTextReplacement
 import androidx.lifecycle.SavedStateHandle
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.ViewModelStore
 import com.google.gson.JsonParser
 import okhttp3.mockwebserver.Dispatcher
 import okhttp3.mockwebserver.MockResponse
@@ -26,8 +29,11 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.mochios.android.api.userMessage
 import org.mochios.android.auth.SessionManager
 import org.mochios.android.files.FileStore
+import org.mochios.android.files.Staging
+import org.mochios.android.i18n.AppContext
 import org.mochios.projects.R
 import org.mochios.projects.api.ProjectsApi
 import org.mochios.projects.lib.ActiveViewStore
@@ -68,6 +74,7 @@ class CreateObjectTest {
 
     @Before
     fun begin() {
+        AppContext.set(context)
         server.dispatcher = object : Dispatcher() {
             override fun dispatch(request: RecordedRequest): MockResponse {
                 val path = request.path.orEmpty().substringAfter("/projects/").substringBefore("?")
@@ -218,5 +225,67 @@ class CreateObjectTest {
         val message = context.getString(R.string.projects_create_attachments_failed, "plan.png")
         assertTrue(rule.onAllNodesWithText(message).fetchSemanticsNodes().isNotEmpty())
         assertTrue(rule.onAllNodesWithText(context.getString(MochiR.string.common_retry)).fetchSemanticsNodes().isNotEmpty())
+    }
+
+    // The form named the files that did not attach and never why.
+    @Test
+    fun `the form says why a file did not attach`() {
+        failing = setOf("plan.png")
+        val model = model()
+        rule.setContent { CreateObjectScreen(onBack = {}, onCreated = {}, viewModel = model) }
+        rule.waitForIdle()
+        create(model, uris = listOf(picked("notes.txt"), picked("plan.png")))
+        rule.waitForIdle()
+        assertEquals("THE POINT: the server's reason is kept", "Too large", model.uiState.value.createError?.userMessage())
+        assertTrue("and shown", rule.onAllNodesWithText("Too large").fetchSemanticsNodes().isNotEmpty())
+        failing = emptySet()
+        create(model, uris = listOf(picked("notes.txt"), picked("plan.png")))
+        assertNull("a retry that attaches says nothing", model.uiState.value.createError)
+    }
+
+    @Test
+    fun `a copy that does not copy says why`() {
+        copyFails = true
+        val model = model(copy = "o1")
+        create(model, copies = listOf("a1"))
+        assertEquals("Unreachable", model.uiState.value.createError?.userMessage())
+    }
+
+    @Test
+    fun `a file that cannot be read is named and said to be unreadable`() {
+        val model = model()
+        val gone = Uri.fromFile(File(context.filesDir, "gone.txt"))
+        create(model, uris = listOf(gone))
+        assertEquals(listOf("gone.txt"), model.uiState.value.unattached)
+        assertEquals(context.getString(R.string.projects_create_attachment_unreadable), model.uiState.value.createError?.userMessage())
+    }
+
+    // The staged copies were discarded outside any finally, so a form
+    // left while a later file was staged, or while one was sent, kept them.
+    @Test
+    fun `a form left while a file is staged leaves no copy of those staged before it`() {
+        val model = model()
+        val first = picked("plan.png")
+        // A pipe the staging blocks on until something writes to it.
+        val slow = File(context.filesDir, "slow.txt")
+        slow.delete()
+        assertEquals(0, ProcessBuilder("mkfifo", slow.path).start().waitFor())
+        model.createObject("card", "First", uris = listOf(first, Uri.fromFile(slow)))
+        val copy = File(File(context.cacheDir, Staging.PICKED), "plan.png")
+        until { copy.exists() }
+        // Let the form go on to the pipe, so the first file's copy is held by
+        // the form alone.
+        repeat(30) {
+            shadowOf(Looper.getMainLooper()).idle()
+            Thread.sleep(10)
+        }
+        val store = ViewModelStore()
+        ViewModelProvider(store, object : ViewModelProvider.Factory {
+            @Suppress("UNCHECKED_CAST")
+            override fun <T : ViewModel> create(modelClass: Class<T>): T = model as T
+        })[model.javaClass]
+        store.clear()
+        Thread({ slow.outputStream().use { output -> output.write(1) } }, "writer").apply { isDaemon = true }.start()
+        until { !copy.exists() }
     }
 }

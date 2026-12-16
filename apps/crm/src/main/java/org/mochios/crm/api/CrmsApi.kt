@@ -66,9 +66,15 @@ data class TemplateListResponse(val templates: List<Template> = emptyList())
 // `failed` counts the attachments the round could not fetch, which the export
 // then leaves out.
 data class WarmExportResponse(val attachments: Int = 0, val remaining: Int = 0, val failed: Int = 0)
+/**
+ * `-/objects`: the items, those the user watches, and [people], the name of
+ * every person the items' user fields name, by entity id, so one picked from
+ * the directory since the roster was read is named rather than shown by id.
+ */
 data class ObjectListResponse(
     val objects: List<CrmObject> = emptyList(),
     val watched: List<String> = emptyList(),
+    val people: Map<String, String> = emptyMap(),
 )
 /**
  * `-/object` payload: the object's own columns, with its field values as a

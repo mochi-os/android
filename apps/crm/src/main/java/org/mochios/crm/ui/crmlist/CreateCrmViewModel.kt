@@ -22,9 +22,12 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.mochios.android.api.MochiError
 import org.mochios.android.api.toMochiError
+import org.mochios.android.R as MochiR
+import org.mochios.android.files.FileStore
 import org.mochios.android.files.Upload
 import org.mochios.android.files.UploadTracker
 import org.mochios.android.util.catching
+import org.mochios.crm.R
 import org.mochios.crm.model.Crm
 import org.mochios.crm.repository.CrmsRepository
 import javax.inject.Inject
@@ -34,6 +37,9 @@ private fun JsonObject.jsonString(key: String): String? =
         ?.takeIf { element -> element.isJsonPrimitive }
         ?.asString
         ?.takeIf { value -> value.isNotBlank() }
+
+/** The most of a backup's text the server imports (its IMPORT_MAXIMUM); a longer file is refused unread. */
+internal const val BACKUP_LIMIT = 64 shl 20
 
 /**
  * @property name The name typed, or the picked backup's until changed.
@@ -49,8 +55,8 @@ data class CreateCrmUiState(
     val isCreating: Boolean = false,
     val error: MochiError? = null,
     val backupPrefill: BackupPrefill? = null,
-    // The picked file could not be read as a backup; the screen says so once.
-    val backupReadFailed: Boolean = false,
+    // What to say, once, of a picked file not taken as a backup: unreadable or too large.
+    val backupReadFailed: Int? = null,
     val createdCrmId: String? = null
 )
 
@@ -87,11 +93,15 @@ class CreateCrmViewModel @Inject constructor(
      */
     fun readBackup(uri: Uri) {
         viewModelScope.launch {
-            val content = repository.readTextOrZippedFile(uri)
+            val read = repository.readTextOrZippedFile(uri, BACKUP_LIMIT)
+            val content = (read as? FileStore.Reading.Text)?.text
             val root = content
                 ?.let { text -> runCatching { JsonParser.parseString(text).asJsonObject }.getOrNull() }
             if (content == null || root == null) {
-                _uiState.value = _uiState.value.copy(backupReadFailed = true)
+                _uiState.value = _uiState.value.copy(
+                    backupReadFailed = if (read == FileStore.Reading.Large) MochiR.string.file_too_large
+                    else R.string.crm_design_import_failed
+                )
                 return@launch
             }
             val fileName = repository.fileName(uri)
@@ -130,7 +140,7 @@ class CreateCrmViewModel @Inject constructor(
 
     /** The screen has shown the unreadable-backup notice. */
     fun consumeBackupReadFailed() {
-        _uiState.value = _uiState.value.copy(backupReadFailed = false)
+        _uiState.value = _uiState.value.copy(backupReadFailed = null)
     }
 
     /** Clears the pending-navigation id once the screen has opened the CRM. */

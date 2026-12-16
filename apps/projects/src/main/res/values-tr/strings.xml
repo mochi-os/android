@@ -338,4 +338,7 @@
     <string name="projects_create_attachments_failed">Eklenemedi: %1$s</string>
     <string name="projects_activity_unknown">Bilinmiyor</string>
     <string name="projects_create_allow_search">Herkesin projeyi aramasına izin ver</string>
+    <string name="projects_create_attachment_unreadable">Dosya okunamadı</string>
+    <string name="projects_request_merge_failed">Dallar birleştirilemedi.</string>
+    <string name="projects_request_merge_unrecorded">Dallar birleştirildi, ancak merge request henüz birleştirildi olarak işaretlenemedi.</string>
 </resources>

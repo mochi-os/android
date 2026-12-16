@@ -430,4 +430,11 @@
     <string name="auth_oauth_email_exists_unnamed">I-akhawunti ene-imeyile leyo sele ikhona. Ngena kuqala, emva koko udibanise i-akhawunti oyisebenzisileyo kwii-setingi zakho ze-auth.</string>
     <string name="auth_oauth_email_unverified_unnamed">I-imeyile yaloo akhawunti ayiqinisekiswanga</string>
     <string name="auth_oauth_already_linked_unnamed">Loo akhawunti sele inxulunyaniswe nomnye umsebenzisi</string>
+    <string name="auth_unsent">Akukho khowudi ithunyelweyo.</string>
+    <string name="auth_unsent_limit">Akukho khowudi ithunyelweyo: kuceliwe iikhowudi ezininzi kakhulu. Zama kwakhona kamva.</string>
+    <string name="auth_unsent_delivery">Akukho khowudi ithunyelweyo: i-imeyile ayikwazanga ukuthunyelwa. Zama kwakhona kamva.</string>
+    <string name="auth_unsent_disabled">Akukho khowudi ithunyelweyo: le seva ayithumeli iikhowudi zokungena nge-imeyile.</string>
+    <string name="auth_unsent_signup">Akukho khowudi ithunyelweyo: le seva ayamkeli iiakhawunti ezintsha.</string>
+    <string name="auth_unsent_address">Akukho khowudi ithunyelweyo: idilesi ye-imeyile ayisebenzi.</string>
+    <string name="file_too_large">Ifayile inkulu kakhulu</string>
 </resources>

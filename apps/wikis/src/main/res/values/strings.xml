@@ -193,6 +193,7 @@
     <!-- Page history screen -->
     <string name="wikis_history_title">History</string>
     <string name="wikis_history_viewing">Viewing history for %1$s, current version %2$s</string>
+    <string name="wikis_history_viewing_deleted">Viewing history for %1$s, which has been deleted</string>
     <string name="wikis_history_empty">No revisions found</string>
     <string name="wikis_history_view_action">View</string>
     <string name="wikis_history_revert_action">Revert to this version</string>

@@ -388,4 +388,7 @@
         <item quantity="one">ಇದುವರೆಗೆ %s ಮೂಲ ಸೇರಿಸಲಾಗಿದೆ; ಉಳಿದವು ನಂತರ ಬರುತ್ತವೆ</item>
         <item quantity="other">ಇದುವರೆಗೆ %s ಮೂಲಗಳನ್ನು ಸೇರಿಸಲಾಗಿದೆ; ಉಳಿದವು ನಂತರ ಬರುತ್ತವೆ</item>
     </plurals>
+    <string name="feeds_post_publishing">ನಿಮ್ಮ ಇತರ ಖಾತೆಗಳಿಗೆ ಕಳುಹಿಸಲಾಗುತ್ತಿದೆ</string>
+    <string name="feeds_post_publish_failed">ನಿಮ್ಮ ಪೋಸ್ಟ್‌ನ ಎಲ್ಲಾ ಪ್ರತಿಗಳನ್ನು ಕಳುಹಿಸಲಾಗಿಲ್ಲ</string>
+    <string name="feeds_comment_not_sent">ಕಳುಹಿಸಲಾಗಿಲ್ಲ</string>
 </resources>

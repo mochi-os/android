@@ -338,4 +338,7 @@
     <string name="projects_create_attachments_failed">संलग्न ना हो सकल: %1$s</string>
     <string name="projects_activity_unknown">अनजान</string>
     <string name="projects_create_allow_search">केहू के परियोजना खोजे के अनुमति दीं</string>
+    <string name="projects_create_attachment_unreadable">फाइल पढ़े में विफल</string>
+    <string name="projects_request_merge_failed">ब्रांच सभ के मर्ज ना कइल जा सकल।</string>
+    <string name="projects_request_merge_unrecorded">ब्रांच मर्ज हो गइल, बाकिर मर्ज अनुरोध के अबहीं मर्ज के रूप में चिन्हित ना कइल जा सकल।</string>
 </resources>

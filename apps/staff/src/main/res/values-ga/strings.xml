@@ -472,6 +472,7 @@
     <string name="staff_audit_action_order_refund_failed">Theip ar an aisíocaíocht</string>
     <string name="staff_audit_action_payment_refunded">Íocaíocht aisíoctha</string>
     <string name="staff_audit_action_payment_refund_failed">Theip ar aisíoc na híocaíochta</string>
+    <string name="staff_audit_action_payment_refund_partial">Íocaíocht aisíoctha go páirteach</string>
     <string name="staff_audit_reason_payment_unavailable">Níl íocaíocht ar fáil</string>
     <string name="staff_audit_reason_duplicate">Cuntas Stripe nasctha le cuntas eile</string>
     <string name="staff_audit_via_staff">Aisíoctha ag an bhfoireann</string>
@@ -500,4 +501,14 @@
         <item quantity="many">Aisíocadh %1$s; níorbh fhéidir %2$s táille a aisíoc</item>
         <item quantity="other">Aisíocadh %1$s; níorbh fhéidir %2$s táille a aisíoc</item>
     </plurals>
+    <string name="staff_listing_created">Cruthaithe</string>
+    <string name="staff_listing_pricing">Praghsáil</string>
+    <string name="staff_listing_pricing_auction">Ceant</string>
+    <string name="staff_listing_pricing_fixed">Praghas seasta</string>
+    <string name="staff_listing_pricing_pwyw">Íoc cibé rud is mian leat</string>
+    <string name="staff_listing_pricing_subscription">Síntiús</string>
+    <string name="staff_listing_type">Cineál</string>
+    <string name="staff_listing_factor_ai_unavailable">Níl scóráil AI ar fáil</string>
+    <string name="staff_listing_factor_no_factors">Scór íseal gan fachtóirí tacaíochta</string>
+    <string name="staff_listing_factor_parse_error">Freagra AI doléite</string>
 </resources>

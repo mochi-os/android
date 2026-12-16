@@ -207,6 +207,14 @@ class EventEditViewModel @Inject constructor(
     /** The tree the server last sent, whose unmanaged properties are kept. */
     private var carried: Event? = null
 
+    /**
+     * Opened on an occurrence an override for this and future occurrences
+     * governs, the form it opened on, that override's ([governing]), and the
+     * series' own form there, the master moved onto it, which a save of the
+     * whole series starts from ([rebased]). Null for any other.
+     */
+    private var ruled: Pair<EventForm, EventForm>? = null
+
     /** The zone the editor writes in when the event names none. */
     val zone: String
         get() = viewer.zone()
@@ -544,6 +552,7 @@ class EventEditViewModel @Inject constructor(
             series = master?.property("DTSTART")?.let { CalendarsMapping.moment(it, zone) / 1000 } ?: 0,
             isLoading = false,
         )
+        ruled = if (governing != null && master != null) form(_uiState.value) to drafted(master, occurrence, zone, given) else null
         settled()
     }
 
@@ -763,7 +772,7 @@ class EventEditViewModel @Inject constructor(
                 // A copy of a series moved so its repeat cannot follow is
                 // refused, as a save of it would be, and none opens.
                 val form = try {
-                    (if (edited) duplicate(form(state), scope, carried?.components.orEmpty(), zone, given) else plain) ?: return@withLock
+                    (if (edited) duplicate(whole(state, scope), scope, carried?.components.orEmpty(), zone, given) else plain) ?: return@withLock
                 } catch (_: Immovable) {
                     _uiState.value = _uiState.value.copy(immovable = true)
                     return@withLock
@@ -819,6 +828,11 @@ class EventEditViewModel @Inject constructor(
                         return@withLock
                     }
                     val before = carried
+                    // The form as the save wrote it, from an override for
+                    // this and future occurrences that governs the
+                    // occurrence where it was one ([whole]).
+                    val governed = ruling(state, scope)
+                    val sent = whole(state, scope)
                     carried = saved
                     // The rule as the save left it, whose weekdays, and week
                     // start, a moved start may have moved ([components]),
@@ -836,10 +850,33 @@ class EventEditViewModel @Inject constructor(
                     val series = master?.property("DTSTART")?.let { CalendarsMapping.moment(it, zone) / 1000 }
                     val recurring = master?.property("RRULE") != null || master?.property("RDATE") != null
                     val old = before?.master()
+                    val slot = if (old != null && master != null && recurring) placing(sent, old, master, zone, given) else null
+                    // One an override for this and future occurrences
+                    // governed is governed still: the save moved that
+                    // override with the series, so the form goes on where
+                    // the listing draws the occurrence, as far from the
+                    // series' place as before, and the next save is made
+                    // from that override again, as opening it would make it.
+                    // The occurrence of the written series it is: where the
+                    // save put it ([placing]), else as far on as the series'
+                    // form moved it ([whole]).
+                    val place = if (governed != null && recurring) slot?.occurrence ?: sent.start else null
+                    val ruler = place?.let { governor(saved.components, it, zone) }
                     val landed = when {
                         !state.recurring || scope == Scope.ONE -> null
-                        !recurring -> landing(form(state), old, zone, given)
-                        else -> if (old != null && master != null) placing(form(state), old, master, zone, given) else null
+                        !recurring -> landing(sent, old, zone, given)
+                        governed != null && place != null && ruler != null -> {
+                            val at = place + (governed.first.start - governed.second.start)
+                            (slot ?: sent).copy(start = at, finish = at + (state.finish - state.start), reading = Reading(), occurrence = place)
+                        }
+                        else -> slot
+                    }
+                    if (governed != null) {
+                        ruled = if (ruler != null && landed != null && master != null) {
+                            governing(ruler, master, landed.occurrence, landed.start, zone) to drafted(master, landed.occurrence, zone)
+                        } else {
+                            null
+                        }
                     }
                     _uiState.value = written(_uiState.value, state, scope, saved.etag, zone, repeat, series, recurring, landed).copy(isSaving = false)
                     after(closing)
@@ -883,7 +920,10 @@ class EventEditViewModel @Inject constructor(
             )
         }
         if (scope == Scope.FOLLOWING && state.recurring) {
-            val halves = split(carried?.components.orEmpty(), form(state), state.occurrence, zone, given)
+            // Opened where an override for this and future occurrences drew
+            // the occurrence, while no override of its own names it.
+            val listed = ruled?.first?.start?.takeIf { carried?.overrides()?.none { matches(it, state.occurrence, zone) } == true }
+            val halves = split(carried?.components.orEmpty(), form(state), state.occurrence, zone, given, listed)
             if (halves != null) {
                 val (before, after) = halves
                 return repository.splitEvent(state.event, etag, state.moment, before, after, state.calendar).second
@@ -913,7 +953,7 @@ class EventEditViewModel @Inject constructor(
                         repository.deleteEvent(event, state.etag)
                         whole
                     }
-                    Scope.FOLLOWING -> repository.truncateEvent(event, state.occurrence, stored, zone)?.let { series(it) } ?: whole
+                    Scope.FOLLOWING -> repository.truncateEvent(event, state.occurrence, stored, zone, given)?.let { series(it) } ?: whole
                     Scope.ONE -> series(repository.excludeOccurrence(event, state.occurrence, stored, zone, given))
                 }
                 if (stored != null) repository.deleted(back)
@@ -930,7 +970,25 @@ class EventEditViewModel @Inject constructor(
 
     /** The tree to send, built from the form over what the server holds. */
     fun components(state: EditorUiState, scope: Scope): List<EventComponent> =
-        components(form(state), carried?.components.orEmpty(), scope, zone, given)
+        components(whole(state, scope), carried?.components.orEmpty(), scope, zone, given)
+
+    /**
+     * The form a save to [scope] writes: the form as it stands, but for the
+     * whole series from an occurrence an override for this and future
+     * occurrences governs, while no override of its own names it, which goes
+     * as the change made to it ([rebased]).
+     */
+    private fun whole(state: EditorUiState, scope: Scope): EventForm {
+        val form = form(state)
+        val (opened, beneath) = ruling(state, scope) ?: return form
+        return rebased(form, opened, beneath)
+    }
+
+    /** [ruled], where a save to [scope] goes onto the series from it ([whole]). */
+    private fun ruling(state: EditorUiState, scope: Scope): Pair<EventForm, EventForm>? {
+        if (scope != Scope.ALL || carried?.overrides()?.any { matches(it, state.occurrence, zone) } != false) return null
+        return ruled
+    }
 
     /** The editor's fields, as the tree builder wants them. */
     private fun form(state: EditorUiState) = form(state, zone)

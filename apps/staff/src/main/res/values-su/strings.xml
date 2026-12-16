@@ -466,6 +466,7 @@
     <string name="staff_audit_action_order_refund_failed">Refund gagal</string>
     <string name="staff_audit_action_payment_refunded">Pembayaran direfund</string>
     <string name="staff_audit_action_payment_refund_failed">Refund pembayaran gagal</string>
+    <string name="staff_audit_action_payment_refund_partial">Pembayaran direfund sabagian</string>
     <string name="staff_audit_reason_payment_unavailable">Pembayaran teu sayogi</string>
     <string name="staff_audit_reason_duplicate">Akun Stripe dihubungkeun ka akun séjén</string>
     <string name="staff_audit_via_staff">Direfund ku staf</string>
@@ -490,4 +491,14 @@
     <plurals name="staff_payments_toast_unrefunded">
         <item quantity="other">%1$s dibalikeun; %2$s tagihan teu bisa dibalikeun</item>
     </plurals>
+    <string name="staff_listing_created">Dijieun</string>
+    <string name="staff_listing_pricing">Pangaregaan</string>
+    <string name="staff_listing_pricing_auction">Léléang</string>
+    <string name="staff_listing_pricing_fixed">Harga tetep</string>
+    <string name="staff_listing_pricing_pwyw">Bayar sakahayang</string>
+    <string name="staff_listing_pricing_subscription">Langganan</string>
+    <string name="staff_listing_type">Tipe</string>
+    <string name="staff_listing_factor_ai_unavailable">Skor AI teu sayogi</string>
+    <string name="staff_listing_factor_no_factors">Skor handap tanpa faktor pangrojong</string>
+    <string name="staff_listing_factor_parse_error">Waleran AI teu tiasa dibaca</string>
 </resources>

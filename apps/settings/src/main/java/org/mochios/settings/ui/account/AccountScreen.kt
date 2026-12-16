@@ -193,8 +193,8 @@ fun AccountScreen(
 
 /**
  * The data export: Download asks for a passphrase and starts the bundle; while
- * the server builds it the button says so, and a bundle built and not yet
- * downloaded is saved straight from it.
+ * the server builds it the button says so, and a bundle built is saved straight
+ * from it, as often as wanted, beside a button that starts a new one.
  */
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
@@ -218,8 +218,15 @@ internal fun DataSection(
                 Spacer(Modifier.width(ButtonDefaults.IconSpacing))
                 Text(stringResource(R.string.account_data_preparing))
             }
-            is Export.Ready -> MochiOutlinedButton(onClick = { onSave(export.file) }) {
-                Text(stringResource(R.string.account_data_download))
+            // The bundle stays on the server once saved, until it expires or
+            // a new export replaces it: saving it again or starting afresh.
+            is Export.Ready -> Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                MochiOutlinedButton(onClick = { onSave(export.file) }) {
+                    Text(stringResource(R.string.account_data_download))
+                }
+                MochiOutlinedButton(onClick = { showDialog = true }) {
+                    Text(stringResource(R.string.account_data_new))
+                }
             }
             Export.None -> MochiOutlinedButton(onClick = { showDialog = true }) {
                 Text(stringResource(R.string.account_data_download))

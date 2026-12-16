@@ -467,6 +467,7 @@
     <string name="staff_audit_action_order_refund_failed">Deebisuun hin milkoofne</string>
     <string name="staff_audit_action_payment_refunded">Kaffaltiin deebi\'e</string>
     <string name="staff_audit_action_payment_refund_failed">Kaffaltii deebisuun hin milkoofne</string>
+    <string name="staff_audit_action_payment_refund_partial">Kaffaltiin gartokkaan deebi\'e</string>
     <string name="staff_audit_reason_payment_unavailable">Kaffaltiin hin jiru</string>
     <string name="staff_audit_reason_duplicate">Herregni Stripe herrega biraa wajjin walqabateera</string>
     <string name="staff_audit_via_staff">Hojjettootaan deebi\'e</string>
@@ -492,4 +493,14 @@
         <item quantity="one">%1$s deebi\'eera; kaffaltii %2$s deebisuun hin danda\'amne</item>
         <item quantity="other">%1$s deebi\'eera; kaffaltii %2$s deebisuun hin danda\'amne</item>
     </plurals>
+    <string name="staff_listing_created">Uumame</string>
+    <string name="staff_listing_pricing">Gatii kaa\'uu</string>
+    <string name="staff_listing_pricing_auction">Gurgurtaa caaltuu</string>
+    <string name="staff_listing_pricing_fixed">Gatii fixame</string>
+    <string name="staff_listing_pricing_pwyw">Waan barbaaddu kaffali</string>
+    <string name="staff_listing_pricing_subscription">Galaa\'iinsa</string>
+    <string name="staff_listing_type">Akaakuu</string>
+    <string name="staff_listing_factor_ai_unavailable">Qabxiin AI hin argamu</string>
+    <string name="staff_listing_factor_no_factors">Qabxii gadi aanaa wantoota deeggaran malee</string>
+    <string name="staff_listing_factor_parse_error">Deebiin AI hin dubbifamu</string>
 </resources>

@@ -742,4 +742,8 @@
     <string name="market_checkout_unpaid">Betaling ikke gennemført</string>
     <string name="market_checkout_check_failed">Kunne ikke kontrollere betalingen</string>
     <string name="market_checkout_payment_processing">Betaling behandles</string>
+    <string name="market_region_field_no_results">Ingen resultater fundet</string>
+    <string name="market_checkout_shipping_none">Denne annonce sendes ikke til dette land: %1$s</string>
+    <string name="market_listing_detail_closing">Auktionen lukker…</string>
+    <string name="market_listing_detail_sale_lapsed">Du betalte ikke i tide, så dette salg er bortfaldet.</string>
 </resources>

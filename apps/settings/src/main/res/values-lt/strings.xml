@@ -715,4 +715,12 @@
     <string name="system_status_bluesky_relay">Bluesky perdavimo mazgas</string>
     <string name="domain_handles">Vartotojo vardai</string>
     <string name="domain_handles_open">Atverti visiems</string>
+    <string name="system_settings_file_large">Failas per didelis</string>
+    <string name="account_data_new">Naujas eksportas</string>
+    <string name="sessions_tokens">Žetonai</string>
+    <string name="sessions_revoke_token_title">Panaikinti šį žetoną?</string>
+    <string name="sessions_revoke_token_message">Niekas, kas jį naudoja, nebegalės veikti jūsų vardu.</string>
+    <string name="domain_tls_off_title">Išjungti automatinius sertifikatus?</string>
+    <string name="domain_tls_off_message">Domenui \"%1$s\" neįdiegtas joks sertifikatas, todėl jis nustos būti teikiamas per HTTPS, kol jo neįdiegsite.</string>
+    <string name="domain_tls_off">Išjungti</string>
 </resources>

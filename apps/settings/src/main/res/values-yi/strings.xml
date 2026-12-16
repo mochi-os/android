@@ -697,4 +697,12 @@
     <string name="system_status_bluesky_relay">Bluesky רעלע</string>
     <string name="domain_handles">צונעמען</string>
     <string name="domain_handles_open">עפֿענען פֿאַר אַלעמען</string>
+    <string name="system_settings_file_large">פֿײַל צו גרויס</string>
+    <string name="account_data_new">נײַער עקספּאָרט</string>
+    <string name="sessions_tokens">טאָקנס</string>
+    <string name="sessions_revoke_token_title">צוריקנעמען דעם דאָזיקן טאָקן?</string>
+    <string name="sessions_revoke_token_message">גאָרנישט וואָס ניצט אים וועט מער ניט קענען האַנדלען אין דײַן נאָמען.</string>
+    <string name="domain_tls_off_title">אויסשאַלטן אויטאָמאַטישע סערטיפֿיקאַטן?</string>
+    <string name="domain_tls_off_message">קיין סערטיפֿיקאַט איז נישט אינסטאַלירט געוואָרן פֿאַר \"%1$s\", אַזוי וועט עס אויפֿהערן צו דינען איבער HTTPS ביז איר וועט אינסטאַלירן איינעם.</string>
+    <string name="domain_tls_off">אויסשאַלטן</string>
 </resources>

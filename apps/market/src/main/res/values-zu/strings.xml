@@ -742,4 +742,8 @@
     <string name="market_checkout_unpaid">Inkokhelo ayiqediwe</string>
     <string name="market_checkout_check_failed">Kuhlulekile ukuhlola inkokhelo</string>
     <string name="market_checkout_payment_processing">Inkokhelo iyacutshungulwa</string>
+    <string name="market_region_field_no_results">Ayikho imiphumela etholakele</string>
+    <string name="market_checkout_shipping_none">Lolu hlu aluthunyelwa kuleli zwe: %1$s</string>
+    <string name="market_listing_detail_closing">Indali iyavalwa…</string>
+    <string name="market_listing_detail_sale_lapsed">Awukhokhanga ngesikhathi, ngakho lokhu kuthengisa kuphelelwe yisikhathi.</string>
 </resources>

@@ -430,4 +430,11 @@
     <string name="auth_oauth_email_exists_unnamed">ఆ ఇమెయిల్‌తో ఖాతా ఇప్పటికే ఉంది. ముందుగా సైన్ ఇన్ చేసి, ఆపై మీ ప్రామాణీకరణ సెట్టింగ్‌ల నుండి మీరు ఉపయోగించిన ఖాతాను లింక్ చేయండి.</string>
     <string name="auth_oauth_email_unverified_unnamed">ఆ ఖాతా ఇమెయిల్ ధృవీకరించబడలేదు</string>
     <string name="auth_oauth_already_linked_unnamed">ఆ ఖాతా ఇప్పటికే మరొక యూజర్‌కు లింక్ చేయబడింది</string>
+    <string name="auth_unsent">ఏ కోడ్ పంపబడలేదు.</string>
+    <string name="auth_unsent_limit">ఏ కోడ్ పంపబడలేదు: చాలా ఎక్కువ కోడ్‌లు అభ్యర్థించబడ్డాయి. తర్వాత మళ్లీ ప్రయత్నించండి.</string>
+    <string name="auth_unsent_delivery">ఏ కోడ్ పంపబడలేదు: ఇమెయిల్ పంపడం సాధ్యం కాలేదు. తర్వాత మళ్లీ ప్రయత్నించండి.</string>
+    <string name="auth_unsent_disabled">ఏ కోడ్ పంపబడలేదు: ఈ సర్వర్ లాగిన్ కోడ్‌లను ఇమెయిల్ ద్వారా పంపదు.</string>
+    <string name="auth_unsent_signup">ఏ కోడ్ పంపబడలేదు: ఈ సర్వర్ కొత్త ఖాతాలను స్వీకరించడం లేదు.</string>
+    <string name="auth_unsent_address">ఏ కోడ్ పంపబడలేదు: ఇమెయిల్ చిరునామా చెల్లదు.</string>
+    <string name="file_too_large">ఫైల్ చాలా పెద్దది</string>
 </resources>

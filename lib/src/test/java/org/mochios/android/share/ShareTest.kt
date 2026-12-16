@@ -5,10 +5,17 @@
 
 package org.mochios.android.share
 
+import android.Manifest
 import android.app.Activity
 import android.content.ClipData
+import android.content.ContentProvider
+import android.content.ContentValues
 import android.content.Intent
+import android.content.pm.ApplicationInfo
+import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
+import android.content.pm.ProviderInfo
+import android.database.Cursor
 import android.net.Uri
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
@@ -20,6 +27,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
+import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -106,10 +114,10 @@ class ShareTest {
     }
 
     @Test
-    fun `the links carry the words, the address and the images' token escaped`() {
-        assertEquals("feeds/share?text=Tea+%26+cake&url=https%3A%2F%2Fhere.example%2Fe%3Fa%3D1", feedShareLink("Tea & cake", "https://here.example/e?a=1"))
-        assertEquals("chat/share?text=Hi&images=t1", chatShareLink("Hi", "", "t1"))
-        assertEquals("chat/share", chatShareLink("", ""))
+    fun `the links carry the share's token alone`() {
+        assertEquals("feeds/share?share=t1", feedShareLink("t1"))
+        assertEquals("chat/share?share=t1", chatShareLink("t1"))
+        assertEquals("chat/share", chatShareLink(""))
     }
 
     /** [uri] readable as [bytes], as another app's provider would serve it. */
@@ -119,53 +127,113 @@ class ShareTest {
         return image
     }
 
+    /** Make [authorities] a provider of [owner], another app, guarded by [permission] when one is given. */
+    private fun provider(owner: String, authorities: String, permission: String? = null) {
+        val installed = ApplicationInfo().apply { packageName = owner }
+        shadowOf(application.packageManager).installPackage(
+            PackageInfo().apply {
+                packageName = owner
+                applicationInfo = installed
+                providers = arrayOf(
+                    ProviderInfo().apply {
+                        authority = authorities
+                        packageName = owner
+                        name = Gallery::class.java.name
+                        applicationInfo = installed
+                        readPermission = permission
+                    },
+                )
+            },
+        )
+    }
+
+    // The gallery the tests share from: another app's provider, its files
+    // served through the resolver ([served]).
+    @Before
+    fun gallery() {
+        provider("com.example.photos", "photos.example")
+    }
+
     @Test
     fun `a share is kept on disk by its token alone, so it outlives the process, and is taken once`() {
         // The source's name could climb out of the share's folder; it is never used.
         val image = served("content://photos.example/..%2F..%2Fevil.sh", "pixels")
-        val token = SharedImages.hold(application, listOf(image))
-        val held = File(SharedImages.folder(application), token)
+        val token = Shares.hold(application, Received("", images = listOf(image)))
+        val held = File(Shares.folder(application), token)
         assertEquals(listOf("image-1"), held.list().orEmpty().toList())
         assertEquals("pixels", File(held, "image-1").readText())
         // Nothing of the share is kept in memory: a process started afresh
         // has only the token the link carries, and the disk.
-        val taken = SharedImages.take(application, token)
-        assertEquals(1, taken.size)
-        assertEquals(File(SharedImages.folder(application), "$token.taken/image-1"), File(taken.single().path!!))
-        assertEquals("pixels", File(SharedImages.folder(application), "$token.taken/image-1").readText())
-        assertEquals(emptyList<Uri>(), SharedImages.take(application, token))
-        assertEquals("", SharedImages.hold(application, emptyList()))
-        assertEquals("", SharedImages.hold(application, listOf(Uri.parse("content://photos.example/gone"))))
+        val taken = Shares.take(application, token)!!
+        assertEquals(1, taken.images.size)
+        assertEquals(File(Shares.folder(application), "$token.taken/image-1"), File(taken.images.single().path!!))
+        assertEquals("pixels", File(Shares.folder(application), "$token.taken/image-1").readText())
+        assertNull(Shares.take(application, token))
+        assertEquals("", Shares.hold(application, Received("")))
+        assertEquals("", Shares.hold(application, Received("", images = listOf(Uri.parse("content://photos.example/gone")))))
+    }
+
+    @Test
+    fun `a share's words are kept beside its images, and come back with them`() {
+        val image = served("content://photos.example/1", "pixels")
+        val token = Shares.hold(application, Received("Tea & cake\nat four", "https://here.example/e?a=1", listOf(image)))
+        val taken = Shares.take(application, token)!!
+        assertEquals("Tea & cake\nat four", taken.text)
+        assertEquals("https://here.example/e?a=1", taken.url)
+        assertEquals(1, taken.images.size)
+        // Words alone are a share too, whose images are none.
+        assertEquals(Taken("Lunch at one?"), Shares.take(application, Shares.hold(application, Received("Lunch at one?"))))
+    }
+
+    @Test
+    fun `images come back in the order shared, the tenth after the ninth`() {
+        val images = (1..11).map { place -> served("content://photos.example/$place", "image $place") }
+        val taken = Shares.take(application, Shares.hold(application, Received("", images = images)))!!
+        assertEquals((1..11).map { place -> "image $place" }, taken.images.map { uri -> File(uri.path!!).readText() })
+    }
+
+    @Test
+    fun `a composer restored after its process ended reads its share again, and only its own`() {
+        val token = Shares.hold(application, Received("The garden", images = listOf(served("content://photos.example/1", "pixels"))))
+        val first = Shares.take(application, token)
+        assertNull("taken once", Shares.take(application, token))
+        assertEquals("THE POINT", first, Shares.take(application, token, again = true))
+        val other = Shares.hold(application, Received("Not taken"))
+        assertNull("a share no composer took is not read again", Shares.take(application, other, again = true))
+        Shares.release(application, token)
+        assertNull(Shares.take(application, token, again = true))
     }
 
     @Test
     fun `taken files go once the composer lets them go`() {
-        val token = SharedImages.hold(application, listOf(served("content://photos.example/1", "pixels")))
-        SharedImages.take(application, token)
-        SharedImages.release(application, token)
-        assertEquals(emptyList<String>(), SharedImages.folder(application).list().orEmpty().filter { it.startsWith(token) })
+        val token = Shares.hold(application, Received("", images = listOf(served("content://photos.example/1", "pixels"))))
+        Shares.take(application, token)
+        Shares.release(application, token)
+        assertEquals(emptyList<String>(), Shares.folder(application).list().orEmpty().filter { it.startsWith(token) })
     }
 
     @Test
     fun `a token names no folder but a share`() {
         // The shares' folder exists, as it does once anything was shared, so a climb out of it resolves.
-        SharedImages.folder(application).mkdirs()
+        Shares.folder(application).mkdirs()
         val secret = File(application.cacheDir, "secret").apply { mkdirs() }
         File(secret, "key").writeText("private")
-        assertEquals(emptyList<Uri>(), SharedImages.take(application, "../secret"))
-        assertEquals(emptyList<Uri>(), SharedImages.take(application, "forged"))
-        assertEquals(emptyList<Uri>(), SharedImages.take(application, null))
+        File(Shares.folder(application), "../secret.taken").mkdirs()
+        assertNull(Shares.take(application, "../secret"))
+        assertNull(Shares.take(application, "../secret", again = true))
+        assertNull(Shares.take(application, "forged"))
+        assertNull(Shares.take(application, null))
         assertTrue(File(secret, "key").exists())
     }
 
     @Test
     fun `a share left a day is cleared as the next one is taken`() {
-        val old = SharedImages.hold(application, listOf(served("content://photos.example/1", "old")))
-        val fresh = SharedImages.hold(application, listOf(served("content://photos.example/2", "fresh")))
-        File(SharedImages.folder(application), old).setLastModified(System.currentTimeMillis() - SharedImages.KEPT - 60_000)
-        assertEquals(1, SharedImages.take(application, fresh).size)
-        assertFalse(File(SharedImages.folder(application), old).exists())
-        assertTrue(File(SharedImages.folder(application), "$fresh.taken").exists())
+        val old = Shares.hold(application, Received("", images = listOf(served("content://photos.example/1", "old"))))
+        val fresh = Shares.hold(application, Received("", images = listOf(served("content://photos.example/2", "fresh"))))
+        File(Shares.folder(application), old).setLastModified(System.currentTimeMillis() - Shares.KEPT - 60_000)
+        assertEquals(1, Shares.take(application, fresh)?.images?.size)
+        assertFalse(File(Shares.folder(application), old).exists())
+        assertTrue(File(Shares.folder(application), "$fresh.taken").exists())
     }
 
     private fun send(type: String = "text/plain", setup: Intent.() -> Unit = {}): Intent =
@@ -224,6 +292,17 @@ class ShareTest {
     }
 
     @Test
+    fun `Mochi's own share keeps an address only when it is one web address`() {
+        for (address in listOf("javascript:alert(1)", "file:///data/data/x", "https://here.example/a\nhttps://here.example/b", "Room 4")) {
+            val shared = send {
+                putExtra(EXTRA_WORDS, "Stand-up")
+                putExtra(EXTRA_ADDRESS, address)
+            }
+            assertEquals("THE POINT: $address", Received("Stand-up"), received(application, shared))
+        }
+    }
+
+    @Test
     fun `images are read from the stream or the streams, each once`() {
         val first = Uri.parse("content://photos.example/1")
         val second = Uri.parse("content://photos.example/2")
@@ -238,18 +317,34 @@ class ShareTest {
         assertEquals(Received("The garden", images = listOf(first, second)), received(application, many))
     }
 
+    /** The images [received] keeps of a share of [uris]. */
+    private fun kept(vararg uris: String): List<Uri>? {
+        val shared = Intent(Intent.ACTION_SEND_MULTIPLE).apply {
+            type = "image/*"
+            putParcelableArrayListExtra(Intent.EXTRA_STREAM, ArrayList(uris.map(Uri::parse)))
+        }
+        return received(application, shared)?.images
+    }
+
     @Test
     fun `a file Mochi alone may read is never taken`() {
         val providers = application.packageManager.getPackageInfo(application.packageName, PackageManager.GET_PROVIDERS).providers.orEmpty()
         val own = providers.first().authority.split(';').first()
-        val shared = Intent(Intent.ACTION_SEND_MULTIPLE).apply {
-            type = "image/*"
-            putParcelableArrayListExtra(
-                Intent.EXTRA_STREAM,
-                arrayListOf(Uri.parse("content://$own/attachments/secret"), Uri.parse("file:///data/data/x"), Uri.parse("content://photos.example/1")),
-            )
-        }
-        assertEquals(listOf(Uri.parse("content://photos.example/1")), received(application, shared)?.images)
+        assertEquals(
+            listOf(Uri.parse("content://photos.example/1")),
+            kept("content://$own/attachments/secret", "file:///data/data/x", "content://photos.example/1"),
+        )
+        // The resolver opens `0@<authority>` as Mochi's own provider; the package manager finds no provider of that name.
+        assertNull("THE POINT", kept("content://0@$own/attachments/secret"))
+        assertNull("a provider nobody answers to is nobody's", kept("content://nowhere.example/1"))
+    }
+
+    @Test
+    fun `a file Mochi may read only by its own permission is never taken`() {
+        provider("com.android.providers.contacts", "contacts;com.android.contacts", Manifest.permission.READ_CONTACTS)
+        shadowOf(application).grantPermissions(Manifest.permission.READ_CONTACTS)
+        assertNull("THE POINT", kept("content://com.android.contacts/contacts/1/photo"))
+        assertEquals(listOf(Uri.parse("content://photos.example/1")), kept("content://photos.example/1"))
     }
 
     @Test
@@ -268,6 +363,9 @@ class ShareTest {
         return query.getValue("link")
     }
 
+    /** The share's token the [link] carries. */
+    private fun token(link: String): String = Uri.parse("mochi:/$link").getQueryParameter("share").orEmpty()
+
     @Test
     fun `Post to a feed opens Feeds' new post in Feeds, with the words, the address and the images`() {
         val image = served("content://photos.example/1", "pixels")
@@ -276,11 +374,14 @@ class ShareTest {
         assertEquals("${application.packageName}.MochiFeedsLauncher", started.component?.className)
         assertEquals("mochi", started.data?.scheme)
         val link = link(started)
-        val token = Uri.parse("mochi:/$link").getQueryParameter("images").orEmpty()
-        assertEquals(feedShareLink("Books", "https://here.example/forums/fp1", token), link)
+        val token = token(link)
+        assertEquals(feedShareLink(token), link)
         // The images were copied while the grant lasted: the composer reads this app's own copies.
         assertNull(started.clipData)
-        assertEquals(1, SharedImages.take(application, token).size)
+        val taken = Shares.take(application, token)!!
+        assertEquals("Books", taken.text)
+        assertEquals("https://here.example/forums/fp1", taken.url)
+        assertEquals(1, taken.images.size)
     }
 
     @Test
@@ -288,9 +389,20 @@ class ShareTest {
         assertTrue(deliver(activity, Received("Lunch at one?"), Destination.CHAT))
         val started = launched()
         assertEquals("${application.packageName}.MochiChatLauncher", started.component?.className)
-        assertEquals(chatShareLink("Lunch at one?", ""), link(started))
+        val link = link(started)
+        assertEquals(chatShareLink(token(link)), link)
+        assertEquals(Taken("Lunch at one?"), Shares.take(application, token(link)))
         assertNull(started.clipData)
         assertEquals(0, started.flags and Intent.FLAG_GRANT_READ_URI_PERMISSION)
+    }
+
+    @Test
+    fun `a long share's words wait on disk, and the launch carries its token alone`() {
+        val words = "長".repeat(100_000)
+        assertTrue(deliver(activity, Received(words, "https://here.example/e"), Destination.FEED))
+        val started = launched()
+        assertTrue("THE POINT: ${started.dataString?.length}", started.dataString!!.length < 200)
+        assertEquals(Taken(words, "https://here.example/e"), Shares.take(application, token(link(started))))
     }
 
     @Test
@@ -304,4 +416,23 @@ class ShareTest {
         rule.waitForIdle()
         assertEquals(listOf(Destination.FEED, Destination.CHAT), chosen)
     }
+}
+
+/**
+ * Another app's provider, as the resolver makes one for an authority the
+ * package manager names. The files it serves are registered with the
+ * resolver, which hands them out before asking it.
+ */
+internal class Gallery : ContentProvider() {
+    override fun onCreate() = true
+
+    override fun getType(uri: Uri): String? = null
+
+    override fun query(uri: Uri, projection: Array<out String>?, selection: String?, arguments: Array<out String>?, order: String?): Cursor? = null
+
+    override fun insert(uri: Uri, values: ContentValues?): Uri? = null
+
+    override fun delete(uri: Uri, selection: String?, arguments: Array<out String>?) = 0
+
+    override fun update(uri: Uri, values: ContentValues?, selection: String?, arguments: Array<out String>?) = 0
 }

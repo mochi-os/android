@@ -341,4 +341,7 @@
     <string name="projects_create_attachments_failed">Није могуће приложити: %1$s</string>
     <string name="projects_activity_unknown">Непознато</string>
     <string name="projects_create_allow_search">Дозволи свима да претражују пројекат</string>
+    <string name="projects_create_attachment_unreadable">Читање датотеке није успело</string>
+    <string name="projects_request_merge_failed">Гране није било могуће спојити.</string>
+    <string name="projects_request_merge_unrecorded">Гране су спојене, али захтев за спајање још није било могуће означити као спојен.</string>
 </resources>

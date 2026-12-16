@@ -697,4 +697,12 @@
     <string name="system_status_bluesky_relay">የBluesky ማስተላለፊያ</string>
     <string name="domain_handles">የተጠቃሚ ስሞች</string>
     <string name="domain_handles_open">ለሁሉም ክፈት</string>
+    <string name="system_settings_file_large">ፋይሉ በጣም ትልቅ ነው</string>
+    <string name="account_data_new">አዲስ ወደ ውጭ መላክ</string>
+    <string name="sessions_tokens">ቶከኖች</string>
+    <string name="sessions_revoke_token_title">ይህ ቶከን ይሻር?</string>
+    <string name="sessions_revoke_token_message">የሚጠቀመው ማንኛውም ነገር ከእንግዲህ እርስዎን ወክሎ መስራት አይችልም።</string>
+    <string name="domain_tls_off_title">ራስ-ሰር የምስክር ወረቀቶችን አጥፋ?</string>
+    <string name="domain_tls_off_message">ለ \"%1$s\" ምንም የምስክር ወረቀት አልተጫነም፣ ስለዚህ አንዱን እስክትጭን ድረስ በHTTPS ማገልገሉን ያቆማል።</string>
+    <string name="domain_tls_off">አጥፋ</string>
 </resources>

@@ -12,6 +12,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
@@ -47,6 +48,7 @@ import org.mochios.feeds.model.PostPerson
 import org.mochios.feeds.model.PostPoll
 import org.mochios.feeds.model.PostQuote
 import org.mochios.feeds.model.PublishAccount
+import org.mochios.feeds.model.Publishing
 import org.mochios.feeds.model.Source
 import org.mochios.feeds.ui.feed.PostActionBar
 import org.mochios.feeds.ui.feed.PostCard
@@ -163,6 +165,51 @@ class PostNetworksScreenTest {
         rule.onNodeWithContentDescription("More options").performClick()
         rule.onNodeWithText("Pin post").assertIsDisplayed()
         rule.onNodeWithText("Open on Mastodon").assertIsDisplayed()
+    }
+
+    // A new post's copies on other networks are made after it: its card says
+    // they are being sent, then what each went without if some could not be.
+    @Test
+    fun `a post's card says its copies are being sent`() {
+        rule.setContent {
+            PostCard(
+                post = copied.copy(publishing = Publishing(state = "pending")), fallbackFeedId = "f1", upgradedRssImage = null, isSaved = false,
+                onClick = {}, onComments = {}, onViewComments = {}, onReact = {}, onToggleSave = {},
+                onAddTag = {}, onAdjustInterest = { _, _ -> }, canManage = true, onEdit = {}, onDelete = {},
+            )
+        }
+        rule.onNodeWithText("Sending to your other accounts").assertIsDisplayed()
+    }
+
+    @Test
+    fun `a post's card says what each copy went without, and nothing once all are made`() {
+        var post by mutableStateOf(
+            copied.copy(
+                publishing = Publishing(
+                    state = "failed",
+                    unsent = listOf("@me@social.example did not receive the post", "me.bsky.social received the post without a.png"),
+                ),
+            ),
+        )
+        rule.setContent {
+            PostCard(
+                post = post, fallbackFeedId = "f1", upgradedRssImage = null, isSaved = false,
+                onClick = {}, onComments = {}, onViewComments = {}, onReact = {}, onToggleSave = {},
+                onAddTag = {}, onAdjustInterest = { _, _ -> }, canManage = true, onEdit = {}, onDelete = {},
+            )
+        }
+        rule.onNodeWithText("@me@social.example did not receive the post").assertIsDisplayed()
+        rule.onNodeWithText("me.bsky.social received the post without a.png").assertIsDisplayed()
+        post = copied
+        rule.waitForIdle()
+        rule.onAllNodesWithText("did not receive", substring = true).assertCountEquals(0)
+        rule.onAllNodesWithText("Sending to your other accounts").assertCountEquals(0)
+    }
+
+    @Test
+    fun `a post's copies that failed with nothing said still say so`() {
+        rule.setContent { PostPublishing(copied.copy(publishing = Publishing(state = "failed"))) }
+        rule.onNodeWithText("Not every copy of your post was sent").assertIsDisplayed()
     }
 
     @Test
@@ -457,6 +504,37 @@ class PostNetworksScreenTest {
         rule.onNodeWithText("Reason").performTextInput("Spam")
         rule.onNodeWithText("Report").performClick()
         assertEquals("Spam", reason)
+    }
+
+    // The reader's comment the feed's owner never answered says it was not
+    // sent, offers Retry and delete, and none of what a made comment offers.
+    @Test
+    fun `an unsent comment says so and offers Retry, and a sent one does not`() {
+        var retried = 0
+        rule.setContent {
+            androidx.compose.foundation.layout.Column {
+                CommentItem(
+                    comment = Comment(id = "c1", user = "1me", authorName = "Me", body = "Hi", pending = true),
+                    depth = 0, avatarUrl = null, feedId = "f1", isEditing = false, editText = "",
+                    onEditTextChange = {}, onSaveEdit = {}, onCancelEdit = {}, onReply = {}, onEdit = {}, onDelete = {},
+                    onReact = {}, canManage = false, isMine = true, onRetry = { retried++ },
+                )
+                CommentItem(
+                    comment = Comment(id = "c2", user = "1me", authorName = "Me", body = "Hello"),
+                    depth = 0, avatarUrl = null, feedId = "f1", isEditing = false, editText = "",
+                    onEditTextChange = {}, onSaveEdit = {}, onCancelEdit = {}, onReply = {}, onEdit = {}, onDelete = {},
+                    onReact = {}, canManage = false, isMine = true, onRetry = { retried++ },
+                )
+            }
+        }
+        rule.onAllNodesWithText("Not sent").assertCountEquals(1)
+        rule.onAllNodesWithText("Retry").assertCountEquals(1)
+        rule.onNodeWithText("Retry").performClick()
+        assertEquals(1, retried)
+        // Reply and edit belong to the made comment alone; delete to both.
+        rule.onAllNodesWithContentDescription("Reply").assertCountEquals(1)
+        rule.onAllNodesWithContentDescription("Edit").assertCountEquals(1)
+        rule.onAllNodesWithContentDescription("Delete").assertCountEquals(2)
     }
 
     @Test

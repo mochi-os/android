@@ -336,4 +336,7 @@
     <string name="projects_create_attachments_failed">Teu bisa ngalampirkeun: %1$s</string>
     <string name="projects_activity_unknown">Teu dipikanyaho</string>
     <string name="projects_create_allow_search">Idinkeun saha waé néangan proyék</string>
+    <string name="projects_create_attachment_unreadable">Gagal maca berkas</string>
+    <string name="projects_request_merge_failed">Branch teu tiasa di-merge.</string>
+    <string name="projects_request_merge_unrecorded">Branch parantos di-merge, tapi pamundut merge teu acan tiasa ditandaan parantos di-merge.</string>
 </resources>

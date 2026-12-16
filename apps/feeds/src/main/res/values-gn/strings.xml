@@ -380,4 +380,7 @@
     <plurals name="feeds_import_sources_more">
         <item quantity="other">Ko\'ágã peve %s heñoiha oñembojuaju; hembýva ou upe rire</item>
     </plurals>
+    <string name="feeds_post_publishing">Oñemondo ne mba\'ete ambuépe</string>
+    <string name="feeds_post_publish_failed">Ndojeguerahaukái opaite ne marandu kópia</string>
+    <string name="feeds_comment_not_sent">Noñemondói</string>
 </resources>

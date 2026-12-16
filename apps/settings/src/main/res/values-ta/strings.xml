@@ -697,4 +697,12 @@
     <string name="system_status_bluesky_relay">Bluesky ரிலே</string>
     <string name="domain_handles">புனைப்பெயர்கள்</string>
     <string name="domain_handles_open">அனைவருக்கும் திற</string>
+    <string name="system_settings_file_large">கோப்பு மிகப் பெரியது</string>
+    <string name="account_data_new">புதிய ஏற்றுமதி</string>
+    <string name="sessions_tokens">டோக்கன்கள்</string>
+    <string name="sessions_revoke_token_title">இந்த டோக்கனைத் திரும்பப் பெறவா?</string>
+    <string name="sessions_revoke_token_message">இதைப் பயன்படுத்தும் எதுவும் இனி உங்கள் சார்பாகச் செயல்பட முடியாது.</string>
+    <string name="domain_tls_off_title">தானியங்கு சான்றிதழ்களை அணைக்கவா?</string>
+    <string name="domain_tls_off_message">\"%1$s\" க்கு எந்தச் சான்றிதழும் நிறுவப்படவில்லை, எனவே நீங்கள் ஒன்றை நிறுவும் வரை அது HTTPS வழியாகச் சேவை வழங்குவதை நிறுத்தும்.</string>
+    <string name="domain_tls_off">அணை</string>
 </resources>

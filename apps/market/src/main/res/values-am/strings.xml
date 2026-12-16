@@ -741,4 +741,8 @@
     <string name="market_checkout_unpaid">ክፍያ አልተጠናቀቀም</string>
     <string name="market_checkout_check_failed">ክፍያውን ማረጋገጥ አልተሳካም</string>
     <string name="market_checkout_payment_processing">ክፍያ በሂደት ላይ</string>
+    <string name="market_region_field_no_results">ምንም ውጤት አልተገኘም</string>
+    <string name="market_checkout_shipping_none">ይህ ዝርዝር ወደዚህ አገር አይላክም፦ %1$s</string>
+    <string name="market_listing_detail_closing">ጨረታው እየተዘጋ ነው…</string>
+    <string name="market_listing_detail_sale_lapsed">በሰዓቱ አልከፈሉም፣ ስለዚህ ይህ ሽያጭ ተሰርዟል።</string>
 </resources>

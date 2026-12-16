@@ -742,4 +742,8 @@
     <string name="market_checkout_unpaid">पेमेंट पूर्ण झाले नाही</string>
     <string name="market_checkout_check_failed">पेमेंट तपासण्यात अयशस्वी</string>
     <string name="market_checkout_payment_processing">पेमेंटवर प्रक्रिया सुरू आहे</string>
+    <string name="market_region_field_no_results">कोणतेही परिणाम आढळले नाहीत</string>
+    <string name="market_checkout_shipping_none">ही लिस्टिंग या देशात पाठवली जात नाही: %1$s</string>
+    <string name="market_listing_detail_closing">लिलाव बंद होत आहे…</string>
+    <string name="market_listing_detail_sale_lapsed">तुम्ही वेळेत पैसे भरले नाहीत, त्यामुळे ही विक्री रद्द झाली आहे.</string>
 </resources>

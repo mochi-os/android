@@ -388,4 +388,7 @@
         <item quantity="one">እስካሁን %s ምንጭ ተጨምሯል፤ የቀሩት ይከተላሉ</item>
         <item quantity="other">እስካሁን %s ምንጮች ተጨምረዋል፤ የቀሩት ይከተላሉ</item>
     </plurals>
+    <string name="feeds_post_publishing">ወደ ሌሎች መለያዎችዎ በመላክ ላይ</string>
+    <string name="feeds_post_publish_failed">የልጥፍዎ ሁሉም ቅጂዎች አልተላኩም</string>
+    <string name="feeds_comment_not_sent">አልተላከም</string>
 </resources>

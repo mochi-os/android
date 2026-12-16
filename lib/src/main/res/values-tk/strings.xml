@@ -430,4 +430,11 @@
     <string name="auth_oauth_email_exists_unnamed">Şol e-poçta bilen hasap eýýäm bar. Ilki giriň, soňra autentifikasiýa sazlamalaryndan ulanan hasabyňyzy baglanyşdyryň.</string>
     <string name="auth_oauth_email_unverified_unnamed">Şol hasabyň e-poçtasy tassyklanmadyk</string>
     <string name="auth_oauth_already_linked_unnamed">Bu hasap eýýäm başga ulanyja baglanyşdyrylan</string>
+    <string name="auth_unsent">Hiç hili kod iberilmedi.</string>
+    <string name="auth_unsent_limit">Hiç hili kod iberilmedi: aşa köp kod soraldy. Soňra täzeden synanyşyň.</string>
+    <string name="auth_unsent_delivery">Hiç hili kod iberilmedi: e-poçtany iberip bolmady. Soňra täzeden synanyşyň.</string>
+    <string name="auth_unsent_disabled">Hiç hili kod iberilmedi: bu serwer giriş kodlaryny e-poçta arkaly ibermeýär.</string>
+    <string name="auth_unsent_signup">Hiç hili kod iberilmedi: bu serwer täze hasaplary kabul etmeýär.</string>
+    <string name="auth_unsent_address">Hiç hili kod iberilmedi: e-poçta salgysy dogry däl.</string>
+    <string name="file_too_large">Faýl gaty uly</string>
 </resources>

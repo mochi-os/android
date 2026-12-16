@@ -742,4 +742,8 @@
     <string name="market_checkout_unpaid">भुगतान पूरा नहीं हुआ</string>
     <string name="market_checkout_check_failed">भुगतान की जाँच करने में विफल</string>
     <string name="market_checkout_payment_processing">भुगतान प्रोसेस हो रहा है</string>
+    <string name="market_region_field_no_results">कोई परिणाम नहीं मिला</string>
+    <string name="market_checkout_shipping_none">यह लिस्टिंग इस देश में नहीं भेजी जाती: %1$s</string>
+    <string name="market_listing_detail_closing">नीलामी बंद हो रही है…</string>
+    <string name="market_listing_detail_sale_lapsed">आपने समय पर भुगतान नहीं किया, इसलिए यह बिक्री रद्द हो गई है।</string>
 </resources>

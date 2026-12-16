@@ -467,6 +467,7 @@
     <string name="staff_audit_action_order_refund_failed">Възстановяването не бе успешно</string>
     <string name="staff_audit_action_payment_refunded">Плащането е възстановено</string>
     <string name="staff_audit_action_payment_refund_failed">Възстановяването на плащането не бе успешно</string>
+    <string name="staff_audit_action_payment_refund_partial">Плащането е частично възстановено</string>
     <string name="staff_audit_reason_payment_unavailable">Плащането не е възможно</string>
     <string name="staff_audit_reason_duplicate">Акаунтът в Stripe е свързан с друг акаунт</string>
     <string name="staff_audit_via_staff">Възстановено от персонала</string>
@@ -492,4 +493,14 @@
         <item quantity="one">Възстановени %1$s; %2$s плащане не можа да бъде възстановено</item>
         <item quantity="other">Възстановени %1$s; %2$s плащания не можаха да бъдат възстановени</item>
     </plurals>
+    <string name="staff_listing_created">Създадено</string>
+    <string name="staff_listing_pricing">Ценообразуване</string>
+    <string name="staff_listing_pricing_auction">Търг</string>
+    <string name="staff_listing_pricing_fixed">Фиксирана цена</string>
+    <string name="staff_listing_pricing_pwyw">Платете колкото желаете</string>
+    <string name="staff_listing_pricing_subscription">Абонамент</string>
+    <string name="staff_listing_type">Тип</string>
+    <string name="staff_listing_factor_ai_unavailable">Оценяването с AI не е достъпно</string>
+    <string name="staff_listing_factor_no_factors">Нисък резултат без подкрепящи фактори</string>
+    <string name="staff_listing_factor_parse_error">Отговорът на AI е нечетим</string>
 </resources>

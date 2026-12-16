@@ -388,4 +388,7 @@
         <item quantity="one">Досега е добавен %s източник; останалите следват</item>
         <item quantity="other">Досега са добавени %s източника; останалите следват</item>
     </plurals>
+    <string name="feeds_post_publishing">Изпращане до другите ви акаунти</string>
+    <string name="feeds_post_publish_failed">Не всички копия на публикацията ви бяха изпратени</string>
+    <string name="feeds_comment_not_sent">Не е изпратено</string>
 </resources>

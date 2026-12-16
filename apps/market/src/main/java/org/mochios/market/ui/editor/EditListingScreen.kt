@@ -51,6 +51,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -117,6 +118,14 @@ fun EditListingScreen(
         }
     }
 
+    // While a publish is under way the form takes no edit (the view model
+    // refuses one): the field being typed in lets go and the keyboard closes.
+    val publishing = state.publishStatus == SaveStatus.SAVING
+    val focus = LocalFocusManager.current
+    LaunchedEffect(publishing) {
+        if (publishing) focus.clearFocus()
+    }
+
     var showDeleteConfirm by remember { mutableStateOf(false) }
     var assetToDelete by remember { mutableStateOf<String?>(null) }
     val regionChoices = rememberRegionChoices(state.regions)
@@ -146,6 +155,7 @@ fun EditListingScreen(
                         onClick = { viewModel.save() },
                         enabled = state.loaded &&
                             state.saveStatus != SaveStatus.SAVING &&
+                            !publishing &&
                             state.title.isNotBlank() &&
                             !priceBelowStripeMinimum(state),
                     ) {

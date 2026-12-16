@@ -697,4 +697,12 @@
     <string name="system_status_bluesky_relay">رله Bluesky</string>
     <string name="domain_handles">نام‌های کاربری</string>
     <string name="domain_handles_open">باز کردن برای همه</string>
+    <string name="system_settings_file_large">فایل بسیار بزرگ است</string>
+    <string name="account_data_new">خروجی جدید</string>
+    <string name="sessions_tokens">توکن‌ها</string>
+    <string name="sessions_revoke_token_title">این توکن ابطال شود؟</string>
+    <string name="sessions_revoke_token_message">هیچ چیزی که از آن استفاده می‌کند دیگر نمی‌تواند به‌جای شما عمل کند.</string>
+    <string name="domain_tls_off_title">گواهی‌های خودکار خاموش شود؟</string>
+    <string name="domain_tls_off_message">هیچ گواهی‌ای برای \"%1$s\" نصب نشده است، بنابراین تا زمانی که یکی نصب کنید، ارائه از طریق HTTPS متوقف می‌شود.</string>
+    <string name="domain_tls_off">خاموش کردن</string>
 </resources>

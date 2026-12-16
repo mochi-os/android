@@ -469,6 +469,7 @@
     <string name="staff_audit_action_order_refund_failed">Kurejesha pesa kumeshindikana</string>
     <string name="staff_audit_action_payment_refunded">Malipo yamerejeshwa</string>
     <string name="staff_audit_action_payment_refund_failed">Kurejesha malipo kumeshindikana</string>
+    <string name="staff_audit_action_payment_refund_partial">Malipo yamerejeshwa kwa sehemu</string>
     <string name="staff_audit_reason_payment_unavailable">Malipo hayapatikani</string>
     <string name="staff_audit_reason_duplicate">Akaunti ya Stripe imeunganishwa na akaunti nyingine</string>
     <string name="staff_audit_via_staff">Imerejeshwa na wafanyakazi</string>
@@ -494,4 +495,14 @@
         <item quantity="one">Imerejeshwa %1$s; malipo %2$s hayakuweza kurejeshwa</item>
         <item quantity="other">Imerejeshwa %1$s; malipo %2$s hayakuweza kurejeshwa</item>
     </plurals>
+    <string name="staff_listing_created">Imeundwa</string>
+    <string name="staff_listing_pricing">Bei</string>
+    <string name="staff_listing_pricing_auction">Mnada</string>
+    <string name="staff_listing_pricing_fixed">Bei isiyobadilika</string>
+    <string name="staff_listing_pricing_pwyw">Lipa unachotaka</string>
+    <string name="staff_listing_pricing_subscription">Usajili</string>
+    <string name="staff_listing_type">Aina</string>
+    <string name="staff_listing_factor_ai_unavailable">Upimaji wa AI haupatikani</string>
+    <string name="staff_listing_factor_no_factors">Alama ya chini bila vipengele vya kuunga mkono</string>
+    <string name="staff_listing_factor_parse_error">Jibu la AI halisomeki</string>
 </resources>

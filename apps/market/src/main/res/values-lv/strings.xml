@@ -749,4 +749,8 @@
     <string name="market_checkout_unpaid">Maksājums nav pabeigts</string>
     <string name="market_checkout_check_failed">Neizdevās pārbaudīt maksājumu</string>
     <string name="market_checkout_payment_processing">Maksājums tiek apstrādāts</string>
+    <string name="market_region_field_no_results">Rezultāti nav atrasti</string>
+    <string name="market_checkout_shipping_none">Šis sludinājums netiek nosūtīts uz šo valsti: %1$s</string>
+    <string name="market_listing_detail_closing">Izsole tiek slēgta…</string>
+    <string name="market_listing_detail_sale_lapsed">Jūs nesamaksājāt laikā, tāpēc šis pārdošanas darījums ir zaudējis spēku.</string>
 </resources>

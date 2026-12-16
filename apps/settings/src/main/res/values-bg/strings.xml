@@ -697,4 +697,12 @@
     <string name="system_status_bluesky_relay">Реле на Bluesky</string>
     <string name="domain_handles">Потребителски имена</string>
     <string name="domain_handles_open">Отваряне за всички</string>
+    <string name="system_settings_file_large">Файлът е твърде голям</string>
+    <string name="account_data_new">Нов експорт</string>
+    <string name="sessions_tokens">Токени</string>
+    <string name="sessions_revoke_token_title">Да се оттегли ли този токен?</string>
+    <string name="sessions_revoke_token_message">Нищо, което го използва, вече няма да може да действа от ваше име.</string>
+    <string name="domain_tls_off_title">Изключване на автоматичните сертификати?</string>
+    <string name="domain_tls_off_message">За \"%1$s\" не е инсталиран сертификат, затова той ще спре да се обслужва през HTTPS, докато не инсталирате такъв.</string>
+    <string name="domain_tls_off">Изключване</string>
 </resources>

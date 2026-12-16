@@ -50,10 +50,32 @@ data class OtherToken(
     val device: String = "",
 )
 
+/** The app a token was minted by. */
+data class TokenApp(
+    val id: String = "",
+    val name: String = "",
+)
+
+/**
+ * A token an app minted for the user (git credentials, a DAV device password,
+ * a feed's token), which acts as the user until it expires or is revoked,
+ * whatever becomes of the sessions.
+ */
+data class AppToken(
+    val hash: String = "",
+    val name: String = "",
+    val created: Long = 0,
+    val used: Long = 0,
+    val expires: Long = 0,
+    val app: TokenApp = TokenApp(),
+)
+
 data class SessionsResponse(
     val sessions: List<Session> = emptyList(),
     val signins: List<OtherToken> = emptyList(),
     val passwords: List<OtherToken> = emptyList(),
+    /** Absent where the server's core cannot list every app's tokens. */
+    val tokens: List<AppToken>? = null,
 )
 
 interface SessionsApi {

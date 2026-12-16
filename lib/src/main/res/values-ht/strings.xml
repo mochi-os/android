@@ -429,4 +429,11 @@
     <string name="auth_oauth_email_exists_unnamed">Yon kont ak imèl sa a deja egziste. Konekte dabò, epi lye kont ou te itilize a nan paramèt otantifikasyon ou yo.</string>
     <string name="auth_oauth_email_unverified_unnamed">Imèl kont sa a pa verifye</string>
     <string name="auth_oauth_already_linked_unnamed">Kont sa deja konekte ak yon lòt itilizatè</string>
+    <string name="auth_unsent">Pa gen okenn kòd ki voye.</string>
+    <string name="auth_unsent_limit">Pa gen okenn kòd ki voye: yo mande twòp kòd. Eseye ankò pita.</string>
+    <string name="auth_unsent_delivery">Pa gen okenn kòd ki voye: imel la pa t ka voye. Eseye ankò pita.</string>
+    <string name="auth_unsent_disabled">Pa gen okenn kòd ki voye: sèvè sa a pa voye kòd koneksyon pa imel.</string>
+    <string name="auth_unsent_signup">Pa gen okenn kòd ki voye: sèvè sa a pa aksepte nouvo kont.</string>
+    <string name="auth_unsent_address">Pa gen okenn kòd ki voye: adrès imel la pa valid.</string>
+    <string name="file_too_large">Fichye twò gwo</string>
 </resources>

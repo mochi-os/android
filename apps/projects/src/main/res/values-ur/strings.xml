@@ -338,4 +338,7 @@
     <string name="projects_create_attachments_failed">منسلک نہیں کیا جا سکا: %1$s</string>
     <string name="projects_activity_unknown">نامعلوم</string>
     <string name="projects_create_allow_search">کسی کو بھی پروجیکٹ تلاش کرنے کی اجازت دیں</string>
+    <string name="projects_create_attachment_unreadable">فائل پڑھنے میں ناکامی</string>
+    <string name="projects_request_merge_failed">برانچز کو merge نہیں کیا جا سکا۔</string>
+    <string name="projects_request_merge_unrecorded">برانچز merge ہو گئیں، لیکن ضم کرنے کی درخواست کو ابھی merge شدہ کے طور پر نشان زد نہیں کیا جا سکا۔</string>
 </resources>

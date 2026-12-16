@@ -44,6 +44,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -62,6 +63,7 @@ import org.mochios.android.ui.components.PlacePicker
 import org.mochios.market.R
 import org.mochios.market.ui.components.MarketLayout
 import org.mochios.market.ui.components.RegionField
+import org.mochios.market.ui.components.moderationReason
 import org.mochios.market.ui.components.rememberCountryChoices
 import org.mochios.market.navigation.MarketApp
 import org.mochios.android.i18n.LocalFormat
@@ -273,7 +275,7 @@ private fun SuspensionWarning(status: String, reason: String) {
                 )
                 if (reason.isNotEmpty()) {
                     Text(
-                        text = reason,
+                        text = moderationReason(reason, LocalResources.current),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onErrorContainer,
                     )

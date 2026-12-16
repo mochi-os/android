@@ -31,11 +31,12 @@ class CommentsTabPermissionTest {
     private val edit = RuntimeEnvironment.getApplication().getString(MochiR.string.common_edit)
     private val delete = RuntimeEnvironment.getApplication().getString(MochiR.string.common_delete)
 
-    private fun show(me: String?) {
+    private fun show(me: String?, canComment: Boolean = true) {
         rule.setContent {
             CommentsTab(
                 comments = listOf(Comment(id = "first", author = "ann", body = "as posted", authorName = "Ann")),
                 currentUserId = me,
+                canComment = canComment,
                 projectId = "project",
                 drafts = CommentDrafts(),
                 target = "ticket",
@@ -52,6 +53,15 @@ class CommentsTabPermissionTest {
         show(me = "ann")
         rule.onNodeWithContentDescription(edit).assertExists()
         rule.onNodeWithContentDescription(delete).assertExists()
+    }
+
+    // The author lowered to view was offered Edit and Delete, which the
+    // server refuses without comment access.
+    @Test
+    fun `the author without comment access may do neither`() {
+        show(me = "ann", canComment = false)
+        rule.onNodeWithContentDescription(edit).assertDoesNotExist()
+        rule.onNodeWithContentDescription(delete).assertDoesNotExist()
     }
 
     @Test

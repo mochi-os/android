@@ -344,4 +344,7 @@
     <string name="projects_create_attachments_failed">Не ўдалося прымацаваць: %1$s</string>
     <string name="projects_activity_unknown">Невядома</string>
     <string name="projects_create_allow_search">Дазволіць усім шукаць праект</string>
+    <string name="projects_create_attachment_unreadable">Не ўдалося прачытаць файл</string>
+    <string name="projects_request_merge_failed">Не ўдалося аб\'яднаць галіны.</string>
+    <string name="projects_request_merge_unrecorded">Галіны аб\'яднаны, але запыт зліцця пакуль не ўдалося пазначыць як аб\'яднаны.</string>
 </resources>

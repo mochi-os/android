@@ -92,7 +92,27 @@ data class ProjectUiState(
     val sortDirByView: Map<String, String> = emptyMap(),
     /** Project members, for resolving user-field display names on cards. */
     val people: List<org.mochios.projects.model.Person> = emptyList(),
+    /**
+     * The names of the people the items' user fields name, by entity id, as
+     * the items' own answer gives them: one picked from the directory since
+     * [people] was read is named by it.
+     */
+    val named: Map<String, String> = emptyMap(),
 )
+
+/**
+ * Whom a user field's value shows as, on a card or a row: the roster
+ * [people], a blank name filled from [named], and after them everyone else
+ * [named] names, as the web's entityPeopleNames does.
+ */
+internal fun peopleShown(people: List<Person>, named: Map<String, String>): List<Person> {
+    if (named.isEmpty()) return people
+    val roster = people.map { person ->
+        if (person.name.isBlank()) named[person.id]?.let { name -> person.copy(name = name) } ?: person else person
+    }
+    val held = people.mapTo(HashSet()) { person -> person.id }
+    return roster + named.filterKeys { id -> id !in held }.map { (id, name) -> Person(id = id, name = name) }
+}
 
 /**
  * How a drop on the board or the tree goes beside the object it lands on, by
@@ -291,6 +311,7 @@ class ProjectViewModel @Inject constructor(
                 _uiState.value = _uiState.value.copy(
                     projectDetails = cachedDetails,
                     objects = land(cachedObjects),
+                    named = repository.getNamed(projectId),
                     activeViewId = activeViewId,
                     isLoading = false
                 )
@@ -310,6 +331,7 @@ class ProjectViewModel @Inject constructor(
                     projectDetails = details,
                     objects = land(objects, begun),
                     watched = watched,
+                    named = repository.getNamed(projectId),
                     people = people ?: _uiState.value.people,
                     activeViewId = activeViewId,
                     isLoading = false
@@ -414,6 +436,7 @@ class ProjectViewModel @Inject constructor(
                 projectDetails = details,
                 objects = land(objects, begun),
                 watched = watched,
+                named = repository.getNamed(projectId),
                 people = people ?: _uiState.value.people
             )
         } catch (e: CancellationException) {
@@ -433,6 +456,7 @@ class ProjectViewModel @Inject constructor(
                     projectDetails = details,
                     objects = land(objects, begun),
                     watched = watched,
+                    named = repository.getNamed(projectId),
                     people = people ?: _uiState.value.people,
                     isRefreshing = false,
                     error = null
@@ -554,7 +578,8 @@ class ProjectViewModel @Inject constructor(
 
     /** Drops the pending export when the user backs out of the save dialog. */
     fun cancelExport() {
-        _uiState.value = _uiState.value.copy(pendingExport = null)
+        // The attachments the dropped export would have lacked go with it.
+        _uiState.value = _uiState.value.copy(pendingExport = null, exportMissing = 0)
     }
 
     fun clearExportResult() {
@@ -843,7 +868,8 @@ class ProjectViewModel @Inject constructor(
         val move = Move(objectId, field, value, after, before, rowField, rowValue, parent, clear, scope)
         pending += move
         _uiState.value = _uiState.value.copy(objects = drawn())
-        repository.queue(projectId) {
+        // Not sent once another account has signed in: let go of it unsaid.
+        repository.queue(projectId, dropped = { fail(move) }) {
             try {
                 // Read at its turn: a failed move before it may have taken
                 // one of its neighbours away.
@@ -1144,7 +1170,8 @@ class ProjectViewModel @Inject constructor(
             val watched = repository.getWatched(projectId)
             _uiState.value = _uiState.value.copy(
                 objects = land(objects, begun),
-                watched = watched
+                watched = watched,
+                named = repository.getNamed(projectId),
             )
         } catch (e: CancellationException) {
             throw e

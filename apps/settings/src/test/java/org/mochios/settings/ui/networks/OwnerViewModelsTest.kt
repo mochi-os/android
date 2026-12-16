@@ -29,6 +29,7 @@ import org.mochios.settings.api.SessionsApi
 import org.mochios.settings.api.SystemStatusApi
 import org.mochios.settings.ui.Hold
 import org.mochios.settings.ui.Sent
+import org.mochios.settings.ui.handles.GiveRefusal
 import org.mochios.settings.ui.handles.SystemHandlesViewModel
 import org.mochios.settings.ui.home.SettingsHomeViewModel
 import org.mochios.settings.ui.login.SettingsStepUpClient
@@ -69,6 +70,9 @@ class OwnerViewModelsTest {
 
     /** Why the server refuses a gift, empty for one it makes. */
     @Volatile private var refusal = ""
+
+    /** The status a refused gift answers: 404 for a user the server does not know. */
+    @Volatile private var refusalCode = 400
 
     /** Whether the handles list says the core gives handles; null leaves the field out, as a settings app before it did. */
     @Volatile private var gives: Boolean? = true
@@ -127,7 +131,7 @@ class OwnerViewModelsTest {
                         if (refusal.isEmpty()) {
                             json("""{"given": true, "name": "bob", "domain": "a.example"}""")
                         } else {
-                            json("""{"error": "$refusal"}""").setResponseCode(400)
+                            json("""{"error": "$refusal"}""").setResponseCode(refusalCode)
                         }
                     }
                     "settings/-/system/handles/list" -> {
@@ -414,9 +418,10 @@ class OwnerViewModelsTest {
         // collector yet is dropped.
         shadowOf(Looper.getMainLooper()).idle()
         var closed = 0
+        val refusals = CopyOnWriteArrayList<GiveRefusal>()
         fun give(username: String, name: String): String {
             val before = said.size
-            model.give(username, name, "a.example") { closed++ }
+            model.give(username, name, "a.example") { if (it == null) closed++ else refusals += it }
             until { said.size > before && model.uiState.value.busy.isEmpty() }
             return said.last()
         }
@@ -427,11 +432,22 @@ class OwnerViewModelsTest {
         assertEquals(1, closed)
         // The registry is read again, to show the handle given.
         until { registry.size > reads }
+        // Refused, the dialog stays open and is told why; the snackbar under
+        // it is not.
         refusal = "That user is suspended"
-        assertEquals("That user is suspended", give("carol@example.com", "carol"))
+        val before = said.size
+        model.give("carol@example.com", "carol", "a.example") { if (it == null) closed++ else refusals += it }
+        until { refusals.isNotEmpty() && model.uiState.value.busy.isEmpty() }
+        assertEquals(listOf(GiveRefusal("That user is suspended", user = false)), refusals)
         assertEquals("carol@example.com", form("settings/-/system/handles/give")["username"])
-        // Refused, the dialog stays open.
         assertEquals(1, closed)
+        assertEquals(before, said.size)
+        // A user the server does not know is the user field's to say.
+        refusal = "User not found"
+        refusalCode = 404
+        model.give("dave@example.com", "dave", "a.example") { if (it == null) closed++ else refusals += it }
+        until { refusals.size == 2 && model.uiState.value.busy.isEmpty() }
+        assertEquals(GiveRefusal("User not found", user = true), refusals.last())
         collecting.cancel()
     }
 

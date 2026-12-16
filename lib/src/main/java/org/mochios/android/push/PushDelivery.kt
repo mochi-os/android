@@ -21,6 +21,7 @@ import kotlinx.coroutines.launch
 import org.json.JSONObject
 import org.mochios.android.launcher.launcherComponentFor
 import org.mochios.android.sync.SyncSignal
+import org.mochios.android.util.Failures
 
 private const val TAG = "MochiPush"
 
@@ -130,7 +131,7 @@ fun deliverPush(context: Context, fields: Map<String, String>, account: String?)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                Log.w(TAG, "markRead failed: ${e.message}")
+                Failures.log(TAG, "markRead", e)
             }
         }
     }

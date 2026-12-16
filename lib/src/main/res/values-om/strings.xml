@@ -430,4 +430,11 @@
     <string name="auth_oauth_email_exists_unnamed">Akkaawuntiin imeelii kana waliin duraan jira. Duraan seenii, ergasii qindaa\'ina seensaa keessaa akkaawuntii itti fayyadamte hidhi.</string>
     <string name="auth_oauth_email_unverified_unnamed">Iimeeliin akkaawuntii sanaa hin mirkanaa\'amne</string>
     <string name="auth_oauth_already_linked_unnamed">Akkaawuntiin sun fayyadamaa biraatti hidhameera</string>
+    <string name="auth_unsent">Koodiin tokkollee hin ergamne.</string>
+    <string name="auth_unsent_limit">Koodiin tokkollee hin ergamne: koodiiwwan baay\'een gaafatamaniiru. Booda irra deebi\'ii yaali.</string>
+    <string name="auth_unsent_delivery">Koodiin tokkollee hin ergamne: imeeliin erguu hin dandeenye. Booda irra deebi\'ii yaali.</string>
+    <string name="auth_unsent_disabled">Koodiin tokkollee hin ergamne: sarvarri kun koodii seensaa imeeliin hin ergu.</string>
+    <string name="auth_unsent_signup">Koodiin tokkollee hin ergamne: sarvarri kun herrega haaraa hin fudhatu.</string>
+    <string name="auth_unsent_address">Koodiin tokkollee hin ergamne: teessoon imeelii sirrii miti.</string>
+    <string name="file_too_large">Faayiliin guddaa</string>
 </resources>

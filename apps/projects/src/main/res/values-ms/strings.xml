@@ -336,4 +336,7 @@
     <string name="projects_create_attachments_failed">Tidak dapat melampirkan: %1$s</string>
     <string name="projects_activity_unknown">Tidak diketahui</string>
     <string name="projects_create_allow_search">Benarkan sesiapa sahaja mencari projek</string>
+    <string name="projects_create_attachment_unreadable">Gagal membaca fail</string>
+    <string name="projects_request_merge_failed">Cabang tidak dapat digabungkan.</string>
+    <string name="projects_request_merge_unrecorded">Cabang telah digabungkan, tetapi permintaan gabungan belum dapat ditandakan sebagai digabungkan.</string>
 </resources>

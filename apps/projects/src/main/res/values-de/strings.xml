@@ -338,4 +338,7 @@
     <string name="projects_create_attachments_failed">Anhängen fehlgeschlagen: %1$s</string>
     <string name="projects_activity_unknown">Unbekannt</string>
     <string name="projects_create_allow_search">Allen erlauben, nach Projekt zu suchen</string>
+    <string name="projects_create_attachment_unreadable">Datei konnte nicht gelesen werden</string>
+    <string name="projects_request_merge_failed">Die Branches konnten nicht zusammengeführt werden.</string>
+    <string name="projects_request_merge_unrecorded">Die Branches wurden zusammengeführt, aber der Merge Request konnte noch nicht als zusammengeführt markiert werden.</string>
 </resources>

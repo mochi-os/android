@@ -421,7 +421,7 @@ class AccountSwitchTest {
         assertEquals(
             "THE POINT: the user is told which server holds it",
             AuthStage.NeedsLogin(MochiError.Local(R.string.auth_error_other_server, listOf("https://honest.example"))),
-            stage,
+            (stage as? AuthStage.NeedsLogin)?.copy(entry = 0),
         )
         val held = MochiAccount.byIdentity(context, "A")!!
         assertEquals("THE POINT: the account keeps its server", "https://honest.example", held.server)
@@ -475,7 +475,7 @@ class AccountSwitchTest {
         assertEquals(
             "THE POINT: refused, naming the server",
             AuthStage.NeedsLogin(MochiError.Local(R.string.auth_error_other_server, listOf("https://honest.example"))),
-            model.stage.value,
+            (model.stage.value as? AuthStage.NeedsLogin)?.copy(entry = 0),
         )
         assertNull("THE POINT: its session is not kept", runBlocking { session.currentToken.first() })
         assertNull(session.account.value)
@@ -635,6 +635,33 @@ class AccountSwitchTest {
         assertEquals("THE POINT: no mint after the one replaced", 2, mints.get())
         assertEquals("sb", runBlocking { session.currentToken.first() })
         assertNull("the retry's token was refused as the session's replacement's", runBlocking { session.getToken("feeds") })
+    }
+
+    // A remint that worked ended there: the start it stood in for went
+    // without its identity read, and a sign-in just made stayed bound to no
+    // account, with no row on the phone, until the app was started again.
+    @Test
+    fun `a remint that works finishes the start it stood in for`() {
+        val mints = AtomicInteger()
+        // The app's own mints; the preferences' warm-up mints its own token.
+        minting = { request ->
+            when {
+                !request.body.readUtf8().contains("\"feeds\"") -> MockResponse().setBody("""{"token": "t"}""")
+                mints.incrementAndGet() == 1 -> MockResponse().setResponseCode(500).setBody("""{"error": "unreachable"}""")
+                else -> MockResponse().setBody("""{"token": "t"}""")
+            }
+        }
+        model.start("feeds")
+        until { ready(1) }
+        settle()
+        assertNull("CONTROL: the start bound no account", session.account.value)
+        assertNull("CONTROL: and wrote no row", MochiAccount.byIdentity(context, "A"))
+        // Retried five seconds on.
+        until(15) { mints.get() >= 2 }
+        idle { MochiAccount.byIdentity(context, "A") != null && session.account.value != null }
+        assertEquals("THE POINT: the account's row holds the session", "sa", MochiAccount.byIdentity(context, "A")?.session)
+        assertEquals("THE POINT: the session is bound to it", "A $base", session.account.value)
+        assertTrue("the app stays up, at ${model.stage.value}", ready(1))
     }
 
     /**
@@ -980,7 +1007,7 @@ class AccountSwitchTest {
         // Any account change tells every app.
         MochiAccount.upsert(context, "C", "Cy", "", "https://elsewhere.example", null, "sc")
         settle()
-        assertEquals("THE POINT: still signing out", AuthStage.NeedsLogin(), model.stage.value)
+        assertEquals("THE POINT: still signing out", AuthStage.NeedsLogin(), (model.stage.value as? AuthStage.NeedsLogin)?.copy(entry = 0))
         answered.complete(Unit)
         idle { runBlocking { session.currentToken.first() } == null && MochiAccount.byIdentity(context, "A") == null }
         assertNull(runBlocking { session.currentToken.first() })

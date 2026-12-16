@@ -24,6 +24,7 @@ import org.json.JSONObject
 import org.mochios.android.BuildConfig
 import org.mochios.android.api.Pinned
 import org.mochios.android.auth.SessionManager
+import org.mochios.android.util.Failures
 import org.mochios.android.util.isServerOrigin
 import org.unifiedpush.android.connector.MessagingReceiver
 import org.unifiedpush.android.connector.data.PushEndpoint
@@ -81,7 +82,7 @@ class MochiPushReceiver : MessagingReceiver() {
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                Log.w(TAG, "Failed to register endpoint with Mochi server: ${e.message}")
+                Failures.log(TAG, "Registering the endpoint with the server", e)
             } finally {
                 pendingResult.finish()
             }
@@ -127,7 +128,7 @@ class MochiPushReceiver : MessagingReceiver() {
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
-            Log.w(TAG, "register: owed push account removals not settled: ${e.message}")
+            Failures.log(TAG, "register: settling owed push account removals", e)
         }
         val server = deps.sessionManager().getServerUrlBlocking()
         // When the distributor's endpoint is on our own Mochi server,
@@ -203,7 +204,7 @@ class MochiPushReceiver : MessagingReceiver() {
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                Log.w(TAG, "Failed to unregister endpoint from Mochi server: ${e.message}")
+                Failures.log(TAG, "Unregistering the endpoint from the server", e)
             } finally {
                 pendingResult.finish()
             }

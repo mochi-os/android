@@ -326,4 +326,5 @@
     </plurals>
     <string name="wikis_settings_source_deleted">O wiki de origem foi eliminado.</string>
     <string name="wikis_editor_changed">Esta página foi alterada noutro local.</string>
+    <string name="wikis_history_viewing_deleted">A ver histórico de %1$s, a página foi eliminada</string>
 </resources>

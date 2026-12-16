@@ -5,6 +5,7 @@
 
 package org.mochios.android.ui.auth
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -444,23 +445,35 @@ private fun MfaSection(
     onUpdateTotpCode: (String) -> Unit,
     onComplete: () -> Unit,
 ) {
+    val remaining = uiState.mfaRemaining
+    val needsEmail = remaining.contains("email")
+    val needsTotp = remaining.contains("totp")
+    // Said in place of asking for the emailed code where the server sent
+    // none: in the subtitle's place where the code is all that remains, and
+    // above its field otherwise.
+    val notice = uiState.mfaUnsent?.takeIf { needsEmail }?.let { reason -> stringResource(unsent(reason)) }
+
     Text(
         text = stringResource(R.string.auth_mfa_title),
         style = MaterialTheme.typography.titleMedium
     )
     Spacer(modifier = Modifier.height(8.dp))
     Text(
-        text = stringResource(R.string.auth_mfa_subtitle),
+        text = notice?.takeIf { !needsTotp } ?: stringResource(R.string.auth_mfa_subtitle),
         style = MaterialTheme.typography.bodyMedium,
         color = MaterialTheme.colorScheme.onSurfaceVariant
     )
     Spacer(modifier = Modifier.height(16.dp))
 
-    val remaining = uiState.mfaRemaining
-    val needsEmail = remaining.contains("email")
-    val needsTotp = remaining.contains("totp")
-
     if (needsEmail) {
+        if (notice != null && needsTotp) {
+            Text(
+                text = notice,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            Spacer(modifier = Modifier.height(8.dp))
+        }
         MochiTextField(
             value = uiState.mfaEmailCode,
             onValueChange = onUpdateEmailCode,
@@ -497,6 +510,21 @@ private fun MfaSection(
             onClick = onComplete
         )
     }
+}
+
+/**
+ * What the sign-in screen says for [reason], why the server emailed no code
+ * ([AuthUiState.mfaUnsent]): one whole sentence for each reason, and one
+ * naming none for a reason a later server gives.
+ */
+@StringRes
+internal fun unsent(reason: String): Int = when (reason) {
+    "too_many_codes" -> R.string.auth_unsent_limit
+    "unable_to_send" -> R.string.auth_unsent_delivery
+    "email_disabled" -> R.string.auth_unsent_disabled
+    "signup_disabled" -> R.string.auth_unsent_signup
+    "invalid_email" -> R.string.auth_unsent_address
+    else -> R.string.auth_unsent
 }
 
 @Composable

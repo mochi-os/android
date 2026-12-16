@@ -438,4 +438,11 @@
     <string name="auth_oauth_email_exists_unnamed">يوجد حساب بهذا البريد الإلكتروني بالفعل. سجل الدخول أولاً، ثم اربط الحساب الذي استخدمته من إعدادات المصادقة.</string>
     <string name="auth_oauth_email_unverified_unnamed">البريد الإلكتروني لهذا الحساب غير محقق</string>
     <string name="auth_oauth_already_linked_unnamed">هذا الحساب مرتبط بالفعل بمستخدم آخر</string>
+    <string name="auth_unsent">لم يُرسَل أي رمز.</string>
+    <string name="auth_unsent_limit">لم يُرسَل أي رمز: طُلب عدد كبير جدًا من الرموز. حاول مرة أخرى لاحقًا.</string>
+    <string name="auth_unsent_delivery">لم يُرسَل أي رمز: تعذّر إرسال البريد الإلكتروني. حاول مرة أخرى لاحقًا.</string>
+    <string name="auth_unsent_disabled">لم يُرسَل أي رمز: هذا الخادم لا يرسل رموز تسجيل الدخول عبر البريد الإلكتروني.</string>
+    <string name="auth_unsent_signup">لم يُرسَل أي رمز: هذا الخادم لا يقبل حسابات جديدة.</string>
+    <string name="auth_unsent_address">لم يُرسَل أي رمز: عنوان البريد الإلكتروني غير صالح.</string>
+    <string name="file_too_large">الملف كبير جدًا</string>
 </resources>

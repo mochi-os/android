@@ -344,4 +344,7 @@
     <string name="projects_create_attachments_failed">Cha b\' urrainn a cheangal ris: %1$s</string>
     <string name="projects_activity_unknown">Neo-aithnichte</string>
     <string name="projects_create_allow_search">Ceadaich do dhuine sam bith pròiseact a lorg</string>
+    <string name="projects_create_attachment_unreadable">Cha b\' urrainn am faidhle a leughadh</string>
+    <string name="projects_request_merge_failed">Cha b\' urrainn dhuinn na meuran aonachadh.</string>
+    <string name="projects_request_merge_unrecorded">Chaidh na meuran aonachadh, ach cha b\' urrainn dhuinn an t-iarrtas co-aonaidh a chomharrachadh mar air aonachadh fhathast.</string>
 </resources>

@@ -336,4 +336,7 @@
     <string name="projects_create_attachments_failed">添付できませんでした：%1$s</string>
     <string name="projects_activity_unknown">不明</string>
     <string name="projects_create_allow_search">誰でもプロジェクトを検索できるようにする</string>
+    <string name="projects_create_attachment_unreadable">ファイルの読み取りに失敗しました</string>
+    <string name="projects_request_merge_failed">ブランチをマージできませんでした。</string>
+    <string name="projects_request_merge_unrecorded">ブランチはマージされましたが、マージリクエストをまだマージ済みにできませんでした。</string>
 </resources>

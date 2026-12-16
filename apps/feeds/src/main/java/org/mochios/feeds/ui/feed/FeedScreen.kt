@@ -183,6 +183,7 @@ import org.mochios.feeds.ui.component.PostBody
 import org.mochios.feeds.ui.component.CopyItems
 import org.mochios.feeds.ui.component.PostBoosts
 import org.mochios.feeds.ui.component.PostHeadline
+import org.mochios.feeds.ui.component.PostPublishing
 import org.mochios.feeds.ui.component.PostMediaGrid
 import org.mochios.feeds.ui.component.PostPollView
 import org.mochios.feeds.ui.component.PostWarning
@@ -1857,6 +1858,10 @@ internal fun PostCard(
             }
         }
 
+        // Where the post's copies on other networks stand, for its writer,
+        // outside the page content so a gallery post shows it too.
+        PostPublishing(post, modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp))
+
         // Comments sit outside the page content, above the action bar, so a
         // gallery post shows them too and the viewport-height column cannot
         // clip them.
@@ -2309,11 +2314,21 @@ private fun CommentPreviewRow(
             overflow = TextOverflow.Ellipsis
         )
         Spacer(modifier = Modifier.width(6.dp))
-        Text(
-            text = LocalFormat.current.formatRelativeTime(comment.created),
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
+        // The reader's comment the feed's owner never answered says so in
+        // place of its time; the post's page sends it again.
+        if (comment.pending) {
+            Text(
+                text = stringResource(R.string.feeds_comment_not_sent),
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.error
+            )
+        } else {
+            Text(
+                text = LocalFormat.current.formatRelativeTime(comment.created),
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
     }
 }
 

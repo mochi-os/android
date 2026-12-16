@@ -430,4 +430,11 @@
     <string name="auth_oauth_email_exists_unnamed">هەژمارێک بەو ئیمەیڵە پێشتر هەیە. سەرەتا بچۆ ژوورەوە، پاشان ئەو هەژمارەی بەکارتهێنا پەیوەست بکە لە ڕێکخستنی ناسنامەی هەژمارەکەتدا.</string>
     <string name="auth_oauth_email_unverified_unnamed">ئیمەیڵی ئەو هەژمارە پشتڕاست نەکراوەتەوە</string>
     <string name="auth_oauth_already_linked_unnamed">ئەو هەژمارە پێشتر بەستراوەتەوە بە بەکارهێنەرێکی تر</string>
+    <string name="auth_unsent">هیچ کۆدێک نەنێردرا.</string>
+    <string name="auth_unsent_limit">هیچ کۆدێک نەنێردرا: کۆدی زۆر زیاد داواکراون. دواتر دووبارە هەوڵ بدەوە.</string>
+    <string name="auth_unsent_delivery">هیچ کۆدێک نەنێردرا: ئیمەیڵەکە نەتوانرا بنێردرێت. دواتر دووبارە هەوڵ بدەوە.</string>
+    <string name="auth_unsent_disabled">هیچ کۆدێک نەنێردرا: ئەم ڕاژەکارە کۆدی چوونەژوورەوە بە ئیمەیڵ نانێرێت.</string>
+    <string name="auth_unsent_signup">هیچ کۆدێک نەنێردرا: ئەم ڕاژەکارە هەژماری نوێ وەرناگرێت.</string>
+    <string name="auth_unsent_address">هیچ کۆدێک نەنێردرا: ناونیشانی ئیمەیڵەکە دروست نییە.</string>
+    <string name="file_too_large">فایل گەلێک گەورەیە</string>
 </resources>

@@ -741,4 +741,8 @@
     <string name="market_checkout_unpaid">Төлбөр дуусаагүй</string>
     <string name="market_checkout_check_failed">Төлбөрийг шалгаж чадсангүй</string>
     <string name="market_checkout_payment_processing">Төлбөр боловсруулагдаж байна</string>
+    <string name="market_region_field_no_results">Үр дүн олдсонгүй</string>
+    <string name="market_checkout_shipping_none">Энэ зарыг энэ улс руу хүргэхгүй: %1$s</string>
+    <string name="market_listing_detail_closing">Дуудлага худалдаа хаагдаж байна…</string>
+    <string name="market_listing_detail_sale_lapsed">Та хугацаандаа төлөөгүй тул энэ худалдааны хугацаа дууссан.</string>
 </resources>

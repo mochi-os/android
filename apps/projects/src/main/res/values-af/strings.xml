@@ -338,4 +338,7 @@
     <string name="projects_create_attachments_failed">Kon nie aanheg nie: %1$s</string>
     <string name="projects_activity_unknown">Onbekend</string>
     <string name="projects_create_allow_search">Laat enigiemand toe om vir projek te soek</string>
+    <string name="projects_create_attachment_unreadable">Kon nie lêer lees nie</string>
+    <string name="projects_request_merge_failed">Die takke kon nie saamgevoeg word nie.</string>
+    <string name="projects_request_merge_unrecorded">Die takke is saamgevoeg, maar die saamsmeltversoek kon nog nie as saamgevoeg gemerk word nie.</string>
 </resources>

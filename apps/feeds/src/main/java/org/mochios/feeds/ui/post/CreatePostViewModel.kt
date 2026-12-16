@@ -20,7 +20,8 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import org.mochios.android.api.MochiError
 import org.mochios.android.api.toMochiError
-import org.mochios.android.share.SharedImages
+import org.mochios.android.share.Shares
+import org.mochios.android.share.Taken
 import org.mochios.android.files.Upload
 import org.mochios.android.files.UploadTracker
 import org.mochios.android.model.Attachment
@@ -96,12 +97,17 @@ class CreatePostViewModel @Inject constructor(
 
     /**
      * What another app shares, from a `feeds/share` link: the post's text,
-     * the address of what was shared, put beneath it, and its images.
+     * the address of what was shared, put beneath it, and its images, which
+     * [Shares] holds under the link's token; or the text and address a web
+     * link carries in its own query. A share this screen took before its
+     * process ended is read again ([Shares.take]).
      */
-    private val sharedText: String = savedStateHandle.get<String>("text").orEmpty()
-    private val sharedUrl: String = savedStateHandle.get<String>("url").orEmpty()
-    private val sharedToken: String? = savedStateHandle.get<String>("images")
-    private val sharedImages: List<Uri> = SharedImages.take(application, sharedToken)
+    private val sharedToken: String? = savedStateHandle.get<String>("share")
+    private val taken: Taken? = Shares.take(application, sharedToken, again = savedStateHandle.get<Boolean>(Shares.TAKEN) == true)
+        .also { if (sharedToken != null) savedStateHandle[Shares.TAKEN] = true }
+    private val sharedText: String = savedStateHandle.get<String>("text").orEmpty().ifEmpty { taken?.text.orEmpty() }
+    private val sharedUrl: String = savedStateHandle.get<String>("url").orEmpty().ifEmpty { taken?.url.orEmpty() }
+    private val sharedImages: List<Uri> = taken?.images.orEmpty()
 
     // True when we arrived from a specific feed (via its FAB / empty state), so
     // the destination is already known and no feed picker should be shown.
@@ -171,8 +177,9 @@ class CreatePostViewModel @Inject constructor(
     private val _postSuccess = MutableStateFlow(false)
     val postSuccess: StateFlow<Boolean> = _postSuccess.asStateFlow()
 
-    // What the post's copies on other networks went without, a line each in
-    // the user's language, said once it is made.
+    // What an edited post's copies on other networks went without, a line
+    // each in the user's language, said once it is saved. A new post's copies
+    // are made after its answer: what they went without is on the post card.
     private val _unsent = MutableStateFlow<List<String>>(emptyList())
     val unsent: StateFlow<List<String>> = _unsent.asStateFlow()
 
@@ -505,7 +512,10 @@ class CreatePostViewModel @Inject constructor(
                             _accounts.value, features, poll,
                         ),
                     )
-                    _unsent.value = tracker.track(uris) {
+                    // What a copy went without is said on the post card and
+                    // in a notification, once the copies have been made.
+                    _unsent.value = emptyList()
+                    tracker.track(uris) {
                         repository.createPostFromUris(
                             feedId = feedId,
                             body = bodyText,
@@ -539,10 +549,10 @@ class CreatePostViewModel @Inject constructor(
     private fun writerLanguage(): String =
         (LanguageStore.get(application) ?: Locale.getDefault().toLanguageTag()).substringBefore('-').lowercase()
 
-    // The shared images are let go with the screen: by then the post is made or dropped.
+    // The share is let go with the screen: by then the post is made or dropped.
     override fun onCleared() {
         super.onCleared()
-        SharedImages.release(application, sharedToken)
+        Shares.release(application, sharedToken)
     }
 
     suspend fun searchMembers(query: String): List<org.mochios.android.ui.components.MentionSuggestion> {

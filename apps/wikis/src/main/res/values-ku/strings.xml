@@ -326,4 +326,5 @@
     </plurals>
     <string name="wikis_settings_source_deleted">Wiki ya çavkaniyê hate jêbirin.</string>
     <string name="wikis_editor_changed">Ev rûpel li cihekî din hat guhertin.</string>
+    <string name="wikis_history_viewing_deleted">Dîtina dîrokê ji bo %1$s, rûpel hatiye jêbirin</string>
 </resources>

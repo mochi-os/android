@@ -8,14 +8,19 @@ package org.mochios.settings.ui.notifications
 import android.content.ClipDescription
 import android.content.ClipboardManager
 import android.os.Looper
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTextInput
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -204,7 +209,7 @@ class RssFeedsTest {
     @Test
     fun `a created feed shows its address, and joins the list`() {
         var closed = false
-        model.create("New", existing = false) { closed = true }
+        model.create("New", existing = false) { closed = it == null }
         until { model.uiState.value.created != null && model.uiState.value.feeds.size == 3 }
         assertTrue(closed)
         assertEquals("name=New&existing=0", sent("create"))
@@ -214,15 +219,27 @@ class RssFeedsTest {
     }
 
     @Test
-    fun `a refused create says why, as the server words it`() {
+    fun `a refused create says why, as the server words it, to the dialog that asked`() {
         refuse = true
-        var closed = false
-        model.create("x".repeat(101), existing = true) { closed = true }
-        until { events.isNotEmpty() }
-        val failure = events.single() as RssFeedsEvent.Failure
-        assertEquals("Feed name is too long", failure.error.userMessage())
-        assertEquals(false, closed)
-        assertEquals(emptySet<String>(), model.uiState.value.busy)
+        val answers = mutableListOf<String?>()
+        model.create("x".repeat(101), existing = true) { answers += it }
+        until { answers.isNotEmpty() && model.uiState.value.busy.isEmpty() }
+        assertEquals(listOf<String?>("Feed name is too long"), answers)
+        // THE POINT: not over the screen, where the open dialog covers it.
+        assertTrue(events.isEmpty())
+    }
+
+    @Test
+    fun `the create dialog says a refusal under the form and stays open, and clears it on an edit`() {
+        var dismissed = 0
+        rule.setContent {
+            CreateRssFeedDialog(busy = false, onDismiss = { dismissed++ }, onCreate = { _, _, refused -> refused("Feed name is too long") })
+        }
+        rule.onNodeWithText(context.getString(R.string.notifications_rss_create)).performClick()
+        rule.onNode(hasText("Feed name is too long") and SemanticsMatcher.keyIsDefined(SemanticsProperties.Error)).assertExists()
+        rule.onNode(hasSetTextAction()).performTextInput("Reader")
+        rule.onNode(hasText("Feed name is too long")).assertDoesNotExist()
+        assertEquals(0, dismissed)
     }
 
     @Test

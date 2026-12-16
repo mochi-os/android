@@ -65,7 +65,7 @@ class AuditLabelsTest {
         "listing.removed", "listing.warning",
         "order.chargeback", "order.chargeback_lost", "order.chargeback_won", "order.completed", "order.created",
         "order.paid", "order.refund_failed", "order.refunded", "order.shipped", "order.staff_read",
-        "payment.orphaned", "payment.refund_failed", "payment.refunded",
+        "payment.orphaned", "payment.refund_failed", "payment.refund_partial", "payment.refunded",
         "report.actioned", "report.created",
         "review.created", "review.remove", "review.responded", "review.restore", "review.revealed",
         "staff.team_added", "staff.team_removed", "staff.team_role_changed",
@@ -240,7 +240,7 @@ class AuditLabelsTest {
     @Test
     fun `the timeline names a hidden staff member as staff`() {
         rule.setContent {
-            AuditTimelineBody(state = AuditTimelineUiState(isLoading = false, entries = listOf(entry())), onMore = {})
+            AuditTimelineBody(state = AuditTimelineUiState(isLoading = false, entries = listOf(entry())), onMore = {}, onRetry = {})
         }
         rule.onNodeWithText(context.getString(R.string.staff_audit_actor_staff), substring = true).assertExists()
     }

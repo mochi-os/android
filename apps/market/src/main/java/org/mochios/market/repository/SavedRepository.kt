@@ -85,17 +85,27 @@ class SavedRepository @Inject constructor(
         _saved.map { list -> list.mapTo(mutableSetOf()) { it.id.toString() } }
 
     /**
+     * Counts the changes [toggle] and [clear] make, as each begins and as it
+     * ends, so a read can tell whether one began or ended since it was sent.
+     */
+    private val changes = AtomicInteger()
+
+    /**
      * Hydrate the mirror from the server; a failure (including a 401 before
      * login completes) leaves it untouched and is answered, for a screen that
-     * shows the list to say why it is empty. Under the same lock as [toggle]
-     * and [clear], so a read under way cannot put back what a toggle has just
-     * changed.
+     * shows the list to say why it is empty. The read holds no lock, so a
+     * bookmark tapped meanwhile shows at once rather than waiting on it; its
+     * answer is applied only if no change began or ended while it was under
+     * way, since it may hold the list from before that change.
      */
-    suspend fun refresh(): MochiError? = mutex.withLock {
+    suspend fun refresh(): MochiError? {
         val started = generation.get()
-        try {
+        val before = changes.get()
+        return try {
             val response = api.listSaved().unwrap()
-            hold(response.saved, started)
+            mutex.withLock {
+                if (changes.get() == before) hold(response.saved, started)
+            }
             null
         } catch (e: CancellationException) {
             throw e
@@ -124,7 +134,9 @@ class SavedRepository @Inject constructor(
      * Toggle saved state optimistically, reverting on failure; returns the new
      * state. Takes the full [Listing] because the server stores a snapshot.
      */
-    suspend fun toggle(listing: Listing): Boolean = mutex.withLock {
+    suspend fun toggle(listing: Listing): Boolean = mutex.withLock { changing { toggling(listing) } }
+
+    private suspend fun toggling(listing: Listing): Boolean {
         val id = listing.id
         val idString = id.toString()
         val started = generation.get()
@@ -148,10 +160,22 @@ class SavedRepository @Inject constructor(
 
     /** Remove every saved listing. Optimistic, with rollback on failure. */
     suspend fun clear() = mutex.withLock {
-        val started = generation.get()
-        val previous = _saved.value
-        _saved.value = emptyList()
-        settle(started, previous) { api.clearSaved().unwrap() }
+        changing {
+            val started = generation.get()
+            val previous = _saved.value
+            _saved.value = emptyList()
+            settle(started, previous) { api.clearSaved().unwrap() }
+        }
+    }
+
+    /** Run [change], counted in [changes] as it begins and as it ends. */
+    private suspend fun <T> changing(change: suspend () -> T): T {
+        changes.incrementAndGet()
+        try {
+            return change()
+        } finally {
+            changes.incrementAndGet()
+        }
     }
 
     /**

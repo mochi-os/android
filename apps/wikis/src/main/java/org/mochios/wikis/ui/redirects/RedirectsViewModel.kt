@@ -31,6 +31,8 @@ data class RedirectsUiState(
     val error: MochiError? = null,
     /** The source of the redirect being deleted; its confirmation stays open until the server answers. */
     val deleting: String? = null,
+    /** A redirect is being made; its dialog stays open, with both names, until the server answers. */
+    val creating: Boolean = false,
 )
 
 /** [messageRes] with [args]; for a failure, the server's reason in [error] where it sent one. */
@@ -79,21 +81,33 @@ class RedirectsViewModel @Inject constructor(
         }
     }
 
-    fun create(source: String, target: String) {
+    /**
+     * Make a redirect from [source] to [target]. [onDone] hears whether it was
+     * made, so the dialog closes on success and keeps both names for the
+     * reader to correct on a refusal.
+     */
+    fun create(source: String, target: String, onDone: (Boolean) -> Unit = {}) {
+        if (_uiState.value.creating) return
         val s = source.trim()
         val t = target.trim()
         if (s.isEmpty() || t.isEmpty()) {
             viewModelScope.launch {
                 _snackbar.emit(RedirectsSnackbar(R.string.wikis_redirect_required_fields))
             }
+            onDone(false)
             return
         }
+        _uiState.value = _uiState.value.copy(creating = true)
         viewModelScope.launch {
             try {
                 repository.setRedirect(wikiId, s, t)
+                _uiState.value = _uiState.value.copy(creating = false)
+                onDone(true)
                 _snackbar.emit(RedirectsSnackbar(R.string.wikis_redirect_created_success))
                 load()
             } catch (e: Exception) {
+                _uiState.value = _uiState.value.copy(creating = false)
+                onDone(false)
                 _snackbar.emit(RedirectsSnackbar(R.string.wikis_redirect_create_failed, error = e.toMochiError()))
             }
         }

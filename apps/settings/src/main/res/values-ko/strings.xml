@@ -685,4 +685,12 @@
     <string name="system_status_bluesky_relay">Bluesky 릴레이</string>
     <string name="domain_handles">핸들</string>
     <string name="domain_handles_open">모두에게 개방</string>
+    <string name="system_settings_file_large">파일이 너무 커요</string>
+    <string name="account_data_new">새 내보내기</string>
+    <string name="sessions_tokens">토큰</string>
+    <string name="sessions_revoke_token_title">이 토큰을 철회할까요?</string>
+    <string name="sessions_revoke_token_message">이를 사용하는 어떤 것도 더 이상 사용자를 대신해 동작할 수 없어요.</string>
+    <string name="domain_tls_off_title">인증서 자동 발급을 끄시겠습니까?</string>
+    <string name="domain_tls_off_message">\"%1$s\"에 설치된 인증서가 없으므로 인증서를 설치할 때까지 HTTPS 제공이 중단됩니다.</string>
+    <string name="domain_tls_off">끄기</string>
 </resources>

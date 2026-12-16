@@ -430,4 +430,11 @@
     <string name="auth_oauth_email_exists_unnamed">Энэ имэйлтэй бүртгэл аль хэдийн байна. Эхлээд нэвтэрч, дараа нь нэвтрэлтийн тохиргооноос ашигласан бүртгэлээ холбоно уу.</string>
     <string name="auth_oauth_email_unverified_unnamed">Тэр бүртгэлийн имэйл баталгаажаагүй байна</string>
     <string name="auth_oauth_already_linked_unnamed">Тэр данс өөр хэрэглэгчтэй холбогдсон байна</string>
+    <string name="auth_unsent">Код илгээгдсэнгүй.</string>
+    <string name="auth_unsent_limit">Код илгээгдсэнгүй: хэт олон код хүссэн байна. Дараа дахин оролдоно уу.</string>
+    <string name="auth_unsent_delivery">Код илгээгдсэнгүй: имэйл илгээж чадсангүй. Дараа дахин оролдоно уу.</string>
+    <string name="auth_unsent_disabled">Код илгээгдсэнгүй: энэ сервер нэвтрэх кодыг имэйлээр илгээдэггүй.</string>
+    <string name="auth_unsent_signup">Код илгээгдсэнгүй: энэ сервер шинэ бүртгэл хүлээн авахгүй байна.</string>
+    <string name="auth_unsent_address">Код илгээгдсэнгүй: имэйл хаяг буруу байна.</string>
+    <string name="file_too_large">Файл хэт том</string>
 </resources>

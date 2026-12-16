@@ -338,4 +338,7 @@
     <string name="projects_create_attachments_failed">Չհաջողվեց կցել: %1$s</string>
     <string name="projects_activity_unknown">Անհայտ</string>
     <string name="projects_create_allow_search">Թույլատրել բոլորին որոնել նախագիծ</string>
+    <string name="projects_create_attachment_unreadable">Չհաջողվեց կարդալ ֆայլը</string>
+    <string name="projects_request_merge_failed">Չհաջողվեց միաձուլել ճյուղերը։</string>
+    <string name="projects_request_merge_unrecorded">Ճյուղերը միաձուլվեցին, բայց միաձուլման հարցումը դեռ չհաջողվեց նշել որպես միաձուլված։</string>
 </resources>

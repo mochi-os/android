@@ -696,4 +696,12 @@
     <string name="system_status_bluesky_relay">Relè Bluesky</string>
     <string name="domain_handles">Non itilizatè yo</string>
     <string name="domain_handles_open">Louvri pou tout moun</string>
+    <string name="system_settings_file_large">Fichye twò gwo</string>
+    <string name="account_data_new">Nouvo ekspòtasyon</string>
+    <string name="sessions_tokens">Tokenn</string>
+    <string name="sessions_revoke_token_title">Retire token sa a?</string>
+    <string name="sessions_revoke_token_message">Anyen ki itilize l p ap kapab aji nan non ou ankò.</string>
+    <string name="domain_tls_off_title">Fèmen sètifika otomatik yo?</string>
+    <string name="domain_tls_off_message">Pa gen sètifika ki enstale pou \"%1$s\", kidonk li pral sispann sèvi sou HTTPS jiskaske ou enstale youn.</string>
+    <string name="domain_tls_off">Fèmen</string>
 </resources>

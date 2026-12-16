@@ -454,4 +454,7 @@
         <item quantity="many">Cuireadh %s bhfoinse leis go dtí seo; tiocfaidh an chuid eile</item>
         <item quantity="other">Cuireadh %s foinse leis go dtí seo; tiocfaidh an chuid eile</item>
     </plurals>
+    <string name="feeds_post_publishing">Á sheoladh chuig do chuntais eile</string>
+    <string name="feeds_post_publish_failed">Níor seoladh gach cóip de do phostáil</string>
+    <string name="feeds_comment_not_sent">Níor seoladh</string>
 </resources>

@@ -120,6 +120,45 @@ class PostViewModel @Inject constructor(
     // sent again goes under the same id, and the server answers with it.
     private val resend = Resend()
 
+    /**
+     * The send that last failed: what it sent (its resend content), the id it
+     * went under, its parent and files, and what the composer does once the
+     * comment is made. A read of the post that lists the id settles it as made.
+     */
+    private class Unsettled(
+        val content: String,
+        val id: String,
+        val parent: String?,
+        val uris: List<android.net.Uri>,
+        val onSent: () -> Unit,
+    )
+
+    private var unsettled: Unsettled? = null
+
+    /**
+     * The composer's draft was cleared: a send that failed is let go, so the
+     * same words written later are a comment of their own.
+     */
+    fun draftCleared() {
+        unsettled?.let { resend.done(it.content) }
+        unsettled = null
+    }
+
+    /**
+     * A read of the post that lists the comment a failed send went under: its
+     * answer was lost, but it was made. The composer is told it was sent, as
+     * a send answered is, and the reply target and files it went with go.
+     */
+    private fun settle(comments: List<ForumComment>) {
+        val failed = unsettled ?: return
+        if (_uiState.value.isSending || findComment(comments, failed.id) == null) return
+        unsettled = null
+        resend.done(failed.content)
+        if (_commentAttachments.value == failed.uris) _commentAttachments.value = emptyList()
+        if (_uiState.value.replyTo?.id == failed.parent) _uiState.value = _uiState.value.copy(replyTo = null)
+        failed.onSent()
+    }
+
     /** The files of the comment being sent, for the composer. */
     val commentUpload: StateFlow<Upload?> = commentTracker.state
 
@@ -192,6 +231,7 @@ class PostViewModel @Inject constructor(
                     comments = thread(r.comments),
                     isRefreshing = false,
                 )
+                settle(_uiState.value.comments)
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Exception) {
@@ -226,6 +266,7 @@ class PostViewModel @Inject constructor(
                     following = r.following,
                     isLoading = false
                 )
+                settle(_uiState.value.comments)
                 subscribeWebSocket(r.forum.fingerprint)
             } catch (e: Exception) {
                 _uiState.value = _uiState.value.copy(isLoading = false, error = e.toMochiError())
@@ -258,6 +299,7 @@ class PostViewModel @Inject constructor(
                     isRefreshing = false,
                     error = null
                 )
+                settle(_uiState.value.comments)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -385,19 +427,29 @@ class PostViewModel @Inject constructor(
                 val parent = _uiState.value.replyTo?.id
                 val uris = _commentAttachments.value
                 val sent = Gson().toJson(listOf(forumId, postId, parent, trimmed, uris.map { it.toString() }, anchor))
+                // The id lives with the draft: the same draft sent again, its
+                // first send listed in the thread or not, is answered by the
+                // first rather than made twice.
+                val id = resend.id(sent)
+                unsettled = null
                 commentTracker.track(uris) {
-                    repository.createCommentFromUris(
-                        forumId = forumId,
-                        postId = postId,
-                        body = trimmed,
-                        parent = parent,
-                        uris = uris,
-                        attachment = anchor,
-                        tracker = commentTracker,
-                        // Shown already, the comment the id names was made:
-                        // the same comment sent again is a new one.
-                        id = resend.id(sent) { held -> findComment(_uiState.value.comments, held) != null },
-                    )
+                    try {
+                        repository.createCommentFromUris(
+                            forumId = forumId,
+                            postId = postId,
+                            body = trimmed,
+                            parent = parent,
+                            uris = uris,
+                            attachment = anchor,
+                            tracker = commentTracker,
+                            id = id,
+                        )
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (e: Exception) {
+                        unsettled = Unsettled(sent, id, parent, uris, onSent)
+                        throw e
+                    }
                     resend.done(sent)
                     _commentAttachments.value = emptyList()
                     _uiState.value = _uiState.value.copy(replyTo = null)

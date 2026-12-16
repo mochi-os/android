@@ -467,6 +467,7 @@
     <string name="staff_audit_action_order_refund_failed">रिफंड अयशस्वी झाला</string>
     <string name="staff_audit_action_payment_refunded">पेमेंट रिफंड केले</string>
     <string name="staff_audit_action_payment_refund_failed">पेमेंटचा रिफंड अयशस्वी झाला</string>
+    <string name="staff_audit_action_payment_refund_partial">पेमेंट अंशतः रिफंड केले</string>
     <string name="staff_audit_reason_payment_unavailable">पेमेंट उपलब्ध नाही</string>
     <string name="staff_audit_reason_duplicate">Stripe खाते दुसऱ्या खात्याशी जोडलेले आहे</string>
     <string name="staff_audit_via_staff">कर्मचाऱ्यांनी रिफंड दिला</string>
@@ -492,4 +493,14 @@
         <item quantity="one">%1$s परत केले; %2$s शुल्क परत करता आले नाही</item>
         <item quantity="other">%1$s परत केले; %2$s शुल्क परत करता आले नाही</item>
     </plurals>
+    <string name="staff_listing_created">तयार केले</string>
+    <string name="staff_listing_pricing">किंमत निर्धारण</string>
+    <string name="staff_listing_pricing_auction">लिलाव</string>
+    <string name="staff_listing_pricing_fixed">निश्चित किंमत</string>
+    <string name="staff_listing_pricing_pwyw">तुम्हाला वाटेल ते भरा</string>
+    <string name="staff_listing_pricing_subscription">सबस्क्रिप्शन</string>
+    <string name="staff_listing_type">प्रकार</string>
+    <string name="staff_listing_factor_ai_unavailable">AI स्कोअरिंग अनुपलब्ध</string>
+    <string name="staff_listing_factor_no_factors">पूरक घटकांशिवाय कमी स्कोअर</string>
+    <string name="staff_listing_factor_parse_error">AI उत्तर वाचता येत नाही</string>
 </resources>

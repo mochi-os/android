@@ -16,6 +16,7 @@ import androidx.core.content.FileProvider
 import dagger.hilt.android.EntryPointAccessors
 import java.io.File
 import java.io.IOException
+import java.net.URLDecoder
 import java.security.MessageDigest
 import java.util.UUID
 import kotlinx.coroutines.CancellationException
@@ -117,10 +118,10 @@ object AttachmentOpener {
         // Read once: the copy is asked for with this account's credential and
         // filed under it, whoever is signed in by the time it is written.
         val (server, account) = sessions.holding()
-        val file = try {
-            withContext(Dispatchers.IO) { download(cache, client, server, account, model, attachment) }
+        val (file, named) = try {
+            withContext(Dispatchers.IO) { fetch(cache, client, server, account, model, attachment) }
         } catch (e: StatusException) {
-            Log.w(TAG, "Failed to download ${attachment.name}: ${e.message}")
+            Failures.log(TAG, "Downloading an attachment", e, e.status)
             // The server's failure class, as the web gallery reads it: its
             // source being unreachable (502/503/504, retried server-side
             // after a backoff) is worth telling apart from bytes that are
@@ -133,20 +134,20 @@ object AttachmentOpener {
         } catch (e: IOException) {
             // Never reached the server, or the transfer broke off: the
             // unavailable class, not a verdict about the bytes.
-            Log.w(TAG, "Failed to download ${attachment.name}: ${e.message}")
+            Failures.log(TAG, "Downloading an attachment", e)
             return Outcome(OpenResult.UNAVAILABLE)
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
-            Log.w(TAG, "Failed to download ${attachment.name}: ${e.message}")
+            Failures.log(TAG, "Downloading an attachment", e)
             return Outcome(OpenResult.FAILED)
         }
 
-        val mime = mimeType(attachment)
+        val mime = mimeType(named)
         val result = launch(context, file, mime)
         if (result != OpenResult.NO_APP) return Outcome(result)
         // The copy this download wrote: the account held now may be another.
-        return Outcome(result, UnopenedFile(file, attachment.name.ifBlank { attachment.id }, mime))
+        return Outcome(result, UnopenedFile(file, named.name.ifBlank { named.id }, mime))
     }
 
     /**
@@ -166,7 +167,7 @@ object AttachmentOpener {
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
-            Log.w(TAG, "Failed to save $fileName: ${e.message}")
+            Failures.log(TAG, "Saving a download", e)
             return OpenResult.FAILED
         }
         return launch(context, file, coerceMimeType(mime.orEmpty()))
@@ -225,10 +226,10 @@ object AttachmentOpener {
                 }
                 true
             } catch (e: IOException) {
-                Log.w(TAG, "Failed to save ${unopened.name}: ${e.message}")
+                Failures.log(TAG, "Saving an attachment", e)
                 false
             } catch (e: SecurityException) {
-                Log.w(TAG, "Not allowed to save ${unopened.name}: ${e.message}")
+                Failures.log(TAG, "Saving an attachment", e)
                 false
             }
         }
@@ -258,7 +259,7 @@ object AttachmentOpener {
                 copy
             }
         } catch (e: IOException) {
-            Log.w(TAG, "Failed to stage ${unopened.name} for sharing: ${e.message}")
+            Failures.log(TAG, "Staging an attachment for sharing", e)
             return false
         }
         val uri = try {
@@ -268,7 +269,7 @@ object AttachmentOpener {
                 named,
             )
         } catch (e: IllegalArgumentException) {
-            Log.w(TAG, "Not servable through the FileProvider: ${named.name}")
+            Failures.log(TAG, "Serving a shared attachment through the FileProvider", e)
             return false
         }
         val send = Intent(Intent.ACTION_SEND).apply {
@@ -365,11 +366,11 @@ object AttachmentOpener {
             context.startActivity(view)
             OpenResult.OPENED
         } catch (e: ActivityNotFoundException) {
-            Log.w(TAG, "No app can open ${file.name} ($mime)")
+            Log.w(TAG, "No app can open $mime")
             OpenResult.NO_APP
         } catch (e: IllegalArgumentException) {
             // FileProvider refuses a path outside its configured roots.
-            Log.w(TAG, "Not servable through the FileProvider: ${file.name}")
+            Failures.log(TAG, "Serving an attachment through the FileProvider", e)
             OpenResult.FAILED
         }
     }
@@ -388,26 +389,96 @@ object AttachmentOpener {
         return request.build()
     }
 
+    /**
+     * A download: the copy written, and the attachment as the response named
+     * and typed it ([answered]).
+     */
+    internal data class Download(val file: File, val attachment: Attachment)
+
     /** [model], [attachment]'s bytes, from [server] through [client] as [account], in [cache]. */
-    internal fun download(cache: File, client: OkHttpClient, server: String, account: String?, model: Any, attachment: Attachment): File {
+    internal fun download(cache: File, client: OkHttpClient, server: String, account: String?, model: Any, attachment: Attachment): File =
+        fetch(cache, client, server, account, model, attachment).file
+
+    /** [download], with the attachment as the response named and typed it. */
+    internal fun fetch(cache: File, client: OkHttpClient, server: String, account: String?, model: Any, attachment: Attachment): Download {
         val now = System.currentTimeMillis()
         prune(cache, now)
-        val target = File(holder(cache, account).apply { mkdirs() }, cacheName(attachment))
+        val holder = holder(cache, account).apply { mkdirs() }
+        val kept = File(holder, cacheName(attachment))
         // Reuse an already-downloaded copy when its size matches the server's,
         // and keep it from the next prune. With no account known, sessions
         // cannot be told apart, so none reuses another's copy.
-        if (account != null && target.exists() && attachment.size > 0 && target.length() == attachment.size) {
-            target.setLastModified(now)
-            return target
+        if (account != null && kept.exists() && attachment.size > 0 && kept.length() == attachment.size) {
+            kept.setLastModified(now)
+            return Download(kept, attachment)
         }
         client.newCall(downloadRequest(model, server, account)).execute().use { response ->
             if (!response.isSuccessful) {
                 throw StatusException(response.code)
             }
+            val named = answered(attachment, response.header("Content-Type"), response.header("Content-Disposition"))
+            val target = File(holder, cacheName(named))
             target.outputStream().use { out -> response.body.byteStream().copyTo(out) }
+            return Download(target, named)
         }
-        return target
     }
+
+    /**
+     * [attachment] as the response serving it names and types it, for one
+     * the caller knows only by its address, with no type of its own (a link
+     * in a page's text, named by the link's words): the [type] the server
+     * sent, and the name its [disposition] gives, else the given name with
+     * the type's extension where it has none, so a viewer is offered and a
+     * copy saved or shared keeps an extension. An attachment that has a type
+     * is the server's own record and stays as it is. Both values remain
+     * peer-controlled: [cacheName] and [safeName] clean the name before it
+     * reaches a path, [mimeType] coerces the type, and only a type that
+     * survives coercion lends its extension.
+     */
+    internal fun answered(attachment: Attachment, type: String?, disposition: String?): Attachment {
+        if (attachment.type.isNotBlank()) return attachment
+        val stated = type?.substringBefore(';')?.trim()?.lowercase().orEmpty()
+        val base = disposition?.let(::dispositionName).orEmpty().ifBlank { attachment.name }.ifBlank { attachment.id }
+        val types = MimeTypeMap.getSingleton()
+        val safe = coerceMimeType(stated)
+        val extension = if (safe == OPAQUE_MIME) null else types.getExtensionFromMimeType(safe)
+        val known = types.getMimeTypeFromExtension(base.substringAfterLast('.', "").lowercase()) != null
+        val name = if (extension != null && !known) "$base.$extension" else base
+        return attachment.copy(name = name, type = stated)
+    }
+
+    /**
+     * The file name a Content-Disposition [header] gives: `filename*`'s
+     * (RFC 5987, percent-encoded in the charset it names) before
+     * `filename`'s, quoted or not; "" when it gives none.
+     */
+    internal fun dispositionName(header: String): String {
+        var plain = ""
+        for (match in DISPOSITION_NAME.findAll(header)) {
+            val starred = match.groupValues[1].isNotEmpty()
+            val quoted = match.groups[2]?.value
+            val value = quoted?.replace(ESCAPED, "$1") ?: match.groupValues[3].trim()
+            if (starred) {
+                val charset = value.substringBefore('\'', "UTF-8").ifBlank { "UTF-8" }
+                val encoded = value.substringAfter("''", value.substringAfterLast('\''))
+                val decoded = try {
+                    URLDecoder.decode(encoded.replace("+", "%2B"), charset)
+                } catch (e: Exception) {
+                    ""
+                }
+                if (decoded.isNotBlank()) return decoded
+            } else if (plain.isEmpty()) {
+                plain = value
+            }
+        }
+        return plain
+    }
+
+    /** A `filename` or `filename*` parameter: whether starred, then its quoted or bare value. */
+    private val DISPOSITION_NAME = Regex("""(?i);\s*filename(\*?)\s*=\s*(?:"((?:[^"\\]|\\.)*)"|([^;]*))""")
+
+    /** A backslash escape inside a quoted parameter value. */
+    private val ESCAPED = Regex("""\\(.)""")
 
     /**
      * Stable per-attachment cache filename, id-prefixed to avoid collisions.

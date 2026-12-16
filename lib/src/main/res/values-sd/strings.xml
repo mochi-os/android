@@ -430,4 +430,11 @@
     <string name="auth_oauth_email_exists_unnamed">ان اي ميل سان اڪائونٽ اڳ ۾ ئي موجود آهي. پهرين سائن ان ڪريو، پوءِ پنهنجي تصديق سيٽنگن مان اهو اڪائونٽ لنڪ ڪريو جيڪو توهان استعمال ڪيو.</string>
     <string name="auth_oauth_email_unverified_unnamed">ان اڪائونٽ جو اي ميل تصديق ٿيل ناهي</string>
     <string name="auth_oauth_already_linked_unnamed">اھو اڪائونٽ اڳ ۾ ئي ٻئي صارف سان ڳنڍيل آھي</string>
+    <string name="auth_unsent">ڪو به ڪوڊ نه موڪليو ويو.</string>
+    <string name="auth_unsent_limit">ڪو به ڪوڊ نه موڪليو ويو: تمام گهڻا ڪوڊ گهريا ويا آهن. بعد ۾ ٻيهر ڪوشش ڪريو.</string>
+    <string name="auth_unsent_delivery">ڪو به ڪوڊ نه موڪليو ويو: اِيميل موڪلي نه سگهي. بعد ۾ ٻيهر ڪوشش ڪريو.</string>
+    <string name="auth_unsent_disabled">ڪو به ڪوڊ نه موڪليو ويو: هي سرور لاگ ان ڪوڊ اِيميل ذريعي نٿو موڪلي.</string>
+    <string name="auth_unsent_signup">ڪو به ڪوڊ نه موڪليو ويو: هي سرور نوان اڪائونٽ قبول نٿو ڪري.</string>
+    <string name="auth_unsent_address">ڪو به ڪوڊ نه موڪليو ويو: اِيميل پتو صحيح ناهي.</string>
+    <string name="file_too_large">فائل تمام وڏي آهي</string>
 </resources>

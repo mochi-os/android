@@ -430,4 +430,11 @@
     <string name="auth_oauth_email_exists_unnamed">ያ ኢሜይል ያለው መለያ አስቀድሞ አለ። መጀመሪያ ይግቡ፣ ከዚያ የተጠቀሙበትን መለያ ከእርስዎ የማረጋገጫ ቅንብሮች ያገናኙ።</string>
     <string name="auth_oauth_email_unverified_unnamed">የዚያ መለያ ኢሜይል አልተረጋገጠም</string>
     <string name="auth_oauth_already_linked_unnamed">ያ መለያ አስቀድሞ ከሌላ ተጠቃሚ ጋር ተያይዟል</string>
+    <string name="auth_unsent">ምንም ኮድ አልተላከም።</string>
+    <string name="auth_unsent_limit">ምንም ኮድ አልተላከም፦ በጣም ብዙ ኮዶች ተጠይቀዋል። ቆይተው እንደገና ይሞክሩ።</string>
+    <string name="auth_unsent_delivery">ምንም ኮድ አልተላከም፦ ኢሜይሉ መላክ አልተቻለም። ቆይተው እንደገና ይሞክሩ።</string>
+    <string name="auth_unsent_disabled">ምንም ኮድ አልተላከም፦ ይህ አገልጋይ የመግቢያ ኮዶችን በኢሜይል አይልክም።</string>
+    <string name="auth_unsent_signup">ምንም ኮድ አልተላከም፦ ይህ አገልጋይ አዲስ መለያዎችን አይቀበልም።</string>
+    <string name="auth_unsent_address">ምንም ኮድ አልተላከም፦ የኢሜይል አድራሻው ትክክል አይደለም።</string>
+    <string name="file_too_large">ፋይሉ በጣም ትልቅ ነው</string>
 </resources>

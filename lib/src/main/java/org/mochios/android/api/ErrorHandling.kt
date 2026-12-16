@@ -24,13 +24,16 @@ sealed class MochiError : Exception() {
      * Any other refusal - a 400, a 409, a 429 - or a failure the client could
      * not place. [code] is the HTTP status where the server answered one, and
      * [errorCode] the error's code where the body carries one beside its
-     * message, as core's own refusals do; an app's labelled refusal sends its
-     * message alone, so a caller tells one apart by its status.
+     * message, as core's own refusals do. [label] is an app's labelled
+     * refusal's key (`errors.encryption_lost`), which a caller tells one
+     * refusal apart by; an older core sends the message alone, and a caller
+     * then falls back to the status.
      */
     data class Unknown(
         override val message: String? = null,
         val code: Int? = null,
         val errorCode: String? = null,
+        val label: String? = null,
     ) : MochiError()
     /**
      * Client-side validation or local error that resolves to a string
@@ -61,6 +64,7 @@ fun Throwable.toMochiError(): MochiError {
                 apiError.message ?: apiError.error,
                 code,
                 apiError.error.takeIf { apiError.message != null },
+                apiError.label?.takeIf { label -> label.isNotEmpty() },
             )
         }
         is HttpException -> when (code()) {

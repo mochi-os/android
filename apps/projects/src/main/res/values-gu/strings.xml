@@ -338,4 +338,7 @@
     <string name="projects_create_attachments_failed">જોડી શકાયું નથી: %1$s</string>
     <string name="projects_activity_unknown">અજાણ્યું</string>
     <string name="projects_create_allow_search">કોઈને પણ પ્રોજેક્ટ શોધવાની મંજૂરી આપો</string>
+    <string name="projects_create_attachment_unreadable">ફાઇલ વાંચવામાં નિષ્ફળ</string>
+    <string name="projects_request_merge_failed">બ્રાન્ચ મર્જ થઈ શકી નહીં.</string>
+    <string name="projects_request_merge_unrecorded">બ્રાન્ચ મર્જ થઈ ગઈ, પરંતુ મર્જ વિનંતીને હજી મર્જ થયેલ તરીકે ચિહ્નિત કરી શકાઈ નથી.</string>
 </resources>

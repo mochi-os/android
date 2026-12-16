@@ -44,6 +44,9 @@ class Reshaped(note: String = "", tags: String = "") {
     val tags: List<String> = tags.split(",")
 }
 
+/** A model with a primitive that has no default beside a defaulted reference field. */
+data class Counted(val id: String = "", val count: Int)
+
 /** A generic wrapper: a type parameter's nullability is the argument's, unknown when it is read. */
 data class Wrapped<T>(val data: T)
 
@@ -79,6 +82,14 @@ class NullGuardTest {
         assertEquals("p1", row.id)
         // A nullable field keeps the null it was sent, whatever its default.
         assertNull(row.note)
+    }
+
+    @Test
+    fun `a primitive with no default keeps what was read while a null field takes its default`() {
+        val row = read<Counted>("""{"count": 3, "id": null}""")
+        // THE POINT: the read count reaches the constructor, so the class is
+        // built for its defaults rather than refused for the primitive.
+        assertEquals(Counted(id = "", count = 3), row)
     }
 
     @Test

@@ -56,17 +56,40 @@ object Token {
 
     private val expiryClaim = Regex("\"exp\"\\s*:\\s*(\\d+)")
 
-    /** The `exp` claim as epoch milliseconds, or null when the token does not carry a readable one. */
-    fun expiry(jwt: String): Long? {
+    private val issuedClaim = Regex("\"iat\"\\s*:\\s*(\\d+)")
+
+    /** [jwt]'s payload as text, or null when it is not a readable token. */
+    private fun payload(jwt: String): String? {
         val parts = jwt.split('.')
         if (parts.size != 3) return null
-        val payload = try {
+        return try {
             String(Base64.getUrlDecoder().decode(parts[1]), Charsets.UTF_8)
         } catch (_: IllegalArgumentException) {
-            return null
+            null
         }
-        val seconds = expiryClaim.find(payload)?.groupValues?.get(1)?.toLongOrNull() ?: return null
+    }
+
+    /** [claim]'s value in [payload], in seconds, or null when it holds none readable. */
+    private fun seconds(payload: String, claim: Regex): Long? = claim.find(payload)?.groupValues?.get(1)?.toLongOrNull()
+
+    /** The `exp` claim as epoch milliseconds, or null when the token does not carry a readable one. */
+    fun expiry(jwt: String): Long? {
+        val payload = payload(jwt) ?: return null
+        val seconds = seconds(payload, expiryClaim) ?: return null
         return seconds * 1000
+    }
+
+    /**
+     * How long, in milliseconds, [jwt] lives from its issue: its `exp` less
+     * its `iat`, both on the server's clock, so the answer holds whatever
+     * the phone's clock reads. Null when the token lacks either, or they do
+     * not describe a life.
+     */
+    fun lifetime(jwt: String): Long? {
+        val payload = payload(jwt) ?: return null
+        val expires = seconds(payload, expiryClaim) ?: return null
+        val issued = seconds(payload, issuedClaim) ?: return null
+        return ((expires - issued) * 1000).takeIf { it > 0 }
     }
 
     /** Whether [jwt] can be reused at [now]: it has an expiry, and more than [margin] of it is left. */

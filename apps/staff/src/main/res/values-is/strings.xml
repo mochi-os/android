@@ -467,6 +467,7 @@
     <string name="staff_audit_action_order_refund_failed">Endurgreiðsla mistókst</string>
     <string name="staff_audit_action_payment_refunded">Greiðsla endurgreidd</string>
     <string name="staff_audit_action_payment_refund_failed">Endurgreiðsla greiðslu mistókst</string>
+    <string name="staff_audit_action_payment_refund_partial">Greiðsla endurgreidd að hluta</string>
     <string name="staff_audit_reason_payment_unavailable">Greiðsla ekki í boði</string>
     <string name="staff_audit_reason_duplicate">Stripe-reikningur tengdur öðrum reikningi</string>
     <string name="staff_audit_via_staff">Endurgreitt af starfsfólki</string>
@@ -492,4 +493,14 @@
         <item quantity="one">Endurgreitt %1$s; ekki tókst að endurgreiða %2$s greiðslu</item>
         <item quantity="other">Endurgreitt %1$s; ekki tókst að endurgreiða %2$s greiðslur</item>
     </plurals>
+    <string name="staff_listing_created">Búið til</string>
+    <string name="staff_listing_pricing">Verðlagning</string>
+    <string name="staff_listing_pricing_auction">Uppboð</string>
+    <string name="staff_listing_pricing_fixed">Fast verð</string>
+    <string name="staff_listing_pricing_pwyw">Greiddu það sem þú vilt</string>
+    <string name="staff_listing_pricing_subscription">Áskrift</string>
+    <string name="staff_listing_type">Tegund</string>
+    <string name="staff_listing_factor_ai_unavailable">Gervigreindarmat ekki tiltækt</string>
+    <string name="staff_listing_factor_no_factors">Lágt stig án stuðningsþátta</string>
+    <string name="staff_listing_factor_parse_error">Svar gervigreindar ólæsilegt</string>
 </resources>

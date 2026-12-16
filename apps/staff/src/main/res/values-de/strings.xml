@@ -467,6 +467,7 @@
     <string name="staff_audit_action_order_refund_failed">Erstattung fehlgeschlagen</string>
     <string name="staff_audit_action_payment_refunded">Zahlung erstattet</string>
     <string name="staff_audit_action_payment_refund_failed">Erstattung der Zahlung fehlgeschlagen</string>
+    <string name="staff_audit_action_payment_refund_partial">Zahlung teilweise erstattet</string>
     <string name="staff_audit_reason_payment_unavailable">Zahlung nicht möglich</string>
     <string name="staff_audit_reason_duplicate">Stripe-Konto mit einem anderen Konto verknüpft</string>
     <string name="staff_audit_via_staff">Vom Personal erstattet</string>
@@ -492,4 +493,14 @@
         <item quantity="one">%1$s erstattet; %2$s Zahlung konnte nicht erstattet werden</item>
         <item quantity="other">%1$s erstattet; %2$s Zahlungen konnten nicht erstattet werden</item>
     </plurals>
+    <string name="staff_listing_created">Erstellt</string>
+    <string name="staff_listing_pricing">Preise</string>
+    <string name="staff_listing_pricing_auction">Auktion</string>
+    <string name="staff_listing_pricing_fixed">Festpreis</string>
+    <string name="staff_listing_pricing_pwyw">Zahlen Sie, was Sie möchten</string>
+    <string name="staff_listing_pricing_subscription">Abonnement</string>
+    <string name="staff_listing_type">Typ</string>
+    <string name="staff_listing_factor_ai_unavailable">KI-Bewertung nicht verfügbar</string>
+    <string name="staff_listing_factor_no_factors">Niedrige Punktzahl ohne begründende Faktoren</string>
+    <string name="staff_listing_factor_parse_error">KI-Antwort nicht lesbar</string>
 </resources>

@@ -697,4 +697,12 @@
     <string name="system_status_bluesky_relay">Bluesky relesi</string>
     <string name="domain_handles">Taxalluslar</string>
     <string name="domain_handles_open">Hamma uchun ochish</string>
+    <string name="system_settings_file_large">Fayl juda katta</string>
+    <string name="account_data_new">Yangi eksport</string>
+    <string name="sessions_tokens">Tokenlar</string>
+    <string name="sessions_revoke_token_title">Bu token qaytarib olinsinmi?</string>
+    <string name="sessions_revoke_token_message">Undan foydalanadigan hech narsa endi sizning nomingizdan harakat qila olmaydi.</string>
+    <string name="domain_tls_off_title">Avtomatik sertifikatlar o‘chirilsinmi?</string>
+    <string name="domain_tls_off_message">\"%1$s\" uchun sertifikat o‘rnatilmagan, shuning uchun siz uni o‘rnatmaguningizcha HTTPS orqali xizmat ko‘rsatish to‘xtaydi.</string>
+    <string name="domain_tls_off">O‘chirish</string>
 </resources>

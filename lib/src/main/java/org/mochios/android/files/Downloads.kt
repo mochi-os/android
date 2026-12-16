@@ -58,6 +58,8 @@ class Downloads @Inject constructor(
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
+    private val staging = Staging(context, Staging.DOWNLOADS)
+
     private val _running = MutableStateFlow<Set<Uri>>(emptySet())
 
     /** The documents being written now. */
@@ -104,7 +106,7 @@ class Downloads @Inject constructor(
         }
         val source = Watched(body.byteStream())
         val staged = try {
-            File.createTempFile("download", null, context.cacheDir)
+            File.createTempFile("download", null, staging.directory())
         } catch (_: IOException) {
             body.close()
             return MochiError.Local(R.string.common_file_save_failed)

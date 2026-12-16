@@ -466,6 +466,7 @@
     <string name="staff_audit_action_order_refund_failed">Hoàn tiền thất bại</string>
     <string name="staff_audit_action_payment_refunded">Đã hoàn tiền khoản thanh toán</string>
     <string name="staff_audit_action_payment_refund_failed">Hoàn tiền khoản thanh toán thất bại</string>
+    <string name="staff_audit_action_payment_refund_partial">Đã hoàn tiền một phần khoản thanh toán</string>
     <string name="staff_audit_reason_payment_unavailable">Không thể thanh toán</string>
     <string name="staff_audit_reason_duplicate">Tài khoản Stripe đã liên kết với tài khoản khác</string>
     <string name="staff_audit_via_staff">Nhân viên đã hoàn tiền</string>
@@ -490,4 +491,14 @@
     <plurals name="staff_payments_toast_unrefunded">
         <item quantity="other">Đã hoàn tiền %1$s; không thể hoàn tiền %2$s khoản phí</item>
     </plurals>
+    <string name="staff_listing_created">Đã tạo</string>
+    <string name="staff_listing_pricing">Định giá</string>
+    <string name="staff_listing_pricing_auction">Đấu giá</string>
+    <string name="staff_listing_pricing_fixed">Giá cố định</string>
+    <string name="staff_listing_pricing_pwyw">Trả tùy ý</string>
+    <string name="staff_listing_pricing_subscription">Gói đăng ký</string>
+    <string name="staff_listing_type">Loại</string>
+    <string name="staff_listing_factor_ai_unavailable">Không có chấm điểm AI</string>
+    <string name="staff_listing_factor_no_factors">Điểm thấp không có yếu tố hỗ trợ</string>
+    <string name="staff_listing_factor_parse_error">Không đọc được phản hồi AI</string>
 </resources>

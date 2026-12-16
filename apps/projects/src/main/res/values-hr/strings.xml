@@ -341,4 +341,7 @@
     <string name="projects_create_attachments_failed">Nije moguće priložiti: %1$s</string>
     <string name="projects_activity_unknown">Nepoznato</string>
     <string name="projects_create_allow_search">Dopusti svima pretraživanje projekta</string>
+    <string name="projects_create_attachment_unreadable">Čitanje datoteke nije uspjelo</string>
+    <string name="projects_request_merge_failed">Grane nije bilo moguće spojiti.</string>
+    <string name="projects_request_merge_unrecorded">Grane su spojene, ali zahtjev za spajanje još nije bilo moguće označiti kao spojen.</string>
 </resources>

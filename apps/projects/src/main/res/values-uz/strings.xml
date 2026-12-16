@@ -338,4 +338,7 @@
     <string name="projects_create_attachments_failed">Biriktirib boʻlmadi: %1$s</string>
     <string name="projects_activity_unknown">Nomaʼlum</string>
     <string name="projects_create_allow_search">Hammaga loyihani qidirishga ruxsat berish</string>
+    <string name="projects_create_attachment_unreadable">Faylni oʻqib boʻlmadi</string>
+    <string name="projects_request_merge_failed">Tarmoqlarni birlashtirib boʻlmadi.</string>
+    <string name="projects_request_merge_unrecorded">Tarmoqlar birlashtirildi, lekin birlashtirish soʻrovini hali birlashtirilgan deb belgilab boʻlmadi.</string>
 </resources>

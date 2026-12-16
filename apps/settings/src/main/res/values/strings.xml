@@ -89,6 +89,7 @@
     <string name="account_data_section">Your data</string>
     <string name="account_data_description">Download a complete backup you can restore on this or another Mochi server.</string>
     <string name="account_data_download">Download</string>
+    <string name="account_data_new">New export</string>
     <string name="account_data_dialog_title">Download your data</string>
     <string name="account_data_dialog_body">This is a complete backup you can restore on this or another Mochi server. Verify it\'s you to continue.</string>
     <string name="account_data_passphrase">Passphrase</string>
@@ -296,6 +297,7 @@
     <string name="system_settings_choose_file">Choose file</string>
     <string name="system_settings_replace">Replace</string>
     <string name="system_settings_read_failed">Failed to read file</string>
+    <string name="system_settings_file_large">File too large</string>
     <string name="system_settings_reset">Reset</string>
     <string name="system_settings_reset_to_default">Reset to default</string>
     <string name="system_settings_reset_title">Reset to default?</string>
@@ -414,6 +416,9 @@
     <string name="domain_empty_admin">No domains configured.</string>
     <string name="domain_empty_user">You don\'t have access to any domains.</string>
     <string name="domain_https">Automatic HTTPS</string>
+    <string name="domain_tls_off_title">Turn off automatic certificates?</string>
+    <string name="domain_tls_off_message">No certificate has been installed for \"%1$s\", so it will stop serving over HTTPS until you install one.</string>
+    <string name="domain_tls_off">Turn off</string>
     <string name="domain_handles">Handles</string>
     <string name="domain_handles_open">Open to everyone</string>
     <string name="domain_name">Domain</string>
@@ -607,6 +612,9 @@
     <string name="sessions_revoke_password_title">Revoke this password?</string>
     <string name="sessions_revoke_signin_message">%1$s will be signed out of %2$s and must sign in again.</string>
     <string name="sessions_revoke_password_message">Apps signed in to %1$s with this password will be signed out.</string>
+    <string name="sessions_tokens">Tokens</string>
+    <string name="sessions_revoke_token_title">Revoke this token?</string>
+    <string name="sessions_revoke_token_message">Anything using it will no longer act as you.</string>
     <string name="handles_title">Handles</string>
     <string name="handles_take">Take a name</string>
     <string name="handles_empty">No handles have been reserved.</string>

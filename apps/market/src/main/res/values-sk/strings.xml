@@ -749,4 +749,8 @@
     <string name="market_checkout_unpaid">Platba nebola dokončená</string>
     <string name="market_checkout_check_failed">Nepodarilo sa skontrolovať platbu</string>
     <string name="market_checkout_payment_processing">Platba sa spracúva</string>
+    <string name="market_region_field_no_results">Nenašli sa žiadne výsledky</string>
+    <string name="market_checkout_shipping_none">Tento inzerát sa do tejto krajiny neodosiela: %1$s</string>
+    <string name="market_listing_detail_closing">Aukcia sa uzatvára…</string>
+    <string name="market_listing_detail_sale_lapsed">Nezaplatili ste včas, preto tento predaj prepadol.</string>
 </resources>

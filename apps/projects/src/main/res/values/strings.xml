@@ -74,6 +74,7 @@
     <string name="projects_create_object_parent_none">(none)</string>
     <string name="projects_create_object_no_types">No item types can be created yet. Create the required parent items first.</string>
     <string name="projects_create_attachments_failed">Could not attach: %1$s</string>
+    <string name="projects_create_attachment_unreadable">Failed to read file</string>
     <string name="projects_create_blocked_no_options">Can\'t create: %1$s is required but has no options to choose from. Add options in Design.</string>
     <string name="projects_add_child">Add child</string>
 
@@ -231,6 +232,8 @@
     <string name="projects_request_delete_title">Delete merge request</string>
     <string name="projects_request_delete_message">Are you sure you want to delete this merge request?</string>
     <string name="projects_request_merge_default_message">Merge %1$s into %2$s</string>
+    <string name="projects_request_merge_failed">The branches could not be merged.</string>
+    <string name="projects_request_merge_unrecorded">The branches were merged, but the merge request could not be marked merged yet.</string>
     <string name="projects_request_merge_dialog_title">Merge</string>
     <string name="projects_request_commit_message">Commit message</string>
     <string name="projects_request_method">Method</string>

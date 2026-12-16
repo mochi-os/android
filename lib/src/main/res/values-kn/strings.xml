@@ -430,4 +430,11 @@
     <string name="auth_oauth_email_exists_unnamed">ಆ ಇಮೇಲ್‌ನೊಂದಿಗೆ ಖಾತೆ ಈಗಾಗಲೇ ಇದೆ. ಮೊದಲು ಸೈನ್ ಇನ್ ಮಾಡಿ, ನಂತರ ನಿಮ್ಮ ದೃಢೀಕರಣ ಸೆಟ್ಟಿಂಗ್‌ಗಳಿಂದ ನೀವು ಬಳಸಿದ ಖಾತೆಯನ್ನು ಲಿಂಕ್ ಮಾಡಿ.</string>
     <string name="auth_oauth_email_unverified_unnamed">ಆ ಖಾತೆಯ ಇಮೇಲ್ ಪರಿಶೀಲಿಸಲಾಗಿಲ್ಲ</string>
     <string name="auth_oauth_already_linked_unnamed">ಆ ಖಾತೆ ಈಗಾಗಲೇ ಮತ್ತೊಂದು ಬಳಕೆದಾರರಿಗೆ ಲಿಂಕ್ ಆಗಿದೆ</string>
+    <string name="auth_unsent">ಯಾವುದೇ ಕೋಡ್ ಕಳುಹಿಸಲಾಗಿಲ್ಲ.</string>
+    <string name="auth_unsent_limit">ಯಾವುದೇ ಕೋಡ್ ಕಳುಹಿಸಲಾಗಿಲ್ಲ: ತುಂಬಾ ಹೆಚ್ಚು ಕೋಡ್‌ಗಳನ್ನು ಕೇಳಲಾಗಿದೆ. ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="auth_unsent_delivery">ಯಾವುದೇ ಕೋಡ್ ಕಳುಹಿಸಲಾಗಿಲ್ಲ: ಇಮೇಲ್ ಕಳುಹಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="auth_unsent_disabled">ಯಾವುದೇ ಕೋಡ್ ಕಳುಹಿಸಲಾಗಿಲ್ಲ: ಈ ಸರ್ವರ್ ಲಾಗಿನ್ ಕೋಡ್‌ಗಳನ್ನು ಇಮೇಲ್ ಮೂಲಕ ಕಳುಹಿಸುವುದಿಲ್ಲ.</string>
+    <string name="auth_unsent_signup">ಯಾವುದೇ ಕೋಡ್ ಕಳುಹಿಸಲಾಗಿಲ್ಲ: ಈ ಸರ್ವರ್ ಹೊಸ ಖಾತೆಗಳನ್ನು ಸ್ವೀಕರಿಸುತ್ತಿಲ್ಲ.</string>
+    <string name="auth_unsent_address">ಯಾವುದೇ ಕೋಡ್ ಕಳುಹಿಸಲಾಗಿಲ್ಲ: ಇಮೇಲ್ ವಿಳಾಸ ಮಾನ್ಯವಾಗಿಲ್ಲ.</string>
+    <string name="file_too_large">ಫೈಲ್ ತುಂಬಾ ದೊಡ್ಡದಾಗಿದೆ</string>
 </resources>

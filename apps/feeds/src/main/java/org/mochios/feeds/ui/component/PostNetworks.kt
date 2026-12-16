@@ -82,6 +82,45 @@ import org.mochios.feeds.model.PostMedia
 import org.mochios.feeds.model.PostPoll
 import org.mochios.feeds.model.PostQuote
 
+/**
+ * Where the post's copies on other networks stand, for its writer: being
+ * sent while they are made, and what each went without when some could not
+ * be. Nothing once all are made.
+ */
+@Composable
+internal fun PostPublishing(post: Post, modifier: Modifier = Modifier) {
+    val publishing = post.publishing ?: return
+    val lines = when (publishing.state) {
+        "pending" -> listOf(stringResource(R.string.feeds_post_publishing))
+        "failed" -> publishing.unsent.filter { it.isNotBlank() }
+            .ifEmpty { listOf(stringResource(R.string.feeds_post_publish_failed)) }
+        else -> return
+    }
+    val failed = publishing.state == "failed"
+    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        lines.forEach { line ->
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                if (failed) {
+                    Icon(
+                        Icons.Outlined.WarningAmber,
+                        contentDescription = null,
+                        modifier = Modifier.size(14.dp),
+                        tint = MaterialTheme.colorScheme.error,
+                    )
+                } else {
+                    CircularProgressIndicator(modifier = Modifier.size(12.dp), strokeWidth = 1.5.dp)
+                }
+                Spacer(modifier = Modifier.width(6.dp))
+                Text(
+                    text = line,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = if (failed) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+    }
+}
+
 /** Whether the post's badges have anything to say: pinned, or not public. */
 internal fun hasBadges(post: Post): Boolean =
     post.pinned > 0 || post.visibility == "followers" || post.visibility == "unlisted"

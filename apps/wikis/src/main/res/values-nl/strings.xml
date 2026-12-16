@@ -326,4 +326,5 @@
     </plurals>
     <string name="wikis_settings_source_deleted">De bronwiki is verwijderd.</string>
     <string name="wikis_editor_changed">Deze pagina is elders gewijzigd.</string>
+    <string name="wikis_history_viewing_deleted">Geschiedenis weergeven voor %1$s, de pagina is verwijderd</string>
 </resources>

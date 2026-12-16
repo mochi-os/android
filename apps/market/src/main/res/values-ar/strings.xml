@@ -770,4 +770,8 @@
     <string name="market_checkout_unpaid">لم يكتمل الدفع</string>
     <string name="market_checkout_check_failed">فشل التحقق من الدفع</string>
     <string name="market_checkout_payment_processing">جارٍ معالجة الدفع</string>
+    <string name="market_region_field_no_results">لم يتم العثور على نتائج</string>
+    <string name="market_checkout_shipping_none">لا تُشحن هذه القائمة إلى هذا البلد: %1$s</string>
+    <string name="market_listing_detail_closing">المزاد يُغلق الآن…</string>
+    <string name="market_listing_detail_sale_lapsed">لم تدفع في الوقت المحدد، لذا انتهت صلاحية هذا البيع.</string>
 </resources>

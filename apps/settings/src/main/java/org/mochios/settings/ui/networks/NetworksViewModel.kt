@@ -63,7 +63,8 @@ data class NetworksUiState(
  * recovery key's question, the keys once read or why they could not be, and
  * the recovery key once made, with whether the identity directory left it
  * unconfirmed. The key is shown this once and kept nowhere else, so it lives
- * here, where turning the phone does not lose it.
+ * here, where turning the phone does not lose it. [refusal] is why the last
+ * replacement or recovery key was not made, until the next is asked for.
  */
 data class KeysDialogState(
     val account: NetworkAccount,
@@ -72,16 +73,19 @@ data class KeysDialogState(
     val failure: String? = null,
     val secret: String = "",
     val unconfirmed: Boolean = false,
+    val refusal: String? = null,
 )
 
 /**
  * The dialog that signs another app in while it is open: its account, with
  * the home feed the server last answered for it, which says whether one is
  * still to be chosen, and the password once minted, shown this once.
+ * [refusal] is why the last password was not made, until the next is asked for.
  */
 data class PasswordDialogState(
     val account: NetworkAccount,
     val password: String = "",
+    val refusal: String? = null,
 )
 
 /**
@@ -203,12 +207,15 @@ class NetworksViewModel @Inject constructor(
             onReserved()
         }
 
-    /** A name under a handle, by its suffix. */
-    fun addName(parent: Handle, name: String, onAdded: () -> Unit) =
-        change("name", R.string.networks_name_failed) {
+    /**
+     * A name under a handle, by its suffix. Made from a dialog: [onDone]
+     * hears null once it is added, or why not, for the dialog to say.
+     */
+    fun addName(parent: Handle, name: String, onDone: (String?) -> Unit) =
+        change("name", R.string.networks_name_failed, failed = onDone) {
             api.reserve(name, parent.domain).unwrapEmpty()
             say(R.string.networks_name_added)
-            onAdded()
+            onDone(null)
         }
 
     /**
@@ -218,7 +225,7 @@ class NetworksViewModel @Inject constructor(
      */
     fun release(handle: Handle) = stepUp.request { token ->
         val pinned = stepUpClient.pin(token)
-        change("release", R.string.networks_release_failed) {
+        change(releaseKey(handle), R.string.networks_release_failed) {
             api.release(handle.name, handle.domain, token, pinned).unwrapEmpty()
             say(R.string.networks_released)
         }
@@ -229,7 +236,7 @@ class NetworksViewModel @Inject constructor(
      * Bluesky account is offered its recovery key the moment it exists.
      */
     fun create(handle: Handle, network: String) =
-        change("${handle.name}/$network", R.string.networks_create_failed, moved = true) {
+        change(networkKey(handle, network), R.string.networks_create_failed, moved = true) {
             val made = api.create(network, handle.name, handle.domain).unwrapRaw()
             say(R.string.networks_account_created)
             if (network == "bluesky" && made.id.isNotEmpty()) openKeys(made, offer = true)
@@ -240,7 +247,7 @@ class NetworksViewModel @Inject constructor(
      * it, and the moving app is given a password minted for it.
      */
     fun arrive(handle: Handle) =
-        change("${handle.name}/bluesky", R.string.networks_create_failed) {
+        change(networkKey(handle, "bluesky"), R.string.networks_create_failed) {
             val made = api.create("bluesky", handle.name, handle.domain, arriving = "true").unwrapRaw()
             say(R.string.networks_arrive_ready)
             if (made.id.isNotEmpty()) openPassword(made)
@@ -269,10 +276,11 @@ class NetworksViewModel @Inject constructor(
     /**
      * Link an existing account: a form provider signs in at once; an OAuth one
      * sends the browser to the remote server's consent, which hands back to
-     * the app.
+     * the app. [onDone] hears null once it is linked or the consent opened,
+     * or why not, for the dialog to say.
      */
-    fun link(type: String, fields: Map<String, String>, oauth: Boolean, onLinked: () -> Unit) =
-        change("link", R.string.networks_link_failed) {
+    fun link(type: String, fields: Map<String, String>, oauth: Boolean, onDone: (String?) -> Unit) =
+        change("link", R.string.networks_link_failed, failed = onDone) {
             val payload = HashMap<String, String>(fields)
             payload["type"] = type
             if (oauth) {
@@ -289,7 +297,7 @@ class NetworksViewModel @Inject constructor(
                 api.link(payload).unwrapRaw()
                 say(R.string.networks_linked)
             }
-            onLinked()
+            onDone(null)
         }
 
     private fun land(code: String) {
@@ -312,12 +320,12 @@ class NetworksViewModel @Inject constructor(
         }
     }
 
-    /** The name an account's profile shows. */
-    fun rename(account: NetworkAccount, label: String, onSaved: () -> Unit) =
-        change("profile", R.string.networks_update_failed) {
+    /** The name an account's profile shows; [onDone] as [addName]'s. */
+    fun rename(account: NetworkAccount, label: String, onDone: (String?) -> Unit) =
+        change("profile", R.string.networks_update_failed, failed = onDone) {
             api.update(account.id, label = label.trim()).unwrapRaw()
             say(R.string.networks_account_updated)
-            onSaved()
+            onDone(null)
         }
 
     /**
@@ -325,14 +333,14 @@ class NetworksViewModel @Inject constructor(
      * [name] on [domain], the domain the user was shown or chose: one of the
      * user's own handles, or a free
      * one the server reserves for it. A refusal, as when the account would now
-     * go onto another domain, says the server's reason and leaves [onMoved]
-     * uncalled.
+     * go onto another domain, hands [onDone] the server's reason for the
+     * dialog, which stays open; null once moved.
      */
-    fun handle(account: NetworkAccount, name: String, domain: String, onMoved: () -> Unit) =
-        change("handle", R.string.networks_move_failed) {
+    fun handle(account: NetworkAccount, name: String, domain: String, onDone: (String?) -> Unit) =
+        change("handle", R.string.networks_move_failed, failed = onDone) {
             api.update(account.id, handle = name, domain = domain.ifEmpty { null }).unwrapRaw()
             say(R.string.networks_moved)
-            onMoved()
+            onDone(null)
         }
 
     /** Whether the account is linked from the profile page. */
@@ -345,28 +353,31 @@ class NetworksViewModel @Inject constructor(
         api.update(account.id, automated = !account.automated).unwrapRaw()
     }
 
-    /** A hosted fediverse account's aliases, the whole list each time. */
-    fun aliases(account: NetworkAccount, aliases: List<String>, onSaved: () -> Unit) =
-        change("aliases", R.string.networks_update_failed) {
+    /** A hosted fediverse account's aliases, the whole list each time; [onDone] as [addName]'s. */
+    fun aliases(account: NetworkAccount, aliases: List<String>, onDone: (String?) -> Unit) =
+        change("aliases", R.string.networks_update_failed, failed = onDone) {
             api.aliases(account.id, Gson().toJson(aliases)).unwrapRaw()
             say(R.string.networks_account_updated)
-            onSaved()
+            onDone(null)
         }
 
-    /** The labellers a hosted Bluesky account reads, the whole list each time. */
-    fun labelers(account: NetworkAccount, labelers: List<String>, onSaved: () -> Unit) =
-        change("labelers", R.string.networks_update_failed) {
+    /** The labellers a hosted Bluesky account reads, the whole list each time; [onDone] as [addName]'s. */
+    fun labelers(account: NetworkAccount, labelers: List<String>, onDone: (String?) -> Unit) =
+        change("labelers", R.string.networks_update_failed, failed = onDone) {
             api.update(account.id, labelers = Gson().toJson(labelers)).unwrapRaw()
             say(R.string.networks_account_updated)
-            onSaved()
+            onDone(null)
         }
 
-    /** Where posts from other apps signed in to the account land: a feed's id, [HOME_NEW] or "". */
-    fun home(account: NetworkAccount, choice: String, onSaved: () -> Unit) =
-        change("home", R.string.networks_home_failed) {
+    /**
+     * Where posts from other apps signed in to the account land: a feed's id,
+     * [HOME_NEW] or ""; [onDone] as [addName]'s.
+     */
+    fun home(account: NetworkAccount, choice: String, onDone: (String?) -> Unit) =
+        change("home", R.string.networks_home_failed, failed = onDone) {
             saveHome(account, choice)
             say(R.string.networks_home_saved)
-            onSaved()
+            onDone(null)
         }
 
     /**
@@ -386,14 +397,15 @@ class NetworksViewModel @Inject constructor(
     /**
      * Move a hosted fediverse account to [address], behind a step-up whose
      * proof the move spends: the followers are moved for good. A refusal
-     * leaves [onMoved] uncalled, so the dialog stays open.
+     * hands [onDone] its reason, so the dialog stays open and says it; null
+     * once moved.
      */
-    fun move(account: NetworkAccount, address: String, onMoved: () -> Unit) = stepUp.request { token ->
+    fun move(account: NetworkAccount, address: String, onDone: (String?) -> Unit) = stepUp.request { token ->
         val pinned = stepUpClient.pin(token)
-        change("move", R.string.networks_move_failed) {
+        change("move", R.string.networks_move_failed, failed = onDone) {
             api.move(account.id, address.trim(), token, pinned).unwrapRaw()
             say(R.string.networks_moved)
-            onMoved()
+            onDone(null)
         }
     }
 
@@ -426,6 +438,15 @@ class NetworksViewModel @Inject constructor(
         _keysDialog.update { open -> if (open != null && open.account.id == account.id) change(open) else open }
     }
 
+    /**
+     * Why a change asked for from [account]'s Keys dialog failed: in that
+     * dialog while it is open on the account, else over the screen, so a
+     * dialog closed meanwhile does not take the reason with it.
+     */
+    private fun refuseKeys(account: NetworkAccount, reason: String) {
+        if (_keysDialog.value?.account?.id == account.id) keysFor(account) { it.copy(refusal = reason) } else _messages.tryEmit(reason)
+    }
+
     /** A hosted account's keys into its open dialog, or why they could not be read. */
     private fun readKeys(account: NetworkAccount) {
         viewModelScope.launch {
@@ -448,7 +469,8 @@ class NetworksViewModel @Inject constructor(
      */
     fun replaceKeys(account: NetworkAccount) = stepUp.request { token ->
         val pinned = stepUpClient.pin(token)
-        change("keys", R.string.networks_keys_failed) {
+        keysFor(account) { it.copy(refusal = null) }
+        change("keys", R.string.networks_keys_failed, failed = { reason -> refuseKeys(account, reason) }) {
             api.replaceKeys(account.id, token, pinned).unwrapEmpty()
             say(R.string.networks_keys_replaced)
             readKeys(account)
@@ -457,11 +479,13 @@ class NetworksViewModel @Inject constructor(
 
     /**
      * A Bluesky recovery key, behind a step-up since it can take the account
-     * away: its private half goes into the open Keys dialog and nowhere else.
+     * away: its private half goes into the open Keys dialog and nowhere else,
+     * as does why it could not be made.
      */
     fun recovery(account: NetworkAccount) = stepUp.request { token ->
         val pinned = stepUpClient.pin(token)
-        change("recovery", R.string.networks_recovery_failed) {
+        keysFor(account) { it.copy(refusal = null) }
+        change("recovery", R.string.networks_recovery_failed, failed = { reason -> refuseKeys(account, reason) }) {
             val made = api.recovery(account.id, token, pinned).unwrapRaw()
             keysFor(account) { it.copy(secret = made.secret, unconfirmed = !made.confirmed, offer = false) }
             readKeys(account)
@@ -494,14 +518,24 @@ class NetworksViewModel @Inject constructor(
      */
     fun password(account: NetworkAccount, device: String, home: String?) = stepUp.request { token ->
         val pinned = stepUpClient.pin(token)
-        change("password", R.string.networks_password_failed) {
+        passwordFor(account) { it.copy(refusal = null) }
+        // In the dialog while it is open on the account, else over the
+        // screen, so a dialog closed meanwhile does not take the reason.
+        val refused: (String) -> Unit = { reason ->
+            if (_passwordDialog.value?.account?.id == account.id) {
+                passwordFor(account) { it.copy(refusal = reason) }
+            } else {
+                _messages.tryEmit(reason)
+            }
+        }
+        change("password", R.string.networks_password_failed, failed = refused) {
             if (home != null) {
                 val homed = try {
                     saveHome(account, home, pinned)
                 } catch (e: CancellationException) {
                     throw e
                 } catch (e: Exception) {
-                    _messages.emit(failureText(e, R.string.networks_home_failed))
+                    refused(failureText(e, R.string.networks_home_failed))
                     return@change
                 }
                 passwordFor(account) { it.copy(account = it.account.copy(home = homed.home)) }
@@ -535,9 +569,18 @@ class NetworksViewModel @Inject constructor(
      * Run a change under [key], queued behind any under way, with [fallback]
      * as what a failure says when the server gave no reason; whatever it
      * changed is refetched. A switch's change names where the switch was
-     * [moved] to, which it shows until the list has been read again.
+     * [moved] to, which it shows until the list has been read again. A
+     * failure is said in the screen's snackbar, or handed to [failed] where
+     * a dialog still open asked for the change, for the dialog to say: the
+     * snackbar would be under it.
      */
-    private fun change(key: String, fallback: Int, moved: Boolean? = null, block: suspend () -> Unit) {
+    private fun change(
+        key: String,
+        fallback: Int,
+        moved: Boolean? = null,
+        failed: ((String) -> Unit)? = null,
+        block: suspend () -> Unit,
+    ) {
         // The same action tapped again while it waits or runs is the one tap.
         if (key in _uiState.value.busy) return
         _uiState.update { state ->
@@ -550,7 +593,8 @@ class NetworksViewModel @Inject constructor(
                 } catch (e: CancellationException) {
                     throw e
                 } catch (e: Exception) {
-                    _messages.emit(failureText(e, fallback))
+                    val reason = failureText(e, fallback)
+                    if (failed != null) failed(reason) else _messages.emit(reason)
                 } finally {
                     _uiState.update { it.copy(busy = it.busy - key) }
                 }

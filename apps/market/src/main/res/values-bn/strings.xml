@@ -744,4 +744,8 @@
     <string name="market_checkout_unpaid">পেমেন্ট সম্পন্ন হয়নি</string>
     <string name="market_checkout_check_failed">পেমেন্ট যাচাই করতে ব্যর্থ</string>
     <string name="market_checkout_payment_processing">পেমেন্ট প্রক্রিয়াধীন</string>
+    <string name="market_region_field_no_results">কোনও ফলাফল পাওয়া যায়নি</string>
+    <string name="market_checkout_shipping_none">এই তালিকাটি এই দেশে পাঠানো হয় না: %1$s</string>
+    <string name="market_listing_detail_closing">নিলাম বন্ধ হচ্ছে…</string>
+    <string name="market_listing_detail_sale_lapsed">আপনি সময়মতো অর্থ প্রদান করেননি, তাই এই বিক্রয়ের মেয়াদ শেষ হয়েছে।</string>
 </resources>

@@ -274,12 +274,26 @@ private fun CheckoutBody(state: CheckoutUiState, viewModel: CheckoutViewModel) {
 
         if (state.delivery == DeliveryMethod.SHIPPING && state.shipping.isNotEmpty()) {
             AddressForm(state = state, onChange = viewModel::onAddressChanged)
-            ShippingZoneDropdown(
-                zones = state.options,
-                selectedId = selectedZone?.id,
-                onSelected = { viewModel.onShippingOptionChanged(it) },
-                isError = state.addressTouched && selectedZone == null,
-            )
+            if (state.shipsNowhere) {
+                // No option covers the buyer's country: say so, rather than
+                // leave an empty picker and Pay disabled with no reason.
+                Text(
+                    text = stringResource(
+                        R.string.market_checkout_shipping_none,
+                        regionName(state.addressCountry, LocalResources.current, LocalConfiguration.current.locales[0]),
+                    ),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.error,
+                )
+            } else {
+                ShippingZoneDropdown(
+                    zones = state.options,
+                    selectedId = selectedZone?.id,
+                    onSelected = { viewModel.onShippingOptionChanged(it) },
+                    prompt = state.addressCountry.isBlank(),
+                    isError = state.addressTouched && selectedZone == null,
+                )
+            }
         }
 
         PricingSummary(
@@ -520,6 +534,7 @@ private fun ShippingZoneDropdown(
     zones: List<ShippingOption>,
     selectedId: String?,
     onSelected: (String) -> Unit,
+    prompt: Boolean,
     isError: Boolean = false,
 ) {
     var expanded by remember { mutableStateOf(false) }
@@ -551,7 +566,12 @@ private fun ShippingZoneDropdown(
                 onValueChange = {},
                 readOnly = true,
                 singleLine = true,
-                placeholder = { Text(stringResource(R.string.market_checkout_shipping_placeholder)) },
+                // The prompt to enter a country, only while none is entered.
+                placeholder = if (prompt) {
+                    { Text(stringResource(R.string.market_checkout_shipping_placeholder)) }
+                } else {
+                    null
+                },
                 isError = isError,
                 trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
                 modifier = Modifier

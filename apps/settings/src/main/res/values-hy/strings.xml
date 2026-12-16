@@ -697,4 +697,12 @@
     <string name="system_status_bluesky_relay">Bluesky ռելե</string>
     <string name="domain_handles">Օգտանուններ</string>
     <string name="domain_handles_open">Բացել բոլորի համար</string>
+    <string name="system_settings_file_large">Ֆայլը շատ մեծ է</string>
+    <string name="account_data_new">Նոր արտահանում</string>
+    <string name="sessions_tokens">Թոքեններ</string>
+    <string name="sessions_revoke_token_title">Հետ վերցնե՞լ այս թոքենը։</string>
+    <string name="sessions_revoke_token_message">Այն օգտագործող ոչինչ այլևս չի կարողանա գործել ձեր անունից։</string>
+    <string name="domain_tls_off_title">Անջատե՞լ ավտոմատ վկայագրերը</string>
+    <string name="domain_tls_off_message">\"%1$s\"-ի համար վկայագիր տեղադրված չէ, ուստի այն կդադարի սպասարկվել HTTPS-ով, մինչև չտեղադրեք մեկը:</string>
+    <string name="domain_tls_off">Անջատել</string>
 </resources>

@@ -23,6 +23,8 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import java.util.concurrent.ConcurrentLinkedQueue
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 
 /**
  * An object's activity is read a page at a time, as the web reads it, rather
@@ -50,6 +52,15 @@ class ActivityPagesTest {
 
     @Volatile private var refused = false
 
+    /** The offset whose read the server holds until [gate] opens. */
+    @Volatile private var held = ""
+
+    /** Counted down as the held read reaches the server. */
+    private val reached = CountDownLatch(1)
+
+    /** Holds the held read's answer. */
+    private val gate = CountDownLatch(1)
+
     @Before
     fun begin() {
         server = CrmServer(context)
@@ -60,6 +71,10 @@ class ActivityPagesTest {
             val limit = url.queryParameter("limit").orEmpty()
             offsets += offset
             limits += limit
+            if (offset == held) {
+                reached.countDown()
+                gate.await(5, TimeUnit.SECONDS)
+            }
             if (refused) {
                 MockResponse().setResponseCode(500).setBody("""{"error": "Activity unavailable"}""")
             } else {
@@ -75,6 +90,7 @@ class ActivityPagesTest {
 
     @After
     fun end() {
+        gate.countDown()
         socket.disconnectAll()
         server.stop()
     }
@@ -115,6 +131,30 @@ class ActivityPagesTest {
         assertEquals((150 downTo 0).map { index -> "e$index" }, ids)
         assertEquals(ids.size, ids.toSet().size)
         assertEquals(2, activity.pages)
+    }
+
+    // A page read for an earlier opening of the same object was kept
+    // with that opening's page count, and the next read skipped a page.
+    @Test
+    fun `a page read before the object was closed and opened again is not kept`() {
+        log = (349 downTo 0).map { index -> "e$index" }
+        open()
+        model.loadOlderActivity()
+        until("the second page") { activity.pages == 2 }
+        held = "200"
+        model.loadOlderActivity()
+        until("the held read") { reached.count == 0L }
+        model.close()
+        offsets.clear()
+        open()
+        gate.countDown()
+        settle(300)
+        assertEquals("THE POINT: the new opening holds its own first page", 1, activity.pages)
+        assertEquals((349 downTo 250).map { index -> "e$index" }, activity.entries.map { entry -> entry.id })
+        model.loadOlderActivity()
+        until("the second page") { activity.pages == 2 }
+        assertEquals("the next read follows on, skipping nothing", listOf("0", "100"), offsets.toList())
+        assertEquals((349 downTo 150).map { index -> "e$index" }, activity.entries.map { entry -> entry.id })
     }
 
     @Test

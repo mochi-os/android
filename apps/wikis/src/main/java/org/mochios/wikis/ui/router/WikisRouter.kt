@@ -27,13 +27,18 @@ fun wikiPageFeature(wikiId: String): String = "${WIKIS_FEATURE}_page_$wikiId"
 /**
  * Start destination: resolves the page last viewed in the wiki last picked,
  * as the web reopens it, or null when the wiki list was picked or none was;
- * the spinner masks the one-frame handoff.
+ * the spinner masks the one-frame handoff. [onResolve] answers whether it
+ * opened it: a link opened over the router as the app started is what opens
+ * instead, and the wiki kept was then not reopened.
  */
 @Composable
-fun WikisRouter(onResolve: (page: String?) -> Unit) {
+fun WikisRouter(onResolve: (page: String?) -> Boolean) {
     val context = LocalContext.current
     LaunchedEffect(Unit) {
-        onResolve(lastWikiPage(context))
+        val page = lastWikiPage(context)
+        if (!onResolve(page)) {
+            LastViewedStore.get(context, WIKIS_FEATURE)?.let { wiki -> LastViewedStore.reopened(WIKIS_FEATURE, wiki) }
+        }
     }
     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         CircularProgressIndicator()
@@ -43,9 +48,11 @@ fun WikisRouter(onResolve: (page: String?) -> Unit) {
 /**
  * The route of the page last viewed: the wiki's own last page, or its home
  * page through the resolver when none was kept. Null when no wiki is kept.
+ * The wiki is restored, so its screen knows the launch reopened it and gives
+ * way to the wiki list should it be gone.
  */
 internal fun lastWikiPage(context: Context): String? {
-    val wiki = LastViewedStore.get(context, WIKIS_FEATURE) ?: return null
+    val wiki = LastViewedStore.restore(context, WIKIS_FEATURE, none = "").ifEmpty { return null }
     val page = LastViewedStore.get(context, wikiPageFeature(wiki))
     return if (page == null) WikisApp.wikiHome(wiki) else WikisApp.pageView(wiki, page)
 }

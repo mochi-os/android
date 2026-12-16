@@ -10,12 +10,17 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.remember
+import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isPopup
+import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextReplacement
 import androidx.lifecycle.SavedStateHandle
 import kotlinx.coroutines.CoroutineScope
@@ -303,6 +308,63 @@ class ContactsFlowTest {
         model.save()
         until { model.uiState.value.conflict != null }
         until { model.uiState.value.form.name == "Ada" }
+    }
+
+    /**
+     * A save refused as changed elsewhere whose reload then failed cleared the
+     * line edits are measured from, so every later edit read as nothing to
+     * save and Back left without a word, the form looking live.
+     */
+    @Test
+    fun `an edit refused as changed elsewhere, the card then unreadable, is not left without a word`() {
+        AppContext.set(context)
+        val model = editor()
+        stale = true
+        unreadable = 500
+        model.updateForm(model.uiState.value.form.copy(name = "Ada Lovelace"))
+        model.save()
+        until { model.uiState.value.conflict != null && model.uiState.value.error != null && !model.uiState.value.isLoading }
+        rule.setContent { ContactEditScreen(onBack = {}, onDeleted = {}, viewModel = model) }
+        rule.waitForIdle()
+        // The read's failure with Retry, in place of a form that could not be saved.
+        rule.onNodeWithText("Retry").assertExists()
+        model.updateForm(model.uiState.value.form.copy(name = "Ada King"))
+        model.leave()
+        until { model.uiState.value.unsaved != null }
+        assertFalse("THE POINT: not left without a word", model.uiState.value.left)
+        assertEquals("The contact could not be read", model.uiState.value.unsaved?.userMessage())
+        assertEquals("nothing sent with no card to send against", 1, sent("update").size)
+        // Read again, the card the server holds replaces the form.
+        model.stay()
+        unreadable = null
+        model.load()
+        until { model.uiState.value.stale == null && !model.uiState.value.isLoading }
+        assertEquals("Ada", model.uiState.value.form.name)
+    }
+
+    /** A field added from the Add menu was held by the screen, and went when it was rebuilt. */
+    @Test
+    @Config(qualifiers = "w400dp-h1600dp")
+    fun `a field added and not yet filled outlives the screen being rebuilt`() {
+        AppContext.set(context)
+        val model = editor()
+        val restoring = StateRestorationTester(rule)
+        restoring.setContent { ContactEditScreen(onBack = {}, onDeleted = {}, viewModel = model) }
+        rule.onNodeWithText("Note").assertDoesNotExist()
+        rule.onNodeWithText("Add").performScrollTo().performClick()
+        rule.onNode(hasText("Note") and hasAnyAncestor(isPopup())).performScrollTo().performClick()
+        rule.waitForIdle()
+        assertEquals(setOf(Single.NOTE), model.uiState.value.shown)
+        rule.onNodeWithText("Note").assertExists()
+        restoring.emulateSavedInstanceStateRestore()
+        rule.waitForIdle()
+        rule.onNodeWithText("Note").assertExists()
+        assertEquals(setOf(Single.NOTE), model.uiState.value.shown)
+        // Removed, it goes, and stays gone.
+        rule.onNodeWithContentDescription("Remove").performScrollTo().performClick()
+        rule.waitForIdle()
+        rule.onNodeWithText("Note").assertDoesNotExist()
+        assertEquals(emptySet<Single>(), model.uiState.value.shown)
     }
 
     @Test

@@ -382,6 +382,8 @@ class NetworksPeopleTest {
                     books = emptyList(),
                     onChange = {},
                     lookups = mapOf("@ada@example.social" to HandleLookup(name = "Ada Lovelace", address = "@ada@example.social")),
+                    revealed = emptySet(),
+                    onRevealed = {},
                 )
             }
         }

@@ -36,6 +36,7 @@ import org.mochios.android.auth.SessionManager
 import org.mochios.android.auth.OAuthReturnKind
 import org.mochios.android.auth.oauthReturnKind
 import org.mochios.android.auth.shouldAcceptOAuthReturn
+import org.mochios.android.util.Failures
 import org.mochios.android.util.entityDeepLink
 import org.mochios.android.util.followLink
 import org.mochios.android.util.forwardedIntent
@@ -77,6 +78,7 @@ import org.mochios.forums.navigation.forumsNavGraph
 import org.mochios.people.navigation.PeopleApp
 import org.mochios.people.navigation.peopleNavGraph
 import org.mochios.wikis.navigation.WikisApp
+import org.mochios.wikis.navigation.leaveEditors
 import org.mochios.wikis.navigation.openWikis
 import org.mochios.wikis.navigation.wikisNavGraph
 import org.mochios.chess.navigation.ChessApp
@@ -692,7 +694,7 @@ open class MainActivity : ComponentActivity() {
                 } catch (e: CancellationException) {
                     throw e
                 } catch (e: Exception) {
-                    Log.w(TAG, "markRead($id) failed: ${e.message}")
+                    Failures.log(TAG, "markRead", e)
                 }
             }
         }
@@ -783,7 +785,15 @@ open class MainActivity : ComponentActivity() {
         if (!openInApp(this, link, app)) navigateToLink(navController, link)
     }
 
-    private fun route(navController: NavController, link: String) {
+    private fun route(navController: NavController, link: String, asked: Boolean = false) {
+        // A wiki page editor on the stack asks before a link drops its unsaved
+        // edits, as its Back does: wikis' own links pop it with everything
+        // above the list, and another app's pop it when it was opened over
+        // that app's screens.
+        if (!asked) {
+            navController.leaveEditors { route(navController, link, asked = true) }
+            return
+        }
         // Split off an optional query string before path tokenisation so links
         // like "chat/new?friend=<id>" survive intact for the matcher below.
         val pathAndQuery = link.trimStart('/').split('?', limit = 2)
@@ -842,7 +852,7 @@ open class MainActivity : ComponentActivity() {
                     val route = ChatApp.share(
                         parseQueryParam(query, "text").orEmpty(),
                         parseQueryParam(query, "url").orEmpty(),
-                        parseQueryParam(query, "images").orEmpty(),
+                        parseQueryParam(query, "share").orEmpty(),
                     )
                     if (!navController.isAt(route)) navController.navigate(route) { launchSingleTop = true }
                     return

@@ -466,6 +466,7 @@
     <string name="staff_audit_action_order_refund_failed">Kutt\'ayañax janiw walikiti</string>
     <string name="staff_audit_action_payment_refunded">Pago kutt\'ayata</string>
     <string name="staff_audit_action_payment_refund_failed">Pago kutt\'ayañax janiw walikiti</string>
+    <string name="staff_audit_action_payment_refund_partial">Pago mä chiqanakapa kutt\'ayata</string>
     <string name="staff_audit_reason_payment_unavailable">Pagox janiw utjkiti</string>
     <string name="staff_audit_reason_duplicate">Stripe cuentax yaqha cuentampiw chikachata</string>
     <string name="staff_audit_via_staff">Irnaqirinakaw kutt\'ayapxi</string>
@@ -490,4 +491,14 @@
     <plurals name="staff_payments_toast_unrefunded">
         <item quantity="other">%1$s kutt\'ayatawa; %2$s payllawinakax janiw kutt\'ayasiñjamäkiti</item>
     </plurals>
+    <string name="staff_listing_created">Lurata</string>
+    <string name="staff_listing_pricing">Chanichawi</string>
+    <string name="staff_listing_pricing_auction">Subasta</string>
+    <string name="staff_listing_pricing_fixed">Wakicht\'at chani</string>
+    <string name="staff_listing_pricing_pwyw">Munat pagam</string>
+    <string name="staff_listing_pricing_subscription">Suscripción</string>
+    <string name="staff_listing_type">Kasta</string>
+    <string name="staff_listing_factor_ai_unavailable">AI puntajex janiw utjkiti</string>
+    <string name="staff_listing_factor_no_factors">Jisk\'a puntaje, janiw yanapir tuqinakax utjkiti</string>
+    <string name="staff_listing_factor_parse_error">AI jaysäwix janiw liyiñjamakiti</string>
 </resources>

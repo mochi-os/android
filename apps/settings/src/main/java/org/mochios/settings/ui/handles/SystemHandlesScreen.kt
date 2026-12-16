@@ -183,41 +183,52 @@ fun SystemHandlesScreen(
             domains = state.domains,
             busy = "give" in state.busy,
             onDismiss = { giving = false },
-            onGive = { username, name, domain ->
-                viewModel.give(username, name, domain) { giving = false }
+            onGive = { username, name, domain, onRefused ->
+                viewModel.give(username, name, domain) { refusal ->
+                    if (refusal == null) giving = false else onRefused(refusal)
+                }
             },
         )
     }
 }
 
-/** Giving a handle to another user, named by the address they sign in with. */
+/**
+ * Giving a handle to another user, named by the address they sign in with.
+ * Open until the server has given it: a user it does not know is said on the
+ * user's field, any other refusal under the form.
+ */
 @Composable
 internal fun GiveDialog(
     domains: List<String>,
     busy: Boolean,
     onDismiss: () -> Unit,
-    onGive: (username: String, name: String, domain: String) -> Unit,
+    onGive: (username: String, name: String, domain: String, onRefused: (GiveRefusal) -> Unit) -> Unit,
 ) {
     var username by remember { mutableStateOf("") }
     var name by remember { mutableStateOf("") }
     var domain by remember(domains) { mutableStateOf(domains.firstOrNull().orEmpty()) }
     var picking by remember { mutableStateOf(false) }
+    var refusal by remember { mutableStateOf<GiveRefusal?>(null) }
+    val unknown = refusal?.takeIf { it.user }?.message
     MochiAlertDialog(
         onDismissRequest = onDismiss,
         title = stringResource(R.string.handles_give),
+        error = refusal?.takeIf { !it.user }?.message,
         content = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 MochiTextField(
                     value = username,
-                    onValueChange = { username = it },
+                    onValueChange = { username = it; refusal = null },
                     label = { Text(stringResource(R.string.system_users_email_label)) },
+                    isError = unknown != null,
+                    supportingText = unknown?.let { { Text(it) } },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email, autoCorrectEnabled = false),
                     modifier = Modifier.fillMaxWidth(),
                 )
                 MochiTextField(
                     value = name,
-                    onValueChange = { name = it.trim().lowercase() },
+                    onValueChange = { name = it.trim().lowercase(); refusal = null },
                     label = { Text(stringResource(R.string.networks_handle)) },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(
@@ -240,6 +251,7 @@ internal fun GiveDialog(
                                 onClick = {
                                     picking = false
                                     domain = option
+                                    refusal = null
                                 },
                                 selected = option == domain,
                             )
@@ -249,7 +261,10 @@ internal fun GiveDialog(
             }
         },
         confirmText = stringResource(R.string.handles_give_confirm),
-        onConfirm = { onGive(username.trim(), name, domain) },
+        onConfirm = {
+            refusal = null
+            onGive(username.trim(), name, domain) { refusal = it }
+        },
         confirmEnabled = username.isNotBlank() && name.isNotEmpty() && domain.isNotEmpty() && !busy,
         confirmLoading = busy,
         dismissText = stringResource(MochiR.string.common_cancel),

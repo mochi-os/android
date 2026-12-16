@@ -367,4 +367,7 @@
     <plurals name="feeds_import_sources_more">
         <item quantity="other">បានបន្ថែមប្រភព %s ហើយ; ដែលនៅសល់នឹងមកបន្ទាប់</item>
     </plurals>
+    <string name="feeds_post_publishing">កំពុងផ្ញើទៅគណនីផ្សេងទៀតរបស់អ្នក</string>
+    <string name="feeds_post_publish_failed">ច្បាប់ចម្លងខ្លះនៃការបង្ហោះរបស់អ្នកមិនត្រូវបានផ្ញើទេ</string>
+    <string name="feeds_comment_not_sent">មិនបានផ្ញើ</string>
 </resources>

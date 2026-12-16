@@ -326,4 +326,5 @@
     </plurals>
     <string name="wikis_settings_source_deleted">წყარო ვიკი წაიშალა.</string>
     <string name="wikis_editor_changed">ეს გვერდი სხვაგან შეიცვალა.</string>
+    <string name="wikis_history_viewing_deleted">%1$s-ის ისტორიის ნახვა, გვერდი წაშლილია</string>
 </resources>

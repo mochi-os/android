@@ -430,4 +430,11 @@
     <string name="auth_oauth_email_exists_unnamed">Àkàǹtì pẹ̀lú ímẹ́ìlì yẹn ti wà tẹ́lẹ̀. Wọlé ní àkọ́kọ́, lẹ́yìn náà so àkàǹtì tí o lò pọ̀ láti ètò auth rẹ.</string>
     <string name="auth_oauth_email_unverified_unnamed">Ímẹ́ìlì àkàǹtì yẹn kò tíì jẹ́ ìfìdímúlẹ̀</string>
     <string name="auth_oauth_already_linked_unnamed">Àkàǹtì yẹn ti so pọ̀ pẹ̀lú olùṣàmúlò míràn tẹ́lẹ̀</string>
+    <string name="auth_unsent">A kò fi kóòdù kankan ránṣẹ́.</string>
+    <string name="auth_unsent_limit">A kò fi kóòdù kankan ránṣẹ́: a ti béèrè fún kóòdù tó pọ̀ jù. Gbìyànjú lẹ́ẹ̀kan sí i nígbà tó bá yá.</string>
+    <string name="auth_unsent_delivery">A kò fi kóòdù kankan ránṣẹ́: a kò lè fi ímeèlì náà ránṣẹ́. Gbìyànjú lẹ́ẹ̀kan sí i nígbà tó bá yá.</string>
+    <string name="auth_unsent_disabled">A kò fi kóòdù kankan ránṣẹ́: olupin yìí kì í fi kóòdù ìwọlé ránṣẹ́ nípasẹ̀ ímeèlì.</string>
+    <string name="auth_unsent_signup">A kò fi kóòdù kankan ránṣẹ́: olupin yìí kò gba àkáǹtì tuntun.</string>
+    <string name="auth_unsent_address">A kò fi kóòdù kankan ránṣẹ́: àdírẹ́sì ímeèlì náà kò bófin mu.</string>
+    <string name="file_too_large">Fáìlì tóbi jù</string>
 </resources>

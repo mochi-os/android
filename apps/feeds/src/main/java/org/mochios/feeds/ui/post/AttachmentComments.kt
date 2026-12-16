@@ -59,6 +59,7 @@ internal fun AttachmentComments(
 ) {
     val editingCommentId by viewModel.editingCommentId.collectAsState()
     val editCommentText by viewModel.editCommentText.collectAsState()
+    val retrying by viewModel.retrying.collectAsState()
     val currentUserId by viewModel.currentUserId.collectAsState()
     val permissions by viewModel.permissions.collectAsState()
     val commentText = viewModel.commentText.collectAsState()
@@ -128,6 +129,8 @@ internal fun AttachmentComments(
                     collapsed = comment.id in collapsed,
                     onToggleCollapse = if (row.replies > 0) ({ collapsed.toggle(comment.id) }) else null,
                     onCollapseParent = row.parent?.let { parent -> { collapsed.collapse(parent) } },
+                    onRetry = { viewModel.retryComment(comment) },
+                    retrying = comment.id in retrying,
                 )
             }
             if (others > 0) {

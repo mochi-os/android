@@ -380,4 +380,7 @@
     <plurals name="feeds_import_sources_more">
         <item quantity="other">Jichhakamax %s jalsunaka yapxatata; mayninakax arkani</item>
     </plurals>
+    <string name="feeds_post_publishing">Yaqha cuentanakamaru apayaskiwa</string>
+    <string name="feeds_post_publish_failed">Janiw qillqatamat taqpach copianakax apayatäkiti</string>
+    <string name="feeds_comment_not_sent">Janiw apayatäkiti</string>
 </resources>

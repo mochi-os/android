@@ -271,6 +271,84 @@ class AttachmentCacheTest {
         }
     }
 
+    /** Opens [attachment] from a server answering with [headers], where no app can view it, for the copy offered instead. */
+    private fun unopened(attachment: Attachment, vararg headers: Pair<String, String>): AttachmentOpener.UnopenedFile {
+        FakeKeystore.install()
+        val server = MockWebServer()
+        server.start()
+        try {
+            dir.deleteRecursively()
+            val origin = server.url("/").toString()
+            val session = SessionManager(context)
+            runBlocking {
+                session.clearAll()
+                session.setServerUrl(origin)
+                session.saveSession("s1", "alice", origin)
+            }
+            server.dispatcher = object : Dispatcher() {
+                override fun dispatch(request: RecordedRequest): MockResponse =
+                    headers.fold(MockResponse().setBody("minutes")) { response, (name, value) -> response.setHeader(name, value) }
+            }
+            shadowOf(context).checkActivities(true)
+            val outcome = runBlocking { AttachmentOpener.open(context, dir, OkHttpClient(), session, OwnedAddress.of("/wikis/1abc/-/attachments/9")!!, attachment) }
+            assertEquals(AttachmentOpener.OpenResult.NO_APP, outcome.result)
+            return outcome.unopened!!
+        } finally {
+            server.shutdown()
+        }
+    }
+
+    // A page's link names its file by the link's words, with no type: the
+    // response says what it is.
+    @Test
+    fun `a file known only by a link's words is typed as the server answers it, and named with its extension`() {
+        val copy = unopened(Attachment(id = "9", name = "the minutes"), "Content-Type" to "application/pdf", "Content-Disposition" to "inline")
+        assertEquals("THE POINT: opened as what it is", "application/pdf", copy.mime)
+        assertEquals("THE POINT: kept with an extension", "the minutes.pdf", copy.name)
+        assertTrue(copy.file.name.endsWith(".pdf"))
+        assertEquals("minutes", copy.file.readText())
+    }
+
+    @Test
+    fun `a file known only by a link's words takes the name the server gives it`() {
+        val copy = unopened(
+            Attachment(id = "9", name = "download"),
+            "Content-Type" to "application/pdf",
+            "Content-Disposition" to "attachment; filename=\"plan.pdf\"; filename*=UTF-8''r%C3%A9sum%C3%A9.pdf",
+        )
+        assertEquals("résumé.pdf", copy.name)
+        assertEquals("application/pdf", copy.mime)
+    }
+
+    @Test
+    fun `a type a viewer may not be handed lends no extension`() {
+        val copy = unopened(Attachment(id = "9", name = "setup"), "Content-Type" to "application/vnd.android.package-archive")
+        assertEquals(OPAQUE_MIME, copy.mime)
+        assertEquals("setup", copy.name)
+    }
+
+    @Test
+    fun `an attachment with a type of its own keeps its name and type`() {
+        val copy = unopened(
+            Attachment(id = "9", name = "report", type = "text/plain"),
+            "Content-Type" to "application/pdf",
+            "Content-Disposition" to "attachment; filename=\"other.pdf\"",
+        )
+        assertEquals("report", copy.name)
+        assertEquals("text/plain", copy.mime)
+    }
+
+    @Test
+    fun `a disposition's file name is read quoted, bare or encoded`() {
+        assertEquals("a b.pdf", AttachmentOpener.dispositionName("attachment; filename=\"a b.pdf\""))
+        assertEquals("plain.txt", AttachmentOpener.dispositionName("attachment; filename=plain.txt"))
+        assertEquals("say \"hi\".txt", AttachmentOpener.dispositionName("attachment; filename=\"say \\\"hi\\\".txt\""))
+        assertEquals("semi;colon.txt", AttachmentOpener.dispositionName("attachment; filename=\"semi;colon.txt\""))
+        assertEquals("€ rates.pdf", AttachmentOpener.dispositionName("attachment; filename*=UTF-8''%E2%82%AC%20rates.pdf; filename=\"rates.pdf\""))
+        assertEquals("1+1.txt", AttachmentOpener.dispositionName("attachment; filename*=UTF-8'en'1+1.txt"))
+        assertEquals("", AttachmentOpener.dispositionName("attachment"))
+    }
+
     // The asset client sends the credential only for the account the mark names.
     @Test
     fun `an own attachment is asked for as the account signed in`() {

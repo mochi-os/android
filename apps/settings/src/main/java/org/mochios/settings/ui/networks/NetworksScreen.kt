@@ -86,6 +86,13 @@ import org.mochios.settings.api.NetworksData
 import org.mochios.settings.ui.login.StepUpHost
 import org.mochios.android.R as MochiR
 
+/**
+ * What a dialog's change hears back: null, done, closes the dialog with
+ * [close]; a reason goes to [refused], for the dialog still open to say.
+ */
+private fun closing(close: () -> Unit, refused: (String) -> Unit): (String?) -> Unit =
+    { reason -> if (reason == null) close() else refused(reason) }
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun NetworksScreen(
@@ -215,7 +222,7 @@ fun NetworksScreen(
         LinkDialog(
             providers = data.providers,
             busy = "link" in state.busy,
-            onLink = { type, fields, oauth -> viewModel.link(type, fields, oauth) { linking = null } },
+            onLink = { type, fields, oauth, refused -> viewModel.link(type, fields, oauth, closing({ linking = null }, refused)) },
             onDismiss = { linking = null },
             initial = chosen,
         )
@@ -225,7 +232,7 @@ fun NetworksScreen(
             parent = parent,
             busy = "name" in state.busy,
             check = viewModel::available,
-            onAdd = { name -> viewModel.addName(parent, name) { adding = null } },
+            onAdd = { name, refused -> viewModel.addName(parent, name, closing({ adding = null }, refused)) },
             onDismiss = { adding = null },
         )
     }
@@ -233,7 +240,7 @@ fun NetworksScreen(
         ProfileDialog(
             account = account,
             busy = "profile" in state.busy,
-            onSave = { label -> viewModel.rename(account, label) { renaming = null } },
+            onSave = { label, refused -> viewModel.rename(account, label, closing({ renaming = null }, refused)) },
             onDismiss = { renaming = null },
         )
     }
@@ -264,7 +271,7 @@ fun NetworksScreen(
             account = account,
             feeds = data?.feeds.orEmpty(),
             busy = "home" in state.busy,
-            onSave = { choice -> viewModel.home(account, choice) { homeFor = null } },
+            onSave = { choice, refused -> viewModel.home(account, choice, closing({ homeFor = null }, refused)) },
             onDismiss = { homeFor = null },
         )
     }
@@ -272,7 +279,7 @@ fun NetworksScreen(
         MoveDialog(
             account = account,
             busy = "move" in state.busy,
-            onMove = { address -> viewModel.move(account, address) { movingFor = null } },
+            onMove = { address, refused -> viewModel.move(account, address, closing({ movingFor = null }, refused)) },
             onDismiss = { movingFor = null },
         )
     }
@@ -296,7 +303,7 @@ fun NetworksScreen(
             offered = { domain -> offeredHandles(account, data?.accounts.orEmpty(), data?.handles?.handles.orEmpty(), domain) },
             busy = "handle" in state.busy,
             check = viewModel::available,
-            onMove = { name, domain -> viewModel.handle(account, name, domain) { handleFor = null } },
+            onMove = { name, domain, refused -> viewModel.handle(account, name, domain, closing({ handleFor = null }, refused)) },
             onDismiss = { handleFor = null },
         )
     }
@@ -525,10 +532,12 @@ internal fun HandleCard(
                                 leadingIcon = { Icon(Icons.Outlined.Download, contentDescription = null) },
                             )
                         }
+                        // Not offered again while this handle's release waits or runs.
                         MochiDropdownMenuItem(
                             text = { Text(stringResource(R.string.networks_release)) },
                             onClick = { menu = false; onRelease(handle) },
                             leadingIcon = { Icon(Icons.Outlined.Delete, contentDescription = null) },
+                            enabled = releaseKey(handle) !in busy,
                         )
                     }
                 }
@@ -555,7 +564,7 @@ internal fun HandleCard(
                         }
                         // A switch moves when tapped and keeps its look while its
                         // change goes; a tap meanwhile is not taken.
-                        val key = "${row.name}/$type"
+                        val key = networkKey(row, type)
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Switch(
                                 checked = moving[key] ?: account?.let { moving[it.id] } ?: (account != null),

@@ -737,4 +737,8 @@
     <string name="market_checkout_unpaid">Peman pa konplete</string>
     <string name="market_checkout_check_failed">Echwe pou verifye peman an</string>
     <string name="market_checkout_payment_processing">Peman an ap trete</string>
+    <string name="market_region_field_no_results">Pa jwenn okenn rezilta</string>
+    <string name="market_checkout_shipping_none">Lis sa a pa voye nan peyi sa a: %1$s</string>
+    <string name="market_listing_detail_closing">Vann piblik la ap fèmen…</string>
+    <string name="market_listing_detail_sale_lapsed">Ou pa t peye alè, kidonk vant sa a ekspire.</string>
 </resources>

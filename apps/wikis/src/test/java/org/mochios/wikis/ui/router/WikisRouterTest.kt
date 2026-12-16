@@ -9,9 +9,12 @@ import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
+import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.lifecycle.SavedStateHandle
 import androidx.navigation.NavController
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
@@ -19,6 +22,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Before
@@ -31,7 +35,14 @@ import org.mochios.wikis.model.WikiInfo
 import org.mochios.wikis.navigation.WikisApp
 import org.mochios.wikis.navigation.openWikis
 import org.mochios.wikis.navigation.reopen
+import org.mochios.wikis.ui.TestWiki
 import org.mochios.wikis.ui.components.WikiDrawer
+import org.mochios.wikis.ui.components.WikiDrawerViewModel
+import org.mochios.wikis.ui.page.PageViewModel
+import org.mochios.wikis.ui.page.PageViewScreen
+import org.mochios.wikis.ui.page.WikiHomeScreen
+import org.mochios.wikis.ui.page.WikiHomeViewModel
+import org.mochios.wikis.ui.refused
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
@@ -84,9 +95,39 @@ class WikisRouterTest {
                     RememberWikiPage(entry.arguments?.getString("wikiId").orEmpty(), entry.arguments?.getString("page").orEmpty())
                     Text("page")
                 }
+                composable(
+                    route = WikisApp.PAGE_EDIT,
+                    arguments = listOf(
+                        navArgument("wikiId") { type = NavType.StringType },
+                        navArgument("page") { type = NavType.StringType },
+                    ),
+                ) {
+                    Text("editor")
+                }
             }
         }
         rule.waitForIdle()
+    }
+
+    /**
+     * A link while a page is being edited goes to the list as any link does,
+     * once the editor's unsaved edits are dealt with (PageEditorLeaveTest); a
+     * bare link to the list used to leave the editor showing and do nothing.
+     */
+    @Test
+    fun `a link while a page is being edited leaves the editor with the rest above the list`() {
+        start()
+        rule.runOnIdle {
+            navigation.navigate(WikisApp.pageView("w1", "notes"))
+            navigation.navigate(WikisApp.pageEdit("w1", "notes"))
+        }
+        rule.waitForIdle()
+        rule.runOnIdle { navigation.openWikis() }
+        rule.waitForIdle()
+        assertEquals("THE POINT: the list, not the editor", listOf(WikisApp.HOME), stack())
+        rule.runOnIdle { navigation.navigate(WikisApp.pageView("w2", "plans")) }
+        rule.waitForIdle()
+        assertEquals(listOf(WikisApp.HOME, "w2/plans"), stack())
     }
 
     /** The back stack's screens, as "route" or "wiki/page". */
@@ -222,6 +263,115 @@ class WikisRouterTest {
         LastViewedStore.set(context, WIKIS_FEATURE, "1EntityId")
         forgetWiki(context, "fp", wiki)
         assertNull(LastViewedStore.get(context, WIKIS_FEATURE))
+    }
+
+    /**
+     * The app started at its router, with the wiki screens themselves over a
+     * server on which no wiki answers, with [kept] (feature to id) in the
+     * store; a [link] as the app starts. The store is filled once the server
+     * is set: binding the session to a server other than an earlier test's
+     * forgets the account's store.
+     */
+    private fun startGone(kept: Map<String, String>, link: (NavController.() -> Unit)? = null) {
+        val wiki = TestWiki { _, _ -> refused(404, "Wiki not found") }.start()
+        gone = wiki
+        kept.forEach { (feature, id) -> LastViewedStore.set(context, feature, id) }
+        assertEquals(kept[WIKIS_FEATURE], LastViewedStore.get(context, WIKIS_FEATURE))
+        rule.setContent {
+            val controller = rememberNavController()
+            navigation = controller
+            LaunchedEffect(Unit) { link?.invoke(controller) }
+            NavHost(controller, startDestination = WikisApp.ROUTER) {
+                composable(WikisApp.ROUTER) { entry ->
+                    WikisRouter(onResolve = { page -> controller.reopen(entry, page) })
+                }
+                composable(WikisApp.HOME) {
+                    Text("list")
+                }
+                composable(
+                    route = WikisApp.WIKI_HOME,
+                    arguments = listOf(navArgument("wikiId") { type = NavType.StringType }),
+                ) { entry ->
+                    val model = remember { WikiHomeViewModel(SavedStateHandle(mapOf("wikiId" to entry.arguments?.getString("wikiId"))), wiki.repository) }
+                    WikiHomeScreen(controller, viewModel = model)
+                }
+                composable(
+                    route = WikisApp.PAGE_VIEW,
+                    arguments = listOf(
+                        navArgument("wikiId") { type = NavType.StringType },
+                        navArgument("page") { type = NavType.StringType },
+                    ),
+                ) { entry ->
+                    val model = remember {
+                        PageViewModel(
+                            SavedStateHandle(mapOf("wikiId" to entry.arguments?.getString("wikiId"), "page" to entry.arguments?.getString("page"))),
+                            wiki.repository, wiki.session, wiki.socket,
+                        )
+                    }
+                    PageViewScreen(controller, viewModel = model, drawerViewModel = remember { WikiDrawerViewModel(wiki.repository) })
+                }
+            }
+        }
+    }
+
+    /** The server [startGone] started, stopped after each test. */
+    private var gone: TestWiki? = null
+
+    @After
+    fun end() {
+        gone?.stop()
+    }
+
+    /** Waits until the back stack is [expected]; reading the nodes lets the main thread run the answers. */
+    private fun settledOn(expected: List<String>) {
+        rule.waitUntil(5_000) {
+            rule.onAllNodes(isRoot()).fetchSemanticsNodes()
+            stack() == expected
+        }
+    }
+
+    @Test
+    fun `a page reopened in a wiki that is gone gives way to the wiki list, which Wikis then opens on`() {
+        startGone(mapOf(WIKIS_FEATURE to "w1", wikiPageFeature("w1") to "notes"))
+        settledOn(listOf(WikisApp.HOME))
+        assertNull("THE POINT: forgotten", LastViewedStore.get(context, WIKIS_FEATURE))
+        assertNull("and its page", LastViewedStore.get(context, wikiPageFeature("w1")))
+    }
+
+    @Test
+    fun `a wiki reopened at its home that is gone gives way to the wiki list, which Wikis then opens on`() {
+        startGone(mapOf(WIKIS_FEATURE to "w1"))
+        settledOn(listOf(WikisApp.HOME))
+        assertNull("THE POINT: forgotten", LastViewedStore.get(context, WIKIS_FEATURE))
+    }
+
+    @Test
+    fun `a gone wiki opened from a link says so, and is forgotten`() {
+        startGone(mapOf(WIKIS_FEATURE to "w2")) {
+            openWikis()
+            navigate(WikisApp.pageView("w2", "plans"))
+        }
+        rule.waitUntil(5_000) {
+            rule.onAllNodes(isRoot()).fetchSemanticsNodes()
+            LastViewedStore.get(context, WIKIS_FEATURE) == null
+        }
+        rule.waitForIdle()
+        assertEquals("a link is what the user asked for", listOf(WikisApp.HOME, "w2/plans"), stack())
+    }
+
+    @Test
+    fun `a gone wiki's home opened from a link says so, and is forgotten with its page`() {
+        startGone(mapOf(WIKIS_FEATURE to "w2", wikiPageFeature("w2") to "plans")) {
+            openWikis()
+            navigate(WikisApp.wikiHome("w2"))
+        }
+        rule.waitUntil(5_000) {
+            rule.onAllNodes(isRoot()).fetchSemanticsNodes()
+            LastViewedStore.get(context, WIKIS_FEATURE) == null
+        }
+        rule.waitForIdle()
+        assertNull("THE POINT: its page is not kept either", LastViewedStore.get(context, wikiPageFeature("w2")))
+        assertEquals("a link is what the user asked for", listOf(WikisApp.HOME, "w2"), stack())
     }
 
     @Test

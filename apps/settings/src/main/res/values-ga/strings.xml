@@ -736,4 +736,12 @@
     <string name="system_status_bluesky_relay">Athsheachadán Bluesky</string>
     <string name="domain_handles">Ainmneacha úsáideora</string>
     <string name="domain_handles_open">Oscail do chách</string>
+    <string name="system_settings_file_large">Comhad ró-mhór</string>
+    <string name="account_data_new">Easpórtáil nua</string>
+    <string name="sessions_tokens">Comharthaí</string>
+    <string name="sessions_revoke_token_title">An comhartha seo a chúlghairm?</string>
+    <string name="sessions_revoke_token_message">Ní bheidh aon rud a úsáideann é in ann gníomhú ar do shon níos mó.</string>
+    <string name="domain_tls_off_title">Múch teastais uathoibríocha?</string>
+    <string name="domain_tls_off_message">Níor suiteáladh teastas ar bith le haghaidh \"%1$s\", mar sin stopfaidh sé de bheith á sheirbheáil thar HTTPS go dtí go suiteálfaidh tú ceann.</string>
+    <string name="domain_tls_off">Múch</string>
 </resources>

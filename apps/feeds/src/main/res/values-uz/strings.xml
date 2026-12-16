@@ -388,4 +388,7 @@
         <item quantity="one">Hozircha %s manba qoʻshildi; qolganlari keyinroq qoʻshiladi</item>
         <item quantity="other">Hozircha %s manba qoʻshildi; qolganlari keyinroq qoʻshiladi</item>
     </plurals>
+    <string name="feeds_post_publishing">Boshqa hisoblaringizga yuborilmoqda</string>
+    <string name="feeds_post_publish_failed">Postingizning barcha nusxalari yuborilmadi</string>
+    <string name="feeds_comment_not_sent">Yuborilmadi</string>
 </resources>

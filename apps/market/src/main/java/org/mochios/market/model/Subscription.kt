@@ -32,7 +32,27 @@ data class Subscription(
     @SerializedName("buyer_fingerprint") val buyerFingerprint: String? = null,
     /** On `subscriptions/mine` rows. */
     @SerializedName("seller_fingerprint") val sellerFingerprint: String? = null,
-)
+    /**
+     * The listing's own status (active, removed, ...), on rows from a
+     * Comptroller that sends it; null from one before.
+     */
+    @SerializedName("listing_status") val listingStatus: String? = null,
+) {
+    /**
+     * This row as an action answered it, keeping what the list joined onto
+     * it - the listing's title, type and status and the counterparty's name
+     * and fingerprint - where the answer lacks them: an older Comptroller
+     * answers its actions with the bare subscriptions row.
+     */
+    fun answered(updated: Subscription): Subscription = updated.copy(
+        title = updated.title ?: title,
+        listingType = updated.listingType ?: listingType,
+        buyerName = updated.buyerName ?: buyerName,
+        buyerFingerprint = updated.buyerFingerprint ?: buyerFingerprint,
+        sellerFingerprint = updated.sellerFingerprint ?: sellerFingerprint,
+        listingStatus = updated.listingStatus ?: listingStatus,
+    )
+}
 
 /**
  * A Stripe billing portal session for a subscription's customer, where the

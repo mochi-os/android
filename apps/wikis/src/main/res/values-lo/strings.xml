@@ -316,4 +316,5 @@
     </plurals>
     <string name="wikis_settings_source_deleted">ວິກິຕົ້ນທາງຖືກລຶບແລ້ວ.</string>
     <string name="wikis_editor_changed">ໜ້ານີ້ຖືກປ່ຽນແປງຢູ່ບ່ອນອື່ນ.</string>
+    <string name="wikis_history_viewing_deleted">ກຳລັງເບິ່ງປະຫວັດສຳລັບ %1$s, ໜ້ານີ້ຖືກລຶບແລ້ວ</string>
 </resources>

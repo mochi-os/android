@@ -430,4 +430,11 @@
     <string name="auth_oauth_email_exists_unnamed">ანგარიში ამ ელფოსტით უკვე არსებობს. ჯერ შედით, შემდეგ დააკავშირეთ თქვენ მიერ გამოყენებული ანგარიში თქვენი ავთენტიფიკაციის პარამეტრებიდან.</string>
     <string name="auth_oauth_email_unverified_unnamed">ამ ანგარიშის ელფოსტა არ არის დადასტურებული</string>
     <string name="auth_oauth_already_linked_unnamed">ეს ანგარიში უკვე დაკავშირებულია სხვა მომხმარებელთან</string>
+    <string name="auth_unsent">კოდი არ გაიგზავნა.</string>
+    <string name="auth_unsent_limit">კოდი არ გაიგზავნა: მოთხოვნილია ზედმეტად ბევრი კოდი. სცადეთ მოგვიანებით.</string>
+    <string name="auth_unsent_delivery">კოდი არ გაიგზავნა: ელფოსტის გაგზავნა ვერ მოხერხდა. სცადეთ მოგვიანებით.</string>
+    <string name="auth_unsent_disabled">კოდი არ გაიგზავნა: ეს სერვერი შესვლის კოდებს ელფოსტით არ აგზავნის.</string>
+    <string name="auth_unsent_signup">კოდი არ გაიგზავნა: ეს სერვერი ახალ ანგარიშებს არ იღებს.</string>
+    <string name="auth_unsent_address">კოდი არ გაიგზავნა: ელფოსტის მისამართი არასწორია.</string>
+    <string name="file_too_large">ფაილი ძალიან დიდია</string>
 </resources>

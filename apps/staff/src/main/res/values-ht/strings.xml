@@ -468,6 +468,7 @@
     <string name="staff_audit_action_order_refund_failed">Ranbousman an echwe</string>
     <string name="staff_audit_action_payment_refunded">Peman ranbouse</string>
     <string name="staff_audit_action_payment_refund_failed">Ranbousman peman an echwe</string>
+    <string name="staff_audit_action_payment_refund_partial">Peman ranbouse an pati</string>
     <string name="staff_audit_reason_payment_unavailable">Peman pa disponib</string>
     <string name="staff_audit_reason_duplicate">Kont Stripe la konekte ak yon lòt kont</string>
     <string name="staff_audit_via_staff">Estaf la ranbouse</string>
@@ -492,4 +493,14 @@
     <plurals name="staff_payments_toast_unrefunded">
         <item quantity="other">Ranbouse %1$s; nou pa t kapab ranbouse %2$s frè</item>
     </plurals>
+    <string name="staff_listing_created">Kreye</string>
+    <string name="staff_listing_pricing">Pri</string>
+    <string name="staff_listing_pricing_auction">Lavant</string>
+    <string name="staff_listing_pricing_fixed">Pri fiks</string>
+    <string name="staff_listing_pricing_pwyw">Peye sa ou vle</string>
+    <string name="staff_listing_pricing_subscription">Abònman</string>
+    <string name="staff_listing_type">Tip</string>
+    <string name="staff_listing_factor_ai_unavailable">Nòt AI pa disponib</string>
+    <string name="staff_listing_factor_no_factors">Nòt ba san faktè sipò</string>
+    <string name="staff_listing_factor_parse_error">Pa ka li repons AI a</string>
 </resources>

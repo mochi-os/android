@@ -336,4 +336,5 @@
     </plurals>
     <string name="wikis_settings_source_deleted">Wiki-ul sursă a fost șters.</string>
     <string name="wikis_editor_changed">Această pagină a fost modificată în altă parte.</string>
+    <string name="wikis_history_viewing_deleted">Se vizualizează istoricul pentru %1$s, pagina a fost ștearsă</string>
 </resources>

@@ -28,6 +28,7 @@ import org.junit.runner.RunWith
 import org.mochios.android.account.MochiAccount
 import org.mochios.android.auth.AuthApi
 import org.mochios.android.auth.AuthRepository
+import org.mochios.android.auth.AuthResult
 import org.mochios.android.auth.OAuthPkce
 import org.mochios.android.auth.PasskeyManager
 import org.mochios.android.auth.SessionManager
@@ -447,5 +448,120 @@ class NetworkSignInTest {
         runBlocking { session.setServerUrl(here) }
         model.startOAuth("mastodon", "mochi")
         assertEquals("mastodon.example", model.uiState.value.networkValue)
+    }
+
+    /** The next login's request, refused so whatever it carried stays held. */
+    private fun refused(login: () -> Unit): JsonObject {
+        server.enqueue(MockResponse().setResponseCode(401).setBody("""{"error": "invalid_credentials"}"""))
+        login()
+        val sent = body(take())
+        until { model.uiState.value.error != null && !model.uiState.value.isLoading }
+        return sent
+    }
+
+    /** A passkey login's finish carrying [network], refused; its request. */
+    private fun passkey(network: String?): JsonObject {
+        server.enqueue(MockResponse().setResponseCode(401).setBody("""{"error": "invalid_credentials"}"""))
+        runCatching {
+            runBlocking {
+                repository.finishPasskey(
+                    server.url("/").toString().trimEnd('/'), "ceremony", "id", "raw", "public-key", "client", "authenticator", "signature",
+                    network = network,
+                    proof = network?.let { "verifier" },
+                )
+            }
+        }
+        return body(take())
+    }
+
+    // The server joins the pending identity a browser holds only to a login
+    // that asks for it, so the account the user's own sign-in with Mastodon
+    // or Bluesky left is joined only where each login asks.
+    @Test
+    fun `a login adding the account held asks to join it, and one holding none does not`() {
+        model.updateEmail("alice@example.com")
+        val bare = refused { model.updateCode("123456"); model.verifyCode() }
+        assertNull("CONTROL: a login holding no account asks nothing", bare.get("join"))
+        assertNull("CONTROL: nor does a passkey's", passkey(null).get("join"))
+        val begin = body(beginNetwork("mastodon", "mastodon.example"))
+        assertNull("CONTROL: nor a begin", begin.get("join"))
+
+        server.enqueue(MockResponse().setBody("""{"pending": true, "network": "mastodon", "token": "pending-token"}"""))
+        runBlocking { session.setOAuthReturn("exchange-1", null) }
+        val exchange = body(take())
+        assertNull("the exchange never asks", exchange.get("join"))
+        until { model.uiState.value.networkPending != null }
+        model.consumeNetworkPending()
+        model.updateEmail("alice@example.com")
+
+        val code = refused { model.updateCode("123456"); model.verifyCode() }
+        assertEquals("pending-token", code.get("network")?.asString)
+        assertEquals("THE POINT: an emailed code", true, code.get("join")?.asBoolean)
+        val totp = refused { model.updateTotpCode("123456"); model.verifyTotp() }
+        assertEquals("THE POINT: the authenticator", true, totp.get("join")?.asBoolean)
+        val recovery = refused { model.updateRecoveryCode("RECOVERY1"); model.verifyRecoveryCode() }
+        assertEquals("THE POINT: a recovery code", true, recovery.get("join")?.asBoolean)
+        assertEquals("THE POINT: a passkey", true, passkey("pending-token").get("join")?.asBoolean)
+
+        server.enqueue(MockResponse().setBody("""{"mfa": true, "partial": "partial-1", "remaining": ["totp"]}"""))
+        model.updateCode("123456")
+        model.verifyCode()
+        take()
+        until { model.uiState.value.mfaPartial != null }
+        val partial = refused { model.updateMfaTotpCode("654321"); model.completeMfa() }
+        assertEquals("THE POINT: a partial login", true, partial.get("join")?.asBoolean)
+
+        // Another provider's sign-in, begun holding the account.
+        model.startOAuth("google", "mochi")
+        server.enqueue(MockResponse().setBody("""{"url": "https://consent.example/authorize", "nonce": "n2"}"""))
+        val google = body(take())
+        assertEquals("THE POINT: a provider's begin", true, google.get("join")?.asBoolean)
+    }
+
+    // A first factor the server followed with an emailed code it did not
+    // send left the screen asking for a code that never came.
+    @Test
+    fun `a partial login says why the server sent no emailed code, where one remains`() {
+        /** The partial login [answer] makes of an authenticator code: why no code was sent. */
+        fun after(answer: String): String? {
+            model.resetForLogin()
+            model.updateEmail("alice@example.com")
+            server.enqueue(MockResponse().setBody(answer))
+            model.updateTotpCode("123456")
+            model.verifyTotp()
+            take()
+            until { model.uiState.value.mfaPartial != null && !model.uiState.value.isLoading }
+            return model.uiState.value.mfaUnsent
+        }
+        assertNull(
+            "CONTROL: a server that does not say leaves it unsaid",
+            after("""{"mfa": true, "partial": "p1", "remaining": ["email"]}"""),
+        )
+        assertEquals(
+            "THE POINT: the reason the server gives",
+            "too_many_codes",
+            after("""{"mfa": true, "partial": "p2", "remaining": ["email"], "code": "too_many_codes"}"""),
+        )
+        assertNull(
+            "where no emailed code remains, there is none to say",
+            after("""{"mfa": true, "partial": "p3", "remaining": ["totp"], "code": "too_many_codes"}"""),
+        )
+
+        // The native exchange of a provider's sign-in says it too.
+        model.resetForLogin()
+        returnFrom("""{"mfa": true, "partial": "p4", "remaining": ["email"], "code": "unable_to_send"}""")
+        until { model.uiState.value.mfaPartial != null && !model.uiState.value.isLoading }
+        assertEquals("THE POINT: from the exchange", "unable_to_send", model.uiState.value.mfaUnsent)
+
+        // As does a passkey's finish.
+        server.enqueue(MockResponse().setBody("""{"mfa": true, "partial": "p5", "remaining": ["email"], "code": "email_disabled"}"""))
+        val finished = runBlocking {
+            repository.finishPasskey(server.url("/").toString().trimEnd('/'), "ceremony", "id", "raw", "public-key", "client", "authenticator", "signature")
+        }
+        take()
+        assertEquals("THE POINT: from a passkey", AuthResult.NeedsMfa("p5", listOf("email"), "email_disabled"), finished)
+
+        model.resetForLogin()
+        assertNull("gone as the flow starts again", model.uiState.value.mfaUnsent)
     }
 }

@@ -737,4 +737,8 @@
     <string name="market_checkout_unpaid">Пардохт анҷом наёфт</string>
     <string name="market_checkout_check_failed">Санҷиши пардохт ба анҷом нарасид</string>
     <string name="market_checkout_payment_processing">Пардохт коркард мешавад</string>
+    <string name="market_region_field_no_results">Натиҷае ёфт нашуд</string>
+    <string name="market_checkout_shipping_none">Ин эълон ба ин кишвар фиристода намешавад: %1$s</string>
+    <string name="market_listing_detail_closing">Музояда баста мешавад…</string>
+    <string name="market_listing_detail_sale_lapsed">Шумо сари вақт пардохт накардед, бинобар ин ин фурӯш беэътибор шуд.</string>
 </resources>

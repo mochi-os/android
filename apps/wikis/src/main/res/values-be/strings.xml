@@ -343,4 +343,5 @@
     </plurals>
     <string name="wikis_settings_source_deleted">Зыходная вікі выдалена.</string>
     <string name="wikis_editor_changed">Гэтая старонка была зменена ў іншым месцы.</string>
+    <string name="wikis_history_viewing_deleted">Прагляд гісторыі для %1$s, старонка выдалена</string>
 </resources>

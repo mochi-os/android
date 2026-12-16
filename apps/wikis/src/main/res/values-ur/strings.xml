@@ -323,4 +323,5 @@
     </plurals>
     <string name="wikis_settings_source_deleted">ماخذ ویکی حذف کر دیا گیا ہے۔</string>
     <string name="wikis_editor_changed">یہ صفحہ کہیں اور تبدیل کیا گیا ہے۔</string>
+    <string name="wikis_history_viewing_deleted">%1$s کی تاریخ دیکھ رہے ہیں، صفحہ حذف ہو چکا ہے</string>
 </resources>

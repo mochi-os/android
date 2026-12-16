@@ -737,4 +737,8 @@
     <string name="market_checkout_unpaid">Pembayaran belum selesai</string>
     <string name="market_checkout_check_failed">Gagal memeriksa pembayaran</string>
     <string name="market_checkout_payment_processing">Pembayaran sedang diproses</string>
+    <string name="market_region_field_no_results">Tidak ada hasil</string>
+    <string name="market_checkout_shipping_none">Daftar ini tidak dikirim ke negara ini: %1$s</string>
+    <string name="market_listing_detail_closing">Lelang sedang ditutup…</string>
+    <string name="market_listing_detail_sale_lapsed">Anda tidak membayar tepat waktu, sehingga penjualan ini telah kedaluwarsa.</string>
 </resources>

@@ -339,4 +339,5 @@
     </plurals>
     <string name="wikis_settings_source_deleted">Zdrojová wiki byla smazána.</string>
     <string name="wikis_editor_changed">Tato stránka byla změněna jinde.</string>
+    <string name="wikis_history_viewing_deleted">Zobrazení historie %1$s, stránka byla smazána</string>
 </resources>

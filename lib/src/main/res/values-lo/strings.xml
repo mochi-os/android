@@ -429,4 +429,11 @@
     <string name="auth_oauth_email_exists_unnamed">ບັນຊີດ້ວຍອີເມວນັ້ນມີຢູ່ແລ້ວ. ເຂົ້າສູ່ລະບົບກ່ອນ, ຈາກນັ້ນເຊື່ອມຕໍ່ບັນຊີທີ່ທ່ານໃຊ້ ຈາກການຕັ້ງຄ່າການພິສູດຢືນຢັນຂອງທ່ານ.</string>
     <string name="auth_oauth_email_unverified_unnamed">ອີເມວຂອງບັນຊີນັ້ນຍັງບໍ່ໄດ້ຢືນຢັນ</string>
     <string name="auth_oauth_already_linked_unnamed">ບັນຊີນັ້ນຖືກເຊື່ອມໂຍງກັບຜູ້ໃຊ້ອື່ນແລ້ວ</string>
+    <string name="auth_unsent">ບໍ່ໄດ້ສົ່ງລະຫັດ.</string>
+    <string name="auth_unsent_limit">ບໍ່ໄດ້ສົ່ງລະຫັດ: ມີການຮ້ອງຂໍລະຫັດຫຼາຍເກີນໄປ. ລອງໃໝ່ພາຍຫຼັງ.</string>
+    <string name="auth_unsent_delivery">ບໍ່ໄດ້ສົ່ງລະຫັດ: ບໍ່ສາມາດສົ່ງອີເມວໄດ້. ລອງໃໝ່ພາຍຫຼັງ.</string>
+    <string name="auth_unsent_disabled">ບໍ່ໄດ້ສົ່ງລະຫັດ: ເຊີບເວີນີ້ບໍ່ສົ່ງລະຫັດເຂົ້າສູ່ລະບົບທາງອີເມວ.</string>
+    <string name="auth_unsent_signup">ບໍ່ໄດ້ສົ່ງລະຫັດ: ເຊີບເວີນີ້ບໍ່ຮັບບັນຊີໃໝ່.</string>
+    <string name="auth_unsent_address">ບໍ່ໄດ້ສົ່ງລະຫັດ: ທີ່ຢູ່ອີເມວບໍ່ຖືກຕ້ອງ.</string>
+    <string name="file_too_large">ໄຟລ໌ໃຫຍ່ເກີນໄປ</string>
 </resources>

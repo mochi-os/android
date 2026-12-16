@@ -436,4 +436,11 @@
     <string name="auth_oauth_email_exists_unnamed">Tá cuntas ann cheana leis an seoladh ríomhphoist sin. Sínigh isteach ar dtús, ansin nasc an cuntas a d\'úsáid tú ó na socruithe fíordheimhnithe agat.</string>
     <string name="auth_oauth_email_unverified_unnamed">Níl an ríomhphost ar an gcuntas sin fíoraithe</string>
     <string name="auth_oauth_already_linked_unnamed">Tá an cuntas sin ceangailte cheana le húsáideoir eile</string>
+    <string name="auth_unsent">Níor seoladh aon chód.</string>
+    <string name="auth_unsent_limit">Níor seoladh aon chód: iarradh an iomarca cód. Bain triail eile as ar ball.</string>
+    <string name="auth_unsent_delivery">Níor seoladh aon chód: níorbh fhéidir an ríomhphost a sheoladh. Bain triail eile as ar ball.</string>
+    <string name="auth_unsent_disabled">Níor seoladh aon chód: ní sheolann an freastalaí seo cóid logála isteach trí ríomhphost.</string>
+    <string name="auth_unsent_signup">Níor seoladh aon chód: níl an freastalaí seo ag glacadh le cuntais nua.</string>
+    <string name="auth_unsent_address">Níor seoladh aon chód: níl an seoladh ríomhphoist bailí.</string>
+    <string name="file_too_large">Comhad ró-mhór</string>
 </resources>

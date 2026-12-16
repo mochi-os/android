@@ -338,4 +338,7 @@
     <string name="projects_create_attachments_failed">Тиркөө мүмкүн болгон жок: %1$s</string>
     <string name="projects_activity_unknown">Белгисиз</string>
     <string name="projects_create_allow_search">Долбоорду издөөгө ар кимге уруксат берүү</string>
+    <string name="projects_create_attachment_unreadable">Файлды окуу ишке ашкан жок</string>
+    <string name="projects_request_merge_failed">Бутактарды бириктирүү мүмкүн болгон жок.</string>
+    <string name="projects_request_merge_unrecorded">Бутактар бириктирилди, бирок бириктирүү сурамын азырынча бириктирилди деп белгилөө мүмкүн болгон жок.</string>
 </resources>

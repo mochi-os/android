@@ -350,4 +350,7 @@
     <string name="projects_create_attachments_failed">Nid oedd modd atodi: %1$s</string>
     <string name="projects_activity_unknown">Anhysbys</string>
     <string name="projects_create_allow_search">Caniatáu i unrhyw un chwilio am brosiect</string>
+    <string name="projects_create_attachment_unreadable">Methwyd darllen y ffeil</string>
+    <string name="projects_request_merge_failed">Doedd dim modd cyfuno\'r canghennau.</string>
+    <string name="projects_request_merge_unrecorded">Mae\'r canghennau wedi\'u cyfuno, ond doedd dim modd marcio\'r cais cyfuno fel un wedi\'i gyfuno eto.</string>
 </resources>

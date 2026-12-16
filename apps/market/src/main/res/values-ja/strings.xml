@@ -737,4 +737,8 @@
     <string name="market_checkout_unpaid">支払いが完了していません</string>
     <string name="market_checkout_check_failed">支払いの確認に失敗しました</string>
     <string name="market_checkout_payment_processing">支払い処理中</string>
+    <string name="market_region_field_no_results">結果が見つかりません</string>
+    <string name="market_checkout_shipping_none">このリスティングは次の国には配送されません：%1$s</string>
+    <string name="market_listing_detail_closing">オークションを締め切っています…</string>
+    <string name="market_listing_detail_sale_lapsed">期限内に支払われなかったため、この販売は失効しました。</string>
 </resources>

@@ -27,12 +27,16 @@ import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import org.mochios.android.api.MochiError
 import org.mochios.android.api.toMochiError
 import org.mochios.android.auth.SessionManager
-import org.mochios.android.share.SharedImages
+import org.mochios.android.share.Shares
+import org.mochios.android.share.Taken
+import org.mochios.android.share.shareMessage
 import org.mochios.android.files.Upload
 import org.mochios.android.files.UploadTracker
 import org.mochios.android.model.Attachment
@@ -102,6 +106,12 @@ data class ChatUiState(
     val searchRoots: Map<String, ChatMessage> = emptyMap(),
     /** How many older pages have been read looking for the active match. */
     val searchPages: Int = 0,
+    /**
+     * The match last brought on screen, its thread opened or its message
+     * scrolled to; null again once a match is chosen, so each choice brings
+     * its match once and a thread the user closed stays closed.
+     */
+    val sought: SearchMatch? = null,
     val forwardMessageIds: List<String> = emptyList(),
     val forwardChats: List<Chat> = emptyList(),
     val forwardFriends: List<Friend> = emptyList(),
@@ -170,21 +180,46 @@ data class Unsent(
 /**
  * The send's refusal of a message that would go unencrypted in a linked
  * conversation that was encrypted, which the user may then send unencrypted
- * on purpose. Told apart by its status, as the web tells it: the server's
- * labelled refusal carries its message alone.
+ * on purpose: its label key, and its status, which a core that sends no label
+ * key leaves it to be told apart by.
  */
+internal const val ENCRYPTION_LOST = "errors.encryption_lost"
 internal const val ENCRYPTION_REFUSED = 409
 
-/** Whether [error] is the send's refusal for want of encryption. */
-internal fun refusesEncryption(error: MochiError?): Boolean =
-    error is MochiError.Unknown && error.code == ENCRYPTION_REFUSED
+/** The send's refusal of a conversation every other member has left: its label key, and its status. */
+internal const val EVERYONE_LEFT = "errors.everyone_left"
+internal const val EVERYONE_GONE = 410
+
+/** Whether [error] is the refusal named [label], or, from a core that sends no label key, answered [status]. */
+private fun refusal(error: MochiError?, label: String, status: Int): Boolean {
+    if (error !is MochiError.Unknown) return false
+    val named = error.label ?: return error.code == status
+    return named == label
+}
+
+/** Whether [error] is the send's refusal for want of encryption, the one a send may go unencrypted after. */
+internal fun refusesEncryption(error: MochiError?): Boolean = refusal(error, ENCRYPTION_LOST, ENCRYPTION_REFUSED)
+
+/** Whether [error] is the send's refusal of a conversation every other member has left. */
+internal fun refusesAlone(error: MochiError?): Boolean = refusal(error, EVERYONE_LEFT, EVERYONE_GONE)
 
 /** A search match: the message, and the thread it is a reply in, empty on the main timeline. */
 data class SearchMatch(val id: String, val thread: String = "")
 
+/** The active search match, as the counter shows it. */
+val ChatUiState.activeMatch: SearchMatch?
+    get() = searchMatches.getOrNull(searchMatchIndex.coerceIn(0, (searchMatches.size - 1).coerceAtLeast(0)))
+
+/**
+ * The active search match while it is still to be brought on screen; null
+ * once it has been, until a match is chosen again.
+ */
+val ChatUiState.seeking: SearchMatch?
+    get() = activeMatch?.takeIf { match -> match != sought }
+
 @HiltViewModel
 class ChatViewModel @Inject constructor(
-    savedStateHandle: SavedStateHandle,
+    private val savedStateHandle: SavedStateHandle,
     private val repository: ChatRepository,
     private val webSocket: MochiWebSocket,
     private val sessionManager: SessionManager,
@@ -198,15 +233,30 @@ class ChatViewModel @Inject constructor(
 
     private val chatId: String = savedStateHandle["chatId"] ?: ""
 
-    /** The share whose images the message box opened with, let go when the screen goes. */
-    private val shared: String? = savedStateHandle.get<String>("images")
+    /** The share the message box opened with, let go when the screen goes. */
+    private val shared: String? = savedStateHandle.get<String>("share")
+
+    /** Whether this screen took its share before its process ended, and is restored. */
+    private val restored: Boolean = savedStateHandle.get<Boolean>(Shares.TAKEN) == true
+
+    /** The share as taken, or as taken again by a screen restored after its process ended. */
+    private val taken: Taken? = Shares.take(application, shared, again = restored)
+        .also { if (shared != null) savedStateHandle[Shares.TAKEN] = true }
 
     // What another app shares opens in the message box, its images with it,
-    // for the user to send or not.
+    // for the user to send or not. The route's `message`, or else the
+    // share's words, is what the box opens with, and is kept as the box's
+    // text from then on (see init), as the share's images still in the box
+    // are: a screen restored after its process went opens with what the box
+    // held, not with a share already sent.
     private val _uiState = MutableStateFlow(
         ChatUiState(
-            draft = savedStateHandle.get<String>("message").orEmpty(),
-            pendingAttachments = SharedImages.take(application, shared),
+            draft = savedStateHandle.get<String>(DRAFT).orEmpty().let { kept ->
+                if (restored) kept else kept.ifEmpty { taken?.let { share -> shareMessage(share.text, share.url) }.orEmpty() }
+            },
+            pendingAttachments = taken?.images.orEmpty().let { images ->
+                if (restored) images.filter { image -> image in savedStateHandle.get<ArrayList<Uri>>(IMAGES).orEmpty() } else images
+            },
         ),
     )
     val uiState: StateFlow<ChatUiState> = _uiState.asStateFlow()
@@ -260,6 +310,20 @@ class ChatViewModel @Inject constructor(
         viewModelScope.launch {
             pinnedStore.pinned.collect { pins ->
                 _uiState.update { state -> state.copy(isPinned = chatId in pins) }
+            }
+        }
+        // The box's text, wherever it changes, is what a restored screen opens with.
+        viewModelScope.launch {
+            _uiState.map { state -> state.draft }.distinctUntilChanged().collect { draft ->
+                savedStateHandle[DRAFT] = draft
+            }
+        }
+        // And the share's images still in the box: a restored screen takes the share again.
+        taken?.let { share ->
+            viewModelScope.launch {
+                _uiState.map { state -> state.pendingAttachments.filter { image -> image in share.images } }
+                    .distinctUntilChanged()
+                    .collect { images -> savedStateHandle[IMAGES] = ArrayList(images) }
             }
         }
     }
@@ -369,7 +433,7 @@ class ChatViewModel @Inject constructor(
                     messages = msgs.messages,
                     more = msgs.more,
                     cursor = msgs.cursor,
-                    receipts = msgs.receipts,
+                    receipts = foldReceipts(_uiState.value.receipts, msgs.receipts),
                     gaps = joinGaps(emptyList(), msgs.gaps),
                     isLoading = false
                 )
@@ -468,7 +532,10 @@ class ChatViewModel @Inject constructor(
                         messages = merged,
                         more = if (stitched) state.more else msgs.more,
                         cursor = if (stitched) state.cursor else msgs.cursor,
-                        receipts = msgs.receipts,
+                        // A receipt frame is no frame the read is repeated for:
+                        // the page's watermarks are folded into those held, so
+                        // one that landed while it was read is not moved back.
+                        receipts = foldReceipts(state.receipts, msgs.receipts),
                         gaps = joinGaps(state.gaps, msgs.gaps),
                         error = null,
                     )
@@ -492,6 +559,15 @@ class ChatViewModel @Inject constructor(
     private fun catchUp() {
         refresh()
         loadThread()
+        readChat()
+    }
+
+    /**
+     * The chat's name, status and members read again, as the server has them
+     * now: on a reopened socket, and after a send was refused because every
+     * other member has left, whose leaves the members held may predate.
+     */
+    private fun readChat() {
         viewModelScope.launch {
             try {
                 val chat = repository.viewChat(chatId).chat
@@ -499,7 +575,7 @@ class ChatViewModel @Inject constructor(
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Exception) {
-                // The chat keeps what it showed; the messages' refresh reports.
+                // The chat keeps what it showed; the refresh or the send beside it reports.
             }
         }
     }
@@ -568,14 +644,14 @@ class ChatViewModel @Inject constructor(
 
     fun openSearch() {
         _uiState.update { state ->
-            state.copy(searchOpen = true, searchQuery = "", searchMatches = emptyList(), searchMatchIndex = 0, searchPages = 0)
+            state.copy(searchOpen = true, searchQuery = "", searchMatches = emptyList(), searchMatchIndex = 0, searchPages = 0, sought = null)
         }
     }
 
     fun closeSearch() {
         searchJob?.cancel()
         _uiState.update { state ->
-            state.copy(searchOpen = false, searchQuery = "", searchMatches = emptyList(), searchMatchIndex = 0, searchPages = 0)
+            state.copy(searchOpen = false, searchQuery = "", searchMatches = emptyList(), searchMatchIndex = 0, searchPages = 0, sought = null)
         }
     }
 
@@ -585,7 +661,7 @@ class ChatViewModel @Inject constructor(
      * with the thread it is in, and the message that thread is under.
      */
     fun setSearchQuery(query: String) {
-        _uiState.update { state -> state.copy(searchQuery = query, searchMatchIndex = 0, searchPages = 0) }
+        _uiState.update { state -> state.copy(searchQuery = query, searchMatchIndex = 0, searchPages = 0, sought = null) }
         searchJob?.cancel()
         val trimmed = query.trim()
         if (trimmed.length < 2) {
@@ -601,7 +677,7 @@ class ChatViewModel @Inject constructor(
                     .map { result -> SearchMatch(result.id, result.thread) }
                 val roots = res.roots.associateBy { root -> root.id }
                 _uiState.update { state ->
-                    state.copy(searchMatches = matches, searchRoots = roots, searchMatchIndex = 0, searchPages = 0)
+                    state.copy(searchMatches = matches, searchRoots = roots, searchMatchIndex = 0, searchPages = 0, sought = null)
                 }
             } catch (e: CancellationException) {
                 throw e
@@ -611,32 +687,46 @@ class ChatViewModel @Inject constructor(
         }
     }
 
-    /** Select which match is active — its message is scrolled to and highlighted. */
+    /**
+     * Select which match is active — its message is scrolled to and
+     * highlighted, once, even where it is the match that was active.
+     */
     fun setSearchMatchIndex(index: Int) {
-        _uiState.update { state -> state.copy(searchMatchIndex = index, searchPages = 0) }
+        _uiState.update { state -> state.copy(searchMatchIndex = index, searchPages = 0, sought = null) }
     }
 
     /**
-     * Bring the active match on screen. A reply in a thread is never on the
-     * main timeline, so its thread opens; a message of the main timeline not
-     * yet loaded is looked for one older page at a time, for at most
-     * [SEARCH_PAGES] pages a match, as the web looks.
+     * Bring the active match on screen, once each time it is chosen. A reply
+     * in a thread is never on the main timeline, so its thread opens; a
+     * message of the main timeline not yet loaded is looked for one older page
+     * at a time, for at most [SEARCH_PAGES] pages a match, as the web looks.
+     * Once brought, a thread the user closes stays closed while the match
+     * stays chosen, however the list changes.
      */
     fun seekMatch() {
         val state = _uiState.value
-        val match = state.searchMatches.getOrNull(state.searchMatchIndex) ?: return
+        val match = state.seeking ?: return
         if (match.thread.isNotEmpty()) {
-            if (state.thread?.root?.id == match.thread) return
-            val root = state.messages.find { message -> message.id == match.thread }
-                ?: state.searchRoots[match.thread]
-                ?: return
-            openThread(root)
+            if (state.thread?.root?.id != match.thread) {
+                // Not held yet: the next change to the list may bring it.
+                val root = state.messages.find { message -> message.id == match.thread }
+                    ?: state.searchRoots[match.thread]
+                    ?: return
+                openThread(root)
+            }
+            found(match)
             return
         }
+        // Held: the screen scrolls to it, and says so.
         if (state.messages.any { message -> message.id == match.id }) return
         if (!state.more || state.isLoadingMore || state.searchPages >= SEARCH_PAGES) return
         _uiState.update { current -> current.copy(searchPages = current.searchPages + 1) }
         loadMoreOlder()
+    }
+
+    /** [match] is on screen: a change to the list no longer brings it back, until it is chosen again. */
+    fun found(match: SearchMatch) {
+        _uiState.update { state -> if (state.seeking == match) state.copy(sought = match) else state }
     }
 
     // ---------------- forward ----------------
@@ -891,6 +981,7 @@ class ChatViewModel @Inject constructor(
             } catch (e: Exception) {
                 val failed = Unsent(unsentKey++, text, attachments, reply, error = e.toMochiError(), unencrypted = unencrypted)
                 _uiState.update { state -> state.unsent(failed) }
+                if (refusesAlone(failed.error)) readChat()
             } finally {
                 _uiState.update { state -> state.copy(isSending = false) }
             }
@@ -973,22 +1064,8 @@ class ChatViewModel @Inject constructor(
     /** A member's watermarks, which only move forward. */
     internal fun received(member: String, delivered: Long, displayed: Long) {
         if (member.isEmpty()) return
-        val receipts = _uiState.value.receipts
-        val next = if (receipts.any { it.member == member }) {
-            receipts.map { receipt ->
-                if (receipt.member == member) {
-                    receipt.copy(
-                        delivered = maxOf(receipt.delivered, delivered),
-                        displayed = maxOf(receipt.displayed, displayed),
-                    )
-                } else {
-                    receipt
-                }
-            }
-        } else {
-            receipts + ChatReceipt(member = member, delivered = delivered, displayed = displayed)
-        }
-        _uiState.value = _uiState.value.copy(receipts = next)
+        val receipt = ChatReceipt(member = member, delivered = delivered, displayed = displayed)
+        _uiState.update { state -> state.copy(receipts = state.receipts.receiving(receipt)) }
     }
 
     // ---------------- threads ----------------
@@ -1146,6 +1223,7 @@ class ChatViewModel @Inject constructor(
                         else -> state.copy(thread = thread.copy(isSending = false, unsent = thread.unsent + failed))
                     }
                 }
+                if (refusesAlone(failed.error)) readChat()
             }
         }
     }
@@ -1505,20 +1583,22 @@ class ChatViewModel @Inject constructor(
 
     /**
      * Mark read, as [refresh] does, once a burst of arrivals has passed, and
-     * only for a reader: the chat may sit behind another screen.
+     * only for a reader: one at the newest message of a chat on screen. The
+     * chat may sit behind another screen, or the reader up the list, and what
+     * came is then held until [shown] or [atBottom] says they have it.
      */
     private fun markReadSoon() {
         readJob?.cancel()
         readJob = viewModelScope.launch {
             delay(REFRESH_DEBOUNCE)
-            if (VisibleEntity.isShowing("chat", chatId)) markRead()
+            readIfShown()
         }
     }
 
     override fun onCleared() {
         super.onCleared()
         subscriptionId?.let { webSocket.unsubscribe(it) }
-        SharedImages.release(application, shared)
+        Shares.release(application, shared)
     }
 
     private companion object {
@@ -1528,6 +1608,12 @@ class ChatViewModel @Inject constructor(
 
         /** How many older pages are read looking for one search match, as the web reads. */
         const val SEARCH_PAGES = 20
+
+        /** The route argument a link's text comes in, kept as the message box's text after. */
+        const val DRAFT = "message"
+
+        /** The share's images the message box holds, kept for a screen restored after its process ended. */
+        const val IMAGES = "images"
     }
 }
 
@@ -1559,6 +1645,38 @@ internal fun ChatUiState.unsent(message: Unsent): ChatUiState =
         if (message.refused) back.copy(refusal = message.error) else back.copy(refusal = null).failed(message.error)
     } else {
         copy(unsent = unsent + message)
+    }
+
+/**
+ * This receipt with each watermark no earlier than [held]'s, its name where
+ * it carries none: a member's watermarks only move forward, whichever of a
+ * page and a frame says so last.
+ */
+private fun ChatReceipt.after(held: ChatReceipt?): ChatReceipt =
+    if (held == null) {
+        this
+    } else {
+        copy(
+            name = name.ifEmpty { held.name },
+            delivered = maxOf(delivered, held.delivered),
+            displayed = maxOf(displayed, held.displayed),
+        )
+    }
+
+/**
+ * A page's receipts over those [held]: the page names the members, and each
+ * keeps the later of its watermarks and the one held, so a receipt frame that
+ * landed while the page was read is not undone by it.
+ */
+internal fun foldReceipts(held: List<ChatReceipt>, page: List<ChatReceipt>): List<ChatReceipt> =
+    page.map { receipt -> receipt.after(held.find { other -> other.member == receipt.member }) }
+
+/** One member's [receipt] from a frame over those held, the others as they were. */
+internal fun List<ChatReceipt>.receiving(receipt: ChatReceipt): List<ChatReceipt> =
+    if (any { held -> held.member == receipt.member }) {
+        map { held -> if (held.member == receipt.member) receipt.after(held) else held }
+    } else {
+        this + receipt
     }
 
 /** The longest message the server takes, in code points, as the web counts it. */

@@ -402,7 +402,11 @@ interface ForumsApi {
 
     // ---- Posts ----
 
+    // Sent under an id kept across a failed send (Resend), so a long wait is
+    // safe: on a forum held elsewhere the server answers only once the owner
+    // has been asked.
     @Multipart
+    @Slow
     @POST("-/post/create")
     suspend fun createPost(
         @Part("forum") forum: RequestBody,
@@ -526,7 +530,9 @@ interface ForumsApi {
 
     // ---- Comments ----
 
+    // Under a kept id, as createPost.
     @Multipart
+    @Slow
     @POST("{forumId}/-/{postId}/create")
     suspend fun createComment(
         @Path("forumId") forumId: String,

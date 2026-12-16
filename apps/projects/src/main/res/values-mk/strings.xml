@@ -338,4 +338,7 @@
     <string name="projects_create_attachments_failed">Не можеше да се прикачи: %1$s</string>
     <string name="projects_activity_unknown">Непознато</string>
     <string name="projects_create_allow_search">Дозволи на секого да пребарува проект</string>
+    <string name="projects_create_attachment_unreadable">Неуспешно читање на датотека</string>
+    <string name="projects_request_merge_failed">Гранките не можеа да се спојат.</string>
+    <string name="projects_request_merge_unrecorded">Гранките се споени, но барањето за спојување сè уште не можеше да се означи како споено.</string>
 </resources>

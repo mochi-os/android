@@ -159,6 +159,8 @@ fun PageHistoryScreen(
                             wikiId = viewModel.wikiId,
                             revisions = state.revisions,
                             currentVersion = state.currentVersion,
+                            deleted = state.deleted,
+                            canRevert = state.permissions.edit,
                             hasMore = state.hasMore,
                             load = state.load,
                             onLoadMore = { viewModel.loadMore() },
@@ -198,19 +200,29 @@ internal fun PageHistoryBody(
     onLoadMore: () -> Unit,
     onView: (Int) -> Unit,
     onRevert: (Int) -> Unit,
+    // The page is deleted: the header says so in place of a version
+    deleted: Boolean = false,
+    // A revert takes edit, which the server checks: a reader without it is
+    // offered none.
+    canRevert: Boolean = false,
 ) {
     // One revision per author across the list, the first each has: the
     // avatar route names a revision, so naming each row's own had the image
     // cache fetch and store the same picture once per row.
     val avatars = remember(revisions) { addressByAuthor(revisions, { it.author }, { it.id }) }
     Column(modifier = Modifier.fillMaxSize()) {
-        // Subtitle: "Viewing history for <slug>, current version N"
+        // Subtitle: "Viewing history for <slug>, current version N", or on a
+        // deleted page that it is deleted
         Text(
-            text = stringResource(
-                R.string.wikis_history_viewing,
-                slug,
-                currentVersion.toString(),
-            ),
+            text = if (deleted) {
+                stringResource(R.string.wikis_history_viewing_deleted, slug)
+            } else {
+                stringResource(
+                    R.string.wikis_history_viewing,
+                    slug,
+                    currentVersion.toString(),
+                )
+            },
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
@@ -255,6 +267,7 @@ internal fun PageHistoryBody(
                 revision = revision,
                 avatar = avatars[revision.author] ?: revision.id,
                 isCurrent = revision.version == currentVersion,
+                canRevert = canRevert,
                 onView = { onView(revision.version) },
                 onRevert = { onRevert(revision.version) },
             )
@@ -269,6 +282,7 @@ private fun RevisionRow(
     // The revision the author's avatar is served under (see PageHistoryBody).
     avatar: String,
     isCurrent: Boolean,
+    canRevert: Boolean,
     onView: () -> Unit,
     onRevert: () -> Unit,
 ) {
@@ -344,7 +358,8 @@ private fun RevisionRow(
 
         Spacer(Modifier.width(8.dp))
 
-        // Actions: view + revert (hide revert for the current version)
+        // Actions: view + revert (hide revert for the current version, and
+        // from a reader who may not edit)
         Row(
             horizontalArrangement = Arrangement.spacedBy(0.dp),
         ) {
@@ -354,7 +369,7 @@ private fun RevisionRow(
                     contentDescription = stringResource(R.string.wikis_history_view_action),
                 )
             }
-            if (!isCurrent) {
+            if (canRevert && !isCurrent) {
                 MochiIconButton(onClick = onRevert) {
                     Icon(
                         Icons.Default.Restore,

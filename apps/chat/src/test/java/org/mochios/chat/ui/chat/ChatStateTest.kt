@@ -14,6 +14,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.mochios.android.api.MochiError
 import org.mochios.chat.model.ChatMessage
+import org.mochios.chat.model.ChatReceipt
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
@@ -175,5 +176,42 @@ class ChatStateTest {
     fun `an unchanged or emptied list does not follow`() {
         assertFalse(followsNewest(loaded, loaded.toList()))
         assertFalse(followsNewest(loaded, emptyList()))
+    }
+
+    /**
+     * The encryption refusal is told by its label key where the core sends
+     * one, else by its status, 409, which no other refusal of a send shares:
+     * a chat everyone else has left answers 410.
+     */
+    @Test
+    fun `only the encryption refusal offers an unencrypted send, by its label key or else its status`() {
+        assertTrue(refusesEncryption(MochiError.Unknown("lost", 409)))
+        assertTrue(refusesEncryption(MochiError.Unknown("lost", 409, label = "errors.encryption_lost")))
+        assertFalse("THE POINT: an older chat's 409 for everyone having left", refusesEncryption(MochiError.Unknown("left", 409, label = "errors.everyone_left")))
+        assertFalse(refusesEncryption(MochiError.Unknown("left", 410)))
+        assertFalse(refusesEncryption(MochiError.Unknown("left", 410, label = "errors.everyone_left")))
+        assertFalse(refusesEncryption(MochiError.ServerError(500)))
+        assertTrue(refusesAlone(MochiError.Unknown("left", 410)))
+        assertTrue(refusesAlone(MochiError.Unknown("left", 409, label = "errors.everyone_left")))
+        assertFalse(refusesAlone(MochiError.Unknown("lost", 409)))
+        assertFalse(refusesAlone(MochiError.Unknown("lost", 409, label = "errors.encryption_lost")))
+    }
+
+    /** A member's watermarks only move forward, whichever of a page and a frame says so last. */
+    @Test
+    fun `a page's receipts never move a watermark a frame moved back, and name the members`() {
+        val held = listOf(ChatReceipt(member = "b1", name = "Bea", delivered = 300, displayed = 300), ChatReceipt(member = "c1", delivered = 50))
+        val page = listOf(ChatReceipt(member = "b1", name = "Bea", delivered = 300, displayed = 200), ChatReceipt(member = "d1", name = "Dan", delivered = 10))
+        assertEquals(
+            "the page's members, each at the later watermark",
+            listOf(ChatReceipt(member = "b1", name = "Bea", delivered = 300, displayed = 300), ChatReceipt(member = "d1", name = "Dan", delivered = 10)),
+            foldReceipts(held, page),
+        )
+        val framed = held.receiving(ChatReceipt(member = "b1", displayed = 250))
+        assertEquals("a frame earlier than held moves nothing, and keeps the name", held, framed)
+        assertEquals(
+            listOf(held[0], held[1], ChatReceipt(member = "e1", displayed = 5)),
+            held.receiving(ChatReceipt(member = "e1", displayed = 5)),
+        )
     }
 }

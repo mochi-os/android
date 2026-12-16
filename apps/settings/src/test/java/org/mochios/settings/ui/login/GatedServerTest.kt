@@ -105,6 +105,12 @@ class GatedServerTest {
     /** Each server's POSTs, as `here:path` or `there:path`. */
     private val posts = CopyOnWriteArrayList<String>()
 
+    /** What a change asked for from a dialog told that dialog, which says it in place of the screen. */
+    private val refused = CopyOnWriteArrayList<String>()
+
+    /** Hears a dialog's change end: why it failed, kept for [Asked.told]. */
+    private val dialog: (String?) -> Unit = { reason -> reason?.let(refused::add) }
+
     /** What a change refused unsent, as another server was chosen, tells the user. */
     private val changed by lazy { MochiError.Local(org.mochios.android.R.string.error_server_changed).userMessage() }
 
@@ -250,7 +256,9 @@ class GatedServerTest {
         until { model.uiState.value.data != null }
         val out = said(model.messages)
         ask(model)
-        return Asked(model.stepUp) { out }
+        return Asked(model.stepUp) {
+            out + refused + listOfNotNull(model.keysDialog.value?.refusal, model.passwordDialog.value?.refusal)
+        }
     }
 
     private fun users(ask: (SystemUsersViewModel) -> Unit): Asked {
@@ -258,7 +266,7 @@ class GatedServerTest {
         until { !model.uiState.value.isLoading }
         val out = said(model.messages)
         ask(model)
-        return Asked(model.stepUp) { out }
+        return Asked(model.stepUp) { out + refused }
     }
 
     private fun account(ask: (AccountViewModel) -> Unit): Asked {
@@ -273,7 +281,7 @@ class GatedServerTest {
         until { !model.uiState.value.isLoading }
         val out = said(model.messages)
         ask(model)
-        return Asked(model.stepUp) { out }
+        return Asked(model.stepUp) { out + refused }
     }
 
     private fun connected(ask: (ConnectedAccountsViewModel) -> Unit): Asked {
@@ -340,7 +348,7 @@ class GatedServerTest {
             networks { model -> model.remove(fediverse) }
         },
         Gated("an account moved", listOf("settings/-/user/networks/account/move")) {
-            networks { model -> model.move(fediverse, "@alice@b.example") {} }
+            networks { model -> model.move(fediverse, "@alice@b.example", dialog) }
         },
         Gated("an account's keys replaced", listOf("settings/-/user/networks/account/keys/replace")) {
             networks { model -> model.replaceKeys(fediverse) }
@@ -355,13 +363,13 @@ class GatedServerTest {
             }
         },
         Gated("an administrator created", listOf("settings/-/system/users/create")) {
-            users { model -> model.create("bob", "administrator") {} }
+            users { model -> model.create("bob", "administrator", dialog) }
         },
         Gated("a user changed", listOf("settings/-/system/users/update")) {
-            users { model -> model.update("u2", "bob", "administrator") {} }
+            users { model -> model.update("u2", "bob", "administrator", dialog) }
         },
         Gated("a user deleted", listOf("settings/-/system/users/delete")) {
-            users { model -> model.delete("u2") {} }
+            users { model -> model.delete("u2", dialog) }
         },
         Gated("a user suspended", listOf("settings/-/system/users/suspend")) {
             users { model -> model.toggleStatus(SystemUser(uid = "u2", status = "active")) {} }
@@ -379,7 +387,7 @@ class GatedServerTest {
             domains { model -> model.deleteDomain("a.example") }
         },
         Gated("a path delegated", listOf("settings/-/domains/delegation/create")) {
-            domains { model -> model.createDelegation("a.example", "/blog", "u2") {} }
+            domains { model -> model.createDelegation("a.example", "/blog", "u2", dialog) }
         },
         Gated("a domain registered", listOf("settings/-/domains/create")) {
             domains { model -> model.createDomain("b.example") }
@@ -440,6 +448,7 @@ class GatedServerTest {
     private fun attempt(change: Gated, proven: () -> Unit = {}, proof: String? = null): Sent {
         collectors.forEach { collector -> collector.cancel() }
         models.clear()
+        refused.clear()
         back()
         val asked = change.ask()
         assertTrue("${change.name}: a step-up is asked for", asked.stepUp.visible.value)
@@ -526,7 +535,7 @@ class GatedServerTest {
         Gated("an account moved", listOf("settings/-/user/networks/account/move")) {
             networks { model ->
                 model.block("held@b.example") {}
-                model.move(fediverse, "@alice@b.example") {}
+                model.move(fediverse, "@alice@b.example", dialog)
             }
         },
         Gated("an account's keys replaced", listOf("settings/-/user/networks/account/keys/replace")) {
@@ -571,6 +580,7 @@ class GatedServerTest {
     private fun waited(change: Gated, meanwhile: (StepUpController) -> Unit): Sent {
         collectors.forEach { collector -> collector.cancel() }
         models.clear()
+        refused.clear()
         back()
         near.dispatcher = holding(answering("here"))
         far.dispatcher = holding(answering("there"))

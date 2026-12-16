@@ -41,6 +41,15 @@ data class ListingUiState(
 sealed interface ListingEvent {
     data class Toast(@StringRes val messageRes: Int) : ListingEvent
     data class Error(val error: MochiError) : ListingEvent
+
+    /**
+     * The listing could not be read again over the view already shown, which
+     * may no longer be as the server holds it: said with a retry.
+     */
+    data class Stale(val error: MochiError) : ListingEvent
+
+    /** A moderator's decision on [listing] was taken here, which a list below may still show undecided. */
+    data class Decided(val listing: String) : ListingEvent
 }
 
 /**
@@ -68,7 +77,11 @@ class ListingViewModel @Inject constructor(
         load()
     }
 
-    /** Reads the listing again, as the error state's retry and a finished action do. */
+    /**
+     * Reads the listing again, as the error state's retry and a finished
+     * action do. A failure over a view already shown says so with a retry
+     * ([ListingEvent.Stale]), since the view stays on show.
+     */
     fun load() {
         loadJob?.cancel()
         loadJob = viewModelScope.launch {
@@ -79,7 +92,9 @@ class ListingViewModel @Inject constructor(
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                _state.value = _state.value.copy(isLoading = false, error = e.toMochiError())
+                val error = e.toMochiError()
+                _state.value = _state.value.copy(isLoading = false, error = error)
+                if (_state.value.view != null) _events.tryEmit(ListingEvent.Stale(error))
             }
         }
     }
@@ -93,16 +108,28 @@ class ListingViewModel @Inject constructor(
         _state.value = _state.value.copy(pendingAction = null, submitting = false)
     }
 
-    /** Submits the open action, then reads the listing again for its new state and history. */
+    /**
+     * Submits the open action and shows the listing as its answer has it at
+     * once, so its status and the actions offered are right whatever comes
+     * next, then reads the listing again for its history.
+     */
     fun submitAction(reason: String, notes: String) {
         val pending = _state.value.pendingAction ?: return
         if (_state.value.submitting) return
         _state.value = _state.value.copy(submitting = true)
         viewModelScope.launch {
             try {
-                submitListingAction(repository, pending, reason, notes)
-                _state.value = _state.value.copy(submitting = false, pendingAction = null)
+                val answered = submitListingAction(repository, pending, reason, notes)
+                val view = _state.value.view
+                _state.value = _state.value.copy(
+                    submitting = false,
+                    pendingAction = null,
+                    // An answer that is not this listing's row (a server that
+                    // answers none) leaves the view to the read below.
+                    view = if (view != null && answered.id == view.listing.id) view.copy(listing = answered) else view,
+                )
                 _events.tryEmit(ListingEvent.Toast(listingActionDone(pending.type)))
+                _events.tryEmit(ListingEvent.Decided(pending.listing.id))
                 load()
             } catch (e: CancellationException) {
                 throw e

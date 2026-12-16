@@ -388,4 +388,7 @@
         <item quantity="one">මෙතෙක් මූලාරම්භ %sක් එක් කරන ලදී; ඉතිරිය පසුව එයි</item>
         <item quantity="other">මෙතෙක් මූලාරම්භ %sක් එක් කරන ලදී; ඉතිරිය පසුව එයි</item>
     </plurals>
+    <string name="feeds_post_publishing">ඔබේ අනෙක් ගිණුම් වෙත යවමින්</string>
+    <string name="feeds_post_publish_failed">ඔබේ පළ කිරීමේ සියලු පිටපත් යවා නැත</string>
+    <string name="feeds_comment_not_sent">යවා නැත</string>
 </resources>

@@ -13,6 +13,7 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -78,5 +79,24 @@ class SettingRowTest {
         assertEquals(2, chosen)
         rule.onNodeWithText("Clear").performClick()
         assertEquals(listOf(""), saves)
+    }
+
+    @Test
+    fun `a secret file setting is uploaded as a file, set or not by what the server says is stored`() {
+        // The server blanks a secret's value and says whether one is stored in `set`.
+        val account = SystemSetting(name = "fcm.service_account", value = "", default = "", pattern = "text", secret = true)
+        var setting by mutableStateOf(account)
+        var chosen = 0
+        rule.setContent {
+            SettingRow(setting = setting, pending = null, isSaving = false, themes = emptyList(), onSave = {}, onChooseFile = { chosen++ })
+        }
+        // THE POINT: a file to choose, not a single-line field to paste into.
+        rule.onNode(hasSetTextAction()).assertDoesNotExist()
+        rule.onNodeWithText("Choose file").performClick()
+        assertEquals(1, chosen)
+        setting = account.copy(set = true)
+        rule.waitForIdle()
+        rule.onNodeWithText("Configured").assertExists()
+        rule.onNodeWithText("Replace").assertExists()
     }
 }

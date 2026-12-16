@@ -10,6 +10,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -24,7 +25,12 @@ import org.mochios.android.util.webUri
  * sign-in and the tapped button keeps its spinner; once it turns false without
  * this leaving the screen, the start-up failed and the spinner stops.
  * [failure] is why the start-up refused the sign-in it was made for: the flow
- * goes back to the email step and says so. [viewModel] is the activity's.
+ * goes back to the email step and says so. [entry] is the app's entry into the
+ * flow ([org.mochios.android.ui.AuthStage.NeedsLogin.entry]): composed afresh
+ * for each, so nothing the activity saved of an earlier entry (its marks, its
+ * back stack) is taken for this one, and started again once for each, which
+ * the activity recreated, holding the same entry, does not repeat.
+ * [viewModel] is the activity's.
  */
 @Composable
 fun AuthNavigation(
@@ -32,34 +38,46 @@ fun AuthNavigation(
     oauthScheme: String? = null,
     signingIn: Boolean = false,
     failure: MochiError? = null,
+    entry: Long = 0L,
     viewModel: AuthViewModel = hiltViewModel()
+) {
+    key(entry) {
+        AuthFlow(onAuthenticated, oauthScheme, signingIn, failure, entry, viewModel)
+    }
+}
+
+@Composable
+private fun AuthFlow(
+    onAuthenticated: () -> Unit,
+    oauthScheme: String?,
+    signingIn: Boolean,
+    failure: MochiError?,
+    entry: Long,
+    viewModel: AuthViewModel,
 ) {
     val navController = rememberNavController()
     val uiState by viewModel.uiState.collectAsState()
     val context = androidx.compose.ui.platform.LocalContext.current
 
-    // What the flow has done with the view model, kept across the activity
-    // being recreated (rotated, its theme changed, its window resized), which
-    // keeps the view model. Kept beside the view model's name: a process
-    // restored after its death hands the marks back to whichever flow shows
-    // first, which may be long after a stage without the flow (the account
-    // choice) was restored, and with the new process's view model used since;
-    // marks of another view model count as none, an entry afresh.
+    // What the flow has done with the view model in this entry, kept across
+    // the activity being recreated (rotated, its theme changed, its window
+    // resized), which keeps the view model. Kept beside the view model's
+    // name: a process restored after its death numbers its entries afresh,
+    // so may hand back marks saved at the same entry, done with a view model
+    // gone with it; marks of another view model count as none.
     val marks = rememberSaveable(saver = Marks.Saver) { Marks(viewModel.instance) }
         .also { it.claim(viewModel.instance) }
 
     // The AuthViewModel is activity-scoped and survives logout, so it still
     // holds the previous user's email and BeginResult. Wipe that on entry so
-    // the flow always restarts at the email step. Only on entry: an activity
-    // recreated keeps the step the flow is at, a pending network sign-in
-    // included. So is one that came back with a process ended while the
-    // flow was on screen (AuthViewModel.enter); the app drops it once it
-    // shows a stage of its own (LeaveSignIn).
+    // the flow always restarts at the email step. Only on entry, which the
+    // view model decides, as it outlives the activity: an activity recreated
+    // keeps the step the flow is at, a pending network sign-in included. So
+    // is one that came back with a process ended while the flow was on screen
+    // (AuthViewModel.enter); the app drops it once it shows a stage of its
+    // own (LeaveSignIn).
     LaunchedEffect(Unit) {
-        if (!marks.entered) {
-            marks.entered = true
-            viewModel.enter()
-        }
+        viewModel.enter(entry)
     }
 
     // The spinner a finished sign-in left running stops once the start-up
@@ -252,14 +270,13 @@ fun AuthNavigation(
 }
 
 /**
- * What the sign-in flow has done with the view model [owner] names: entered it
- * ([entered]), seen a sign-in it finished start up ([starting]), told the
- * refusal standing ([refused]). Read only by the flow's effects, so plain
- * fields; saved as they stand when the activity saves its state.
+ * What the sign-in flow has done with the view model [owner] names in one
+ * entry: seen a sign-in it finished start up ([starting]), told the refusal
+ * standing ([refused]). Read only by the flow's effects, so plain fields;
+ * saved as they stand when the activity saves its state.
  */
 private class Marks(
     var owner: String,
-    var entered: Boolean = false,
     var starting: Boolean = false,
     var refused: Boolean = false,
 ) {
@@ -267,15 +284,14 @@ private class Marks(
     fun claim(instance: String) {
         if (owner == instance) return
         owner = instance
-        entered = false
         starting = false
         refused = false
     }
 
     companion object {
         val Saver = listSaver<Marks, Any>(
-            save = { listOf(it.owner, it.entered, it.starting, it.refused) },
-            restore = { Marks(it[0] as String, it[1] as Boolean, it[2] as Boolean, it[3] as Boolean) },
+            save = { listOf(it.owner, it.starting, it.refused) },
+            restore = { Marks(it[0] as String, it[1] as Boolean, it[2] as Boolean) },
         )
     }
 }

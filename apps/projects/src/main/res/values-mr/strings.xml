@@ -338,4 +338,7 @@
     <string name="projects_create_attachments_failed">संलग्न करता आले नाही: %1$s</string>
     <string name="projects_activity_unknown">अज्ञात</string>
     <string name="projects_create_allow_search">कोणालाही प्रकल्प शोधण्याची परवानगी द्या</string>
+    <string name="projects_create_attachment_unreadable">फाइल वाचण्यात अयशस्वी</string>
+    <string name="projects_request_merge_failed">ब्रांच मर्ज करता आल्या नाहीत.</string>
+    <string name="projects_request_merge_unrecorded">ब्रांच मर्ज झाल्या, पण मर्ज विनंती अद्याप मर्ज केलेली म्हणून चिन्हांकित करता आली नाही.</string>
 </resources>

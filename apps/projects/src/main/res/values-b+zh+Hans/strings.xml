@@ -336,4 +336,7 @@
     <string name="projects_create_attachments_failed">无法附加：%1$s</string>
     <string name="projects_activity_unknown">未知</string>
     <string name="projects_create_allow_search">允许任何人搜索项目</string>
+    <string name="projects_create_attachment_unreadable">读取文件失败</string>
+    <string name="projects_request_merge_failed">无法合并这些分支。</string>
+    <string name="projects_request_merge_unrecorded">分支已合并，但暂时无法将合并请求标记为已合并。</string>
 </resources>

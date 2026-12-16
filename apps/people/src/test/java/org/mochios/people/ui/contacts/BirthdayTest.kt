@@ -237,7 +237,7 @@ class BirthdayFormTest {
                 ContactFields(form = state, books = emptyList(), onChange = {
                     state = it
                     form = it
-                })
+                }, revealed = emptySet(), onRevealed = {})
             }
         }
         val day = rule.onNodeWithContentDescription("Day").performScrollTo()

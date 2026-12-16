@@ -338,4 +338,7 @@
     <string name="projects_create_attachments_failed">Liittäminen epäonnistui: %1$s</string>
     <string name="projects_activity_unknown">Tuntematon</string>
     <string name="projects_create_allow_search">Salli kenen tahansa etsiä projektia</string>
+    <string name="projects_create_attachment_unreadable">Tiedoston lukeminen epäonnistui</string>
+    <string name="projects_request_merge_failed">Haaroja ei voitu yhdistää.</string>
+    <string name="projects_request_merge_unrecorded">Haarat yhdistettiin, mutta yhdistämispyyntöä ei vielä voitu merkitä yhdistetyksi.</string>
 </resources>

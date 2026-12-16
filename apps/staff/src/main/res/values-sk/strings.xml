@@ -468,6 +468,7 @@
     <string name="staff_audit_action_order_refund_failed">Vrátenie peňazí zlyhalo</string>
     <string name="staff_audit_action_payment_refunded">Platba vrátená</string>
     <string name="staff_audit_action_payment_refund_failed">Vrátenie platby zlyhalo</string>
+    <string name="staff_audit_action_payment_refund_partial">Platba čiastočne vrátená</string>
     <string name="staff_audit_reason_payment_unavailable">Platba nie je k dispozícii</string>
     <string name="staff_audit_reason_duplicate">Účet Stripe je prepojený s iným účtom</string>
     <string name="staff_audit_via_staff">Vrátené personálom</string>
@@ -494,4 +495,14 @@
         <item quantity="few">Vrátené %1$s; %2$s platby sa nepodarilo vrátiť</item>
         <item quantity="other">Vrátené %1$s; %2$s platieb sa nepodarilo vrátiť</item>
     </plurals>
+    <string name="staff_listing_created">Vytvorené</string>
+    <string name="staff_listing_pricing">Ceny</string>
+    <string name="staff_listing_pricing_auction">Aukcia</string>
+    <string name="staff_listing_pricing_fixed">Pevná cena</string>
+    <string name="staff_listing_pricing_pwyw">Zaplaťte, koľko chcete</string>
+    <string name="staff_listing_pricing_subscription">Predplatné</string>
+    <string name="staff_listing_type">Typ</string>
+    <string name="staff_listing_factor_ai_unavailable">Hodnotenie AI nie je k dispozícii</string>
+    <string name="staff_listing_factor_no_factors">Nízke skóre bez podporných faktorov</string>
+    <string name="staff_listing_factor_parse_error">Odpoveď AI je nečitateľná</string>
 </resources>

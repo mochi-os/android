@@ -697,4 +697,12 @@
     <string name="system_status_bluesky_relay">Bluesky errelea</string>
     <string name="domain_handles">Erabiltzaile-izenak</string>
     <string name="domain_handles_open">Ireki denentzat</string>
+    <string name="system_settings_file_large">Fitxategia handiegia da</string>
+    <string name="account_data_new">Esportazio berria</string>
+    <string name="sessions_tokens">Tokenak</string>
+    <string name="sessions_revoke_token_title">Token hau baliogabetu?</string>
+    <string name="sessions_revoke_token_message">Erabiltzen duen ezerk ezin izango du zure izenean jardun.</string>
+    <string name="domain_tls_off_title">Ziurtagiri automatikoak desaktibatu?</string>
+    <string name="domain_tls_off_message">Ez da ziurtagiririk instalatu \"%1$s\" domeinurako, beraz, HTTPS bidez zerbitzatzeari utziko dio bat instalatu arte.</string>
+    <string name="domain_tls_off">Desaktibatu</string>
 </resources>

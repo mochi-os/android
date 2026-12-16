@@ -340,4 +340,7 @@
     <string name="projects_create_attachments_failed">هاوپێچکردن نەکرا: %1$s</string>
     <string name="projects_activity_unknown">نەناسراو</string>
     <string name="projects_create_allow_search">ڕێگە بدە بە هەرکەسێک بگەڕێت بۆ پڕۆژە</string>
+    <string name="projects_create_attachment_unreadable">خوێندنەوەی فایل سەرکەوتوو نەبوو</string>
+    <string name="projects_request_merge_failed">لقەکان نەتوانران ئاوێتە بکرێن.</string>
+    <string name="projects_request_merge_unrecorded">لقەکان ئاوێتە کران، بەڵام هێشتا نەتوانرا داواکاری ئاوێتەکردن وەک ئاوێتەکراو نیشان بکرێت.</string>
 </resources>

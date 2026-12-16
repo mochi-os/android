@@ -97,20 +97,28 @@ class MarketRepository @Inject constructor(
     private val ownAccount = SharedRead(ACCOUNT_LIFETIME, readScope) { readAccount(null) }
 
     /**
-     * The account [id], or the user's own when null. The user's own is shared
-     * with other screens asking at the same time and held briefly; [fresh]
-     * reads it again, for a check the user asked for.
+     * The user's own account, shared with other screens asking at the same
+     * time and held briefly; [fresh] reads it again, for a check the user
+     * asked for. Another account is read with [getProfile].
      */
-    suspend fun getAccount(id: String? = null, fresh: Boolean = false): Account {
-        if (id != null) {
-            return readAccount(id)
-        }
-        return ownAccount.get(fresh)
-    }
+    suspend fun getAccount(fresh: Boolean = false): Account = ownAccount.get(fresh)
 
     private suspend fun readAccount(id: String?): Account {
         return try {
             api.getAccount(id).unwrap()
+        } catch (e: Exception) {
+            throw e.toMochiError()
+        }
+    }
+
+    /**
+     * The public profile of the account [id] (an id or a fingerprint), as
+     * any visitor sees it: the user's own profile shows the listings and
+     * sales buyers see, which their own record from [getAccount] lacks.
+     */
+    suspend fun getProfile(id: String): Account {
+        return try {
+            api.getProfile(id).unwrap()
         } catch (e: Exception) {
             throw e.toMochiError()
         }
@@ -358,19 +366,31 @@ class MarketRepository @Inject constructor(
         }
     }
 
-    /** A listing read or shown lately, and when, for [getListingsByIds]. */
+    /** A listing card shown lately, and when, for [getListingsByIds]. */
     private class KnownListing(val listing: Listing, val read: Long)
 
-    /** Listings by id, as last read or shown, for strips that list them again. */
+    /**
+     * Listing cards by id, as last shown, for strips that list them again.
+     * Only cards: a listing page's bare row carries no photo and no seller,
+     * so a strip drawing it would show a listing that has photos with none.
+     */
     private val knownListings = ConcurrentHashMap<String, KnownListing>()
 
     /** The listing pages' reads under way, which [getListingsByIds] may join. */
     private val listingReads = ConcurrentHashMap<String, Deferred<ListingDetailResponse>>()
 
     /**
-     * Read listing [id] for its page, always from the server. Its answer is
-     * kept for [getListingsByIds], and a strip asking for it meanwhile waits on
-     * this read rather than making its own.
+     * Whether this listing is a card, with its seller's name and first photo:
+     * search, the batch and a card's own copy are, and so is a listing page's
+     * answer from a Comptroller that answers it as a card. One from before
+     * sends no seller name with the page's bare row.
+     */
+    private val Listing.card: Boolean get() = sellerName != null
+
+    /**
+     * Read listing [id] for its page, always from the server. An answer that
+     * is a card is kept for [getListingsByIds], and a strip asking for it
+     * meanwhile waits on this read rather than making its own.
      */
     suspend fun getListing(id: String): ListingDetailResponse {
         val read = readScope.async {
@@ -383,7 +403,7 @@ class MarketRepository @Inject constructor(
         listingReads[id] = read
         try {
             val response = read.await()
-            remember(response.listing)
+            if (response.listing.card) remember(response.listing)
             return response
         } finally {
             listingReads.remove(id, read)
@@ -396,12 +416,12 @@ class MarketRepository @Inject constructor(
     }
 
     /**
-     * Resolve listings by id, in the order asked: from those read or shown in
-     * the last [KNOWN_LISTING_LIFETIME] milliseconds, then a listing page's read
-     * under way, and the rest in one `listings/viewer/batch` call. An id the
-     * batch leaves out is gone (removed, held or unknown) and is left out
-     * here; a batch call that fails throws, so a caller never takes its ids
-     * for gone.
+     * Resolve listings by id as cards, in the order asked: from those shown in
+     * the last [KNOWN_LISTING_LIFETIME] milliseconds, then a listing page's
+     * read under way that answers a card, and the rest in one
+     * `listings/viewer/batch` call. An id the batch leaves out is gone
+     * (removed, held or unknown) and is left out here; a batch call that
+     * fails throws, so a caller never takes its ids for gone.
      */
     suspend fun getListingsByIds(ids: List<String>): List<Listing> {
         val now = SystemClock.elapsedRealtime()
@@ -414,7 +434,7 @@ class MarketRepository @Inject constructor(
             if (id in found) continue
             val reading = listingReads[id] ?: continue
             try {
-                found[id] = reading.await().listing
+                reading.await().listing.takeIf { listing -> listing.card }?.let { listing -> found[id] = listing }
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Exception) {
@@ -1004,6 +1024,39 @@ class MarketRepository @Inject constructor(
         }
     }
 
+    /**
+     * The whole audit trail of [objectId], page after page, as the web's
+     * timeline reads it: each page the largest the Comptroller answers, each
+     * entry once by id, newest first as answered. A page that adds nothing,
+     * or that hands back the cursor it was asked with, ends it, and so does a
+     * cursor answered twice, so a server repeating itself cannot hold the read
+     * in a loop.
+     */
+    suspend fun auditTrail(kind: String, objectId: String): List<AuditEvent> {
+        val entries = LinkedHashMap<String, AuditEvent>()
+        val asked = HashSet<String>()
+        var page = 1
+        var after: String? = null
+        while (true) {
+            val answer = auditObject(kind, objectId, page = page, limit = AUDIT_PAGE_LIMIT, after = after)
+            val held = entries.size
+            for (entry in answer.audit) entries.putIfAbsent(entry.id, entry)
+            // Null: the answer names no cursor, so the total says whether more
+            // follow; empty: nothing follows.
+            val next = when {
+                entries.size == held -> ""
+                answer.next != null && answer.next == after -> ""
+                else -> answer.next
+            }
+            val more = if (next == null) entries.size < answer.total else next.isNotEmpty()
+            if (!more) break
+            if (next != null && !asked.add(next)) break
+            after = next
+            page += 1
+        }
+        return entries.values.toList()
+    }
+
     // Last, so every field it clears is in place.
     init {
         // What is held is one account's: its own market account, and listing
@@ -1039,5 +1092,8 @@ class MarketRepository @Inject constructor(
 
         /** The most ids one `listings/viewer/batch` call takes. */
         private const val BATCH_LIMIT = 100
+
+        /** The most rows one page of `audit/object` answers. */
+        private const val AUDIT_PAGE_LIMIT = 100
     }
 }

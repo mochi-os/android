@@ -742,4 +742,8 @@
     <string name="market_checkout_unpaid">Betaling niet voltooid</string>
     <string name="market_checkout_check_failed">Betaling controleren mislukt</string>
     <string name="market_checkout_payment_processing">Betaling wordt verwerkt</string>
+    <string name="market_region_field_no_results">Geen resultaten gevonden</string>
+    <string name="market_checkout_shipping_none">Deze advertentie wordt niet naar dit land verzonden: %1$s</string>
+    <string name="market_listing_detail_closing">Veiling wordt gesloten…</string>
+    <string name="market_listing_detail_sale_lapsed">Je hebt niet op tijd betaald, dus deze verkoop is vervallen.</string>
 </resources>

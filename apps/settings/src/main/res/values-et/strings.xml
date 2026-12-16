@@ -697,4 +697,12 @@
     <string name="system_status_bluesky_relay">Bluesky relee</string>
     <string name="domain_handles">Kasutajanimed</string>
     <string name="domain_handles_open">Ava kõigile</string>
+    <string name="system_settings_file_large">Fail on liiga suur</string>
+    <string name="account_data_new">Uus eksport</string>
+    <string name="sessions_tokens">Tokenid</string>
+    <string name="sessions_revoke_token_title">Kas võtta see token ära?</string>
+    <string name="sessions_revoke_token_message">Miski, mis seda kasutab, ei saa enam sinu nimel tegutseda.</string>
+    <string name="domain_tls_off_title">Kas lülitada automaatsed sertifikaadid välja?</string>
+    <string name="domain_tls_off_message">\"%1$s\" jaoks ei ole sertifikaati paigaldatud, seega lõpetab see HTTPS-i kaudu teenindamise, kuni te selle paigaldate.</string>
+    <string name="domain_tls_off">Lülita välja</string>
 </resources>

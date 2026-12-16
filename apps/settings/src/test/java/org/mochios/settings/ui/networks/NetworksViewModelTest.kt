@@ -83,9 +83,13 @@ class NetworksViewModelTest {
     /** Holds the list back while it is set. */
     @Volatile private var dataGate: CountDownLatch? = null
 
+    /** Holds a handle's release back while it is set. */
+    @Volatile private var releaseGate: CountDownLatch? = null
+
     /** Whether the server refuses a password, an account's keys, or a name's check. */
     @Volatile private var passwordRefused = false
     @Volatile private var keysRefused = false
+    @Volatile private var keysReplaceRefused = false
     @Volatile private var availableRefused = false
 
     /**
@@ -165,9 +169,13 @@ class NetworksViewModelTest {
                         accountGate?.await(5, TimeUnit.SECONDS)
                         json("""{}""")
                     }
-                    "settings/-/user/networks/handle/release" -> json("""{"released": true}""")
+                    "settings/-/user/networks/handle/release" -> {
+                        releaseGate?.await(5, TimeUnit.SECONDS)
+                        json("""{"released": true}""")
+                    }
                     "settings/-/user/networks/account/move" -> json("""{"id": "f1", "moved": "https://b.example/users/alice"}""")
-                    "settings/-/user/networks/account/keys/replace" -> json("""{"replaced": true}""")
+                    "settings/-/user/networks/account/keys/replace" ->
+                        if (keysReplaceRefused) refused(400, "Keys are locked") else json("""{"replaced": true}""")
                     "_/auth/oauth/exchange" -> json("""{"linked": "l2"}""")
                     else -> MockResponse().setResponseCode(404)
                 }
@@ -187,6 +195,8 @@ class NetworksViewModelTest {
 
     @After
     fun end() {
+        releaseGate?.countDown()
+        accountGate?.countDown()
         models.clear()
         server.shutdown()
     }
@@ -235,10 +245,49 @@ class NetworksViewModelTest {
         until { model.uiState.value.data != null }
         val handle = Handle(name = "alice", domain = "a.example")
         model.create(handle, "bluesky")
-        assertEquals(mapOf("alice/bluesky" to true), model.uiState.value.moving)
+        assertEquals(mapOf("a.example/alice/bluesky" to true), model.uiState.value.moving)
         accountGate!!.countDown()
         until { model.uiState.value.moving.isEmpty() }
         assertTrue(model.uiState.value.busy.isEmpty())
+    }
+
+    @Test
+    fun `a network switched on for one handle leaves the same name on another domain alone`() {
+        accountGate = CountDownLatch(1)
+        val model = model()
+        until { model.uiState.value.data != null }
+        val one = Handle(name = "alice", domain = "a.example")
+        val two = Handle(name = "alice", domain = "b.example")
+        model.create(one, "fediverse")
+        // THE POINT: the other domain's alice is neither moved nor busy, and
+        // her own switch, tapped meanwhile, is taken and queued.
+        assertEquals(setOf(networkKey(one, "fediverse")), model.uiState.value.moving.keys)
+        assertFalse(networkKey(two, "fediverse") in model.uiState.value.busy)
+        model.create(two, "fediverse")
+        assertEquals(setOf(networkKey(one, "fediverse"), networkKey(two, "fediverse")), model.uiState.value.busy)
+        accountGate!!.countDown()
+        until { sent("settings/-/user/networks/account/create").size == 2 && model.uiState.value.busy.isEmpty() }
+        assertEquals(listOf("a.example", "b.example"), sent("settings/-/user/networks/account/create").map { it["domain"] })
+    }
+
+    @Test
+    fun `a second handle's release, proven while the first still runs, is queued behind it and sent`() {
+        releaseGate = CountDownLatch(1)
+        val model = model()
+        until { model.uiState.value.data != null }
+        val one = Handle(name = "alice", domain = "a.example")
+        val two = Handle(name = "bob", domain = "a.example")
+        model.release(one)
+        model.stepUp.prove("proof1")
+        until { sent("settings/-/user/networks/handle/release").size == 1 }
+        model.release(two)
+        model.stepUp.prove("proof2")
+        until { releaseKey(two) in model.uiState.value.busy }
+        // THE POINT: both are busy under their own handle, neither dropped.
+        assertEquals(setOf(releaseKey(one), releaseKey(two)), model.uiState.value.busy)
+        releaseGate!!.countDown()
+        until { sent("settings/-/user/networks/handle/release").size == 2 && model.uiState.value.busy.isEmpty() }
+        assertEquals(listOf("alice", "bob"), sent("settings/-/user/networks/handle/release").map { it["name"] })
     }
 
     @Test
@@ -251,7 +300,7 @@ class NetworksViewModelTest {
         settle()
         // THE POINT: the account is made, but the list the switch falls back
         // to has not landed, so the switch stays where it was moved.
-        assertEquals(mapOf("alice/fediverse" to true), model.uiState.value.moving)
+        assertEquals(mapOf("a.example/alice/fediverse" to true), model.uiState.value.moving)
         dataGate!!.countDown()
         until { model.uiState.value.moving.isEmpty() }
     }
@@ -320,24 +369,31 @@ class NetworksViewModelTest {
         val collecting = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.Main).launchCollect(model, said)
         val account = NetworkAccount(id = "b1", type = "bluesky", hosted = true)
         var closed = 0
+        val refusals = CopyOnWriteArrayList<String>()
+        // What the change answered: the snackbar's words once moved, the
+        // dialog's once refused.
         fun move(name: String): String {
-            val before = said.size
-            model.handle(account, name, "example.com") { closed++ }
-            until { said.size > before && model.uiState.value.busy.isEmpty() }
-            return said.last()
+            val spoken = said.size
+            val told = refusals.size
+            model.handle(account, name, "example.com") { if (it == null) closed++ else refusals += it }
+            until { (said.size > spoken || refusals.size > told) && model.uiState.value.busy.isEmpty() }
+            return if (refusals.size > told) refusals.last() else said.last()
         }
         assertEquals(context.getString(R.string.networks_moved), move("alicia_y"))
         // THE POINT: the move names the domain the user was shown, so the
         // server can refuse it if the account would now go elsewhere.
         assertEquals(listOf(mapOf("id" to "b1", "handle" to "alicia_y", "domain" to "example.com")), sent("settings/-/user/networks/account/update"))
         assertEquals(1, closed)
+        val spoken = said.size
         updateRefused = true
         updateReason = "That handle is no longer free"
         assertEquals("That handle is no longer free", move("zoe"))
         updateReason = ""
         assertEquals(context.getString(R.string.networks_move_failed), move("zoe"))
-        // Refused, the dialog stays open.
+        // Refused, the dialog stays open and is told why; the snackbar under
+        // it is not.
         assertEquals(1, closed)
+        assertEquals(spoken, said.size)
         collecting.cancel()
     }
 
@@ -610,6 +666,48 @@ class NetworksViewModelTest {
         // THE POINT: a refused home feed stops there; no password is made.
         assertEquals(listOf("home"), order.toList())
         assertEquals("", model.passwordDialog.value!!.password)
+        // And the dialog, still open, says why.
+        assertEquals("The feed is not public", model.passwordDialog.value!!.refusal)
+    }
+
+    @Test
+    fun `a change asked for from a dialog is refused into that dialog, not the snackbar under it`() {
+        val model = model()
+        until { model.uiState.value.data != null }
+        val said = CopyOnWriteArrayList<String>()
+        val collecting = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.Main).launchCollect(model, said)
+        updateRefused = true
+        updateReason = "That name is too long"
+        val answers = CopyOnWriteArrayList<String?>()
+        model.rename(NetworkAccount(id = "b1", type = "bluesky", hosted = true), "Work") { answers += it }
+        until { answers.isNotEmpty() && model.uiState.value.busy.isEmpty() }
+        settle()
+        assertEquals(listOf<String?>("That name is too long"), answers)
+        assertEquals(emptyList<String>(), said.toList())
+        // A change made from the list itself is still said in the snackbar.
+        model.toggleProfile(NetworkAccount(id = "b1", type = "bluesky", hosted = true))
+        until { said.isNotEmpty() && model.uiState.value.busy.isEmpty() }
+        assertEquals(listOf("That name is too long"), said.toList())
+        collecting.cancel()
+    }
+
+    @Test
+    fun `a refused key replacement is said in the open Keys dialog, and cleared when another is asked for`() {
+        keysReplaceRefused = true
+        val model = model()
+        until { model.uiState.value.data != null }
+        val account = NetworkAccount(id = "f1", type = "fediverse", hosted = true)
+        model.openKeys(account)
+        until { model.keysDialog.value?.keys != null }
+        model.replaceKeys(account)
+        model.stepUp.prove("proof")
+        until { model.keysDialog.value?.refusal != null && model.uiState.value.busy.isEmpty() }
+        assertEquals("Keys are locked", model.keysDialog.value!!.refusal)
+        keysReplaceRefused = false
+        model.replaceKeys(account)
+        model.stepUp.prove("again")
+        until { sent("settings/-/user/networks/account/keys/replace").size == 2 && model.uiState.value.busy.isEmpty() }
+        assertNull(model.keysDialog.value!!.refusal)
     }
 
     @Test
@@ -632,10 +730,13 @@ class NetworksViewModelTest {
         // answered it, so the retry is not asked for a home feed again.
         val open = model.passwordDialog.value!!
         assertEquals("n", open.account.home)
+        // The failed mint is said in the dialog.
+        assertEquals("Not now", open.refusal)
         passwordRefused = false
         model.password(open.account, "Phone", null)
         model.stepUp.prove("two")
         until { model.passwordDialog.value?.password?.isNotEmpty() == true }
+        assertNull(model.passwordDialog.value!!.refusal)
         assertEquals(1, sent("settings/-/user/networks/account/home").size)
         assertEquals(listOf("one", "two"), sent("settings/-/user/networks/account/password").map { it["token"] })
     }

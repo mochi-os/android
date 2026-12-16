@@ -671,6 +671,97 @@ class CalendarFlowTest {
         assertTrue(written, written.contains("\"value\":\"20261013T150000\""))
     }
 
+    /**
+     * Daily at 11:00 London from 2 October 2026, whose occurrences from the
+     * 5th on an override for this and future occurrences moved to 12:00 and
+     * renamed Later.
+     */
+    private val RANGED = """[
+        {"name": "VEVENT", "properties": [
+            {"name": "UID", "params": {}, "value": "uid-1"},
+            {"name": "SUMMARY", "params": {}, "value": "Stand-up"},
+            {"name": "DTSTART", "params": {"TZID": ["Europe/London"]}, "value": "20261002T110000"},
+            {"name": "DTEND", "params": {"TZID": ["Europe/London"]}, "value": "20261002T120000"},
+            {"name": "RRULE", "params": {}, "value": "FREQ=DAILY"}
+        ], "components": []},
+        {"name": "VEVENT", "properties": [
+            {"name": "UID", "params": {}, "value": "uid-1"},
+            {"name": "SUMMARY", "params": {}, "value": "Later"},
+            {"name": "RECURRENCE-ID", "params": {"TZID": ["Europe/London"], "RANGE": ["THISANDFUTURE"]}, "value": "20261005T110000"},
+            {"name": "DTSTART", "params": {"TZID": ["Europe/London"]}, "value": "20261005T120000"},
+            {"name": "DTEND", "params": {"TZID": ["Europe/London"]}, "value": "20261005T130000"}
+        ], "components": []}
+    ]"""
+
+    /**
+     * [RANGED]'s 8th, which the listing draws from the override that governs
+     * it, at 12:00 as Later, dragged an hour later with [scope]: each
+     * component the write sends, the new series' for "This and following",
+     * its `RECURRENCE-ID`, start, end and title.
+     */
+    private fun governed(scope: org.mochios.calendars.ui.editor.Scope): List<List<String?>> {
+        weekly = true
+        kept = RANGED
+        val model = model()
+        val said = said(model)
+        val listed = utc("2026-10-08T11:00:00Z")
+        val instance = org.mochios.calendars.model.Instance(
+            event = "e1", calendar = "c1", summary = "Later", start = listed, finish = listed + 3_600,
+            recurring = true, replaced = utc("2026-10-08T10:00:00Z"), override = utc("2026-10-05T10:00:00Z"),
+            zone = org.mochios.calendars.model.Zone("Europe/London", "Europe/London"),
+        )
+        model.move(instance, listed + 3_600, listed + 7_200, scope)
+        until { said.isNotEmpty() }
+        assertEquals(CalendarEvent.Moved, said.single())
+        val following = scope == org.mochios.calendars.ui.editor.Scope.FOLLOWING
+        return com.google.gson.JsonParser.parseString(written).asJsonObject
+            .getAsJsonArray(if (following) "following" else "components")
+            .map { component ->
+                component.asJsonObject.getAsJsonArray("properties").associate { property ->
+                    property.asJsonObject.get("name").asString to property.asJsonObject.get("value").asString
+                }
+            }
+            .sortedBy { it["RECURRENCE-ID"].orEmpty() }
+            .map { component -> listOf("RECURRENCE-ID", "DTSTART", "DTEND", "SUMMARY").map { component[it] } }
+    }
+
+    /**
+     * "This event" on an occurrence an override for this and future
+     * occurrences governs writes an override of its own from that override,
+     * where it was dropped, an hour after where it was drawn.
+     */
+    @Test
+    fun `a governed occurrence dragged with this event is written from its override where it was dropped`() {
+        assertEquals(
+            listOf(
+                listOf(null, "20261002T110000", "20261002T120000", "Stand-up"),
+                listOf("20261005T110000", "20261005T120000", "20261005T130000", "Later"),
+                listOf("20261008T110000", "20261008T130000", "20261008T140000", "Later"),
+            ),
+            governed(org.mochios.calendars.ui.editor.Scope.ONE),
+        )
+    }
+
+    /** "All events" from it moves the series, and the override, the hour it was dragged. */
+    @Test
+    fun `a governed occurrence dragged with all events moves the series by the drag alone`() {
+        assertEquals(
+            "THE POINT: an hour, not two, and Stand-up still",
+            listOf(
+                listOf(null, "20261002T120000", "20261002T130000", "Stand-up"),
+                listOf("20261005T120000", "20261005T130000", "20261005T140000", "Later"),
+            ),
+            governed(org.mochios.calendars.ui.editor.Scope.ALL),
+        )
+    }
+
+    /** "This and following" from it goes on from the override's details where it was dropped. */
+    @Test
+    fun `a governed occurrence dragged with this and following goes on from its override where it was dropped`() {
+        val written = governed(org.mochios.calendars.ui.editor.Scope.FOLLOWING)
+        assertEquals("THE POINT: Later at 13:00", listOf(null, "20261008T130000", "20261008T140000", "Later"), written.first())
+    }
+
     @Test
     fun `a block dropped in the band is written all day from the day it landed on`() {
         val model = model()

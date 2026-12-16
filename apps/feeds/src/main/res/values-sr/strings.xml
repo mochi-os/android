@@ -410,4 +410,7 @@
         <item quantity="few">Досад су додата %s извора; остало следи</item>
         <item quantity="other">Досад је додато %s извора; остало следи</item>
     </plurals>
+    <string name="feeds_post_publishing">Слање на ваше остале налоге</string>
+    <string name="feeds_post_publish_failed">Нису послате све копије ваше објаве</string>
+    <string name="feeds_comment_not_sent">Није послато</string>
 </resources>

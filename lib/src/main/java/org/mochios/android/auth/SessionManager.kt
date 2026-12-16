@@ -37,6 +37,7 @@ import okhttp3.CookieJar
 import okhttp3.HttpUrl
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import org.mochios.android.account.MochiAccount
+import org.mochios.android.files.Staging
 import org.mochios.android.push.MochiPushClient
 import org.mochios.android.sync.CalendarsSync
 import org.mochios.android.sync.ContactsSync
@@ -56,6 +57,7 @@ private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(na
 @Singleton
 class SessionManager internal constructor(
     private val context: Context,
+    vault: Vault = Keystore(KEYSTORE_ALIAS),
     private val removed: (String) -> Unit,
 ) {
 
@@ -65,10 +67,11 @@ class SessionManager internal constructor(
      * made for it is retired ([MochiPushClient.unregister]). Kept, the
      * distributor would keep the account's instance and keys, and go on
      * decrypting and showing what a server still pushes to it after it has
-     * gone. A test hears which.
+     * gone. A test hears which, and may hand in the vault values are sealed
+     * with.
      */
     @Inject constructor(@ApplicationContext context: Context) :
-        this(context, { identity -> MochiPushClient.unregister(context, identity) })
+        this(context, removed = { identity -> MochiPushClient.unregister(context, identity) })
 
     companion object {
         private val KEY_SERVER_URL = stringPreferencesKey("server_url")
@@ -129,8 +132,8 @@ class SessionManager internal constructor(
     // The bearer credentials below are wrapped with an AndroidKeyStore key, so
     // a copy of this DataStore file is not a usable session. The layout is
     // unchanged: only the values are wrapped, and a value written before this
-    // existed still reads (see Sealed.open).
-    private val sealed = Sealed(Keystore(KEYSTORE_ALIAS))
+    // existed still reads (see Sealed.open). A test hands in its own vault.
+    private val sealed = Sealed(vault)
 
     val themeAnchors: Flow<ThemeAnchors?> = dataStore.data.map { prefs ->
         val hue = prefs[KEY_THEME_HUE]?.toFloatOrNull() ?: return@map null
@@ -388,31 +391,39 @@ class SessionManager internal constructor(
     private suspend fun keep(cookie: String, identity: String?, origin: String, expected: Long?): Boolean =
         changing.withLock {
             if (expected != null && expected != generation) return@withLock false
+            // The identity the session held signs in, named again on any way
+            // out that did not replace the session: an edit that throws (a
+            // full disk, a key that will not seal) leaves the store as it was.
+            val before = signed.value
             sign(null)
             var kept = false
-            var previous: String? = null
-            dataStore.edit { prefs ->
-                previous = prefs[KEY_SESSION_IDENTITY]
-                val minted = origin.toHttpUrlOrNull() ?: return@edit
-                if (!isServerOrigin(minted, prefs[KEY_SERVER_URL] ?: DEFAULT_SERVER_URL)) return@edit
-                if (identity == null || previous != identity) dropTokens(prefs)
-                prefs[KEY_SESSION_COOKIE] = sealed.seal(cookie)
-                if (identity != null) prefs[KEY_SESSION_IDENTITY] = identity else prefs.remove(KEY_SESSION_IDENTITY)
-                // An account taken up again is no longer leaving ([dropAccount]):
-                // left listed, the next binding of another account, or a
-                // sign-out of a session it never held, would take it off the
-                // phone while it is the one signed in.
-                val leaving = prefs[KEY_LEAVING].orEmpty()
-                if (identity != null && identity in leaving) {
-                    if (leaving.size == 1) prefs.remove(KEY_LEAVING) else prefs[KEY_LEAVING] = leaving - identity
+            try {
+                dataStore.edit { prefs ->
+                    val previous = prefs[KEY_SESSION_IDENTITY]
+                    val minted = origin.toHttpUrlOrNull() ?: return@edit
+                    if (!isServerOrigin(minted, prefs[KEY_SERVER_URL] ?: DEFAULT_SERVER_URL)) return@edit
+                    if (identity == null || previous != identity) dropTokens(prefs)
+                    prefs[KEY_SESSION_COOKIE] = sealed.seal(cookie)
+                    if (identity != null) prefs[KEY_SESSION_IDENTITY] = identity else prefs.remove(KEY_SESSION_IDENTITY)
+                    // An account taken up again is no longer leaving ([dropAccount]):
+                    // left listed, the next binding of another account, or a
+                    // sign-out of a session it never held, would take it off the
+                    // phone while it is the one signed in.
+                    val leaving = prefs[KEY_LEAVING].orEmpty()
+                    if (identity != null && identity in leaving) {
+                        if (leaving.size == 1) prefs.remove(KEY_LEAVING) else prefs[KEY_LEAVING] = leaving - identity
+                    }
+                    prefs.remove(KEY_OAUTH_VERIFIER)
+                    prefs.remove(KEY_OAUTH_NONCE)
+                    kept = true
                 }
-                prefs.remove(KEY_OAUTH_VERIFIER)
-                prefs.remove(KEY_OAUTH_NONCE)
-                kept = true
+            } catch (e: Throwable) {
+                sign(before)
+                throw e
             }
             if (!kept) {
                 // The session held is unchanged, and so is its account.
-                sign(previous)
+                sign(before)
                 return@withLock false
             }
             generation++
@@ -494,8 +505,9 @@ class SessionManager internal constructor(
      * the image cache, which serves a held image by its address without
      * asking the server, so the next account would be shown the previous
      * one's avatars and attachments without the server deciding whether it
-     * may see them; and the documents downloaded to open or share, which the
-     * opener hands to a viewer again without asking.
+     * may see them; the documents downloaded to open or share, which the
+     * opener hands to a viewer again without asking; and what a save or an
+     * upload staged and a process that ended left behind ([Staging]).
      */
     private suspend fun forgetAccount() {
         LastViewedStore.forget(context)
@@ -511,6 +523,7 @@ class SessionManager internal constructor(
             withContext(Dispatchers.IO) { loader.diskCache?.clear() }
         }
         runCatching { withContext(Dispatchers.IO) { AttachmentOpener.forget(context) } }
+        runCatching { withContext(Dispatchers.IO) { Staging.forget(context) } }
     }
 
     suspend fun getBoundIdentity(): String? = dataStore.data.first()[KEY_BOUND_IDENTITY]

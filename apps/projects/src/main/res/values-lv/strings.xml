@@ -341,4 +341,7 @@
     <string name="projects_create_attachments_failed">Neizdevās pievienot: %1$s</string>
     <string name="projects_activity_unknown">Nezināms</string>
     <string name="projects_create_allow_search">Ļaut jebkuram meklēt projektu</string>
+    <string name="projects_create_attachment_unreadable">Neizdevās nolasīt failu</string>
+    <string name="projects_request_merge_failed">Zarus neizdevās apvienot.</string>
+    <string name="projects_request_merge_unrecorded">Zari tika apvienoti, taču sapludināšanas pieprasījumu vēl neizdevās atzīmēt kā apvienotu.</string>
 </resources>

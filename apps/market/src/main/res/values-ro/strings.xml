@@ -749,4 +749,8 @@
     <string name="market_checkout_unpaid">Plată nefinalizată</string>
     <string name="market_checkout_check_failed">Verificarea plății a eșuat</string>
     <string name="market_checkout_payment_processing">Plată în procesare</string>
+    <string name="market_region_field_no_results">Nu s-au găsit rezultate</string>
+    <string name="market_checkout_shipping_none">Acest anunț nu se livrează în această țară: %1$s</string>
+    <string name="market_listing_detail_closing">Licitația se închide…</string>
+    <string name="market_listing_detail_sale_lapsed">Nu ai plătit la timp, așa că această vânzare a expirat.</string>
 </resources>

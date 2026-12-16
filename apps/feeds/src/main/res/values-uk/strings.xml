@@ -432,4 +432,7 @@
         <item quantity="many">Поки додано %s джерел; решту буде додано згодом</item>
         <item quantity="other">Поки додано %s джерела; решту буде додано згодом</item>
     </plurals>
+    <string name="feeds_post_publishing">Надсилання на ваші інші облікові записи</string>
+    <string name="feeds_post_publish_failed">Не всі копії вашого допису було надіслано</string>
+    <string name="feeds_comment_not_sent">Не надіслано</string>
 </resources>

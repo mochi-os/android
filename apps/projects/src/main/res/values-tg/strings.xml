@@ -337,4 +337,7 @@
     <string name="projects_create_attachments_failed">Замима карда нашуд: %1$s</string>
     <string name="projects_activity_unknown">Номаълум</string>
     <string name="projects_create_allow_search">Иҷозат додан, ки ҳар кас лоиҳаро ҷустуҷӯ кунад</string>
+    <string name="projects_create_attachment_unreadable">Хондани файл ба анҷом нарасид</string>
+    <string name="projects_request_merge_failed">Шохаҳоро муттаҳид кардан ғайриимкон буд.</string>
+    <string name="projects_request_merge_unrecorded">Шохаҳо муттаҳид шуданд, аммо дархости муттаҳидсозиро ҳоло ҳамчун муттаҳидшуда қайд кардан ғайриимкон буд.</string>
 </resources>

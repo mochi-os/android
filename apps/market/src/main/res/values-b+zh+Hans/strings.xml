@@ -737,4 +737,8 @@
     <string name="market_checkout_unpaid">付款未完成</string>
     <string name="market_checkout_check_failed">检查付款失败</string>
     <string name="market_checkout_payment_processing">付款处理中</string>
+    <string name="market_region_field_no_results">未找到结果</string>
+    <string name="market_checkout_shipping_none">此商品不配送至该国家/地区：%1$s</string>
+    <string name="market_listing_detail_closing">拍卖即将结束…</string>
+    <string name="market_listing_detail_sale_lapsed">您未按时付款，此笔交易已失效。</string>
 </resources>

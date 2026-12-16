@@ -469,6 +469,7 @@
     <string name="staff_audit_action_order_refund_failed">Қаражатты қайтару сәтсіз аяқталды</string>
     <string name="staff_audit_action_payment_refunded">Төлем қайтарылды</string>
     <string name="staff_audit_action_payment_refund_failed">Төлемді қайтару сәтсіз аяқталды</string>
+    <string name="staff_audit_action_payment_refund_partial">Төлем ішінара қайтарылды</string>
     <string name="staff_audit_reason_payment_unavailable">Төлем қолжетімсіз</string>
     <string name="staff_audit_reason_duplicate">Stripe тіркелгісі басқа тіркелгіге байланыстырылған</string>
     <string name="staff_audit_via_staff">Қызметкерлер қайтарды</string>
@@ -494,4 +495,14 @@
         <item quantity="one">%1$s қайтарылды; %2$s төлемді қайтару мүмкін болмады</item>
         <item quantity="other">%1$s қайтарылды; %2$s төлемді қайтару мүмкін болмады</item>
     </plurals>
+    <string name="staff_listing_created">Құрылды</string>
+    <string name="staff_listing_pricing">Баға белгілеу</string>
+    <string name="staff_listing_pricing_auction">Аукцион</string>
+    <string name="staff_listing_pricing_fixed">Бекітілген баға</string>
+    <string name="staff_listing_pricing_pwyw">Қалағаныңызды төлеңіз</string>
+    <string name="staff_listing_pricing_subscription">Жазылым</string>
+    <string name="staff_listing_type">Түрі</string>
+    <string name="staff_listing_factor_ai_unavailable">AI бағалауы қолжетімсіз</string>
+    <string name="staff_listing_factor_no_factors">Растайтын факторларсыз төмен ұпай</string>
+    <string name="staff_listing_factor_parse_error">AI жауабын оқу мүмкін емес</string>
 </resources>

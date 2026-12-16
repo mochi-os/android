@@ -742,4 +742,8 @@
     <string name="market_checkout_unpaid">پرداخت تکمیل نشد</string>
     <string name="market_checkout_check_failed">بررسی پرداخت ناموفق بود</string>
     <string name="market_checkout_payment_processing">پرداخت در حال پردازش</string>
+    <string name="market_region_field_no_results">نتیجه‌ای یافت نشد</string>
+    <string name="market_checkout_shipping_none">این آگهی به این کشور ارسال نمی‌شود: %1$s</string>
+    <string name="market_listing_detail_closing">حراج در حال بسته شدن است…</string>
+    <string name="market_listing_detail_sale_lapsed">به‌موقع پرداخت نکردید، بنابراین این فروش باطل شد.</string>
 </resources>

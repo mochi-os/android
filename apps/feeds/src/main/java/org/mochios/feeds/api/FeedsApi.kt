@@ -100,13 +100,12 @@ data class PostImageResponse(
     val image: String = ""
 )
 
+// The copies on other networks are made after the answer, so a create says
+// nothing of them: what one went without is the post's `publishing`.
 data class PostCreateResponse(
     val id: String = "",
     val feed: Feed? = null,
     val attachments: List<Attachment> = emptyList(),
-    // What a copy on another network went without, a line each in the
-    // user's language; null where the server sends none.
-    val unsent: List<String>? = null
 )
 
 data class PostEditResponse(
@@ -388,6 +387,10 @@ interface FeedsApi {
         @Field("post") postIds: List<String>
     ): Response<ApiResponse<SuccessResponse>>
 
+    // Sent under an id kept across a failed send (Resend), so a long wait is
+    // safe: the server answers once it has made the post, which may take as
+    // long as it runs an action.
+    @Slow
     @POST("{feedId}/-/post/create")
     suspend fun createPost(
         @Path("feedId") feedId: String,
@@ -433,6 +436,9 @@ interface FeedsApi {
         @Path("postId") postId: String
     ): Response<PostImageResponse>
 
+    // Under a kept id, as createPost: a comment on a feed held elsewhere is
+    // answered only once its owner has taken it.
+    @Slow
     @POST("{feedId}/-/{postId}/comment/create")
     suspend fun createComment(
         @Path("feedId") feedId: String,
@@ -814,12 +820,14 @@ interface FeedsApi {
         @Path("feedId") feedId: String,
     ): Response<PublishState>
 
-    // The account ids as one JSON list, so an empty list still reaches the server.
+    // One account on or off: the server changes that one and leaves the rest
+    // of the list as it stands, so changes made elsewhere meanwhile are kept.
     @FormUrlEncoded
     @POST("{feedId}/-/publish/set")
     suspend fun setPublish(
         @Path("feedId") feedId: String,
-        @Field("accounts") accounts: String,
+        @Field("account") account: String,
+        @Field("on") on: String,
     ): Response<PublishSaved>
 
     @FormUrlEncoded

@@ -468,6 +468,7 @@
     <string name="staff_audit_action_order_refund_failed">Баргардонидани пул ноком шуд</string>
     <string name="staff_audit_action_payment_refunded">Пардохт баргардонида шуд</string>
     <string name="staff_audit_action_payment_refund_failed">Баргардонидани пардохт ноком шуд</string>
+    <string name="staff_audit_action_payment_refund_partial">Пардохт қисман баргардонида шуд</string>
     <string name="staff_audit_reason_payment_unavailable">Пардохт дастнорас аст</string>
     <string name="staff_audit_reason_duplicate">Ҳисоби Stripe ба ҳисоби дигар пайваст аст</string>
     <string name="staff_audit_via_staff">Аз ҷониби кормандон баргардонида шуд</string>
@@ -492,4 +493,14 @@
     <plurals name="staff_payments_toast_unrefunded">
         <item quantity="other">%1$s баргардонида шуд; %2$s пардохтро баргардонидан муяссар нашуд</item>
     </plurals>
+    <string name="staff_listing_created">Эҷодшуда</string>
+    <string name="staff_listing_pricing">Нархгузорӣ</string>
+    <string name="staff_listing_pricing_auction">Музояда</string>
+    <string name="staff_listing_pricing_fixed">Нархи муқарраршуда</string>
+    <string name="staff_listing_pricing_pwyw">Чӣ кадар хоҳӣ пардохт кун</string>
+    <string name="staff_listing_pricing_subscription">Обуна</string>
+    <string name="staff_listing_type">Намуд</string>
+    <string name="staff_listing_factor_ai_unavailable">Баҳодиҳии AI дастрас нест</string>
+    <string name="staff_listing_factor_no_factors">Холи паст бе омилҳои тасдиқкунанда</string>
+    <string name="staff_listing_factor_parse_error">Ҷавоби AI хонда намешавад</string>
 </resources>

@@ -388,4 +388,7 @@
         <item quantity="one">এখন পর্যন্ত %sটি উৎস যোগ করা হয়েছে; বাকিগুলো আসছে</item>
         <item quantity="other">এখন পর্যন্ত %sটি উৎস যোগ করা হয়েছে; বাকিগুলো আসছে</item>
     </plurals>
+    <string name="feeds_post_publishing">আপনার অন্যান্য অ্যাকাউন্টে পাঠানো হচ্ছে</string>
+    <string name="feeds_post_publish_failed">আপনার পোস্টের সব কপি পাঠানো হয়নি</string>
+    <string name="feeds_comment_not_sent">পাঠানো হয়নি</string>
 </resources>

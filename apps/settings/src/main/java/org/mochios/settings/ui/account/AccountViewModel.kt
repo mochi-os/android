@@ -175,10 +175,10 @@ class AccountViewModel @Inject constructor(
 
     /** Streams built bundle [filename] into [destination], through the
      *  settings client: the transfer outlives this screen and says how it
-     *  ended. The server deletes the bundle as it serves it, so one transfer
-     *  is all there is, and the section no longer offers it. */
+     *  ended. The bundle stays on the server until it expires or a new export
+     *  replaces it, so the section still offers it, and the export status
+     *  alone says whether it is there. */
     fun saveExport(filename: String, destination: Uri) {
-        _uiState.update { if (it.export == Export.Ready(filename)) it.copy(export = Export.None) else it }
         downloads.save(destination, filename) { api.downloadExport(filename).unwrapRaw() }
     }
 

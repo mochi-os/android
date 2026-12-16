@@ -52,6 +52,8 @@ import java.io.OutputStream
 import java.io.PrintStream
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.atomic.AtomicReference
+import kotlin.concurrent.thread
 
 /**
  * The start-up's stages for an account that needs something first: one with
@@ -168,7 +170,7 @@ class BootstrapStagesTest {
         model.abandonIdentity()
         idle { model.stage.value is AuthStage.NeedsLogin }
         assertNull("THE POINT: signed out", held())
-        assertEquals("the stage follows the session", AuthStage.NeedsLogin(), model.stage.value)
+        assertEquals("the stage follows the session", AuthStage.NeedsLogin(), (model.stage.value as? AuthStage.NeedsLogin)?.copy(entry = 0))
     }
 
     // Another account taken up while the identity stage was up was signed
@@ -247,6 +249,57 @@ class BootstrapStagesTest {
         model.start("feeds")
         until { model.stage.value is AuthStage.Ready }
         assertTrue(model.stage.value !is AuthStage.NeedsIdentity)
+    }
+
+    /**
+     * [change], made to the session store as the sign-in screen makes it: on
+     * a thread of its own, with the main looper run until it is done. Made
+     * with the main thread blocked, it could wait for ever on an edit a view
+     * model had asked for on the main looper.
+     */
+    private fun <T> aside(change: suspend () -> T): T {
+        val outcome = AtomicReference<Result<T>?>(null)
+        thread { outcome.set(runCatching { runBlocking { change() } }) }
+        until(seconds = 15) { outcome.get() != null }
+        return outcome.get()!!.getOrThrow()
+    }
+
+    /** Come to the sign-in stage from the app, the session gone; its entry. */
+    private fun signedOut(): Long {
+        aside { session.clearAll() }
+        until { model.stage.value is AuthStage.NeedsLogin || model.stage.value is AuthStage.NeedsAccountChoice }
+        if (model.stage.value is AuthStage.NeedsAccountChoice) model.useDifferentServer()
+        return (model.stage.value as AuthStage.NeedsLogin).entry
+    }
+
+    // The sign-in flow is composed afresh for each entry into it: so one
+    // kept through the start-up a sign-in it made begins returns to the flow
+    // as it was, and each come from another stage starts it again.
+    @Test
+    fun `the sign-in stage keeps its entry through its own start-up, and takes a new one from another stage`() {
+        val answering = server.dispatcher
+        model.start("feeds")
+        until { model.stage.value is AuthStage.Ready }
+        val first = signedOut()
+
+        // A sign-in the flow made, which its start-up refuses.
+        server.dispatcher = object : Dispatcher() {
+            override fun dispatch(request: RecordedRequest): MockResponse =
+                MockResponse().setResponseCode(401).setBody("""{"error": "authentication_required"}""")
+        }
+        val base = server.url("/").toString().trimEnd('/')
+        aside { session.saveSession("s2", origin = base) }
+        model.onAuthSuccess()
+        until { model.stage.value is AuthStage.NeedsLogin }
+        assertEquals("THE POINT: the flow's own entry", first, (model.stage.value as AuthStage.NeedsLogin).entry)
+
+        // The flow left for the app, and come back to from it.
+        server.dispatcher = answering
+        aside { session.saveSession("s3", origin = base) }
+        model.onAuthSuccess()
+        until { model.stage.value is AuthStage.Ready }
+        val second = signedOut()
+        assertTrue("THE POINT: a new entry, $second after $first", second > first)
     }
 
     // The account's publishing was best-effort, its every failure swallowed,

@@ -338,4 +338,7 @@
     <string name="projects_create_attachments_failed">Hindi ma-attach: %1$s</string>
     <string name="projects_activity_unknown">Hindi alam</string>
     <string name="projects_create_allow_search">Payagan ang sinuman na maghanap ng project</string>
+    <string name="projects_create_attachment_unreadable">Nabigong basahin ang file</string>
+    <string name="projects_request_merge_failed">Hindi mapagsama ang mga branch.</string>
+    <string name="projects_request_merge_unrecorded">Napagsama na ang mga branch, pero hindi pa mamarkahan ang merge request bilang pinagsama.</string>
 </resources>

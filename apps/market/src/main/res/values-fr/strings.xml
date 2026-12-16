@@ -742,4 +742,8 @@
     <string name="market_checkout_unpaid">Paiement non finalisé</string>
     <string name="market_checkout_check_failed">Échec de la vérification du paiement</string>
     <string name="market_checkout_payment_processing">Paiement en cours de traitement</string>
+    <string name="market_region_field_no_results">Aucun résultat trouvé</string>
+    <string name="market_checkout_shipping_none">Cette annonce n\'est pas livrée dans ce pays : %1$s</string>
+    <string name="market_listing_detail_closing">L\'enchère se termine…</string>
+    <string name="market_listing_detail_sale_lapsed">Vous n\'avez pas payé à temps, cette vente a donc expiré.</string>
 </resources>

@@ -388,4 +388,7 @@
         <item quantity="one">Kongezwe umthombo o-%s ukuza kuthi ga ngoku; okunye kuza kulandela</item>
         <item quantity="other">Kongezwe imithombo eyi-%s ukuza kuthi ga ngoku; okunye kuza kulandela</item>
     </plurals>
+    <string name="feeds_post_publishing">Kuthunyelwa kwezinye ii-akhawunti zakho</string>
+    <string name="feeds_post_publish_failed">Ayizizo zonke iikopi zeposi yakho ezithunyelweyo</string>
+    <string name="feeds_comment_not_sent">Ayithunyelwanga</string>
 </resources>

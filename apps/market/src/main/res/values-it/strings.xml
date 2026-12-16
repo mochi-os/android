@@ -742,4 +742,8 @@
     <string name="market_checkout_unpaid">Pagamento non completato</string>
     <string name="market_checkout_check_failed">Impossibile verificare il pagamento</string>
     <string name="market_checkout_payment_processing">Pagamento in elaborazione</string>
+    <string name="market_region_field_no_results">Nessun risultato trovato</string>
+    <string name="market_checkout_shipping_none">Questo annuncio non viene spedito in questo paese: %1$s</string>
+    <string name="market_listing_detail_closing">L\'asta sta per chiudersi…</string>
+    <string name="market_listing_detail_sale_lapsed">Non hai pagato in tempo, quindi questa vendita è decaduta.</string>
 </resources>

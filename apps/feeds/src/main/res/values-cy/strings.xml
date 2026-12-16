@@ -476,4 +476,7 @@
         <item quantity="many">Ychwanegwyd %s ffynhonnell hyd yma; bydd y gweddill yn dilyn</item>
         <item quantity="other">Ychwanegwyd %s ffynhonnell hyd yma; bydd y gweddill yn dilyn</item>
     </plurals>
+    <string name="feeds_post_publishing">Yn anfon i\'ch cyfrifon eraill</string>
+    <string name="feeds_post_publish_failed">Ni anfonwyd pob copi o\'ch postiad</string>
+    <string name="feeds_comment_not_sent">Heb ei anfon</string>
 </resources>

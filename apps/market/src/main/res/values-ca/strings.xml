@@ -742,4 +742,8 @@
     <string name="market_checkout_unpaid">Pagament no completat</string>
     <string name="market_checkout_check_failed">No s\'ha pogut comprovar el pagament</string>
     <string name="market_checkout_payment_processing">Pagament en procés</string>
+    <string name="market_region_field_no_results">No s\'han trobat resultats</string>
+    <string name="market_checkout_shipping_none">Aquest anunci no s\'envia a aquest país: %1$s</string>
+    <string name="market_listing_detail_closing">La subhasta s\'està tancant…</string>
+    <string name="market_listing_detail_sale_lapsed">No has pagat a temps, així que aquesta venda ha caducat.</string>
 </resources>

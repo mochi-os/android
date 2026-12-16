@@ -162,9 +162,14 @@ class AuthRecreationTest {
     /** Why the start-up refused the last sign-in, as the host passes it. */
     private var failure by mutableStateOf<MochiError?>(null)
 
+    /** The app's entry into the flow, as the host passes it: a new one each time it shows the flow anew. */
+    private var entry by mutableStateOf(1L)
+
     private fun show() {
         restoration.setContent {
-            if (shown) AuthNavigation(onAuthenticated = {}, oauthScheme = "mochi", failure = failure, viewModel = model)
+            // Read whether shown or not, so a new entry recomposes the screen.
+            val current = entry
+            if (shown && !elsewhere) AuthNavigation(onAuthenticated = {}, oauthScheme = "mochi", failure = failure, entry = current, viewModel = model)
         }
         composed = true
         rule.waitForIdle()
@@ -183,6 +188,7 @@ class AuthRecreationTest {
                     oauthScheme = "mochi",
                     signingIn = signing,
                     failure = (stage as? AuthStage.NeedsLogin)?.failure,
+                    entry = entry,
                     viewModel = model,
                 )
             }
@@ -274,7 +280,7 @@ class AuthRecreationTest {
         restoration.setContent {
             LeaveSignIn(stage, model)
             if (stage is AuthStage.NeedsLogin) {
-                AuthNavigation(onAuthenticated = {}, oauthScheme = "mochi", viewModel = model)
+                AuthNavigation(onAuthenticated = {}, oauthScheme = "mochi", entry = entry, viewModel = model)
             }
         }
         composed = true
@@ -290,6 +296,7 @@ class AuthRecreationTest {
         assertFalse("CONTROL: the flow is not shown", flowShown())
 
         // The user goes on to sign in afresh, perhaps as someone else.
+        entry = 2
         stage = AuthStage.NeedsLogin()
         rule.waitForIdle()
         assertNull("THE POINT: nothing is held", model.uiState.value.networkHeld)
@@ -313,10 +320,47 @@ class AuthRecreationTest {
         rule.waitForIdle()
         assertEquals("CONTROL: held while the flow is away", "mastodon", model.uiState.value.networkHeld)
 
+        entry = 2
         shown = true
         rule.waitForIdle()
         assertNull("THE POINT: entered afresh, no network is held", model.uiState.value.networkHeld)
         assertEquals("", model.uiState.value.email)
+    }
+
+    // The activity recreated as the start-up a sign-in began reaches the app,
+    // as the account's language applied there recreates it: saved with the
+    // flow on screen, restored into the app. What it saved of the flow then
+    // waited, unclaimed, for the next sign-in screen.
+    @Test
+    fun `a flow saved on screen and restored off it is entered afresh at the next sign-in`() {
+        val refusal = MochiError.Local(R.string.auth_error_other_server, listOf("other.example"))
+        failure = refusal
+        show()
+        assertEquals("CONTROL: the refusal is told", refusal, model.uiState.value.error)
+        model.updateEmail("alice@example.com")
+        server.enqueue(MockResponse().setBody("""{"allowed": ["email", "passkey"], "has_passkey": true}"""))
+        model.beginLogin()
+        take()
+        until { model.uiState.value.beginResult != null }
+        rule.waitForIdle()
+
+        elsewhere = true
+        recreate()
+        assertFalse("CONTROL: the flow is not shown", flowShown())
+        assertEquals("CONTROL: the view model, kept, still holds the email", "alice@example.com", model.uiState.value.email)
+
+        // Signed out: the flow shown again, for the app's next entry, which
+        // the start-up refused in its turn.
+        val again = MochiError.Local(R.string.auth_error_other_server, listOf("another.example"))
+        failure = again
+        elsewhere = false
+        entry = 2
+        rule.waitForIdle()
+        assertTrue("THE POINT: the flow is shown at its email step", flowShown())
+        assertEquals("THE POINT: the last user's email is gone", "", model.uiState.value.email)
+        assertNull("THE POINT: and the account's methods", model.uiState.value.beginResult)
+        assertEquals("THE POINT: the earlier entry's refusal, told, does not silence this one's", again, model.uiState.value.error)
+        assertTrue("THE POINT: the email step alone is on the back stack", back())
     }
 
     @Test

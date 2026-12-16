@@ -88,7 +88,7 @@ class SaleDetailViewModel @Inject constructor(
             try {
                 val detail = repo.getOrder(orderId)
                 val audit = try {
-                    repo.auditObject(kind = "order", objectId = orderId).audit
+                    repo.auditTrail(kind = "order", objectId = orderId)
                 } catch (e: CancellationException) {
                     throw e
                 } catch (_: Exception) {

@@ -63,6 +63,8 @@ class DashboardTest {
         when {
             url.encodedPath.endsWith("-/metrics/overview") -> if (overviewRefused) refused("Overview is not available") else ok(overview)
             url.encodedPath.endsWith("-/metrics/activity") -> when {
+                url.queryParameter("tab") == "moderation" ->
+                    ok("""{"moderation": [{"id": "m1", "listing": "l7", "listing_title": "Teapot", "action": "hold", "actor": "system", "reason": "prohibited", "created": 100}], "moderation_total": 1, "next": ""}""")
                 ordersRefused -> refused("Orders are not available")
                 url.queryParameter("after") == "c2" -> ok("""{"orders": [{"id": "o2"}, {"id": "o3"}], "orders_total": 3, "next": ""}""")
                 else -> ok("""{"orders": [{"id": "o1"}, {"id": "o2"}], "orders_total": 3, "next": "c2"}""")
@@ -82,7 +84,7 @@ class DashboardTest {
     fun end() = server.stop()
 
     private fun model(): DashboardViewModel {
-        val model = DashboardViewModel(server.repository, SavedStateHandle())
+        val model = DashboardViewModel(server.repository, SavedStateHandle(), server.socket, server.session)
         server.until { !model.state.value.overviewLoading && !model.state.value.isLoading(DashboardTab.ORDERS) }
         return model
     }
@@ -141,7 +143,7 @@ class DashboardTest {
     @Test
     fun `a read the tab's retry replaces records no failure, not even for a moment`() {
         slow = true
-        val model = DashboardViewModel(server.repository, SavedStateHandle())
+        val model = DashboardViewModel(server.repository, SavedStateHandle(), server.socket, server.session)
         val seen = CopyOnWriteArrayList<DashboardUiState>()
         val watch = CoroutineScope(Dispatchers.Unconfined).launch { model.state.collect { state -> seen += state } }
         model.retryTab()
@@ -175,7 +177,7 @@ class DashboardTest {
     fun `the screen shows a failed tab's reason with a retry and does not ask again by itself`() {
         ordersRefused = true
         val model = model()
-        rule.setContent { DashboardScreen(viewModel = model) }
+        rule.setContent { DashboardScreen(onOpenListing = {}, viewModel = model) }
         rule.waitForIdle()
         // At the end of the list, where a list that has more asks for it.
         val retry = hasText(server.context.getString(MochiR.string.common_retry)) and hasClickAction()
@@ -194,7 +196,7 @@ class DashboardTest {
     fun `the screen shows a failed overview's reason with a retry`() {
         overviewRefused = true
         val model = model()
-        rule.setContent { DashboardScreen(viewModel = model) }
+        rule.setContent { DashboardScreen(onOpenListing = {}, viewModel = model) }
         rule.onNodeWithText("Overview is not available").assertExists()
         overviewRefused = false
         rule.onNode(hasText(server.context.getString(MochiR.string.common_retry)) and hasClickAction()).performClick()
@@ -202,10 +204,51 @@ class DashboardTest {
     }
 
     @Test
+    fun `a moderation entry opens the listing it is about, its reason code by its label`() {
+        val model = model()
+        model.setTab(DashboardTab.MODERATION)
+        server.until { model.state.value.moderation.size == 1 }
+        var opened: String? = null
+        rule.setContent { DashboardScreen(onOpenListing = { listing -> opened = listing }, viewModel = model) }
+        val card = hasText("Teapot") and hasClickAction()
+        rule.onNode(hasScrollToNodeAction()).performScrollToNode(card)
+        // A stored report reason code reads as its label.
+        rule.onNodeWithText(server.context.getString(R.string.staff_reports_reason_prohibited)).assertExists()
+        rule.onNodeWithText("prohibited").assertDoesNotExist()
+        rule.onNode(card).performClick()
+        assertEquals("l7", opened)
+    }
+
+    @Test
+    fun `a decision taken on a listing it opened reads the counts and the Moderation tab again`() {
+        val model = model()
+        model.setTab(DashboardTab.MODERATION)
+        server.until { model.state.value.moderation.size == 1 }
+        fun moderation() = server.made("-/metrics/activity").count { request -> request.requestUrl!!.queryParameter("tab") == "moderation" }
+        val overview = server.made("-/metrics/overview").size
+        val tab = moderation()
+        model.listingDecided()
+        server.until { server.made("-/metrics/overview").size == overview + 1 && moderation() == tab + 1 }
+    }
+
+    @Test
+    fun `a Stripe alert reads the overview again`() {
+        val model = model()
+        server.until { server.peer != null }
+        val before = server.made("-/metrics/overview").size
+        server.peer!!.send("""{"topic": "staff/stripe", "object": "pi_1"}""")
+        server.until { server.made("-/metrics/overview").size == before + 1 }
+        server.peer!!.send("""{"topic": "staff/report", "object": "r1"}""")
+        server.idle(800)
+        assertEquals(before + 1, server.made("-/metrics/overview").size)
+        assertNotNull(model.state.value.overview)
+    }
+
+    @Test
     @Config(qualifiers = "w360dp-h640dp")
     fun `every summary card is drawn on a narrow phone`() {
         val model = model()
-        rule.setContent { DashboardScreen(viewModel = model) }
+        rule.setContent { DashboardScreen(onOpenListing = {}, viewModel = model) }
         rule.waitForIdle()
         for (label in listOf(
             R.string.staff_dashboard_kpi_active_listings,

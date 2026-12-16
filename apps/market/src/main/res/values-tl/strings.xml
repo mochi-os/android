@@ -742,4 +742,8 @@
     <string name="market_checkout_unpaid">Hindi nakumpleto ang bayad</string>
     <string name="market_checkout_check_failed">Nabigong suriin ang bayad</string>
     <string name="market_checkout_payment_processing">Pinoproseso ang bayad</string>
+    <string name="market_region_field_no_results">Walang nahanap na resulta</string>
+    <string name="market_checkout_shipping_none">Hindi ipinapadala ang listing na ito sa bansang ito: %1$s</string>
+    <string name="market_listing_detail_closing">Nagsasara na ang auction…</string>
+    <string name="market_listing_detail_sale_lapsed">Hindi ka nakapagbayad sa takdang oras, kaya nag-expire ang bentang ito.</string>
 </resources>

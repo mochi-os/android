@@ -434,4 +434,7 @@
         <item quantity="few">Chaidh %s tùsan a chur ris gu ruige seo; thig an còrr an ceann greis</item>
         <item quantity="other">Chaidh %s tùs a chur ris gu ruige seo; thig an còrr an ceann greis</item>
     </plurals>
+    <string name="feeds_post_publishing">Ga chur gu na cunntasan eile agad</string>
+    <string name="feeds_post_publish_failed">Cha deach a h-uile lethbhreac dhen phost agad a chur</string>
+    <string name="feeds_comment_not_sent">Cha deach a chur</string>
 </resources>

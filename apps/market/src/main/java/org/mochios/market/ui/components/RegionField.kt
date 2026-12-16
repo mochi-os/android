@@ -17,10 +17,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.res.stringResource
 import org.mochios.android.ui.components.MochiDropdownMenuItem
 import org.mochios.android.ui.components.MochiTextField
+import org.mochios.market.R
 import org.mochios.market.lib.countryChoices
 import org.mochios.market.lib.regionChoices
 import org.mochios.market.lib.regionMatches
@@ -78,9 +81,25 @@ fun RegionField(
             isError = isError,
             enabled = enabled,
             trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
+            // Text matching nothing has no list to say so: say it under the
+            // field rather than leave the reader with no list and no reason.
+            supportingText = if (typed != null && offered.isEmpty()) {
+                { Text(stringResource(R.string.market_region_field_no_results)) }
+            } else {
+                null
+            },
             modifier = Modifier
                 .fillMaxWidth()
-                .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryEditable, enabled = enabled),
+                .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryEditable, enabled = enabled)
+                // What is typed is a search only while the field has focus:
+                // moving on, it shows the region chosen again, not text the
+                // choice does not hold.
+                .onFocusChanged { focus ->
+                    if (!focus.isFocused) {
+                        query = null
+                        expanded = false
+                    }
+                },
         )
         ExposedDropdownMenu(
             expanded = expanded && offered.isNotEmpty(),

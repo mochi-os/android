@@ -338,4 +338,7 @@
     <string name="projects_create_attachments_failed">Неуспешно прикачване: %1$s</string>
     <string name="projects_activity_unknown">Неизвестно</string>
     <string name="projects_create_allow_search">Позволи на всеки да търси проекта</string>
+    <string name="projects_create_attachment_unreadable">Неуспешно четене на файл</string>
+    <string name="projects_request_merge_failed">Клоновете не можаха да бъдат слети.</string>
+    <string name="projects_request_merge_unrecorded">Клоновете са слети, но заявката за сливане все още не можа да бъде отбелязана като слята.</string>
 </resources>

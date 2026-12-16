@@ -49,6 +49,7 @@ import org.mochios.android.api.unwrapRaw
 import org.mochios.android.auth.SessionManager
 import org.mochios.android.auth.Token
 import org.mochios.android.auth.TokenApi
+import org.mochios.android.util.Failures
 import org.mochios.android.util.isServerOrigin
 import org.mochios.android.model.WebSocketEvent
 import org.mochios.android.websocket.Mint
@@ -275,7 +276,7 @@ class PushService : Service() {
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
-            Log.w(TAG, "/_/token failed: ${e.message}")
+            Failures.log(TAG, "/_/token", e)
             // A session found dead is told to the user once, and its channel
             // waits for the account to sign in again rather than asking on.
             if (e is ApiException && e.code == 401 && Reauth.report401(applicationContext, identity)) {
@@ -501,7 +502,7 @@ class PushService : Service() {
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                Log.w(TAG, "accounts/remove failed: ${e.message}")
+                Failures.log(TAG, "accounts/remove", e)
             }
         }
     }
@@ -622,7 +623,7 @@ internal fun drainQueue(
             }
         }
         if (acks.length() > 0) ackPushes(client, server, token, device, acks)
-    }.onFailure { Log.w(PushService.TAG, "Drain failed: ${it.message}") }
+    }.onFailure { Failures.log(PushService.TAG, "Drain", it) }
 }
 
 /**
@@ -646,7 +647,7 @@ internal fun ackPushes(client: OkHttpClient, server: String, token: String, devi
                 Log.w(PushService.TAG, "/notifications/-/push/ack returned ${resp.code}")
             }
         }
-    }.onFailure { Log.w(PushService.TAG, "Ack failed: ${it.message}") }
+    }.onFailure { Failures.log(PushService.TAG, "Ack", it) }
 }
 
 /** The push channel of one account: the ids to hand back when it leaves. */

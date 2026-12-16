@@ -6,4 +6,5 @@
     <string name="notifications_rss_default">Standardmässig benachrichtigen</string>
     <string name="reports_category_violation">Regelverstoss</string>
     <string name="reports_dismiss">Schliessen</string>
+    <string name="system_settings_file_large">Datei zu gross</string>
 </resources>

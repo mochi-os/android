@@ -756,4 +756,8 @@
     <string name="market_checkout_unpaid">Pàigheadh gun chrìochnachadh</string>
     <string name="market_checkout_check_failed">Cha b\' urrainn am pàigheadh a dhearbhadh</string>
     <string name="market_checkout_payment_processing">Pàigheadh ga phròiseasadh</string>
+    <string name="market_region_field_no_results">Cha deach toradh a lorg</string>
+    <string name="market_checkout_shipping_none">Cha tèid an liosta seo a chur dhan dùthaich seo: %1$s</string>
+    <string name="market_listing_detail_closing">Tha an reic-tairgse a\' dùnadh…</string>
+    <string name="market_listing_detail_sale_lapsed">Cha do phàigh thu ann an àm, mar sin dh\'fhalbh an ùine air an reic seo.</string>
 </resources>

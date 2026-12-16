@@ -8,6 +8,7 @@ package org.mochios.wikis.ui.history
 import android.os.Looper
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.lifecycle.SavedStateHandle
@@ -86,6 +87,16 @@ class HistoryTest {
     /** How many revisions and changes the server holds. */
     @Volatile private var held = 60
 
+    /** The version of the revision at each place in the history, newest first. */
+    @Volatile private var versionOf: (Int) -> Int = { index -> held - index }
+
+    /** The page's own version and whether it is deleted, as the history answers them. */
+    @Volatile private var pageVersion = 60
+    @Volatile private var pageDeleted = false
+
+    /** Whether the wiki's information says the reader may edit. */
+    @Volatile private var edit = true
+
     /**
      * Rows written after the list was opened, which the total counts but the
      * pages a cursor reads past never hold.
@@ -104,10 +115,13 @@ class HistoryTest {
             override fun dispatch(request: RecordedRequest): MockResponse {
                 val url = request.requestUrl!!
                 return when (val path = url.encodedPath) {
-                    "/wikis/w1/-/info" -> ok("""{"wiki": {"id": "w1", "fingerprint": "wfp", "name": "Wiki"}, "permissions": {"view": true, "edit": true}}""")
+                    "/wikis/w1/-/info" -> ok("""{"wiki": {"id": "w1", "fingerprint": "wfp", "name": "Wiki"}, "permissions": {"view": true, "edit": $edit}}""")
                     "/wikis/w1/-/pages/home/history" -> page(url.queryParameter("cursor")) { index ->
-                        """{"id": "r$index", "version": ${held - index}, "title": "Home", "author": "a", "name": "Ann"}"""
-                    }?.let { (rows, next) -> histories.incrementAndGet(); ok("""{"revisions": $rows, "total": ${held + written}, "next": $next}""") } ?: failure()
+                        """{"id": "r$index", "version": ${versionOf(index)}, "title": "Home", "author": "a", "name": "Ann"}"""
+                    }?.let { (rows, next) ->
+                        histories.incrementAndGet()
+                        ok("""{"revisions": $rows, "total": ${held + written}, "next": $next, "version": $pageVersion, "deleted": $pageDeleted}""")
+                    } ?: failure()
                     "/wikis/w1/-/changes" -> page(url.queryParameter("cursor")) { index ->
                         """{"id": "c$index", "slug": "home", "version": ${held - index}, "title": "Home", "author": "a", "name": "Ann"}"""
                     }?.let { (rows, next) -> changes.incrementAndGet(); ok("""{"changes": $rows, "total": ${held + written}, "next": $next}""") } ?: failure()
@@ -226,6 +240,151 @@ class HistoryTest {
         model.loadMore()
         settle()
         assertEquals("no page is asked for past the last", 2, histories.get())
+    }
+
+    @Test
+    fun `a deleted page's history has no current revision`() {
+        // A delete takes a version and saves no revision.
+        pageVersion = 61
+        pageDeleted = true
+        val model = PageHistoryViewModel(handle(), repository, session)
+        until { !model.uiState.value.isLoading }
+        assertTrue(model.uiState.value.deleted)
+        assertEquals("THE POINT: the newest revision is not the page", 0, model.uiState.value.currentVersion)
+        model.loadMore()
+        until { model.uiState.value.load == LoadState.Idle && model.uiState.value.revisions.size == 60 }
+        assertEquals("a later page leaves it", 0, model.uiState.value.currentVersion)
+    }
+
+    @Test
+    fun `a history takes the page's version as the server answers it`() {
+        pageVersion = 58
+        val model = PageHistoryViewModel(handle(), repository, session)
+        until { !model.uiState.value.isLoading }
+        assertFalse(model.uiState.value.deleted)
+        assertEquals(58, model.uiState.value.currentVersion)
+    }
+
+    @Test
+    fun `two revisions sharing a version both stay`() {
+        // A legacy history: the first row of the second page has the version
+        // of the last row of the first.
+        versionOf = { index -> if (index == 50) held - 49 else held - index }
+        val model = PageHistoryViewModel(handle(), repository, session)
+        until { !model.uiState.value.isLoading }
+        model.loadMore()
+        until { model.uiState.value.load == LoadState.Idle && !model.uiState.value.hasMore }
+        assertEquals("THE POINT: no revision is dropped", 60, model.uiState.value.revisions.size)
+    }
+
+    private val revisionRows = listOf(
+        org.mochios.wikis.model.Revision(id = "r2", version = 2, title = "Home"),
+        org.mochios.wikis.model.Revision(id = "r1", version = 1, title = "Home"),
+    )
+
+    private fun history(deleted: Boolean, canRevert: Boolean, currentVersion: Int) {
+        rule.setContent {
+            CompositionLocalProvider(LocalWikiContext provides wiki) {
+                PageHistoryBody(
+                    slug = "home", wikiId = "w1", revisions = revisionRows, currentVersion = currentVersion,
+                    hasMore = false, load = LoadState.Idle, onLoadMore = {}, onView = {}, onRevert = {},
+                    deleted = deleted, canRevert = canRevert,
+                )
+            }
+        }
+    }
+
+    private val revertAction get() = context.getString(org.mochios.wikis.R.string.wikis_history_revert_action)
+
+    @Test
+    fun `a deleted page's history offers Revert on every revision and says it is deleted`() {
+        history(deleted = true, canRevert = true, currentVersion = 0)
+        assertEquals("THE POINT: its last text can be restored", 2, rule.onAllNodesWithContentDescription(revertAction).fetchSemanticsNodes().size)
+        rule.onNodeWithText(context.getString(org.mochios.wikis.R.string.wikis_history_viewing_deleted, "home")).assertExists()
+    }
+
+    @Test
+    fun `a page's history offers Revert on every revision but the current`() {
+        history(deleted = false, canRevert = true, currentVersion = 2)
+        assertEquals(1, rule.onAllNodesWithContentDescription(revertAction).fetchSemanticsNodes().size)
+        rule.onNodeWithText(context.getString(org.mochios.wikis.R.string.wikis_history_viewing, "home", "2")).assertExists()
+    }
+
+    @Test
+    fun `a reader who may not edit is offered no revert in the history`() {
+        history(deleted = false, canRevert = false, currentVersion = 2)
+        assertEquals("THE POINT: the server would refuse it", 0, rule.onAllNodesWithContentDescription(revertAction).fetchSemanticsNodes().size)
+    }
+
+    /** The history screen of a two-revision page at version 2, as [edit] says. */
+    private fun historyScreen() {
+        held = 2
+        pageVersion = 2
+        val model = PageHistoryViewModel(handle(), repository, session)
+        rule.setContent { PageHistoryScreen(navController = rememberNavController(), viewModel = model) }
+        until { !model.uiState.value.isLoading }
+        rule.waitForIdle()
+    }
+
+    @Test
+    fun `the history screen offers an editor Revert on the revision before the current`() {
+        historyScreen()
+        assertEquals(1, rule.onAllNodesWithContentDescription(revertAction).fetchSemanticsNodes().size)
+    }
+
+    @Test
+    fun `the history screen offers a reader who may not edit no revert`() {
+        edit = false
+        historyScreen()
+        assertEquals("THE POINT: the server would refuse it", 0, rule.onAllNodesWithContentDescription(revertAction).fetchSemanticsNodes().size)
+    }
+
+    /** The revision screen of version 3 of a page at version 7, as [edit] says. */
+    private fun revisionScreen() {
+        val model = RevisionViewModel(handle(version = 3), repository, session)
+        rule.setContent { RevisionViewScreen(navController = rememberNavController(), viewModel = model) }
+        until { !model.uiState.value.isLoading }
+        rule.waitForIdle()
+    }
+
+    @Test
+    fun `the revision screen offers an editor Revert`() {
+        revisionScreen()
+        rule.onNodeWithText(context.getString(org.mochios.wikis.R.string.wikis_revision_revert_to_this)).assertExists()
+    }
+
+    @Test
+    fun `the revision screen offers a reader who may not edit no revert`() {
+        edit = false
+        revisionScreen()
+        rule.onNodeWithText(context.getString(org.mochios.wikis.R.string.wikis_revision_version_badge, "3")).assertExists()
+        rule.onNodeWithText(context.getString(org.mochios.wikis.R.string.wikis_revision_revert_to_this)).assertDoesNotExist()
+    }
+
+    private fun shown(canRevert: Boolean) {
+        rule.setContent {
+            CompositionLocalProvider(LocalWikiContext provides wiki) {
+                RevisionBody(
+                    slug = "home",
+                    revision = RevisionDetail(id = "r3", version = 3, title = "Home", content = "Third"),
+                    currentVersion = 7, hasPrevious = false, showDiff = false, previousRevision = null,
+                    previousLoading = false, compareError = null,
+                    onToggleDiff = {}, onRevert = {}, onInternalLink = {}, canRevert = canRevert,
+                )
+            }
+        }
+    }
+
+    @Test
+    fun `a revision offers Revert to an editor`() {
+        shown(canRevert = true)
+        rule.onNodeWithText(context.getString(org.mochios.wikis.R.string.wikis_revision_revert_to_this)).assertExists()
+    }
+
+    @Test
+    fun `a revision offers no revert to a reader who may not edit`() {
+        shown(canRevert = false)
+        rule.onNodeWithText(context.getString(org.mochios.wikis.R.string.wikis_revision_revert_to_this)).assertDoesNotExist()
     }
 
     private val wiki = WikiContextValue("w1", WikiInfo(id = "w1"), WikiPermissions(view = true), "https://server")

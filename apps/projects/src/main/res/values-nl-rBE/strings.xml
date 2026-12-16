@@ -59,4 +59,6 @@
         <item quantity="other">Weet u zeker dat u \"%1$s\" en de %2$s items eronder wilt verwijderen? Deze actie kan niet ongedaan worden gemaakt.</item>
     </plurals>
     <string name="projects_create_allow_search">Iedereen toestaan om naar het project te zoeken</string>
+    <string name="projects_request_merge_failed">De branches konden niet gemerged worden.</string>
+    <string name="projects_request_merge_unrecorded">De branches zijn gemerged, maar de merge request kon nog niet als gemerged gemarkeerd worden.</string>
 </resources>

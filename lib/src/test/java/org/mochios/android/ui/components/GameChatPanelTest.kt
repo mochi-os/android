@@ -12,10 +12,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.unit.dp
 import org.junit.Assert.assertEquals
@@ -104,6 +106,45 @@ class GameChatPanelTest {
         more = true
         rule.waitForIdle()
         assertEquals("THE POINT: the panel asks once there is more", 1, asked)
+    }
+
+    /**
+     * A page asked for from the top comes in above what the reader was
+     * looking at: they keep their place, so the top leaves view and the next
+     * page waits for them to scroll up again, rather than the whole history
+     * coming page after page.
+     */
+    @Test
+    fun `an older page keeps the reader's place and asks for no more on its own`() {
+        val newer = (21..40).map { row("m$it", body = "message $it") }
+        var messages by mutableStateOf(newer)
+        var loading by mutableStateOf(false)
+        var asked = 0
+        rule.setContent {
+            Column(modifier = Modifier.height(400.dp)) {
+                GameChatPanel(
+                    messages = messages,
+                    currentUserIdentity = "me",
+                    hasMore = true,
+                    isLoadingMore = loading,
+                    onLoadMore = {
+                        asked += 1
+                        loading = true
+                    },
+                )
+            }
+        }
+        rule.waitForIdle()
+        assertEquals("CONTROL: opened at the newest, nothing is asked", 0, asked)
+        rule.onNode(hasScrollToIndexAction()).performScrollToIndex(0)
+        rule.waitForIdle()
+        assertEquals("the top asks for a page", 1, asked)
+
+        messages = (1..20).map { row("m$it", body = "message $it") } + newer
+        loading = false
+        rule.waitForIdle()
+        assertEquals("THE POINT: the page's arrival asks for no other", 1, asked)
+        rule.onNodeWithText("message 21").assertIsDisplayed()
     }
 
     @Test

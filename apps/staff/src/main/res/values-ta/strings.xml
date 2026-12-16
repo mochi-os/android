@@ -467,6 +467,7 @@
     <string name="staff_audit_action_order_refund_failed">பணத்தைத் திருப்பித் தருவது தோல்வியடைந்தது</string>
     <string name="staff_audit_action_payment_refunded">கட்டணம் திருப்பித் தரப்பட்டது</string>
     <string name="staff_audit_action_payment_refund_failed">கட்டணத்தைத் திருப்பித் தருவது தோல்வியடைந்தது</string>
+    <string name="staff_audit_action_payment_refund_partial">கட்டணம் பகுதியளவு திருப்பித் தரப்பட்டது</string>
     <string name="staff_audit_reason_payment_unavailable">கட்டணம் செலுத்த இயலாது</string>
     <string name="staff_audit_reason_duplicate">Stripe கணக்கு வேறொரு கணக்குடன் இணைக்கப்பட்டுள்ளது</string>
     <string name="staff_audit_via_staff">பணியாளர்களால் திருப்பித் தரப்பட்டது</string>
@@ -492,4 +493,14 @@
         <item quantity="one">%1$s திருப்பி அளிக்கப்பட்டது; %2$s கட்டணத்தைத் திருப்பி அளிக்க முடியவில்லை</item>
         <item quantity="other">%1$s திருப்பி அளிக்கப்பட்டது; %2$s கட்டணங்களைத் திருப்பி அளிக்க முடியவில்லை</item>
     </plurals>
+    <string name="staff_listing_created">உருவாக்கப்பட்டது</string>
+    <string name="staff_listing_pricing">விலை நிர்ணயம்</string>
+    <string name="staff_listing_pricing_auction">ஏலம்</string>
+    <string name="staff_listing_pricing_fixed">நிலையான விலை</string>
+    <string name="staff_listing_pricing_pwyw">நீங்கள் விரும்புவதைச் செலுத்துங்கள்</string>
+    <string name="staff_listing_pricing_subscription">சந்தா</string>
+    <string name="staff_listing_type">வகை</string>
+    <string name="staff_listing_factor_ai_unavailable">AI மதிப்பீடு கிடைக்கவில்லை</string>
+    <string name="staff_listing_factor_no_factors">ஆதரவுக் காரணிகள் இல்லாத குறைந்த மதிப்பெண்</string>
+    <string name="staff_listing_factor_parse_error">AI பதிலைப் படிக்க முடியவில்லை</string>
 </resources>

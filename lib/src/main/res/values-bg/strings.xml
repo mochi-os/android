@@ -430,4 +430,11 @@
     <string name="auth_oauth_email_exists_unnamed">Вече съществува акаунт с този имейл. Първо влезте, след това свържете акаунта, който използвахте, от настройките за удостоверяване.</string>
     <string name="auth_oauth_email_unverified_unnamed">Имейлът на този акаунт не е потвърден</string>
     <string name="auth_oauth_already_linked_unnamed">Този профил вече е свързан с друг потребител</string>
+    <string name="auth_unsent">Не е изпратен код.</string>
+    <string name="auth_unsent_limit">Не е изпратен код: поискани са твърде много кодове. Опитайте отново по-късно.</string>
+    <string name="auth_unsent_delivery">Не е изпратен код: имейлът не можа да бъде изпратен. Опитайте отново по-късно.</string>
+    <string name="auth_unsent_disabled">Не е изпратен код: този сървър не изпраща кодове за вход по имейл.</string>
+    <string name="auth_unsent_signup">Не е изпратен код: този сървър не приема нови акаунти.</string>
+    <string name="auth_unsent_address">Не е изпратен код: имейл адресът не е валиден.</string>
+    <string name="file_too_large">Файлът е твърде голям</string>
 </resources>

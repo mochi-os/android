@@ -54,6 +54,7 @@ import org.mochios.android.ui.components.MochiIconButton
 import org.mochios.android.ui.components.StatusBadge
 import org.mochios.android.ui.components.StatusTone
 import org.mochios.settings.R
+import org.mochios.settings.api.AppToken
 import org.mochios.settings.api.OtherToken
 import org.mochios.settings.api.Session
 import org.mochios.settings.ui.networks.networkLabel
@@ -125,6 +126,7 @@ fun SessionsScreen(
                     }
                     tokens(R.string.sessions_signins, state.signins, state.revoking, viewModel::revokeToken)
                     tokens(R.string.sessions_passwords, state.passwords, state.revoking, viewModel::revokeToken)
+                    appTokens(state.tokens, state.revoking, viewModel::revokeToken)
                 }
             }
         }
@@ -136,7 +138,7 @@ private fun SessionRow(
     session: Session,
     isCurrent: Boolean,
     revoking: Boolean,
-    onRevoke: (onSuccess: () -> Unit) -> Unit,
+    onRevoke: (onDone: (String?) -> Unit) -> Unit,
 ) {
     val format = LocalFormat.current
     var confirm by remember(session.id) { mutableStateOf(false) }
@@ -197,29 +199,135 @@ private fun SessionRow(
     if (confirm) {
         // Stays open, its button spinning, until the revoke answers; only
         // success closes it.
-        MochiAlertDialog(
-            onDismissRequest = { if (!revoking) confirm = false },
+        RevokeDialog(
             title = stringResource(R.string.sessions_revoke_title),
             text = stringResource(R.string.sessions_revoke_message),
-            confirmText = stringResource(R.string.sessions_revoke),
-            onConfirm = { onRevoke { confirm = false } },
-            confirmLoading = revoking,
-            destructive = true,
-            dismissText = stringResource(R.string.account_cancel),
-            dismissEnabled = !revoking,
+            revoking = revoking,
+            onRevoke = onRevoke,
+            onClose = { confirm = false },
         )
     }
 }
 
+/**
+ * The confirmation of a revocation, open until the server answers: success
+ * closes it, a refusal is said in it, for another try or a cancel.
+ */
+@Composable
+private fun RevokeDialog(
+    title: String,
+    text: String,
+    revoking: Boolean,
+    onRevoke: (onDone: (String?) -> Unit) -> Unit,
+    onClose: () -> Unit,
+) {
+    var failure by remember { mutableStateOf<String?>(null) }
+    MochiAlertDialog(
+        onDismissRequest = { if (!revoking) onClose() },
+        title = title,
+        text = text,
+        error = failure,
+        confirmText = stringResource(R.string.sessions_revoke),
+        onConfirm = {
+            failure = null
+            onRevoke { reason -> if (reason == null) onClose() else failure = reason }
+        },
+        confirmLoading = revoking,
+        destructive = true,
+        dismissText = stringResource(R.string.account_cancel),
+        dismissEnabled = !revoking,
+    )
+}
+
 private fun SessionsUiState.hasContent() =
-    sessions.isNotEmpty() || signins.isNotEmpty() || passwords.isNotEmpty()
+    sessions.isNotEmpty() || signins.isNotEmpty() || passwords.isNotEmpty() || tokens.isNotEmpty()
+
+/** The tokens apps minted for the user, a card for each app. */
+private fun androidx.compose.foundation.lazy.LazyListScope.appTokens(
+    groups: List<TokenGroup>,
+    revoking: String?,
+    onRevoke: (String, (String?) -> Unit) -> Unit,
+) {
+    if (groups.isEmpty()) return
+    item("title:tokens") {
+        Text(
+            stringResource(R.string.sessions_tokens),
+            style = MaterialTheme.typography.titleSmall,
+            fontWeight = FontWeight.SemiBold,
+            modifier = Modifier.padding(top = 8.dp),
+        )
+    }
+    items(groups, key = { group -> "app:" + group.app.id }) { group ->
+        MochiCard(modifier = Modifier.fillMaxWidth()) {
+            Column(modifier = Modifier.padding(12.dp)) {
+                Text(group.app.name, fontWeight = FontWeight.SemiBold)
+                group.tokens.forEach { token ->
+                    AppTokenRow(
+                        token = token,
+                        revoking = revoking == token.hash,
+                        onRevoke = { onDone -> onRevoke(token.hash, onDone) },
+                    )
+                }
+            }
+        }
+    }
+}
+
+/** One token an app minted: its name, when it was made and last used. */
+@Composable
+internal fun AppTokenRow(
+    token: AppToken,
+    revoking: Boolean,
+    onRevoke: (onDone: (String?) -> Unit) -> Unit,
+) {
+    val format = LocalFormat.current
+    var confirm by remember(token.hash) { mutableStateOf(false) }
+    val never = stringResource(R.string.sessions_never)
+    Row(modifier = Modifier.padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+        Column(modifier = Modifier.weight(1f)) {
+            Text(token.name, style = MaterialTheme.typography.bodyMedium)
+            Text(
+                stringResource(
+                    R.string.account_created,
+                    if (token.created > 0) format.formatRelativeTime(token.created) else never,
+                ),
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Text(
+                stringResource(
+                    R.string.account_last_used,
+                    if (token.used > 0) format.formatRelativeTime(token.used) else never,
+                ),
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        MochiIconButton(onClick = { confirm = true }) {
+            Icon(
+                Icons.AutoMirrored.Filled.Logout,
+                contentDescription = stringResource(R.string.sessions_revoke),
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
+    if (confirm) {
+        RevokeDialog(
+            title = stringResource(R.string.sessions_revoke_token_title),
+            text = stringResource(R.string.sessions_revoke_token_message),
+            revoking = revoking,
+            onRevoke = onRevoke,
+            onClose = { confirm = false },
+        )
+    }
+}
 
 /** A section of sign-ins by other networks' apps, or of minted passwords, under its title. */
 private fun androidx.compose.foundation.lazy.LazyListScope.tokens(
     title: Int,
     tokens: List<OtherToken>,
     revoking: String?,
-    onRevoke: (String, () -> Unit) -> Unit,
+    onRevoke: (String, (String?) -> Unit) -> Unit,
 ) {
     if (tokens.isEmpty()) return
     item("title:$title") {
@@ -234,7 +342,7 @@ private fun androidx.compose.foundation.lazy.LazyListScope.tokens(
         TokenRow(
             token = token,
             revoking = revoking == token.hash,
-            onRevoke = { onSuccess -> onRevoke(token.hash, onSuccess) },
+            onRevoke = { onDone -> onRevoke(token.hash, onDone) },
         )
     }
 }
@@ -247,7 +355,7 @@ private fun androidx.compose.foundation.lazy.LazyListScope.tokens(
 internal fun TokenRow(
     token: OtherToken,
     revoking: Boolean,
-    onRevoke: (onSuccess: () -> Unit) -> Unit,
+    onRevoke: (onDone: (String?) -> Unit) -> Unit,
 ) {
     val format = LocalFormat.current
     var confirm by remember(token.hash) { mutableStateOf(false) }
@@ -296,20 +404,16 @@ internal fun TokenRow(
         }
     }
     if (confirm) {
-        MochiAlertDialog(
-            onDismissRequest = { if (!revoking) confirm = false },
+        RevokeDialog(
             title = stringResource(if (signin) R.string.sessions_revoke_signin_title else R.string.sessions_revoke_password_title),
             text = if (signin) {
                 stringResource(R.string.sessions_revoke_signin_message, title, token.address)
             } else {
                 stringResource(R.string.sessions_revoke_password_message, token.address)
             },
-            confirmText = stringResource(R.string.sessions_revoke),
-            onConfirm = { onRevoke { confirm = false } },
-            confirmLoading = revoking,
-            destructive = true,
-            dismissText = stringResource(R.string.account_cancel),
-            dismissEnabled = !revoking,
+            revoking = revoking,
+            onRevoke = onRevoke,
+            onClose = { confirm = false },
         )
     }
 }

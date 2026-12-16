@@ -697,4 +697,12 @@
     <string name="system_status_bluesky_relay">Bluesky-relä</string>
     <string name="domain_handles">Alias</string>
     <string name="domain_handles_open">Öppna för alla</string>
+    <string name="system_settings_file_large">Filen är för stor</string>
+    <string name="account_data_new">Ny export</string>
+    <string name="sessions_tokens">Tokens</string>
+    <string name="sessions_revoke_token_title">Återkalla den här token?</string>
+    <string name="sessions_revoke_token_message">Inget som använder den kan längre agera i ditt namn.</string>
+    <string name="domain_tls_off_title">Stäng av automatiska certifikat?</string>
+    <string name="domain_tls_off_message">Inget certifikat har installerats för \"%1$s\", så det kommer att sluta levereras över HTTPS tills du installerar ett.</string>
+    <string name="domain_tls_off">Stäng av</string>
 </resources>

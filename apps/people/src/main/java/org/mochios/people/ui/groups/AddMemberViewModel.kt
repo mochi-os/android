@@ -26,11 +26,29 @@ import org.mochios.people.model.Group
 import org.mochios.people.model.GroupMemberType
 import org.mochios.people.model.LocalUser
 import org.mochios.people.repository.PeopleRepository
+import java.text.Normalizer
 import javax.inject.Inject
 
+/** The marks NFD splits off a letter: "é" as "e" and its accent. */
+private val Combining = Regex("[\\u0300-\\u036f]")
+
+private fun fold(value: String): String =
+    Normalizer.normalize(value, Normalizer.Form.NFD).replace(Combining, "").lowercase()
+
 /**
- * Add-member search over local users and groups, interleaved in one list where
- * web uses tabs.
+ * Whether [haystack] holds [needle], either case and accent, as the web's
+ * searchMatches: "jose" finds "José". The spaces around a search are not
+ * part of it, and a blank one matches everything.
+ */
+internal fun searchMatches(haystack: String, needle: String): Boolean {
+    val query = needle.trim()
+    if (query.isEmpty()) return true
+    return fold(haystack).contains(fold(query))
+}
+
+/**
+ * Add-member search over local users, the user's friends and groups,
+ * interleaved in one list where web uses tabs.
  */
 @HiltViewModel
 class AddMemberViewModel @Inject constructor(
@@ -115,15 +133,31 @@ class AddMemberViewModel @Inject constructor(
                     .filter { user -> user.id !in excluded }
                     .map { user -> SearchResult(user.id, user.name, GroupMemberType.USER) }
 
-                val needle = query.trim().lowercase()
+                // The user's friends beside the directory's people: a friend
+                // whose profile is private is in no directory, and the server
+                // takes them as members all the same. Matched as the web's
+                // contacts list matches, on the user's label and the
+                // directory's name, either case and accent; best-effort, as
+                // the groups are.
+                val found = users.map { user -> user.id }.toSet()
+                val friends = catching { repository.listContacts() }
+                    .getOrNull()?.contacts.orEmpty()
+                    .filter { contact ->
+                        contact.friend && contact.person.isNotBlank() &&
+                            contact.person !in excluded && contact.person !in found &&
+                            (searchMatches(contact.name, query) || searchMatches(contact.directory, query))
+                    }
+                    .distinctBy { contact -> contact.person }
+                    .map { contact ->
+                        SearchResult(contact.person, contact.name.ifBlank { contact.directory }, GroupMemberType.USER)
+                    }
+
                 val groups = catching { repository.listGroups() }
                     .getOrDefault(emptyList<Group>())
-                    .filter { group ->
-                        group.id !in excluded && group.name.lowercase().contains(needle)
-                    }
+                    .filter { group -> group.id !in excluded && searchMatches(group.name, query) }
                     .map { group -> SearchResult(group.id, group.name, GroupMemberType.GROUP) }
 
-                val merged = (users + groups)
+                val merged = (users + friends + groups)
                     .sortedWith(compareBy(NaturalCompare) { result -> result.name })
 
                 _state.update { state ->

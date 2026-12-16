@@ -407,6 +407,10 @@ class EditListingViewModel @Inject constructor(
     fun setTagsText(value: String) = mutate { it.copy(tagsText = value) }
 
     private inline fun mutate(block: (EditUiState) -> EditUiState) {
+        // A publish under way saves and publishes the form as it was when
+        // Publish was tapped: an edit taken meanwhile would show on screen
+        // and never be saved, so the form takes none until the publish ends.
+        if (_state.value.publishStatus == SaveStatus.SAVING) return
         _state.value = block(_state.value)
         scheduleAutoSave()
     }
@@ -434,9 +438,11 @@ class EditListingViewModel @Inject constructor(
         saveMutex.withLock { saveHeld() }
     }
 
-    /** The save itself, run with [saveMutex] held; true when it was saved. */
-    private suspend fun saveHeld(): Boolean {
-        val current = _state.value
+    /**
+     * The save of [current], run with [saveMutex] held; true when it was
+     * saved.
+     */
+    private suspend fun saveHeld(current: EditUiState = _state.value): Boolean {
         if (current.isLoading || !current.loaded || current.title.isBlank()) return false
         _state.value = _state.value.copy(saveStatus = SaveStatus.SAVING)
         val fields = buildFields(current)
@@ -497,32 +503,43 @@ class EditListingViewModel @Inject constructor(
      * stored and takes no edit after, so a change still waiting for its
      * autosave, or a save under way, would otherwise go live without it. A
      * save that fails stops the publish; its error is already shown.
+     *
+     * The publish is under way from the tap: Publish is disabled and the
+     * form takes no edit ([mutate]), so the form checked here is the one
+     * saved, and its auction settings are the ones published.
      */
     fun publish() {
         val current = _state.value
+        if (current.publishStatus == SaveStatus.SAVING) return
         // Block below-minimum prices and auction prices the server refuses at
         // the boundary, so the inline errors are not the only thing stopping
         // a doomed publish.
         if (priceBelowStripeMinimum(current) || auctionProblems(current) != (null to null)) {
             return
         }
+        if (current.title.isBlank()) {
+            // saveHeld returns without saving on a blank title, so without
+            // this publish would be silent.
+            viewModelScope.launch { _events.emit(EditListingEvent.TitleRequired) }
+            return
+        }
+        _state.value = current.copy(publishStatus = SaveStatus.SAVING)
+        autoSaveJob?.cancel()
         viewModelScope.launch {
-            if (_state.value.title.isBlank()) {
-                // saveHeld returns without saving on a blank title, so
-                // without this publish would be silent.
-                _events.emit(EditListingEvent.TitleRequired)
-                return@launch
-            }
-            autoSaveJob?.cancel()
             saveMutex.withLock {
-                if (!saveHeld() || _state.value.listingId.isEmpty()) return@withLock
-                doPublish(_state.value)
+                // An autosave that held the lock may have created the draft;
+                // the form itself is as it was at the tap.
+                val snapshot = _state.value
+                if (!saveHeld(snapshot) || _state.value.listingId.isEmpty()) {
+                    _state.value = _state.value.copy(publishStatus = SaveStatus.IDLE)
+                    return@withLock
+                }
+                doPublish(snapshot.copy(listingId = _state.value.listingId))
             }
         }
     }
 
     private suspend fun doPublish(current: EditUiState) {
-        _state.value = _state.value.copy(publishStatus = SaveStatus.SAVING)
         val fields = mutableMapOf<String, String?>("id" to current.listingId)
         if (current.pricing == PricingModel.AUCTION) {
             fields["reserve"] = toMinorUnits(current.reserveText, current.currency).toString()

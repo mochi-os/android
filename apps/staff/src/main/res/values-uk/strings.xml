@@ -469,6 +469,7 @@
     <string name="staff_audit_action_order_refund_failed">Не вдалося повернути кошти</string>
     <string name="staff_audit_action_payment_refunded">Платіж повернено</string>
     <string name="staff_audit_action_payment_refund_failed">Не вдалося повернути платіж</string>
+    <string name="staff_audit_action_payment_refund_partial">Платіж частково повернено</string>
     <string name="staff_audit_reason_payment_unavailable">Оплата недоступна</string>
     <string name="staff_audit_reason_duplicate">Обліковий запис Stripe пов\'язано з іншим обліковим записом</string>
     <string name="staff_audit_via_staff">Повернено персоналом</string>
@@ -496,4 +497,14 @@
         <item quantity="many">Повернено %1$s; не вдалося повернути %2$s платежів</item>
         <item quantity="other">Повернено %1$s; не вдалося повернути %2$s платежу</item>
     </plurals>
+    <string name="staff_listing_created">Створено</string>
+    <string name="staff_listing_pricing">Ціни</string>
+    <string name="staff_listing_pricing_auction">Аукціон</string>
+    <string name="staff_listing_pricing_fixed">Фіксована ціна</string>
+    <string name="staff_listing_pricing_pwyw">Сплатіть скільки бажаєте</string>
+    <string name="staff_listing_pricing_subscription">Підписка</string>
+    <string name="staff_listing_type">Тип</string>
+    <string name="staff_listing_factor_ai_unavailable">Оцінювання AI недоступне</string>
+    <string name="staff_listing_factor_no_factors">Низька оцінка без підтвердних чинників</string>
+    <string name="staff_listing_factor_parse_error">Відповідь AI не вдалося прочитати</string>
 </resources>

@@ -742,4 +742,8 @@
     <string name="market_checkout_unpaid">Pagamento non completado</string>
     <string name="market_checkout_check_failed">Non se puido comprobar o pagamento</string>
     <string name="market_checkout_payment_processing">Pagamento en proceso</string>
+    <string name="market_region_field_no_results">Non se atoparon resultados</string>
+    <string name="market_checkout_shipping_none">Este anuncio non se envía a este país: %1$s</string>
+    <string name="market_listing_detail_closing">A poxa estase pechando…</string>
+    <string name="market_listing_detail_sale_lapsed">Non pagaches a tempo, así que esta venda caducou.</string>
 </resources>

@@ -326,4 +326,5 @@
     </plurals>
     <string name="wikis_settings_source_deleted">Kaynak wiki silindi.</string>
     <string name="wikis_editor_changed">Bu sayfa başka bir yerde değiştirildi.</string>
+    <string name="wikis_history_viewing_deleted">%1$s için geçmiş görüntüleniyor, sayfa silindi</string>
 </resources>

@@ -326,4 +326,5 @@
     </plurals>
     <string name="wikis_settings_source_deleted">Das Quell-Wiki wurde gelöscht.</string>
     <string name="wikis_editor_changed">Diese Seite wurde an anderer Stelle geändert.</string>
+    <string name="wikis_history_viewing_deleted">Verlauf für %1$s wird angezeigt, die Seite wurde gelöscht</string>
 </resources>

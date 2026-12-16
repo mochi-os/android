@@ -469,6 +469,7 @@
     <string name="staff_audit_action_order_refund_failed">Zwrot nie powiódł się</string>
     <string name="staff_audit_action_payment_refunded">Płatność zwrócona</string>
     <string name="staff_audit_action_payment_refund_failed">Zwrot płatności nie powiódł się</string>
+    <string name="staff_audit_action_payment_refund_partial">Płatność zwrócona częściowo</string>
     <string name="staff_audit_reason_payment_unavailable">Płatność niedostępna</string>
     <string name="staff_audit_reason_duplicate">Konto Stripe powiązane z innym kontem</string>
     <string name="staff_audit_via_staff">Zwrócono przez personel</string>
@@ -496,4 +497,14 @@
         <item quantity="many">Zwrócono %1$s; nie udało się zwrócić %2$s płatności</item>
         <item quantity="other">Zwrócono %1$s; nie udało się zwrócić %2$s płatności</item>
     </plurals>
+    <string name="staff_listing_created">Utworzone</string>
+    <string name="staff_listing_pricing">Cennik</string>
+    <string name="staff_listing_pricing_auction">Aukcja</string>
+    <string name="staff_listing_pricing_fixed">Stała cena</string>
+    <string name="staff_listing_pricing_pwyw">Zapłać, ile chcesz</string>
+    <string name="staff_listing_pricing_subscription">Subskrypcja</string>
+    <string name="staff_listing_type">Typ</string>
+    <string name="staff_listing_factor_ai_unavailable">Ocena AI niedostępna</string>
+    <string name="staff_listing_factor_no_factors">Niski wynik bez uzasadniających czynników</string>
+    <string name="staff_listing_factor_parse_error">Odpowiedź AI nieczytelna</string>
 </resources>

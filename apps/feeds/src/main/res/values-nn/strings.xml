@@ -390,4 +390,7 @@
         <item quantity="one">La til %s kjelde så langt; resten kjem etter</item>
         <item quantity="other">La til %s kjelder så langt; resten kjem etter</item>
     </plurals>
+    <string name="feeds_post_publishing">Sender til dei andre kontoane dine</string>
+    <string name="feeds_post_publish_failed">Ikkje alle kopiar av innlegget ditt vart sende</string>
+    <string name="feeds_comment_not_sent">Ikkje sendt</string>
 </resources>

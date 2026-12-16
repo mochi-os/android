@@ -372,4 +372,7 @@
     <plurals name="feeds_import_sources_more">
         <item quantity="other">A ti fi orísun %s kún báyìí; àwọn yòókù ń bọ̀</item>
     </plurals>
+    <string name="feeds_post_publishing">Ń fi ránṣẹ́ sí àwọn àkáǹtì rẹ mìíràn</string>
+    <string name="feeds_post_publish_failed">Kì í ṣe gbogbo ẹ̀dà ìfìránṣẹ́ rẹ ni a fi ránṣẹ́</string>
+    <string name="feeds_comment_not_sent">A kò fi ránṣẹ́</string>
 </resources>

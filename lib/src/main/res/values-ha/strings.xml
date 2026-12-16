@@ -430,4 +430,11 @@
     <string name="auth_oauth_email_exists_unnamed">Akwai asusu da wannan imel. Da farko shiga, sai a haɗa asusun da ka yi amfani da shi daga saitunan auth ɗin ka.</string>
     <string name="auth_oauth_email_unverified_unnamed">Imel ɗin wannan asusu ba a tantance ba</string>
     <string name="auth_oauth_already_linked_unnamed">Wannan asusu an riga an haɗa shi da wani mai amfani</string>
+    <string name="auth_unsent">Ba a aika wata lamba ba.</string>
+    <string name="auth_unsent_limit">Ba a aika wata lamba ba: an nemi lambobi da yawa fiye da kima. Sake gwadawa daga baya.</string>
+    <string name="auth_unsent_delivery">Ba a aika wata lamba ba: ba a iya aika imel ɗin ba. Sake gwadawa daga baya.</string>
+    <string name="auth_unsent_disabled">Ba a aika wata lamba ba: wannan sabar ba ta aika lambobin shiga ta imel.</string>
+    <string name="auth_unsent_signup">Ba a aika wata lamba ba: wannan sabar ba ta karɓar sababbin asusu.</string>
+    <string name="auth_unsent_address">Ba a aika wata lamba ba: adireshin imel ɗin ba shi da inganci.</string>
+    <string name="file_too_large">Fayil ya yi yawa</string>
 </resources>

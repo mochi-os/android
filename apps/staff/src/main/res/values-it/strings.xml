@@ -467,6 +467,7 @@
     <string name="staff_audit_action_order_refund_failed">Rimborso non riuscito</string>
     <string name="staff_audit_action_payment_refunded">Pagamento rimborsato</string>
     <string name="staff_audit_action_payment_refund_failed">Rimborso del pagamento non riuscito</string>
+    <string name="staff_audit_action_payment_refund_partial">Pagamento rimborsato parzialmente</string>
     <string name="staff_audit_reason_payment_unavailable">Pagamento non disponibile</string>
     <string name="staff_audit_reason_duplicate">Account Stripe collegato a un altro account</string>
     <string name="staff_audit_via_staff">Rimborsato dallo staff</string>
@@ -492,4 +493,14 @@
         <item quantity="one">Rimborsati %1$s; non è stato possibile rimborsare %2$s addebito</item>
         <item quantity="other">Rimborsati %1$s; non è stato possibile rimborsare %2$s addebiti</item>
     </plurals>
+    <string name="staff_listing_created">Creato</string>
+    <string name="staff_listing_pricing">Prezzi</string>
+    <string name="staff_listing_pricing_auction">Asta</string>
+    <string name="staff_listing_pricing_fixed">Prezzo fisso</string>
+    <string name="staff_listing_pricing_pwyw">Paga quanto vuoi</string>
+    <string name="staff_listing_pricing_subscription">Abbonamento</string>
+    <string name="staff_listing_type">Tipo</string>
+    <string name="staff_listing_factor_ai_unavailable">Valutazione IA non disponibile</string>
+    <string name="staff_listing_factor_no_factors">Punteggio basso senza fattori a supporto</string>
+    <string name="staff_listing_factor_parse_error">Risposta dell\'IA illeggibile</string>
 </resources>

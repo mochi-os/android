@@ -741,4 +741,8 @@
     <string name="market_checkout_unpaid">Төлем аяқталмады</string>
     <string name="market_checkout_check_failed">Төлемді тексеру сәтсіз аяқталды</string>
     <string name="market_checkout_payment_processing">Төлем өңделуде</string>
+    <string name="market_region_field_no_results">Нәтиже табылмады</string>
+    <string name="market_checkout_shipping_none">Бұл хабарландыру осы елге жеткізілмейді: %1$s</string>
+    <string name="market_listing_detail_closing">Аукцион жабылуда…</string>
+    <string name="market_listing_detail_sale_lapsed">Сіз уақытында төлемедіңіз, сондықтан бұл сатылым күшін жойды.</string>
 </resources>

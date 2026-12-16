@@ -468,6 +468,7 @@
     <string name="staff_audit_action_order_refund_failed">Grąžinti nepavyko</string>
     <string name="staff_audit_action_payment_refunded">Mokėjimas grąžintas</string>
     <string name="staff_audit_action_payment_refund_failed">Mokėjimo grąžinti nepavyko</string>
+    <string name="staff_audit_action_payment_refund_partial">Mokėjimas grąžintas iš dalies</string>
     <string name="staff_audit_reason_payment_unavailable">Mokėjimas negalimas</string>
     <string name="staff_audit_reason_duplicate">Stripe paskyra susieta su kita paskyra</string>
     <string name="staff_audit_via_staff">Grąžino personalas</string>
@@ -494,4 +495,14 @@
         <item quantity="few">Grąžinta %1$s; nepavyko grąžinti %2$s mokėjimų</item>
         <item quantity="other">Grąžinta %1$s; nepavyko grąžinti %2$s mokėjimų</item>
     </plurals>
+    <string name="staff_listing_created">Sukurta</string>
+    <string name="staff_listing_pricing">Kainodara</string>
+    <string name="staff_listing_pricing_auction">Aukcionas</string>
+    <string name="staff_listing_pricing_fixed">Fiksuota kaina</string>
+    <string name="staff_listing_pricing_pwyw">Mokėkite, kiek norite</string>
+    <string name="staff_listing_pricing_subscription">Prenumerata</string>
+    <string name="staff_listing_type">Tipas</string>
+    <string name="staff_listing_factor_ai_unavailable">DI vertinimas neprieinamas</string>
+    <string name="staff_listing_factor_no_factors">Žemas rezultatas be pagrindžiančių veiksnių</string>
+    <string name="staff_listing_factor_parse_error">DI atsakymas neįskaitomas</string>
 </resources>

@@ -697,4 +697,12 @@
     <string name="system_status_bluesky_relay">Umdluliseli we-Bluesky</string>
     <string name="domain_handles">Izidlaliso</string>
     <string name="domain_handles_open">Vulela bonke</string>
+    <string name="system_settings_file_large">Ifayela likhulu kakhulu</string>
+    <string name="account_data_new">Ukuthumela ngaphandle okusha</string>
+    <string name="sessions_tokens">Amathokheni</string>
+    <string name="sessions_revoke_token_title">Hoxisa le thokheni?</string>
+    <string name="sessions_revoke_token_message">Akukho lutho oluyisebenzisayo oluzokwazi ukwenza egameni lakho futhi.</string>
+    <string name="domain_tls_off_title">Vala izitifiketi ezizenzakalelayo?</string>
+    <string name="domain_tls_off_message">Asikho isitifiketi esifakiwe se-\"%1$s\", ngakho-ke sizoyeka ukusebenza nge-HTTPS uze ufake esisodwa.</string>
+    <string name="domain_tls_off">Vala</string>
 </resources>

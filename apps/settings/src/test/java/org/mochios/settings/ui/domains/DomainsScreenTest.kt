@@ -124,6 +124,9 @@ class DomainsScreenTest {
         rule.onNodeWithContentDescription(context.getString(MochiR.string.common_expand)).performClick()
         until { shown(context.getString(R.string.route_section)) }
         rule.onNode(isToggleable()).performClick()
+        // No certificate installed by hand: turning them off is confirmed first.
+        until { shown(context.getString(R.string.domain_tls_off_title)) }
+        rule.onNode(hasText(context.getString(R.string.domain_tls_off)) and hasAnyAncestor(isDialog())).performClick()
         until { shown(context.getString(MochiR.string.stepup_title)) }
         model.stepUp.prove("proof")
         until { shown("Certificates are off on this server") }

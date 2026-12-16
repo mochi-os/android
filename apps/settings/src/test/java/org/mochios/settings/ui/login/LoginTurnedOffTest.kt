@@ -51,7 +51,8 @@ import java.util.concurrent.TimeUnit
 /**
  * A login method the server administrator turned off is not offered: its add
  * button is disabled with a line saying why, and no step-up is spent asking
- * for what the server would refuse. A failure is said over the screen.
+ * for what the server would refuse. A failure is said over the screen, and a
+ * refused authenticator code in the set-up dialog that asked.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35], qualifiers = "w400dp-h2400dp")
@@ -72,6 +73,11 @@ class LoginTurnedOffTest {
     /** The operator's policy for passkeys, the authenticator and recovery codes. */
     @Volatile private var system = "disabled"
 
+    /** What an authenticator code's check answers, and what holds it back, when set. */
+    @Volatile private var totp: MockResponse = MockResponse().setBody("""{"ok": false}""").setHeader("Content-Type", "application/json")
+    @Volatile private var totpGate: java.util.concurrent.CountDownLatch? = null
+    private val totpChecks = java.util.concurrent.atomic.AtomicInteger()
+
     @Before
     fun begin() {
         server = MockWebServer()
@@ -90,6 +96,11 @@ class LoginTurnedOffTest {
                     "settings/-/user/account/recovery" -> json("""{"count": 0}""")
                     "settings/-/user/account/oauth" -> json("""{"identities": []}""")
                     "settings/-/user/account/code/verify" -> json("""{"token": "proof"}""")
+                    "settings/-/user/account/totp/verify" -> {
+                        totpChecks.incrementAndGet()
+                        totpGate?.await(5, TimeUnit.SECONDS)
+                        totp
+                    }
                     "settings/-/user/account/methods/set" -> MockResponse().setResponseCode(400)
                         .setHeader("Content-Type", "application/json")
                         .setBody("""{"error": "You must keep at least one way to sign in"}""")
@@ -105,6 +116,7 @@ class LoginTurnedOffTest {
 
     @After
     fun end() {
+        totpGate?.countDown()
         models.clear()
         server.shutdown()
     }
@@ -205,5 +217,33 @@ class LoginTurnedOffTest {
         rule.mainClock.advanceTimeBy(10_000)
         rule.waitForIdle()
         assertEquals("cleared once said", null, model.uiState.value.error)
+    }
+
+    @Test
+    fun `a refused authenticator code is said in the set-up dialog, one check at a time`() {
+        val model = model()
+        totpGate = java.util.concurrent.CountDownLatch(1)
+        model.verifyTotp("123456")
+        assertTrue(model.totpCheck.value.verifying)
+        // A second tap while the first is checked sends nothing.
+        model.verifyTotp("123456")
+        totpGate!!.countDown()
+        until { !model.totpCheck.value.verifying }
+        assertEquals(1, totpChecks.get())
+        // THE POINT: the code field says it, not the snackbar the dialog covers.
+        assertEquals(TotpCheck(failure = text(org.mochios.settings.R.string.login_invalid_code), code = true), model.totpCheck.value)
+        assertEquals(null, model.uiState.value.error)
+        // Edited, the code is no longer said to be wrong.
+        model.editTotpCode()
+        assertEquals(TotpCheck(), model.totpCheck.value)
+        // A failure that is not the code's goes under the form.
+        totp = MockResponse().setResponseCode(500).setHeader("Content-Type", "application/json").setBody("""{"error": "Database locked"}""")
+        model.verifyTotp("123456")
+        until { model.totpCheck.value.failure != null }
+        assertEquals(TotpCheck(failure = "Database locked"), model.totpCheck.value)
+        assertEquals(null, model.uiState.value.error)
+        // Cancelled, nothing of it is left for the next set-up.
+        model.cancelTotpSetup()
+        assertEquals(TotpCheck(), model.totpCheck.value)
     }
 }

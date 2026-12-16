@@ -469,6 +469,7 @@
     <string name="staff_audit_action_order_refund_failed">Vračilo ni uspelo</string>
     <string name="staff_audit_action_payment_refunded">Plačilo vrnjeno</string>
     <string name="staff_audit_action_payment_refund_failed">Vračilo plačila ni uspelo</string>
+    <string name="staff_audit_action_payment_refund_partial">Plačilo delno vrnjeno</string>
     <string name="staff_audit_reason_payment_unavailable">Plačilo ni na voljo</string>
     <string name="staff_audit_reason_duplicate">Račun Stripe je povezan z drugim računom</string>
     <string name="staff_audit_via_staff">Vrnilo osebje</string>
@@ -496,4 +497,14 @@
         <item quantity="few">Vrnjeno %1$s; %2$s plačil ni bilo mogoče vrniti</item>
         <item quantity="other">Vrnjeno %1$s; %2$s plačil ni bilo mogoče vrniti</item>
     </plurals>
+    <string name="staff_listing_created">Ustvarjeno</string>
+    <string name="staff_listing_pricing">Cenik</string>
+    <string name="staff_listing_pricing_auction">Dražba</string>
+    <string name="staff_listing_pricing_fixed">Fiksna cena</string>
+    <string name="staff_listing_pricing_pwyw">Plačajte, kolikor želite</string>
+    <string name="staff_listing_pricing_subscription">Naročnina</string>
+    <string name="staff_listing_type">Vrsta</string>
+    <string name="staff_listing_factor_ai_unavailable">Ocenjevanje z AI ni na voljo</string>
+    <string name="staff_listing_factor_no_factors">Nizek rezultat brez podpornih dejavnikov</string>
+    <string name="staff_listing_factor_parse_error">Odgovor AI ni berljiv</string>
 </resources>

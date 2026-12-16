@@ -431,4 +431,11 @@
     <string name="auth_oauth_email_exists_unnamed">Бұл электрондық пошта мекенжайымен тіркелгі бар. Алдымен кіріңіз, содан кейін аутентификация параметрлерінен пайдаланған тіркелгіңізді байланыстырыңыз.</string>
     <string name="auth_oauth_email_unverified_unnamed">Ол тіркелгінің электрондық поштасы тексерілмеген</string>
     <string name="auth_oauth_already_linked_unnamed">Бұл есептік жазба басқа пайдаланушыға байланған</string>
+    <string name="auth_unsent">Код жіберілмеді.</string>
+    <string name="auth_unsent_limit">Код жіберілмеді: тым көп код сұралды. Кейінірек қайталап көріңіз.</string>
+    <string name="auth_unsent_delivery">Код жіберілмеді: хатты жіберу мүмкін болмады. Кейінірек қайталап көріңіз.</string>
+    <string name="auth_unsent_disabled">Код жіберілмеді: бұл сервер кіру кодтарын электрондық поштамен жібермейді.</string>
+    <string name="auth_unsent_signup">Код жіберілмеді: бұл сервер жаңа тіркелгілерді қабылдамайды.</string>
+    <string name="auth_unsent_address">Код жіберілмеді: электрондық пошта мекенжайы жарамсыз.</string>
+    <string name="file_too_large">Файл тым үлкен</string>
 </resources>

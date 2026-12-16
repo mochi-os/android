@@ -224,9 +224,9 @@ fun SystemUsersScreen(
             requireEmail = true,
             saving = state.mutating,
             onDismiss = { createOpen = false },
-            onConfirm = { username, role ->
-                viewModel.create(username, role) { ok ->
-                    if (ok) createOpen = false
+            onConfirm = { username, role, refused ->
+                viewModel.create(username, role) { reason ->
+                    if (reason == null) createOpen = false else refused(reason)
                 }
             },
         )
@@ -241,27 +241,24 @@ fun SystemUsersScreen(
             requireEmail = true,
             saving = state.mutating,
             onDismiss = { editTarget = null },
-            onConfirm = { username, role ->
-                viewModel.update(user.uid, username, role) { ok ->
-                    if (ok) editTarget = null
+            onConfirm = { username, role, refused ->
+                viewModel.update(user.uid, username, role) { reason ->
+                    if (reason == null) editTarget = null else refused(reason)
                 }
             },
         )
     }
 
     deleteTarget?.let { user ->
-        MochiAlertDialog(
-            onDismissRequest = { deleteTarget = null },
-            title = stringResource(R.string.system_users_delete_title),
-            text = stringResource(R.string.system_users_delete_message, user.username),
-            confirmText = stringResource(R.string.system_users_delete),
-            onConfirm = {
-                viewModel.delete(user.uid) { ok ->
-                    if (ok) deleteTarget = null
+        DeleteDialog(
+            user = user,
+            busy = state.mutating,
+            onDelete = { refused ->
+                viewModel.delete(user.uid) { reason ->
+                    if (reason == null) deleteTarget = null else refused(reason)
                 }
             },
-            confirmEnabled = !state.mutating,
-            dismissText = stringResource(MochiR.string.common_cancel),
+            onDismiss = { deleteTarget = null },
         )
     }
 
@@ -493,9 +490,15 @@ private fun UserCard(
     }
 }
 
+/**
+ * A user's address and role, to create or change. Open until the server has
+ * the change: a refusal, handed back to [onConfirm]'s last argument, is said
+ * under the form, since the server's words do not say which field it is
+ * about (the address, the role, or neither).
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun UserDialog(
+internal fun UserDialog(
     title: String,
     confirmLabel: String,
     initialUsername: String,
@@ -503,30 +506,61 @@ private fun UserDialog(
     requireEmail: Boolean,
     saving: Boolean,
     onDismiss: () -> Unit,
-    onConfirm: (String, String) -> Unit,
+    onConfirm: (String, String, onRefused: (String) -> Unit) -> Unit,
 ) {
     var username by remember { mutableStateOf(initialUsername) }
     var role by remember { mutableStateOf(initialRole) }
+    var failure by remember { mutableStateOf<String?>(null) }
     val canSubmit = username.isNotBlank() && (!requireEmail || username.contains('@'))
 
     MochiAlertDialog(
         onDismissRequest = onDismiss,
         title = title,
+        error = failure,
         content = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 MochiTextField(
                     value = username,
-                    onValueChange = { username = it },
+                    onValueChange = { username = it; failure = null },
                     label = { Text(stringResource(R.string.system_users_email_label)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
-                RoleDropdown(role = role, onChange = { role = it })
+                RoleDropdown(role = role, onChange = { role = it; failure = null })
             }
         },
         confirmText = confirmLabel,
-        onConfirm = { onConfirm(username.trim(), role) },
+        onConfirm = {
+            failure = null
+            onConfirm(username.trim(), role) { failure = it }
+        },
         confirmEnabled = canSubmit && !saving,
+        confirmLoading = saving,
+        dismissText = stringResource(MochiR.string.common_cancel),
+    )
+}
+
+/** Deleting a user once confirmed; a refusal is said in the dialog, which stays open. */
+@Composable
+internal fun DeleteDialog(
+    user: SystemUser,
+    busy: Boolean,
+    onDelete: (onRefused: (String) -> Unit) -> Unit,
+    onDismiss: () -> Unit,
+) {
+    var failure by remember(user.uid) { mutableStateOf<String?>(null) }
+    MochiAlertDialog(
+        onDismissRequest = onDismiss,
+        title = stringResource(R.string.system_users_delete_title),
+        text = stringResource(R.string.system_users_delete_message, user.username),
+        error = failure,
+        confirmText = stringResource(R.string.system_users_delete),
+        onConfirm = {
+            failure = null
+            onDelete { failure = it }
+        },
+        confirmEnabled = !busy,
+        confirmLoading = busy,
         dismissText = stringResource(MochiR.string.common_cancel),
     )
 }

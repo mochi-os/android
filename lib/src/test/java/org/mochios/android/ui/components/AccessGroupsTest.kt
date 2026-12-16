@@ -5,6 +5,9 @@
 
 package org.mochios.android.ui.components
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.test.hasProgressBarRangeInfo
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -62,6 +65,43 @@ class AccessGroupsTest {
         assertFalse(loadsGroups(tab = 1, groups = emptyList(), loading = true))
         assertFalse(loadsGroups(tab = 1, groups = friends, loading = false))
         assertFalse(loadsGroups(tab = 0, groups = emptyList(), loading = false))
+    }
+
+    /**
+     * An earlier dialog's load is still on the way as this one opens the
+     * group segment: this one does not ask again, and the load finding none
+     * says so rather than leaving the spinner for ever.
+     */
+    @Test
+    fun `the group segment opened while a load is on the way says none once it finds none`() {
+        var tab by mutableStateOf(0)
+        var loading by mutableStateOf(true)
+        var asked = 0
+        var shown: GroupsShown? = null
+        rule.setContent {
+            val requested = rememberRequested(tab, emptyList(), loading) { asked++ }
+            shown = groupsShown(emptyList(), loading, null, requested)
+        }
+        tab = 1
+        rule.waitForIdle()
+        assertEquals("not asked again while a load is on the way", 0, asked)
+        assertEquals(GroupsShown.Loading, shown)
+        loading = false
+        rule.waitForIdle()
+        assertEquals("THE POINT: none found reads as none", GroupsShown.None, shown)
+        assertEquals(0, asked)
+    }
+
+    @Test
+    fun `the group segment asks as it opens when none are in hand or on the way`() {
+        var tab by mutableStateOf(0)
+        var asked = 0
+        rule.setContent { rememberRequested(tab, emptyList(), false) { asked++ } }
+        rule.waitForIdle()
+        assertEquals("CONTROL: the user segment asks nothing", 0, asked)
+        tab = 1
+        rule.waitForIdle()
+        assertEquals(1, asked)
     }
 
     private var retries = 0

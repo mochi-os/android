@@ -326,4 +326,5 @@
     </plurals>
     <string name="wikis_settings_source_deleted">Iwiki yomthombo icinyiwe.</string>
     <string name="wikis_editor_changed">Eli phepha litshintshiwe kwenye indawo.</string>
+    <string name="wikis_history_viewing_deleted">Kubonwa imbali ye-%1$s, iphepha licinyiwe</string>
 </resources>

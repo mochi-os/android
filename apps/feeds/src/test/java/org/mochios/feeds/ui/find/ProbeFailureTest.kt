@@ -13,6 +13,8 @@ import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
 import okhttp3.mockwebserver.RecordedRequest
 import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -51,6 +53,12 @@ class ProbeFailureTest {
 
     private val probes = AtomicInteger()
 
+    /** How many times the person on another network was looked up. */
+    private val lookups = AtomicInteger()
+
+    /** How many times the directory was searched. */
+    private val searches = AtomicInteger()
+
     @Before
     fun begin() {
         server = MockWebServer()
@@ -61,6 +69,14 @@ class ProbeFailureTest {
                     "/feeds/-/probe" -> {
                         probes.incrementAndGet()
                         MockResponse().setResponseCode(status).setBody("""{"error": "No feed"}""")
+                    }
+                    "/feeds/-/lookup" -> {
+                        lookups.incrementAndGet()
+                        MockResponse().setResponseCode(404).setBody("""{"error": "Nobody"}""")
+                    }
+                    "/feeds/-/directory/search" -> {
+                        searches.incrementAndGet()
+                        MockResponse().setBody("""{"data": []}""")
                     }
                     else -> MockResponse().setResponseCode(404)
                 }
@@ -101,9 +117,43 @@ class ProbeFailureTest {
 
     private fun probe(): FindFeedsViewModel {
         val model = FindFeedsViewModel(SavedStateHandle(), repository)
-        model.setSearchQuery("https://example.com/feed")
+        model.setSearchQuery("https://example.com/feeds/abc")
         until { probes.get() == 1 && !model.isProbing.value }
         return model
+    }
+
+    @Test
+    fun `an address that names no feed is no feed, not a failure`() {
+        status = 400
+        val model = probe()
+        assertNull(model.probeResult.value)
+        assertNull("THE POINT: the server's 4xx about the address is its answer, with no retry", model.probeError.value)
+    }
+
+    @Test
+    fun `a person's web address is looked up alone, never probed`() {
+        val model = FindFeedsViewModel(SavedStateHandle(), repository)
+        model.setSearchQuery("https://mastodon.example/@someone")
+        until { lookups.get() == 1 && !model.isLookingUp.value }
+        Thread.sleep(400)
+        shadowOf(Looper.getMainLooper()).idleFor(500, TimeUnit.MILLISECONDS)
+        assertEquals("THE POINT: the probe is not asked about it", 0, probes.get())
+        assertEquals("nor the directory", 0, searches.get())
+        assertNull(model.probeError.value)
+    }
+
+    @Test
+    fun `the probe and the lookup never both take one query`() {
+        for (query in listOf(
+            "https://mastodon.example/@someone", "https://example.com/feeds/abc", "mochi://peer/feed",
+            "http://example.com/", "@alice@there.example", "alice.bsky.social", "cooking",
+        )) {
+            assertFalse("$query goes to one of them at most", isProbeLink(query) && looksUpElsewhere(query))
+        }
+        assertTrue(isProbeLink("https://example.com/feeds/abc"))
+        assertTrue(isProbeLink("mochi://peer/feed"))
+        assertFalse(isProbeLink("https://mastodon.example/@someone"))
+        assertTrue(looksUpElsewhere("https://mastodon.example/@someone"))
     }
 
     @Test

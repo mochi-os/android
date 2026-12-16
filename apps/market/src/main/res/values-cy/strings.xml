@@ -769,4 +769,8 @@
     <string name="market_checkout_unpaid">Taliad heb ei gwblhau</string>
     <string name="market_checkout_check_failed">Methwyd gwirio\'r taliad</string>
     <string name="market_checkout_payment_processing">Taliad yn cael ei brosesu</string>
+    <string name="market_region_field_no_results">Ni chanfuwyd canlyniadau</string>
+    <string name="market_checkout_shipping_none">Nid yw\'r rhestriad hwn yn cael ei anfon i\'r wlad hon: %1$s</string>
+    <string name="market_listing_detail_closing">Mae\'r arwerthiant yn cau…</string>
+    <string name="market_listing_detail_sale_lapsed">Wnaethoch chi ddim talu mewn pryd, felly mae\'r gwerthiant hwn wedi dod i ben.</string>
 </resources>

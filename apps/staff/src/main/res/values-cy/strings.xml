@@ -471,6 +471,7 @@
     <string name="staff_audit_action_order_refund_failed">Methodd yr ad-daliad</string>
     <string name="staff_audit_action_payment_refunded">Taliad wedi\'i ad-dalu</string>
     <string name="staff_audit_action_payment_refund_failed">Methodd ad-dalu\'r taliad</string>
+    <string name="staff_audit_action_payment_refund_partial">Taliad wedi\'i ad-dalu\'n rhannol</string>
     <string name="staff_audit_reason_payment_unavailable">Taliad ddim ar gael</string>
     <string name="staff_audit_reason_duplicate">Cyfrif Stripe wedi\'i gysylltu â chyfrif arall</string>
     <string name="staff_audit_via_staff">Wedi\'i ad-dalu gan staff</string>
@@ -500,4 +501,14 @@
         <item quantity="many">Ad-dalwyd %1$s; ni ellid ad-dalu %2$s o daliadau</item>
         <item quantity="other">Ad-dalwyd %1$s; ni ellid ad-dalu %2$s o daliadau</item>
     </plurals>
+    <string name="staff_listing_created">Wedi\'i greu</string>
+    <string name="staff_listing_pricing">Prisio</string>
+    <string name="staff_listing_pricing_auction">Arwerthiant</string>
+    <string name="staff_listing_pricing_fixed">Pris penodol</string>
+    <string name="staff_listing_pricing_pwyw">Talu beth bynnag rydych eisiau</string>
+    <string name="staff_listing_pricing_subscription">Tanysgrifiad</string>
+    <string name="staff_listing_type">Math</string>
+    <string name="staff_listing_factor_ai_unavailable">Sgorio AI ddim ar gael</string>
+    <string name="staff_listing_factor_no_factors">Sgôr isel heb ffactorau ategol</string>
+    <string name="staff_listing_factor_parse_error">Methu darllen ymateb AI</string>
 </resources>

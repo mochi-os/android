@@ -20,6 +20,7 @@ import okhttp3.mockwebserver.RecordedRequest
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -70,6 +71,12 @@ class PostFailuresTest {
     /** The id of a comment the server shows on the post, if any. */
     @Volatile private var shown: String? = null
 
+    /** Whether the comment shown is the reader's own, kept from a send the owner never answered. */
+    @Volatile private var pending = false
+
+    /** Each comment send, whole, in order. */
+    private val commentBodies = java.util.concurrent.ConcurrentLinkedQueue<String>()
+
     /** How many comment sends the server fails before taking one. */
     private val commentFailures = AtomicInteger()
 
@@ -97,7 +104,7 @@ class PostFailuresTest {
                 counts.getOrPut(path) { AtomicInteger() }.incrementAndGet()
                 return when (path) {
                     "/feeds/f1/-/p1" -> {
-                        val comments = shown?.let { """[{"id": "$it", "body": "Hello"}]""" } ?: "[]"
+                        val comments = shown?.let { """[{"id": "$it", "parent": "c0", "body": "Hello", "pending": $pending}]""" } ?: "[]"
                         ok("""{"posts": [{"id": "p1", "feed": "f1", "pinned": $pinned, "comments": $comments}], "permissions": {}}""")
                     }
                     "/feeds/f1/-/p1/pin" -> {
@@ -107,6 +114,7 @@ class PostFailuresTest {
                     }
                     "/feeds/f1/-/p1/comment/create" -> {
                         val sent = request.body.readUtf8()
+                        commentBodies.add(sent)
                         // The id part's own value: the line after its headers.
                         val part = Regex("name=\"id\"[^\\r\\n]*\\r\\n(?:[^\\r\\n]+\\r\\n)*\\r\\n([^\\r\\n]*)")
                         commentIds.add(part.find(sent)?.groupValues?.get(1).orEmpty())
@@ -282,9 +290,9 @@ class PostFailuresTest {
     }
 
     // Shown on the post, the first was made though its answer was lost: the
-    // same words sent now are a second comment, meant.
+    // send is settled as made, its draft cleared, and nothing is sent again.
     @Test
-    fun `a comment sent again once the first shows goes under a new id`() {
+    fun `a failed send the post comes to show is settled as made, not sent again`() {
         val model = page()
         commentFailures.set(1)
         model.setCommentText("Hello")
@@ -296,10 +304,111 @@ class PostFailuresTest {
         live.getValue("f1").send("""{"type": "comment/create", "feed": "f1", "post": "p1"}""")
         until { model.post.value?.comments.orEmpty().any { it.id == first } }
         settle()
+        assertEquals("THE POINT: the draft the made comment was sent from is cleared", "", model.commentText.value)
+        assertNull("and the failure no longer stands", model.actionError.value)
+        model.sendComment()
+        settle()
+        assertEquals("THE POINT: nothing is sent a second time", 1, commentIds.size)
+
+        // The same words written afresh are a comment of their own.
+        model.setCommentText("Hello")
+        model.sendComment()
+        until { commentIds.size == 2 }
+        assertTrue("a new comment goes under a new id", commentIds.last() != first)
+    }
+
+    // The post re-read before the retry no longer gives the retry a new id:
+    // the same draft sent again is answered by the first, never made twice.
+    @Test
+    fun `a failed send re-sent after the post is read again keeps its id`() {
+        val model = page()
+        commentFailures.set(1)
+        model.setCommentText("Hello")
+        model.sendComment()
+        until { model.actionError.value != null }
+        settle()
+        val first = commentIds.single()
+        live.getValue("f1").send("""{"type": "react/post", "feed": "f1", "post": "p1"}""")
+        until { count("/feeds/f1/-/p1") >= 2 }
+        settle()
         model.sendComment()
         until { commentIds.size == 2 }
         settle()
-        assertTrue("THE POINT: the second is a comment of its own", commentIds.last() != first)
+        assertEquals("THE POINT: the resend carries the first send's id", first, commentIds.last())
+    }
+
+    // A send the owner never answered is kept on the reader's server and
+    // listed pending: it is not made, so the draft and its id stay, and the
+    // draft sent again goes under the same id for the owner to settle.
+    @Test
+    fun `a failed send the post lists as pending keeps its draft and its id`() {
+        val model = page()
+        commentFailures.set(1)
+        model.setCommentText("Hello")
+        model.sendComment()
+        until { model.actionError.value != null }
+        settle()
+        val first = commentIds.single()
+        shown = first
+        pending = true
+        live.getValue("f1").send("""{"type": "comment/create", "feed": "f1", "post": "p1"}""")
+        until { model.post.value?.comments.orEmpty().any { it.id == first } }
+        settle()
+        assertTrue("the comment is listed as unsent", model.post.value!!.comments.single().pending)
+        assertEquals("THE POINT: the draft of a send not made stays", "Hello", model.commentText.value)
+        model.sendComment()
+        until { commentIds.size == 2 }
+        settle()
+        assertEquals("THE POINT: and goes again under its id", first, commentIds.last())
+    }
+
+    // Retry on a listed unsent comment sends it again under its own id, with
+    // its words and the comment it answers; the owner makes it, and the read
+    // that follows lists it made and settles the draft it came from.
+    @Test
+    fun `Retry sends an unsent comment again under its id, and the read after settles it`() {
+        val model = page()
+        commentFailures.set(1)
+        model.setCommentText("Hello")
+        model.sendComment()
+        until { model.actionError.value != null }
+        settle()
+        val first = commentIds.single()
+        shown = first
+        pending = true
+        live.getValue("f1").send("""{"type": "comment/create", "feed": "f1", "post": "p1"}""")
+        until { model.post.value?.comments.orEmpty().any { it.id == first } }
+        settle()
+        pending = false
+        model.retryComment(model.post.value!!.comments.single())
+        until { commentIds.size == 2 }
+        assertEquals("THE POINT: the retry goes under the comment's own id", first, commentIds.last())
+        val sent = commentBodies.last()
+        assertTrue("with its words", Regex("name=\"body\"[^\\r\\n]*\\r\\n(?:[^\\r\\n]+\\r\\n)*\\r\\nHello\\r\\n").containsMatchIn(sent))
+        assertTrue("and the comment it answers", Regex("name=\"parent\"[^\\r\\n]*\\r\\n(?:[^\\r\\n]+\\r\\n)*\\r\\nc0\\r\\n").containsMatchIn(sent))
+        until { model.post.value?.comments.orEmpty().singleOrNull()?.pending == false }
+        settle()
+        assertEquals("THE POINT: the draft it came from is settled", "", model.commentText.value)
+        assertTrue("and nothing is left sending", model.retrying.value.isEmpty())
+    }
+
+    // A draft cleared after a failed send lets that send go: the same words
+    // written later are a comment of their own.
+    @Test
+    fun `a draft cleared after a failed send forgets its id`() {
+        val model = page()
+        commentFailures.set(1)
+        model.setCommentText("Hello")
+        model.sendComment()
+        until { model.actionError.value != null }
+        settle()
+        val first = commentIds.single()
+        model.setCommentText("")
+        model.setCommentText("Hello")
+        model.sendComment()
+        until { commentIds.size == 2 }
+        settle()
+        assertTrue("THE POINT: a new id", commentIds.last() != first)
     }
 
     @Test

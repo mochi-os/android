@@ -343,4 +343,5 @@
     </plurals>
     <string name="wikis_settings_source_deleted">Izvorni wiki je bil izbrisan.</string>
     <string name="wikis_editor_changed">Ta stran je bila spremenjena drugje.</string>
+    <string name="wikis_history_viewing_deleted">Pregled zgodovine za %1$s, stran je izbrisana</string>
 </resources>

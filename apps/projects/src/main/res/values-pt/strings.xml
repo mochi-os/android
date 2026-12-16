@@ -338,4 +338,7 @@
     <string name="projects_create_attachments_failed">Não foi possível anexar: %1$s</string>
     <string name="projects_activity_unknown">Desconhecido</string>
     <string name="projects_create_allow_search">Permitir que qualquer pessoa pesquise o projeto</string>
+    <string name="projects_create_attachment_unreadable">Falha ao ler ficheiro</string>
+    <string name="projects_request_merge_failed">Não foi possível integrar os ramos.</string>
+    <string name="projects_request_merge_unrecorded">Os ramos foram integrados, mas ainda não foi possível marcar o pedido de integração como integrado.</string>
 </resources>

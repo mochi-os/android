@@ -13,8 +13,10 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import java.io.File
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -81,6 +83,17 @@ sealed interface Offer {
     data object Bid : Offer
     /** Won the auction and not yet paid. */
     data object Pay : Offer
+    /**
+     * Won the auction and did not pay in time: the Comptroller has let the
+     * sale lapse and takes no payment for it.
+     */
+    data object Lapsed : Offer
+    /**
+     * A running auction past its close by the server's clock as estimated
+     * here, which the Comptroller has not yet answered closed: its outcome
+     * is being asked for. Decided by the page, which counts the time.
+     */
+    data object Closing : Offer
     /** The viewer's order on a listing no longer on sale. */
     data class Order(val id: String) : Offer
     /** An auction not yet open, opening at [opens] (epoch seconds). */
@@ -104,8 +117,13 @@ internal fun ListingDetailResponse.offer(viewer: String?): Offer {
         return when (auction.status) {
             AuctionStatus.SCHEDULED -> Offer.Opens(auction.opens)
             AuctionStatus.ACTIVE -> if (listing.status == ListingStatus.ACTIVE) Offer.Bid else Offer.Ended
-            AuctionStatus.ENDED_SOLD, AuctionStatus.PAYMENT_OVERDUE ->
+            // The Comptroller takes the winner's payment only while the
+            // auction has ended with a sale; once the payment window passed
+            // (payment_overdue) the listing is expired and the sale lapsed.
+            AuctionStatus.ENDED_SOLD ->
                 if (auction.mine == true) order?.let { Offer.Order(it) } ?: Offer.Pay else Offer.Ended
+            AuctionStatus.PAYMENT_OVERDUE ->
+                if (auction.mine == true) order?.let { Offer.Order(it) } ?: Offer.Lapsed else Offer.Ended
             else -> Offer.Ended
         }
     }
@@ -133,6 +151,13 @@ internal fun ListingDetailResponse.downloadable(viewer: String?): Boolean {
 
 /** Order statuses the server lets a buyer download in. */
 private val PAID = setOf("paid", "shipped", "delivered", "completed")
+
+/**
+ * How long after an answer that still has an auction past its time the page
+ * asks again, in milliseconds, doubling each time, and how many times.
+ */
+internal const val AUCTION_DUE_WAIT = 1_000L
+internal const val AUCTION_DUE_TRIES = 5
 
 /**
  * A message for the screen's snackbar; with [amount] and [currency], the
@@ -250,10 +275,64 @@ class ListingDetailViewModel @Inject constructor(
             )
             return
         }
+        reread(id)
+    }
+
+    /** The read under way, with the re-reads while an auction's answer lags its time. */
+    private var due: Job? = null
+
+    /**
+     * The listing's auction has reached its close, or its opening, by the
+     * server's clock as estimated here, so the page reads it again for the
+     * outcome.
+     */
+    fun auctionDue(id: String) {
+        if (id.isBlank()) return
+        reread(id)
+    }
+
+    /**
+     * Read the listing, and again while the answer has its auction past its
+     * time. The Comptroller judges by its own clock and answers an auction it
+     * has not yet closed (or opened) as it was, so such an answer is read
+     * again a second later, then backing off, a few times; a page opened on
+     * one does the same. A close moved by a late bid is not past its time, so
+     * the count simply goes on to it.
+     */
+    private fun reread(id: String) {
         currentId = id
-        viewModelScope.launch {
-            _state.value = _state.value.copy(isLoading = true, error = null)
-            try {
+        due?.cancel()
+        due = viewModelScope.launch {
+            if (!read(id)) return@launch
+            var wait = AUCTION_DUE_WAIT
+            repeat(AUCTION_DUE_TRIES) {
+                if (!lagging()) return@launch
+                delay(wait)
+                wait *= 2
+                if (!read(id)) return@launch
+            }
+        }
+    }
+
+    /**
+     * Whether the auction shown is past its close (still running) or its
+     * opening (still scheduled) by the server's clock as estimated here.
+     */
+    private fun lagging(): Boolean {
+        val state = _state.value
+        val auction = state.listing?.auction ?: return false
+        val now = System.currentTimeMillis() / 1000L + state.offset
+        return when (auction.status) {
+            AuctionStatus.ACTIVE -> auction.closes in 1L..now
+            AuctionStatus.SCHEDULED -> auction.opens in 1L..now
+            else -> false
+        }
+    }
+
+    /** Read the listing [id] and its parts onto the page; false when the read failed. */
+    private suspend fun read(id: String): Boolean {
+        _state.value = _state.value.copy(isLoading = true, error = null)
+        return try {
                 coroutineScope {
                     // The detail payload embeds only the primary photo, which
                     // shows until the full set, best-effort from
@@ -262,7 +341,13 @@ class ListingDetailViewModel @Inject constructor(
                         quietly { repository.listPhotos(id).sortedBy { it.rank } }
                     }
                     val resp = repository.getListing(id)
-                    val offset = if (resp.now > 0L) resp.now - System.currentTimeMillis() / 1000L else 0L
+                    // Whole seconds of the server's less the phone's, read so
+                    // that the estimate is never ahead of the server's clock:
+                    // the server's second began at or before the answer
+                    // arrived, so the phone's time is taken rounded up. An
+                    // estimate ahead would ask for an auction's outcome before
+                    // the Comptroller has closed it.
+                    val offset = if (resp.now > 0L) resp.now - (System.currentTimeMillis() + 999L) / 1000L else 0L
                     _state.update { state -> state.copy(isLoading = false, listing = resp, error = null, offset = offset) }
                     // Each part lands on the state as it is then: awaited first,
                     // so a later answer never puts back an earlier copy.
@@ -278,7 +363,7 @@ class ListingDetailViewModel @Inject constructor(
                     launch {
                         val viewer = session.getBoundIdentity()
                         val party = viewer != null && (viewer == resp.listing.seller || resp.myOrder != null)
-                        val audit = if (party) quietly { repository.auditObject(kind = "listing", objectId = id).audit } else null
+                        val audit = if (party) quietly { repository.auditTrail(kind = "listing", objectId = id) } else null
                         _state.update { state -> state.copy(audit = audit.orEmpty()) }
                     }
                     // Best-effort. `role` is the reviewer's perspective: reviews of
@@ -301,12 +386,13 @@ class ListingDetailViewModel @Inject constructor(
                     }
                     savedRepository.refresh()
                 }
+                true
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
                 _state.update { state -> state.copy(isLoading = false, error = e.toMochiError()) }
+                false
             }
-        }
     }
 
     /** [block]'s answer, or null when it fails: for the parts of the page that
@@ -379,7 +465,7 @@ class ListingDetailViewModel @Inject constructor(
         currency: Currency,
         onSuccess: () -> Unit,
         onFailure: (MochiError) -> Unit,
-        onInstantWin: () -> Unit = {},
+        onInstantWin: () -> Unit,
     ) {
         val auctionId = _state.value.listing?.auction?.id ?: return
         viewModelScope.launch {

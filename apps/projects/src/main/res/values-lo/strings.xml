@@ -335,4 +335,7 @@
     <string name="projects_create_attachments_failed">ບໍ່ສາມາດແນບໄດ້: %1$s</string>
     <string name="projects_activity_unknown">ບໍ່ຮູ້ຈັກ</string>
     <string name="projects_create_allow_search">ອະນຸຍາດໃຫ້ໃຜກໍຕາມຊອກຫາໂຄງການ</string>
+    <string name="projects_create_attachment_unreadable">ອ່ານໄຟລ໌ລົ້ມເຫຼວ</string>
+    <string name="projects_request_merge_failed">ບໍ່ສາມາດລວມສາຂາໄດ້.</string>
+    <string name="projects_request_merge_unrecorded">ສາຂາຖືກລວມແລ້ວ, ແຕ່ຍັງບໍ່ສາມາດໝາຍຄຳຮ້ອງລວມວ່າລວມແລ້ວໄດ້.</string>
 </resources>

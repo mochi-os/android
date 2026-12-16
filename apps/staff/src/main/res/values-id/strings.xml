@@ -466,6 +466,7 @@
     <string name="staff_audit_action_order_refund_failed">Pengembalian dana gagal</string>
     <string name="staff_audit_action_payment_refunded">Pembayaran dikembalikan</string>
     <string name="staff_audit_action_payment_refund_failed">Pengembalian pembayaran gagal</string>
+    <string name="staff_audit_action_payment_refund_partial">Pembayaran dikembalikan sebagian</string>
     <string name="staff_audit_reason_payment_unavailable">Pembayaran tidak tersedia</string>
     <string name="staff_audit_reason_duplicate">Akun Stripe ditautkan ke akun lain</string>
     <string name="staff_audit_via_staff">Dikembalikan oleh staf</string>
@@ -490,4 +491,14 @@
     <plurals name="staff_payments_toast_unrefunded">
         <item quantity="other">%1$s dikembalikan; %2$s tagihan tidak dapat dikembalikan</item>
     </plurals>
+    <string name="staff_listing_created">Dibuat</string>
+    <string name="staff_listing_pricing">Harga</string>
+    <string name="staff_listing_pricing_auction">Lelang</string>
+    <string name="staff_listing_pricing_fixed">Harga tetap</string>
+    <string name="staff_listing_pricing_pwyw">Bayar sesukamu</string>
+    <string name="staff_listing_pricing_subscription">Langganan</string>
+    <string name="staff_listing_type">Tipe</string>
+    <string name="staff_listing_factor_ai_unavailable">Penilaian AI tidak tersedia</string>
+    <string name="staff_listing_factor_no_factors">Skor rendah tanpa faktor pendukung</string>
+    <string name="staff_listing_factor_parse_error">Respons AI tidak terbaca</string>
 </resources>

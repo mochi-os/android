@@ -23,6 +23,7 @@ import org.mochios.android.api.toMochiError
 import org.mochios.android.auth.SessionManager
 import org.mochios.android.files.Upload
 import org.mochios.android.files.UploadTracker
+import org.mochios.android.ui.components.findInThread
 import org.mochios.android.ui.components.quote
 import org.mochios.android.ui.components.quoteInto
 import org.mochios.android.util.REFRESH_DEBOUNCE
@@ -111,6 +112,15 @@ class PostDetailViewModel @Inject constructor(
     // A comment whose answer was lost was most likely made: the same comment
     // sent again goes under the same id, and the server answers with it.
     private val resend = Resend()
+
+    /**
+     * The send that last failed, while its draft is in the composer: what it
+     * sent (its resend content), the id it went under, and the image it was
+     * anchored to. A read of the post that lists the id settles it as made.
+     */
+    private data class Unsettled(val content: String, val id: String, val anchor: String?)
+
+    private var unsettled: Unsettled? = null
 
     /** The files of the comment being sent, for the composer. */
     val commentUpload: StateFlow<Upload?> = commentTracker.state
@@ -205,6 +215,7 @@ class PostDetailViewModel @Inject constructor(
                 val result = repository.getPost(feedId, postId)
                 _post.value = result.post
                 _permissions.value = result.permissions
+                settle(result.post)
                 loadTags()
                 loadHosted(result.post)
             } catch (e: CancellationException) {
@@ -263,6 +274,42 @@ class PostDetailViewModel @Inject constructor(
 
     fun setCommentText(text: String) {
         _commentText.value = text
+        // The draft cleared is the failed send let go: the same words written
+        // again later are a comment of their own.
+        if (text.isBlank() && _commentAttachments.value.isEmpty()) forget()
+    }
+
+    /** Lets the send that failed go, its id with it. */
+    private fun forget() {
+        unsettled?.let { resend.done(it.content) }
+        unsettled = null
+    }
+
+    /** What the draft as it stands would be sent as, for [Resend]. */
+    private fun content(anchor: String?): String = Gson().toJson(
+        listOf(feedId, postId, _replyingTo.value, _commentText.value.trim(), _commentAttachments.value.map { it.toString() }, anchor),
+    )
+
+    /**
+     * A read of the post that lists the comment a failed send went under, made:
+     * its answer was lost, but the owner took it. Its draft, still in the
+     * composer as it was sent, is done with, so it is cleared rather than left
+     * to be sent again. One listed pending is the copy this server kept of a
+     * send the owner never answered: the draft keeps its id, to be sent again.
+     */
+    private fun settle(post: Post) {
+        val failed = unsettled ?: return
+        val listed = findInThread(post.comments, failed.id, { it.id }, { it.children }) ?: return
+        if (listed.pending) return
+        if (_isSendingComment.value) return
+        if (content(failed.anchor) == failed.content) {
+            _commentText.value = ""
+            replyQuote = ""
+            _commentAttachments.value = emptyList()
+            _replyingTo.value = null
+            _actionError.value = null
+        }
+        forget()
     }
 
     fun addCommentAttachment(uri: Uri) {
@@ -304,20 +351,29 @@ class PostDetailViewModel @Inject constructor(
             try {
                 val files = _commentAttachments.value
                 val parent = _replyingTo.value
-                val sent = Gson().toJson(listOf(feedId, postId, parent, body, files.map { it.toString() }, anchor))
+                val sent = content(anchor)
+                // The id lives with the draft: the same draft sent again, its
+                // first send shown on the post or not, is answered by the
+                // first rather than made twice.
+                val id = resend.id(sent)
+                unsettled = null
+                sending = id
                 commentTracker.track(files) {
-                    repository.createComment(
-                        feedId = feedId,
-                        postId = postId,
-                        body = body,
-                        parent = parent,
-                        files = files,
-                        attachment = anchor,
-                        tracker = commentTracker,
-                        // Shown already, the comment the id names was made:
-                        // the same comment sent again is a new one.
-                        id = resend.id(sent) { held -> shows(_post.value?.comments.orEmpty(), held) },
-                    )
+                    try {
+                        repository.createComment(
+                            feedId = feedId,
+                            postId = postId,
+                            body = body,
+                            parent = parent,
+                            files = files,
+                            attachment = anchor,
+                            tracker = commentTracker,
+                            id = id,
+                        )
+                    } catch (e: Exception) {
+                        unsettled = Unsettled(sent, id, anchor)
+                        throw e
+                    }
                     resend.done(sent)
                     _commentText.value = ""
                     replyQuote = ""
@@ -330,7 +386,47 @@ class PostDetailViewModel @Inject constructor(
             } catch (e: Exception) {
                 _actionError.value = e.toMochiError()
             } finally {
+                sending = null
                 _isSendingComment.value = false
+            }
+        }
+    }
+
+    /** The id the composer's send goes under while it goes. */
+    private var sending: String? = null
+
+    /** The reader's unsent comments being sent again, by id. */
+    private val _retrying = MutableStateFlow<Set<String>>(emptySet())
+    val retrying: StateFlow<Set<String>> = _retrying.asStateFlow()
+
+    /**
+     * Sends again a comment of the reader's that the feed's owner never
+     * answered, under its own id: the owner makes it, or answers with the one
+     * it holds, and the read that follows lists it as made. Its files go from
+     * where the first send kept them here, so none are sent again.
+     */
+    fun retryComment(comment: Comment) {
+        if (!comment.pending || comment.id in _retrying.value || comment.id == sending) return
+        _retrying.value = _retrying.value + comment.id
+        viewModelScope.launch {
+            _actionError.value = null
+            try {
+                repository.createComment(
+                    feedId = feedId,
+                    postId = postId,
+                    body = comment.body.orEmpty(),
+                    parent = comment.parent.ifEmpty { null },
+                    files = emptyList(),
+                    attachment = comment.anchor.ifEmpty { null },
+                    id = comment.id,
+                )
+                refreshPost()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                _actionError.value = e.toMochiError()
+            } finally {
+                _retrying.value = _retrying.value - comment.id
             }
         }
     }
@@ -639,6 +735,7 @@ class PostDetailViewModel @Inject constructor(
             val result = repository.getPost(feedId, postId, shared = true)
             _post.value = result.post
             _permissions.value = result.permissions
+            settle(result.post)
             loadHosted(result.post)
         } catch (e: CancellationException) {
             throw e
@@ -662,7 +759,3 @@ private val FRAMES = setOf(
     "react/post", "react/comment", "post/edit",
     "tag/add", "tag/remove",
 )
-
-/** Whether a comment, or a reply at any depth, has [id]. */
-private fun shows(comments: List<Comment>, id: String): Boolean =
-    comments.any { it.id == id || shows(it.children, id) }

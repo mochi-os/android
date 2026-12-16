@@ -430,4 +430,11 @@
     <string name="auth_oauth_email_exists_unnamed">આ ઈમેલ સાથેનું ખાતું પહેલેથી જ અસ્તિત્વમાં છે. પહેલા સાઇન ઇન કરો, પછી તમારા પ્રમાણીકરણ સેટિંગ્સમાંથી તમે ઉપયોગમાં લીધેલું ખાતું લિંક કરો.</string>
     <string name="auth_oauth_email_unverified_unnamed">તે ખાતાનો ઈમેલ ચકાસાયેલ નથી</string>
     <string name="auth_oauth_already_linked_unnamed">તે ખાતું પહેલેથી જ બીજા વપરાશકર્તા સાથે જોડાયેલું છે</string>
+    <string name="auth_unsent">કોઈ કોડ મોકલવામાં આવ્યો નથી.</string>
+    <string name="auth_unsent_limit">કોઈ કોડ મોકલવામાં આવ્યો નથી: ઘણા બધા કોડ માગવામાં આવ્યા છે. પછીથી ફરી પ્રયાસ કરો.</string>
+    <string name="auth_unsent_delivery">કોઈ કોડ મોકલવામાં આવ્યો નથી: ઈમેલ મોકલી શકાયો નથી. પછીથી ફરી પ્રયાસ કરો.</string>
+    <string name="auth_unsent_disabled">કોઈ કોડ મોકલવામાં આવ્યો નથી: આ સર્વર ઈમેલ દ્વારા લૉગિન કોડ મોકલતું નથી.</string>
+    <string name="auth_unsent_signup">કોઈ કોડ મોકલવામાં આવ્યો નથી: આ સર્વર નવા એકાઉન્ટ સ્વીકારતું નથી.</string>
+    <string name="auth_unsent_address">કોઈ કોડ મોકલવામાં આવ્યો નથી: ઈમેલ સરનામું માન્ય નથી.</string>
+    <string name="file_too_large">ફાઇલ ઘણી મોટી</string>
 </resources>

@@ -338,4 +338,7 @@
     <string name="projects_create_attachments_failed">ڳنڍي نه سگهيا: %1$s</string>
     <string name="projects_activity_unknown">اڻڄاتل</string>
     <string name="projects_create_allow_search">ڪنهن کي به پروجيڪٽ ڳولڻ جي اجازت ڏيو</string>
+    <string name="projects_create_attachment_unreadable">فائل پڙهڻ ۾ ناڪام</string>
+    <string name="projects_request_merge_failed">برانچون مرج نه ٿي سگهيون.</string>
+    <string name="projects_request_merge_unrecorded">برانچون مرج ٿي ويون، پر مرج درخواست کي اڃا مرج ٿيل طور نشان نه ڪري سگهيا.</string>
 </resources>

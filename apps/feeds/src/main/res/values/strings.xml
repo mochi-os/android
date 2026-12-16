@@ -405,6 +405,9 @@
     </plurals>
     <string name="feeds_copies_delete_failed">Could not delete the copies</string>
     <string name="feeds_publish_failed">Could not change where the feed publishes</string>
+    <string name="feeds_post_publishing">Sending to your other accounts</string>
+    <string name="feeds_post_publish_failed">Not every copy of your post was sent</string>
+    <string name="feeds_comment_not_sent">Not sent</string>
     <string name="feeds_import_failed">Could not import</string>
     <string name="feeds_imported">Imported %1$s</string>
     <string name="feeds_imported_more">Imported %1$s so far; the rest follow</string>

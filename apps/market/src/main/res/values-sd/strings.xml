@@ -742,4 +742,8 @@
     <string name="market_checkout_unpaid">ادائگي مڪمل نه ٿي</string>
     <string name="market_checkout_check_failed">ادائگي جانچڻ ۾ ناڪام</string>
     <string name="market_checkout_payment_processing">ادائگي پروسيس ٿي رهي آهي</string>
+    <string name="market_region_field_no_results">ڪو نتيجو نه مليو</string>
+    <string name="market_checkout_shipping_none">هي لسٽنگ هن ملڪ ڏانهن نه موڪلي ويندي آهي: %1$s</string>
+    <string name="market_listing_detail_closing">نيلامي بند ٿي رهي آهي…</string>
+    <string name="market_listing_detail_sale_lapsed">توهان وقت تي ادائيگي نه ڪئي، تنهن ڪري هي وڪرو منسوخ ٿي ويو.</string>
 </resources>

@@ -338,4 +338,7 @@
     <string name="projects_create_attachments_failed">Δεν ήταν δυνατή η επισύναψη: %1$s</string>
     <string name="projects_activity_unknown">Άγνωστο</string>
     <string name="projects_create_allow_search">Να επιτρέπεται σε όλους η αναζήτηση έργου</string>
+    <string name="projects_create_attachment_unreadable">Αποτυχία ανάγνωσης αρχείου</string>
+    <string name="projects_request_merge_failed">Δεν ήταν δυνατή η συγχώνευση των κλάδων.</string>
+    <string name="projects_request_merge_unrecorded">Οι κλάδοι συγχωνεύτηκαν, αλλά το αίτημα συγχώνευσης δεν ήταν ακόμη δυνατό να επισημανθεί ως συγχωνευμένο.</string>
 </resources>

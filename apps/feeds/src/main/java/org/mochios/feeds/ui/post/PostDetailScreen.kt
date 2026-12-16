@@ -134,6 +134,7 @@ import org.mochios.feeds.ui.component.PostBody
 import org.mochios.feeds.ui.component.CopyItems
 import org.mochios.feeds.ui.component.PostBoosts
 import org.mochios.feeds.ui.component.PostHeadline
+import org.mochios.feeds.ui.component.PostPublishing
 import org.mochios.feeds.ui.component.PostMediaGrid
 import org.mochios.feeds.ui.component.PostPollView
 import org.mochios.feeds.ui.component.PostWarning
@@ -407,6 +408,7 @@ internal fun PostDetailContent(
     val isNotFound by viewModel.isNotFound.collectAsState()
     val editingCommentId by viewModel.editingCommentId.collectAsState()
     val editCommentText by viewModel.editCommentText.collectAsState()
+    val retrying by viewModel.retrying.collectAsState()
     val currentUserId by viewModel.currentUserId.collectAsState()
     val tags by viewModel.tags.collectAsState()
     val voting by viewModel.voting.collectAsState()
@@ -568,6 +570,8 @@ internal fun PostDetailContent(
                             onToggleCollapse = if (row.replies > 0) ({ collapsed.toggle(comment.id) }) else null,
                             onCollapseParent = row.parent?.let { parent -> { collapsed.collapse(parent) } },
                             highlighted = comment.id == focused?.id,
+                            onRetry = { viewModel.retryComment(comment) },
+                            retrying = comment.id in retrying,
                         )
                     }
                 }
@@ -747,6 +751,12 @@ internal fun PostContent(
                 origin = travellingWithCoords?.origin,
                 destination = travellingWithCoords?.destination
             )
+        }
+
+        // Where the post's copies on other networks stand, for its writer.
+        if (post.publishing != null) {
+            Spacer(modifier = Modifier.height(8.dp))
+            PostPublishing(post)
         }
 
         if (showBody) {

@@ -338,4 +338,7 @@
     <string name="projects_create_attachments_failed">מען האָט נישט געקענט צוהענקען: %1$s</string>
     <string name="projects_activity_unknown">אומבאַקאַנט</string>
     <string name="projects_create_allow_search">דערלויבן עמעצן צו זוכן פֿאַר פּראָיעקט</string>
+    <string name="projects_create_attachment_unreadable">ניט געלונגען צו לייענען פֿײַל</string>
+    <string name="projects_request_merge_failed">די צווייַגן האָבן ניט געקענט צונויפֿגיסן ווערן.</string>
+    <string name="projects_request_merge_unrecorded">די צווייַגן זענען צונויפֿגעגאָסן, אָבער די צונויפֿשמעלצונג בקשה האָט נאָך ניט געקענט באַצייכנט ווערן ווי צונויפֿגעגאָסן.</string>
 </resources>

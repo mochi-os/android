@@ -323,4 +323,5 @@
     </plurals>
     <string name="wikis_settings_source_deleted">來源 Wiki 已被刪除。</string>
     <string name="wikis_editor_changed">此頁面已在其他地方變更。</string>
+    <string name="wikis_history_viewing_deleted">正在檢視 %1$s 的歷史，此頁面已刪除</string>
 </resources>

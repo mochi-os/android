@@ -10,8 +10,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.sync.Mutex
-import kotlinx.coroutines.sync.withLock
 import org.mochios.android.auth.SessionManager
 import java.util.concurrent.atomic.AtomicInteger
 import android.content.Context
@@ -29,8 +27,10 @@ import org.mochios.android.model.Comment
 import org.mochios.android.files.FileRepository
 import org.mochios.android.files.FileStore
 import org.mochios.android.files.UploadTracker
+import org.mochios.android.util.Turns
 import org.mochios.projects.api.CreateObjectRequest
 import org.mochios.projects.api.HierarchyRequest
+import org.mochios.projects.api.MergeResponse
 import org.mochios.projects.api.MoveObjectRequest
 import org.mochios.projects.api.MovedRank
 import org.mochios.projects.api.ProjectsApi
@@ -78,6 +78,8 @@ class ProjectsRepository @Inject constructor(
     private val objectsCache = ConcurrentHashMap<String, Pair<List<ProjectObject>, Long>>()
     // Watched object ids for the local user, keyed by project, from the last objects fetch.
     private val watchedCache = ConcurrentHashMap<String, List<String>>()
+    // The names of the people the items name, keyed by project, from the last objects fetch.
+    private val namedCache = ConcurrentHashMap<String, Map<String, String>>()
     private val cacheMaxAge = 60_000L // 1 minute
 
     // The caches hold one account's projects, keyed by id alone, so they are
@@ -109,28 +111,21 @@ class ProjectsRepository @Inject constructor(
         projectInfoCache.clear()
         objectsCache.clear()
         watchedCache.clear()
+        namedCache.clear()
     }
 
-    /**
-     * Where a project's moves and reparents wait their turn: a scope of the
-     * repository's own, so those still waiting when the board closes are
-     * sent all the same, and on the main thread, where the board that made
-     * them reads what each answers.
-     */
-    private val writes = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
-
-    /** Each project's turn to write, by project. */
-    private val turns = ConcurrentHashMap<String, Mutex>()
+    /** Where the board's moves and reparents wait their turn, by project. */
+    private val turns = Turns { generation.get() }
 
     /**
-     * Runs [write] once every write [queue]d for [projectId] before it has
-     * run, outliving the screen that asked for it. Sent at once, a later
-     * drag could reach the server first, and a drop beside a card whose own
-     * move had not landed would go beside where it was; a board opened again
-     * on the project waits behind those the closed one left.
+     * Runs [write] once every write [queue]d for [projectId] before it has run,
+     * outliving the screen that asked for it; a board opened again on the
+     * project waits behind those the closed one left. A write whose turn comes
+     * after the signed-in account has changed is not sent: [dropped] runs
+     * in its place.
      */
-    fun queue(projectId: String, write: suspend () -> Unit): Job =
-        writes.launch { turns.computeIfAbsent(projectId) { Mutex() }.withLock { write() } }
+    fun queue(projectId: String, dropped: () -> Unit = {}, write: suspend () -> Unit): Job =
+        turns.queue(projectId, dropped, write)
 
     fun getCachedProjectInfo(projectId: String): ProjectDetails? {
         val (details, ts) = projectInfoCache[projectId] ?: return null
@@ -161,6 +156,7 @@ class ProjectsRepository @Inject constructor(
         projectInfoCache.remove(projectId)
         objectsCache.remove(projectId)
         watchedCache.remove(projectId)
+        namedCache.remove(projectId)
     }
 
     // ---- Projects ----
@@ -241,9 +237,8 @@ class ProjectsRepository @Inject constructor(
 
     /**
      * Merges [source] into [target]; with [request], the merge request it
-     * completes, which the server records merged in the same call. Returns
-     * whether it did: false from a server that takes no request, or that
-     * could not record it after merging.
+     * completes, which the server records merged in the same call. The answer
+     * says whether the merge was done and whether the request was recorded.
      */
     suspend fun merge(
         project: String,
@@ -253,7 +248,7 @@ class ProjectsRepository @Inject constructor(
         message: String,
         method: String? = null,
         request: String? = null,
-    ): Boolean = api.merge(repo, project, source, target, message, method, request).unwrap().recorded == true
+    ): MergeResponse = api.merge(repo, project, source, target, message, method, request).unwrap()
 
     suspend fun getDiffPreference(): String =
         api.getDiffPreference().unwrap().preference
@@ -314,15 +309,23 @@ class ProjectsRepository @Inject constructor(
         val response = api.getObjects(projectId).unwrap()
         objectsCache[projectId] = response.objects to System.currentTimeMillis()
         watchedCache[projectId] = response.watched
+        namedCache[projectId] = response.people
         if (generation.get() != started) {
             objectsCache.remove(projectId)
             watchedCache.remove(projectId)
+            namedCache.remove(projectId)
         }
         return response.objects
     }
 
     /** Watched object ids for the local user from the last [getObjects] fetch. */
     fun getWatched(projectId: String): List<String> = watchedCache[projectId] ?: emptyList()
+
+    /**
+     * The names of the people the items' user fields name, by entity id,
+     * from the last [getObjects] fetch.
+     */
+    fun getNamed(projectId: String): Map<String, String> = namedCache[projectId] ?: emptyMap()
 
     /**
      * Creates an object with its first [values], which the server validates

@@ -54,12 +54,16 @@ class AssetOwnedTest {
     /** The apps a token was asked for, each a request to the server. */
     private val minted = mutableListOf<String>()
 
+    /** The asset tokens the server refused, each with its app. */
+    private val refused = mutableListOf<Pair<String, String>>()
+
     private fun client() = AssetHttpModule.assetClient(
         server = ::origin,
         token = { app -> minted += app; "token-$app" },
         asset = { app -> assets(app) },
         jar = jar,
         account = { account },
+        refused = { app, held -> refused += app to held },
     )
 
     @Before
@@ -145,6 +149,29 @@ class AssetOwnedTest {
         val recorded = fetch(origin() + "/forums/1abc/-/attachments/9", assetHeaders(OwnedAddress.of("/forums/1abc/-/attachments/9"), "alice"))
         assertEquals("Bearer token-forums", recorded.getHeader("Authorization"))
         assertEquals("session=s3cret", recorded.getHeader("Cookie"))
+    }
+
+    /** Answers a marked request for [path] with [code]. */
+    private fun answered(path: String, code: Int) {
+        server.enqueue(MockResponse().setResponseCode(code).setBody("x"))
+        val request = Request.Builder().url(origin() + path)
+        for ((name, value) in assetHeaders(OwnedAddress.of(path), "alice")) request.header(name, value)
+        client().newCall(request.build()).execute().close()
+    }
+
+    // An asset token the server no longer honours (its clock says it ended)
+    // was sent with every image until the phone's clock said the same.
+    @Test
+    fun `an asset token the server refuses is given up, and only one that was sent`() {
+        answered("/forums/1abc/-/attachments/9", 401)
+        answered("/feeds/1abc/-/attachments/9", 403)
+        assertEquals("THE POINT", listOf("forums" to "asset-forums", "feeds" to "asset-feeds"), refused)
+        refused.clear()
+        answered("/forums/1abc/-/attachments/9", 200)
+        answered("/forums/1abc/-/attachments/9", 404)
+        assets = { null }
+        answered("/forums/1abc/-/attachments/9", 401)
+        assertEquals("an answer, a missing file, or a refusal of what carried none", emptyList<Pair<String, String>>(), refused)
     }
 
     // A load made for one account, still running as another signs in, would

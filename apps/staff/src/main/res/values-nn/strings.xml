@@ -467,6 +467,7 @@
     <string name="staff_audit_action_order_refund_failed">Refusjonen mislukkast</string>
     <string name="staff_audit_action_payment_refunded">Betaling refundert</string>
     <string name="staff_audit_action_payment_refund_failed">Refusjon av betalinga mislukkast</string>
+    <string name="staff_audit_action_payment_refund_partial">Betaling delvis refundert</string>
     <string name="staff_audit_reason_payment_unavailable">Betaling ikkje tilgjengeleg</string>
     <string name="staff_audit_reason_duplicate">Stripe-konto kopla til ein annan konto</string>
     <string name="staff_audit_via_staff">Refundert av staben</string>
@@ -492,4 +493,14 @@
         <item quantity="one">Refunderte %1$s; %2$s betaling kunne ikkje refunderast</item>
         <item quantity="other">Refunderte %1$s; %2$s betalingar kunne ikkje refunderast</item>
     </plurals>
+    <string name="staff_listing_created">Oppretta</string>
+    <string name="staff_listing_pricing">Prising</string>
+    <string name="staff_listing_pricing_auction">Auksjon</string>
+    <string name="staff_listing_pricing_fixed">Fast pris</string>
+    <string name="staff_listing_pricing_pwyw">Betal kva du vil</string>
+    <string name="staff_listing_pricing_subscription">Abonnement</string>
+    <string name="staff_listing_type">Type</string>
+    <string name="staff_listing_factor_ai_unavailable">KI-vurdering utilgjengeleg</string>
+    <string name="staff_listing_factor_no_factors">Låg poengsum utan støttande faktorar</string>
+    <string name="staff_listing_factor_parse_error">KI-svaret kan ikkje lesast</string>
 </resources>

@@ -191,6 +191,31 @@ class SessionCacheTest {
         assertEquals("the server's own, however written", true, runBlocking { session.saveSession("s2", "bob", server.url("/feeds").toString()) })
     }
 
+    // A store edit that throws (a full disk, a key that will not seal)
+    // leaves the store as it was, and the account it held was left unnamed
+    // for the rest of the process: its own images uncached, its downloads
+    // filed under none.
+    @Test
+    fun `a session that cannot be kept leaves the account held named`() {
+        var refusing = false
+        val vault = object : Vault {
+            private val keystore = Keystore("mochi.credentials")
+
+            override fun key(): javax.crypto.SecretKey {
+                if (refusing) throw java.security.ProviderException("the keystore refused")
+                return keystore.key()
+            }
+        }
+        val sessions = SessionManager(context, vault) {}
+        runBlocking { sessions.saveSession("s1", "alice", origin()) }
+        refusing = true
+        val kept = runCatching { runBlocking { sessions.saveSession("s2", "bob", origin()) } }
+        assertTrue("the edit threw", kept.exceptionOrNull() is java.security.ProviderException)
+        assertEquals("THE POINT", account("alice"), sessions.account.value)
+        refusing = false
+        assertEquals("the store kept the session before", "s1", runBlocking { sessions.currentToken.first() })
+    }
+
     // The sign-in went out to one server, and another was chosen before the
     // answer came back.
     @Test
@@ -1033,6 +1058,20 @@ class SessionCacheTest {
         }
         runBlocking { session.clearAll() }
         assertEquals(false, held.exists())
+    }
+
+    // A save's or an upload's copy is deleted when its transfer ends, but a
+    // process that ended with the transfer left it, after the sign-out too.
+    @Test
+    fun `signing out deletes what a save or an upload staged`() {
+        val staged = listOf("downloads/download1.tmp", "picked/report.pdf").map { name ->
+            File(context.cacheDir, name).apply {
+                parentFile!!.mkdirs()
+                writeText("x")
+            }
+        }
+        runBlocking { session.clearAll() }
+        assertEquals("THE POINT", listOf(false, false), staged.map { file -> file.exists() })
     }
 
     // A pasted page's address kept its path in every address built from it:

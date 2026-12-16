@@ -30,6 +30,7 @@ import org.mochios.staff.model.MetricsOverview
 import org.mochios.staff.model.ModerationLogResponse
 import org.mochios.staff.model.OrphanedPaymentsResponse
 import org.mochios.staff.model.PaymentRefund
+import org.mochios.staff.model.PendingListing
 import org.mochios.staff.model.PendingListingsResponse
 import org.mochios.staff.model.Report
 import org.mochios.staff.model.ReportsListResponse
@@ -204,17 +205,17 @@ class StaffRepository @Inject constructor(
 
     suspend fun getListing(id: String): ListingView = call { api.getListing(id).unwrap() }
 
-    suspend fun approveListing(id: String, notes: String? = null) {
+    /** Approves the listing [id]; answers the listing row as it now stands. */
+    suspend fun approveListing(id: String, notes: String? = null): PendingListing =
         call { api.approveListing(id, notes).unwrap() }
-    }
 
-    suspend fun rejectListing(id: String, reason: String? = null, notes: String? = null) {
+    /** Rejects the listing [id]; answers the listing row as it now stands. */
+    suspend fun rejectListing(id: String, reason: String? = null, notes: String? = null): PendingListing =
         call { api.rejectListing(id, reason, notes).unwrap() }
-    }
 
-    suspend fun removeListing(id: String, reason: String? = null, notes: String? = null) {
+    /** Removes the listing [id]; answers the listing row as it now stands. */
+    suspend fun removeListing(id: String, reason: String? = null, notes: String? = null): PendingListing =
         call { api.removeListing(id, reason, notes).unwrap() }
-    }
 
     // ---- Moderation ----
 

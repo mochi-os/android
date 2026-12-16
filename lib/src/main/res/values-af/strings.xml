@@ -432,4 +432,11 @@
     <string name="auth_oauth_email_exists_unnamed">\'n Rekening met daardie e-pos bestaan reeds. Meld eers aan, koppel dan die rekening wat jy gebruik het vanuit jou stawingsinstellings.</string>
     <string name="auth_oauth_email_unverified_unnamed">Die e-pos op daardie rekening is nie geverifieer nie</string>
     <string name="auth_oauth_already_linked_unnamed">Daardie rekening is reeds gekoppel aan \'n ander gebruiker</string>
+    <string name="auth_unsent">Geen kode is gestuur nie.</string>
+    <string name="auth_unsent_limit">Geen kode is gestuur nie: te veel kodes is aangevra. Probeer later weer.</string>
+    <string name="auth_unsent_delivery">Geen kode is gestuur nie: die e-pos kon nie gestuur word nie. Probeer later weer.</string>
+    <string name="auth_unsent_disabled">Geen kode is gestuur nie: hierdie bediener stuur nie aanmeldkodes per e-pos nie.</string>
+    <string name="auth_unsent_signup">Geen kode is gestuur nie: hierdie bediener neem nie nuwe rekeninge aan nie.</string>
+    <string name="auth_unsent_address">Geen kode is gestuur nie: die e-posadres is nie geldig nie.</string>
+    <string name="file_too_large">Lêer te groot</string>
 </resources>

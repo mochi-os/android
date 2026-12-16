@@ -737,4 +737,8 @@
     <string name="market_checkout_unpaid">การชำระเงินไม่เสร็จสมบูรณ์</string>
     <string name="market_checkout_check_failed">ไม่สามารถตรวจสอบการชำระเงินได้</string>
     <string name="market_checkout_payment_processing">กำลังดำเนินการชำระเงิน</string>
+    <string name="market_region_field_no_results">ไม่พบผลลัพธ์</string>
+    <string name="market_checkout_shipping_none">ประกาศนี้ไม่จัดส่งไปยังประเทศนี้: %1$s</string>
+    <string name="market_listing_detail_closing">การประมูลกำลังปิด…</string>
+    <string name="market_listing_detail_sale_lapsed">คุณไม่ได้ชำระเงินภายในเวลาที่กำหนด การขายนี้จึงหมดอายุแล้ว</string>
 </resources>

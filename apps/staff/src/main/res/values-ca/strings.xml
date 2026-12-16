@@ -467,6 +467,7 @@
     <string name="staff_audit_action_order_refund_failed">El reemborsament ha fallat</string>
     <string name="staff_audit_action_payment_refunded">Pagament reemborsat</string>
     <string name="staff_audit_action_payment_refund_failed">El reemborsament del pagament ha fallat</string>
+    <string name="staff_audit_action_payment_refund_partial">Pagament reemborsat parcialment</string>
     <string name="staff_audit_reason_payment_unavailable">Pagament no disponible</string>
     <string name="staff_audit_reason_duplicate">Compte de Stripe vinculat a un altre compte</string>
     <string name="staff_audit_via_staff">Reemborsat pel personal</string>
@@ -492,4 +493,14 @@
         <item quantity="one">S\'han reemborsat %1$s; no s\'ha pogut reemborsar %2$s càrrec</item>
         <item quantity="other">S\'han reemborsat %1$s; no s\'han pogut reemborsar %2$s càrrecs</item>
     </plurals>
+    <string name="staff_listing_created">Creat</string>
+    <string name="staff_listing_pricing">Preus</string>
+    <string name="staff_listing_pricing_auction">Subhasta</string>
+    <string name="staff_listing_pricing_fixed">Preu fix</string>
+    <string name="staff_listing_pricing_pwyw">Paga el que vulguis</string>
+    <string name="staff_listing_pricing_subscription">Subscripció</string>
+    <string name="staff_listing_type">Tipus</string>
+    <string name="staff_listing_factor_ai_unavailable">Puntuació per IA no disponible</string>
+    <string name="staff_listing_factor_no_factors">Puntuació baixa sense factors que la justifiquin</string>
+    <string name="staff_listing_factor_parse_error">Resposta de la IA il·legible</string>
 </resources>

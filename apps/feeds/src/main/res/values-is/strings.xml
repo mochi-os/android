@@ -388,4 +388,7 @@
         <item quantity="one">%s uppruna bætt við hingað til; restin fylgir á eftir</item>
         <item quantity="other">%s upprunum bætt við hingað til; restin fylgir á eftir</item>
     </plurals>
+    <string name="feeds_post_publishing">Sendir á hina reikningana þína</string>
+    <string name="feeds_post_publish_failed">Ekki voru öll afrit af færslunni þinni send</string>
+    <string name="feeds_comment_not_sent">Ekki sent</string>
 </resources>

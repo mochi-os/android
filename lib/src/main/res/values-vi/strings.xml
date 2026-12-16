@@ -431,4 +431,11 @@
     <string name="auth_oauth_email_exists_unnamed">Đã có tài khoản với email đó. Hãy đăng nhập trước, sau đó liên kết tài khoản bạn đã dùng từ cài đặt xác thực.</string>
     <string name="auth_oauth_email_unverified_unnamed">Email của tài khoản đó chưa được xác minh</string>
     <string name="auth_oauth_already_linked_unnamed">Tài khoản đó đã được liên kết với người dùng khác</string>
+    <string name="auth_unsent">Không có mã nào được gửi.</string>
+    <string name="auth_unsent_limit">Không có mã nào được gửi: đã yêu cầu quá nhiều mã. Hãy thử lại sau.</string>
+    <string name="auth_unsent_delivery">Không có mã nào được gửi: không thể gửi email. Hãy thử lại sau.</string>
+    <string name="auth_unsent_disabled">Không có mã nào được gửi: máy chủ này không gửi mã đăng nhập qua email.</string>
+    <string name="auth_unsent_signup">Không có mã nào được gửi: máy chủ này không nhận tài khoản mới.</string>
+    <string name="auth_unsent_address">Không có mã nào được gửi: địa chỉ email không hợp lệ.</string>
+    <string name="file_too_large">Tệp quá lớn</string>
 </resources>

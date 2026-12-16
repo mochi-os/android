@@ -388,4 +388,7 @@
         <item quantity="one">تر اوسه %s سرچینه اضافه شوه؛ نور به وروسته راشي</item>
         <item quantity="other">تر اوسه %s سرچینې اضافه شوې؛ نور به وروسته راشي</item>
     </plurals>
+    <string name="feeds_post_publishing">ستاسو نورو حسابونو ته لیږل کیږي</string>
+    <string name="feeds_post_publish_failed">ستاسو د پوسټ ټولې کاپي ګانې ونه لیږل شوې</string>
+    <string name="feeds_comment_not_sent">ونه لیږل شو</string>
 </resources>

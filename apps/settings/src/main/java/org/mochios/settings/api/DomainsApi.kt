@@ -35,6 +35,11 @@ data class Domain(
     // it: it offers no handles until routed to an owner or opened to
     // everyone. Only an administrator is sent it, and an older core sends none.
     val automatic: Boolean = false,
+    // Whether a certificate was installed by hand for the domain, which
+    // serves it whatever the automatic certificates do; and whether the
+    // server can present one for it at all.
+    val certificate: Boolean = false,
+    val https: Boolean = false,
     val created: Long = 0,
     val updated: Long = 0,
 )
@@ -48,6 +53,10 @@ data class Route(
     val priority: Int = 0,
     val enabled: Int = 1,
     @SerializedName("target_name") val targetName: String? = null,
+    // Whether the caller may edit or delete the route: a delegate sees the
+    // administrator's routes on their domain but may change only their own.
+    // True where an older settings app does not say.
+    val manageable: Boolean = true,
 )
 
 data class Delegation(

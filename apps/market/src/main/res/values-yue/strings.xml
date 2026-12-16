@@ -738,4 +738,8 @@
     <string name="market_audit_report_warn">已經警告咗賣家</string>
     <string name="market_chargeback_reason_noncompliant">唔合規</string>
     <string name="market_dispute_reason_unknown">其他原因</string>
+    <string name="market_checkout_shipping_none">呢個刊登唔會運送去呢個國家：%1$s</string>
+    <string name="market_listing_detail_closing">競投即將結束…</string>
+    <string name="market_listing_detail_sale_lapsed">你冇喺限期內付款，所以呢單交易已經失效。</string>
+    <string name="market_region_field_no_results">搵唔到結果</string>
 </resources>

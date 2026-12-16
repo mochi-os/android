@@ -338,4 +338,7 @@
     <string name="projects_create_attachments_failed">সংযুক্ত করা যায়নি: %1$s</string>
     <string name="projects_activity_unknown">অজানা</string>
     <string name="projects_create_allow_search">যেকেউ প্রজেক্ট খুঁজতে অনুমতি দিন</string>
+    <string name="projects_create_attachment_unreadable">ফাইল পড়তে ব্যর্থ</string>
+    <string name="projects_request_merge_failed">ব্রাঞ্চগুলো মার্জ করা যায়নি।</string>
+    <string name="projects_request_merge_unrecorded">ব্রাঞ্চগুলো মার্জ হয়েছে, কিন্তু মার্জ রিকোয়েস্টটি এখনও মার্জড হিসেবে চিহ্নিত করা যায়নি।</string>
 </resources>

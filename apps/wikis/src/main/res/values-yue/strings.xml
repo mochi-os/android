@@ -317,4 +317,5 @@
     </plurals>
     <string name="wikis_rss_copied_new">已複製新嘅 RSS URL 去剪貼簿</string>
     <string name="wikis_rss_exists">呢個訂閱 URL 已經發放咗，無法再顯示。</string>
+    <string name="wikis_history_viewing_deleted">查看緊 %1$s 嘅歷史記錄，呢個頁面已經刪除咗</string>
 </resources>

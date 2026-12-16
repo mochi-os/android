@@ -467,6 +467,7 @@
     <string name="staff_audit_action_order_refund_failed">بازپرداخت ناموفق بود</string>
     <string name="staff_audit_action_payment_refunded">پرداخت بازپرداخت شد</string>
     <string name="staff_audit_action_payment_refund_failed">بازپرداخت پرداخت ناموفق بود</string>
+    <string name="staff_audit_action_payment_refund_partial">پرداخت تا حدی بازپرداخت شد</string>
     <string name="staff_audit_reason_payment_unavailable">پرداخت در دسترس نیست</string>
     <string name="staff_audit_reason_duplicate">حساب Stripe به حساب دیگری پیوند خورده است</string>
     <string name="staff_audit_via_staff">توسط کارکنان بازپرداخت شد</string>
@@ -492,4 +493,14 @@
         <item quantity="one">%1$s بازپرداخت شد؛ %2$s پرداخت بازپرداخت نشد</item>
         <item quantity="other">%1$s بازپرداخت شد؛ %2$s پرداخت بازپرداخت نشد</item>
     </plurals>
+    <string name="staff_listing_created">ساخته شد</string>
+    <string name="staff_listing_pricing">قیمت‌گذاری</string>
+    <string name="staff_listing_pricing_auction">حراج</string>
+    <string name="staff_listing_pricing_fixed">قیمت ثابت</string>
+    <string name="staff_listing_pricing_pwyw">هر مقدار که می‌خواهید پرداخت کنید</string>
+    <string name="staff_listing_pricing_subscription">اشتراک</string>
+    <string name="staff_listing_type">نوع</string>
+    <string name="staff_listing_factor_ai_unavailable">امتیازدهی هوش مصنوعی در دسترس نیست</string>
+    <string name="staff_listing_factor_no_factors">امتیاز پایین بدون عوامل پشتیبان</string>
+    <string name="staff_listing_factor_parse_error">پاسخ هوش مصنوعی خوانا نیست</string>
 </resources>

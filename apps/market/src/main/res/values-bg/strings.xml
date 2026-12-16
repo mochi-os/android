@@ -744,4 +744,8 @@
     <string name="market_checkout_unpaid">Плащането не е завършено</string>
     <string name="market_checkout_check_failed">Неуспешна проверка на плащането</string>
     <string name="market_checkout_payment_processing">Плащането се обработва</string>
+    <string name="market_region_field_no_results">Няма намерени резултати</string>
+    <string name="market_checkout_shipping_none">Тази обява не се доставя до тази държава: %1$s</string>
+    <string name="market_listing_detail_closing">Търгът приключва…</string>
+    <string name="market_listing_detail_sale_lapsed">Не платихте навреме, затова тази продажба е анулирана.</string>
 </resources>

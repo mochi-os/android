@@ -336,4 +336,7 @@
     <string name="projects_create_attachments_failed">A kò lè so pọ̀: %1$s</string>
     <string name="projects_activity_unknown">Aláìmọ̀</string>
     <string name="projects_create_allow_search">Jẹ́ kí ẹnikẹ́ni wá iṣẹ́ àkànṣe</string>
+    <string name="projects_create_attachment_unreadable">Kò lè ka fáìlì</string>
+    <string name="projects_request_merge_failed">A kò lè da àwọn ẹ̀ka náà pọ̀.</string>
+    <string name="projects_request_merge_unrecorded">A ti da àwọn ẹ̀ka náà pọ̀, ṣùgbọ́n a kò tíì lè sàmì sí ìbéèrè merge náà pé ó ti papọ̀.</string>
 </resources>

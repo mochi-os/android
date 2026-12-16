@@ -341,4 +341,7 @@
     <string name="projects_create_attachments_failed">Nepodařilo se připojit: %1$s</string>
     <string name="projects_activity_unknown">Neznámý</string>
     <string name="projects_create_allow_search">Povolit komukoli vyhledávat projekt</string>
+    <string name="projects_create_attachment_unreadable">Nepodařilo se přečíst soubor</string>
+    <string name="projects_request_merge_failed">Větve se nepodařilo sloučit.</string>
+    <string name="projects_request_merge_unrecorded">Větve byly sloučeny, ale merge request zatím nešlo označit jako sloučený.</string>
 </resources>

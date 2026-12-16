@@ -466,6 +466,7 @@
     <string name="staff_audit_action_order_refund_failed">退款失败</string>
     <string name="staff_audit_action_payment_refunded">付款已退款</string>
     <string name="staff_audit_action_payment_refund_failed">付款退款失败</string>
+    <string name="staff_audit_action_payment_refund_partial">付款已部分退款</string>
     <string name="staff_audit_reason_payment_unavailable">无法付款</string>
     <string name="staff_audit_reason_duplicate">Stripe 账户已关联到另一个账户</string>
     <string name="staff_audit_via_staff">由工作人员退款</string>
@@ -490,4 +491,14 @@
     <plurals name="staff_payments_toast_unrefunded">
         <item quantity="other">已退款 %1$s；有 %2$s 笔扣款无法退款</item>
     </plurals>
+    <string name="staff_listing_created">已创建</string>
+    <string name="staff_listing_pricing">定价</string>
+    <string name="staff_listing_pricing_auction">拍卖</string>
+    <string name="staff_listing_pricing_fixed">固定价格</string>
+    <string name="staff_listing_pricing_pwyw">随意支付</string>
+    <string name="staff_listing_pricing_subscription">订阅</string>
+    <string name="staff_listing_type">类型</string>
+    <string name="staff_listing_factor_ai_unavailable">AI 评分不可用</string>
+    <string name="staff_listing_factor_no_factors">低分且无支持因素</string>
+    <string name="staff_listing_factor_parse_error">无法读取 AI 响应</string>
 </resources>

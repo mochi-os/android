@@ -16,9 +16,13 @@ import kotlinx.coroutines.launch
 import org.mochios.android.api.MochiError
 import org.mochios.android.api.toMochiError
 import org.mochios.android.api.unwrapRaw
+import org.mochios.android.api.userMessage
+import org.mochios.android.util.NaturalCompare
+import org.mochios.settings.api.AppToken
 import org.mochios.settings.api.OtherToken
 import org.mochios.settings.api.SessionsApi
 import org.mochios.settings.api.Session
+import org.mochios.settings.api.TokenApp
 import javax.inject.Inject
 
 data class SessionsUiState(
@@ -29,13 +33,29 @@ data class SessionsUiState(
     /** Sign-ins by other networks' apps and minted passwords, most recently used first. */
     val signins: List<OtherToken> = emptyList(),
     val passwords: List<OtherToken> = emptyList(),
+    /** The tokens apps minted for the user, by app; empty where the server lists none. */
+    val tokens: List<TokenGroup> = emptyList(),
     /** The session or token being revoked; its confirmation stays open until the server answers. */
     val revoking: String? = null,
 )
 
+/** An app's tokens, most recently used first. */
+data class TokenGroup(val app: TokenApp, val tokens: List<AppToken>)
+
 /** Tokens most recently used first, then most recently made. */
 internal fun recentFirst(tokens: List<OtherToken>): List<OtherToken> =
     tokens.sortedWith(compareByDescending<OtherToken> { it.used }.thenByDescending { it.created })
+
+/** The apps' tokens, one group per app by its name, each app's most recently used first. */
+internal fun tokenGroups(tokens: List<AppToken>): List<TokenGroup> =
+    tokens.groupBy { it.app.id }.values
+        .map { group ->
+            TokenGroup(
+                group.first().app,
+                group.sortedWith(compareByDescending<AppToken> { it.used }.thenByDescending { it.created }),
+            )
+        }
+        .sortedWith(compareBy(NaturalCompare) { it.app.name })
 
 @HiltViewModel
 class SessionsViewModel @Inject constructor(
@@ -61,6 +81,7 @@ class SessionsViewModel @Inject constructor(
                     sessions = answer.sessions.sortedByDescending { it.accessed },
                     signins = recentFirst(answer.signins),
                     passwords = recentFirst(answer.passwords),
+                    tokens = tokenGroups(answer.tokens.orEmpty()),
                 )
             } catch (e: CancellationException) {
                 throw e
@@ -70,37 +91,31 @@ class SessionsViewModel @Inject constructor(
         }
     }
 
-    fun revoke(id: String, onSuccess: () -> Unit) {
-        if (_uiState.value.revoking != null) return
-        _uiState.value = _uiState.value.copy(revoking = id)
-        viewModelScope.launch {
-            try {
-                api.revokeSession(id).unwrapRaw()
-                _uiState.value = _uiState.value.copy(revoking = null)
-                onSuccess()
-                refresh(quiet = true)
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                _uiState.value = _uiState.value.copy(revoking = null, error = e.toMochiError())
-            }
-        }
-    }
+    /**
+     * Revoke a session. [onDone] hears null once it is revoked, or why it was
+     * refused, which the confirmation still open says.
+     */
+    fun revoke(id: String, onDone: (String?) -> Unit) =
+        revoking(id, onDone) { api.revokeSession(id).unwrapRaw() }
 
-    /** Revoke a sign-in by another app or a minted password. */
-    fun revokeToken(hash: String, onSuccess: () -> Unit) {
+    /** Revoke a sign-in by another app, a minted password or an app's token, as [revoke]. */
+    fun revokeToken(hash: String, onDone: (String?) -> Unit) =
+        revoking(hash, onDone) { api.revokeToken(hash).unwrapRaw() }
+
+    private fun revoking(key: String, onDone: (String?) -> Unit, call: suspend () -> Unit) {
         if (_uiState.value.revoking != null) return
-        _uiState.value = _uiState.value.copy(revoking = hash)
+        _uiState.value = _uiState.value.copy(revoking = key)
         viewModelScope.launch {
             try {
-                api.revokeToken(hash).unwrapRaw()
+                call()
                 _uiState.value = _uiState.value.copy(revoking = null)
-                onSuccess()
+                onDone(null)
                 refresh(quiet = true)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                _uiState.value = _uiState.value.copy(revoking = null, error = e.toMochiError())
+                _uiState.value = _uiState.value.copy(revoking = null)
+                onDone(e.toMochiError().userMessage())
             }
         }
     }

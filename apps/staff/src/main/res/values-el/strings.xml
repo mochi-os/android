@@ -467,6 +467,7 @@
     <string name="staff_audit_action_order_refund_failed">Η επιστροφή χρημάτων απέτυχε</string>
     <string name="staff_audit_action_payment_refunded">Η πληρωμή επιστράφηκε</string>
     <string name="staff_audit_action_payment_refund_failed">Η επιστροφή της πληρωμής απέτυχε</string>
+    <string name="staff_audit_action_payment_refund_partial">Η πληρωμή επιστράφηκε εν μέρει</string>
     <string name="staff_audit_reason_payment_unavailable">Η πληρωμή δεν είναι διαθέσιμη</string>
     <string name="staff_audit_reason_duplicate">Ο λογαριασμός Stripe συνδέεται με άλλο λογαριασμό</string>
     <string name="staff_audit_via_staff">Επιστράφηκαν χρήματα από το προσωπικό</string>
@@ -492,4 +493,14 @@
         <item quantity="one">Επιστράφηκαν %1$s· δεν ήταν δυνατή η επιστροφή %2$s χρέωσης</item>
         <item quantity="other">Επιστράφηκαν %1$s· δεν ήταν δυνατή η επιστροφή %2$s χρεώσεων</item>
     </plurals>
+    <string name="staff_listing_created">Δημιουργήθηκε</string>
+    <string name="staff_listing_pricing">Τιμολόγηση</string>
+    <string name="staff_listing_pricing_auction">Δημοπρασία</string>
+    <string name="staff_listing_pricing_fixed">Σταθερή τιμή</string>
+    <string name="staff_listing_pricing_pwyw">Πληρώστε όσο θέλετε</string>
+    <string name="staff_listing_pricing_subscription">Συνδρομή</string>
+    <string name="staff_listing_type">Τύπος</string>
+    <string name="staff_listing_factor_ai_unavailable">Η βαθμολόγηση AI δεν είναι διαθέσιμη</string>
+    <string name="staff_listing_factor_no_factors">Χαμηλή βαθμολογία χωρίς υποστηρικτικούς παράγοντες</string>
+    <string name="staff_listing_factor_parse_error">Η απάντηση της AI δεν διαβάζεται</string>
 </resources>

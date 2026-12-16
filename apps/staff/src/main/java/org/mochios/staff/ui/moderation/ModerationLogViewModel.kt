@@ -37,6 +37,8 @@ import javax.inject.Inject
  */
 data class ModerationLogUiState(
     val listing: String? = null,
+    /** The title of [listing], as the listing view that opened the log had it; blank when unknown. */
+    val title: String = "",
     val query: String = "",
     val isLoading: Boolean = true,
     /** The next page, for the list's foot. */
@@ -61,6 +63,7 @@ class ModerationLogViewModel @Inject constructor(
     private val _state = MutableStateFlow(
         ModerationLogUiState(
             listing = savedStateHandle.get<String>(KEY_LISTING)?.ifBlank { null },
+            title = savedStateHandle.get<String>(KEY_TITLE) ?: "",
             query = savedStateHandle.get<String>(KEY_QUERY) ?: "",
         ),
     )
@@ -103,8 +106,9 @@ class ModerationLogViewModel @Inject constructor(
     /** Stop narrowing the log to the listing it was opened for. */
     fun clearListing() {
         if (_state.value.listing == null) return
-        _state.value = _state.value.copy(listing = null)
+        _state.value = _state.value.copy(listing = null, title = "")
         savedStateHandle[KEY_LISTING] = null
+        savedStateHandle[KEY_TITLE] = null
         reload()
     }
 
@@ -128,7 +132,7 @@ class ModerationLogViewModel @Inject constructor(
             try {
                 val r = repository.getModerationLog(
                     listing = s.listing,
-                    query = s.query.trim().ifBlank { null },
+                    query = s.search(),
                     page = 1,
                     limit = PAGE_SIZE,
                 )
@@ -160,7 +164,7 @@ class ModerationLogViewModel @Inject constructor(
             try {
                 val r = repository.getModerationLog(
                     listing = s.listing,
-                    query = s.query.trim().ifBlank { null },
+                    query = s.search(),
                     page = s.paging.page,
                     limit = PAGE_SIZE,
                     after = s.paging.cursor,
@@ -179,9 +183,19 @@ class ModerationLogViewModel @Inject constructor(
         }
     }
 
+    /**
+     * The title search a read sends: none while the log is narrowed to one
+     * listing, where the screen hides the search box.
+     */
+    private fun ModerationLogUiState.search(): String? =
+        if (listing != null) null else query.trim().ifBlank { null }
+
     companion object {
         /** The route's argument naming the listing the log is opened for. */
         const val KEY_LISTING = "listing"
+
+        /** The route's argument carrying that listing's title, for the chip naming it. */
+        const val KEY_TITLE = "title"
 
         // SavedStateHandle key for the search across process death.
         private const val KEY_QUERY = "filter_query"

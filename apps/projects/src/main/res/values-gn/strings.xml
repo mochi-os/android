@@ -337,4 +337,7 @@
     <string name="projects_create_attachments_failed">Ndaikatúi oñembojuaju: %1$s</string>
     <string name="projects_activity_unknown">Ojekuaa\'ỹva</string>
     <string name="projects_create_allow_search">Eipysyrõ opavavépe oheka proyecto</string>
+    <string name="projects_create_attachment_unreadable">Ndaikatúi oñemoñe\'ẽ archivo</string>
+    <string name="projects_request_merge_failed">Ndaikatúi oñembojuaju umi rakã.</string>
+    <string name="projects_request_merge_unrecorded">Umi rakã oñembojuajúma, katu pe ñembojuaju jerure ndaikatúi gueteri oñemarka oñembojuajúmaha.</string>
 </resources>

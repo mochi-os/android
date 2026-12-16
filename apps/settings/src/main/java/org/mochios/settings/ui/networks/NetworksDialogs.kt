@@ -75,12 +75,14 @@ private fun ButtonProgress() {
  * Linking an existing account: the network, then what its provider's form
  * asks; a server's consent takes the user to the browser and back. [initial]
  * is the provider chosen as it opens, the first offered where it is none.
+ * A refusal, handed back to [onLink]'s last argument, is said under the form,
+ * since it may be any of the provider's fields that the server would not take.
  */
 @Composable
 internal fun LinkDialog(
     providers: List<NetworkProvider>,
     busy: Boolean,
-    onLink: (type: String, fields: Map<String, String>, oauth: Boolean) -> Unit,
+    onLink: (type: String, fields: Map<String, String>, oauth: Boolean, onRefused: (String) -> Unit) -> Unit,
     onDismiss: () -> Unit,
     initial: String? = null,
 ) {
@@ -89,6 +91,7 @@ internal fun LinkDialog(
     }
     var picking by remember { mutableStateOf(false) }
     val values = remember(type) { mutableStateMapOf<String, String>() }
+    var failure by remember { mutableStateOf<String?>(null) }
     val provider = providers.firstOrNull { it.type == type }
     val fields = provider?.link?.fields.orEmpty()
     val oauth = provider?.link?.flow == "oauth"
@@ -97,6 +100,7 @@ internal fun LinkDialog(
     MochiAlertDialog(
         onDismissRequest = { if (!busy) onDismiss() },
         title = stringResource(R.string.networks_link),
+        error = failure,
         content = {
             Column(
                 modifier = Modifier.verticalScroll(rememberScrollState()),
@@ -115,6 +119,7 @@ internal fun LinkDialog(
                             onClick = {
                                 picking = false
                                 type = option.type
+                                failure = null
                             },
                             selected = option.type == type,
                         )
@@ -125,7 +130,7 @@ internal fun LinkDialog(
                     val secret = field.type == "password"
                     MochiTextField(
                         value = values[field.name].orEmpty(),
-                        onValueChange = { values[field.name] = it },
+                        onValueChange = { values[field.name] = it; failure = null },
                         label = { Text(field.label.ifEmpty { field.name }) },
                         placeholder = if (field.placeholder.isNotEmpty()) {
                             { Text(field.placeholder) }
@@ -148,7 +153,8 @@ internal fun LinkDialog(
             val filled = fields.mapNotNull { field ->
                 values[field.name]?.trim()?.takeIf { it.isNotEmpty() }?.let { field.name to it }
             }.toMap()
-            onLink(type, filled, oauth)
+            failure = null
+            onLink(type, filled, oauth) { failure = it }
         },
         confirmEnabled = complete && !busy,
         confirmLoading = busy,
@@ -157,16 +163,20 @@ internal fun LinkDialog(
     )
 }
 
-/** A name under a handle, by its suffix: alice_news under alice. */
+/**
+ * A name under a handle, by its suffix: alice_news under alice. A refusal,
+ * handed back to [onAdd]'s last argument, is said on the name's field.
+ */
 @Composable
 internal fun AddNameDialog(
     parent: Handle,
     busy: Boolean,
     check: suspend (String, String) -> Result<Availability>,
-    onAdd: (String) -> Unit,
+    onAdd: (String, onRefused: (String) -> Unit) -> Unit,
     onDismiss: () -> Unit,
 ) {
     var suffix by remember { mutableStateOf("") }
+    var failure by remember { mutableStateOf<String?>(null) }
     val name = if (suffix.isNotEmpty()) "${parent.name}_$suffix" else ""
     val (result, checking) = rememberAvailability(name, parent.domain, check)
     MochiAlertDialog(
@@ -176,9 +186,14 @@ internal fun AddNameDialog(
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 MochiTextField(
                     value = suffix,
-                    onValueChange = { typed -> suffix = typed.trim().lowercase().filter { it in 'a'..'z' || it in '0'..'9' } },
+                    onValueChange = { typed ->
+                        suffix = typed.trim().lowercase().filter { it in 'a'..'z' || it in '0'..'9' }
+                        failure = null
+                    },
                     label = { Text(stringResource(R.string.networks_name)) },
                     prefix = { Text("${parent.name}_") },
+                    isError = failure != null,
+                    supportingText = failure?.let { { Text(it) } },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(autoCorrectEnabled = false),
                     modifier = Modifier.fillMaxWidth(),
@@ -189,7 +204,10 @@ internal fun AddNameDialog(
             }
         },
         confirmText = stringResource(MochiR.string.common_add),
-        onConfirm = { onAdd(name) },
+        onConfirm = {
+            failure = null
+            onAdd(name) { failure = it }
+        },
         confirmEnabled = result.free() && !checking && !busy,
         confirmLoading = busy,
         dismissText = stringResource(MochiR.string.common_cancel),
@@ -202,7 +220,8 @@ internal fun AddNameDialog(
  * handle it would take, onto one of the user's handles [offered] gives for
  * the domain, at once, or a free one, reserved for it once confirmed. The
  * domain is [fixed] where the server names one, shown and not chosen, else
- * the one of [domains] the user chooses.
+ * the one of [domains] the user chooses. A refusal, handed back to [onMove]'s
+ * last argument, is said under the form: it may be the domain's, not the name's.
  */
 @Composable
 internal fun HandleDialog(
@@ -212,13 +231,18 @@ internal fun HandleDialog(
     offered: (String) -> List<Handle>,
     busy: Boolean,
     check: suspend (String, String) -> Result<Availability>,
-    onMove: (name: String, domain: String) -> Unit,
+    onMove: (name: String, domain: String, onRefused: (String) -> Unit) -> Unit,
     onDismiss: () -> Unit,
 ) {
     var name by remember { mutableStateOf(initial) }
     var confirming by remember { mutableStateOf(false) }
     var picked by remember(domains) { mutableStateOf(domains.firstOrNull().orEmpty()) }
     var picking by remember { mutableStateOf(false) }
+    var failure by remember { mutableStateOf<String?>(null) }
+    fun move(handle: String, onto: String) {
+        failure = null
+        onMove(handle, onto) { failure = it }
+    }
     // A refused move may name a domain where the dialog opened on none: the
     // one named wins over the one picked.
     val domain = fixed.ifEmpty { if (picked in domains) picked else domains.firstOrNull().orEmpty() }
@@ -231,6 +255,7 @@ internal fun HandleDialog(
     MochiAlertDialog(
         onDismissRequest = { if (!busy) onDismiss() },
         title = stringResource(R.string.networks_move_here),
+        error = failure,
         content = {
             Column(
                 modifier = Modifier.verticalScroll(rememberScrollState()),
@@ -238,7 +263,7 @@ internal fun HandleDialog(
             ) {
                 MochiTextField(
                     value = name,
-                    onValueChange = { name = it.trim().lowercase() },
+                    onValueChange = { name = it.trim().lowercase(); failure = null },
                     label = { Text(stringResource(R.string.networks_handle)) },
                     // Where the account moves onto, where there is no choice.
                     suffix = if (domain.isNotEmpty() && !choosing) {
@@ -267,6 +292,7 @@ internal fun HandleDialog(
                                 onClick = {
                                     picking = false
                                     picked = option
+                                    failure = null
                                 },
                                 selected = option == domain,
                             )
@@ -277,7 +303,7 @@ internal fun HandleDialog(
                     FilterChipRow(
                         options = own.map { it.name to it.name },
                         isSelected = { it == typed },
-                        onSelect = { name = it },
+                        onSelect = { name = it; failure = null },
                     )
                 }
                 Column(modifier = Modifier.heightIn(min = 20.dp)) {
@@ -290,7 +316,7 @@ internal fun HandleDialog(
             }
         },
         confirmText = stringResource(R.string.networks_move_here),
-        onConfirm = { if (mine) onMove(typed, domain) else confirming = true },
+        onConfirm = { if (mine) move(typed, domain) else confirming = true },
         confirmEnabled = domain.isNotEmpty() && (mine || (result.free() && !checking)),
         confirmLoading = busy,
         dismissText = stringResource(MochiR.string.common_cancel),
@@ -303,36 +329,42 @@ internal fun HandleDialog(
             domain = domain,
             onReserve = {
                 confirming = false
-                onMove(typed, domain)
+                move(typed, domain)
             },
             onDismiss = { confirming = false },
         )
     }
 }
 
-/** The name an account's profile shows. */
+/** The name an account's profile shows; a refusal is said on its field. */
 @Composable
 internal fun ProfileDialog(
     account: NetworkAccount,
     busy: Boolean,
-    onSave: (String) -> Unit,
+    onSave: (String, onRefused: (String) -> Unit) -> Unit,
     onDismiss: () -> Unit,
 ) {
     var label by remember { mutableStateOf(account.label.ifEmpty { account.name }) }
+    var failure by remember { mutableStateOf<String?>(null) }
     MochiAlertDialog(
         onDismissRequest = { if (!busy) onDismiss() },
         title = stringResource(R.string.networks_profile),
         content = {
             MochiTextField(
                 value = label,
-                onValueChange = { label = it },
+                onValueChange = { label = it; failure = null },
                 label = { Text(stringResource(R.string.networks_name)) },
+                isError = failure != null,
+                supportingText = failure?.let { { Text(it) } },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
             )
         },
         confirmText = stringResource(MochiR.string.common_save),
-        onConfirm = { onSave(label) },
+        onConfirm = {
+            failure = null
+            onSave(label) { failure = it }
+        },
         confirmEnabled = !busy && label.trim() != account.label,
         confirmLoading = busy,
         dismissText = stringResource(MochiR.string.common_cancel),
@@ -343,7 +375,9 @@ internal fun ProfileDialog(
 /**
  * A list kept whole on the server, each entry removed or added in place: a
  * hosted fediverse account's aliases, or the labellers a hosted Bluesky
- * account reads.
+ * account reads. [onSave] hears back null once saved, or why not: an entry
+ * refused as it is added is said on the field it was typed in, a refused
+ * removal under the list.
  */
 @Composable
 internal fun ListDialog(
@@ -352,25 +386,38 @@ internal fun ListDialog(
     field: String,
     placeholder: String,
     busy: Boolean,
-    onSave: (List<String>, () -> Unit) -> Unit,
+    onSave: (List<String>, (String?) -> Unit) -> Unit,
     onDismiss: () -> Unit,
 ) {
     val entries = remember { mutableStateListOf<String>().apply { addAll(initial) } }
     var entry by remember { mutableStateOf("") }
-    fun save(next: List<String>) = onSave(next) {
-        entries.clear()
-        entries.addAll(next)
-        entry = ""
+    var failure by remember { mutableStateOf<String?>(null) }
+    var refused by remember { mutableStateOf<String?>(null) }
+    fun save(next: List<String>, adding: Boolean) {
+        failure = null
+        refused = null
+        onSave(next) { reason ->
+            when {
+                reason == null -> {
+                    entries.clear()
+                    entries.addAll(next)
+                    entry = ""
+                }
+                adding -> refused = reason
+                else -> failure = reason
+            }
+        }
     }
     MochiAlertDialog(
         onDismissRequest = { if (!busy) onDismiss() },
         title = title,
+        error = failure,
         content = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 for (item in entries) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(item, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
-                        MochiIconButton(onClick = { save(entries.filter { it != item }) }, enabled = !busy) {
+                        MochiIconButton(onClick = { save(entries.filter { it != item }, adding = false) }, enabled = !busy) {
                             Icon(
                                 Icons.Outlined.Delete,
                                 contentDescription = stringResource(R.string.networks_remove_entry, item),
@@ -380,9 +427,11 @@ internal fun ListDialog(
                 }
                 MochiTextField(
                     value = entry,
-                    onValueChange = { entry = it },
+                    onValueChange = { entry = it; refused = null },
                     label = { Text(field) },
                     placeholder = { Text(placeholder) },
+                    isError = refused != null,
+                    supportingText = refused?.let { { Text(it) } },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(
                         keyboardType = KeyboardType.Uri,
@@ -390,12 +439,12 @@ internal fun ListDialog(
                         imeAction = ImeAction.Done,
                     ),
                     keyboardActions = KeyboardActions(onDone = {
-                        if (entry.isNotBlank() && !busy) save(entries + entry.trim())
+                        if (entry.isNotBlank() && !busy) save(entries + entry.trim(), adding = true)
                     }),
                     modifier = Modifier.fillMaxWidth(),
                 )
                 MochiOutlinedButton(
-                    onClick = { save(entries + entry.trim()) },
+                    onClick = { save(entries + entry.trim(), adding = true) },
                     enabled = entry.isNotBlank() && !busy,
                 ) {
                     if (busy) ButtonProgress() else Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
@@ -411,19 +460,21 @@ internal fun ListDialog(
 
 /**
  * Where posts made from other apps signed in to an account land: one of the
- * user's public feeds, a new one named after the account, or none.
+ * user's public feeds, a new one named after the account, or none. A refusal
+ * is said under the choice.
  */
 @Composable
 internal fun HomeDialog(
     account: NetworkAccount,
     feeds: List<NetworkFeed>,
     busy: Boolean,
-    onSave: (String) -> Unit,
+    onSave: (String, onRefused: (String) -> Unit) -> Unit,
     onDismiss: () -> Unit,
 ) {
     val choices = feeds.filter { it.privacy == "public" }.sortedWith(compareBy(NaturalCompare) { it.name })
     var choice by remember { mutableStateOf(if (choices.any { it.id == account.home }) account.home else "") }
     var picking by remember { mutableStateOf(false) }
+    var failure by remember { mutableStateOf<String?>(null) }
     val none = stringResource(R.string.networks_home_none)
     val fresh = stringResource(R.string.networks_home_new)
     val shown = when (choice) {
@@ -431,9 +482,15 @@ internal fun HomeDialog(
         NetworksViewModel.HOME_NEW -> fresh
         else -> choices.firstOrNull { it.id == choice }?.name.orEmpty()
     }
+    fun choose(next: String) {
+        picking = false
+        choice = next
+        failure = null
+    }
     MochiAlertDialog(
         onDismissRequest = { if (!busy) onDismiss() },
         title = stringResource(R.string.networks_home),
+        error = failure,
         content = {
             MochiDropdownField(
                 value = shown,
@@ -444,25 +501,28 @@ internal fun HomeDialog(
             ) {
                 MochiDropdownMenuItem(
                     text = { Text(none) },
-                    onClick = { picking = false; choice = "" },
+                    onClick = { choose("") },
                     selected = choice == "",
                 )
                 for (feed in choices) {
                     MochiDropdownMenuItem(
                         text = { Text(feed.name) },
-                        onClick = { picking = false; choice = feed.id },
+                        onClick = { choose(feed.id) },
                         selected = choice == feed.id,
                     )
                 }
                 MochiDropdownMenuItem(
                     text = { Text(fresh) },
-                    onClick = { picking = false; choice = NetworksViewModel.HOME_NEW },
+                    onClick = { choose(NetworksViewModel.HOME_NEW) },
                     selected = choice == NetworksViewModel.HOME_NEW,
                 )
             }
         },
         confirmText = stringResource(MochiR.string.common_save),
-        onConfirm = { onSave(choice) },
+        onConfirm = {
+            failure = null
+            onSave(choice) { failure = it }
+        },
         confirmEnabled = !busy,
         confirmLoading = busy,
         dismissText = stringResource(MochiR.string.common_cancel),
@@ -473,16 +533,17 @@ internal fun HomeDialog(
 /**
  * Moving a hosted fediverse account to an account elsewhere, which must name
  * this one among its aliases first; the followers' servers are told to
- * follow it instead.
+ * follow it instead. A refusal is said on the address's field.
  */
 @Composable
 internal fun MoveDialog(
     account: NetworkAccount,
     busy: Boolean,
-    onMove: (String) -> Unit,
+    onMove: (String, onRefused: (String) -> Unit) -> Unit,
     onDismiss: () -> Unit,
 ) {
     var address by remember { mutableStateOf("") }
+    var failure by remember { mutableStateOf<String?>(null) }
     MochiAlertDialog(
         onDismissRequest = { if (!busy) onDismiss() },
         title = stringResource(R.string.networks_move),
@@ -490,9 +551,11 @@ internal fun MoveDialog(
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 MochiTextField(
                     value = address,
-                    onValueChange = { address = it },
+                    onValueChange = { address = it; failure = null },
                     label = { Text(stringResource(R.string.networks_move_field)) },
                     placeholder = { Text("@name@server.example") },
+                    isError = failure != null,
+                    supportingText = failure?.let { { Text(it) } },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, autoCorrectEnabled = false),
                     modifier = Modifier.fillMaxWidth(),
@@ -505,7 +568,10 @@ internal fun MoveDialog(
             }
         },
         confirmText = stringResource(R.string.networks_move_action),
-        onConfirm = { onMove(address) },
+        onConfirm = {
+            failure = null
+            onMove(address) { failure = it }
+        },
         confirmEnabled = address.isNotBlank() && !busy,
         confirmLoading = busy,
         destructive = true,
@@ -601,6 +667,8 @@ internal fun KeysDialog(
         onDismissRequest = { if (!working) onDismiss() },
         title = stringResource(R.string.networks_keys),
         properties = secretProperties(shown),
+        // Why the last replacement or recovery key was not made.
+        error = state.refusal,
         content = {
             // The recovery key can take the account away: kept out of
             // screenshots, screen recordings and Recents while it shows.
@@ -720,6 +788,8 @@ internal fun PasswordDialog(
         onDismissRequest = { if (!busy) onDismiss() },
         title = stringResource(R.string.networks_password_title),
         properties = secretProperties(shown),
+        // Why the last password, or the home feed it first saves, was not made.
+        error = state.refusal.takeIf { !shown },
         content = {
             // The password signs in as the account and never expires: kept
             // out of screenshots, screen recordings and Recents while it shows.

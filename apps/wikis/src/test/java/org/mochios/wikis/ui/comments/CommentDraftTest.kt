@@ -14,6 +14,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
@@ -243,7 +244,34 @@ class CommentDraftTest {
     fun `a reply with text selected starts from the selection quoted as the web quotes it`() {
         val (model, _) = model()
         model.requestStartReply("c1", " one\n\nthree ")
-        assertEquals("c1" to "> one\n> \n> three\n\n", model.uiState.value.replyingTo to model.uiState.value.replyDraft)
+        assertEquals("c1" to "> one\n> \n> three\n\n", model.uiState.value.replyingTo to model.uiState.value.draft)
+    }
+
+    @Test
+    fun `a reply keeps what was typed, quoting the selection at its head, and its cancel keeps it too`() {
+        val (model, _) = model()
+        model.updateDraft("Mine")
+        model.requestStartReply("c1", "one")
+        assertEquals("THE POINT: the comment being written stays", "c1" to "> one\n\nMine", model.uiState.value.replyingTo to model.uiState.value.draft)
+        model.requestStartReply("c1", "two")
+        assertEquals("a second Reply replaces the quote, never stacks it", "> two\n\nMine", model.uiState.value.draft)
+        model.cancelReply()
+        assertEquals("THE POINT: cancelling a reply keeps the text", null to "> two\n\nMine", model.uiState.value.replyingTo to model.uiState.value.draft)
+    }
+
+    @Test
+    fun `a comment being written stays in the composer when Reply is tapped`() {
+        val (model, _) = model()
+        rule.setContent { CommentsScreen(navController = rememberNavController(), viewModel = model) }
+        rule.waitForIdle()
+        rule.onNode(hasSetTextAction()).performTextInput("Mine")
+        rule.waitForIdle()
+        model.requestStartReply("c1")
+        rule.waitForIdle()
+        rule.onNode(hasSetTextAction() and hasText("Mine")).assertExists()
+        model.cancelReply()
+        rule.waitForIdle()
+        rule.onNode(hasSetTextAction() and hasText("Mine")).assertExists()
     }
 
     @Test
