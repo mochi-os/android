@@ -8,7 +8,6 @@ package org.mochios.feeds.repository
 import android.content.Context
 import android.net.Uri
 import android.os.SystemClock
-import android.util.Log
 import com.google.gson.Gson
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CancellationException
@@ -36,6 +35,7 @@ import org.mochios.android.launcher.Shortcuts
 import org.mochios.android.model.AccessRule
 import org.mochios.android.model.PlaceData
 import org.mochios.android.model.WebSocketEvent
+import org.mochios.android.util.Failures
 import org.mochios.android.util.REFRESH_DEBOUNCE
 import org.mochios.android.files.FileRepository
 import org.mochios.android.files.FileStore
@@ -80,7 +80,7 @@ data class FeedInfoResult(
 )
 
 /**
- * Class-level `-/info`: subscribed feeds and whether any AI provider is
+ * Class-level `-/information`: subscribed feeds and whether any AI provider is
  * configured (gates the AI sort option).
  *
  * @property websocket the websocket key every feed's frames also reach, so a
@@ -230,11 +230,11 @@ class FeedsRepository @Inject constructor(
         val timestamp: Long = System.currentTimeMillis()
     )
 
-    /** The last class `-/info` answer, the account it was read for, when it
+    /** The last class `-/information` answer, the account it was read for, when it
      *  was asked for and when it arrived. */
     private class Roster(val account: String, val read: Long, val arrived: Long, val answer: FeedsInfoResult)
 
-    /** One class `-/info` read at a time: a caller arriving while one is under
+    /** One class `-/information` read at a time: a caller arriving while one is under
      *  way waits for it and takes its answer. */
     private val lock = Mutex()
 
@@ -274,7 +274,7 @@ class FeedsRepository @Inject constructor(
     }
 
     /**
-     * Fetch the full class-level feeds overview (`-/info`): feed list with
+     * Fetch the full class-level feeds overview (`-/information`): feed list with
      * each feed's own sort, the user's global default sort, and the server's
      * AI availability. The feeds pinned to the home screen are brought into
      * line with the list.
@@ -328,7 +328,7 @@ class FeedsRepository @Inject constructor(
     }
 
     /**
-     * Drops the held class `-/info` answer, so the next [getFeedsInfo] reads
+     * Drops the held class `-/information` answer, so the next [getFeedsInfo] reads
      * it afresh: after a write that changes the feeds, their unread counts or
      * a sort.
      */
@@ -1079,7 +1079,7 @@ class FeedsRepository @Inject constructor(
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
-            Log.w("FeedsRepository", "listAiAccounts failed", e)
+            Failures.log("FeedsRepository", "listAiAccounts", e)
             emptyList()
         }
     }

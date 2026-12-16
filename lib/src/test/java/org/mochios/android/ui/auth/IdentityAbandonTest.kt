@@ -58,7 +58,7 @@ class IdentityAbandonTest {
         ShadowCleartextPolicy.hosts = setOf(server.hostName)
         shadowOf(AccountManager.get(context)).addAuthenticator(MochiAccount.TYPE)
         session = SessionManager(context)
-        runBlocking { session.clearAll() }
+        runBlocking { session.signOut(session.occupant().session) }
         val retrofit = Retrofit.Builder()
             .baseUrl(server.url("/"))
             .addConverterFactory(GsonConverterFactory.create())
@@ -123,10 +123,12 @@ class IdentityAbandonTest {
         signUp()
         assertEquals("half-made", runBlocking { session.currentToken.first() })
         model.updateIdentityName("Ann")
+        NetworkStore.set(context, origin(), "mastodon", "mastodon.example")
         model.abandonIdentity()
         // The form starts afresh once the sign-out is done.
         until { !model.uiState.value.needsIdentity }
         assertNull("THE POINT: signed out", runBlocking { session.currentToken.first() })
+        assertEquals("a sign-out the user made forgets the network sign-in", "", NetworkStore.get(context, origin(), "mastodon"))
         assertEquals("", model.uiState.value.identityName)
         assertTrue("the server step stays behind", model.uiState.value.serverValidated)
         assertEquals("on the same server", origin(), runBlocking { session.serverUrl.first() })

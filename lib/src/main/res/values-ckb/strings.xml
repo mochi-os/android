@@ -437,4 +437,6 @@
     <string name="auth_unsent_signup">هیچ کۆدێک نەنێردرا: ئەم ڕاژەکارە هەژماری نوێ وەرناگرێت.</string>
     <string name="auth_unsent_address">هیچ کۆدێک نەنێردرا: ناونیشانی ئیمەیڵەکە دروست نییە.</string>
     <string name="file_too_large">فایل گەلێک گەورەیە</string>
+    <string name="common_arrow">" ← "</string>
+    <string name="common_count_over">%1$s+</string>
 </resources>

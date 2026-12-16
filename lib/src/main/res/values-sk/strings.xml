@@ -441,4 +441,6 @@
     <string name="auth_unsent_signup">Nebol odoslaný žiadny kód: tento server neprijíma nové účty.</string>
     <string name="auth_unsent_address">Nebol odoslaný žiadny kód: e-mailová adresa nie je platná.</string>
     <string name="file_too_large">Súbor je príliš veľký</string>
+    <string name="common_arrow">" → "</string>
+    <string name="common_count_over">%1$s+</string>
 </resources>

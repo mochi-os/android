@@ -414,7 +414,7 @@
     <string name="staff_reports_conversation_show">Prikaži pogovor</string>
     <string name="staff_status_paid">Plačano</string>
     <string name="staff_status_shipped">Odposlano</string>
-    <string name="staff_status_delivered">Dostavljeno</string>
+    <string name="staff_moderation_reason_scored">Ocenjevanje tveganja z AI</string>
     <string name="staff_status_completed">Zaključeno</string>
     <string name="staff_status_disputed">Sporno</string>
     <string name="staff_status_refunded">Vrnjeno</string>
@@ -507,4 +507,5 @@
     <string name="staff_listing_factor_ai_unavailable">Ocenjevanje z AI ni na voljo</string>
     <string name="staff_listing_factor_no_factors">Nizek rezultat brez podpornih dejavnikov</string>
     <string name="staff_listing_factor_parse_error">Odgovor AI ni berljiv</string>
+    <string name="staff_listing_heading">Oglas</string>
 </resources>

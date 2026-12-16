@@ -141,6 +141,10 @@
     <string name="common_file_open_failed">Couldn\'t open file</string>
     <string name="common_attachment_unavailable">Attachment temporarily unavailable</string>
     <string name="common_unavailable">Unavailable</string>
+    <!-- From one value to the next, as a change shows it: right-to-left catalogues write ←, which Unicode does not mirror. -->
+    <string name="common_arrow">" → "</string>
+    <!-- A count past the most a badge shows, as "99+". -->
+    <string name="common_count_over">%1$s+</string>
     <string name="common_not_found">Not found</string>
     <string name="common_copy">Copy</string>
     <string name="common_copied">Copied to clipboard</string>

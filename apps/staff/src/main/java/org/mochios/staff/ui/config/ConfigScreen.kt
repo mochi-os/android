@@ -42,7 +42,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
-import org.mochios.android.api.userMessage
+import org.mochios.android.api.messageOrFallback
 import org.mochios.android.ui.components.ErrorState
 import org.mochios.android.ui.components.LoadingState
 import org.mochios.android.ui.components.MochiButton
@@ -71,7 +71,7 @@ fun ConfigScreen(
                 is ConfigEvent.Toast -> snackbarHostState.showSnackbar(resources.getString(event.messageRes))
                 is ConfigEvent.Error -> {
                     val fallback = resources.getString(R.string.staff_config_toast_save_failed)
-                    val msg = event.error.userMessage().ifBlank { fallback }
+                    val msg = event.error.messageOrFallback(fallback)
                     snackbarHostState.showSnackbar(msg)
                 }
             }

@@ -194,4 +194,6 @@
     <string name="chat_message_gap_named">Joitakin viestejä käyttäjältä %1$s ei voitu vastaanottaa</string>
     <string name="chat_message_unknown">Lähetetty tuntemattomalta tai poistetulta laitteelta</string>
     <string name="chat_message_forwarded">Tämän viestin aitoutta ei voida vahvistaa</string>
+    <string name="chat_alone_delete">Poista chat</string>
+    <string name="chat_alone_message">Kaikki muut ovat poistuneet tästä keskustelusta</string>
 </resources>

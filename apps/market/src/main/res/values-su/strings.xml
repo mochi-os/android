@@ -215,10 +215,6 @@
     <string name="market_messages_inbox_title">Pesen</string>
     <string name="market_messages_send">Kirim</string>
     <string name="market_messages_thread_title">Obrolan</string>
-    <string name="market_onboarding_activate">Aktipkeun</string>
-    <string name="market_onboarding_body">Aktipkeun akun anjeun pikeun ngamimitian meuli jeung ngajual.</string>
-    <string name="market_onboarding_dismiss">Tutup</string>
-    <string name="market_onboarding_title">Wilujeng sumping di Market</string>
     <string name="market_open_sidebar">Buka menu</string>
     <string name="market_price_from">Ti %1$s</string>
     <string name="market_price_per_month">%1$s / sasih</string>

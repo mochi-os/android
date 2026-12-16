@@ -215,10 +215,6 @@
     <string name="market_messages_inbox_title">בריוו</string>
     <string name="market_messages_send">שיקן</string>
     <string name="market_messages_thread_title">שמועס</string>
-    <string name="market_onboarding_activate">אַקטיווירן</string>
-    <string name="market_onboarding_body">אַקטיווירט אײַער קאָנטע צו אָנהייבן קויפֿן און פֿאַרקויפֿן.</string>
-    <string name="market_onboarding_dismiss">אַראָפּזאָגן</string>
-    <string name="market_onboarding_title">ברוך הבא צו Market</string>
     <string name="market_open_sidebar">עפֿן מעניו</string>
     <string name="market_price_from">פון %1$s</string>
     <string name="market_price_per_month">%1$s / חודש</string>

@@ -107,13 +107,20 @@ class DomainsViewModel @Inject constructor(
             if (!quiet) _uiState.value = _uiState.value.copy(isLoading = true, error = null)
             try {
                 val data = api.getDomains().unwrapRaw()
+                // A domain the list no longer holds (deleted) takes its details
+                // with it: read again, they would only be refused.
+                val held = data.domains.mapTo(HashSet()) { domain -> domain.domain }
                 _uiState.value = _uiState.value.copy(
                     isLoading = false,
                     domains = data.domains,
                     isAdmin = data.admin,
                     error = null,
+                    details = _uiState.value.details.filterKeys { domain -> domain in held },
+                    detailsErrors = _uiState.value.detailsErrors.filterKeys { domain -> domain in held },
+                    loadingDetails = _uiState.value.loadingDetails.filterTo(HashSet()) { domain -> domain in held },
                 )
-                // Refresh any expanded details
+                // The details shown, read again with the list: an action's
+                // own changes among them.
                 _uiState.value.details.keys.forEach { loadDetails(it) }
             } catch (e: CancellationException) {
                 throw e
@@ -251,9 +258,9 @@ class DomainsViewModel @Inject constructor(
         target: String,
         priority: Int,
     ) = routeChange { token ->
+        // The refresh after it reads the domain's details again.
         mutate(R.string.route_create_failed) {
             api.createRoute(domain, path, method, target, priority, token, token?.let(stepUpClient::pin)).unwrapEmpty()
-            loadDetails(domain)
         }
     }
 
@@ -267,14 +274,12 @@ class DomainsViewModel @Inject constructor(
     ) = routeChange { token ->
         mutate(R.string.route_update_failed) {
             api.updateRoute(domain, path, method, target, priority, enabled.toString(), token, token?.let(stepUpClient::pin)).unwrapEmpty()
-            loadDetails(domain)
         }
     }
 
     fun deleteRoute(domain: String, path: String) = routeChange { token ->
         mutate(R.string.route_delete_failed) {
             api.deleteRoute(domain, path, token, token?.let(stepUpClient::pin)).unwrapEmpty()
-            loadDetails(domain)
         }
     }
 
@@ -308,7 +313,7 @@ class DomainsViewModel @Inject constructor(
                 _uiState.value = _uiState.value.copy(delegating = _uiState.value.delegating - domain)
             }
             onDone(null)
-            loadDetails(domain)
+            // Reads the domain's details again with the list.
             refresh(quiet = true)
         }
     }
@@ -317,7 +322,6 @@ class DomainsViewModel @Inject constructor(
     fun deleteDelegation(domain: String, path: String, owner: String) = stepUp.request { token ->
         mutate(R.string.domain_delegation_delete_failed) {
             api.deleteDelegation(domain, path, owner, token, stepUpClient.pin(token)).unwrapEmpty()
-            loadDetails(domain)
         }
     }
 

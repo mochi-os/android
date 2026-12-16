@@ -27,6 +27,7 @@ import org.mochios.android.util.REFRESH_DEBOUNCE
 import org.mochios.people.model.Book
 import org.mochios.people.model.Contact
 import org.mochios.people.repository.PeopleRepository
+import org.mochios.people.util.searchMatches
 import javax.inject.Inject
 
 /** How the contacts list is ordered. Mirrors web's name/recent toggle. */
@@ -85,15 +86,8 @@ fun filterContacts(
     query: String,
     sortBy: ContactSortBy,
 ): List<Contact> {
-    val search = query.trim()
-    val base = if (search.isBlank()) {
-        contacts
-    } else {
-        contacts.filter {
-            it.name.contains(search, ignoreCase = true) ||
-                it.directory.contains(search, ignoreCase = true)
-        }
-    }
+    // Either case and accent, as the web's search: "jose" finds "José".
+    val base = contacts.filter { searchMatches(it.name, query) || searchMatches(it.directory, query) }
     return when (sortBy) {
         ContactSortBy.RECENT -> base.sortedByDescending { it.created }
         ContactSortBy.NAME -> base.sortedWith(compareBy(NaturalCompare) { it.name })

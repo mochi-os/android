@@ -184,10 +184,6 @@
     <string name="market_listings_relist_failed">Nie udało się ponownie wystawić</string>
     <string name="market_listings_title">Moje oferty</string>
     <string name="market_messages_inbox_title">Wiadomości</string>
-    <string name="market_onboarding_activate">Aktywuj</string>
-    <string name="market_onboarding_body">Aktywuj swoje konto, aby zacząć kupować i sprzedawać.</string>
-    <string name="market_onboarding_dismiss">Odrzuć</string>
-    <string name="market_onboarding_title">Witamy w Market</string>
     <string name="market_open_sidebar">Otwórz menu</string>
     <string name="market_profile_reviews_section">Recenzje</string>
     <string name="market_profile_status_banned">Zbanowane</string>

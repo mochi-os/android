@@ -87,9 +87,9 @@ class FeedReloadTest {
             override fun dispatch(request: RecordedRequest): MockResponse {
                 val path = request.path.orEmpty().substringBefore("?")
                 return when {
-                    path == "/feeds/f1/-/info" ->
+                    path == "/feeds/f1/-/information" ->
                         ok("""{"feed": {"id": "f1", "fingerprint": "f1", "name": "Feed", "sort": "$stored"}, "permissions": {}}""")
-                    path == "/feeds/-/info" -> ok("""{"settings": {"sort": "$standard"}}""")
+                    path == "/feeds/-/information" -> ok("""{"settings": {"sort": "$standard"}}""")
                     path == "/feeds/f1/-/sort/set" -> {
                         stored = Regex("sort=([^&]+)").find(request.body.readUtf8())?.groupValues?.get(1).orEmpty()
                         ok("""{"sort": "$stored"}""")

@@ -18,15 +18,17 @@ import org.mochios.android.ui.components.LastViewedStore
 /**
  * Start destination: routes to the game last opened, or to the no-selection
  * sentinel when none is recorded; the spinner masks the one-frame handoff.
+ * [onResolve] answers whether it opened it: a link opened over the router as
+ * the app started is what opens instead.
  */
 @Composable
-fun GoRouter(onResolve: (gameId: String) -> Unit) {
+fun GoRouter(onResolve: (gameId: String) -> Boolean) {
     val context = LocalContext.current
     LaunchedEffect(Unit) {
         // Marked as reopened, so a game deleted elsewhere gives way to the
-        // empty pane instead of an error at every launch.
-        val target = LastViewedStore.restore(context, GO_FEATURE)
-        onResolve(target)
+        // empty pane instead of an error at every launch; a linked game is
+        // not.
+        LastViewedStore.reopen(context, GO_FEATURE, open = onResolve)
     }
     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         CircularProgressIndicator()

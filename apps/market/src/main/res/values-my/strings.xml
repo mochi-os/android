@@ -215,10 +215,6 @@
     <string name="market_messages_inbox_title">မက်ဆေ့ဂျ်များ</string>
     <string name="market_messages_send">ပို့</string>
     <string name="market_messages_thread_title">စကားဝိုင်း</string>
-    <string name="market_onboarding_activate">အသက်သွင်းမည်</string>
-    <string name="market_onboarding_body">ဝယ်ယူရောင်းချမှု စတင်ရန် သင့်အကောင့်ကို အသက်သွင်းပါ။</string>
-    <string name="market_onboarding_dismiss">ပိတ်မည်</string>
-    <string name="market_onboarding_title">Market သို့ ကြိုဆိုပါသည်</string>
     <string name="market_open_sidebar">မီနူးကို ဖွင့်</string>
     <string name="market_price_from">%1$s မှ</string>
     <string name="market_price_per_month">%1$s / လ</string>

@@ -184,10 +184,6 @@
     <string name="market_listings_relist_failed">Opnieuw aanbieden mislukt</string>
     <string name="market_listings_title">Mijn advertenties</string>
     <string name="market_messages_inbox_title">Berichten</string>
-    <string name="market_onboarding_activate">Activeren</string>
-    <string name="market_onboarding_body">Activeer je account om te beginnen met kopen en verkopen.</string>
-    <string name="market_onboarding_dismiss">Sluiten</string>
-    <string name="market_onboarding_title">Welkom bij Market</string>
     <string name="market_open_sidebar">Menu openen</string>
     <string name="market_profile_reviews_section">Beoordelingen</string>
     <string name="market_profile_status_banned">Verbannen</string>

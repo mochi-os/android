@@ -57,7 +57,7 @@
     <string name="market_checkout_address_region">Regija</string>
     <string name="market_checkout_delivery_download">Preuzimanje</string>
     <string name="market_checkout_delivery_method">Način dostave</string>
-    <string name="market_checkout_delivery_pickup">Preuzimanje</string>
+    <string name="market_checkout_delivery_pickup">Osobno preuzimanje</string>
     <string name="market_checkout_delivery_shipping">Dostava</string>
     <string name="market_checkout_get_free">Nabavite besplatno</string>
     <string name="market_checkout_item">Stavka</string>
@@ -131,7 +131,7 @@
     <string name="market_filter_condition_used">Korišteno</string>
     <string name="market_filter_delivery">Dostava</string>
     <string name="market_filter_delivery_download">Preuzimanje</string>
-    <string name="market_filter_delivery_pickup">Preuzimanje</string>
+    <string name="market_filter_delivery_pickup">Osobno preuzimanje</string>
     <string name="market_filter_delivery_shipping">Dostava</string>
     <string name="market_filter_price_max">Maks</string>
     <string name="market_filter_price_min">Min</string>
@@ -184,10 +184,6 @@
     <string name="market_listings_relist_failed">Ponovno postavljanje oglasa nije uspjelo</string>
     <string name="market_listings_title">Moji oglasi</string>
     <string name="market_messages_inbox_title">Poruke</string>
-    <string name="market_onboarding_activate">Aktiviraj</string>
-    <string name="market_onboarding_body">Aktivirajte račun da biste počeli kupovati i prodavati.</string>
-    <string name="market_onboarding_dismiss">Odbaci</string>
-    <string name="market_onboarding_title">Dobro došli u Market</string>
     <string name="market_open_sidebar">Otvori izbornik</string>
     <string name="market_profile_reviews_section">Recenzije</string>
     <string name="market_profile_status_banned">Blokirano</string>

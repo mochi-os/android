@@ -55,9 +55,9 @@
     <string name="market_checkout_address_name">Puno ime</string>
     <string name="market_checkout_address_postcode">Poštanski broj</string>
     <string name="market_checkout_address_region">Regija</string>
-    <string name="market_checkout_delivery_download">Digitalno preuzimanje</string>
+    <string name="market_checkout_delivery_download">Preuzimanje</string>
     <string name="market_checkout_delivery_method">Način dostave</string>
-    <string name="market_checkout_delivery_pickup">Preuzimanje</string>
+    <string name="market_checkout_delivery_pickup">Lično preuzimanje</string>
     <string name="market_checkout_delivery_shipping">Dostava</string>
     <string name="market_checkout_get_free">Nabavite besplatno</string>
     <string name="market_checkout_item">Stavka</string>
@@ -130,8 +130,8 @@
     <string name="market_filter_condition_refurbished">Obnovljeno</string>
     <string name="market_filter_condition_used">Korišteno</string>
     <string name="market_filter_delivery">Dostava</string>
-    <string name="market_filter_delivery_download">Digitalno preuzimanje</string>
-    <string name="market_filter_delivery_pickup">Preuzimanje</string>
+    <string name="market_filter_delivery_download">Preuzimanje</string>
+    <string name="market_filter_delivery_pickup">Lično preuzimanje</string>
     <string name="market_filter_delivery_shipping">Dostava</string>
     <string name="market_filter_price_max">Maks</string>
     <string name="market_filter_price_min">Min</string>
@@ -184,10 +184,6 @@
     <string name="market_listings_relist_failed">Ponovno objavljivanje nije uspjelo</string>
     <string name="market_listings_title">Moji oglasi</string>
     <string name="market_messages_inbox_title">Poruke</string>
-    <string name="market_onboarding_activate">Aktiviraj</string>
-    <string name="market_onboarding_body">Aktivirajte svoj račun da počnete kupovati i prodavati.</string>
-    <string name="market_onboarding_dismiss">Odbaci</string>
-    <string name="market_onboarding_title">Dobrodošli u Market</string>
     <string name="market_open_sidebar">Otvori meni</string>
     <string name="market_profile_reviews_section">Recenzije</string>
     <string name="market_profile_status_banned">Zabranjen</string>

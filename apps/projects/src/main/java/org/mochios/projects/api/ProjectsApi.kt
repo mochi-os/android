@@ -201,7 +201,6 @@ data class ShareResponse(val link: String = "")
 // `failed` counts the attachments the round could not fetch, which the export
 // then leaves out.
 data class WarmExportResponse(val attachments: Int = 0, val remaining: Int = 0, val failed: Int = 0)
-data class FieldListResponse(val fields: List<ProjectField> = emptyList())
 data class RepositoryListResponse(val repositories: List<Repository> = emptyList())
 data class BranchListResponse(val branches: List<Branch> = emptyList())
 data class SuccessResponse(val success: Boolean = false)
@@ -698,12 +697,6 @@ interface ProjectsApi {
     ): Response<ApiResponse<SuccessResponse>>
 
     // ---- Fields ----
-
-    @GET("{projectId}/-/classes/{classId}/fields")
-    suspend fun getFields(
-        @Path("projectId") projectId: String,
-        @Path("classId") classId: String
-    ): Response<ApiResponse<FieldListResponse>>
 
     @FormUrlEncoded
     @POST("{projectId}/-/classes/{classId}/fields/create")

@@ -184,10 +184,6 @@
     <string name="market_listings_relist_failed">Kunne ikke legge ut på nytt</string>
     <string name="market_listings_title">Mine annonser</string>
     <string name="market_messages_inbox_title">Meldinger</string>
-    <string name="market_onboarding_activate">Aktiver</string>
-    <string name="market_onboarding_body">Aktiver kontoen din for å begynne å kjøpe og selge.</string>
-    <string name="market_onboarding_dismiss">Lukk</string>
-    <string name="market_onboarding_title">Velkommen til Market</string>
     <string name="market_open_sidebar">Åpne meny</string>
     <string name="market_profile_reviews_section">Anmeldelser</string>
     <string name="market_profile_status_banned">Utestengt</string>

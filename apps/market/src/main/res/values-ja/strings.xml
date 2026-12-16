@@ -184,10 +184,6 @@
     <string name="market_listings_relist_failed">再出品に失敗しました</string>
     <string name="market_listings_title">マイリスティング</string>
     <string name="market_messages_inbox_title">メッセージ</string>
-    <string name="market_onboarding_activate">有効にする</string>
-    <string name="market_onboarding_body">アカウントを有効にして売買を始めましょう。</string>
-    <string name="market_onboarding_dismiss">閉じる</string>
-    <string name="market_onboarding_title">Market へようこそ</string>
     <string name="market_open_sidebar">メニューを開く</string>
     <string name="market_profile_reviews_section">レビュー</string>
     <string name="market_profile_status_banned">BAN 済み</string>

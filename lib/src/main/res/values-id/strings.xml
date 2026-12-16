@@ -437,4 +437,6 @@
     <string name="auth_unsent_signup">Tidak ada kode yang dikirim: server ini tidak menerima akun baru.</string>
     <string name="auth_unsent_address">Tidak ada kode yang dikirim: alamat email tidak valid.</string>
     <string name="file_too_large">Berkas terlalu besar</string>
+    <string name="common_arrow">" → "</string>
+    <string name="common_count_over">%1$s+</string>
 </resources>

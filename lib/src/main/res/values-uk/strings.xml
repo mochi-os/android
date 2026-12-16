@@ -441,4 +441,6 @@
     <string name="auth_unsent_signup">Код не надіслано: цей сервер не приймає нові облікові записи.</string>
     <string name="auth_unsent_address">Код не надіслано: адреса електронної пошти недійсна.</string>
     <string name="file_too_large">Файл завеликий</string>
+    <string name="common_arrow">" → "</string>
+    <string name="common_count_over">%1$s+</string>
 </resources>

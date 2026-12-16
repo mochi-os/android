@@ -437,4 +437,6 @@
     <string name="auth_unsent_signup">未發送驗證碼：此伺服器不接受新帳戶。</string>
     <string name="auth_unsent_address">未發送驗證碼：電子郵件地址無效。</string>
     <string name="file_too_large">檔案過大</string>
+    <string name="common_arrow">" → "</string>
+    <string name="common_count_over">%1$s+</string>
 </resources>

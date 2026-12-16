@@ -7,8 +7,10 @@ package org.mochios.crm.ui.`object`
 
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -22,6 +24,8 @@ import org.mochios.android.util.fingerprint
 import org.mochios.crm.R
 import org.mochios.crm.model.Activity
 import org.mochios.crm.model.ActivityDisplay
+import org.mochios.crm.model.Crm
+import org.mochios.crm.model.CrmDetails
 import org.mochios.crm.model.CrmField
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
@@ -90,6 +94,21 @@ class ActivityLineTest {
             ActivityLine(text(R.string.crm_activity_moved), text(R.string.crm_parent_none), text(R.string.crm_untitled)),
             unnamed,
         )
+    }
+
+    // Unicode does not mirror an arrow: a right-to-left catalogue writes it
+    // turned, so the change reads from before to after.
+    @Test
+    @Config(qualifiers = "ar")
+    fun `a change's before and after are joined by the arrow its language reads them by`() {
+        val moved = Activity(id = "1", action = "moved", field = "parent", oldvalue = "p1", newvalue = "p2", display = ActivityDisplay(old = "Acme", new = "Globex"))
+        rule.setContent {
+            ActivityTab(activity = ActivityPages(entries = listOf(moved)), crmDetails = CrmDetails(crm = Crm(id = "c1")), objectClass = "company", onLoadMore = {})
+        }
+        rule.waitForIdle()
+        val shown = { text: String -> rule.onAllNodesWithText(text, substring = true).fetchSemanticsNodes().isNotEmpty() }
+        assertTrue("THE POINT", shown("Acme ← Globex"))
+        assertFalse(shown("Acme → Globex"))
     }
 
     @Test

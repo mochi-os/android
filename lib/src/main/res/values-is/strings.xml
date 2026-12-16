@@ -437,4 +437,6 @@
     <string name="auth_unsent_signup">Enginn kóði var sendur: þessi þjónn tekur ekki við nýjum aðgöngum.</string>
     <string name="auth_unsent_address">Enginn kóði var sendur: netfangið er ekki gilt.</string>
     <string name="file_too_large">Skrá of stór</string>
+    <string name="common_arrow">" → "</string>
+    <string name="common_count_over">%1$s+</string>
 </resources>

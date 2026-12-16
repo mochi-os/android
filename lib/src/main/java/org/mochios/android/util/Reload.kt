@@ -25,7 +25,7 @@ fun <T> mergeReload(current: List<T>, fresh: List<T>, reached: String?, key: (T)
     val index = current.indexOfFirst { row -> key(row) == reached }
     if (index < 0) return fresh
     val kept = current.subList(0, index + 1)
-    val merged = appendDistinct(kept, fresh, key)
+    val merged = kept.append(fresh, key)
     return if (merged.size == kept.size) null else merged
 }
 

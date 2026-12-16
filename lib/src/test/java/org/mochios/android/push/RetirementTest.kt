@@ -105,7 +105,7 @@ class RetirementTest {
             start(InetAddress.getByName("127.0.0.1"), 0)
         }
         session = SessionManager(context)
-        runBlocking { session.clearAll() }
+        runBlocking { session.signOut(session.occupant().session) }
         // A signs out of here. By the time its push accounts are removed,
         // another server is chosen and B, on it, signed in and bound.
         runBlocking {

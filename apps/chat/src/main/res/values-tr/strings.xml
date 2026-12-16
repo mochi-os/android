@@ -195,4 +195,6 @@
     <string name="chat_message_gap_named">%1$s tarafından gönderilen bazı mesajlar alınamadı</string>
     <string name="chat_message_unknown">Bilinmeyen veya silinmiş bir cihazdan gönderildi</string>
     <string name="chat_message_forwarded">Bu mesajın gerçekliği doğrulanamıyor</string>
+    <string name="chat_alone_delete">Sohbeti sil</string>
+    <string name="chat_alone_message">Diğer herkes bu sohbetten ayrıldı</string>
 </resources>

@@ -181,13 +181,16 @@ class ReviewsViewModel @Inject constructor(
     }
 
     fun cancelRemove() {
+        if (_state.value.submitting) return
         _state.value = _state.value.copy(pendingRemove = null)
     }
 
+    /** Removes the review asked about, once: a second tap while the first is under way sends nothing. */
     fun confirmRemove() {
         val target = _state.value.pendingRemove ?: return
+        if (_state.value.submitting) return
+        _state.value = _state.value.copy(submitting = true)
         viewModelScope.launch {
-            _state.value = _state.value.copy(submitting = true)
             try {
                 val updated = repo.actionReview(target.id, "remove")
                 _state.value = _state.value.copy(

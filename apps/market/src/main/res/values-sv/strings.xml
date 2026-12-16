@@ -184,10 +184,6 @@
     <string name="market_listings_relist_failed">Kunde inte lista om</string>
     <string name="market_listings_title">Mina annonser</string>
     <string name="market_messages_inbox_title">Meddelanden</string>
-    <string name="market_onboarding_activate">Aktivera</string>
-    <string name="market_onboarding_body">Aktivera ditt konto för att börja köpa och sälja.</string>
-    <string name="market_onboarding_dismiss">Avfärda</string>
-    <string name="market_onboarding_title">Välkommen till Market</string>
     <string name="market_open_sidebar">Öppna meny</string>
     <string name="market_profile_reviews_section">Recensioner</string>
     <string name="market_profile_status_banned">Bannad</string>

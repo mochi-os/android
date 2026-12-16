@@ -439,4 +439,6 @@
     <string name="auth_unsent_signup">Geen kode is gestuur nie: hierdie bediener neem nie nuwe rekeninge aan nie.</string>
     <string name="auth_unsent_address">Geen kode is gestuur nie: die e-posadres is nie geldig nie.</string>
     <string name="file_too_large">Lêer te groot</string>
+    <string name="common_arrow">" → "</string>
+    <string name="common_count_over">%1$s+</string>
 </resources>

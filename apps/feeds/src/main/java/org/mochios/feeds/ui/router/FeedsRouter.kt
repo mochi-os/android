@@ -20,13 +20,15 @@ import org.mochios.feeds.model.Feed
 /**
  * Start destination: routes to the feed the user last picked in the drawer,
  * or the aggregate when none is recorded; the spinner masks the one-frame
- * handoff.
+ * handoff. [onResolve] answers whether it opened it: a link opened over the
+ * router as the app started is what opens instead, and the feed kept was then
+ * not reopened.
  */
 @Composable
-fun FeedsRouter(onResolve: (feedId: String) -> Unit) {
+fun FeedsRouter(onResolve: (feedId: String) -> Boolean) {
     val context = LocalContext.current
     LaunchedEffect(Unit) {
-        onResolve(LastViewedStore.restore(context, FEEDS_FEATURE))
+        LastViewedStore.reopen(context, FEEDS_FEATURE, open = onResolve)
     }
     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         CircularProgressIndicator()

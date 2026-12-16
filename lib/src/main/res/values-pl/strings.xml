@@ -441,4 +441,6 @@
     <string name="auth_unsent_signup">Nie wysłano kodu: ten serwer nie przyjmuje nowych kont.</string>
     <string name="auth_unsent_address">Nie wysłano kodu: adres e-mail jest nieprawidłowy.</string>
     <string name="file_too_large">Plik zbyt duży</string>
+    <string name="common_arrow">" → "</string>
+    <string name="common_count_over">%1$s+</string>
 </resources>

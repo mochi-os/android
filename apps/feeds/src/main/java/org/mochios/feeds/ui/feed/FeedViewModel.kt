@@ -27,10 +27,11 @@ import kotlinx.coroutines.launch
 import org.mochios.android.api.MochiError
 import org.mochios.android.api.toMochiError
 import org.mochios.android.auth.SessionManager
+import org.mochios.android.util.Failures
 import org.mochios.android.util.REFRESH_DEBOUNCE
 import org.mochios.android.util.REOPEN_GRACE
 import org.mochios.android.util.UndoChain
-import org.mochios.android.util.appendDistinct
+import org.mochios.android.util.append
 import org.mochios.android.util.catching
 import org.mochios.android.util.mergeReload
 import org.mochios.android.websocket.MochiWebSocket
@@ -494,7 +495,7 @@ class FeedViewModel @Inject constructor(
                     // Pick up the per-feed sort override (or fall back to the
                     // global default) before fetching posts so the first query
                     // honours the user's saved preference. Both come from the
-                    // class `-/info` answer the drawer shares; a feed it does not
+                    // class `-/information` answer the drawer shares; a feed it does not
                     // hold says its own sort in its information.
                     val start = _currentSort.value
                     val roster = roster()
@@ -539,7 +540,7 @@ class FeedViewModel @Inject constructor(
         }
     }
 
-    /** The class `-/info` answer the drawer shares, or null when it cannot be
+    /** The class `-/information` answer the drawer shares, or null when it cannot be
      *  read: a missing default sort is not worth failing the feed over. */
     private suspend fun roster(): FeedsInfoResult? = try {
         repository.getFeedsInfo()
@@ -736,7 +737,7 @@ class FeedViewModel @Inject constructor(
                 // as page 1 is fetched, so a later page legitimately repeats
                 // posts. Appended bare they become duplicate LazyColumn keys,
                 // which Compose throws on rather than rendering.
-                _posts.value = appendDistinct(_posts.value, result.posts) { it.id }
+                _posts.value = _posts.value.append(result.posts) { it.id }
                 _hasMore.value = result.hasMore
                 nextCursor = result.nextCursor
                 cursor = result.cursor
@@ -931,7 +932,7 @@ class FeedViewModel @Inject constructor(
                 } catch (e: CancellationException) {
                     throw e
                 } catch (e: Exception) {
-                    android.util.Log.e("FeedViewModel", "markPostsRead failed for ${idsToMark.size} ids", e)
+                    Failures.log("FeedViewModel", "markPostsRead", e)
                 }
             }
         }
@@ -1207,7 +1208,7 @@ class FeedViewModel @Inject constructor(
         when (event.type) {
             // The socket was down: whatever it carried meanwhile is gone.
             REOPEN -> catchUp()
-            // The feed is no longer the user's: the held class `-/info` answer
+            // The feed is no longer the user's: the held class `-/information` answer
             // still lists it. Every feed's view stays, without that feed's
             // posts - taken out here, since a reload keeps whatever the reader
             // has already passed.
@@ -1357,7 +1358,7 @@ class FeedViewModel @Inject constructor(
             catchUpJob?.cancel()
             catchUpJob = viewModelScope.launch {
                 delay(wait)
-                // A sort saved on another device since the class `-/info` answer
+                // A sort saved on another device since the class `-/information` answer
                 // was read must show, here and in the next feed opened.
                 repository.forget()
                 // A sort saved elsewhere in the meantime, this feed's own or the

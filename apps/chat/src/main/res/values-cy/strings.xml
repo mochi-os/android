@@ -211,4 +211,6 @@
     <string name="chat_message_gap_named">Nid oedd modd derbyn rhai negeseuon gan %1$s</string>
     <string name="chat_message_unknown">Anfonwyd o ddyfais anhysbys neu wedi\'i dileu</string>
     <string name="chat_message_forwarded">Nid oes modd cadarnhau dilysrwydd y neges hon</string>
+    <string name="chat_alone_delete">Dileu sgwrs</string>
+    <string name="chat_alone_message">Mae pawb arall wedi gadael y sgwrs hon</string>
 </resources>

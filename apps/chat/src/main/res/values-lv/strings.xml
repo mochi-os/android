@@ -198,4 +198,6 @@
     <string name="chat_message_gap_named">Dažus ziņojumus no %1$s neizdevās saņemt</string>
     <string name="chat_message_unknown">Nosūtīts no nezināmas vai dzēstas ierīces</string>
     <string name="chat_message_forwarded">Šīs ziņas autentiskumu nevar apstiprināt</string>
+    <string name="chat_alone_delete">Dzēst sarunu</string>
+    <string name="chat_alone_message">Visi pārējie ir pametuši šo tērzēšanu</string>
 </resources>

@@ -53,7 +53,7 @@ class AccountChangeTest {
         base = server.url("/").toString().trimEnd('/')
         session = SessionManager(context)
         runBlocking {
-            session.clearAll()
+            session.signOut(session.occupant().session)
             session.setServerUrl(base)
             session.setBoundAccount("first")
         }

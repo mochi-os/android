@@ -194,4 +194,6 @@
     <string name="chat_message_gap_named">برخی پیام‌های %1$s دریافت نشدند</string>
     <string name="chat_message_unknown">از دستگاهی ناشناخته یا حذف‌شده فرستاده شده</string>
     <string name="chat_message_forwarded">اصالت این پیام قابل تأیید نیست</string>
+    <string name="chat_alone_delete">حذف گفت‌وگو</string>
+    <string name="chat_alone_message">همه دیگران این گفتگو را ترک کرده‌اند</string>
 </resources>

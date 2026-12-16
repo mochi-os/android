@@ -416,7 +416,7 @@
     <string name="staff_reports_conversation_show">Яриаг харуулах</string>
     <string name="staff_status_paid">Төлсөн</string>
     <string name="staff_status_shipped">Илгээгдсэн</string>
-    <string name="staff_status_delivered">Хүргэгдсэн</string>
+    <string name="staff_moderation_reason_scored">AI эрсдэлийн үнэлгээ</string>
     <string name="staff_status_completed">Гүйцэтгэсэн</string>
     <string name="staff_status_disputed">Маргаан гарсан</string>
     <string name="staff_status_refunded">Буцаагдсан</string>
@@ -505,4 +505,5 @@
     <string name="staff_listing_factor_ai_unavailable">AI үнэлгээ боломжгүй</string>
     <string name="staff_listing_factor_no_factors">Дэмжих хүчин зүйлгүй бага оноо</string>
     <string name="staff_listing_factor_parse_error">AI-ийн хариуг унших боломжгүй</string>
+    <string name="staff_listing_heading">Зар</string>
 </resources>

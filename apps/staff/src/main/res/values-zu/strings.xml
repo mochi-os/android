@@ -414,7 +414,7 @@
     <string name="staff_reports_conversation_show">Bonisa ingxoxo</string>
     <string name="staff_status_paid">Ihlawulwe</string>
     <string name="staff_status_shipped">Kuthunyelwe</string>
-    <string name="staff_status_delivered">Ilethile</string>
+    <string name="staff_moderation_reason_scored">Ukunikezwa kwamaphuzu obungozi nge-AI</string>
     <string name="staff_status_completed">Kuqediwe</string>
     <string name="staff_status_disputed">Kuphikisiwe</string>
     <string name="staff_status_refunded">Kubuyiselwe</string>
@@ -503,4 +503,5 @@
     <string name="staff_listing_factor_ai_unavailable">Ukunikezwa kwamaphuzu nge-AI akutholakali</string>
     <string name="staff_listing_factor_no_factors">Amaphuzu aphansi ngaphandle kwezici ezisekelayo</string>
     <string name="staff_listing_factor_parse_error">Impendulo ye-AI ayifundeki</string>
+    <string name="staff_listing_heading">Uhlu</string>
 </resources>

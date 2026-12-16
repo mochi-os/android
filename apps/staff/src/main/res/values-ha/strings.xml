@@ -414,7 +414,7 @@
     <string name="staff_reports_conversation_show">Nuna tattaunawa</string>
     <string name="staff_status_paid">An biya</string>
     <string name="staff_status_shipped">An aika</string>
-    <string name="staff_status_delivered">An kawo</string>
+    <string name="staff_moderation_reason_scored">Ƙimar haɗari ta AI</string>
     <string name="staff_status_completed">An kammala</string>
     <string name="staff_status_disputed">An yi gardama</string>
     <string name="staff_status_refunded">An refund</string>
@@ -503,4 +503,5 @@
     <string name="staff_listing_factor_ai_unavailable">Ƙimar AI ba ta samuwa</string>
     <string name="staff_listing_factor_no_factors">Ƙaramin maki ba tare da dalilai masu goyan baya ba</string>
     <string name="staff_listing_factor_parse_error">Ba a iya karanta amsar AI ba</string>
+    <string name="staff_listing_heading">Tallace</string>
 </resources>

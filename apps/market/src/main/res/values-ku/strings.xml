@@ -215,10 +215,6 @@
     <string name="market_messages_inbox_title">Peyam</string>
     <string name="market_messages_send">Bişîne</string>
     <string name="market_messages_thread_title">Sohbet</string>
-    <string name="market_onboarding_activate">Çalak bike</string>
-    <string name="market_onboarding_body">Ji bo destpêkirina kirîn û firotinê hesabê xwe çalak bike.</string>
-    <string name="market_onboarding_dismiss">Red bike</string>
-    <string name="market_onboarding_title">Bi xêr hatî bo Market</string>
     <string name="market_open_sidebar">Menûyê veke</string>
     <string name="market_price_from">Ji %1$s</string>
     <string name="market_price_per_month">%1$s / meh</string>

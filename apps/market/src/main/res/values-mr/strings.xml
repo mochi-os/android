@@ -215,10 +215,6 @@
     <string name="market_messages_inbox_title">संदेश</string>
     <string name="market_messages_send">पाठवा</string>
     <string name="market_messages_thread_title">संभाषण</string>
-    <string name="market_onboarding_activate">सक्रिय करा</string>
-    <string name="market_onboarding_body">खरेदी आणि विक्री सुरू करण्यासाठी तुमचे खाते सक्रिय करा.</string>
-    <string name="market_onboarding_dismiss">काढून टाका</string>
-    <string name="market_onboarding_title">Market मध्ये आपले स्वागत आहे</string>
     <string name="market_open_sidebar">मेन्यू उघडा</string>
     <string name="market_price_from">%1$s पासून</string>
     <string name="market_price_per_month">%1$s / महिना</string>

@@ -55,9 +55,9 @@
     <string name="market_checkout_address_name">Пуно име</string>
     <string name="market_checkout_address_postcode">Поштански број</string>
     <string name="market_checkout_address_region">Регион</string>
-    <string name="market_checkout_delivery_download">Дигитално преузимање</string>
+    <string name="market_checkout_delivery_download">Преузимање</string>
     <string name="market_checkout_delivery_method">Начин испоруке</string>
-    <string name="market_checkout_delivery_pickup">Преузимање</string>
+    <string name="market_checkout_delivery_pickup">Лично преузимање</string>
     <string name="market_checkout_delivery_shipping">Слање</string>
     <string name="market_checkout_get_free">Преузми бесплатно</string>
     <string name="market_checkout_item">Ставка</string>
@@ -130,8 +130,8 @@
     <string name="market_filter_condition_refurbished">Обновљено</string>
     <string name="market_filter_condition_used">Коришћено</string>
     <string name="market_filter_delivery">Испорука</string>
-    <string name="market_filter_delivery_download">Дигитално преузимање</string>
-    <string name="market_filter_delivery_pickup">Преузимање</string>
+    <string name="market_filter_delivery_download">Преузимање</string>
+    <string name="market_filter_delivery_pickup">Лично преузимање</string>
     <string name="market_filter_delivery_shipping">Слање</string>
     <string name="market_filter_price_max">Макс</string>
     <string name="market_filter_price_min">Мин</string>
@@ -184,10 +184,6 @@
     <string name="market_listings_relist_failed">Поновно оглашавање није успело</string>
     <string name="market_listings_title">Моји огласи</string>
     <string name="market_messages_inbox_title">Поруке</string>
-    <string name="market_onboarding_activate">Активирај</string>
-    <string name="market_onboarding_body">Активирајте налог да бисте почели да купујете и продајете.</string>
-    <string name="market_onboarding_dismiss">Одбаци</string>
-    <string name="market_onboarding_title">Добро дошли у Market</string>
     <string name="market_open_sidebar">Отвори мени</string>
     <string name="market_profile_reviews_section">Рецензије</string>
     <string name="market_profile_status_banned">Забрањено</string>

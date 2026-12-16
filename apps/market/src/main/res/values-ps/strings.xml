@@ -215,10 +215,6 @@
     <string name="market_messages_inbox_title">پیغامونه</string>
     <string name="market_messages_send">لیږل</string>
     <string name="market_messages_thread_title">خبرې اترې</string>
-    <string name="market_onboarding_activate">فعال کړئ</string>
-    <string name="market_onboarding_body">د پیر او پلور پیل کولو لپاره خپل حساب فعال کړئ.</string>
-    <string name="market_onboarding_dismiss">وتړئ</string>
-    <string name="market_onboarding_title">Market ته ښه راغلاست</string>
     <string name="market_open_sidebar">مینو خلاص کړئ</string>
     <string name="market_price_from">له %1$s څخه</string>
     <string name="market_price_per_month">%1$s / میاشت</string>

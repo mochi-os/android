@@ -190,4 +190,6 @@
     <string name="chat_message_gap_named">សារមួយចំនួនពី %1$s មិនអាចទទួលបានទេ</string>
     <string name="chat_message_unknown">បានផ្ញើពីឧបករណ៍មិនស្គាល់ ឬដែលត្រូវបានលុប</string>
     <string name="chat_message_forwarded">មិនអាចបញ្ជាក់ភាពពិតប្រាកដនៃសារនេះបានទេ</string>
+    <string name="chat_alone_delete">លុបការជជែក</string>
+    <string name="chat_alone_message">អ្នកផ្សេងទៀតទាំងអស់បានចាកចេញពីការជជែកនេះ</string>
 </resources>

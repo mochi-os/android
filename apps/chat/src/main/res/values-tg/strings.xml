@@ -193,4 +193,6 @@
     <string name="chat_message_gap_named">Баъзе паёмҳои %1$s-ро қабул кардан ғайриимкон буд</string>
     <string name="chat_message_unknown">Аз дастгоҳи номаълум ё нестшуда фиристода шудааст</string>
     <string name="chat_message_forwarded">Аслияти ин паём тасдиқ карда намешавад</string>
+    <string name="chat_alone_delete">Нест кардани чат</string>
+    <string name="chat_alone_message">Ҳамаи дигарон ин чатро тарк карданд</string>
 </resources>

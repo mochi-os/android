@@ -437,4 +437,6 @@
     <string name="auth_unsent_signup">Ayikho ikhodi ethunyelwe: le seva ayamukeli ama-akhawunti amasha.</string>
     <string name="auth_unsent_address">Ayikho ikhodi ethunyelwe: ikheli le-imeyili alivumelekile.</string>
     <string name="file_too_large">Ifayela likhulu kakhulu</string>
+    <string name="common_arrow">" → "</string>
+    <string name="common_count_over">%1$s+</string>
 </resources>

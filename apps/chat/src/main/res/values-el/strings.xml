@@ -194,4 +194,6 @@
     <string name="chat_message_gap_named">Ορισμένα μηνύματα από %1$s δεν ήταν δυνατό να ληφθούν</string>
     <string name="chat_message_unknown">Στάλθηκε από άγνωστη ή διαγραμμένη συσκευή</string>
     <string name="chat_message_forwarded">Η γνησιότητα αυτού του μηνύματος δεν μπορεί να επιβεβαιωθεί</string>
+    <string name="chat_alone_delete">Διαγραφή συνομιλίας</string>
+    <string name="chat_alone_message">Όλοι οι άλλοι έχουν αποχωρήσει από αυτή τη συνομιλία</string>
 </resources>

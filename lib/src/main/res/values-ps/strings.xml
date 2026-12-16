@@ -437,4 +437,6 @@
     <string name="auth_unsent_signup">هیڅ کوډ ونه لیږل شو: دا سرور نوي حسابونه نه مني.</string>
     <string name="auth_unsent_address">هیڅ کوډ ونه لیږل شو: د برېښنالیک پته سمه نه ده.</string>
     <string name="file_too_large">فایل ډیر لوی دی</string>
+    <string name="common_arrow">" ← "</string>
+    <string name="common_count_over">%1$s+</string>
 </resources>

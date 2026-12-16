@@ -215,10 +215,6 @@
     <string name="market_messages_inbox_title">Xabarlar</string>
     <string name="market_messages_send">Yuborish</string>
     <string name="market_messages_thread_title">Suhbat</string>
-    <string name="market_onboarding_activate">Faollashtirish</string>
-    <string name="market_onboarding_body">Xarid va sotuvni boshlash uchun hisobingizni faollashtiring.</string>
-    <string name="market_onboarding_dismiss">Bekor qilish</string>
-    <string name="market_onboarding_title">Market\'ga xush kelibsiz</string>
     <string name="market_open_sidebar">Menyuni ochish</string>
     <string name="market_price_from">%1$s dan</string>
     <string name="market_price_per_month">%1$s / oy</string>

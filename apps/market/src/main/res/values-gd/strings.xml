@@ -215,10 +215,6 @@
     <string name="market_messages_inbox_title">Teachdaireachdan</string>
     <string name="market_messages_send">Cuir</string>
     <string name="market_messages_thread_title">Còmhradh</string>
-    <string name="market_onboarding_activate">Gnìomhaich</string>
-    <string name="market_onboarding_body">Cuir an cunntas agad an gnìomh gus tòiseachadh a’ ceannach agus a’ reic.</string>
-    <string name="market_onboarding_dismiss">Leig seachad</string>
-    <string name="market_onboarding_title">Fàilte gu Market</string>
     <string name="market_open_sidebar">Fosgail an clàr-taice</string>
     <string name="market_price_from">O %1$s</string>
     <string name="market_price_per_month">%1$s / mìos</string>

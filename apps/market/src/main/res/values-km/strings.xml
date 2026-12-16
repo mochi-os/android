@@ -215,10 +215,6 @@
     <string name="market_messages_inbox_title">សារ</string>
     <string name="market_messages_send">ផ្ញើ</string>
     <string name="market_messages_thread_title">ការសន្ទនា</string>
-    <string name="market_onboarding_activate">ធ្វើឱ្យសកម្ម</string>
-    <string name="market_onboarding_body">បើកដំណើរការគណនីរបស់អ្នក ដើម្បីចាប់ផ្តើមទិញ និងលក់។</string>
-    <string name="market_onboarding_dismiss">បិទ</string>
-    <string name="market_onboarding_title">សូមស្វាគមន៍មកកាន់ Market</string>
     <string name="market_open_sidebar">បើកម៉ឺនុយ</string>
     <string name="market_price_from">ពី %1$s</string>
     <string name="market_price_per_month">%1$s / ខែ</string>

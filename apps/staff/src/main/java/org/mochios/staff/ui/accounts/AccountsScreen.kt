@@ -75,6 +75,8 @@ import org.mochios.staff.ui.components.StaffCardAction
 import org.mochios.staff.ui.components.StaffCardMenu
 import org.mochios.staff.ui.components.StaffStatusBadge
 import org.mochios.staff.ui.components.StaffUserAvatar
+import org.mochios.staff.ui.components.accountStatusLabels
+import org.mochios.staff.ui.components.filterOptions
 import org.mochios.staff.ui.dialog.AccountActionDialog
 import org.mochios.staff.ui.dialog.AccountAuditDialog
 
@@ -174,7 +176,7 @@ private fun AccountsBody(
                     label = stringResource(R.string.staff_accounts_filter_status_label),
                     chipLabel = stringResource(R.string.staff_filter_label_status),
                     anyLabel = stringResource(R.string.staff_accounts_any_status),
-                    options = accountStatusOptions(),
+                    options = filterOptions(accountStatusLabels),
                     current = state.status,
                     onSelect = onStatusChange,
                 ),
@@ -457,13 +459,6 @@ private fun RatingMini(rating: Double, reviews: Long) {
         }
     }
 }
-
-@Composable
-private fun accountStatusOptions(): List<Pair<String, String>> = listOf(
-    "active" to stringResource(R.string.staff_accounts_status_active),
-    "suspended" to stringResource(R.string.staff_accounts_status_suspended),
-    "banned" to stringResource(R.string.staff_accounts_status_banned),
-)
 
 @Composable
 private fun sellerOptions(): List<Pair<String, String>> = listOf(

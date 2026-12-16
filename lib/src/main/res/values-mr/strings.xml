@@ -437,4 +437,6 @@
     <string name="auth_unsent_signup">कोणताही कोड पाठवला गेला नाही: हा सर्व्हर नवीन खाती स्वीकारत नाही.</string>
     <string name="auth_unsent_address">कोणताही कोड पाठवला गेला नाही: ईमेल पत्ता वैध नाही.</string>
     <string name="file_too_large">फाइल खूप मोठी आहे</string>
+    <string name="common_arrow">" → "</string>
+    <string name="common_count_over">%1$s+</string>
 </resources>

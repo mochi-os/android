@@ -437,4 +437,6 @@
     <string name="auth_unsent_signup">कोई कोड नहीं भेजा गया: यह सर्वर नए खाते नहीं ले रहा है।</string>
     <string name="auth_unsent_address">कोई कोड नहीं भेजा गया: ईमेल पता मान्य नहीं है।</string>
     <string name="file_too_large">फ़ाइल बहुत बड़ी है</string>
+    <string name="common_arrow">" → "</string>
+    <string name="common_count_over">%1$s+</string>
 </resources>

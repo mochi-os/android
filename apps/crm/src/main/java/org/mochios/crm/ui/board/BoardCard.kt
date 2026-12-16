@@ -30,6 +30,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -295,11 +296,13 @@ fun BoardCard(
                 // no place.
                 if (!isNested) {
                     val format = LocalFormat.current
+                    val objects = viewModel.uiState.collectAsState().value.objects
+                    val named: (String) -> String? = { id -> objectNamed(id, objects, crmDetails, untitled) }
                     val shown = cardFields
                         .filter { field ->
                             field.id != columnFieldId && field.id != rowFieldId && field.id != titleFieldId
                         }
-                        .mapNotNull { field -> fieldShown(field, obj, viewModel, people, format) }
+                        .mapNotNull { field -> fieldShown(field, obj, viewModel, people, format, named) }
                     if (shown.isNotEmpty()) {
                         Spacer(modifier = Modifier.height(4.dp))
                         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -356,7 +359,8 @@ fun BoardCard(
  * type: an option of [obj]'s class by its name and colour, a person by the
  * name [people] gives them (else their fingerprint, never the id), a date as
  * its calendar day, a number in the user's format, a checklist as its
- * progress. Null when there is nothing to show.
+ * progress, another object by the title [named] gives it (never its id).
+ * Null when there is nothing to show.
  */
 internal fun fieldShown(
     field: CrmField,
@@ -364,6 +368,7 @@ internal fun fieldShown(
     viewModel: CrmViewModel,
     people: List<Person>,
     format: Format,
+    named: (String) -> String? = { null },
 ): FieldDisplay? = fieldDisplay(
     type = field.fieldtype,
     value = obj.stringValue(field.id),
@@ -375,7 +380,18 @@ internal fun fieldShown(
             ?.let { option -> FieldChoice(option.name, option.colour) }
     },
     person = { id -> people.find { person -> person.id == id }?.name },
+    title = named,
 )
+
+/**
+ * What a card or a row calls the object [id] names among [objects]: its
+ * title, else [untitled]; null for an object the CRM does not hold.
+ */
+internal fun objectNamed(id: String, objects: List<CrmObject>, crmDetails: CrmDetails?, untitled: String): String? {
+    val other = objects.find { candidate -> candidate.id == id } ?: return null
+    val field = crmDetails?.classes?.find { cls -> cls.id == other.objectClass }?.title.orEmpty()
+    return (if (field.isNotBlank()) other.stringValue(field) else "").ifBlank { untitled }
+}
 
 /** "+N nested": the cards folded under one past the deepest level drawn. */
 @Composable

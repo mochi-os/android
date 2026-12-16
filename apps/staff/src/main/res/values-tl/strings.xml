@@ -416,7 +416,7 @@
     <string name="staff_reports_conversation_show">Ipakita ang pag-uusap</string>
     <string name="staff_status_paid">Bayad na</string>
     <string name="staff_status_shipped">Na-ship</string>
-    <string name="staff_status_delivered">Naihatid</string>
+    <string name="staff_moderation_reason_scored">Pagmamarka ng panganib ng AI</string>
     <string name="staff_status_completed">Natapos</string>
     <string name="staff_status_disputed">Na-dispute</string>
     <string name="staff_status_refunded">Na-refund</string>
@@ -505,4 +505,5 @@
     <string name="staff_listing_factor_no_factors">Mababang score na walang sumusuportang salik</string>
     <string name="staff_listing_factor_parse_error">Hindi mabasa ang sagot ng AI</string>
     <string name="staff_listing_pricing_subscription">Subscription</string>
+    <string name="staff_listing_heading">Listing</string>
 </resources>

@@ -437,4 +437,6 @@
     <string name="auth_unsent_signup">Er is geen code verzonden: deze server neemt geen nieuwe accounts aan.</string>
     <string name="auth_unsent_address">Er is geen code verzonden: het e-mailadres is niet geldig.</string>
     <string name="file_too_large">Bestand te groot</string>
+    <string name="common_arrow">" → "</string>
+    <string name="common_count_over">%1$s+</string>
 </resources>

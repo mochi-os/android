@@ -437,4 +437,6 @@
     <string name="auth_unsent_signup">Código noñemondói: ko servidor ndohupytýi cuenta pyahu.</string>
     <string name="auth_unsent_address">Código noñemondói: pe email kundaharape ndoikói porã.</string>
     <string name="file_too_large">Archivo tuichaiterei</string>
+    <string name="common_arrow">" → "</string>
+    <string name="common_count_over">%1$s+</string>
 </resources>

@@ -416,7 +416,7 @@
     <string name="staff_reports_conversation_show">Suhbatni koʻrsatish</string>
     <string name="staff_status_paid">Toʻlangan</string>
     <string name="staff_status_shipped">Joʻnatildi</string>
-    <string name="staff_status_delivered">Yetkazildi</string>
+    <string name="staff_moderation_reason_scored">AI xavfni baholash</string>
     <string name="staff_status_completed">Yakunlandi</string>
     <string name="staff_status_disputed">Bahslashilgan</string>
     <string name="staff_status_refunded">Qaytarildi</string>
@@ -505,4 +505,5 @@
     <string name="staff_listing_factor_ai_unavailable">AI baholash mavjud emas</string>
     <string name="staff_listing_factor_no_factors">Tasdiqlovchi omillarsiz past ball</string>
     <string name="staff_listing_factor_parse_error">AI javobini o\'qib bo\'lmadi</string>
+    <string name="staff_listing_heading">Eʼlon</string>
 </resources>

@@ -194,4 +194,6 @@
     <string name="chat_message_gap_named">%1$s ಅವರಿಂದ ಬಂದ ಕೆಲವು ಸಂದೇಶಗಳನ್ನು ಸ್ವೀಕರಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ</string>
     <string name="chat_message_unknown">ಅಪರಿಚಿತ ಅಥವಾ ಅಳಿಸಲಾದ ಸಾಧನದಿಂದ ಕಳುಹಿಸಲಾಗಿದೆ</string>
     <string name="chat_message_forwarded">ಈ ಸಂದೇಶದ ಅಧಿಕೃತತೆಯನ್ನು ದೃಢೀಕರಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ</string>
+    <string name="chat_alone_delete">ಚಾಟ್ ಅಳಿಸಿ</string>
+    <string name="chat_alone_message">ಉಳಿದವರೆಲ್ಲರೂ ಈ ಚಾಟ್ ತೊರೆದಿದ್ದಾರೆ</string>
 </resources>

@@ -24,8 +24,9 @@ import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 
 /**
- * Clearing a forum's notifications answers no data: the clear succeeds all
- * the same, and only a refusal is a failure.
+ * Clearing a forum's notifications answers `{"data": {"success": true}}`, as
+ * the forums app's action does: the clear succeeds, and only a refusal is a
+ * failure.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
@@ -52,16 +53,10 @@ class ForumAnswersTest {
     private fun clear(): Throwable? = runCatching { runBlocking { repository.clearNotifications("f1") } }.exceptionOrNull()
 
     @Test
-    fun `a clear answered with null data succeeds`() {
-        server.enqueue(MockResponse().setBody("""{"data": null}"""))
+    fun `a clear answered as the server answers it succeeds`() {
+        server.enqueue(MockResponse().setBody("""{"data": {"success": true}}"""))
         assertEquals(null, clear())
         assertEquals("/forums/f1/-/notifications/clear", server.takeRequest().path)
-    }
-
-    @Test
-    fun `a clear answered with an empty object succeeds`() {
-        server.enqueue(MockResponse().setBody("{}"))
-        assertEquals(null, clear())
     }
 
     @Test

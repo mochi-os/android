@@ -112,8 +112,6 @@ class UpdateChecker(
         const val KEY_GENERATED = "manifest_generated"
         private const val TRACK = "production"
         private const val BASE_URL = "https://packages.mochi-os.org/android"
-        private const val VERSIONS_URL = "$BASE_URL/versions.json"
-        private const val SIGNATURE_URL = "$BASE_URL/versions.json.sig"
         // The release-signing public key, ed25519, base64 of the 32 raw
         // bytes. Same key as update_manifest_public_key in
         // core/server/update.go - the server manifests use it too.

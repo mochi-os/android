@@ -71,7 +71,7 @@ class OwnedInterceptorTest {
         server = MockWebServer().apply { start() }
         session = SessionManager(context)
         runBlocking { session.setServerUrl(origin()) }
-        val client = AssetHttpModule.assetClient(server = ::origin, token = { app -> "token-$app" }, asset = { null }, jar = jar, account = { session.account.value })
+        val client = AssetHttpModule.assetClient(server = ::origin, asset = { app -> "asset-$app" }, jar = jar, account = { session.account.value })
         loader = ImageLoader.Builder(context)
             .components {
                 add(OwnedInterceptor(session))
@@ -94,11 +94,11 @@ class OwnedInterceptorTest {
     }
 
     @Test
-    fun `an own address goes with the session and its app's token`() {
+    fun `an own address goes with its app's asset token and nothing else`() {
         val recorded = load(OwnedAddress.of("/feeds/1abc/-/attachments/9")!!)
         assertEquals("/feeds/1abc/-/attachments/9", recorded.path)
-        assertEquals("Bearer token-feeds", recorded.getHeader("Authorization"))
-        assertEquals("session=s3cret", recorded.getHeader("Cookie"))
+        assertEquals("Bearer asset-feeds", recorded.getHeader("Authorization"))
+        assertNull(recorded.getHeader("Cookie"))
         assertNull("the mark never leaves the phone", recorded.getHeader(OWNED))
     }
 
@@ -112,18 +112,18 @@ class OwnedInterceptorTest {
                 add(OwnedInterceptor(session))
                 add(OwnedAddressMapper(session))
                 add(RelativeAssetUrlMapper(session))
-                add(OkHttpNetworkFetcherFactory(callFactory = { AssetHttpModule.assetClient(server = ::origin, token = { "token-$it" }, asset = { null }, jar = jar, account = { session.account.value }) }))
+                add(OkHttpNetworkFetcherFactory(callFactory = { AssetHttpModule.assetClient(server = ::origin, asset = { "asset-$it" }, jar = jar, account = { session.account.value }) }))
             }
             .memoryCachePolicy(CachePolicy.DISABLED)
             .diskCache { DiskCache.Builder().directory(directory.toOkioPath()).build() }
             .build()
         repeat(2) { server.enqueue(MockResponse().setHeader("Cache-Control", "max-age=3600").setBody("private")) }
         runBlocking { cached.execute(ImageRequest.Builder(context).data(OwnedAddress.of("/feeds/1abc/-/attachments/9")!!).build()) }
-        assertEquals("session=s3cret", server.takeRequest(5, TimeUnit.SECONDS)!!.getHeader("Cookie"))
+        assertEquals("Bearer asset-feeds", server.takeRequest(5, TimeUnit.SECONDS)!!.getHeader("Authorization"))
         runBlocking { cached.execute(ImageRequest.Builder(context).data(origin() + "/feeds/1abc/-/attachments/9").build()) }
         val again = server.takeRequest(5, TimeUnit.SECONDS)
         assertNotNull("THE POINT: the absolute URL is asked for itself, not served the session's copy", again)
-        assertNull(again!!.getHeader("Cookie"))
+        assertNull(again!!.getHeader("Authorization"))
         directory.deleteRecursively()
     }
 
@@ -164,7 +164,7 @@ class OwnedInterceptorTest {
                     }
                 )
                 add(OwnedAddressMapper(session))
-                add(OkHttpNetworkFetcherFactory(callFactory = { AssetHttpModule.assetClient(server = ::origin, token = { "token-$it" }, asset = { null }, jar = jar, account = { session.account.value }) }))
+                add(OkHttpNetworkFetcherFactory(callFactory = { AssetHttpModule.assetClient(server = ::origin, asset = { "asset-$it" }, jar = jar, account = { session.account.value }) }))
             }
             .memoryCachePolicy(CachePolicy.DISABLED)
             .diskCache { DiskCache.Builder().directory(directory.toOkioPath()).build() }

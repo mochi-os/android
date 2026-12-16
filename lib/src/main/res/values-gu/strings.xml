@@ -437,4 +437,6 @@
     <string name="auth_unsent_signup">કોઈ કોડ મોકલવામાં આવ્યો નથી: આ સર્વર નવા એકાઉન્ટ સ્વીકારતું નથી.</string>
     <string name="auth_unsent_address">કોઈ કોડ મોકલવામાં આવ્યો નથી: ઈમેલ સરનામું માન્ય નથી.</string>
     <string name="file_too_large">ફાઇલ ઘણી મોટી</string>
+    <string name="common_arrow">" → "</string>
+    <string name="common_count_over">%1$s+</string>
 </resources>

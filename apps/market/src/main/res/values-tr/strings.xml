@@ -184,10 +184,6 @@
     <string name="market_listings_relist_failed">Yeniden listelenemedi</string>
     <string name="market_listings_title">İlanlarım</string>
     <string name="market_messages_inbox_title">Mesajlar</string>
-    <string name="market_onboarding_activate">Etkinleştir</string>
-    <string name="market_onboarding_body">Alıp satmaya başlamak için hesabınızı etkinleştirin.</string>
-    <string name="market_onboarding_dismiss">Kapat</string>
-    <string name="market_onboarding_title">Market\'e hoş geldiniz</string>
     <string name="market_open_sidebar">Menüyü aç</string>
     <string name="market_profile_reviews_section">Yorumlar</string>
     <string name="market_profile_status_banned">Yasaklandı</string>

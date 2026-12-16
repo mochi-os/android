@@ -71,7 +71,7 @@ class ReauthenticateTest {
         server.start()
         base = server.url("/").toString().trimEnd('/')
         session = SessionManager(context)
-        runBlocking { session.clearAll() }
+        runBlocking { session.signOut(session.occupant().session) }
         val retrofit = Retrofit.Builder()
             .baseUrl(server.url("/"))
             .addConverterFactory(GsonConverterFactory.create())

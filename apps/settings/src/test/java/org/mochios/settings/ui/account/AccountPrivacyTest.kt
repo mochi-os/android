@@ -118,7 +118,7 @@ class AccountPrivacyTest {
             .build()
         val api = retrofit.create(AccountApi::class.java)
         val session = SessionManager(context)
-        runBlocking { session.clearAll() }
+        runBlocking { session.signOut(session.occupant().session) }
         return AccountViewModel(api, SettingsStepUpClient(api, PasskeyManager(context, SessionManager(context))), Downloads(context, FileStore(context)))
     }
 

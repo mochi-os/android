@@ -213,7 +213,8 @@ class AuthViewModel @Inject constructor(
     fun abandonIdentity() {
         val session = identifying
         viewModelScope.launch {
-            if (session != null) sessionManager.clearIfHeld(session)
+            // A sign-out the user made: the network sign-in it began goes with it.
+            if (session != null) sessionManager.signOut(session)
             resetForLogin()
         }
     }

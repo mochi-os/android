@@ -46,7 +46,7 @@ class StraysTest {
         FakeKeystore.install()
         shadowOf(AccountManager.get(context)).addAuthenticator(MochiAccount.TYPE)
         // The session store outlives a test; each starts with no account bound.
-        runBlocking { SessionManager(context).clearAll() }
+        runBlocking { SessionManager(context).let { it.signOut(it.occupant().session) } }
     }
 
     /** [identity]'s row on the phone, signed in with [session]. */

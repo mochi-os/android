@@ -215,10 +215,6 @@
     <string name="market_messages_inbox_title">Habarlar</string>
     <string name="market_messages_send">Iber</string>
     <string name="market_messages_thread_title">Söhbet</string>
-    <string name="market_onboarding_activate">Işjeňleşdir</string>
-    <string name="market_onboarding_body">Satyn almaga we satmaga başlamak üçin hasabyňyzy işjeňleşdiriň.</string>
-    <string name="market_onboarding_dismiss">Goýbermek</string>
-    <string name="market_onboarding_title">Market-e hoş geldiňiz</string>
     <string name="market_open_sidebar">Menýuny aç</string>
     <string name="market_price_from">%1$s-dan</string>
     <string name="market_price_per_month">%1$s / aý</string>

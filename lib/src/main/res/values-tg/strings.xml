@@ -437,4 +437,6 @@
     <string name="auth_unsent_signup">Ягон код фиристода нашуд: ин сервер ҳисобҳои навро қабул намекунад.</string>
     <string name="auth_unsent_address">Ягон код фиристода нашуд: суроғаи почтаи электронӣ нодуруст аст.</string>
     <string name="file_too_large">Файл хеле калон</string>
+    <string name="common_arrow">" → "</string>
+    <string name="common_count_over">%1$s+</string>
 </resources>

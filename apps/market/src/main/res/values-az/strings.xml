@@ -282,10 +282,6 @@
     <string name="market_messages_inbox_title">Mesajlar</string>
     <string name="market_messages_send">Göndər</string>
     <string name="market_messages_thread_title">Söhbət</string>
-    <string name="market_onboarding_activate">Aktivləşdir</string>
-    <string name="market_onboarding_body">Almağa və satmağa başlamaq üçün hesabınızı aktivləşdirin.</string>
-    <string name="market_onboarding_dismiss">Rədd et</string>
-    <string name="market_onboarding_title">Market-ə xoş gəlmisiniz</string>
     <string name="market_open_sidebar">Menyunu aç</string>
     <string name="market_price_from">%1$s-dən</string>
     <string name="market_price_high_bid">Ən yüksək təklif: %1$s</string>

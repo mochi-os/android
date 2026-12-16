@@ -437,4 +437,6 @@
     <string name="auth_unsent_signup">குறியீடு எதுவும் அனுப்பப்படவில்லை: இந்தச் சேவையகம் புதிய கணக்குகளை ஏற்கவில்லை.</string>
     <string name="auth_unsent_address">குறியீடு எதுவும் அனுப்பப்படவில்லை: மின்னஞ்சல் முகவரி செல்லாது.</string>
     <string name="file_too_large">கோப்பு மிகப் பெரியது</string>
+    <string name="common_arrow">" → "</string>
+    <string name="common_count_over">%1$s+</string>
 </resources>

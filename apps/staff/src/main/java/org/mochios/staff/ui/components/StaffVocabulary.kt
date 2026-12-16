@@ -10,56 +10,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import org.mochios.staff.R
 
-/**
- * The values the Comptroller stores, column by column. The console's filters
- * offer these and nothing else, and every one of them has a label, so a filter
- * cannot name a value no row holds and a row cannot show its wire value.
- */
-object Stored {
-    object Order {
-        val status = listOf("paid", "shipped", "delivered", "completed", "disputed", "refunded", "cancelled")
-    }
+// The console's vocabulary: the values the Comptroller stores in a column,
+// each with its label, in the Comptroller's order. A filter offers these and
+// nothing else, so it cannot name a value no row holds.
 
-    object Listing {
-        val status = listOf("draft", "active", "sold", "expired", "removed")
-
-        /** A draft's moderation is "", which is no value and has no label. */
-        val moderation = listOf("approved", "review", "hold", "manual", "rejected")
-    }
-
-    object Moderation {
-        val action = listOf(
-            "approved", "review", "hold", "manual", "rejected", "removed", "appealed", "warning", "upheld", "denied",
-        )
-    }
-
-    object Report {
-        val status = listOf("pending", "actioned", "dismissed")
-        val type = listOf("listing", "user")
-    }
-
-    object Dispute {
-        val status = listOf("open", "responded", "resolved_buyer", "resolved_seller")
-    }
-
-    object Review {
-        val status = listOf("published", "removed")
-    }
-
-    object Account {
-        val status = listOf("active", "suspended", "banned")
-    }
-
-    object Category {
-        val state = listOf("active", "inactive")
-    }
-
-    object Staff {
-        val role = listOf("admin", "moderator", "support")
-    }
-}
-
-/** The listings filter's statuses, in [Stored.Listing.status]'s order. */
+/** The listings filter's statuses: the Comptroller's `VALID_LISTING_STATUS`. */
 internal val listingStatusLabels: Map<String, Int> = linkedMapOf(
     "draft" to R.string.staff_listings_status_draft,
     "active" to R.string.staff_listings_status_active,
@@ -68,7 +23,11 @@ internal val listingStatusLabels: Map<String, Int> = linkedMapOf(
     "removed" to R.string.staff_listings_status_removed,
 )
 
-/** The listings filter's moderation states, in [Stored.Listing.moderation]'s order. */
+/**
+ * The listings filter's moderation states: the Comptroller's
+ * `VALID_MODERATION`. A draft's moderation is "", which is no value and has
+ * no label.
+ */
 internal val listingModerationLabels: Map<String, Int> = linkedMapOf(
     "approved" to R.string.staff_status_approved,
     "review" to R.string.staff_listings_moderation_review,
@@ -77,25 +36,32 @@ internal val listingModerationLabels: Map<String, Int> = linkedMapOf(
     "rejected" to R.string.staff_listings_moderation_rejected,
 )
 
-/** The reports filter's statuses, in [Stored.Report.status]'s order. */
+/** The reports filter's statuses: the Comptroller's `VALID_REPORT_STATUS`. */
 internal val reportStatusLabels: Map<String, Int> = linkedMapOf(
     "pending" to R.string.staff_reports_status_pending,
     "actioned" to R.string.staff_reports_status_actioned,
     "dismissed" to R.string.staff_reports_status_dismissed,
 )
 
-/** A report's types, in [Stored.Report.type]'s order: the filter's options and the card's label. */
+/** A report's types, the Comptroller's `VALID_REPORT_TYPES`: the filter's options and the card's label. */
 internal val reportTypeLabels: Map<String, Int> = linkedMapOf(
     "listing" to R.string.staff_reports_type_listing,
     "user" to R.string.staff_reports_type_user,
 )
 
-/** The disputes filter's statuses, in [Stored.Dispute.status]'s order. */
+/** The disputes filter's statuses: the Comptroller's `VALID_DISPUTE_STATUS`. */
 internal val disputeStatusLabels: Map<String, Int> = linkedMapOf(
     "open" to R.string.staff_disputes_status_open,
     "responded" to R.string.staff_disputes_status_responded,
     "resolved_buyer" to R.string.staff_disputes_status_resolved_buyer,
     "resolved_seller" to R.string.staff_disputes_status_resolved_seller,
+)
+
+/** The accounts filter's statuses: the Comptroller's `VALID_ACCOUNT_STATUS`. */
+internal val accountStatusLabels: Map<String, Int> = linkedMapOf(
+    "active" to R.string.staff_accounts_status_active,
+    "suspended" to R.string.staff_accounts_status_suspended,
+    "banned" to R.string.staff_accounts_status_banned,
 )
 
 /** [labels] as a filter's options: each value with its label, in the table's order. */
@@ -123,6 +89,21 @@ internal fun reportReasonRes(reason: String): Int? = when (reason) {
 @Composable
 internal fun reportReasonLabel(reason: String): String =
     reportReasonRes(reason)?.let { label -> stringResource(label) } ?: reason
+
+/**
+ * A moderation row's reason: the system's risk scoring, which the Comptroller
+ * records as "scored" and recorded before that as its English sentence, or a
+ * report's reason; anything else is staff's own words.
+ */
+@StringRes
+internal fun moderationReasonRes(reason: String): Int? = when (reason) {
+    "scored", "AI risk scoring" -> R.string.staff_moderation_reason_scored
+    else -> reportReasonRes(reason)
+}
+
+@Composable
+internal fun moderationReasonLabel(reason: String): String =
+    moderationReasonRes(reason)?.let { label -> stringResource(label) } ?: reason
 
 /** What staff did about a report, by the actions the report dialog offers. */
 @StringRes

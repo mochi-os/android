@@ -74,7 +74,7 @@ class AssetMintTest {
         server = MockWebServer().apply { start() }
         session = SessionManager(context)
         runBlocking {
-            session.clearAll()
+            session.signOut(session.occupant().session)
             session.setServerUrl(server.url("/").toString())
             session.saveSession("s1", origin = origin())
         }
@@ -410,7 +410,7 @@ class AssetMintTest {
 
     @Test
     fun `no asset token without a session`() {
-        runBlocking { session.clearAll() }
+        runBlocking { session.signOut(session.occupant().session) }
         assertNull(runBlocking { auth.asset("feeds") })
         assertEquals(0, server.requestCount)
     }

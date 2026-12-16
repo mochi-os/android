@@ -194,4 +194,6 @@
     <string name="chat_message_gap_named">%1$s यांचे काही मेसेज मिळू शकले नाहीत</string>
     <string name="chat_message_unknown">अज्ञात किंवा हटवलेल्या डिव्हाइसवरून पाठवले</string>
     <string name="chat_message_forwarded">या संदेशाची सत्यता निश्चित करता येत नाही</string>
+    <string name="chat_alone_delete">चॅट हटवा</string>
+    <string name="chat_alone_message">बाकी सर्वांनी ही चॅट सोडली आहे</string>
 </resources>

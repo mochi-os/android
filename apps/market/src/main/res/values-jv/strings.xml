@@ -218,10 +218,6 @@
     <string name="market_messages_inbox_title">Pesen</string>
     <string name="market_messages_send">Kirim</string>
     <string name="market_messages_thread_title">Obrolan</string>
-    <string name="market_onboarding_activate">Aktifaké</string>
-    <string name="market_onboarding_body">Aktifake akun sampeyan kanggo miwiti tuku lan adol.</string>
-    <string name="market_onboarding_dismiss">Singkiraké</string>
-    <string name="market_onboarding_title">Sugeng rawuh ing Market</string>
     <string name="market_open_sidebar">Bukak menu</string>
     <string name="market_price_from">Saka %1$s</string>
     <string name="market_price_per_month">%1$s / sasi</string>

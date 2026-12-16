@@ -19,6 +19,7 @@ import okhttp3.mockwebserver.MockWebServer
 import okhttp3.mockwebserver.RecordedRequest
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -70,6 +71,12 @@ class ChatLoadTest {
     /** The status the messages answer with; null answers them. */
     @Volatile private var failure: Int? = null
 
+    /** How many times the chat was left. */
+    private val leaves = java.util.concurrent.atomic.AtomicInteger()
+
+    /** Holds the leave's answer until released. */
+    private val leaving = CountDownLatch(1)
+
     @Before
     fun begin() {
         server = MockWebServer()
@@ -94,6 +101,11 @@ class ChatLoadTest {
                         else ok("""{"messages": [{"id": "m1", "chat": "c1", "body": "Hello"}], "more": false}""")
                     }
                     "/chat/c1/-/delete" -> ok("""{"success": true}""")
+                    "/chat/c1/-/leave" -> {
+                        leaves.incrementAndGet()
+                        leaving.await(5, TimeUnit.SECONDS)
+                        ok("""{"success": true}""")
+                    }
                     "/_/websocket" -> MockResponse().withWebSocketUpgrade(object : WebSocketListener() {
                         override fun onOpen(webSocket: WebSocket, response: Response) = Unit
 
@@ -128,6 +140,7 @@ class ChatLoadTest {
     @After
     fun end() {
         asked.countDown()
+        leaving.countDown()
         socket.disconnectAll()
         server.shutdown()
     }
@@ -187,10 +200,27 @@ class ChatLoadTest {
     }
 
     @Test
+    fun `a second tap of Delete chat while the leave is under way sends nothing more`() {
+        val model = open()
+        until { !model.uiState.value.isLoading }
+        model.leaveChat(deleteLocally = true)
+        until { leaves.get() == 1 }
+        assertTrue("the leave is said to be under way", model.uiState.value.leaving)
+        model.leaveChat(deleteLocally = true)
+        shadowOf(Looper.getMainLooper()).idleFor(200, TimeUnit.MILLISECONDS)
+        Thread.sleep(200)
+        leaving.countDown()
+        until { model.uiState.value.chatDeleted }
+        assertEquals("THE POINT: one leave", 1, leaves.get())
+        assertFalse(model.uiState.value.leaving)
+    }
+
+    @Test
     fun `a chat gone or closed to the user is forgotten as the one to reopen`() {
         for (status in listOf(404, 403)) {
             refusal = status
             LastViewedStore.set(context, CHAT_FEATURE, "c1")
+            assertEquals("CONTROL: the chat seeded is held", "c1", LastViewedStore.get(context, CHAT_FEATURE))
             val model = open()
             until { !model.uiState.value.isLoading && model.uiState.value.error != null }
             assertNull("forgotten after a $status", LastViewedStore.get(context, CHAT_FEATURE))

@@ -215,10 +215,6 @@
     <string name="market_messages_inbox_title">ಸಂದೇಶಗಳು</string>
     <string name="market_messages_send">ಕಳುಹಿಸಿ</string>
     <string name="market_messages_thread_title">ಸಂಭಾಷಣೆ</string>
-    <string name="market_onboarding_activate">ಸಕ್ರಿಯಗೊಳಿಸಿ</string>
-    <string name="market_onboarding_body">ಖರೀದಿ ಮತ್ತು ಮಾರಾಟ ಪ್ರಾರಂಭಿಸಲು ನಿಮ್ಮ ಖಾತೆಯನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿ.</string>
-    <string name="market_onboarding_dismiss">ತಿರಸ್ಕರಿಸಿ</string>
-    <string name="market_onboarding_title">Market ಗೆ ಸುಸ್ವಾಗತ</string>
     <string name="market_open_sidebar">ಮೆನು ತೆರೆಯಿರಿ</string>
     <string name="market_price_from">%1$s ರಿಂದ</string>
     <string name="market_price_per_month">%1$s / ತಿಂಗಳು</string>

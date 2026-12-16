@@ -19,6 +19,14 @@ fun chatLinked(network: String): Boolean = network == "xmpp" || network == "matr
 /** Whether a conversation is one the user is in and may write to. */
 fun ChatDetail.active(): Boolean = status == ChatStatus.ACTIVE
 
+/**
+ * Whether everyone else has left this Mochi conversation: it is active, and
+ * the user, [identity], is alone in its roster. A message would reach nobody,
+ * and the server refuses one, so the conversation offers its deletion instead.
+ */
+fun ChatDetail.alone(identity: String): Boolean =
+    active() && account.isEmpty() && members.isNotEmpty() && members.all { member -> member.id == identity }
+
 /** Whether the members' ticks show: on Mochi, and on a linked XMPP or Matrix conversation. */
 fun ChatDetail.receipts(): Boolean = account.isEmpty() || chatLinked(network)
 

@@ -361,9 +361,12 @@ class ProjectsRepository @Inject constructor(
     /**
      * Moves an object and answers every key the move wrote. [after] and
      * [before] are the objects it was dropped between, both sent: the server
-     * places it beside the first that is still where the move puts it: in
-     * column [field], lane [rowField] and the children of [scope] or
-     * [parent], so a move names what it goes among even when none changes.
+     * places it beside the first of them still among what the move names.
+     * [field] and [value] are named only when the move changes the column the
+     * card is drawn in, and [rowField] and [rowValue] only when it changes the
+     * lane (see ProjectViewModel.sent). [scope], the parent whose children a
+     * move that keeps its parent goes among, is named whenever the level drawn
+     * is one parent's children; a new [parent] the move gives it is its own.
      */
     suspend fun moveObject(
         projectId: String,
@@ -632,9 +635,6 @@ class ProjectsRepository @Inject constructor(
     }
 
     // ---- Fields ----
-
-    suspend fun getFields(projectId: String, classId: String): List<ProjectField> =
-        api.getFields(projectId, classId).unwrap().fields
 
     suspend fun createField(
         projectId: String,

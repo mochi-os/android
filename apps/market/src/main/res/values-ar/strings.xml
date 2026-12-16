@@ -184,10 +184,6 @@
     <string name="market_listings_relist_failed">فشل إعادة الإدراج</string>
     <string name="market_listings_title">إعلاناتي</string>
     <string name="market_messages_inbox_title">الرسائل</string>
-    <string name="market_onboarding_activate">تفعيل</string>
-    <string name="market_onboarding_body">فعل حسابك لبدء البيع والشراء.</string>
-    <string name="market_onboarding_dismiss">تجاهل</string>
-    <string name="market_onboarding_title">مرحبًا بك في السوق</string>
     <string name="market_open_sidebar">فتح القائمة</string>
     <string name="market_profile_reviews_section">المراجعات</string>
     <string name="market_profile_status_banned">محظور</string>

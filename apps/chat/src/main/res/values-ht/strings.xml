@@ -190,4 +190,6 @@
     <string name="chat_message_gap_named">Gen kèk mesaj %1$s ki pa t ka resevwa</string>
     <string name="chat_message_unknown">Voye soti nan yon aparèy enkoni oswa ki efase</string>
     <string name="chat_message_forwarded">Otantisite mesaj sa a pa ka konfime</string>
+    <string name="chat_alone_delete">Efase chat</string>
+    <string name="chat_alone_message">Tout lòt moun yo kite chat sa a</string>
 </resources>

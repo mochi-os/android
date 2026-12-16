@@ -60,7 +60,7 @@ class OAuthRefusalTest {
         ShadowCleartextPolicy.hosts = setOf(server.hostName)
         shadowOf(AccountManager.get(context)).addAuthenticator(MochiAccount.TYPE)
         session = SessionManager(context)
-        runBlocking { session.clearAll() }
+        runBlocking { session.signOut(session.occupant().session) }
         val retrofit = Retrofit.Builder()
             .baseUrl(server.url("/"))
             .addConverterFactory(GsonConverterFactory.create())

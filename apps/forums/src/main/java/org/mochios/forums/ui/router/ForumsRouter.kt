@@ -20,13 +20,15 @@ import org.mochios.forums.model.Forum
 /**
  * Start destination: routes to the forum the user last picked in the drawer,
  * or All forums; an empty string means none was ever picked, and
- * [ForumScreen] opens the drawer.
+ * [ForumScreen] opens the drawer. [onResolve] answers whether it opened it: a
+ * link opened over the router as the app started is what opens instead, and
+ * the forum kept was then not reopened.
  */
 @Composable
-fun ForumsRouter(onResolve: (forumId: String) -> Unit) {
+fun ForumsRouter(onResolve: (forumId: String) -> Boolean) {
     val context = LocalContext.current
     LaunchedEffect(Unit) {
-        onResolve(LastViewedStore.restore(context, FORUMS_FEATURE, none = ""))
+        LastViewedStore.reopen(context, FORUMS_FEATURE, none = "", open = onResolve)
     }
     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         CircularProgressIndicator()

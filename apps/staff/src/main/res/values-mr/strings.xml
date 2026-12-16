@@ -414,7 +414,7 @@
     <string name="staff_reports_conversation_show">संभाषण दाखवा</string>
     <string name="staff_status_paid">देयक</string>
     <string name="staff_status_shipped">शिप केले</string>
-    <string name="staff_status_delivered">वितरित</string>
+    <string name="staff_moderation_reason_scored">AI जोखीम स्कोअरिंग</string>
     <string name="staff_status_completed">पूर्ण केले</string>
     <string name="staff_status_disputed">विवादित</string>
     <string name="staff_status_refunded">रिफंड दिला</string>
@@ -503,4 +503,5 @@
     <string name="staff_listing_factor_ai_unavailable">AI स्कोअरिंग अनुपलब्ध</string>
     <string name="staff_listing_factor_no_factors">पूरक घटकांशिवाय कमी स्कोअर</string>
     <string name="staff_listing_factor_parse_error">AI उत्तर वाचता येत नाही</string>
+    <string name="staff_listing_heading">लिस्टिंग</string>
 </resources>

@@ -414,7 +414,7 @@
     <string name="staff_reports_conversation_show">会話を表示</string>
     <string name="staff_status_paid">支払済み</string>
     <string name="staff_status_shipped">発送済み</string>
-    <string name="staff_status_delivered">配達済み</string>
+    <string name="staff_moderation_reason_scored">AIによるリスク評価</string>
     <string name="staff_status_completed">完了</string>
     <string name="staff_status_disputed">係争中</string>
     <string name="staff_status_refunded">返金済み</string>
@@ -501,4 +501,5 @@
     <string name="staff_listing_factor_ai_unavailable">AIによる評価を利用できません</string>
     <string name="staff_listing_factor_no_factors">裏付けとなる要因のない低スコア</string>
     <string name="staff_listing_factor_parse_error">AIの応答を読み取れません</string>
+    <string name="staff_listing_heading">リスティング</string>
 </resources>

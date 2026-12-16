@@ -215,10 +215,6 @@
     <string name="market_messages_inbox_title">Билдирүүлөр</string>
     <string name="market_messages_send">Жөнөтүү</string>
     <string name="market_messages_thread_title">Сүйлөшүү</string>
-    <string name="market_onboarding_activate">Активдештирүү</string>
-    <string name="market_onboarding_body">Сатып алууну жана сатууну баштоо үчүн эсебиңизди активдештириңиз.</string>
-    <string name="market_onboarding_dismiss">Четке кагуу</string>
-    <string name="market_onboarding_title">Market\'ке кош келиңиз</string>
     <string name="market_open_sidebar">Менюну ачуу</string>
     <string name="market_price_from">%1$s баштап</string>
     <string name="market_price_per_month">%1$s / ай</string>

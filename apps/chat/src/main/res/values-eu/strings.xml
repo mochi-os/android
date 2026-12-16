@@ -194,4 +194,6 @@
     <string name="chat_message_gap_named">Ezin izan dira %1$s(r)en mezu batzuk jaso</string>
     <string name="chat_message_unknown">Gailu ezezagun edo ezabatu batetik bidalia</string>
     <string name="chat_message_forwarded">Ezin da mezu honen benetakotasuna berretsi</string>
+    <string name="chat_alone_delete">Ezabatu txata</string>
+    <string name="chat_alone_message">Beste guztiek txat hau utzi dute</string>
 </resources>

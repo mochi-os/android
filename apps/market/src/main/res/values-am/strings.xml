@@ -282,10 +282,6 @@
     <string name="market_messages_inbox_title">መልዕክቶች</string>
     <string name="market_messages_send">ላክ</string>
     <string name="market_messages_thread_title">ውይይት</string>
-    <string name="market_onboarding_activate">አንቃ</string>
-    <string name="market_onboarding_body">ለመግዛት እና ለመሸጥ መለያዎን ያንቁ።</string>
-    <string name="market_onboarding_dismiss">ዝጋ</string>
-    <string name="market_onboarding_title">እንኳን ወደ ገበያ በደህና መጡ</string>
     <string name="market_open_sidebar">ምናሌ ክፈት</string>
     <string name="market_price_from">ከ%1$s</string>
     <string name="market_price_high_bid">ከፍተኛ ጨረታ፦ %1$s</string>

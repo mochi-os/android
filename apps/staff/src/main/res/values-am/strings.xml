@@ -414,7 +414,7 @@
     <string name="staff_reports_conversation_show">ውይይቱን አሳይ</string>
     <string name="staff_status_paid">ተከፍሏል</string>
     <string name="staff_status_shipped">ተልኳል</string>
-    <string name="staff_status_delivered">ተደርሷል</string>
+    <string name="staff_moderation_reason_scored">የAI የአደጋ ውጤት አሰጣጥ</string>
     <string name="staff_status_completed">ተጠናቅቋል</string>
     <string name="staff_status_disputed">ተከራክሯል</string>
     <string name="staff_status_refunded">ተመላሽ ተደርጓል</string>
@@ -503,4 +503,5 @@
     <string name="staff_listing_factor_ai_unavailable">የAI ውጤት አሰጣጥ አይገኝም</string>
     <string name="staff_listing_factor_no_factors">ደጋፊ ምክንያቶች የሌሉት ዝቅተኛ ውጤት</string>
     <string name="staff_listing_factor_parse_error">የAI ምላሽ ሊነበብ አልቻለም</string>
+    <string name="staff_listing_heading">ዝርዝር</string>
 </resources>

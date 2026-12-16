@@ -414,7 +414,7 @@
     <string name="staff_reports_conversation_show">Tampilkan percakapan</string>
     <string name="staff_status_paid">Dibayar</string>
     <string name="staff_status_shipped">Dikirim</string>
-    <string name="staff_status_delivered">Terkirim</string>
+    <string name="staff_moderation_reason_scored">Penilaian risiko AI</string>
     <string name="staff_status_completed">Selesai</string>
     <string name="staff_status_disputed">Disengketakan</string>
     <string name="staff_status_refunded">Dikembalikan</string>
@@ -501,4 +501,5 @@
     <string name="staff_listing_factor_ai_unavailable">Penilaian AI tidak tersedia</string>
     <string name="staff_listing_factor_no_factors">Skor rendah tanpa faktor pendukung</string>
     <string name="staff_listing_factor_parse_error">Respons AI tidak terbaca</string>
+    <string name="staff_listing_heading">Daftar</string>
 </resources>

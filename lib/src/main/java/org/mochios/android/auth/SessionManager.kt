@@ -7,6 +7,7 @@ package org.mochios.android.auth
 
 import android.content.Context
 import coil3.SingletonImageLoader
+import androidx.annotation.VisibleForTesting
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
@@ -196,7 +197,7 @@ class SessionManager internal constructor(
     /**
      * Held through the whole of each change to the session, the server and
      * the account named ([saveSession], [bindSession], [setServerUrl],
-     * [clearAll], [signOut], [clearIfBound], [dropSession], [dropAccount]),
+     * [signOut], [clearIfHeld], [clearIfBound], [dropSession], [dropAccount]),
      * so none interleaves another.
      * Not reentrant: none of them calls another.
      */
@@ -213,8 +214,8 @@ class SessionManager internal constructor(
 
     /**
      * Moves on each time the session held is replaced or dropped
-     * ([saveSession], [setServerUrl] to another server, [clearAll],
-     * [clearIfHeld], [dropSession]), once the edit of the store that does it
+     * ([saveSession], [setServerUrl] to another server, [signOut],
+     * [clearIfHeld], [clearIfBound], [dropSession]), once the edit of the store that does it
      * has landed, under [changing]. Held in memory only. What was asked for
      * under one session is kept only while it has not moved and the session
      * is still the one it was asked under ([moment], [current], [keepToken],
@@ -307,7 +308,7 @@ class SessionManager internal constructor(
      * in the same transaction. "Different" is an origin comparison, so a
      * trailing slash or explicit :443 is not a sign-out.
      *
-     * Not cancellable once the address is accepted, as [clearAll] is not: the
+     * Not cancellable once the address is accepted, as [signOut] is not: the
      * store can take the edit and still hand a caller cancelled as it waited
      * the cancellation, and the [generation] would then not move, nor the new
      * server be held, with the session already gone from the store.
@@ -376,7 +377,7 @@ class SessionManager internal constructor(
      * phone. So does a sign-in ceremony still waiting on the browser: its
      * return, however late, would sign in over the session kept here.
      *
-     * Not cancellable, from waiting for [changing] on, as [clearAll] is not:
+     * Not cancellable, from waiting for [changing] on, as [signOut] is not:
      * the store can take the edit and still hand a caller cancelled as it
      * waited the cancellation, and the [generation] would then not move, nor
      * the account be named, with the session already replaced in the store.
@@ -560,16 +561,20 @@ class SessionManager internal constructor(
     }
 
     /**
-     * Cache [jwt] as [app]'s token, asked for as [form] says ([Token.form]);
-     * null records none, as a token cached before forms were recorded has.
+     * A token for [app] as a release before forms were recorded cached it,
+     * with no form, for lib's tests of that kind of token alone: every token
+     * the client keeps goes through [keepToken], which checks the session it
+     * was minted under.
      */
-    suspend fun saveToken(app: String, jwt: String, form: String? = Token.form(app)) {
-        dataStore.edit { prefs -> store(prefs, app, jwt, form) }
+    @VisibleForTesting
+    internal suspend fun keepFormless(app: String, jwt: String) {
+        dataStore.edit { prefs -> store(prefs, app, jwt, null) }
     }
 
     /**
-     * Cache [jwt], minted for [app] under [moment], as [saveToken] does, if
-     * [moment] still stands: false, and nothing kept, when the session has
+     * Cache [jwt], minted for [app] under [moment], as [app]'s token, asked
+     * for as [Token.form] says, if [moment] still stands: false, and nothing
+     * kept, when the session has
      * been replaced since, as the token may then be either account's, even
      * where the session now held reads the same as the one it was asked
      * under. Asked in the same edit that stores it, and the session is
@@ -598,56 +603,54 @@ class SessionManager internal constructor(
     }
 
     /**
-     * Sign out: the session, every app token, the binding, any ceremony in
-     * flight and the server or handle a network sign-in began with
-     * ([NetworkStore]) go, with the account the session signs in, when that
-     * is known ([owner]), and its synced contacts and calendars; the server
-     * address and its theme stay ([KEPT]). The account bound is not taken for the
-     * session's: a session whose identity read failed is still held beside
-     * the binding of the account before it, which is not the one signing out.
-     * [removed] hears each account taken off the phone.
+     * A sign-out the user asked for, if [session] is still the session held,
+     * compared under the same lock as the sign-out itself: the session, every
+     * app token, the binding, any ceremony in flight and the server or handle
+     * a network sign-in began with ([NetworkStore]) go, with the account the
+     * session signs in, when that is known ([owner]), and its synced contacts
+     * and calendars; the server address and its theme stay ([KEPT]). The
+     * account bound is not taken for the session's: a session whose identity
+     * read failed is still held beside the binding of the account before it,
+     * which is not the one signing out. [removed] hears each account taken
+     * off the phone. Answers those accounts: the session's own, when known,
+     * and any whose sign-out waited on it ([dropAccount]). Null, and nothing
+     * cleared, when another session has been put in its place since it was
+     * judged: that one is another account's, and the sign-out would take that
+     * account's row and its synced contacts and calendars with it.
      *
      * Not cancellable, from waiting for [changing] on: a caller cancelled
      * part way, as a screen left is, would otherwise leave the store emptied
      * and the account's row and sealed session behind, which the next start
      * signs in with again.
      */
-    suspend fun clearAll() {
-        withContext(NonCancellable) {
-            announce(changing.withLock { clear() })
-        }
-    }
+    suspend fun signOut(session: String?): Set<String>? = end(session, forget = true)
 
     /**
-     * [clearAll], if [session] is still the session held, compared under the
-     * same lock as the sign-out itself: false, and nothing cleared, when
-     * another has been put in its place since it was judged dead. That one
-     * is another account's, and the sign-out would take that account's row
-     * and its synced contacts and calendars with it.
+     * A session the server ended (it answered 401), cleared as [signOut]
+     * clears one, if it is still the session held. The server or handle a
+     * network sign-in began with ([NetworkStore]) stays: the user did not
+     * sign out, and the next sign-in on their phone is offered it again, as
+     * the web keeps it through a logout the session forced. False, and
+     * nothing cleared, when another session has been put in its place.
      */
-    suspend fun clearIfHeld(session: String?): Boolean = signOut(session) != null
+    suspend fun clearIfHeld(session: String?): Boolean = end(session, forget = false) != null
 
-    /**
-     * [clearIfHeld], answering the accounts taken off the phone with the
-     * session: its own, when known, and any whose sign-out waited on it
-     * ([dropAccount]). Null, and nothing cleared, when another session has
-     * been put in its place.
-     */
-    suspend fun signOut(session: String?): Set<String>? = withContext(NonCancellable) {
+    /** [signOut] and [clearIfHeld]: [forget] says whether [NetworkStore] goes with the session. */
+    private suspend fun end(session: String?, forget: Boolean): Set<String>? = withContext(NonCancellable) {
         changing.withLock {
             if (stored() != session) return@withLock null
-            clear()
+            clear(forget)
         }?.also(::announce)
     }
 
     /**
-     * [clearAll], for [identity]'s account signed out elsewhere, if the app is
-     * still bound to it and the session held is not known to sign in another,
-     * compared under the same lock as the sign-out itself. False, and nothing
-     * cleared, when another account has been taken up since: its session
-     * names it as it is kept, before the binding moves. [removed] hears
-     * [identity] too, whose row has gone whether or not the session held is
-     * known to be its.
+     * [signOut], for [identity]'s account removed elsewhere (the phone's
+     * settings), if the app is still bound to it and the session held is not
+     * known to sign in another, compared under the same lock as the sign-out
+     * itself. False, and nothing cleared, when another account has been taken
+     * up since: its session names it as it is kept, before the binding moves.
+     * [removed] hears [identity] too, whose row has gone whether or not the
+     * session held is known to be its.
      */
     suspend fun clearIfBound(identity: String): Boolean = withContext(NonCancellable) {
         val gone = changing.withLock {
@@ -655,7 +658,7 @@ class SessionManager internal constructor(
             if (prefs[KEY_BOUND_IDENTITY] != identity) return@withLock null
             val owner = prefs[KEY_SESSION_IDENTITY]
             if (prefs[KEY_SESSION_COOKIE] != null && owner != null && owner != identity) return@withLock null
-            clear() + identity
+            clear(forget = true) + identity
         }
         gone?.let(::announce)
         gone != null
@@ -734,7 +737,7 @@ class SessionManager internal constructor(
      * the other cookies its answers set and the account it names, and nothing
      * else of its own: the binding, the phone's accounts, their sealed
      * sessions and their synced contacts and calendars stay. For a sign-in
-     * refused before it was bound, which [clearAll] would take the account
+     * refused before it was bound, which [signOut] would take the account
      * bound before it with. The accounts signed out while it was held, not
      * yet known to be theirs ([dropAccount]), go as they do with a sign-out
      * ([clear]): it can no longer turn out to be theirs, and left, they would
@@ -772,12 +775,13 @@ class SessionManager internal constructor(
     private suspend fun stored(): String? = dataStore.data.first()[KEY_SESSION_COOKIE]?.let { sealed.open(it) }
 
     /**
-     * [clearAll]'s body, run under [changing]: the accounts taken off the
-     * phone, the session's own when known ([owner]) and those signed out
-     * while it was not ([dropAccount]). The caller tells [removed] of them,
-     * once [changing] is let go.
+     * A sign-out's body ([signOut]), run under [changing]: the accounts taken
+     * off the phone, the session's own when known ([owner]) and those signed
+     * out while it was not ([dropAccount]). The caller tells [removed] of
+     * them, once [changing] is let go. [forget] takes the remembered network
+     * sign-in with it ([NetworkStore]), on a sign-out the user made.
      */
-    private suspend fun clear(): Set<String> {
+    private suspend fun clear(forget: Boolean): Set<String> {
         // Read before the edit: the session and its identity change only
         // under [changing], which is held.
         val before = dataStore.data.first()
@@ -794,9 +798,11 @@ class SessionManager internal constructor(
         sign(null)
         forgetAccount()
         // The Mastodon server or Bluesky handle its sign-in began with, which
-        // the sign-in screen would offer whoever signs in next. Kept across a
-        // change of server, which is no sign-out, so not with forgetAccount.
-        NetworkStore.forget(context)
+        // the sign-in screen would offer whoever signs in next: forgotten on a
+        // sign-out the user made, kept through a session the server ended, as
+        // the web keeps it. Kept across a change of server too, which is no
+        // sign-out, so not with forgetAccount.
+        if (forget) NetworkStore.forget(context)
         // Only the accounts signed out: another app's, or the one bound
         // before a session whose identity was never read, stay.
         for (identity in gone) remove(identity)
@@ -832,7 +838,7 @@ class SessionManager internal constructor(
      * signs in an account not yet known, which may be [identity] signed in
      * again: [identity] is remembered, and goes once the session is bound to
      * another ([bindSession]), or is signed out or dropped before it is
-     * ([clearAll], [dropSession]). The binding goes at once all the same:
+     * ([signOut], [clearIfHeld], [dropSession]). The binding goes at once all the same:
      * left naming [identity], a start finding no session, once that one has
      * been dropped, would take the account up again with its sealed session.
      * Signed in again, it is bound again as its session is. [removed] hears
@@ -1059,7 +1065,7 @@ class SessionManager internal constructor(
     }
 
     /**
-     * In-memory per-origin cookie cache, cleared on [clearAll]. Keyed by whole
+     * In-memory per-origin cookie cache, cleared on a sign-out ([signOut]). Keyed by whole
      * origin:
      * by host alone, a `session` set by `http://host` or `host:8443` reached
      * `https://host`.

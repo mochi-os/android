@@ -248,7 +248,7 @@ class AttachmentCacheTest {
             val origin = server.url("/").toString()
             val session = SessionManager(context)
             runBlocking {
-                session.clearAll()
+                session.signOut(session.occupant().session)
                 session.setServerUrl(origin)
                 session.saveSession("s1", "alice", origin)
             }
@@ -281,7 +281,7 @@ class AttachmentCacheTest {
             val origin = server.url("/").toString()
             val session = SessionManager(context)
             runBlocking {
-                session.clearAll()
+                session.signOut(session.occupant().session)
                 session.setServerUrl(origin)
                 session.saveSession("s1", "alice", origin)
             }

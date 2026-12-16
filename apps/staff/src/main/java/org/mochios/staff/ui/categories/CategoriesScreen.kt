@@ -44,7 +44,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
 import org.mochios.android.R as MochiR
-import org.mochios.android.api.userMessage
+import org.mochios.android.api.messageOrFallback
 import org.mochios.android.ui.components.EmptyState
 import org.mochios.android.ui.components.ErrorState
 import org.mochios.android.ui.components.LoadingState
@@ -79,7 +79,7 @@ fun CategoriesScreen(
                 is CategoriesEvent.Toast -> snackbarHostState.showSnackbar(resources.getString(event.messageRes))
                 is CategoriesEvent.Error -> {
                     val fallback = resources.getString(R.string.staff_categories_toast_save_failed)
-                    val msg = event.error.userMessage().ifBlank { fallback }
+                    val msg = event.error.messageOrFallback(fallback)
                     snackbarHostState.showSnackbar(msg)
                 }
             }

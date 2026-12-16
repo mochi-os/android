@@ -195,4 +195,6 @@
     <string name="chat_message_gap_named">Nokre meldingar frå %1$s kunne ikkje takast imot</string>
     <string name="chat_message_unknown">Sendt frå ei ukjend eller sletta eining</string>
     <string name="chat_message_forwarded">Ektheita til denne meldinga kan ikkje stadfestast</string>
+    <string name="chat_alone_delete">Slett prat</string>
+    <string name="chat_alone_message">Alle andre har forlate denne chatten</string>
 </resources>

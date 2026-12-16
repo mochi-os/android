@@ -34,13 +34,10 @@
 
     <string name="projects_request_status_open">Abrir</string>
     <string name="projects_find_recommended">Recomendados</string>
-    <string name="projects_create_object_parent">Categoría superior</string>
     <string name="projects_option_icon">Ícono</string>
     <string name="projects_views_move_up">Mover hacia arriba</string>
     <string name="projects_views_move_down">Mover hacia abajo</string>
-    <string name="projects_parent_label">Categoría superior</string>
     <string name="projects_comment_remove_attachment">Quitar adjunto</string>
-    <string name="projects_move_position_top">Mejores</string>
     <string name="projects_class_move_up">Mover hacia arriba</string>
     <string name="projects_class_move_down">Mover hacia abajo</string>
     <string name="projects_field_required">Requerido</string>

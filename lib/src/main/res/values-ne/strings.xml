@@ -437,4 +437,6 @@
     <string name="auth_unsent_signup">कुनै कोड पठाइएन: यो सर्भरले नयाँ खाता स्वीकार गर्दैन।</string>
     <string name="auth_unsent_address">कुनै कोड पठाइएन: इमेल ठेगाना मान्य छैन।</string>
     <string name="file_too_large">फाइल धेरै ठूलो</string>
+    <string name="common_arrow">" → "</string>
+    <string name="common_count_over">%1$s+</string>
 </resources>

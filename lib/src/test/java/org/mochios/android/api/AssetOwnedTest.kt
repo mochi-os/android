@@ -59,8 +59,7 @@ class AssetOwnedTest {
 
     private fun client() = AssetHttpModule.assetClient(
         server = ::origin,
-        token = { app -> minted += app; "token-$app" },
-        asset = { app -> assets(app) },
+        asset = { app -> minted += app; assets(app) },
         jar = jar,
         account = { account },
         refused = { app, held -> refused += app to held },
@@ -143,12 +142,14 @@ class AssetOwnedTest {
         }
     }
 
+    // A mint that failed (no connection, a refusal) answers no asset token: the
+    // image goes without, never with the session and the app's year-long token.
     @Test
-    fun `an app no asset token can be had for goes with the session and the app's token`() {
+    fun `an address no asset token can be had for goes with no credential at all`() {
         assets = { null }
         val recorded = fetch(origin() + "/forums/1abc/-/attachments/9", assetHeaders(OwnedAddress.of("/forums/1abc/-/attachments/9"), "alice"))
-        assertEquals("Bearer token-forums", recorded.getHeader("Authorization"))
-        assertEquals("session=s3cret", recorded.getHeader("Cookie"))
+        assertNull("THE POINT: no token", recorded.getHeader("Authorization"))
+        assertNull("THE POINT: and no session", recorded.getHeader("Cookie"))
     }
 
     /** Answers a marked request for [path] with [code]. */

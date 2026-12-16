@@ -437,4 +437,6 @@
     <string name="auth_unsent_signup">Ba a aika wata lamba ba: wannan sabar ba ta karɓar sababbin asusu.</string>
     <string name="auth_unsent_address">Ba a aika wata lamba ba: adireshin imel ɗin ba shi da inganci.</string>
     <string name="file_too_large">Fayil ya yi yawa</string>
+    <string name="common_arrow">" → "</string>
+    <string name="common_count_over">%1$s+</string>
 </resources>

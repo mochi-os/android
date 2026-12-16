@@ -437,4 +437,6 @@
     <string name="auth_unsent_signup">A kò fi kóòdù kankan ránṣẹ́: olupin yìí kò gba àkáǹtì tuntun.</string>
     <string name="auth_unsent_address">A kò fi kóòdù kankan ránṣẹ́: àdírẹ́sì ímeèlì náà kò bófin mu.</string>
     <string name="file_too_large">Fáìlì tóbi jù</string>
+    <string name="common_arrow">" → "</string>
+    <string name="common_count_over">%1$s+</string>
 </resources>

@@ -127,9 +127,13 @@ internal fun ok(data: String): MockResponse = MockResponse().setBody("""{"data":
 internal fun refused(code: Int, message: String): MockResponse =
     MockResponse().setResponseCode(code).setBody("""{"error": "$message"}""")
 
-/** Runs the main looper the network's answers resume on until [done]. */
+/**
+ * Runs the main looper the network's answers resume on until [done]. The
+ * bound only lengthens a wait that fails, so it is generous: a loaded machine
+ * timed a passing wait out at five seconds.
+ */
 internal fun until(done: () -> Boolean) {
-    val deadline = System.currentTimeMillis() + 5_000
+    val deadline = System.currentTimeMillis() + 15_000
     while (!done()) {
         shadowOf(Looper.getMainLooper()).idleFor(50, TimeUnit.MILLISECONDS)
         check(System.currentTimeMillis() < deadline) { "timed out" }

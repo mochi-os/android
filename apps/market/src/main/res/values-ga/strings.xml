@@ -218,10 +218,6 @@
     <string name="market_messages_inbox_title">Teachtaireachtaí</string>
     <string name="market_messages_send">Seol</string>
     <string name="market_messages_thread_title">Comhrá</string>
-    <string name="market_onboarding_activate">Gníomhachtaigh</string>
-    <string name="market_onboarding_body">Gníomhachtaigh do chuntas chun tosú ag ceannach agus ag díol.</string>
-    <string name="market_onboarding_dismiss">Dún</string>
-    <string name="market_onboarding_title">Fáilte go Market</string>
     <string name="market_open_sidebar">Oscail roghchlár</string>
     <string name="market_price_from">Ó %1$s</string>
     <string name="market_price_per_month">%1$s / mí</string>

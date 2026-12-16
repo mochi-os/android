@@ -282,10 +282,6 @@
     <string name="market_messages_inbox_title">Мессежүүд</string>
     <string name="market_messages_send">Илгээх</string>
     <string name="market_messages_thread_title">Яриа</string>
-    <string name="market_onboarding_activate">Идэвхжүүлэх</string>
-    <string name="market_onboarding_body">Худалдан авалт, борлуулалтыг эхлүүлэхийн тулд бүртгэлээ идэвхжүүлнэ үү.</string>
-    <string name="market_onboarding_dismiss">Болих</string>
-    <string name="market_onboarding_title">Market-д тавтай морил</string>
     <string name="market_open_sidebar">Цэс нээх</string>
     <string name="market_price_from">%1$s-аас</string>
     <string name="market_price_high_bid">Дээд санал: %1$s</string>

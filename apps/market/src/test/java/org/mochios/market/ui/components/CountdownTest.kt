@@ -7,6 +7,7 @@ package org.mochios.market.ui.components
 
 import androidx.compose.material3.Text
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
@@ -62,6 +63,29 @@ class CountdownTest {
 
     private fun pass(milliseconds: Long) {
         rule.mainClock.advanceTimeBy(milliseconds)
+    }
+
+    @Test
+    fun `whether the time has passed redraws its reader only when it turns, not each second`() {
+        var drawn = 0
+        var over: Boolean? = null
+        val ends = clock() + 5
+        rule.mainClock.autoAdvance = false
+        rule.setContent {
+            CompositionLocalProvider(LocalLifecycleOwner provides owner) {
+                over = rememberEnded(ends, onEnded = { ended += 1 }, clock = ::clock)
+                SideEffect { drawn += 1 }
+            }
+        }
+        rule.mainClock.advanceTimeByFrame()
+        val first = drawn
+        pass(3_000)
+        assertEquals(false, over)
+        assertEquals("THE POINT: the count moved three times and the reader was not redrawn", first, drawn)
+        pass(3_000)
+        assertEquals(true, over)
+        assertEquals("redrawn once, as the time passed", first + 1, drawn)
+        assertEquals(1, ended)
     }
 
     @Test

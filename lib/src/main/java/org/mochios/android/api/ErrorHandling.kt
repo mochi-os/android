@@ -5,10 +5,10 @@
 
 package org.mochios.android.api
 
-import android.util.Log
 import kotlinx.coroutines.CancellationException
 import org.mochios.android.R
 import org.mochios.android.i18n.AppContext
+import org.mochios.android.util.Failures
 import retrofit2.HttpException
 import java.io.IOException
 import java.net.SocketTimeoutException
@@ -86,7 +86,7 @@ fun Throwable.toMochiError(): MochiError {
         // A client-side fault: its message is a raw Java/Gson string and must
         // not reach the screen, so log it and surface the localised fallback.
         else -> {
-            Log.w("MochiError", "Unmapped client-side error: ${this.javaClass.name}: $message", this)
+            Failures.log("MochiError", "Mapping a client-side error", this)
             MochiError.Unknown()
         }
     }

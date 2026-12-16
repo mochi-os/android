@@ -414,7 +414,7 @@
     <string name="staff_reports_conversation_show">Pokaż rozmowę</string>
     <string name="staff_status_paid">Opłacone</string>
     <string name="staff_status_shipped">Wysłano</string>
-    <string name="staff_status_delivered">Dostarczone</string>
+    <string name="staff_moderation_reason_scored">Ocena ryzyka AI</string>
     <string name="staff_status_completed">Zakończone</string>
     <string name="staff_status_disputed">Sporne</string>
     <string name="staff_status_refunded">Zwrócono</string>
@@ -507,4 +507,5 @@
     <string name="staff_listing_factor_ai_unavailable">Ocena AI niedostępna</string>
     <string name="staff_listing_factor_no_factors">Niski wynik bez uzasadniających czynników</string>
     <string name="staff_listing_factor_parse_error">Odpowiedź AI nieczytelna</string>
+    <string name="staff_listing_heading">Oferta</string>
 </resources>

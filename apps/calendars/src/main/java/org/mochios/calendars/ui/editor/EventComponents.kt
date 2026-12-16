@@ -1372,9 +1372,6 @@ private fun weekdays(rule: String?): Set<String>? =
  */
 internal class Turn(val rule: String, val day: ((LocalDate) -> LocalDate?)? = null)
 
-/** [rule] as a series whose start moves from the day [from] to [to] writes it ([turning]); null where it cannot carry the move. */
-internal fun turned(rule: String, from: LocalDate, to: LocalDate): String? = turning(rule, from, to)?.rule
-
 /**
  * A move of a series whose rule names days the move cannot carry
  * ([turning]), or times of day it cannot move ([clocking]): nothing is

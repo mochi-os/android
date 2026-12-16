@@ -142,7 +142,6 @@ import org.mochios.feeds.ui.component.QuoteCard
 import org.mochios.feeds.ui.component.boostAccount
 import org.mochios.feeds.ui.component.boostedFrom
 import org.mochios.feeds.ui.component.currentReactionType
-import org.mochios.feeds.ui.component.hasBadges
 import org.mochios.feeds.ui.component.openable
 import org.mochios.feeds.ui.component.commentAvatar
 import org.mochios.feeds.ui.component.commenterAvatars
@@ -760,10 +759,8 @@ internal fun PostContent(
         }
 
         if (showBody) {
-            if (post.data?.person != null || post.data?.boost != null || hasBadges(post)) {
-                Spacer(modifier = Modifier.height(8.dp))
-                PostHeadline(post)
-            }
+            // The headline decides whether it has anything to draw, and its gap with it.
+            PostHeadline(post, modifier = Modifier.padding(top = 8.dp))
             if (post.warning.isNotEmpty()) {
                 Spacer(modifier = Modifier.height(8.dp))
                 PostWarning(warning = post.warning, revealed = revealed, onToggle = { revealed = !revealed })

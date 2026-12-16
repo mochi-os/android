@@ -28,7 +28,9 @@ import org.junit.runner.RunWith
 import org.mochios.android.api.MochiError
 import org.mochios.android.auth.SessionManager
 import org.mochios.android.files.FileStore
+import org.mochios.android.format.formatFingerprint
 import org.mochios.android.i18n.AppContext
+import org.mochios.android.util.fingerprint
 import org.mochios.feeds.api.FeedsApi
 import org.mochios.feeds.api.MenuApi
 import org.mochios.feeds.model.Feed
@@ -72,6 +74,9 @@ class SettingsFailuresTest {
     /** Holds the member removal's answer until released. */
     @Volatile private var gate = CountDownLatch(0)
 
+    /** The feed's members, as `-/members` lists them. */
+    @Volatile private var members = """[{"id": "m1", "name": "Alice"}]"""
+
     /** How many times each path was asked for. */
     private val counts = ConcurrentHashMap<String, AtomicInteger>()
 
@@ -86,7 +91,7 @@ class SettingsFailuresTest {
                 if (path == "/feeds/f1/-/members/remove") gate.await(5, TimeUnit.SECONDS)
                 if (path in refused) return MockResponse().setResponseCode(403).setBody("""{"error": "Not allowed"}""")
                 return when (path) {
-                    "/feeds/f1/-/info" -> if (infoFails) {
+                    "/feeds/f1/-/information" -> if (infoFails) {
                         MockResponse().setResponseCode(500).setBody("""{"error": "Broken"}""")
                     } else {
                         ok(
@@ -95,7 +100,7 @@ class SettingsFailuresTest {
                         )
                     }
                     "/feeds/-/accounts/list" -> MockResponse().setBody("""[{"id": "1", "label": "Model"}]""")
-                    "/feeds/f1/-/members" -> ok("""{"members": [{"id": "m1", "name": "Alice"}]}""")
+                    "/feeds/f1/-/members" -> ok("""{"members": $members}""")
                     "/feeds/f1/-/access" -> ok("""{"rules": []}""")
                     else -> if (request.method == "POST") ok("{}") else MockResponse().setResponseCode(404)
                 }
@@ -248,6 +253,22 @@ class SettingsFailuresTest {
         until { model.actionMessage.value != null }
         rule.waitForIdle()
         rule.onNodeWithText("Remove Alice?").assertDoesNotExist()
+    }
+
+    @Test
+    fun `a member with no name is named by their fingerprint in the roster and the confirmation, never their id`() {
+        val id = "1MemberEntityIdWithNoName"
+        members = """[{"id": "$id", "name": ""}]"""
+        val label = formatFingerprint(fingerprint(id))
+        val model = settings()
+        rule.setContent { AccessTab(viewModel = model) }
+        until { model.members.value.isNotEmpty() }
+        rule.waitForIdle()
+        rule.onNodeWithText(label).assertExists()
+        rule.onNodeWithContentDescription("Remove").performClick()
+        // THE POINT: the confirmation names the fingerprint, and nothing the id.
+        rule.onNodeWithText("Remove $label?").assertExists()
+        rule.onNodeWithText(id, substring = true).assertDoesNotExist()
     }
 
     @Test

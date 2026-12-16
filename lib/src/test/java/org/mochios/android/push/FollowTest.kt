@@ -38,7 +38,7 @@ class FollowTest {
     fun `push is configured again once the account a held session signs in is bound`() = runBlocking {
         FakeKeystore.install()
         val sessions = SessionManager(context)
-        sessions.clearAll()
+        sessions.signOut(sessions.occupant().session)
         sessions.setServerUrl(server)
         // The account bound as each configure ran.
         val configured = Channel<String>(Channel.UNLIMITED)

@@ -414,7 +414,7 @@
     <string name="staff_reports_conversation_show">Gesprek tonen</string>
     <string name="staff_status_paid">Betaald</string>
     <string name="staff_status_shipped">Verzonden</string>
-    <string name="staff_status_delivered">Bezorgd</string>
+    <string name="staff_moderation_reason_scored">AI-risicoscore</string>
     <string name="staff_status_completed">Voltooid</string>
     <string name="staff_status_disputed">Betwist</string>
     <string name="staff_status_refunded">Terugbetaald</string>
@@ -503,4 +503,5 @@
     <string name="staff_listing_factor_ai_unavailable">AI-score niet beschikbaar</string>
     <string name="staff_listing_factor_no_factors">Lage score zonder onderbouwende factoren</string>
     <string name="staff_listing_factor_parse_error">AI-antwoord onleesbaar</string>
+    <string name="staff_listing_heading">Advertentie</string>
 </resources>

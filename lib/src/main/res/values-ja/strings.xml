@@ -437,4 +437,6 @@
     <string name="auth_unsent_signup">コードは送信されませんでした。このサーバーは新しいアカウントを受け付けていません。</string>
     <string name="auth_unsent_address">コードは送信されませんでした。メールアドレスが無効です。</string>
     <string name="file_too_large">ファイルが大きすぎます</string>
+    <string name="common_arrow">" → "</string>
+    <string name="common_count_over">%1$s+</string>
 </resources>

@@ -83,12 +83,15 @@ sealed class FieldDisplay {
  * board card shows it: an option by its name and colour, a person by name
  * (else the fingerprint of their id, never the id), a date as the calendar
  * day in the user's format, a number in the user's number format with its own
- * decimals, a checklist as its progress and a ticked checkbox as the field's
- * [name]. Null when there is nothing to show: a blank value, an unticked box,
- * an empty checklist, or an option the field does not have.
+ * decimals, a checklist as its progress, a ticked checkbox as the field's
+ * [name] and another object by its title. Null when there is nothing to show:
+ * a blank value, an unticked box, an empty checklist, an option the field does
+ * not have, or an object the container does not know - never its id.
  *
  * @param choice The option of the field an option id names, if any.
  * @param person The name the container knows for a person's id, if any.
+ * @param title What the container calls the object an id names, its title
+ *   or its own word for an untitled one; null for one it does not hold.
  * @param today The day a date is overdue before; the user's today.
  */
 fun fieldDisplay(
@@ -98,11 +101,13 @@ fun fieldDisplay(
     name: String = "",
     choice: (String) -> FieldChoice? = { null },
     person: (String) -> String? = { null },
+    title: (String) -> String? = { null },
     today: LocalDate = format.today(),
 ): FieldDisplay? {
     if (value.isBlank()) return null
     return when (type) {
         "enumerated" -> choice(value)?.let { option -> FieldDisplay.Choice(option.name, option.colour) }
+        "object" -> title(value)?.takeIf { known -> known.isNotBlank() }?.let { known -> FieldDisplay.Text(known) }
         "user" -> FieldDisplay.Person(
             value,
             person(value)?.takeIf { known -> known.isNotBlank() } ?: formatFingerprint(fingerprint(value)),
@@ -146,8 +151,9 @@ fun FieldValue(
     compact: Boolean = false,
     choice: (String) -> FieldChoice? = { null },
     person: (String) -> String? = { null },
+    title: (String) -> String? = { null },
 ) {
-    val display = fieldDisplay(type, value, LocalFormat.current, name, choice, person) ?: return
+    val display = fieldDisplay(type, value, LocalFormat.current, name, choice, person, title) ?: return
     FieldValue(display, modifier, compact)
 }
 

@@ -48,7 +48,7 @@ import java.util.concurrent.atomic.AtomicInteger
 /**
  * The drawer and every feed's view follow all of the user's feeds. Core caps a
  * user's sockets at 32 across their apps and devices, so they hold the one key
- * the class `-/info` answer names rather than one per feed, falling back to
+ * the class `-/information` answer names rather than one per feed, falling back to
  * each feed's own key from a server that names none. That key carries each
  * feed's frame wrapped, and also the frames of feeds held only as another
  * feed's source, which neither shows. Every screen on a feeds socket reads
@@ -65,7 +65,7 @@ class FeedSocketsTest {
     private lateinit var api: FeedsApi
     private lateinit var repository: FeedsRepository
 
-    /** The key the class `-/info` answer names; null leaves the field out. */
+    /** The key the class `-/information` answer names; null leaves the field out. */
     @Volatile private var aggregate: String? = "feeds"
 
     /** Every feed's posts, as `-/posts` lists them. */
@@ -86,7 +86,7 @@ class FeedSocketsTest {
     /** Whether the server refuses every handshake, the user's sockets at their cap. */
     @Volatile private var refusing = false
 
-    /** How many feeds the class `-/info` lists. */
+    /** How many feeds the class `-/information` lists. */
     @Volatile private var listed = 3
 
     @Before
@@ -99,13 +99,13 @@ class FeedSocketsTest {
                 val path = request.path.orEmpty().substringBefore("?")
                 counts.getOrPut(path) { AtomicInteger() }.incrementAndGet()
                 return when (path) {
-                    "/feeds/-/info" -> {
+                    "/feeds/-/information" -> {
                         val named = aggregate?.let { key -> """, "websocket": "$key"""" }.orEmpty()
                         val feeds = (1..listed).joinToString { n -> feed(n) }
                         ok("""{"feeds": [$feeds], "settings": {"sort": ""}$named}""")
                     }
                     "/feeds/-/posts" -> ok("""{"posts": $posts}""")
-                    "/feeds/f1/-/info" -> ok("""{"feed": ${feed(1)}, "permissions": {}}""")
+                    "/feeds/f1/-/information" -> ok("""{"feed": ${feed(1)}, "permissions": {}}""")
                     "/feeds/f1/-/posts" -> ok("""{"posts": [{"id": "p1", "feed": "f1", "feed_fingerprint": "fp1"}]}""")
                     "/feeds/f1/-/p1" -> ok("""{"posts": [{"id": "p1", "feed": "f1", "feed_fingerprint": "fp1"}], "permissions": {}}""")
                     "/feeds/-/saved/list" -> ok("""{"saved": []}""")
@@ -252,14 +252,14 @@ class FeedSocketsTest {
         settle()
         drawer.onScreenResumed()
         drawer.onScreenPaused()
-        val before = count("/feeds/-/info")
+        val before = count("/feeds/-/information")
         send("feeds", wrapped("f2", """{"type": "post/delete", "feed": "f2", "post": "x2"}"""))
         settle()
-        assertEquals("a covered drawer reads nothing", before, count("/feeds/-/info"))
+        assertEquals("a covered drawer reads nothing", before, count("/feeds/-/information"))
         drawer.onScreenResumed()
-        until { count("/feeds/-/info") == before + 1 }
+        until { count("/feeds/-/information") == before + 1 }
         pass(500)
-        assertEquals("one read for the return", before + 1, count("/feeds/-/info"))
+        assertEquals("one read for the return", before + 1, count("/feeds/-/information"))
     }
 
     @Test
@@ -267,12 +267,12 @@ class FeedSocketsTest {
         val drawer = drawer()
         until { drawer.feeds.value.size == 3 && live.containsKey("feeds") && socket.isLive("feeds") }
         settle()
-        val before = count("/feeds/-/info")
+        val before = count("/feeds/-/information")
         send("feeds", wrapped("s9", """{"type": "post/create", "feed": "s9", "post": "x9"}"""))
         settle()
-        assertEquals("a source's frame reads nothing", before, count("/feeds/-/info"))
+        assertEquals("a source's frame reads nothing", before, count("/feeds/-/information"))
         send("feeds", wrapped("f2", """{"type": "post/create", "feed": "f2", "post": "x2"}"""))
-        until { count("/feeds/-/info") == before + 1 }
+        until { count("/feeds/-/information") == before + 1 }
     }
 
     @Test
@@ -322,9 +322,9 @@ class FeedSocketsTest {
         val drawer = drawer()
         until { drawer.feeds.value.size == 3 && socket.isLive("feeds") }
         settle()
-        val before = count("/feeds/-/info")
+        val before = count("/feeds/-/information")
         away()
-        until { count("/feeds/-/info") > before }
+        until { count("/feeds/-/information") > before }
     }
 
     @Test
@@ -343,9 +343,9 @@ class FeedSocketsTest {
         until { model.posts.value.isNotEmpty() && socket.isLive("f1") }
         settle()
         val posts = count("/feeds/f1/-/posts")
-        val information = count("/feeds/f1/-/info")
+        val information = count("/feeds/f1/-/information")
         away()
-        until { count("/feeds/f1/-/posts") > posts && count("/feeds/f1/-/info") > information }
+        until { count("/feeds/f1/-/posts") > posts && count("/feeds/f1/-/information") > information }
     }
 
     @Test
@@ -411,14 +411,14 @@ class FeedSocketsTest {
         // The screen's first resume, which its opening load already covers.
         drawer.onScreenResumed()
         settle()
-        val before = count("/feeds/-/info")
+        val before = count("/feeds/-/information")
         slow = 300
         socket.background()
         socket.foreground()
         drawer.onScreenResumed()
-        until { count("/feeds/-/info") > before }
+        until { count("/feeds/-/information") > before }
         pass(2000)
-        assertEquals("one read for the return", before + 1, count("/feeds/-/info"))
+        assertEquals("one read for the return", before + 1, count("/feeds/-/information"))
     }
 
     @Test
@@ -456,12 +456,12 @@ class FeedSocketsTest {
         settle()
         drawer.onScreenResumed()
         settle()
-        val before = count("/feeds/-/info")
+        val before = count("/feeds/-/information")
         refusing = true
         socket.background()
         socket.foreground()
         drawer.onScreenResumed()
-        until { count("/feeds/-/info") > before }
+        until { count("/feeds/-/information") > before }
     }
 
     @Test
@@ -471,10 +471,10 @@ class FeedSocketsTest {
         val drawer = drawer()
         until { drawer.feeds.value.size == 16 && live.size == 16 && (1..16).all { n -> socket.isLive("fp$n") } }
         settle()
-        val before = count("/feeds/-/info")
+        val before = count("/feeds/-/information")
         away()
-        until { count("/feeds/-/info") > before }
+        until { count("/feeds/-/information") > before }
         pass(1500)
-        assertEquals("one read for sixteen sockets", before + 1, count("/feeds/-/info"))
+        assertEquals("one read for sixteen sockets", before + 1, count("/feeds/-/information"))
     }
 }

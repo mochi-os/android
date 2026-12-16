@@ -414,7 +414,7 @@
     <string name="staff_reports_conversation_show">Beszélgetés megjelenítése</string>
     <string name="staff_status_paid">Fizetve</string>
     <string name="staff_status_shipped">Elküldve</string>
-    <string name="staff_status_delivered">Kézbesítve</string>
+    <string name="staff_moderation_reason_scored">MI-kockázatpontozás</string>
     <string name="staff_status_completed">Teljesítve</string>
     <string name="staff_status_disputed">Vitatott</string>
     <string name="staff_status_refunded">Visszatérítve</string>
@@ -503,4 +503,5 @@
     <string name="staff_listing_factor_ai_unavailable">MI-pontozás nem elérhető</string>
     <string name="staff_listing_factor_no_factors">Alacsony pontszám alátámasztó tényezők nélkül</string>
     <string name="staff_listing_factor_parse_error">Az MI válasza olvashatatlan</string>
+    <string name="staff_listing_heading">Hirdetés</string>
 </resources>

@@ -226,10 +226,6 @@
     <string name="market_messages_inbox_title">Saƙonni</string>
     <string name="market_messages_send">Aika</string>
     <string name="market_messages_thread_title">Tattaunawa</string>
-    <string name="market_onboarding_activate">Kunna</string>
-    <string name="market_onboarding_body">Kunna asusunka don fara saye da sayarwa.</string>
-    <string name="market_onboarding_dismiss">Kau da shi</string>
-    <string name="market_onboarding_title">Barka da zuwa Market</string>
     <string name="market_open_sidebar">Buɗe menu</string>
     <string name="market_price_from">Daga %1$s</string>
     <string name="market_price_per_month">%1$s / wata</string>

@@ -65,7 +65,7 @@ class SavedAccountTest {
         base = server.url("/").toString().trimEnd('/')
         session = SessionManager(context)
         runBlocking {
-            session.clearAll()
+            session.signOut(session.occupant().session)
             session.setServerUrl(base)
             session.setBoundAccount("first")
         }
@@ -111,7 +111,7 @@ class SavedAccountTest {
         // Signed out, then the account is bound while the first read is under
         // way: there was nothing to clear, and the read is the new account's.
         runBlocking {
-            session.clearAll()
+            session.signOut(session.occupant().session)
             session.setServerUrl(base)
         }
         val fresh = SavedRepository(api, session)

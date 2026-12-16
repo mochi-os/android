@@ -192,4 +192,6 @@
     <string name="chat_message_gap_named">Không thể nhận một số tin nhắn từ %1$s</string>
     <string name="chat_message_unknown">Được gửi từ một thiết bị không xác định hoặc đã bị xoá</string>
     <string name="chat_message_forwarded">Không thể xác nhận tính xác thực của tin nhắn này</string>
+    <string name="chat_alone_delete">Xóa cuộc trò chuyện</string>
+    <string name="chat_alone_message">Tất cả những người khác đã rời khỏi cuộc trò chuyện này</string>
 </resources>

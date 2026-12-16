@@ -437,4 +437,6 @@
     <string name="auth_unsent_signup">هیچ کدی ارسال نشد: این سرور حساب جدید نمی‌پذیرد.</string>
     <string name="auth_unsent_address">هیچ کدی ارسال نشد: نشانی ایمیل معتبر نیست.</string>
     <string name="file_too_large">فایل بسیار بزرگ است</string>
+    <string name="common_arrow">" ← "</string>
+    <string name="common_count_over">%1$s+</string>
 </resources>

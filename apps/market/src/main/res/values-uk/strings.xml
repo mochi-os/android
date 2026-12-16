@@ -184,10 +184,6 @@
     <string name="market_listings_relist_failed">Не вдалося повторно розмістити</string>
     <string name="market_listings_title">Мої оголошення</string>
     <string name="market_messages_inbox_title">Повідомлення</string>
-    <string name="market_onboarding_activate">Активувати</string>
-    <string name="market_onboarding_body">Активуйте обліковий запис, щоб почати купувати та продавати.</string>
-    <string name="market_onboarding_dismiss">Закрити</string>
-    <string name="market_onboarding_title">Ласкаво просимо до Market</string>
     <string name="market_open_sidebar">Відкрити меню</string>
     <string name="market_profile_reviews_section">Відгуки</string>
     <string name="market_profile_status_banned">Заблоковано</string>

@@ -198,4 +198,6 @@
     <string name="chat_message_gap_named">Kai kurių žinučių iš %1$s nepavyko gauti</string>
     <string name="chat_message_unknown">Išsiųsta iš nežinomo arba ištrinto įrenginio</string>
     <string name="chat_message_forwarded">Šios žinutės autentiškumo patvirtinti negalima</string>
+    <string name="chat_alone_delete">Ištrinti pokalbį</string>
+    <string name="chat_alone_message">Visi kiti paliko šį pokalbį</string>
 </resources>

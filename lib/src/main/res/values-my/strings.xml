@@ -436,4 +436,6 @@
     <string name="auth_unsent_signup">ကုဒ် မပို့ခဲ့ပါ: ဤဆာဗာသည် အကောင့်အသစ်များ လက်မခံပါ။</string>
     <string name="auth_unsent_address">ကုဒ် မပို့ခဲ့ပါ: အီးမေးလ်လိပ်စာ မမှန်ကန်ပါ။</string>
     <string name="file_too_large">ဖိုင် ကြီးလွန်းသည်</string>
+    <string name="common_arrow">" → "</string>
+    <string name="common_count_over">%1$s+</string>
 </resources>

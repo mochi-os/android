@@ -215,10 +215,6 @@
     <string name="market_messages_inbox_title">نامەکان</string>
     <string name="market_messages_send">ناردن</string>
     <string name="market_messages_thread_title">گفتوگۆ</string>
-    <string name="market_onboarding_activate">چالاککردن</string>
-    <string name="market_onboarding_body">هەژمارەکەت چالاک بکە بۆ دەستپێکردنی کڕین و فرۆشتن.</string>
-    <string name="market_onboarding_dismiss">لابردن</string>
-    <string name="market_onboarding_title">بەخێربێیت بۆ Market</string>
     <string name="market_open_sidebar">کردنەوەی لیست</string>
     <string name="market_price_from">لە %1$s</string>
     <string name="market_price_per_month">%1$s / مانگ</string>

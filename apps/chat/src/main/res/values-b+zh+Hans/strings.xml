@@ -190,4 +190,6 @@
     <string name="chat_message_gap_named">来自 %1$s 的部分消息无法接收</string>
     <string name="chat_message_unknown">发自未知或已删除的设备</string>
     <string name="chat_message_forwarded">无法确认此消息的真实性</string>
+    <string name="chat_alone_delete">删除聊天</string>
+    <string name="chat_alone_message">其他人都已离开此聊天</string>
 </resources>

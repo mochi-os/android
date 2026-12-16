@@ -194,4 +194,6 @@
     <string name="chat_message_gap_named">Ba a iya karɓar wasu saƙonni daga %1$s ba</string>
     <string name="chat_message_unknown">An aiko daga na\'urar da ba a sani ba ko wadda aka goge</string>
     <string name="chat_message_forwarded">Ba za a iya tabbatar da sahihancin wannan saƙon ba</string>
+    <string name="chat_alone_delete">Goge chat</string>
+    <string name="chat_alone_message">Kowa ya bar wannan hira</string>
 </resources>

@@ -215,10 +215,6 @@
     <string name="market_messages_inbox_title">Imiyalezo</string>
     <string name="market_messages_send">Thumela</string>
     <string name="market_messages_thread_title">Ingxoxo</string>
-    <string name="market_onboarding_activate">Vula</string>
-    <string name="market_onboarding_body">Yenza kusebenze i-akhawunti yakho ukuze uqale ukuthenga nokuthengisa.</string>
-    <string name="market_onboarding_dismiss">Cashisa</string>
-    <string name="market_onboarding_title">Siyakwamukela kuMarket</string>
     <string name="market_open_sidebar">Vula imenyu</string>
     <string name="market_price_from">Kusukela ku-%1$s</string>
     <string name="market_price_per_month">%1$s / inyanga</string>

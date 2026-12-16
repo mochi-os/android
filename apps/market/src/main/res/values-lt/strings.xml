@@ -184,10 +184,6 @@
     <string name="market_listings_relist_failed">Nepavyko skelbti iš naujo</string>
     <string name="market_listings_title">Mano skelbimai</string>
     <string name="market_messages_inbox_title">Žinutės</string>
-    <string name="market_onboarding_activate">Aktyvinti</string>
-    <string name="market_onboarding_body">Suaktyvinkite paskyrą, kad pradėtumėte pirkti ir parduoti.</string>
-    <string name="market_onboarding_dismiss">Atmesti</string>
-    <string name="market_onboarding_title">Sveiki atvykę į Market</string>
     <string name="market_open_sidebar">Atidaryti meniu</string>
     <string name="market_profile_reviews_section">Atsiliepimai</string>
     <string name="market_profile_status_banned">Užblokuotas</string>

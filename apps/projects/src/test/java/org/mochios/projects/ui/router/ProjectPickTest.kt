@@ -133,6 +133,7 @@ class ProjectPickTest {
         val moved = mutableListOf<String>()
         drawer { id -> moved += id }
         LastViewedStore.set(context, PROJECTS_FEATURE, "fp")
+        assertEquals("CONTROL: the project seeded is held", "fp", LastViewedStore.get(context, PROJECTS_FEATURE))
         rule.onNodeWithText(context.getString(R.string.projects_all_projects)).performClick()
         rule.waitForIdle()
         assertEquals(LastViewedStore.ALL, LastViewedStore.get(context, PROJECTS_FEATURE))
@@ -153,6 +154,7 @@ class ProjectPickTest {
     @Test
     fun `leaving the picked project forgets it, whichever of its names was picked`() {
         LastViewedStore.set(context, PROJECTS_FEATURE, "fp")
+        assertEquals("CONTROL: the project seeded is held", "fp", LastViewedStore.get(context, PROJECTS_FEATURE))
         forgetProject(context, "1EntityId", item)
         assertNull(LastViewedStore.get(context, PROJECTS_FEATURE))
         LastViewedStore.set(context, PROJECTS_FEATURE, "1EntityId")

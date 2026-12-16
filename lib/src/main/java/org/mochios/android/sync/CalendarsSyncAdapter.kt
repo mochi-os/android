@@ -15,7 +15,6 @@ import android.content.Intent
 import android.content.SyncResult
 import android.os.Bundle
 import android.os.IBinder
-import android.util.Log
 import dagger.hilt.EntryPoint
 import dagger.hilt.InstallIn
 import dagger.hilt.android.EntryPointAccessors
@@ -23,6 +22,7 @@ import dagger.hilt.components.SingletonComponent
 import kotlinx.coroutines.runBlocking
 import org.mochios.android.account.MochiAccount
 import org.mochios.android.auth.SessionManager
+import org.mochios.android.util.Failures
 import java.io.IOException
 
 /**
@@ -102,7 +102,7 @@ class CalendarsSyncAdapter(context: Context) : AbstractThreadedSyncAdapter(conte
         } catch (e: Exception) {
             // A provider failure or a bug: soft, so the framework tries again
             // later rather than giving up on the account.
-            Log.e(TAG, "Calendar sync failed", e)
+            Failures.log(TAG, "Calendar sync", e)
             result.stats.numIoExceptions++
             CalendarsSync.record(context, SyncFailure.TRANSPORT)
         }

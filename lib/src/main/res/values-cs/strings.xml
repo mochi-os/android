@@ -440,4 +440,6 @@
     <string name="auth_unsent_signup">Žádný kód nebyl odeslán: tento server nepřijímá nové účty.</string>
     <string name="auth_unsent_address">Žádný kód nebyl odeslán: e-mailová adresa není platná.</string>
     <string name="file_too_large">Soubor je příliš velký</string>
+    <string name="common_arrow">" → "</string>
+    <string name="common_count_over">%1$s+</string>
 </resources>

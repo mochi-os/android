@@ -272,7 +272,7 @@ class ForumRosterTest {
         assertEquals("b2 forum", repository.forumsInformation().forums.single().name)
         assertEquals(2, informations.get())
         // Signed out, nobody's roster is held.
-        session.clearAll()
+        session.signOut(session.occupant().session)
         repository.forumsInformation()
         repository.forumsInformation()
         assertEquals(4, informations.get())
@@ -287,7 +287,7 @@ class ForumRosterTest {
         until { saved.savedIds.value.isEmpty() && saved.saved.value.isEmpty() }
         runBlocking { saved.load() }
         assertEquals(setOf("s1"), saved.savedIds.value)
-        runBlocking { session.clearAll() }
+        runBlocking { session.signOut(session.occupant().session) }
         until { saved.savedIds.value.isEmpty() && saved.saved.value.isEmpty() }
     }
 
@@ -385,7 +385,7 @@ class ForumRosterTest {
 
     @Test
     fun `no saved posts are read while no identity is known`() {
-        runBlocking { session.clearAll() }
+        runBlocking { session.signOut(session.occupant().session) }
         val saved = SavedRepository(api, Gson(), session)
         runBlocking { saved.load() }
         assertEquals(emptySet<String>(), saved.savedIds.value)
@@ -396,7 +396,7 @@ class ForumRosterTest {
 
     @Test
     fun `a post saved with no identity known is not carried to the account that signs in next`() {
-        runBlocking { session.clearAll() }
+        runBlocking { session.signOut(session.occupant().session) }
         val saved = SavedRepository(api, Gson(), session)
         settle()
         runBlocking { saved.add(Post(id = "x", forum = "f1")) }

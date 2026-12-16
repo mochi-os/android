@@ -6,6 +6,7 @@
 package org.mochios.android.util
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertSame
 import org.junit.Test
 
 /**
@@ -109,10 +110,10 @@ class MessagesTest {
         )
     }
 
-    // ---------------- appendDistinct: paginated lists ----------------
+    // ---------------- append: paginated lists ----------------
 
     private fun append(existing: List<Message>, incoming: List<Message>) =
-        appendDistinct(existing, incoming, key = { it.id })
+        existing.append(incoming) { it.id }
 
     /**
      * Feeds pages by offset over a time-decaying score and rescores that column
@@ -135,7 +136,7 @@ class MessagesTest {
     @Test
     fun `a wholly repeated page adds nothing`() {
         val page1 = listOf(Message("pin", 300, "pinned", "X"), Message("a", 200, "one", "X"))
-        assertEquals(page1, append(page1, page1))
+        assertSame("the list held, not a copy of it", page1, append(page1, page1))
     }
 
     /**
@@ -158,7 +159,7 @@ class MessagesTest {
     @Test
     fun `appending nothing returns the original list`() {
         val existing = listOf(Message("a", 100, "one", "X"))
-        assertEquals(existing, append(existing, emptyList()))
+        assertSame(existing, append(existing, emptyList()))
     }
 
     // ---------------- mergeNewest: refresh keeps scrollback ----------------

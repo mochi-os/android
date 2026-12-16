@@ -190,4 +190,6 @@
     <string name="chat_message_gap_named">Beberapa pesan dari %1$s tidak dapat diterima</string>
     <string name="chat_message_unknown">Dikirim dari perangkat yang tidak dikenal atau sudah dihapus</string>
     <string name="chat_message_forwarded">Keaslian pesan ini tidak dapat dipastikan</string>
+    <string name="chat_alone_delete">Hapus chat</string>
+    <string name="chat_alone_message">Semua orang lain telah meninggalkan obrolan ini</string>
 </resources>

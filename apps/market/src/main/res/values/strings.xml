@@ -459,10 +459,6 @@
     <string name="market_messages_report">Report this conversation</string>
     <string name="market_messages_send">Send</string>
     <string name="market_messages_thread_title">Conversation</string>
-    <string name="market_onboarding_activate">Activate</string>
-    <string name="market_onboarding_body">Activate your account to start buying and selling.</string>
-    <string name="market_onboarding_dismiss">Dismiss</string>
-    <string name="market_onboarding_title">Welcome to Market</string>
     <string name="market_open_sidebar">Open menu</string>
     <string name="market_price_from">From %1$s</string>
     <string name="market_price_high_bid">High bid: %1$s</string>

@@ -215,10 +215,6 @@
     <string name="market_messages_inbox_title">پيغام</string>
     <string name="market_messages_send">موڪليو</string>
     <string name="market_messages_thread_title">ڳالهائڻ</string>
-    <string name="market_onboarding_activate">فعال ڪريو</string>
-    <string name="market_onboarding_body">خريد ۽ وڪرو شروع ڪرڻ لاءِ پنھنجو اڪائونٽ فعال ڪريو.</string>
-    <string name="market_onboarding_dismiss">رد ڪريو</string>
-    <string name="market_onboarding_title">Market ۾ ڀليڪار</string>
     <string name="market_open_sidebar">مينيو کوليو</string>
     <string name="market_price_from">%1$s کان</string>
     <string name="market_price_per_month">%1$s / مهينو</string>

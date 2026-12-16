@@ -437,4 +437,6 @@
     <string name="auth_unsent_signup">קיין קאָד איז ניט געשיקט געוואָרן: דער דאָזיקער סערווער נעמט ניט אָן קיין נײַע קאָנטעס.</string>
     <string name="auth_unsent_address">קיין קאָד איז ניט געשיקט געוואָרן: די בליצפּאָסט־אַדרעס איז ניט גילטיק.</string>
     <string name="file_too_large">פֿײַל צו גרויס</string>
+    <string name="common_arrow">" ← "</string>
+    <string name="common_count_over">%1$s+</string>
 </resources>

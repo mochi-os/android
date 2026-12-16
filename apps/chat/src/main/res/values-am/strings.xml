@@ -194,4 +194,6 @@
     <string name="chat_message_gap_named">ከ%1$s የተላኩ አንዳንድ መልዕክቶች ሊደርሱ አልቻሉም</string>
     <string name="chat_message_unknown">ካልታወቀ ወይም ከተሰረዘ መሣሪያ የተላከ</string>
     <string name="chat_message_forwarded">የዚህ መልእክት ትክክለኛነት ሊረጋገጥ አይችልም</string>
+    <string name="chat_alone_delete">ውይይት ሰርዝ</string>
+    <string name="chat_alone_message">ሌሎቹ ሁሉ ይህን ውይይት ለቀዋል</string>
 </resources>

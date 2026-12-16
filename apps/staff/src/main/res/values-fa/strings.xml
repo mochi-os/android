@@ -414,7 +414,7 @@
     <string name="staff_reports_conversation_show">نمایش گفت‌وگو</string>
     <string name="staff_status_paid">پرداخت شده</string>
     <string name="staff_status_shipped">ارسال شد</string>
-    <string name="staff_status_delivered">تحویل شد</string>
+    <string name="staff_moderation_reason_scored">امتیازدهی خطر با هوش مصنوعی</string>
     <string name="staff_status_completed">تکمیل شد</string>
     <string name="staff_status_disputed">مورد اختلاف</string>
     <string name="staff_status_refunded">بازپرداخت شد</string>
@@ -503,4 +503,5 @@
     <string name="staff_listing_factor_ai_unavailable">امتیازدهی هوش مصنوعی در دسترس نیست</string>
     <string name="staff_listing_factor_no_factors">امتیاز پایین بدون عوامل پشتیبان</string>
     <string name="staff_listing_factor_parse_error">پاسخ هوش مصنوعی خوانا نیست</string>
+    <string name="staff_listing_heading">آگهی</string>
 </resources>

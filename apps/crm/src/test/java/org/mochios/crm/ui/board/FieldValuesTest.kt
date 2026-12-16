@@ -31,6 +31,9 @@ import org.mochios.android.websocket.MochiWebSocket
 import org.mochios.crm.CrmServer
 import org.mochios.crm.lib.ActiveViewStore
 import org.mochios.crm.lib.CollapsedColumnsStore
+import org.mochios.crm.model.Crm
+import org.mochios.crm.model.CrmClass
+import org.mochios.crm.model.CrmDetails
 import org.mochios.crm.model.CrmField
 import org.mochios.crm.model.CrmObject
 import org.mochios.crm.model.Person
@@ -204,6 +207,27 @@ class FieldValuesTest {
         assertTrue("THE POINT: by the name the answer gives", shown("Ada Lovelace"))
         assertFalse("not by fingerprint", shown(formatFingerprint(fingerprint(ada))))
         assertTrue("the roster's own name first", shown("Bob"))
+    }
+
+    @Test
+    fun `an object field shows the object by its title, as the web's does, never its id`() {
+        val model = model("list")
+        val link = CrmField(id = "account", name = "Account", fieldtype = "object")
+        val details = CrmDetails(crm = Crm(id = "c1"), classes = listOf(CrmClass(id = "company", title = "name")))
+        val objects = listOf(
+            CrmObject(id = "o2", objectClass = "company", values = mapOf("name" to "Acme")),
+            CrmObject(id = "o3", objectClass = "company", values = mapOf("name" to "")),
+        )
+        fun shown(target: String) = fieldShown(
+            link,
+            CrmObject(id = "o1", objectClass = "person", values = mapOf("account" to target)),
+            model,
+            emptyList<Person>(),
+            format,
+        ) { id -> objectNamed(id, objects, details, "Untitled") }
+        assertEquals("THE POINT", FieldDisplay.Text("Acme"), shown("o2"))
+        assertEquals("one with no title by the CRM's word for it", FieldDisplay.Text("Untitled"), shown("o3"))
+        assertEquals("one the CRM does not hold not at all", null, shown("o9"))
     }
 
     @Test

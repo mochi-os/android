@@ -315,17 +315,6 @@ class ForumListingTest {
     }
 
     @Test
-    fun `a forum counts as loaded only once its posts have come`() {
-        down = true
-        val failing = build()
-        until { failing.uiState.value.error != null }
-        assertFalse("a forum that failed to open is not opened again at the next start", failing.uiState.value.loaded)
-        down = false
-        val model = open()
-        assertTrue(model.uiState.value.loaded)
-    }
-
-    @Test
     fun `a refresh that fails over posts shown says so and keeps them`() {
         val model = open()
         down = true

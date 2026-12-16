@@ -438,4 +438,6 @@
     <string name="auth_unsent_signup">Không có mã nào được gửi: máy chủ này không nhận tài khoản mới.</string>
     <string name="auth_unsent_address">Không có mã nào được gửi: địa chỉ email không hợp lệ.</string>
     <string name="file_too_large">Tệp quá lớn</string>
+    <string name="common_arrow">" → "</string>
+    <string name="common_count_over">%1$s+</string>
 </resources>

@@ -195,4 +195,6 @@
     <string name="chat_message_gap_named">%1$s का केही सन्देशहरू प्राप्त गर्न सकिएन</string>
     <string name="chat_message_unknown">अज्ञात वा मेटाइएको यन्त्रबाट पठाइएको</string>
     <string name="chat_message_forwarded">यो सन्देशको प्रामाणिकता पुष्टि गर्न सकिँदैन</string>
+    <string name="chat_alone_delete">च्याट मेटाउनुहोस्</string>
+    <string name="chat_alone_message">अरू सबैले यो च्याट छोडिसकेका छन्</string>
 </resources>

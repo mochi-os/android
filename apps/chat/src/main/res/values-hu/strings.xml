@@ -194,4 +194,6 @@
     <string name="chat_message_gap_named">%1$s néhány üzenetét nem sikerült fogadni</string>
     <string name="chat_message_unknown">Ismeretlen vagy törölt eszközről küldve</string>
     <string name="chat_message_forwarded">Az üzenet hitelessége nem erősíthető meg</string>
+    <string name="chat_alone_delete">Chat törlése</string>
+    <string name="chat_alone_message">Mindenki más elhagyta ezt a csevegést</string>
 </resources>

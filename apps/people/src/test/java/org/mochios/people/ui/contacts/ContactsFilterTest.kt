@@ -50,6 +50,15 @@ class ContactsFilterTest {
     }
 
     @Test
+    fun `a search folds accents, as the web's does`() {
+        assertEquals(
+            "THE POINT: \"emile\" finds \"Émile\"",
+            listOf("Émile Borel"),
+            filterContacts(contacts, "emile", ContactSortBy.NAME).map { it.name },
+        )
+    }
+
+    @Test
     fun `whitespace alone is not a search`() {
         assertEquals(4, filterContacts(contacts, "   ", ContactSortBy.NAME).size)
     }

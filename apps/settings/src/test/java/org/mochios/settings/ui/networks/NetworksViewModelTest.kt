@@ -185,7 +185,7 @@ class NetworksViewModelTest {
         AppContext.set(context)
         FakeKeystore.install()
         session = SessionManager(context)
-        runBlocking { session.clearAll() }
+        runBlocking { session.signOut(session.occupant().session) }
     }
 
     // Each test's view model is cleared when it ends. A model left running
@@ -591,7 +591,7 @@ class NetworksViewModelTest {
     @Test
     fun `the consent's return is landed at the exchange with the verifier and the settings token`() {
         runBlocking {
-            session.saveToken("settings", "settings-token")
+            session.keepToken("settings", "settings-token", session.moment())
             session.saveOAuthLinkVerifier("v".repeat(43), "n1")
         }
         val model = model()
@@ -609,7 +609,7 @@ class NetworksViewModelTest {
     @Test
     fun `a refused consent forgets the verifier and lands nothing`() {
         runBlocking {
-            session.saveToken("settings", "settings-token")
+            session.keepToken("settings", "settings-token", session.moment())
             session.saveOAuthLinkVerifier("v".repeat(43), "n1")
         }
         val model = model()

@@ -184,10 +184,6 @@
     <string name="market_listings_relist_failed">पुनः सूचीबद्ध करने में विफल</string>
     <string name="market_listings_title">मेरी लिस्टिंग्स</string>
     <string name="market_messages_inbox_title">मैसेज</string>
-    <string name="market_onboarding_activate">सक्रिय करें</string>
-    <string name="market_onboarding_body">खरीदना और बेचना शुरू करने के लिए अपना खाता सक्रिय करें।</string>
-    <string name="market_onboarding_dismiss">खारिज करें</string>
-    <string name="market_onboarding_title">Market में आपका स्वागत है</string>
     <string name="market_open_sidebar">मेन्यू खोलें</string>
     <string name="market_profile_reviews_section">रिव्यू</string>
     <string name="market_profile_status_banned">बैन किया गया</string>

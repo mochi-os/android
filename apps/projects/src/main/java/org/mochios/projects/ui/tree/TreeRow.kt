@@ -184,6 +184,11 @@ fun TreeRow(
         }
     }
     val person: (String) -> String? = { id -> people.find { member -> member.id == id }?.name }
+    // An object field names another of the project's objects: by its title,
+    // never its id, and nothing for one the project does not hold.
+    val named: (String) -> String? = { id ->
+        uiState.objects.find { other -> other.id == id }?.let { other -> objectTitle(other, projectDetails?.classes.orEmpty(), prefix) }
+    }
     // Prefer a multi-line text field for the description, but a single-line one
     // is the description in most schemas too — only the title is special.
     val descriptionField = bodyFields.firstOrNull { field ->
@@ -199,7 +204,7 @@ fun TreeRow(
     val metaFields = bodyFields
         .filter { field ->
             field.id != descriptionField?.id &&
-                fieldDisplay(field.fieldtype, obj.stringValue(field.id), format, field.name, choice(field), person) != null
+                fieldDisplay(field.fieldtype, obj.stringValue(field.id), format, field.name, choice(field), person, named) != null
         }
         .sortedBy { field ->
             metaOrder.indexOf(field.fieldtype).takeIf { rank -> rank >= 0 } ?: metaOrder.size
@@ -342,6 +347,7 @@ fun TreeRow(
                             name = field.name,
                             choice = choice(field),
                             person = person,
+                            title = named,
                             modifier = Modifier.alignByBaseline(),
                         )
                     }

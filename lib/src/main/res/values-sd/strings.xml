@@ -437,4 +437,6 @@
     <string name="auth_unsent_signup">ڪو به ڪوڊ نه موڪليو ويو: هي سرور نوان اڪائونٽ قبول نٿو ڪري.</string>
     <string name="auth_unsent_address">ڪو به ڪوڊ نه موڪليو ويو: اِيميل پتو صحيح ناهي.</string>
     <string name="file_too_large">فائل تمام وڏي آهي</string>
+    <string name="common_arrow">" ← "</string>
+    <string name="common_count_over">%1$s+</string>
 </resources>

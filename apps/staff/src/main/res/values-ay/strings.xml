@@ -414,7 +414,7 @@
     <string name="staff_reports_conversation_show">Parlawi uñacht\'ayaña</string>
     <string name="staff_status_paid">Pagata</string>
     <string name="staff_status_shipped">Apayata</string>
-    <string name="staff_status_delivered">Apayata</string>
+    <string name="staff_moderation_reason_scored">AI jan walt\'äwi puntaje</string>
     <string name="staff_status_completed">Tukuyata</string>
     <string name="staff_status_disputed">Ch\'axwata</string>
     <string name="staff_status_refunded">Kutt\'ayata</string>
@@ -501,4 +501,5 @@
     <string name="staff_listing_factor_ai_unavailable">AI puntajex janiw utjkiti</string>
     <string name="staff_listing_factor_no_factors">Jisk\'a puntaje, janiw yanapir tuqinakax utjkiti</string>
     <string name="staff_listing_factor_parse_error">AI jaysäwix janiw liyiñjamakiti</string>
+    <string name="staff_listing_heading">Listado</string>
 </resources>

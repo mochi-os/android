@@ -7,7 +7,6 @@ package org.mochios.forums.repository
 
 import android.content.Context
 import android.os.SystemClock
-import android.util.Log
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.channels.BufferOverflow
@@ -47,6 +46,7 @@ import org.mochios.forums.api.SubscribeRequest
 import org.mochios.forums.api.UnsubscribeRequest
 import org.mochios.forums.api.ViewForumResponse
 import org.mochios.forums.api.ViewPostResponse
+import org.mochios.android.util.Failures
 import org.mochios.android.util.NaturalCompare
 import org.mochios.forums.model.CommunitiesAdded
 import org.mochios.forums.model.CommunitiesImported
@@ -490,7 +490,7 @@ class ForumsRepository @Inject constructor(
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
-            Log.w("ForumsRepository", "listAiAccounts failed", e)
+            Failures.log("ForumsRepository", "listAiAccounts", e)
             emptyList()
         }
     }
@@ -518,7 +518,7 @@ class ForumsRepository @Inject constructor(
         api.adjustTagInterest(forumId, qid, direction).unwrap()
     }
 
-    /** The clear answers no data; only a refusal is a failure. */
+    /** The clear answers `{"success": true}`, which says nothing more; only a refusal is a failure. */
     suspend fun clearNotifications(forumId: String) {
         api.clearNotifications(forumId).unwrapEmpty()
     }

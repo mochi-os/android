@@ -414,7 +414,7 @@
     <string name="staff_reports_conversation_show">Εμφάνιση συνομιλίας</string>
     <string name="staff_status_paid">Πληρώθηκε</string>
     <string name="staff_status_shipped">Στάλθηκε</string>
-    <string name="staff_status_delivered">Παραδόθηκε</string>
+    <string name="staff_moderation_reason_scored">Βαθμολόγηση κινδύνου με AI</string>
     <string name="staff_status_completed">Ολοκληρώθηκε</string>
     <string name="staff_status_disputed">Αμφισβητήθηκε</string>
     <string name="staff_status_refunded">Επιστράφηκαν χρήματα</string>
@@ -503,4 +503,5 @@
     <string name="staff_listing_factor_ai_unavailable">Η βαθμολόγηση AI δεν είναι διαθέσιμη</string>
     <string name="staff_listing_factor_no_factors">Χαμηλή βαθμολογία χωρίς υποστηρικτικούς παράγοντες</string>
     <string name="staff_listing_factor_parse_error">Η απάντηση της AI δεν διαβάζεται</string>
+    <string name="staff_listing_heading">Καταχώριση</string>
 </resources>

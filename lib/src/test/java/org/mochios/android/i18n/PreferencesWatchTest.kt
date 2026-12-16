@@ -111,7 +111,7 @@ class PreferencesWatchTest {
         FakeKeystore.install()
         session = SessionManager(context)
         // The store outlives a test in this process: each starts signed out.
-        runBlocking { session.clearAll() }
+        runBlocking { session.signOut(session.occupant().session) }
         // Never reached: the settings token is already held.
         val retrofit = Retrofit.Builder()
             .baseUrl("http://localhost/")
@@ -129,7 +129,7 @@ class PreferencesWatchTest {
 
     private fun signIn() = runBlocking {
         session.saveSession("cookie", origin = session.server.value)
-        session.saveToken("settings", "token")
+        session.keepToken("settings", "token", session.moment())
     }
 
     /** The app leaves the foreground and comes back. */

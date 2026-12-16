@@ -45,7 +45,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import org.mochios.android.R as MochiR
-import org.mochios.android.api.userMessage
+import org.mochios.android.api.messageOrFallback
 import org.mochios.android.format.formatFingerprint
 import org.mochios.android.i18n.LocalFormat
 import org.mochios.android.i18n.formatRelativeTime
@@ -79,7 +79,7 @@ fun ReviewsScreen(
                 is ReviewsEvent.Toast -> snackbarHostState.showSnackbar(resources.getString(event.messageRes))
                 is ReviewsEvent.Error -> {
                     val fallback = resources.getString(R.string.staff_reviews_toast_update_failed)
-                    val msg = event.error.userMessage().ifBlank { fallback }
+                    val msg = event.error.messageOrFallback(fallback)
                     snackbarHostState.showSnackbar(msg)
                 }
             }
@@ -125,6 +125,7 @@ fun ReviewsScreen(
             text = message,
             confirmText = stringResource(R.string.staff_reviews_remove_confirm),
             onConfirm = viewModel::confirmRemove,
+            confirmLoading = state.submitting,
             destructive = true,
             dismissText = stringResource(MochiR.string.common_cancel),
         )

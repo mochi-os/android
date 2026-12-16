@@ -414,7 +414,7 @@
     <string name="staff_reports_conversation_show">సంభాషణను చూపించు</string>
     <string name="staff_status_paid">చెల్లింపబడింది</string>
     <string name="staff_status_shipped">షిప్ చేయబడింది</string>
-    <string name="staff_status_delivered">డెలివరీ చేయబడింది</string>
+    <string name="staff_moderation_reason_scored">AI ప్రమాద స్కోరింగ్</string>
     <string name="staff_status_completed">పూర్తయింది</string>
     <string name="staff_status_disputed">వివాదం</string>
     <string name="staff_status_refunded">రీఫండ్ చేయబడింది</string>
@@ -503,4 +503,5 @@
     <string name="staff_listing_factor_ai_unavailable">AI స్కోరింగ్ అందుబాటులో లేదు</string>
     <string name="staff_listing_factor_no_factors">మద్దతు కారకాలు లేని తక్కువ స్కోర్</string>
     <string name="staff_listing_factor_parse_error">AI ప్రతిస్పందనను చదవలేకపోయాం</string>
+    <string name="staff_listing_heading">లిస్టింగ్</string>
 </resources>

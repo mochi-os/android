@@ -119,7 +119,7 @@ class EndpointServerTest {
             start(InetAddress.getByName("127.0.0.1"), 0)
         }
         session = SessionManager(context)
-        runBlocking { session.clearAll() }
+        runBlocking { session.signOut(session.occupant().session) }
         adopt("A", here())
         // The app's shared client: every request to the server chosen as it
         // goes, as its server interceptor sends it.

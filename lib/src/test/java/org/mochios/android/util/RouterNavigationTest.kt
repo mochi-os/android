@@ -40,6 +40,9 @@ class RouterNavigationTest {
 
     private lateinit var navigation: NavHostController
 
+    /** What each of the router's leaveRouter calls answered. */
+    private val left = mutableListOf<Boolean>()
+
     private fun start(link: (NavController.() -> Unit)? = null) {
         rule.setContent {
             val controller = rememberNavController()
@@ -47,7 +50,7 @@ class RouterNavigationTest {
             LaunchedEffect(Unit) { link?.invoke(controller) }
             NavHost(navController = controller, startDestination = ROUTER) {
                 composable(ROUTER) { entry ->
-                    LaunchedEffect(Unit) { controller.leaveRouter(entry, item(LAST)) }
+                    LaunchedEffect(Unit) { left += controller.leaveRouter(entry, item(LAST)) }
                     Text("router")
                 }
                 // The id is declared, as every app's is: the back stack matches a
@@ -76,11 +79,13 @@ class RouterNavigationTest {
         start()
         assertEquals(item(LAST), showing())
         assertNull(navigation.previousBackStackEntry)
+        assertEquals("CONTROL: the router says it left", listOf(true), left)
     }
 
     @Test
     fun `a link as the app starts opens the linked item, not the last-viewed one`() {
         start { openInPlace(ROUTER, ITEM, item(LINKED)) }
+        assertEquals("THE POINT: the router says it did not leave", listOf(false), left)
         assertEquals(item(LINKED), showing())
         rule.onNodeWithText("item $LINKED").assertExists()
         rule.onNodeWithText("item $LAST").assertDoesNotExist()

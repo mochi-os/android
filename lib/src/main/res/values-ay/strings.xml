@@ -437,4 +437,6 @@
     <string name="auth_unsent_signup">Janiw kuna códigos apayatäkiti: aka servidorax janiw machaq cuentanak katuqkiti.</string>
     <string name="auth_unsent_address">Janiw kuna códigos apayatäkiti: email direcciónax janiw walïkiti.</string>
     <string name="file_too_large">Archivox sinti jach\'awa</string>
+    <string name="common_arrow">" → "</string>
+    <string name="common_count_over">%1$s+</string>
 </resources>

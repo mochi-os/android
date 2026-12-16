@@ -414,7 +414,7 @@
     <string name="staff_reports_conversation_show">உரையாடலைக் காட்டு</string>
     <string name="staff_status_paid">செலுத்தப்பட்டது</string>
     <string name="staff_status_shipped">அனுப்பப்பட்டது</string>
-    <string name="staff_status_delivered">வழங்கப்பட்டது</string>
+    <string name="staff_moderation_reason_scored">AI இடர் மதிப்பீடு</string>
     <string name="staff_status_completed">முடிந்தது</string>
     <string name="staff_status_disputed">தகராறு செய்யப்பட்டது</string>
     <string name="staff_status_refunded">திரும்பப் பெறப்பட்டது</string>
@@ -503,4 +503,5 @@
     <string name="staff_listing_factor_ai_unavailable">AI மதிப்பீடு கிடைக்கவில்லை</string>
     <string name="staff_listing_factor_no_factors">ஆதரவுக் காரணிகள் இல்லாத குறைந்த மதிப்பெண்</string>
     <string name="staff_listing_factor_parse_error">AI பதிலைப் படிக்க முடியவில்லை</string>
+    <string name="staff_listing_heading">பட்டியல்</string>
 </resources>

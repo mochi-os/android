@@ -184,10 +184,6 @@
     <string name="market_listings_relist_failed">Nepodařilo se znovu vystavit</string>
     <string name="market_listings_title">Moje inzeráty</string>
     <string name="market_messages_inbox_title">Zprávy</string>
-    <string name="market_onboarding_activate">Aktivovat</string>
-    <string name="market_onboarding_body">Aktivujte si účet a začněte nakupovat a prodávat.</string>
-    <string name="market_onboarding_dismiss">Zavřít</string>
-    <string name="market_onboarding_title">Vítejte v Market</string>
     <string name="market_open_sidebar">Otevřít menu</string>
     <string name="market_profile_reviews_section">Recenze</string>
     <string name="market_profile_status_banned">Zablokováno</string>

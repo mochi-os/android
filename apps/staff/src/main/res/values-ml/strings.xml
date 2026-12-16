@@ -414,7 +414,7 @@
     <string name="staff_reports_conversation_show">സംഭാഷണം കാണിക്കുക</string>
     <string name="staff_status_paid">പണമടച്ചു</string>
     <string name="staff_status_shipped">ഷിപ്പ് ചെയ്തു</string>
-    <string name="staff_status_delivered">ഡെലിവർ ചെയ്തു</string>
+    <string name="staff_moderation_reason_scored">AI അപകടസാധ്യതാ സ്കോറിംഗ്</string>
     <string name="staff_status_completed">പൂർത്തിയായി</string>
     <string name="staff_status_disputed">തർക്കത്തിലുള്ളത്</string>
     <string name="staff_status_refunded">റീഫണ്ട് ചെയ്തു</string>
@@ -503,4 +503,5 @@
     <string name="staff_listing_factor_ai_unavailable">AI സ്കോറിംഗ് ലഭ്യമല്ല</string>
     <string name="staff_listing_factor_no_factors">പിന്തുണയ്ക്കുന്ന ഘടകങ്ങളില്ലാത്ത കുറഞ്ഞ സ്കോർ</string>
     <string name="staff_listing_factor_parse_error">AI പ്രതികരണം വായിക്കാനാകുന്നില്ല</string>
+    <string name="staff_listing_heading">ലിസ്റ്റിംഗ്</string>
 </resources>

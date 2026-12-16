@@ -414,7 +414,7 @@
     <string name="staff_reports_conversation_show">Sohbetê nîşan bide</string>
     <string name="staff_status_paid">Hatiye dayîn</string>
     <string name="staff_status_shipped">Şandî</string>
-    <string name="staff_status_delivered">Hat şandin</string>
+    <string name="staff_moderation_reason_scored">Pûandana rîskê ya AI</string>
     <string name="staff_status_completed">Temam</string>
     <string name="staff_status_disputed">Nakok</string>
     <string name="staff_status_refunded">Hatiye vegerandin</string>
@@ -503,4 +503,5 @@
     <string name="staff_listing_factor_ai_unavailable">Pûandana AI ne berdest e</string>
     <string name="staff_listing_factor_no_factors">Skora nizm bê faktorên piştgir</string>
     <string name="staff_listing_factor_parse_error">Bersiva AI nayê xwendin</string>
+    <string name="staff_listing_heading">Lîste</string>
 </resources>

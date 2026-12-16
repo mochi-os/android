@@ -438,4 +438,6 @@
     <string name="auth_unsent_signup">Aucun code n\'a été envoyé : ce serveur n\'accepte pas de nouveaux comptes.</string>
     <string name="auth_unsent_address">Aucun code n\'a été envoyé : l\'adresse e-mail n\'est pas valide.</string>
     <string name="file_too_large">Fichier trop volumineux</string>
+    <string name="common_arrow">" → "</string>
+    <string name="common_count_over">%1$s+</string>
 </resources>

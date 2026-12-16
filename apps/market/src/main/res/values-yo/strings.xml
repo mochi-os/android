@@ -222,10 +222,6 @@
     <string name="market_messages_inbox_title">Àwọn ìfiránṣẹ́</string>
     <string name="market_messages_send">Firánṣẹ́</string>
     <string name="market_messages_thread_title">Ìjíròrò</string>
-    <string name="market_onboarding_activate">Mú ṣiṣẹ́</string>
-    <string name="market_onboarding_body">Mu àkọọ́nù rẹ ṣiṣẹ́ láti bẹ̀rẹ̀ rírà àti títà.</string>
-    <string name="market_onboarding_dismiss">Mú kúrò</string>
-    <string name="market_onboarding_title">Kaabọ si Market</string>
     <string name="market_open_sidebar">Ṣí ìtòlẹ́sẹẹsẹ</string>
     <string name="market_price_from">Láti %1$s</string>
     <string name="market_price_per_month">%1$s / oṣù</string>

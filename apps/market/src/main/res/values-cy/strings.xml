@@ -282,10 +282,6 @@
     <string name="market_messages_inbox_title">Negeseuon</string>
     <string name="market_messages_send">Anfon</string>
     <string name="market_messages_thread_title">Sgwrs</string>
-    <string name="market_onboarding_activate">Actifadu</string>
-    <string name="market_onboarding_body">Actifadwch eich cyfrif i ddechrau prynu a gwerthu.</string>
-    <string name="market_onboarding_dismiss">Diystyru</string>
-    <string name="market_onboarding_title">Croeso i Market</string>
     <string name="market_open_sidebar">Agor dewislen</string>
     <string name="market_price_from">O %1$s</string>
     <string name="market_price_high_bid">Cynnig uchaf: %1$s</string>

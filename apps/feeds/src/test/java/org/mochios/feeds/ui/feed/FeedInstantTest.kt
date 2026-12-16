@@ -90,14 +90,14 @@ class FeedInstantTest {
             override fun dispatch(request: RecordedRequest): MockResponse {
                 val path = request.path.orEmpty().substringBefore("?")
                 return when (path) {
-                    "/feeds/-/info" -> {
+                    "/feeds/-/information" -> {
                         rosters.incrementAndGet()
                         val feeds = counts.entries.joinToString {
                             """{"id": "${it.key}", "fingerprint": "${it.key}", "name": "${it.key}", "unread": ${it.value}}"""
                         }
                         ok("""{"feeds": [$feeds], "settings": {"sort": "new"}}""")
                     }
-                    "/feeds/f1/-/info" ->
+                    "/feeds/f1/-/information" ->
                         ok("""{"feed": {"id": "f1", "fingerprint": "f1", "name": "f1", "unread": 3}, "permissions": {}}""")
                     "/feeds/f1/-/posts", "/feeds/-/posts" ->
                         ok("""{"posts": [${post("p1", 0)}, ${post("p2", 0)}, ${post("p3", 100)}]}""")

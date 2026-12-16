@@ -184,10 +184,6 @@
     <string name="market_listings_relist_failed">Nem sikerült újra meghirdetni</string>
     <string name="market_listings_title">Saját hirdetéseim</string>
     <string name="market_messages_inbox_title">Üzenetek</string>
-    <string name="market_onboarding_activate">Aktiválás</string>
-    <string name="market_onboarding_body">Aktiválja fiókját a vásárlás és az eladás megkezdéséhez.</string>
-    <string name="market_onboarding_dismiss">Elvetés</string>
-    <string name="market_onboarding_title">Üdvözöljük a Marketben</string>
     <string name="market_open_sidebar">Menü megnyitása</string>
     <string name="market_profile_reviews_section">Értékelések</string>
     <string name="market_profile_status_banned">Kitiltva</string>

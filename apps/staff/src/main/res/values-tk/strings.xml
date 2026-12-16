@@ -414,7 +414,7 @@
     <string name="staff_reports_conversation_show">Söhbeti görkez</string>
     <string name="staff_status_paid">Tölenen</string>
     <string name="staff_status_shipped">Ugradyldy</string>
-    <string name="staff_status_delivered">Eltirildi</string>
+    <string name="staff_moderation_reason_scored">AI töwekgelçilik bahalandyryşy</string>
     <string name="staff_status_completed">Tamamlandy</string>
     <string name="staff_status_disputed">Jedelli</string>
     <string name="staff_status_refunded">Yzyna gaýtaryldy</string>
@@ -503,4 +503,5 @@
     <string name="staff_listing_factor_ai_unavailable">AI bahalandyryşy elýeterli däl</string>
     <string name="staff_listing_factor_no_factors">Goldaýan faktorlarsyz pes bal</string>
     <string name="staff_listing_factor_parse_error">AI jogaby okalmaýar</string>
+    <string name="staff_listing_heading">Sanaw</string>
 </resources>

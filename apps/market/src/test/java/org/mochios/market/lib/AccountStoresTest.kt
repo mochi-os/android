@@ -5,9 +5,12 @@
 
 package org.mochios.market.lib
 
+import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import androidx.datastore.preferences.core.stringPreferencesKey
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotEquals
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -15,6 +18,7 @@ import org.mochios.android.auth.SessionManager
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
+import java.io.File
 
 /**
  * What an account viewed and reported on this phone is its own: the next
@@ -32,7 +36,7 @@ class AccountStoresTest {
     fun begin() {
         session = SessionManager(context)
         runBlocking {
-            session.clearAll()
+            session.signOut(session.occupant().session)
             session.setServerUrl("https://example.org")
             session.setBoundAccount("first")
             // The store outlives a test; start each with nothing viewed.
@@ -50,6 +54,16 @@ class AccountStoresTest {
             Thread.sleep(20)
         } while (System.currentTimeMillis() < deadline)
         assertEquals(expected, last)
+    }
+
+    @Test
+    fun `an entry is written off the caller's thread, so a caller ended mid-write leaves the store free`() {
+        val store = PreferenceDataStoreFactory.create { File(context.cacheDir, "entries-${System.nanoTime()}.preferences_pb") }
+        val entries = AccountEntries(store, session, "test") { name -> stringPreferencesKey(name) }
+        var writer: Thread? = null
+        runBlocking { entries.update { _ -> writer = Thread.currentThread(); "x" } }
+        assertNotEquals("THE POINT: the write is not the caller's", Thread.currentThread(), writer)
+        eventually("x") { entries.observe().first() }
     }
 
     @Test

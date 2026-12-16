@@ -437,4 +437,6 @@
     <string name="auth_unsent_signup">ಯಾವುದೇ ಕೋಡ್ ಕಳುಹಿಸಲಾಗಿಲ್ಲ: ಈ ಸರ್ವರ್ ಹೊಸ ಖಾತೆಗಳನ್ನು ಸ್ವೀಕರಿಸುತ್ತಿಲ್ಲ.</string>
     <string name="auth_unsent_address">ಯಾವುದೇ ಕೋಡ್ ಕಳುಹಿಸಲಾಗಿಲ್ಲ: ಇಮೇಲ್ ವಿಳಾಸ ಮಾನ್ಯವಾಗಿಲ್ಲ.</string>
     <string name="file_too_large">ಫೈಲ್ ತುಂಬಾ ದೊಡ್ಡದಾಗಿದೆ</string>
+    <string name="common_arrow">" → "</string>
+    <string name="common_count_over">%1$s+</string>
 </resources>

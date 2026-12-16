@@ -15,12 +15,12 @@ import android.os.Bundle
 import android.os.RemoteException
 import android.provider.ContactsContract
 import android.provider.ContactsContract.RawContacts
-import android.util.Log
 import androidx.core.content.ContextCompat
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
 import org.mochios.android.account.MochiAccount
+import org.mochios.android.util.Failures
 
 /** Why the last sync did not complete, for the status line under the switch. */
 enum class SyncFailure {
@@ -121,9 +121,9 @@ object ContactsSync {
                     ProviderContactsStore(provider, account).version(0)
                 }
             } catch (e: SecurityException) {
-                Log.w(TAG, "Could not remove synced contacts", e)
+                Failures.log(TAG, "Removing synced contacts", e)
             } catch (e: RemoteException) {
-                Log.w(TAG, "Could not remove synced contacts", e)
+                Failures.log(TAG, "Removing synced contacts", e)
             }
         }
         preferences(context).edit().clear().apply()

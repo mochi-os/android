@@ -282,10 +282,6 @@
     <string name="market_messages_inbox_title">Пораки</string>
     <string name="market_messages_send">Испрати</string>
     <string name="market_messages_thread_title">Разговор</string>
-    <string name="market_onboarding_activate">Активирај</string>
-    <string name="market_onboarding_body">Активирајте ја вашата сметка за да започнете да купувате и продавате.</string>
-    <string name="market_onboarding_dismiss">Отфрли</string>
-    <string name="market_onboarding_title">Добредојдовте на Пазарот</string>
     <string name="market_open_sidebar">Отвори мени</string>
     <string name="market_price_from">Од %1$s</string>
     <string name="market_price_high_bid">Највисока понуда: %1$s</string>

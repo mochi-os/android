@@ -215,10 +215,6 @@
     <string name="market_messages_inbox_title">පණිවිඩ</string>
     <string name="market_messages_send">යවන්න</string>
     <string name="market_messages_thread_title">සංවාදය</string>
-    <string name="market_onboarding_activate">සක්‍රිය කරන්න</string>
-    <string name="market_onboarding_body">මිලදී ගැනීම සහ විකිණීම ආරම්භ කිරීමට ඔබේ ගිණුම සක්‍රිය කරන්න.</string>
-    <string name="market_onboarding_dismiss">ඉවත ලන්න</string>
-    <string name="market_onboarding_title">Market වෙත සාදරයෙන් පිළිගනිමු</string>
     <string name="market_open_sidebar">මෙනුව විවෘත කරන්න</string>
     <string name="market_price_from">%1$s සිට</string>
     <string name="market_price_per_month">%1$s / මාසය</string>

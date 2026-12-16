@@ -441,4 +441,6 @@
     <string name="auth_unsent_signup">Код не отправлен: этот сервер не принимает новые аккаунты.</string>
     <string name="auth_unsent_address">Код не отправлен: адрес электронной почты недействителен.</string>
     <string name="file_too_large">Файл слишком большой</string>
+    <string name="common_arrow">" → "</string>
+    <string name="common_count_over">%1$s+</string>
 </resources>

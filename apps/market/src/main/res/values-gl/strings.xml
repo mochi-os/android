@@ -220,10 +220,6 @@
     <string name="market_messages_inbox_title">Mensaxes</string>
     <string name="market_messages_send">Enviar</string>
     <string name="market_messages_thread_title">Conversa</string>
-    <string name="market_onboarding_activate">Activar</string>
-    <string name="market_onboarding_body">Activa a túa conta para comezar a comprar e vender.</string>
-    <string name="market_onboarding_dismiss">Descartar</string>
-    <string name="market_onboarding_title">Benvido a Market</string>
     <string name="market_open_sidebar">Abrir menú</string>
     <string name="market_price_from">Desde %1$s</string>
     <string name="market_price_per_month">%1$s / mes</string>

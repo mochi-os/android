@@ -282,10 +282,6 @@
     <string name="market_messages_inbox_title">Паведамленні</string>
     <string name="market_messages_send">Адправіць</string>
     <string name="market_messages_thread_title">Размова</string>
-    <string name="market_onboarding_activate">Актываваць</string>
-    <string name="market_onboarding_body">Актывуйце ўліковы запіс, каб пачаць купляць і прадаваць.</string>
-    <string name="market_onboarding_dismiss">Закрыць</string>
-    <string name="market_onboarding_title">Сардэчна запрашаем на Рынак</string>
     <string name="market_open_sidebar">Адкрыць меню</string>
     <string name="market_price_from">Ад %1$s</string>
     <string name="market_price_high_bid">Найвышэйшая стаўка: %1$s</string>

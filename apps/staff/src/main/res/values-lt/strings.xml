@@ -414,7 +414,7 @@
     <string name="staff_reports_conversation_show">Rodyti pokalbį</string>
     <string name="staff_status_paid">Apmokėta</string>
     <string name="staff_status_shipped">Išsiųsta</string>
-    <string name="staff_status_delivered">Pristatyta</string>
+    <string name="staff_moderation_reason_scored">DI rizikos vertinimas</string>
     <string name="staff_status_completed">Baigta</string>
     <string name="staff_status_disputed">Ginčijama</string>
     <string name="staff_status_refunded">Grąžinta</string>
@@ -505,4 +505,5 @@
     <string name="staff_listing_factor_ai_unavailable">DI vertinimas neprieinamas</string>
     <string name="staff_listing_factor_no_factors">Žemas rezultatas be pagrindžiančių veiksnių</string>
     <string name="staff_listing_factor_parse_error">DI atsakymas neįskaitomas</string>
+    <string name="staff_listing_heading">Skelbimas</string>
 </resources>

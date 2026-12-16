@@ -199,4 +199,6 @@
     <string name="chat_message_gap_named">Неке поруке од %1$s није било могуће примити</string>
     <string name="chat_message_unknown">Послато са непознатог или избрисаног уређаја</string>
     <string name="chat_message_forwarded">Аутентичност ове поруке не може се потврдити</string>
+    <string name="chat_alone_delete">Обриши разговор</string>
+    <string name="chat_alone_message">Сви остали су напустили ово ћаскање</string>
 </resources>

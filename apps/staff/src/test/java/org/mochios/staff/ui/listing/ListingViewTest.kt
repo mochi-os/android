@@ -78,13 +78,23 @@ class ListingViewTest {
     /** Whether a read of the listing after the first is refused. */
     @Volatile private var rereadRefused = false
 
+    /** Whether every read of the listing is refused. */
+    @Volatile private var unreadable = false
+
+    /** The listing's title, as the server holds it. */
+    @Volatile private var title = "Teapot"
+
     private val reads = AtomicInteger()
 
     private val server = StaffServer { request ->
         val path = request.requestUrl!!.encodedPath
         when {
             path.endsWith("-/listings/get") ->
-                if (reads.incrementAndGet() > 1 && rereadRefused) refused("Listing is not available") else ok(view)
+                if (unreadable || (reads.incrementAndGet() > 1 && rereadRefused)) {
+                    refused("Listing is not available")
+                } else {
+                    ok(view.replace("\"title\": \"Teapot\"", "\"title\": \"$title\""))
+                }
             path.endsWith("-/listings/approve") -> ok(approved)
             else -> null
         }
@@ -185,6 +195,24 @@ class ListingViewTest {
             listOf("price", "ai_unavailable", "parse_error"),
             parseFactors(model.state.value.view!!.listing.factors).map { factor -> factor.name },
         )
+    }
+
+    @Test
+    fun `a listing that cannot be read is headed as a listing, not as an untitled one`() {
+        unreadable = true
+        val model = ListingViewModel(server.repository, SavedStateHandle(mapOf("id" to "l1")))
+        server.until { model.state.value.error != null }
+        rule.setContent { ListingScreen(onBack = {}, onOpenHistory = { _, _ -> }, onDecided = {}, viewModel = model) }
+        rule.onNodeWithText(server.context.getString(R.string.staff_listing_heading)).assertExists()
+        rule.onNodeWithText(server.context.getString(R.string.staff_listing_untitled)).assertDoesNotExist()
+    }
+
+    @Test
+    fun `a listing read with no title is headed as an untitled one`() {
+        title = ""
+        val model = model()
+        rule.setContent { ListingScreen(onBack = {}, onOpenHistory = { _, _ -> }, onDecided = {}, viewModel = model) }
+        rule.onNodeWithText(server.context.getString(R.string.staff_listing_untitled)).assertExists()
     }
 
     @Test

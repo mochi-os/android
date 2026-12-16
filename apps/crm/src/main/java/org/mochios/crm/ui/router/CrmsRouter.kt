@@ -20,13 +20,15 @@ import org.mochios.crm.model.Crm
 /**
  * Start destination: routes to the CRM the user last picked in the drawer or
  * the All CRMs list; an empty string means none was ever picked, and
- * [CrmScreen] opens the drawer.
+ * [CrmScreen] opens the drawer. [onResolve] answers whether it opened it: a
+ * link opened over the router as the app started is what opens instead, and
+ * the CRM kept was then not reopened.
  */
 @Composable
-fun CrmsRouter(onResolve: (crmId: String) -> Unit) {
+fun CrmsRouter(onResolve: (crmId: String) -> Boolean) {
     val context = LocalContext.current
     LaunchedEffect(Unit) {
-        onResolve(LastViewedStore.restore(context, CRM_FEATURE, none = ""))
+        LastViewedStore.reopen(context, CRM_FEATURE, none = "", open = onResolve)
     }
     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         CircularProgressIndicator()

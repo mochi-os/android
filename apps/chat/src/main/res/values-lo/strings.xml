@@ -190,4 +190,6 @@
     <string name="chat_message_gap_named">ບໍ່ສາມາດຮັບຂໍ້ຄວາມບາງອັນຈາກ %1$s ໄດ້</string>
     <string name="chat_message_unknown">ສົ່ງມາຈາກອຸປະກອນທີ່ບໍ່ຮູ້ຈັກ ຫຼື ຖືກລຶບແລ້ວ</string>
     <string name="chat_message_forwarded">ບໍ່ສາມາດຢືນຢັນຄວາມແທ້ຈິງຂອງຂໍ້ຄວາມນີ້ໄດ້</string>
+    <string name="chat_alone_delete">ລົບແຊັດ</string>
+    <string name="chat_alone_message">ທຸກຄົນອື່ນໄດ້ອອກຈາກການສົນທະນານີ້ແລ້ວ</string>
 </resources>

@@ -195,4 +195,6 @@
     <string name="chat_message_gap_named">د %1$s ځینې پیغامونه ترلاسه نه شول</string>
     <string name="chat_message_unknown">له یوې ناپېژندل شوې یا ړنګې شوې وسیلې لیږل شوی</string>
     <string name="chat_message_forwarded">د دې پیغام اصلیت نشي تاییدېدای</string>
+    <string name="chat_alone_delete">چټ ړنګ کړئ</string>
+    <string name="chat_alone_message">نورو ټولو دا چټ پرېښود</string>
 </resources>

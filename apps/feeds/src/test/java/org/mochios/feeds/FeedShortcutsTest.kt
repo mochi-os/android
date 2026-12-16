@@ -52,7 +52,7 @@ class FeedShortcutsTest {
         shadowOf(manager).setIsRequestPinShortcutSupported(true)
         server.dispatcher = object : Dispatcher() {
             override fun dispatch(request: RecordedRequest): MockResponse =
-                if (request.path.orEmpty().substringBefore("?") == "/feeds/-/info") {
+                if (request.path.orEmpty().substringBefore("?") == "/feeds/-/information") {
                     MockResponse().setBody("""{"data": {"feeds": [{"id": "f1", "fingerprint": "fp1", "name": "Garden"}, {"id": "f2", "fingerprint": "fp2", "name": "Other"}]}}""")
                 } else {
                     MockResponse().setResponseCode(404)

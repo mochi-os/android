@@ -191,4 +191,6 @@
     <string name="chat_message_gap_named">Àwọn ìránṣẹ́ kan láti ọ̀dọ̀ %1$s kò ṣeé gbà</string>
     <string name="chat_message_unknown">A fi ránṣẹ́ láti ẹ̀rọ àìmọ̀ tàbí èyí tí a ti pa rẹ́</string>
     <string name="chat_message_forwarded">A kò lè fìdí òtítọ́ ìfiránṣẹ́ yìí múlẹ̀</string>
+    <string name="chat_alone_delete">Pa ìjíròrò rẹ́</string>
+    <string name="chat_alone_message">Gbogbo àwọn yòókù ti fi ìjíròrò yìí sílẹ̀</string>
 </resources>

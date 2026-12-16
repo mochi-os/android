@@ -25,7 +25,7 @@ import org.mochios.android.api.toMochiError
 import org.mochios.android.auth.SessionManager
 import org.mochios.android.ui.components.LastViewedStore
 import org.mochios.android.util.REFRESH_DEBOUNCE
-import org.mochios.android.util.appendDistinct
+import org.mochios.android.util.append
 import org.mochios.android.util.mergeReload
 import org.mochios.android.model.WebSocketEvent
 import org.mochios.android.websocket.MochiWebSocket
@@ -66,8 +66,6 @@ data class ForumUiState(
     /** The user's activity notifications for this forum; null until loaded,
      *  and for the aggregate, which has no single forum to notify about. */
     val notifications: NotificationSettings? = null,
-    /** Whether the forum's posts have been read, so the app may open on it next time. */
-    val loaded: Boolean = false,
 )
 
 /**
@@ -495,7 +493,6 @@ class ForumViewModel @Inject constructor(
                     nextCursor = r.nextCursor,
                     cursor = r.cursor,
                     isLoading = false,
-                    loaded = true,
                 )
                 subscribeWebSocket(r.forum.fingerprint)
             } catch (e: Exception) {
@@ -599,7 +596,6 @@ class ForumViewModel @Inject constructor(
                     currentTag = null,
                     isLoading = false,
                     isRefreshing = false,
-                    loaded = true,
                 )
             } catch (e: CancellationException) {
                 throw e
@@ -640,7 +636,7 @@ class ForumViewModel @Inject constructor(
                     // page, and a scored list paged by position can repeat a
                     // post that moved up; duplicate ids would be duplicate
                     // LazyColumn keys, which Compose throws on.
-                    posts = appendDistinct(_uiState.value.posts, unique(r.posts)) { it.id },
+                    posts = _uiState.value.posts.append(unique(r.posts)) { it.id },
                     hasMore = r.hasMore,
                     nextCursor = r.nextCursor,
                     cursor = r.cursor,

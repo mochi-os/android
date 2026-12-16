@@ -5,6 +5,7 @@
 
 package org.mochios.crm.ui.`object`
 
+import org.mochios.android.R as MochiR
 import org.mochios.android.api.OwnedAddress
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -182,6 +183,9 @@ private fun ActivityItem(
     val line = activityLine(item, fields)
     val mutedColor = MaterialTheme.colorScheme.onSurfaceVariant
     val actor = personName(item.name, fingerprint(item.user))
+    // From the value before to the value after: a right-to-left catalogue
+    // turns the arrow, which Unicode does not mirror.
+    val arrow = stringResource(MochiR.string.common_arrow)
 
     Column(
         modifier = Modifier
@@ -203,7 +207,7 @@ private fun ActivityItem(
                             append(line.old)
                         }
                         if (line.new != null) {
-                            append(" → ")
+                            append(arrow)
                         }
                     }
                     if (line.new != null) {

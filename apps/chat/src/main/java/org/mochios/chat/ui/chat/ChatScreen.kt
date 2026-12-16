@@ -168,6 +168,7 @@ import org.mochios.android.ui.components.collectPartAsState
 import org.mochios.android.ui.components.rememberCopier
 import org.mochios.android.ui.components.rememberReplyFocus
 import org.mochios.android.util.attachmentAddress
+import org.mochios.android.util.length
 import org.mochios.android.util.segment
 import org.mochios.chat.R
 import org.mochios.chat.model.ChatDetail
@@ -176,6 +177,7 @@ import org.mochios.chat.model.ChatMessage
 import org.mochios.chat.model.ChatStatus
 import org.mochios.chat.model.ReceiptState
 import org.mochios.chat.model.active
+import org.mochios.chat.model.alone
 import org.mochios.chat.model.heading
 import org.mochios.chat.model.personAvatarUrl
 import org.mochios.chat.model.presence
@@ -390,6 +392,32 @@ private fun ChatListFailed(error: MochiError, onRetry: () -> Unit) {
             Spacer(Modifier.width(ButtonDefaults.IconSpacing))
             Text(stringResource(MochiR.string.common_retry))
         }
+    }
+}
+
+/**
+ * What sits under the messages: the answer to an invitation, the bar of a
+ * conversation everyone else has left, or the composer.
+ */
+@Composable
+internal fun ChatFoot(
+    chat: ChatDetail,
+    identity: String,
+    answering: Boolean,
+    leaving: Boolean,
+    onAccept: () -> Unit,
+    onDecline: () -> Unit,
+    onDelete: () -> Unit,
+    composer: @Composable () -> Unit,
+) {
+    if (chat.status == ChatStatus.INVITED) {
+        InvitationBar(answering = answering, onAccept = onAccept, onDecline = onDecline)
+    } else if (chat.alone(identity)) {
+        // Everyone else has gone: a message would reach nobody, and the
+        // server refuses one.
+        AloneBar(deleting = leaving, onDelete = onDelete)
+    } else {
+        composer()
     }
 }
 
@@ -928,13 +956,15 @@ private fun ChatContent(
                 }
             }
 
-            if (uiState.chat.status == ChatStatus.INVITED) {
-                InvitationBar(
-                    answering = uiState.answering,
-                    onAccept = viewModel::accept,
-                    onDecline = viewModel::decline,
-                )
-            } else {
+            ChatFoot(
+                chat = uiState.chat,
+                identity = uiState.identity,
+                answering = uiState.answering,
+                leaving = uiState.leaving,
+                onAccept = viewModel::accept,
+                onDecline = viewModel::decline,
+                onDelete = { viewModel.leaveChat(deleteLocally = true) },
+            ) {
             if (uiState.chat.active() && uiState.chat.relayed()) {
                 Row(
                     modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 2.dp),

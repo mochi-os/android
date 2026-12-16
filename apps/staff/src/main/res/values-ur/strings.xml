@@ -414,7 +414,7 @@
     <string name="staff_reports_conversation_show">گفتگو دکھائیں</string>
     <string name="staff_status_paid">ادا کیا گیا</string>
     <string name="staff_status_shipped">شپ ہو گیا</string>
-    <string name="staff_status_delivered">ڈلیور ہوگیا</string>
+    <string name="staff_moderation_reason_scored">AI خطرے کی اسکورنگ</string>
     <string name="staff_status_completed">مکمل</string>
     <string name="staff_status_disputed">متنازعہ</string>
     <string name="staff_status_refunded">refund ہو گیا</string>
@@ -503,4 +503,5 @@
     <string name="staff_listing_factor_ai_unavailable">AI اسکورنگ دستیاب نہیں</string>
     <string name="staff_listing_factor_no_factors">معاون عوامل کے بغیر کم سکور</string>
     <string name="staff_listing_factor_parse_error">AI کا جواب پڑھا نہیں جا سکا</string>
+    <string name="staff_listing_heading">لسٹنگ</string>
 </resources>

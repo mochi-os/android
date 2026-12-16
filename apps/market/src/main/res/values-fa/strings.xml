@@ -184,10 +184,6 @@
     <string name="market_listings_relist_failed">آگهی مجدد ناموفق بود</string>
     <string name="market_listings_title">آگهی‌های من</string>
     <string name="market_messages_inbox_title">پیام‌ها</string>
-    <string name="market_onboarding_activate">فعال‌سازی</string>
-    <string name="market_onboarding_body">برای شروع خرید و فروش، حساب خود را فعال کنید.</string>
-    <string name="market_onboarding_dismiss">بستن</string>
-    <string name="market_onboarding_title">به Market خوش آمدید</string>
     <string name="market_open_sidebar">باز کردن منو</string>
     <string name="market_profile_reviews_section">بازبینی‌ها</string>
     <string name="market_profile_status_banned">مسدود</string>

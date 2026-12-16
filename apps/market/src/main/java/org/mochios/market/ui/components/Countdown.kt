@@ -7,6 +7,8 @@ package org.mochios.market.ui.components
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableLongState
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.remember
@@ -54,13 +56,43 @@ fun rememberRemaining(
     onEnded: () -> Unit = {},
     clock: () -> Long = { System.currentTimeMillis() / 1000L },
 ): Long {
+    val now = rememberNow(ends, offset, onEnded, clock)
+    return (ends - now.longValue).coerceAtLeast(0L)
+}
+
+/**
+ * Whether [ends] has passed, kept current as [rememberRemaining] keeps its
+ * count, and calling [onEnded] as it does. A caller reading it is redrawn only
+ * when the answer turns, not each time the count moves, which in an auction's
+ * last hour is every second.
+ */
+@Composable
+fun rememberEnded(
+    ends: Long,
+    offset: Long = 0L,
+    onEnded: () -> Unit = {},
+    clock: () -> Long = { System.currentTimeMillis() / 1000L },
+): Boolean {
+    val now = rememberNow(ends, offset, onEnded, clock)
+    val ended by remember(ends, now) { derivedStateOf { now.longValue >= ends } }
+    return ended
+}
+
+/** The clock [rememberRemaining] and [rememberEnded] read: the server's time, moved as the count's label changes. */
+@Composable
+private fun rememberNow(
+    ends: Long,
+    offset: Long,
+    onEnded: () -> Unit,
+    clock: () -> Long,
+): MutableLongState {
     val skew by rememberUpdatedState(offset)
     val ended by rememberUpdatedState(onEnded)
-    var now by remember { mutableLongStateOf(clock() + offset) }
+    val now = remember { mutableLongStateOf(clock() + offset) }
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     LaunchedEffect(ends, lifecycle) {
-        now = clock() + skew
-        if (now >= ends) return@LaunchedEffect
+        now.longValue = clock() + skew
+        if (now.longValue >= ends) return@LaunchedEffect
         var over = false
         // delay() stops while the phone sleeps, and a wait can be an hour, so
         // the count runs only while the screen is shown and reads the clock
@@ -71,8 +103,8 @@ fun rememberRemaining(
             .collectLatest { shown ->
                 if (!shown || over) return@collectLatest
                 while (true) {
-                    now = clock() + skew
-                    val left = ends - now
+                    now.longValue = clock() + skew
+                    val left = ends - now.longValue
                     if (left <= 0L) break
                     delay(untilLabelChanges(left) * 1_000L)
                 }
@@ -80,7 +112,7 @@ fun rememberRemaining(
                 ended()
             }
     }
-    return (ends - now).coerceAtLeast(0L)
+    return now
 }
 
 /**

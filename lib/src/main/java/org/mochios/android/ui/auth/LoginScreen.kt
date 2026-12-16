@@ -46,6 +46,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import org.mochios.android.R
+import org.mochios.android.api.messageOrFallback
 import org.mochios.android.api.userMessage
 import org.mochios.android.ui.components.CodeInputBoxes
 import org.mochios.android.ui.components.MochiAlertDialog
@@ -723,7 +724,7 @@ private fun AuthErrorBanner(error: org.mochios.android.api.MochiError) {
                 )
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
-                    text = error.userMessage().ifBlank { stringResource(bodyRes) },
+                    text = error.messageOrFallback(stringResource(bodyRes)),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onErrorContainer,
                 )

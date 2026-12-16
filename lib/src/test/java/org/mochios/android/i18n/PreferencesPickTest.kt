@@ -108,9 +108,9 @@ class PreferencesPickTest {
         LanguageStore.set(context, "en")
         session = SessionManager(context)
         runBlocking {
-            session.clearAll()
+            session.signOut(session.occupant().session)
             session.saveSession("cookie", origin = session.server.value)
-            session.saveToken("settings", "token")
+            session.keepToken("settings", "token", session.moment())
         }
         val retrofit = Retrofit.Builder()
             .baseUrl("http://localhost/")

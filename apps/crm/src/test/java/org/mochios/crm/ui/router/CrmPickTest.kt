@@ -132,6 +132,7 @@ class CrmPickTest {
         val moved = mutableListOf<String>()
         drawer { id -> moved += id }
         LastViewedStore.set(context, CRM_FEATURE, "fp")
+        assertEquals("CONTROL: the CRM seeded is held", "fp", LastViewedStore.get(context, CRM_FEATURE))
         rule.onNodeWithText(context.getString(R.string.crm_all_crms)).performClick()
         rule.waitForIdle()
         assertEquals(LastViewedStore.ALL, LastViewedStore.get(context, CRM_FEATURE))
@@ -152,6 +153,7 @@ class CrmPickTest {
     @Test
     fun `leaving the picked CRM forgets it, whichever of its names was picked`() {
         LastViewedStore.set(context, CRM_FEATURE, "fp")
+        assertEquals("CONTROL: the CRM seeded is held", "fp", LastViewedStore.get(context, CRM_FEATURE))
         forgetCrm(context, "1EntityId", item)
         assertNull(LastViewedStore.get(context, CRM_FEATURE))
         LastViewedStore.set(context, CRM_FEATURE, "1EntityId")

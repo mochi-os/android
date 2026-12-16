@@ -195,4 +195,6 @@
     <string name="chat_message_gap_named">Baadhi ya ujumbe kutoka kwa %1$s haukuweza kupokelewa</string>
     <string name="chat_message_unknown">Imetumwa kutoka kwa kifaa kisichojulikana au kilichofutwa</string>
     <string name="chat_message_forwarded">Uhalisi wa ujumbe huu hauwezi kuthibitishwa</string>
+    <string name="chat_alone_delete">Futa gumzo</string>
+    <string name="chat_alone_message">Wengine wote wameondoka kwenye gumzo hili</string>
 </resources>

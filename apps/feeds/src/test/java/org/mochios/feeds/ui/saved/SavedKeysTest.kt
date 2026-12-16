@@ -74,7 +74,7 @@ class SavedKeysTest {
         server.start()
         val session = SessionManager(context)
         runBlocking {
-            session.clearAll()
+            session.signOut(session.occupant().session)
             session.setServerUrl(server.url("/").toString().trimEnd('/'))
             session.setBoundAccount("first")
         }

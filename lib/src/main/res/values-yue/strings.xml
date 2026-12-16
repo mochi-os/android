@@ -436,4 +436,6 @@
     <string name="auth_oauth_email_unverified_unnamed">嗰個帳戶嘅電郵未經驗證</string>
     <string name="auth_oauth_already_linked_unnamed">呢個帳戶已經連結咗另一個用戶</string>
     <string name="file_too_large">檔案太大</string>
+    <string name="common_arrow">" → "</string>
+    <string name="common_count_over">%1$s+</string>
 </resources>

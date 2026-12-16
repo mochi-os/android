@@ -1395,7 +1395,8 @@ class HeldImageTest {
         rule.setContent {
             MochiImage(model = address, contentDescription = "photo", modifier = Modifier.size(100.dp), onClick = {}, fallback = fallback)
         }
-        until(WAIT) { paths.any { path -> path.endsWith("fallback") } }
+        // Iterated under its lock: the server's thread appends to it meanwhile.
+        until(WAIT) { synchronized(paths) { paths.any { path -> path.endsWith("fallback") } } }
         idle()
         assertTrue(
             "THE POINT: not tappable, as if the refused image were drawn",

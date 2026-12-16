@@ -194,4 +194,6 @@
     <string name="chat_message_gap_named">Certains messages de %1$s n\'ont pas pu être reçus</string>
     <string name="chat_message_unknown">Envoyé depuis un appareil inconnu ou supprimé</string>
     <string name="chat_message_forwarded">L\'authenticité de ce message ne peut pas être confirmée</string>
+    <string name="chat_alone_delete">Supprimer le chat</string>
+    <string name="chat_alone_message">Tous les autres ont quitté cette discussion</string>
 </resources>

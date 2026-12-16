@@ -437,4 +437,6 @@
     <string name="auth_unsent_signup">Nuk u dërgua asnjë kod: ky server nuk pranon llogari të reja.</string>
     <string name="auth_unsent_address">Nuk u dërgua asnjë kod: adresa e email-it nuk është e vlefshme.</string>
     <string name="file_too_large">Skedari shumë i madh</string>
+    <string name="common_arrow">" → "</string>
+    <string name="common_count_over">%1$s+</string>
 </resources>

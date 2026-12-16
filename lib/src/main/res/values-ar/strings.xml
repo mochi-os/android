@@ -445,4 +445,6 @@
     <string name="auth_unsent_signup">لم يُرسَل أي رمز: هذا الخادم لا يقبل حسابات جديدة.</string>
     <string name="auth_unsent_address">لم يُرسَل أي رمز: عنوان البريد الإلكتروني غير صالح.</string>
     <string name="file_too_large">الملف كبير جدًا</string>
+    <string name="common_arrow">" ← "</string>
+    <string name="common_count_over">%1$s+</string>
 </resources>

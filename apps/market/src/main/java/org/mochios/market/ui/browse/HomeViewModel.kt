@@ -66,7 +66,6 @@ class HomeViewModel @Inject constructor(
         loadCategories()
         loadRecentlyViewed()
         observeSaved()
-        loadAccount()
         runSearch(reset = true)
     }
 
@@ -176,59 +175,7 @@ class HomeViewModel @Inject constructor(
         }
     }
 
-    // -- Onboarding -------------------------------------------------------
-
-    fun activateAccount() {
-        if (_state.value.activatingAccount) return
-        viewModelScope.launch {
-            _state.value = _state.value.copy(activatingAccount = true)
-            try {
-                val account = repo.activateAccount()
-                _state.value = _state.value.copy(
-                    activatingAccount = false,
-                    accountActive = !isInactiveAccount(account.status),
-                )
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                // The card stays so the user can try again.
-                _state.value = _state.value.copy(activatingAccount = false)
-                _failures.emit(e.toMochiError())
-            }
-        }
-    }
-
-    fun dismissOnboarding() {
-        _state.value = _state.value.copy(accountActive = true)
-    }
-
     // -- Internals --------------------------------------------------------
-
-    /**
-     * Whether the account is active, once read. A read that fails leaves it
-     * unknown, so an established account is not greeted as a newcomer; the
-     * search's own failure tells the user the market is unreachable.
-     */
-    private fun loadAccount() {
-        viewModelScope.launch {
-            try {
-                val account = repo.getAccount()
-                _state.value = _state.value.copy(accountActive = !isInactiveAccount(account.status))
-            } catch (e: CancellationException) {
-                throw e
-            } catch (_: Exception) {
-            }
-        }
-    }
-
-    /**
-     * An empty status is inactive too: accounts that never ran
-     * `accounts/activate` carry no `status`.
-     */
-    private fun isInactiveAccount(status: String): Boolean {
-        val key = status.trim().lowercase()
-        return key.isEmpty() || key == "inactive"
-    }
 
     /**
      * The categories name the category filter; without them the filter offers

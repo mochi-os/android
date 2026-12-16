@@ -195,4 +195,6 @@
     <string name="chat_message_gap_named">Disa mesazhe nga %1$s nuk mund të merreshin</string>
     <string name="chat_message_unknown">Dërguar nga një pajisje e panjohur ose e fshirë</string>
     <string name="chat_message_forwarded">Vërtetësia e këtij mesazhi nuk mund të konfirmohet</string>
+    <string name="chat_alone_delete">Fshi bisedën</string>
+    <string name="chat_alone_message">Të gjithë të tjerët e kanë lënë këtë bisedë</string>
 </resources>

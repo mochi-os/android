@@ -39,8 +39,8 @@ import javax.inject.Inject
 
 /**
  * UI state for [ReportsScreen]. `type` is one of
- * [org.mochios.staff.ui.components.Stored.Report.type] and `status` one of its
- * statuses; null means any.
+ * [org.mochios.staff.ui.components.reportTypeLabels]' keys and `status` one of
+ * [org.mochios.staff.ui.components.reportStatusLabels]'; null means any.
  */
 data class ReportsUiState(
     val type: String? = null,

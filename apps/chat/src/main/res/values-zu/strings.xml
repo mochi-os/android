@@ -195,4 +195,6 @@
     <string name="chat_message_gap_named">Eminye imilayezo evela ku-%1$s ayikwazanga ukutholwa</string>
     <string name="chat_message_unknown">Ithunyelwe kudivayisi engaziwa noma esusiwe</string>
     <string name="chat_message_forwarded">Ubuqiniso balo mlayezo abukwazi ukuqinisekiswa</string>
+    <string name="chat_alone_delete">Susa ingxoxo</string>
+    <string name="chat_alone_message">Bonke abanye basishiyile lesi sixoxo</string>
 </resources>

@@ -416,7 +416,7 @@
     <string name="staff_reports_conversation_show">Uri l-konversazzjoni</string>
     <string name="staff_status_paid">Imħallas</string>
     <string name="staff_status_shipped">Mibgħut</string>
-    <string name="staff_status_delivered">Mwassal</string>
+    <string name="staff_moderation_reason_scored">Valutazzjoni tar-riskju bl-AI</string>
     <string name="staff_status_completed">Lest</string>
     <string name="staff_status_disputed">Tilwim</string>
     <string name="staff_status_refunded">Irrifondut</string>
@@ -511,4 +511,5 @@
     <string name="staff_listing_factor_ai_unavailable">Il-valutazzjoni tal-AI mhix disponibbli</string>
     <string name="staff_listing_factor_no_factors">Punteġġ baxx mingħajr fatturi ta\' sostenn</string>
     <string name="staff_listing_factor_parse_error">It-tweġiba tal-AI ma tinqarax</string>
+    <string name="staff_listing_heading">Elenku</string>
 </resources>

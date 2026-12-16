@@ -414,7 +414,7 @@
     <string name="staff_reports_conversation_show">ਗੱਲਬਾਤ ਦਿਖਾਓ</string>
     <string name="staff_status_paid">ਅਦਾ ਕੀਤਾ</string>
     <string name="staff_status_shipped">ਭੇਜਿਆ ਗਿਆ</string>
-    <string name="staff_status_delivered">ਡਿਲੀਵਰ ਹੋਇਆ</string>
+    <string name="staff_moderation_reason_scored">AI ਜੋਖਮ ਸਕੋਰਿੰਗ</string>
     <string name="staff_status_completed">ਪੂਰਾ</string>
     <string name="staff_status_disputed">ਵਿਵਾਦਿਤ</string>
     <string name="staff_status_refunded">ਰਿਫੰਡ ਕੀਤਾ</string>
@@ -503,4 +503,5 @@
     <string name="staff_listing_factor_ai_unavailable">AI ਸਕੋਰਿੰਗ ਅਣਉਪਲਬਧ</string>
     <string name="staff_listing_factor_no_factors">ਸਹਾਇਕ ਕਾਰਕਾਂ ਤੋਂ ਬਿਨਾਂ ਘੱਟ ਸਕੋਰ</string>
     <string name="staff_listing_factor_parse_error">AI ਜਵਾਬ ਪੜ੍ਹਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ</string>
+    <string name="staff_listing_heading">ਲਿਸਟਿੰਗ</string>
 </resources>

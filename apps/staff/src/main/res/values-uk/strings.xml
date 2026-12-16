@@ -414,7 +414,7 @@
     <string name="staff_reports_conversation_show">Показати розмову</string>
     <string name="staff_status_paid">Оплачено</string>
     <string name="staff_status_shipped">Відправлено</string>
-    <string name="staff_status_delivered">Доставлено</string>
+    <string name="staff_moderation_reason_scored">Оцінювання ризику AI</string>
     <string name="staff_status_completed">Завершено</string>
     <string name="staff_status_disputed">Оскаржено</string>
     <string name="staff_status_refunded">Кошти повернено</string>
@@ -507,4 +507,5 @@
     <string name="staff_listing_factor_ai_unavailable">Оцінювання AI недоступне</string>
     <string name="staff_listing_factor_no_factors">Низька оцінка без підтвердних чинників</string>
     <string name="staff_listing_factor_parse_error">Відповідь AI не вдалося прочитати</string>
+    <string name="staff_listing_heading">Оголошення</string>
 </resources>

@@ -9,6 +9,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
@@ -80,9 +81,13 @@ class HomeMenuViewModel @Inject constructor(
     // to the home screen asks again.
     private var known = false
 
+    // The reading of who is signed in and their accent under way, if any:
+    // the screen's first return arrives while the start's is still asking.
+    private var reading: Job? = null
+
     init {
         source.follow()
-        viewModelScope.launch {
+        reading = viewModelScope.launch {
             // Who the device holds draws the avatar at once, offline too, until
             // the server answers.
             catching { source.held() }.getOrNull()?.let { person ->
@@ -96,10 +101,12 @@ class HomeMenuViewModel @Inject constructor(
      * Read the user's accent again, and who they are while the server has not
      * yet said; called as the home screen comes back, so one changed
      * elsewhere rings the avatar and a start without the network is made good
-     * once it returns. A failed read keeps what was shown.
+     * once it returns. A failed read keeps what was shown. A read still under
+     * way is left to finish rather than asked again beside it.
      */
     fun restyle() {
-        viewModelScope.launch { if (known) accent() else identify() }
+        if (reading?.isActive == true) return
+        reading = viewModelScope.launch { if (known) accent() else identify() }
     }
 
     /** Who is signed in, from the server, then their accent. */

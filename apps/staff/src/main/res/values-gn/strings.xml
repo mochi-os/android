@@ -414,7 +414,7 @@
     <string name="staff_reports_conversation_show">Ehechauka ñomongeta</string>
     <string name="staff_status_paid">Ohepyme\'ẽmava</string>
     <string name="staff_status_shipped">Mondopyre</string>
-    <string name="staff_status_delivered">Oñog̃uahẽma</string>
+    <string name="staff_moderation_reason_scored">AI riesgo puntaje</string>
     <string name="staff_status_completed">Oñembohu\'ãma</string>
     <string name="staff_status_disputed">Oĩva joavýpe</string>
     <string name="staff_status_refunded">Viru oñembojevýma</string>
@@ -501,4 +501,5 @@
     <string name="staff_listing_factor_ai_unavailable">AI puntaje ndaipóri</string>
     <string name="staff_listing_factor_no_factors">Puntaje michĩ, mba\'e omoañetéva\'ỹre</string>
     <string name="staff_listing_factor_parse_error">AI mbohovái ndaikatúi ojelee</string>
+    <string name="staff_listing_heading">Listado</string>
 </resources>

@@ -14,6 +14,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.mochios.android.api.MochiError
 import org.mochios.chat.model.ChatMessage
+import org.mochios.android.util.length
 import org.mochios.chat.model.ChatReceipt
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config

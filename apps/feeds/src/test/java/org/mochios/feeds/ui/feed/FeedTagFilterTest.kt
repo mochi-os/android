@@ -65,9 +65,9 @@ class FeedTagFilterTest {
             override fun dispatch(request: RecordedRequest): MockResponse {
                 val path = request.path.orEmpty().substringBefore("?")
                 return when {
-                    path == "/feeds/f1/-/info" ->
+                    path == "/feeds/f1/-/information" ->
                         ok("""{"feed": {"id": "f1", "fingerprint": "f1", "name": "Feed", "sort": "new"}, "permissions": {}}""")
-                    path == "/feeds/-/info" -> ok("""{"settings": {"sort": "new"}}""")
+                    path == "/feeds/-/information" -> ok("""{"settings": {"sort": "new"}}""")
                     path == "/feeds/f1/-/posts" || path == "/feeds/-/posts" -> {
                         val tag = request.requestUrl?.queryParameter("tag").orEmpty()
                         tags.add(tag)

@@ -195,4 +195,6 @@
     <string name="chat_message_gap_named">%1$s ਦੇ ਕੁਝ ਸੁਨੇਹੇ ਪ੍ਰਾਪਤ ਨਹੀਂ ਹੋ ਸਕੇ</string>
     <string name="chat_message_unknown">ਕਿਸੇ ਅਣਜਾਣ ਜਾਂ ਮਿਟਾਏ ਗਏ ਡਿਵਾਈਸ ਤੋਂ ਭੇਜਿਆ</string>
     <string name="chat_message_forwarded">ਇਸ ਸੁਨੇਹੇ ਦੀ ਪ੍ਰਮਾਣਿਕਤਾ ਦੀ ਪੁਸ਼ਟੀ ਨਹੀਂ ਕੀਤੀ ਜਾ ਸਕਦੀ</string>
+    <string name="chat_alone_delete">ਚੈਟ ਮਿਟਾਓ</string>
+    <string name="chat_alone_message">ਬਾਕੀ ਸਾਰੇ ਇਹ ਚੈਟ ਛੱਡ ਗਏ ਹਨ</string>
 </resources>

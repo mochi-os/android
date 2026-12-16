@@ -79,7 +79,8 @@ class CalendarsRouterTest {
             CalendarsApp.EVENT_NEW,
             CalendarsApp.EVENT_EDIT,
             CalendarsApp.newEvent(0),
-            CalendarsApp.event("event-1", 1_790_067_600),
+            CalendarsApp.event("event-1", 1_790_067_600)!!,
+            CalendarsApp.settings("calendar-1")!!,
             CalendarsApp.copyOccurrence(Instance(summary = "Tea")),
         )
         for (route in routes) {
@@ -95,6 +96,18 @@ class CalendarsRouterTest {
             CalendarsApp.event("event-1", 1_790_067_600),
         )
         assertEquals("calendars/events/new?start=0", CalendarsApp.newEvent())
+    }
+
+    /** An id is one path segment, escaped, and one no segment can carry opens nothing. */
+    @Test
+    fun `an id is escaped as one segment of the editor's and the settings' routes`() {
+        assertEquals("calendars/events/edit/a%2Fb%3Fc%23d?occurrence=0", CalendarsApp.event("a/b?c#d"))
+        assertEquals("calendars/calendar/a%2Fb%3Fc%23d/settings", CalendarsApp.settings("a/b?c#d"))
+        for (id in listOf("", ".", "..")) {
+            assertNull(id, CalendarsApp.event(id))
+            assertNull(id, CalendarsApp.settings(id))
+            assertNull(id, CalendarsApp.event(Instance(event = id, start = 5)))
+        }
     }
 
     /** A moved occurrence opens at the occurrence its override replaces, which the listing names. */
@@ -232,7 +245,7 @@ class CalendarsRouterTest {
     @Test
     fun `the new-event route cannot be confused with the edit route`() {
         assertTrue(CalendarsApp.newEvent().startsWith("calendars/events/new"))
-        assertTrue(CalendarsApp.event("new").startsWith("calendars/events/edit/"))
+        assertTrue(CalendarsApp.event("new")!!.startsWith("calendars/events/edit/"))
         assertEquals(
             "the two patterns differ before their first argument",
             "calendars/events/new",

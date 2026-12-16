@@ -436,4 +436,6 @@
     <string name="auth_unsent_signup">Ora ana kode sing dikirim: server iki ora nampa akun anyar.</string>
     <string name="auth_unsent_address">Ora ana kode sing dikirim: alamat email ora valid.</string>
     <string name="file_too_large">File kegedhèn</string>
+    <string name="common_arrow">" → "</string>
+    <string name="common_count_over">%1$s+</string>
 </resources>

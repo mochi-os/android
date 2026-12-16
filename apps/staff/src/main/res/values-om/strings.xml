@@ -414,7 +414,7 @@
     <string name="staff_reports_conversation_show">Marii agarsiisi</string>
     <string name="staff_status_paid">Kaffalame</string>
     <string name="staff_status_shipped">Ergame</string>
-    <string name="staff_status_delivered">Geejjibame</string>
+    <string name="staff_moderation_reason_scored">Qabxii balaa AI</string>
     <string name="staff_status_completed">Xumurame</string>
     <string name="staff_status_disputed">Mormii qabu</string>
     <string name="staff_status_refunded">Deebi\'e</string>
@@ -503,4 +503,5 @@
     <string name="staff_listing_factor_ai_unavailable">Qabxiin AI hin argamu</string>
     <string name="staff_listing_factor_no_factors">Qabxii gadi aanaa wantoota deeggaran malee</string>
     <string name="staff_listing_factor_parse_error">Deebiin AI hin dubbifamu</string>
+    <string name="staff_listing_heading">Tarreeffama</string>
 </resources>

@@ -416,7 +416,7 @@
     <string name="staff_reports_conversation_show">Onyesha mazungumzo</string>
     <string name="staff_status_paid">Imelipwa</string>
     <string name="staff_status_shipped">Imetumwa</string>
-    <string name="staff_status_delivered">Imewasilishwa</string>
+    <string name="staff_moderation_reason_scored">Upimaji wa hatari wa AI</string>
     <string name="staff_status_completed">Imekamilika</string>
     <string name="staff_status_disputed">Umepingwa</string>
     <string name="staff_status_refunded">Imerejeshwa</string>
@@ -505,4 +505,5 @@
     <string name="staff_listing_factor_ai_unavailable">Upimaji wa AI haupatikani</string>
     <string name="staff_listing_factor_no_factors">Alama ya chini bila vipengele vya kuunga mkono</string>
     <string name="staff_listing_factor_parse_error">Jibu la AI halisomeki</string>
+    <string name="staff_listing_heading">Orodha</string>
 </resources>

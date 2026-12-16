@@ -416,7 +416,7 @@
     <string name="staff_reports_conversation_show">Montre konvèsasyon</string>
     <string name="staff_status_paid">Peye</string>
     <string name="staff_status_shipped">Voye</string>
-    <string name="staff_status_delivered">Livre</string>
+    <string name="staff_moderation_reason_scored">Nòt risk AI</string>
     <string name="staff_status_completed">Konplete</string>
     <string name="staff_status_disputed">Konteste</string>
     <string name="staff_status_refunded">Ranbouse</string>
@@ -503,4 +503,5 @@
     <string name="staff_listing_factor_ai_unavailable">Nòt AI pa disponib</string>
     <string name="staff_listing_factor_no_factors">Nòt ba san faktè sipò</string>
     <string name="staff_listing_factor_parse_error">Pa ka li repons AI a</string>
+    <string name="staff_listing_heading">Lis</string>
 </resources>

@@ -441,4 +441,6 @@
     <string name="auth_unsent_signup">Kodas nebuvo išsiųstas: šis serveris nepriima naujų paskyrų.</string>
     <string name="auth_unsent_address">Kodas nebuvo išsiųstas: el. pašto adresas netinkamas.</string>
     <string name="file_too_large">Failas per didelis</string>
+    <string name="common_arrow">" → "</string>
+    <string name="common_count_over">%1$s+</string>
 </resources>

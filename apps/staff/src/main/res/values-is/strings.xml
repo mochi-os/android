@@ -414,7 +414,7 @@
     <string name="staff_reports_conversation_show">Sýna samtal</string>
     <string name="staff_status_paid">Greitt</string>
     <string name="staff_status_shipped">Sent</string>
-    <string name="staff_status_delivered">Afhent</string>
+    <string name="staff_moderation_reason_scored">Áhættumat gervigreindar</string>
     <string name="staff_status_completed">Lokið</string>
     <string name="staff_status_disputed">Í ágreiningi</string>
     <string name="staff_status_refunded">Endurgreitt</string>
@@ -503,4 +503,5 @@
     <string name="staff_listing_factor_ai_unavailable">Gervigreindarmat ekki tiltækt</string>
     <string name="staff_listing_factor_no_factors">Lágt stig án stuðningsþátta</string>
     <string name="staff_listing_factor_parse_error">Svar gervigreindar ólæsilegt</string>
+    <string name="staff_listing_heading">Auglýsing</string>
 </resources>

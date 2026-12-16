@@ -338,6 +338,18 @@ class ObjectFixesTest {
         assertEquals("an attachment by its name", ActivityLine(context.getString(R.string.projects_activity_attached), null, "plan.png"), lines["attached"])
     }
 
+    // Unicode does not mirror an arrow: a right-to-left catalogue writes it
+    // turned, so the change reads from before to after.
+    @Test
+    @Config(qualifiers = "+ar")
+    fun `a change's before and after are joined by the arrow its language reads them by`() {
+        val entry = Activity(id = "class", action = "updated", field = "class", oldvalue = "task", newvalue = "bug", display = ActivityDisplay(old = "Task", new = "Bug"))
+        rule.setContent { ActivityTab(activity = listOf(entry), load = LoadState.Idle, more = false, onLoadMore = {}, fields = emptyList()) }
+        rule.waitForIdle()
+        assertTrue("THE POINT", shows("Task ← Bug"))
+        assertFalse(shows("Task → Bug"))
+    }
+
     // ---- Merge requests ----
 
     private fun requestsTab(access: String = "owner") {

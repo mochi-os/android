@@ -35,7 +35,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import org.mochios.android.R as MochiR
-import org.mochios.android.api.userMessage
+import org.mochios.android.api.messageOrFallback
 import org.mochios.android.format.formatFingerprint
 import org.mochios.android.format.formatPrice
 import org.mochios.android.i18n.LocalFormat
@@ -82,7 +82,7 @@ fun PaymentsScreen(
                 )
                 is PaymentsEvent.Error -> {
                     val fallback = resources.getString(R.string.staff_payments_toast_refund_failed)
-                    snackbarHostState.showSnackbar(event.error.userMessage().ifBlank { fallback })
+                    snackbarHostState.showSnackbar(event.error.messageOrFallback(fallback))
                 }
             }
         }

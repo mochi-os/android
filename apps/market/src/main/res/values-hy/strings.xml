@@ -216,10 +216,6 @@
     <string name="market_messages_inbox_title">Հաղորդագրություններ</string>
     <string name="market_messages_send">Ուղարկել</string>
     <string name="market_messages_thread_title">Զրույց</string>
-    <string name="market_onboarding_activate">Ակտիվացնել</string>
-    <string name="market_onboarding_body">Ակտիվացրեք ձեր հաշիվը՝ գնումներ և վաճառք սկսելու համար։</string>
-    <string name="market_onboarding_dismiss">Հեռացնել</string>
-    <string name="market_onboarding_title">Բարի գալուստ Market</string>
     <string name="market_open_sidebar">Բացել մենյուն</string>
     <string name="market_price_from">%1$s-ից</string>
     <string name="market_price_per_month">%1$s / ամիս</string>

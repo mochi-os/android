@@ -414,7 +414,7 @@
     <string name="staff_reports_conversation_show">Näita vestlust</string>
     <string name="staff_status_paid">Makstud</string>
     <string name="staff_status_shipped">Saadetud</string>
-    <string name="staff_status_delivered">Tarnitud</string>
+    <string name="staff_moderation_reason_scored">AI riskihindamine</string>
     <string name="staff_status_completed">Lõpetatud</string>
     <string name="staff_status_disputed">Vaidluses</string>
     <string name="staff_status_refunded">Tagasimakstud</string>
@@ -503,4 +503,5 @@
     <string name="staff_listing_factor_ai_unavailable">AI-hindamine pole saadaval</string>
     <string name="staff_listing_factor_no_factors">Madal skoor ilma toetavate teguriteta</string>
     <string name="staff_listing_factor_parse_error">AI vastus on loetamatu</string>
+    <string name="staff_listing_heading">Kuulutus</string>
 </resources>

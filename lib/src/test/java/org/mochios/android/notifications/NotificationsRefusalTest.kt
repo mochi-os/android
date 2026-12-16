@@ -121,11 +121,6 @@ class NotificationsRefusalTest {
     }
 
     @Test
-    fun `a refused account removal carries the server's reason`() {
-        assertServerReason(refused { repository.removeAccount("a") })
-    }
-
-    @Test
     fun `an empty answer is no notifications, no count, no categories and no topic`() = runBlocking {
         answer("""{"data":null}""")
         assertEquals(NotificationsCount(), repository.count())

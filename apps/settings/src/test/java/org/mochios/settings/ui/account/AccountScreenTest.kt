@@ -85,7 +85,7 @@ class AccountScreenTest {
             .build()
         val api = retrofit.create(AccountApi::class.java)
         val session = SessionManager(context)
-        runBlocking { session.clearAll() }
+        runBlocking { session.signOut(session.occupant().session) }
         val made = AccountViewModel(api, SettingsStepUpClient(api, PasskeyManager(context, SessionManager(context))), Downloads(context, FileStore(context)))
         val deadline = System.currentTimeMillis() + 5_000
         while (made.uiState.value.identity.username.isEmpty()) {

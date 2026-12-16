@@ -545,7 +545,7 @@ open class MainActivity : ComponentActivity() {
             session = uri.getQueryParameter("session"),
         )
         if (link == null) {
-            Log.w(TAG, "Unknown market checkout outcome: $uri")
+            Log.w(TAG, "Unknown market checkout outcome: ${uriName(uri)}")
             return
         }
         pendingLink.value = link

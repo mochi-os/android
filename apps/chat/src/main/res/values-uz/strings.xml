@@ -196,4 +196,6 @@
     <string name="chat_message_gap_named">%1$s yuborgan ayrim xabarlarni qabul qilib bo\'lmadi</string>
     <string name="chat_message_unknown">Noma\'lum yoki o\'chirilgan qurilmadan yuborilgan</string>
     <string name="chat_message_forwarded">Bu xabarning haqiqiyligini tasdiqlab bo\'lmaydi</string>
+    <string name="chat_alone_delete">Suhbatni oʻchirish</string>
+    <string name="chat_alone_message">Qolganlarning hammasi bu suhbatni tark etdi</string>
 </resources>

@@ -7,6 +7,9 @@ package org.mochios.chat.ui.chat
 
 import android.net.Uri
 import android.os.Looper
+import androidx.compose.material3.Text
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithText
 import androidx.lifecycle.SavedStateHandle
 import com.google.gson.Gson
 import kotlinx.coroutines.CoroutineScope
@@ -25,12 +28,15 @@ import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mochios.android.auth.SessionManager
 import org.mochios.android.files.FileStore
+import org.mochios.android.util.length
 import org.mochios.android.websocket.MochiWebSocket
 import org.mochios.android.websocket.SocketSession
+import org.mochios.chat.R
 import org.mochios.chat.api.ChatApi
 import org.mochios.chat.data.PinnedChatsStore
 import org.mochios.chat.data.UnreadChatsStore
@@ -57,6 +63,9 @@ import java.util.concurrent.TimeUnit
 @Config(sdk = [35])
 class ChatComposerTest {
 
+    @get:Rule
+    val rule = createComposeRule()
+
     private val context = RuntimeEnvironment.getApplication()
     private lateinit var server: MockWebServer
     private lateinit var socket: MochiWebSocket
@@ -80,6 +89,9 @@ class ChatComposerTest {
     /** The refusal's label key, where the core sends one. */
     @Volatile private var sendLabel: String? = null
 
+    /** Set, the conversation's roster holds the user alone: everyone else has left. */
+    @Volatile private var alone = false
+
     @Before
     fun begin() {
         server = MockWebServer()
@@ -89,10 +101,10 @@ class ChatComposerTest {
                 val query = request.path.orEmpty().substringAfter("?", "")
                 requests.add(Taken(path, URLDecoder.decode(request.body.readUtf8(), "UTF-8")))
                 return when (path) {
-                    "/chat/c1/-/view" -> ok(
-                        """{"chat": {"id": "c1", "key": "", "name": "Talk", "status": "active",
-                            "members": [{"id": "a1", "name": "Al"}, {"id": "b1", "name": "Bea"}]}, "identity": "a1"}""",
-                    )
+                    "/chat/c1/-/view" -> {
+                        val members = if (alone) """[{"id": "a1", "name": "Al"}]""" else """[{"id": "a1", "name": "Al"}, {"id": "b1", "name": "Bea"}]"""
+                        ok("""{"chat": {"id": "c1", "key": "", "name": "Talk", "status": "active", "members": $members}, "identity": "a1"}""")
+                    }
                     "/chat/c1/-/messages" -> if (query.contains("thread=m1")) {
                         ok("""{"messages": [{"id": "t1", "chat": "c1", "member": "b1", "name": "Bea", "body": "In the thread", "created": 150, "thread": "m1"}], "more": false}""")
                     } else {
@@ -523,5 +535,40 @@ class ChatComposerTest {
         model.closeThread()
         assertNull(model.uiState.value.editing)
         assertEquals("", model.uiState.value.editDraft)
+    }
+
+    /** The foot of the conversation the model read, with a stand-in for the composer. */
+    private fun foot(model: ChatViewModel) {
+        val state = model.uiState.value
+        rule.setContent {
+            ChatFoot(
+                chat = state.chat,
+                identity = state.identity,
+                answering = false,
+                leaving = false,
+                onAccept = {},
+                onDecline = {},
+                onDelete = {},
+            ) {
+                Text("the composer")
+            }
+        }
+        rule.waitForIdle()
+    }
+
+    @Test
+    fun `a conversation everyone else has left shows the bar in place of the composer`() {
+        alone = true
+        foot(open())
+        rule.onNodeWithText(context.getString(R.string.chat_alone_message)).assertExists()
+        rule.onNodeWithText(context.getString(R.string.chat_alone_delete), useUnmergedTree = true).assertExists()
+        rule.onNodeWithText("the composer").assertDoesNotExist()
+    }
+
+    @Test
+    fun `a conversation another member is still in keeps the composer and no bar`() {
+        foot(open())
+        rule.onNodeWithText("the composer").assertExists()
+        rule.onNodeWithText(context.getString(R.string.chat_alone_message)).assertDoesNotExist()
     }
 }

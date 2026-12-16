@@ -195,4 +195,6 @@
     <string name="chat_message_gap_named">מע האָט נישט געקענט באַקומען עטלעכע בריוו פֿון %1$s</string>
     <string name="chat_message_unknown">געשיקט פֿון אַן אומבאַקאַנט אָדער אויסגעמעקט מכשיר</string>
     <string name="chat_message_forwarded">מע קען ניט באַשטעטיקן אַז דער מעסעדזש איז עכט</string>
+    <string name="chat_alone_delete">אויסמעקן שמועס</string>
+    <string name="chat_alone_message">אַלע אַנדערע האָבן פֿאַרלאָזט דעם שמועס</string>
 </resources>

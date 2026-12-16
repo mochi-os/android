@@ -302,8 +302,13 @@ fun BoardCard(
                         }
                     }
                     val person: (String) -> String? = { id -> people.find { member -> member.id == id }?.name }
+                    // Another of the project's objects by its title, never its id.
+                    val named: (String) -> String? = { id ->
+                        uiState.objects.find { other -> other.id == id }
+                            ?.let { other -> objectTitle(other, projectDetails?.classes.orEmpty(), prefix) }
+                    }
                     val shown = bodyFields.mapNotNull { field ->
-                        fieldDisplay(field.fieldtype, obj.stringValue(field.id), format, field.name, choice(field), person)
+                        fieldDisplay(field.fieldtype, obj.stringValue(field.id), format, field.name, choice(field), person, named)
                     }
                     if (shown.isNotEmpty()) {
                         Spacer(modifier = Modifier.height(4.dp))

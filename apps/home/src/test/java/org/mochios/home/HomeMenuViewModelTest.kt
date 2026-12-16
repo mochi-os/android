@@ -144,6 +144,29 @@ class HomeMenuViewModelTest {
         assertEquals("Ada on this phone", model.state.value.name)
     }
 
+    // The home screen's first return arrives as it opens, while the start is
+    // still asking: it asked who is signed in, and for the style, a second time.
+    @Test
+    fun `a return while the start is still asking who is signed in asks nothing more`() {
+        val asking = CompletableDeferred<Person>()
+        val source = Source().apply {
+            this.asking = asking
+            accent = "#00ff00"
+        }
+        val model = model(source)
+        model.restyle()
+        settle()
+        assertEquals("THE POINT: one identity request", 1, source.asked)
+        asking.complete(Person("p1", "Ada"))
+        settle()
+        assertEquals("and one style request", listOf("p1"), source.styled)
+        assertEquals("#00ff00", model.state.value.accent)
+        model.restyle()
+        settle()
+        assertEquals("once known, a return reads the accent alone", 1, source.asked)
+        assertEquals(listOf("p1", "p1"), source.styled)
+    }
+
     @Test
     fun `it follows the count and knows who is signed in`() {
         val source = Source()

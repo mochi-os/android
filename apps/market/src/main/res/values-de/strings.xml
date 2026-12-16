@@ -184,10 +184,6 @@
     <string name="market_listings_relist_failed">Erneutes Einstellen fehlgeschlagen</string>
     <string name="market_listings_title">Meine Angebote</string>
     <string name="market_messages_inbox_title">Nachrichten</string>
-    <string name="market_onboarding_activate">Aktivieren</string>
-    <string name="market_onboarding_body">Aktivieren Sie Ihr Konto, um zu kaufen und zu verkaufen.</string>
-    <string name="market_onboarding_dismiss">Schließen</string>
-    <string name="market_onboarding_title">Willkommen bei Market</string>
     <string name="market_open_sidebar">Menü öffnen</string>
     <string name="market_profile_reviews_section">Bewertungen</string>
     <string name="market_profile_status_banned">Gesperrt</string>

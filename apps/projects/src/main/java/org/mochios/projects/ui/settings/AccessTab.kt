@@ -157,7 +157,7 @@ fun AccessTab(
                             )
                             Spacer(Modifier.width(12.dp))
                             Text(
-                                person.name.ifBlank { person.id },
+                                personName(person.name, fingerprint(person.id)),
                                 style = MaterialTheme.typography.bodyLarge,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,

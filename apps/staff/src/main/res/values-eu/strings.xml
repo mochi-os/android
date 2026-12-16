@@ -414,7 +414,7 @@
     <string name="staff_reports_conversation_show">Erakutsi elkarrizketa</string>
     <string name="staff_status_paid">Ordainduta</string>
     <string name="staff_status_shipped">Bidalita</string>
-    <string name="staff_status_delivered">Bidalita</string>
+    <string name="staff_moderation_reason_scored">AA bidezko arrisku-puntuazioa</string>
     <string name="staff_status_completed">Osatua</string>
     <string name="staff_status_disputed">Eztabaidatua</string>
     <string name="staff_status_refunded">Itzulia</string>
@@ -503,4 +503,5 @@
     <string name="staff_listing_factor_ai_unavailable">AA bidezko puntuazioa ez dago erabilgarri</string>
     <string name="staff_listing_factor_no_factors">Puntuazio baxua, oinarrizko faktorerik gabe</string>
     <string name="staff_listing_factor_parse_error">AAren erantzuna ezin da irakurri</string>
+    <string name="staff_listing_heading">Zerrendapena</string>
 </resources>

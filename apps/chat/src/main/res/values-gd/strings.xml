@@ -202,4 +202,6 @@
     <string name="chat_message_gap_named">Cha b\' urrainn dhuinn cuid de na teachdaireachdan o %1$s fhaighinn</string>
     <string name="chat_message_unknown">Air a chur o uidheam neo-aithnichte no air a sguabadh às</string>
     <string name="chat_message_forwarded">Cha ghabh fìreantachd na teachdaireachd seo a dhearbhadh</string>
+    <string name="chat_alone_delete">Sguab às còmhradh</string>
+    <string name="chat_alone_message">Dh\'fhàg a h-uile duine eile an còmhradh seo</string>
 </resources>

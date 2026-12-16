@@ -203,4 +203,6 @@
     <string name="chat_message_gap_named">Nekaterih sporočil od %1$s ni bilo mogoče prejeti</string>
     <string name="chat_message_unknown">Poslano z neznane ali izbrisane naprave</string>
     <string name="chat_message_forwarded">Pristnosti tega sporočila ni mogoče potrditi</string>
+    <string name="chat_alone_delete">Izbriši klepet</string>
+    <string name="chat_alone_message">Vsi ostali so zapustili ta klepet</string>
 </resources>

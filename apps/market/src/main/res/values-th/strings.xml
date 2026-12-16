@@ -184,10 +184,6 @@
     <string name="market_listings_relist_failed">ไม่สามารถลงประกาศใหม่ได้</string>
     <string name="market_listings_title">รายการของฉัน</string>
     <string name="market_messages_inbox_title">ข้อความ</string>
-    <string name="market_onboarding_activate">เปิดใช้งาน</string>
-    <string name="market_onboarding_body">เปิดใช้งานบัญชีเพื่อเริ่มซื้อและขาย</string>
-    <string name="market_onboarding_dismiss">ปิด</string>
-    <string name="market_onboarding_title">ยินดีต้อนรับสู่ Market</string>
     <string name="market_open_sidebar">เปิดเมนู</string>
     <string name="market_profile_reviews_section">รีวิว</string>
     <string name="market_profile_status_banned">ถูกแบน</string>

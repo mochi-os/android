@@ -414,7 +414,7 @@
     <string name="staff_reports_conversation_show">Mostrar conversa</string>
     <string name="staff_status_paid">Pago</string>
     <string name="staff_status_shipped">Enviado</string>
-    <string name="staff_status_delivered">Entregue</string>
+    <string name="staff_moderation_reason_scored">Pontuação de risco por IA</string>
     <string name="staff_status_completed">Concluído</string>
     <string name="staff_status_disputed">Em disputa</string>
     <string name="staff_status_refunded">Reembolsado</string>
@@ -503,4 +503,5 @@
     <string name="staff_listing_factor_ai_unavailable">Pontuação por IA indisponível</string>
     <string name="staff_listing_factor_no_factors">Pontuação baixa sem fatores que a sustentem</string>
     <string name="staff_listing_factor_parse_error">Resposta da IA ilegível</string>
+    <string name="staff_listing_heading">Anúncio</string>
 </resources>

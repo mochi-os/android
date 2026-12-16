@@ -414,7 +414,7 @@
     <string name="staff_reports_conversation_show">Показать переписку</string>
     <string name="staff_status_paid">Оплачено</string>
     <string name="staff_status_shipped">Отправлено</string>
-    <string name="staff_status_delivered">Доставлено</string>
+    <string name="staff_moderation_reason_scored">Оценка риска ИИ</string>
     <string name="staff_status_completed">Завершено</string>
     <string name="staff_status_disputed">Оспорено</string>
     <string name="staff_status_refunded">Возвращено</string>
@@ -507,4 +507,5 @@
     <string name="staff_listing_factor_ai_unavailable">Оценка ИИ недоступна</string>
     <string name="staff_listing_factor_no_factors">Низкий счёт без подтверждающих факторов</string>
     <string name="staff_listing_factor_parse_error">Ответ ИИ не удалось прочитать</string>
+    <string name="staff_listing_heading">Объявление</string>
 </resources>

@@ -186,7 +186,7 @@ class GatedServerTest {
         FakeKeystore.install()
         session = SessionManager(context)
         runBlocking {
-            session.clearAll()
+            session.signOut(session.occupant().session)
             session.setServerUrl(here())
         }
     }

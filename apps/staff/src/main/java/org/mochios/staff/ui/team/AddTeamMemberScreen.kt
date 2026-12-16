@@ -53,7 +53,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import org.mochios.android.R as MochiR
-import org.mochios.android.api.userMessage
+import org.mochios.android.api.messageOrFallback
 import org.mochios.android.format.formatFingerprint
 import org.mochios.android.ui.components.MetaRow
 import org.mochios.android.ui.components.MochiAlertDialog
@@ -131,9 +131,7 @@ fun AddTeamMemberScreen(
                 ) {
                     state.error?.let { error ->
                         Text(
-                            text = error.userMessage().ifBlank {
-                                stringResource(R.string.staff_team_toast_add_failed)
-                            },
+                            text = error.messageOrFallback(stringResource(R.string.staff_team_toast_add_failed)),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.error,
                         )

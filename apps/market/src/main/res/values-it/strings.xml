@@ -184,10 +184,6 @@
     <string name="market_listings_relist_failed">Impossibile rimettere in elenco</string>
     <string name="market_listings_title">I miei annunci</string>
     <string name="market_messages_inbox_title">Messaggi</string>
-    <string name="market_onboarding_activate">Attiva</string>
-    <string name="market_onboarding_body">Attiva il tuo account per iniziare a comprare e vendere.</string>
-    <string name="market_onboarding_dismiss">Ignora</string>
-    <string name="market_onboarding_title">Benvenuto nel Market</string>
     <string name="market_open_sidebar">Apri menu</string>
     <string name="market_profile_reviews_section">Recensioni</string>
     <string name="market_profile_status_banned">Bandito</string>

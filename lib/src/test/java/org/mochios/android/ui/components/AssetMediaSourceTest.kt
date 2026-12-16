@@ -56,7 +56,7 @@ class AssetMediaSourceTest {
 
     private fun origin() = server.url("/").toString().trimEnd('/')
 
-    private fun client() = AssetHttpModule.assetClient(server = ::origin, token = { app -> "token-$app" }, asset = { null }, jar = jar, account = { "alice" })
+    private fun client() = AssetHttpModule.assetClient(server = ::origin, asset = { app -> "asset-$app" }, jar = jar, account = { "alice" })
 
     @Before
     fun start() {
@@ -87,7 +87,7 @@ class AssetMediaSourceTest {
     }
 
     @Test
-    fun `an own clip is read in ranges with the session and its app's token`() {
+    fun `an own clip is read in ranges with its app's asset token`() {
         val address = "/feeds/1abc/-/attachments/9"
         val source = AssetMediaSource(client(), origin() + address, assetHeaders(OwnedAddress.of(address), "alice"))
         assertEquals(clip.size.toLong(), source.size)
@@ -95,7 +95,7 @@ class AssetMediaSourceTest {
         assertArrayEquals("a read stops at its block's end", clip.copyOfRange(262_100, 262_144), across)
         assertArrayEquals(clip.copyOfRange(262_144, 262_344), read(source, 262_144, 200))
         assertNull("past the end", read(source, clip.size.toLong(), 10))
-        assertTrue(seen.all { it.getHeader("Authorization") == "Bearer token-feeds" && it.getHeader("Cookie") == "session=s3cret" })
+        assertTrue(seen.all { it.getHeader("Authorization") == "Bearer asset-feeds" && it.getHeader("Cookie") == null })
         assertTrue("the mark never leaves the phone", seen.all { it.getHeader(OWNED) == null })
         assertEquals(listOf("bytes=0-262143", "bytes=262144-524287", "bytes=524288-786431"), seen.map { it.getHeader("Range") })
     }

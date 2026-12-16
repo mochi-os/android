@@ -416,7 +416,7 @@
     <string name="staff_reports_conversation_show">Ցույց տալ զրույցը</string>
     <string name="staff_status_paid">Վճարված</string>
     <string name="staff_status_shipped">Առաքվել է</string>
-    <string name="staff_status_delivered">Առաքված է</string>
+    <string name="staff_moderation_reason_scored">AI ռիսկի գնահատում</string>
     <string name="staff_status_completed">Ավարտված</string>
     <string name="staff_status_disputed">Վիճարկված է</string>
     <string name="staff_status_refunded">Վերադարձված է</string>
@@ -505,4 +505,5 @@
     <string name="staff_listing_factor_ai_unavailable">AI գնահատումն անհասանելի է</string>
     <string name="staff_listing_factor_no_factors">Ցածր միավոր առանց հիմնավորող գործոնների</string>
     <string name="staff_listing_factor_parse_error">AI պատասխանն անընթեռնելի է</string>
+    <string name="staff_listing_heading">Հայտարարություն</string>
 </resources>

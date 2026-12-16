@@ -96,7 +96,7 @@ class FeedInstantTest {
             override fun dispatch(request: RecordedRequest): MockResponse {
                 val path = request.path.orEmpty().substringBefore("?")
                 return when (path) {
-                    "/feeds/f1/-/info" ->
+                    "/feeds/f1/-/information" ->
                         ok("""{"feed": {"id": "f1", "fingerprint": "fp1", "name": "Feed", "owner": 1}, "permissions": {}}""")
                     "/feeds/f1/-/posts" -> ok("""{"posts": [${post()}]}""")
                     "/feeds/f1/-/p1", "/feeds/fp1/-/p1" -> ok("""{"posts": [${post()}], "permissions": {}}""")

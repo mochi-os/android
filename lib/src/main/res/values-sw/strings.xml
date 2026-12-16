@@ -437,4 +437,6 @@
     <string name="auth_unsent_signup">Hakuna msimbo uliotumwa: seva hii haipokei akaunti mpya.</string>
     <string name="auth_unsent_address">Hakuna msimbo uliotumwa: anwani ya barua pepe si sahihi.</string>
     <string name="file_too_large">Faili kubwa sana</string>
+    <string name="common_arrow">" → "</string>
+    <string name="common_count_over">%1$s+</string>
 </resources>

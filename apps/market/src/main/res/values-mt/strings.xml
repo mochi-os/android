@@ -215,10 +215,6 @@
     <string name="market_messages_inbox_title">Messaġġi</string>
     <string name="market_messages_send">Ibgħat</string>
     <string name="market_messages_thread_title">Konversazzjoni</string>
-    <string name="market_onboarding_activate">Attiva</string>
-    <string name="market_onboarding_body">Attiva l-kont tiegħek biex tibda tixtri u tbigħ.</string>
-    <string name="market_onboarding_dismiss">Warrab</string>
-    <string name="market_onboarding_title">Merħba fil-Market</string>
     <string name="market_open_sidebar">Iftaħ menu</string>
     <string name="market_price_from">Minn %1$s</string>
     <string name="market_price_per_month">%1$s / xahar</string>

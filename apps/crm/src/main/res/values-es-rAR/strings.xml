@@ -34,13 +34,10 @@
     <string name="crm_views_delete_title">Eliminá la vista</string>
 
     <string name="crm_find_recommended">Recomendados</string>
-    <string name="crm_create_object_parent">Categoría superior</string>
     <string name="crm_option_icon">Ícono</string>
     <string name="crm_views_move_up">Mover hacia arriba</string>
     <string name="crm_views_move_down">Mover hacia abajo</string>
-    <string name="crm_parent_label">Categoría superior</string>
     <string name="crm_comment_remove_attachment">Quitar adjunto</string>
-    <string name="crm_move_position_top">Mejores</string>
     <string name="crm_class_move_up">Mover hacia arriba</string>
     <string name="crm_class_move_down">Mover hacia abajo</string>
     <string name="crm_field_required">Requerido</string>
@@ -93,5 +90,4 @@
         <item quantity="one">No se pudo agregar %1$s adjunto: %2$s</item>
         <item quantity="other">No se pudieron agregar %1$s adjuntos: %2$s</item>
     </plurals>
-    <string name="crm_export_csv_parent">Categoría superior</string>
 </resources>

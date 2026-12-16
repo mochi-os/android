@@ -215,10 +215,6 @@
     <string name="market_messages_inbox_title">Ergaalee</string>
     <string name="market_messages_send">Ergi</string>
     <string name="market_messages_thread_title">Marii</string>
-    <string name="market_onboarding_activate">Kaasi</string>
-    <string name="market_onboarding_body">Bittaa fi gurgurtaa jalqabuuf herrega kee kakaasi.</string>
-    <string name="market_onboarding_dismiss">Dhiisi</string>
-    <string name="market_onboarding_title">Baga gara Market dhuftan</string>
     <string name="market_open_sidebar">Menyuu bani</string>
     <string name="market_price_from">%1$s irraa</string>
     <string name="market_price_per_month">%1$s / ji\'a</string>

@@ -414,7 +414,7 @@
     <string name="staff_reports_conversation_show">Rādīt sarunu</string>
     <string name="staff_status_paid">Apmaksāts</string>
     <string name="staff_status_shipped">Nosūtīts</string>
-    <string name="staff_status_delivered">Piegādāts</string>
+    <string name="staff_moderation_reason_scored">AI riska vērtēšana</string>
     <string name="staff_status_completed">Pabeigts</string>
     <string name="staff_status_disputed">Strīdīgs</string>
     <string name="staff_status_refunded">Atmaksāts</string>
@@ -505,4 +505,5 @@
     <string name="staff_listing_factor_ai_unavailable">AI vērtēšana nav pieejama</string>
     <string name="staff_listing_factor_no_factors">Zems rezultāts bez pamatojošiem faktoriem</string>
     <string name="staff_listing_factor_parse_error">AI atbilde nav nolasāma</string>
+    <string name="staff_listing_heading">Sludinājums</string>
 </resources>

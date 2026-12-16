@@ -6,7 +6,6 @@
 package org.mochios.staff
 
 import android.os.Looper
-import com.google.gson.Gson
 import kotlinx.coroutines.runBlocking
 import okhttp3.OkHttpClient
 import okhttp3.Response
@@ -16,6 +15,7 @@ import okhttp3.mockwebserver.Dispatcher
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
 import okhttp3.mockwebserver.RecordedRequest
+import org.mochios.android.api.ApiClient
 import org.mochios.android.auth.SessionManager
 import org.mochios.android.i18n.AppContext
 import org.mochios.android.websocket.MochiWebSocket
@@ -80,13 +80,15 @@ class StaffServer(private val answer: (RecordedRequest) -> MockResponse?) {
         val base = server.url("/").toString().trimEnd('/')
         val api = Retrofit.Builder()
             .baseUrl(server.url("/staff/"))
-            .addConverterFactory(GsonConverterFactory.create())
+            // The app's own parser, which reads SQLite's 0/1 flags as
+            // Booleans and a null as the field's default.
+            .addConverterFactory(GsonConverterFactory.create(ApiClient.provideGson()))
             .build()
             .create(StaffApi::class.java)
         repository = StaffRepository(api)
         session = SessionManager(context)
         runBlocking { session.setServerUrl(base) }
-        socket = MochiWebSocket(OkHttpClient(), Gson(), object : SocketSession {
+        socket = MochiWebSocket(OkHttpClient(), ApiClient.provideGson(), object : SocketSession {
             override suspend fun serverUrl(): String = base
 
             override suspend fun token(app: String): String? = "token"

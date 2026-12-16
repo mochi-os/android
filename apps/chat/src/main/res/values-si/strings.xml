@@ -195,4 +195,6 @@
     <string name="chat_message_gap_named">%1$s වෙතින් සමහර පණිවිඩ ලැබීමට නොහැකි විය</string>
     <string name="chat_message_unknown">නොදන්නා හෝ මකා දැමූ උපාංගයකින් යවන ලදී</string>
     <string name="chat_message_forwarded">මෙම පණිවිඩයේ සත්‍යතාව තහවුරු කළ නොහැක</string>
+    <string name="chat_alone_delete">චැට් එක මකන්න</string>
+    <string name="chat_alone_message">අනෙක් සියල්ලන්ම මෙම කතාබහෙන් ඉවත් වී ඇත</string>
 </resources>

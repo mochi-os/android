@@ -126,7 +126,7 @@ class EndpointAccountTest {
         session = SessionManager(context)
         // B is the account bound, switched to from A.
         runBlocking {
-            session.clearAll()
+            session.signOut(session.occupant().session)
             session.setServerUrl(origin())
         }
         adopt("B")

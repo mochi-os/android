@@ -184,10 +184,6 @@
     <string name="market_listings_relist_failed">Αποτυχία επανακαταχώρισης</string>
     <string name="market_listings_title">Οι αγγελίες μου</string>
     <string name="market_messages_inbox_title">Μηνύματα</string>
-    <string name="market_onboarding_activate">Ενεργοποίηση</string>
-    <string name="market_onboarding_body">Ενεργοποιήστε τον λογαριασμό σας για να αρχίσετε να αγοράζετε και να πουλάτε.</string>
-    <string name="market_onboarding_dismiss">Απόρριψη</string>
-    <string name="market_onboarding_title">Καλώς ορίσατε στο Market</string>
     <string name="market_open_sidebar">Άνοιγμα μενού</string>
     <string name="market_profile_reviews_section">Κριτικές</string>
     <string name="market_profile_status_banned">Αποκλεισμένος</string>

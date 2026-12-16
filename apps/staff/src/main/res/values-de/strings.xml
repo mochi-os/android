@@ -414,7 +414,7 @@
     <string name="staff_reports_conversation_show">Gespräch anzeigen</string>
     <string name="staff_status_paid">Bezahlt</string>
     <string name="staff_status_shipped">Versendet</string>
-    <string name="staff_status_delivered">Geliefert</string>
+    <string name="staff_moderation_reason_scored">KI-Risikobewertung</string>
     <string name="staff_status_completed">Abgeschlossen</string>
     <string name="staff_status_disputed">Strittig</string>
     <string name="staff_status_refunded">Erstattet</string>
@@ -503,4 +503,5 @@
     <string name="staff_listing_factor_ai_unavailable">KI-Bewertung nicht verfügbar</string>
     <string name="staff_listing_factor_no_factors">Niedrige Punktzahl ohne begründende Faktoren</string>
     <string name="staff_listing_factor_parse_error">KI-Antwort nicht lesbar</string>
+    <string name="staff_listing_heading">Angebot</string>
 </resources>

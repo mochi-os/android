@@ -220,10 +220,6 @@
     <string name="market_messages_inbox_title">Skilaboð</string>
     <string name="market_messages_send">Senda</string>
     <string name="market_messages_thread_title">Samtal</string>
-    <string name="market_onboarding_activate">Virkja</string>
-    <string name="market_onboarding_body">Virkjaðu reikninginn þinn til að byrja að kaupa og selja.</string>
-    <string name="market_onboarding_dismiss">Hunsa</string>
-    <string name="market_onboarding_title">Velkomin í Market</string>
     <string name="market_open_sidebar">Opna valmynd</string>
     <string name="market_price_from">Frá %1$s</string>
     <string name="market_price_per_month">%1$s / mánuði</string>

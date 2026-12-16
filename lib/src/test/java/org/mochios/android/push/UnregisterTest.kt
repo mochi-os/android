@@ -49,7 +49,7 @@ class UnregisterTest {
     fun begin() {
         FakeKeystore.install()
         sessions = SessionManager(context)
-        runBlocking { sessions.clearAll() }
+        runBlocking { sessions.signOut(sessions.occupant().session) }
     }
 
     // Swallowed with the failures, a cancellation let the sign-out around it

@@ -441,4 +441,6 @@
     <string name="auth_unsent_signup">Cha deach còd sam bith a chur: chan eil am frithealaiche seo a\' gabhail ri cunntasan ùra.</string>
     <string name="auth_unsent_address">Cha deach còd sam bith a chur: chan eil an seòladh puist-d dligheach.</string>
     <string name="file_too_large">Tha am faidhle ro mhòr</string>
+    <string name="common_arrow">" → "</string>
+    <string name="common_count_over">%1$s+</string>
 </resources>

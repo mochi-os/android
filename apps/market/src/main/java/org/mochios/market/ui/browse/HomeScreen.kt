@@ -27,14 +27,12 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.SearchOff
-import androidx.compose.material.icons.filled.Storefront
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -47,7 +45,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -168,8 +165,6 @@ fun HomeScreen(
                 )
             },
             onToggleSave = viewModel::toggleSave,
-            onActivateAccount = viewModel::activateAccount,
-            onDismissOnboarding = viewModel::dismissOnboarding,
             onClearRecent = viewModel::clearRecentlyViewed,
         )
     }
@@ -203,8 +198,6 @@ internal fun HomeContent(
     onRetry: () -> Unit,
     onListingClick: (Listing) -> Unit,
     onToggleSave: (Listing) -> Unit,
-    onActivateAccount: () -> Unit,
-    onDismissOnboarding: () -> Unit,
     onClearRecent: () -> Unit,
 ) {
     val gridState = rememberLazyGridState()
@@ -231,13 +224,6 @@ internal fun HomeContent(
 
     val isColdStart = state.query.isBlank() && state.filters.isEmpty()
     Column(modifier = Modifier.fillMaxSize().padding(padding)) {
-        if (state.accountActive == false) {
-            OnboardingCard(
-                activating = state.activatingAccount,
-                onActivate = onActivateAccount,
-                onDismiss = onDismissOnboarding,
-            )
-        }
         MochiTextField(
             value = searchInput,
             onValueChange = onSearchInput,
@@ -502,50 +488,6 @@ private fun filterOptions(filter: Filter): List<Pair<String, String>> = when (fi
 @Composable
 private fun sheetOptions(filter: Filter): List<Pair<String?, String>> =
     listOf(null to stringResource(R.string.market_filter_all)) + filterOptions(filter)
-
-@Composable
-private fun OnboardingCard(
-    activating: Boolean,
-    onActivate: () -> Unit,
-    onDismiss: () -> Unit,
-) {
-    Surface(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 8.dp),
-        color = MaterialTheme.colorScheme.secondaryContainer,
-        contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
-        shape = RoundedCornerShape(10.dp),
-    ) {
-        Column(modifier = Modifier.padding(16.dp)) {
-            Text(
-                text = stringResource(R.string.market_onboarding_title),
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.SemiBold,
-            )
-            Spacer(modifier = Modifier.height(4.dp))
-            Text(
-                text = stringResource(R.string.market_onboarding_body),
-                style = MaterialTheme.typography.bodyMedium,
-            )
-            Spacer(modifier = Modifier.height(12.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                MochiButton(onClick = onActivate, enabled = !activating) {
-                    Icon(
-                        Icons.Default.Storefront,
-                        contentDescription = null,
-                        modifier = Modifier.size(ButtonDefaults.IconSize),
-                    )
-                    Spacer(Modifier.width(ButtonDefaults.IconSpacing))
-                    Text(stringResource(R.string.market_onboarding_activate))
-                }
-                MochiTextButton(onClick = onDismiss, enabled = !activating) {
-                    Text(stringResource(R.string.market_onboarding_dismiss))
-                }
-            }
-        }
-    }
-}
 
 /**
  * Filters apply live as the user toggles them; Apply only dismisses, Clear

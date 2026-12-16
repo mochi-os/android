@@ -441,4 +441,6 @@
     <string name="auth_unsent_signup">Nobena koda ni bila poslana: ta strežnik ne sprejema novih računov.</string>
     <string name="auth_unsent_address">Nobena koda ni bila poslana: e-poštni naslov ni veljaven.</string>
     <string name="file_too_large">Datoteka je prevelika</string>
+    <string name="common_arrow">" → "</string>
+    <string name="common_count_over">%1$s+</string>
 </resources>

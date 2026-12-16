@@ -64,7 +64,7 @@ class PermissionLookupTest {
         server.dispatcher = object : Dispatcher() {
             override fun dispatch(request: RecordedRequest): MockResponse {
                 return when (request.path.orEmpty().substringBefore("?")) {
-                    "/feeds/f1/-/info" -> ok(
+                    "/feeds/f1/-/information" -> ok(
                         """{"feed": {"id": "f1", "fingerprint": "f1", "name": "Feed"}, "permissions": {"manage": true}}""",
                     )
                     "/feeds/-/accounts/list" -> MockResponse().setBody("[]")

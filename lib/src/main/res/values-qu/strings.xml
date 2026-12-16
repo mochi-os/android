@@ -437,4 +437,6 @@
     <string name="auth_unsent_signup">Manam ima códigopas kachasqachu: kay servidorqa manam musuq cuentakunata chaskinchu.</string>
     <string name="auth_unsent_address">Manam ima códigopas kachasqachu: email direcciónqa manam allinchu.</string>
     <string name="file_too_large">Archivo nishu hatun</string>
+    <string name="common_arrow">" → "</string>
+    <string name="common_count_over">%1$s+</string>
 </resources>

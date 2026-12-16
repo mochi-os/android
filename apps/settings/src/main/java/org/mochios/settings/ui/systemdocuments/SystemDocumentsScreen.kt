@@ -49,7 +49,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import kotlinx.coroutines.launch
-import org.mochios.android.api.userMessage
+import org.mochios.android.api.messageOrFallback
 import org.mochios.android.i18n.LocalFormat
 import org.mochios.android.i18n.formatRelativeTime
 import org.mochios.android.ui.components.ErrorState
@@ -90,7 +90,7 @@ fun SystemDocumentsScreen(
     }
     LaunchedEffect(state.saveError) {
         state.saveError?.let { err ->
-            val msg = err.userMessage().ifBlank { saveFailedMessage }
+            val msg = err.messageOrFallback(saveFailedMessage)
             snackbarHostState.showSnackbar(msg)
             viewModel.consumeSaveError()
         }

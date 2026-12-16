@@ -198,4 +198,6 @@
     <string name="chat_message_gap_named">לא ניתן היה לקבל חלק מההודעות של %1$s</string>
     <string name="chat_message_unknown">נשלח ממכשיר לא ידוע או מחוק</string>
     <string name="chat_message_forwarded">לא ניתן לאמת את מקוריות ההודעה הזו</string>
+    <string name="chat_alone_delete">מחק צ\'אט</string>
+    <string name="chat_alone_message">כל השאר עזבו את הצ\'אט הזה</string>
 </resources>

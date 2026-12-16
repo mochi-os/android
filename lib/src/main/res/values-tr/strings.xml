@@ -437,4 +437,6 @@
     <string name="auth_unsent_signup">Kod gönderilmedi: bu sunucu yeni hesap kabul etmiyor.</string>
     <string name="auth_unsent_address">Kod gönderilmedi: e-posta adresi geçerli değil.</string>
     <string name="file_too_large">Dosya çok büyük</string>
+    <string name="common_arrow">" → "</string>
+    <string name="common_count_over">%1$s+</string>
 </resources>

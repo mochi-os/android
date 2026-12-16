@@ -216,10 +216,6 @@
     <string name="market_messages_inbox_title">შეტყობინებები</string>
     <string name="market_messages_send">გაგზავნა</string>
     <string name="market_messages_thread_title">საუბარი</string>
-    <string name="market_onboarding_activate">გააქტიურება</string>
-    <string name="market_onboarding_body">გაააქტიურეთ ანგარიში ყიდვისა და გაყიდვის დასაწყებად.</string>
-    <string name="market_onboarding_dismiss">დახურვა</string>
-    <string name="market_onboarding_title">კეთილი იყოს თქვენი მობრძანება Market-ში</string>
     <string name="market_open_sidebar">მენიუს გახსნა</string>
     <string name="market_price_from">%1$s-დან</string>
     <string name="market_price_per_month">%1$s / თვე</string>

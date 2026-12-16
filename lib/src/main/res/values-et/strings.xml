@@ -437,4 +437,6 @@
     <string name="auth_unsent_signup">Koodi ei saadetud: see server ei võta uusi kontosid vastu.</string>
     <string name="auth_unsent_address">Koodi ei saadetud: e-posti aadress ei ole kehtiv.</string>
     <string name="file_too_large">Fail on liiga suur</string>
+    <string name="common_arrow">" → "</string>
+    <string name="common_count_over">%1$s+</string>
 </resources>

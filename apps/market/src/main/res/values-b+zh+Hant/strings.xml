@@ -184,10 +184,6 @@
     <string name="market_listings_relist_failed">重新刊登失敗</string>
     <string name="market_listings_title">我的刊登</string>
     <string name="market_messages_inbox_title">訊息</string>
-    <string name="market_onboarding_activate">激活</string>
-    <string name="market_onboarding_body">啟用您的帳戶以開始買賣。</string>
-    <string name="market_onboarding_dismiss">關閉</string>
-    <string name="market_onboarding_title">欢迎使用市场</string>
     <string name="market_open_sidebar">開啟選單</string>
     <string name="market_profile_reviews_section">評論</string>
     <string name="market_profile_status_banned">已封鎖</string>

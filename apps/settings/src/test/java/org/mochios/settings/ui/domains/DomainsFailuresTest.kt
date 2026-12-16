@@ -87,6 +87,12 @@ class DomainsFailuresTest {
     /** Whether the user search and the route targets' lists fail. */
     @Volatile private var searchFails = false
 
+    /** The domains the list holds. */
+    @Volatile private var held = listOf("a.example")
+
+    /** Each domain whose details were asked for, in order. */
+    private val detailReads = CopyOnWriteArrayList<String>()
+
     private fun form(body: String): Map<String, String> = body.split("&").filter { it.contains("=") }.associate {
         val (key, value) = it.split("=", limit = 2)
         URLDecoder.decode(key, "UTF-8") to URLDecoder.decode(value, "UTF-8")
@@ -121,12 +127,17 @@ class DomainsFailuresTest {
                 when (val path = request.path.orEmpty().substringBefore("?").removePrefix("/")) {
                     "settings/-/domains/data" -> {
                         if (lists.incrementAndGet() > 1) listGate?.await(5, TimeUnit.SECONDS)
-                        json("""{"domains": [{"domain": "a.example", "verified": 0, "token": "t0k3n"}], "count": 1, "admin": $admin}""")
+                        val domains = held.joinToString { name -> """{"domain": "$name", "verified": 0, "token": "t0k3n"}""" }
+                        json("""{"domains": [$domains], "count": ${held.size}, "admin": $admin}""")
                     }
-                    "settings/-/domains/get" -> if (detailsRefused) {
-                        json("""{"error": "Database locked"}""", 500)
-                    } else {
-                        json("""{"domain": {"domain": "a.example"}, "routes": [], "delegations": [], "admin": $admin}""")
+                    "settings/-/domains/get" -> {
+                        val name = request.requestUrl?.queryParameter("domain").orEmpty()
+                        detailReads += name
+                        if (detailsRefused || name !in held) {
+                            json("""{"error": "Domain not found"}""", if (detailsRefused) 500 else 404)
+                        } else {
+                            json("""{"domain": {"domain": "$name"}, "routes": [], "delegations": [], "admin": $admin}""")
+                        }
                     }
                     "settings/-/domains/route/create" -> {
                         taken += (path to form(request.body.readUtf8()))
@@ -214,6 +225,29 @@ class DomainsFailuresTest {
         model.verifyDomain("a.example")
         until { messages.isNotEmpty() }
         assertEquals(listOf("Domain verified"), messages)
+    }
+
+    // A deleted domain's details stayed held, so every later action read them
+    // again, was refused, and kept the refusal under a domain no card shows.
+    @Test
+    fun `a deleted domain's details are not read again, and an action reads its domain's once`() {
+        held = listOf("a.example", "b.example")
+        val model = model()
+        model.loadDetails("a.example")
+        model.loadDetails("b.example")
+        until { model.uiState.value.details.size == 2 }
+        held = listOf("b.example")
+        model.deleteDomain("a.example")
+        model.stepUp.prove("proof")
+        until { model.uiState.value.domains.size == 1 && "a.example" !in model.uiState.value.details }
+        settle()
+        detailReads.clear()
+        model.createRoute("b.example", "/x", "app", "feeds", 0)
+        model.stepUp.prove("proof")
+        until { sent("settings/-/domains/route/create").isNotEmpty() && detailReads.isNotEmpty() }
+        settle()
+        assertEquals("THE POINT: the deleted domain is not asked for, and the route's domain once", listOf("b.example"), detailReads.toList())
+        assertFalse("no refusal kept under a domain no card shows", model.uiState.value.detailsErrors.containsKey("a.example"))
     }
 
     /** A domain whose details failed to load used to expand to an empty card. */

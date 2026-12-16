@@ -437,4 +437,6 @@
     <string name="auth_unsent_signup">코드를 보내지 않았어요: 이 서버는 새 계정을 받지 않아요.</string>
     <string name="auth_unsent_address">코드를 보내지 않았어요: 이메일 주소가 올바르지 않아요.</string>
     <string name="file_too_large">파일이 너무 커요</string>
+    <string name="common_arrow">" → "</string>
+    <string name="common_count_over">%1$s+</string>
 </resources>

@@ -124,6 +124,10 @@
     <string name="chat_privacy_receipts">Send read receipts</string>
     <string name="chat_privacy_typing">Show when I\'m typing</string>
 
+    <!-- A conversation everyone else has left -->
+    <string name="chat_alone_message">Everyone else has left this chat</string>
+    <string name="chat_alone_delete">Delete chat</string>
+
     <!-- Conversations on other networks -->
     <string name="chat_invitation">Invitation</string>
     <string name="chat_invitation_message">You are invited to this conversation</string>

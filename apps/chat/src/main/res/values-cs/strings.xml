@@ -198,4 +198,6 @@
     <string name="chat_message_gap_named">Některé zprávy od %1$s nebylo možné přijmout</string>
     <string name="chat_message_unknown">Odesláno z neznámého nebo smazaného zařízení</string>
     <string name="chat_message_forwarded">Pravost této zprávy nelze potvrdit</string>
+    <string name="chat_alone_delete">Smazat chat</string>
+    <string name="chat_alone_message">Všichni ostatní tento chat opustili</string>
 </resources>

@@ -215,10 +215,6 @@
     <string name="market_messages_inbox_title">സന്ദേശങ്ങൾ</string>
     <string name="market_messages_send">അയയ്ക്കുക</string>
     <string name="market_messages_thread_title">സംഭാഷണം</string>
-    <string name="market_onboarding_activate">സജീവമാക്കുക</string>
-    <string name="market_onboarding_body">വാങ്ങാനും വിൽക്കാനും തുടങ്ങാൻ നിങ്ങളുടെ അക്കൗണ്ട് സജീവമാക്കുക.</string>
-    <string name="market_onboarding_dismiss">ഒഴിവാക്കുക</string>
-    <string name="market_onboarding_title">Market-ലേക്ക് സ്വാഗതം</string>
     <string name="market_open_sidebar">മെനു തുറക്കുക</string>
     <string name="market_price_from">%1$s മുതൽ</string>
     <string name="market_price_per_month">%1$s / മാസം</string>

@@ -115,7 +115,6 @@ object AssetHttpModule {
     fun provideAssetHttpClient(sessionManager: SessionManager, authRepository: Lazy<AuthRepository>): OkHttpClient =
         assetClient(
             server = { sessionManager.server.value },
-            token = sessionManager::getTokenBlocking,
             asset = { app -> authRepository.get().assetBlocking(app) },
             jar = sessionManager.cookieJar,
             account = { sessionManager.account.value },
@@ -123,16 +122,15 @@ object AssetHttpModule {
         )
 
     /**
-     * The asset client over [server], the user's server's origin, [token],
-     * an app's token by name, [asset], an app's asset token by name, [jar],
-     * the session's cookie jar, and [account], the account the session signs
-     * in ([SessionManager.account]), when known. [refused] is told an app and
+     * The asset client over [server], the user's server's origin, [asset],
+     * an app's asset token by name, [jar], the session's cookie jar, kept for
+     * foreign hosts alone, and [account], the account the session signs in
+     * ([SessionManager.account]), when known. [refused] is told an app and
      * the asset token a request for it carried when the server refused that
      * request (401 or 403), so a token it no longer honours costs one image.
      */
     internal fun assetClient(
         server: () -> String,
-        token: (String) -> String?,
         asset: (String) -> String?,
         jar: CookieJar,
         account: () -> String?,
@@ -169,7 +167,7 @@ object AssetHttpModule {
                 }
                 if (mark != account().orEmpty()) return@addNetworkInterceptor chain.proceed(request)
                 var carried: Pair<String, String>? = null
-                val sent = credentialed(request, token, { app -> asset(app)?.also { held -> carried = app to held } }, jar)
+                val sent = credentialed(request) { app -> asset(app)?.also { held -> carried = app to held } }
                 if (mark != account().orEmpty()) return@addNetworkInterceptor chain.proceed(request)
                 val response = chain.proceed(sent)
                 if (response.code == 401 || response.code == 403) {
@@ -229,21 +227,14 @@ object AssetHttpModule {
  * its credential: the asset token of the app its path names ([asset]), and
  * nothing else. Core honours that token only on the actions an app marks as
  * serving assets, and only to read, so an address that names any other action
- * reaches it as an anonymous request whatever its path says. An address for
- * an app no asset token can be had for goes with the session cookie ([jar])
- * and the app's own token ([token]) instead.
+ * reaches it as an anonymous request whatever its path says. An address no
+ * asset token can be had for - the mint failed, or no one is signed in - goes
+ * with no credential at all, never the session's cookie or the app's own
+ * token: that image fails, and its next load asks for a token again.
  */
-internal fun credentialed(
-    request: Request,
-    token: (String) -> String?,
-    asset: (String) -> String?,
-    jar: CookieJar,
-): Request {
-    val app = request.url.pathSegments.firstOrNull { segment -> segment.isNotEmpty() }
-    if (app != null) {
-        asset(app)?.let { held -> return authorised(request, held) }
-    }
-    return session(authorised(request, app?.let(token)), jar.loadForRequest(request.url))
+internal fun credentialed(request: Request, asset: (String) -> String?): Request {
+    val app = request.url.pathSegments.firstOrNull { segment -> segment.isNotEmpty() } ?: return request
+    return authorised(request, asset(app))
 }
 
 /**
@@ -280,7 +271,7 @@ internal fun foreign(jar: CookieJar, server: (HttpUrl) -> Boolean): CookieJar = 
  * between here and there. A URL this builds must stay loggable.
  *
  * @param request the asset request, already known to be on the bound server.
- * @param token the app token for that asset's app, null when none is held.
+ * @param token the asset token for that asset's app, null when none is held.
  * @return the request to send.
  */
 internal fun authorised(request: Request, token: String?): Request =
@@ -289,16 +280,6 @@ internal fun authorised(request: Request, token: String?): Request =
     } else {
         request.newBuilder()
             .header("Authorization", "Bearer $token")
-            .build()
-    }
-
-/** [request] with [cookies], the session's, in its `Cookie` header, or unchanged when there are none. */
-internal fun session(request: Request, cookies: List<Cookie>): Request =
-    if (cookies.isEmpty()) {
-        request
-    } else {
-        request.newBuilder()
-            .header("Cookie", cookies.joinToString("; ") { cookie -> "${cookie.name}=${cookie.value}" })
             .build()
     }
 

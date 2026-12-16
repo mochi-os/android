@@ -203,4 +203,6 @@
     <string name="chat_message_gap_named">Деякі повідомлення від %1$s не вдалося отримати</string>
     <string name="chat_message_unknown">Надіслано з невідомого або видаленого пристрою</string>
     <string name="chat_message_forwarded">Неможливо підтвердити справжність цього повідомлення</string>
+    <string name="chat_alone_delete">Видалити чат</string>
+    <string name="chat_alone_message">Усі інші залишили цей чат</string>
 </resources>

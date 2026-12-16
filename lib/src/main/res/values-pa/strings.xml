@@ -437,4 +437,6 @@
     <string name="auth_unsent_signup">ਕੋਈ ਕੋਡ ਨਹੀਂ ਭੇਜਿਆ ਗਿਆ: ਇਹ ਸਰਵਰ ਨਵੇਂ ਖਾਤੇ ਸਵੀਕਾਰ ਨਹੀਂ ਕਰ ਰਿਹਾ।</string>
     <string name="auth_unsent_address">ਕੋਈ ਕੋਡ ਨਹੀਂ ਭੇਜਿਆ ਗਿਆ: ਈਮੇਲ ਪਤਾ ਵੈਧ ਨਹੀਂ ਹੈ।</string>
     <string name="file_too_large">ਫਾਈਲ ਬਹੁਤ ਵੱਡੀ ਹੈ</string>
+    <string name="common_arrow">" → "</string>
+    <string name="common_count_over">%1$s+</string>
 </resources>

@@ -47,6 +47,7 @@ import org.mochios.android.util.REFRESH_DEBOUNCE
 import org.mochios.android.util.SEARCH_DEBOUNCE
 import org.mochios.android.util.attempt
 import org.mochios.android.util.catching
+import org.mochios.android.util.length
 import org.mochios.android.util.mergeNewest
 import org.mochios.android.websocket.MochiWebSocket
 import org.mochios.android.websocket.REOPEN
@@ -139,6 +140,8 @@ data class ChatUiState(
     val thread: ThreadState? = null,
     /** An invitation being accepted or declined. */
     val answering: Boolean = false,
+    /** The conversation being left, until the server answers. */
+    val leaving: Boolean = false,
 )
 
 /** A message's thread: the message, its replies, and a reply being written. */
@@ -376,16 +379,21 @@ class ChatViewModel @Inject constructor(
      * is reloaded, unless [deleteLocally] also purges it from this device.
      */
     fun leaveChat(deleteLocally: Boolean = false) {
+        if (_uiState.value.leaving) return
+        _uiState.update { state -> state.copy(leaving = true) }
         viewModelScope.launch {
             try {
                 repository.leaveChat(chatId, deleteLocally)
+                _uiState.update { state -> state.copy(leaving = false) }
                 if (deleteLocally) {
                     gone()
                 } else {
                     load()
                 }
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
-                _uiState.value = _uiState.value.failed(e.toMochiError())
+                _uiState.value = _uiState.value.copy(leaving = false).failed(e.toMochiError())
             }
         }
     }
@@ -1684,9 +1692,6 @@ internal const val MESSAGE_MAXIMUM = 10_000
 
 /** From how long a message the composer shows its length, as the web shows it. */
 internal const val MESSAGE_COUNTED = MESSAGE_MAXIMUM - 500
-
-/** How long [text] is as the server counts it: in code points. */
-internal fun length(text: String): Int = text.codePointCount(0, text.length)
 
 /** Whether [text] is longer than a message may be. */
 internal fun overLimit(text: String): Boolean = length(text) > MESSAGE_MAXIMUM

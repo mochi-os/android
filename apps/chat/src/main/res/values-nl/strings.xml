@@ -195,4 +195,6 @@
     <string name="chat_message_gap_named">Sommige berichten van %1$s konden niet worden ontvangen</string>
     <string name="chat_message_unknown">Verzonden vanaf een onbekend of verwijderd apparaat</string>
     <string name="chat_message_forwarded">De echtheid van dit bericht kan niet worden bevestigd</string>
+    <string name="chat_alone_delete">Chat verwijderen</string>
+    <string name="chat_alone_message">Alle anderen hebben deze chat verlaten</string>
 </resources>

@@ -198,6 +198,15 @@ class AuditLabelsTest {
     }
 
     @Test
+    @Config(qualifiers = "ar")
+    fun `a right-to-left catalogue turns a role change's arrow`() {
+        val changed = detail("staff.team_role_changed", """{"previous_role": "support", "role": "admin"}""")
+        val support = context.getString(R.string.staff_team_role_support)
+        val admin = context.getString(R.string.staff_team_role_admin)
+        assertEquals("THE POINT: the arrow points from the old role to the new as the line reads", "$support ← $admin", changed)
+    }
+
+    @Test
     fun `a resolution is shown as the server resolved it, and a label key not at all`() {
         assertEquals("Refunded by the seller", detail("dispute.resolved_buyer", """{"resolution": "Refunded by the seller", "via": "seller_refund"}"""))
         assertEquals("", detail("dispute.resolved_buyer", """{"resolution": "labels.resolution.seller"}"""))

@@ -87,7 +87,7 @@ class AuthRecreationTest {
         ShadowCleartextPolicy.hosts = setOf(server.hostName)
         shadowOf(AccountManager.get(context)).addAuthenticator(MochiAccount.TYPE)
         session = SessionManager(context)
-        runBlocking { session.clearAll() }
+        runBlocking { session.signOut(session.occupant().session) }
         model = fresh(saved)
         server.enqueue(MockResponse().setBody("""{"email": true, "oauth": {"mastodon": true}}"""))
         model.updateServerUrl(server.url("/").toString().trimEnd('/'))

@@ -437,4 +437,6 @@
     <string name="auth_unsent_signup">Ez da koderik bidali: zerbitzari honek ez du kontu berririk onartzen.</string>
     <string name="auth_unsent_address">Ez da koderik bidali: helbide elektronikoa ez da baliozkoa.</string>
     <string name="file_too_large">Fitxategia handiegia da</string>
+    <string name="common_arrow">" → "</string>
+    <string name="common_count_over">%1$s+</string>
 </resources>

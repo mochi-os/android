@@ -437,4 +437,6 @@
     <string name="auth_unsent_signup">未发送验证码：此服务器不接受新账户。</string>
     <string name="auth_unsent_address">未发送验证码：电子邮件地址无效。</string>
     <string name="file_too_large">文件过大</string>
+    <string name="common_arrow">" → "</string>
+    <string name="common_count_over">%1$s+</string>
 </resources>

@@ -74,7 +74,7 @@ import org.mochios.staff.ui.components.auditActionLabel
 import org.mochios.staff.ui.components.auditActor
 import org.mochios.staff.ui.components.auditDetail
 import org.mochios.staff.ui.components.auditObject
-import org.mochios.staff.ui.components.reportReasonLabel
+import org.mochios.staff.ui.components.moderationReasonLabel
 
 /**
  * Port of `apps/staff/web/src/features/dashboard/dashboard-page.tsx`. The
@@ -468,7 +468,7 @@ private fun ModerationCard(entry: ModerationEntry, onOpen: () -> Unit) {
         StaffStatusBadge(status = entry.action)
         if (entry.reason.isNotBlank()) {
             Spacer(Modifier.height(8.dp))
-            LabeledText(label = stringResource(R.string.staff_dashboard_col_reason), text = reportReasonLabel(entry.reason))
+            LabeledText(label = stringResource(R.string.staff_dashboard_col_reason), text = moderationReasonLabel(entry.reason))
         }
         Spacer(Modifier.height(8.dp))
         Byline(

@@ -437,4 +437,6 @@
     <string name="auth_unsent_signup">Tu kod nehat şandin: ev pêşkêşkar hesabên nû qebûl nake.</string>
     <string name="auth_unsent_address">Tu kod nehat şandin: navnîşana e-nameyê ne derbasdar e.</string>
     <string name="file_too_large">Pel pir mezin e</string>
+    <string name="common_arrow">" → "</string>
+    <string name="common_count_over">%1$s+</string>
 </resources>

@@ -439,4 +439,6 @@
     <string name="auth_unsent_signup">No s\'ha enviat cap codi: aquest servidor no accepta comptes nous.</string>
     <string name="auth_unsent_address">No s\'ha enviat cap codi: l\'adreça de correu electrònic no és vàlida.</string>
     <string name="file_too_large">Fitxer massa gran</string>
+    <string name="common_arrow">" → "</string>
+    <string name="common_count_over">%1$s+</string>
 </resources>

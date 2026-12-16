@@ -75,15 +75,6 @@ class NotificationsRepository @Inject constructor(
         api.clearAll().unwrapEmpty()
     }
 
-    /**
-     * Remove the push account [id] the server minted for this device. Call
-     * while the session is still valid - the request needs the notifications
-     * app token.
-     */
-    suspend fun removeAccount(id: String) = request {
-        api.removeAccount(id).unwrapEmpty()
-    }
-
     // RSS feeds of the notifications. Each throws the server's own refusal.
 
     suspend fun rssFeeds(): List<RssFeed> = api.rssFeeds().unwrap()

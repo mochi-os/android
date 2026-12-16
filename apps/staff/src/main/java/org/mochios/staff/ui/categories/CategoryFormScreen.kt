@@ -46,6 +46,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import org.mochios.android.R as MochiR
 import org.mochios.android.api.MochiError
+import org.mochios.android.api.messageOrFallback
 import org.mochios.android.api.userMessage
 import org.mochios.android.ui.components.ErrorState
 import org.mochios.android.ui.components.LoadingState
@@ -134,9 +135,7 @@ fun CategoryFormScreen(
                 ) {
                     state.saveError?.let { error ->
                         Text(
-                            text = error.userMessage().ifBlank {
-                                stringResource(R.string.staff_categories_toast_save_failed)
-                            },
+                            text = error.messageOrFallback(stringResource(R.string.staff_categories_toast_save_failed)),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.error,
                         )

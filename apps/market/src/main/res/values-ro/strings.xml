@@ -184,10 +184,6 @@
     <string name="market_listings_relist_failed">Republicarea a eșuat</string>
     <string name="market_listings_title">Anunțurile mele</string>
     <string name="market_messages_inbox_title">Mesaje</string>
-    <string name="market_onboarding_activate">Activează</string>
-    <string name="market_onboarding_body">Activează-ți contul pentru a începe să cumperi și să vinzi.</string>
-    <string name="market_onboarding_dismiss">Renunță</string>
-    <string name="market_onboarding_title">Bun venit în Market</string>
     <string name="market_open_sidebar">Deschide meniul</string>
     <string name="market_profile_reviews_section">Recenzii</string>
     <string name="market_profile_status_banned">Blocat</string>

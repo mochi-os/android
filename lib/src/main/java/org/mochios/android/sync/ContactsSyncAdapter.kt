@@ -15,7 +15,6 @@ import android.content.Intent
 import android.content.SyncResult
 import android.os.Bundle
 import android.os.IBinder
-import android.util.Log
 import dagger.hilt.EntryPoint
 import dagger.hilt.InstallIn
 import dagger.hilt.android.EntryPointAccessors
@@ -23,6 +22,7 @@ import dagger.hilt.components.SingletonComponent
 import kotlinx.coroutines.runBlocking
 import org.mochios.android.account.MochiAccount
 import org.mochios.android.auth.SessionManager
+import org.mochios.android.util.Failures
 import java.io.IOException
 
 /** What the adapter needs from the graph: the transport, and who is signed in. */
@@ -98,7 +98,7 @@ class ContactsSyncAdapter(context: Context) : AbstractThreadedSyncAdapter(contex
         } catch (e: Exception) {
             // A provider failure or a bug: soft, so the framework tries again
             // later rather than giving up on the account.
-            Log.e(TAG, "Contacts sync failed", e)
+            Failures.log(TAG, "Contacts sync", e)
             result.stats.numIoExceptions++
             ContactsSync.record(context, SyncFailure.TRANSPORT)
         }

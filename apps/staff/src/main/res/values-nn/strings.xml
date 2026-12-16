@@ -414,7 +414,7 @@
     <string name="staff_reports_conversation_show">Vis samtale</string>
     <string name="staff_status_paid">Betalt</string>
     <string name="staff_status_shipped">Sendt</string>
-    <string name="staff_status_delivered">Levert</string>
+    <string name="staff_moderation_reason_scored">KI-risikovurdering</string>
     <string name="staff_status_completed">Fullført</string>
     <string name="staff_status_disputed">Bestridd</string>
     <string name="staff_status_refunded">Refundert</string>
@@ -503,4 +503,5 @@
     <string name="staff_listing_factor_ai_unavailable">KI-vurdering utilgjengeleg</string>
     <string name="staff_listing_factor_no_factors">Låg poengsum utan støttande faktorar</string>
     <string name="staff_listing_factor_parse_error">KI-svaret kan ikkje lesast</string>
+    <string name="staff_listing_heading">Oppføring</string>
 </resources>

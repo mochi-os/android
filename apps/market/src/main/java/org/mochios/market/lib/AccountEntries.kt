@@ -18,6 +18,7 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.mochios.android.auth.SessionManager
 
 /**
@@ -46,13 +47,20 @@ internal class AccountEntries<T>(
         if (identity == null) flowOf(null) else dataStore.data.map { prefs -> prefs[key(entry(identity))] }
     }
 
-    /** Changes the signed-in account's entry; nothing while no one is signed in. */
+    /**
+     * Changes the signed-in account's entry; nothing while no one is signed
+     * in. The write runs off the caller's thread: an edit runs in its
+     * caller's context, and a caller on the main thread that stops mid-write
+     * would leave the shared store waiting on it.
+     */
     suspend fun update(change: (T?) -> T?) {
         val identity = session.getBoundIdentity() ?: return
         val entry = key(entry(identity))
-        dataStore.edit { prefs ->
-            val next = change(prefs[entry])
-            if (next == null) prefs.remove(entry) else prefs[entry] = next
+        withContext(Dispatchers.IO) {
+            dataStore.edit { prefs ->
+                val next = change(prefs[entry])
+                if (next == null) prefs.remove(entry) else prefs[entry] = next
+            }
         }
     }
 

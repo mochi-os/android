@@ -414,7 +414,7 @@
     <string name="staff_reports_conversation_show">Wys gesprek</string>
     <string name="staff_status_paid">Betaal</string>
     <string name="staff_status_shipped">Versend</string>
-    <string name="staff_status_delivered">Afgelewer</string>
+    <string name="staff_moderation_reason_scored">KI-risikotelling</string>
     <string name="staff_status_completed">Voltooi</string>
     <string name="staff_status_disputed">Betwis</string>
     <string name="staff_status_refunded">Terugbetaal</string>
@@ -503,4 +503,5 @@
     <string name="staff_listing_factor_ai_unavailable">KI-telling nie beskikbaar nie</string>
     <string name="staff_listing_factor_no_factors">Lae telling sonder ondersteunende faktore</string>
     <string name="staff_listing_factor_parse_error">KI-antwoord onleesbaar</string>
+    <string name="staff_listing_heading">Lys</string>
 </resources>

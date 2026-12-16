@@ -6,6 +6,10 @@
 package org.mochios.market.ui.components
 
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExposedDropdownMenuAnchorType
 import androidx.compose.material3.ExposedDropdownMenuBox
@@ -18,9 +22,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import org.mochios.android.ui.components.MochiDropdownMenuItem
 import org.mochios.android.ui.components.MochiTextField
 import org.mochios.market.R
@@ -29,6 +36,9 @@ import org.mochios.market.lib.regionChoices
 import org.mochios.market.lib.regionMatches
 import org.mochios.market.lib.regionName
 import org.mochios.market.model.ShippingRegions
+
+/** A menu row's height, as Material draws one. */
+private val ROW = 48.dp
 
 /**
  * A shipping region or a country, picked from [choices] (codes, in the order
@@ -48,8 +58,11 @@ fun RegionField(
 ) {
     val resources = LocalResources.current
     val locale = LocalConfiguration.current.locales[0]
+    val density = LocalDensity.current
     var expanded by remember { mutableStateOf(false) }
     var query by remember { mutableStateOf<String?>(null) }
+    // The field's width, which the list of regions takes.
+    var breadth by remember { mutableStateOf(0.dp) }
     val names = remember(choices, locale) { choices.associateWith { code -> regionName(code, resources, locale) } }
     val shown = if (value.isEmpty()) "" else names[value] ?: regionName(value, resources, locale)
     val typed = query
@@ -90,6 +103,7 @@ fun RegionField(
             },
             modifier = Modifier
                 .fillMaxWidth()
+                .onSizeChanged { size -> breadth = with(density) { size.width.toDp() } }
                 .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryEditable, enabled = enabled)
                 // What is typed is a search only while the field has focus:
                 // moving on, it shows the region chosen again, not text the
@@ -108,16 +122,22 @@ fun RegionField(
                 query = null
             },
         ) {
-            offered.forEach { code ->
-                MochiDropdownMenuItem(
-                    text = { Text(names[code].orEmpty()) },
-                    onClick = {
-                        onChange(code)
-                        expanded = false
-                        query = null
-                    },
-                    selected = code == value,
-                )
+            // Some 260 regions are offered: only the rows on screen are
+            // composed. The menu asks its content for its size, which a lazy
+            // list cannot answer, so the list's is fixed: the field's width,
+            // and a row's height for each region offered, up to 280dp.
+            LazyColumn(modifier = Modifier.width(breadth).height((ROW * offered.size).coerceAtMost(280.dp))) {
+                items(offered, key = { code -> code }) { code ->
+                    MochiDropdownMenuItem(
+                        text = { Text(names[code].orEmpty()) },
+                        onClick = {
+                            onChange(code)
+                            expanded = false
+                            query = null
+                        },
+                        selected = code == value,
+                    )
+                }
             }
         }
     }

@@ -215,10 +215,6 @@
     <string name="market_messages_inbox_title">Mesazhet</string>
     <string name="market_messages_send">Dërgo</string>
     <string name="market_messages_thread_title">Bisedë</string>
-    <string name="market_onboarding_activate">Aktivizo</string>
-    <string name="market_onboarding_body">Aktivizoni llogarinë tuaj për të filluar blerjen dhe shitjen.</string>
-    <string name="market_onboarding_dismiss">Hidhe</string>
-    <string name="market_onboarding_title">Mirë se vini në Market</string>
     <string name="market_open_sidebar">Hap menynë</string>
     <string name="market_price_from">Nga %1$s</string>
     <string name="market_price_per_month">%1$s / muaj</string>

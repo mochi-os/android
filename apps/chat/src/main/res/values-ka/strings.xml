@@ -194,4 +194,6 @@
     <string name="chat_message_gap_named">%1$s-ისგან ზოგიერთი შეტყობინების მიღება ვერ მოხერხდა</string>
     <string name="chat_message_unknown">გაგზავნილია უცნობი ან წაშლილი მოწყობილობიდან</string>
     <string name="chat_message_forwarded">ამ შეტყობინების ნამდვილობის დადასტურება შეუძლებელია</string>
+    <string name="chat_alone_delete">ჩატის წაშლა</string>
+    <string name="chat_alone_message">ყველა დანარჩენმა დატოვა ეს ჩატი</string>
 </resources>

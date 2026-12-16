@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <string name="market_onboarding_dismiss">Schliessen</string>
     <string name="market_purchases_complete_purchase">Kauf abschliessen</string>
 
     <string name="market_bid_dialog_instant_win">Kauf bestätigt — Zahlung abschliessen</string>

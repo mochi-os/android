@@ -209,10 +209,6 @@
     <string name="market_messages_inbox_title">Ñe\'ẽmondokuéra</string>
     <string name="market_messages_send">Emondo</string>
     <string name="market_messages_thread_title">Ñomongeta</string>
-    <string name="market_onboarding_activate">Emyandy</string>
-    <string name="market_onboarding_body">Emyandy nde mba\'ete rejogua ha reñemu hag̃ua.</string>
-    <string name="market_onboarding_dismiss">Emokañy</string>
-    <string name="market_onboarding_title">Tereg̃uahẽ porã Market-pe</string>
     <string name="market_open_sidebar">Eipe\'a menú</string>
     <string name="market_price_from">%1$s-gui</string>
     <string name="market_price_per_month">%1$s / jasy</string>

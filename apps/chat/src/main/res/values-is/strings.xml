@@ -194,4 +194,6 @@
     <string name="chat_message_gap_named">Ekki tókst að taka á móti sumum skilaboðum frá %1$s</string>
     <string name="chat_message_unknown">Sent úr óþekktu eða eyddu tæki</string>
     <string name="chat_message_forwarded">Ekki er hægt að staðfesta að þessi skilaboð séu ósvikin</string>
+    <string name="chat_alone_delete">Eyða spjalli</string>
+    <string name="chat_alone_message">Allir aðrir hafa yfirgefið þetta spjall</string>
 </resources>

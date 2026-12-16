@@ -437,4 +437,6 @@
     <string name="auth_unsent_signup">Не е изпратен код: този сървър не приема нови акаунти.</string>
     <string name="auth_unsent_address">Не е изпратен код: имейл адресът не е валиден.</string>
     <string name="file_too_large">Файлът е твърде голям</string>
+    <string name="common_arrow">" → "</string>
+    <string name="common_count_over">%1$s+</string>
 </resources>

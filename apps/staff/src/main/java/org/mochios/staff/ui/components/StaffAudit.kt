@@ -11,6 +11,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import org.json.JSONObject
+import org.mochios.android.R as MochiR
 import org.mochios.android.format.formatFingerprint
 import org.mochios.android.format.formatPrice
 import org.mochios.android.format.personName
@@ -235,7 +236,8 @@ internal fun auditDetail(action: String, data: String, resources: Resources, for
     add(label(text("moderation").takeIf { it.isNotEmpty() }?.let(::staffStatusLabelRes)))
     val previous = label(staffRoleRes(text("previous_role")))
     val role = label(staffRoleRes(text("role")))
-    add(if (previous != null && role != null) "$previous → $role" else role)
+    // The arrow is the catalogue's, which a right-to-left one turns.
+    add(if (previous != null && role != null) previous + resources.getString(MochiR.string.common_arrow) + role else role)
     // A resolution is resolved to the reader's language by the server; an
     // older server's label key is no sentence to show.
     add(text("resolution").takeUnless { it.startsWith("labels.") })

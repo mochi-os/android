@@ -192,4 +192,6 @@
     <string name="chat_message_gap_named">%1$s ukan yaqhip mensajenakapax janiw katuqañjamäkänti</string>
     <string name="chat_message_unknown">Jan uñt\'at jan ukax chhaqtayat aparatut apayata</string>
     <string name="chat_message_forwarded">Aka mensajex chiqapätapax janiw chiqanchatäkaspati</string>
+    <string name="chat_alone_delete">Chat chhaqtayaña</string>
+    <string name="chat_alone_message">Taqi mayninakax aka aruskipäwit mistxapxiwa</string>
 </resources>

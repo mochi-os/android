@@ -184,10 +184,6 @@
     <string name="market_listings_relist_failed">পুনঃতালিকাভুক্ত করতে ব্যর্থ</string>
     <string name="market_listings_title">আমার লিস্টিং</string>
     <string name="market_messages_inbox_title">বার্তা</string>
-    <string name="market_onboarding_activate">সক্রিয় করুন</string>
-    <string name="market_onboarding_body">কেনাবেচা শুরু করতে আপনার অ্যাকাউন্ট সক্রিয় করুন।</string>
-    <string name="market_onboarding_dismiss">বাতিল করুন</string>
-    <string name="market_onboarding_title">Market-এ স্বাগতম</string>
     <string name="market_open_sidebar">মেনু খুলুন</string>
     <string name="market_profile_reviews_section">রিভিউ</string>
     <string name="market_profile_status_banned">নিষিদ্ধ</string>

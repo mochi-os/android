@@ -22,10 +22,12 @@ import androidx.navigation.NavController
  *
  * @param router the router's own back stack entry.
  * @param route the destination it resolved.
+ * @return whether it left: false once a link has opened in its place.
  */
-fun NavController.leaveRouter(router: NavBackStackEntry, route: String) {
-    if (currentBackStackEntry?.id != router.id) return
+fun NavController.leaveRouter(router: NavBackStackEntry, route: String): Boolean {
+    if (currentBackStackEntry?.id != router.id) return false
     navigate(route) { popUpTo(router.destination.id) { inclusive = true } }
+    return true
 }
 
 /**

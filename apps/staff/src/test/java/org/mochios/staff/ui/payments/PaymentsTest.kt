@@ -11,6 +11,7 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.launch
+import okhttp3.mockwebserver.MockResponse
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -54,9 +55,13 @@ class PaymentsTest {
     /** How many charges the refund answers Stripe would not refund. */
     @Volatile private var failed = 0
 
+    /** Whether the refund fails with no message of the server's. */
+    @Volatile private var broken = false
+
     private val server = StaffServer { request ->
         val path = request.requestUrl!!.encodedPath
         when {
+            broken && path.endsWith("-/payments/refund") -> MockResponse().setResponseCode(500).setBody("{}")
             path.endsWith("-/payments/orphaned") -> ok(
                 """{"payments": [{"id": "$intent", "amount": 1500, "currency": "gbp", "seller": "s1",
                    "seller_name": "Sam", "seller_fingerprint": "abcdefghi", "created": 100, "refunded": false}],
@@ -94,6 +99,24 @@ class PaymentsTest {
         assertEquals("POST", refund.method)
         assertEquals("id=$intent", refund.body.readUtf8())
         assertEquals(null, model.state.value.pendingRefund)
+    }
+
+    @Test
+    fun `a refund that fails with no message of the server's says the refund failed`() {
+        broken = true
+        val model = PaymentsViewModel(server.repository, server.socket, server.session)
+        server.until { !model.state.value.isLoading }
+        rule.setContent { PaymentsScreen(admin = true, viewModel = model) }
+        rule.waitForIdle()
+        model.askRefund(model.state.value.payments.single())
+        model.confirmRefund()
+        server.until { server.made("-/payments/refund").isNotEmpty() && !model.state.value.submitting }
+        val said = context.getString(R.string.staff_payments_toast_refund_failed)
+        server.until {
+            rule.waitForIdle()
+            rule.onAllNodesWithText(said).fetchSemanticsNodes().isNotEmpty()
+        }
+        assertEquals(1, server.made("-/payments/refund").size)
     }
 
     @Test

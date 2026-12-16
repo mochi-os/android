@@ -77,7 +77,7 @@ class FeedFailuresTest {
     /** Whether a next page fails. */
     @Volatile private var pageFails = false
 
-    /** Whether the class `-/info` fails, for the drawer. */
+    /** Whether the class `-/information` fails, for the drawer. */
     @Volatile private var rosterFails = false
 
     /** How many times each path was asked for. */
@@ -104,12 +104,12 @@ class FeedFailuresTest {
                     return MockResponse().setResponseCode(403).setBody("""{"error": "Not allowed"}""")
                 }
                 return when (path) {
-                    "/feeds/-/info" -> if (rosterFails) {
+                    "/feeds/-/information" -> if (rosterFails) {
                         MockResponse().setResponseCode(500).setBody("""{"error": "Broken"}""")
                     } else {
                         ok("""{"feeds": [{"id": "f1", "fingerprint": "f1", "name": "Feed", "sort": "new"}], "settings": {"sort": "new"}}""")
                     }
-                    "/feeds/f1/-/info" -> ok("""{"feed": {"id": "f1", "fingerprint": "f1", "name": "Feed", "sort": "new"}, "permissions": {"manage": true}}""")
+                    "/feeds/f1/-/information" -> ok("""{"feed": {"id": "f1", "fingerprint": "f1", "name": "Feed", "sort": "new"}, "permissions": {"manage": true}}""")
                     "/feeds/f1/-/posts" -> {
                         val first = url.queryParameter("cursor") == null && url.queryParameter("before") == null &&
                             url.queryParameter("offset") == null

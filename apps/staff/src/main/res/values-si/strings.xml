@@ -414,7 +414,7 @@
     <string name="staff_reports_conversation_show">සංවාදය පෙන්වන්න</string>
     <string name="staff_status_paid">ගෙවා ඇත</string>
     <string name="staff_status_shipped">යවන ලදී</string>
-    <string name="staff_status_delivered">ලබා දුන්</string>
+    <string name="staff_moderation_reason_scored">AI අවදානම් ලකුණු දීම</string>
     <string name="staff_status_completed">සම්පූර්ණයි</string>
     <string name="staff_status_disputed">ආරවුල්කාරී</string>
     <string name="staff_status_refunded">refund කරන ලදී</string>
@@ -503,4 +503,5 @@
     <string name="staff_listing_factor_ai_unavailable">AI ලකුණු දීම ලබා ගත නොහැක</string>
     <string name="staff_listing_factor_no_factors">සහාය සාධක නොමැති අඩු ලකුණු</string>
     <string name="staff_listing_factor_parse_error">AI ප්‍රතිචාරය කියවිය නොහැක</string>
+    <string name="staff_listing_heading">ලැයිස්තුගත කිරීම</string>
 </resources>

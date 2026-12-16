@@ -439,4 +439,6 @@
     <string name="auth_unsent_signup">Ниједан кôд није послат: овај сервер не прима нове налоге.</string>
     <string name="auth_unsent_address">Ниједан кôд није послат: адреса е-поште није важећа.</string>
     <string name="file_too_large">Датотека је превелика</string>
+    <string name="common_arrow">" → "</string>
+    <string name="common_count_over">%1$s+</string>
 </resources>

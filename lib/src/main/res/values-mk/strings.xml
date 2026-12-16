@@ -437,4 +437,6 @@
     <string name="auth_unsent_signup">Не е испратен код: овој сервер не прима нови сметки.</string>
     <string name="auth_unsent_address">Не е испратен код: адресата на е-пошта не е валидна.</string>
     <string name="file_too_large">Датотеката е премногу голема</string>
+    <string name="common_arrow">" → "</string>
+    <string name="common_count_over">%1$s+</string>
 </resources>

@@ -68,8 +68,6 @@ class HomeContentTest {
                     onRetry = { retries += 1 },
                     onListingClick = {},
                     onToggleSave = {},
-                    onActivateAccount = {},
-                    onDismissOnboarding = {},
                     onClearRecent = {},
                 )
             }

@@ -184,10 +184,6 @@
     <string name="market_listings_relist_failed">Falha ao reanunciar</string>
     <string name="market_listings_title">Os meus anúncios</string>
     <string name="market_messages_inbox_title">Mensagens</string>
-    <string name="market_onboarding_activate">Ativar</string>
-    <string name="market_onboarding_body">Ative sua conta para começar a comprar e vender.</string>
-    <string name="market_onboarding_dismiss">Dispensar</string>
-    <string name="market_onboarding_title">Bem-vindo ao Market</string>
     <string name="market_open_sidebar">Abrir menu</string>
     <string name="market_profile_reviews_section">Avaliações</string>
     <string name="market_profile_status_banned">Banido</string>

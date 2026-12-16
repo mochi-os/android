@@ -226,10 +226,6 @@
     <string name="market_messages_inbox_title">Mesaj</string>
     <string name="market_messages_send">Voye</string>
     <string name="market_messages_thread_title">Konvèsasyon</string>
-    <string name="market_onboarding_activate">Aktive</string>
-    <string name="market_onboarding_body">Aktive kont ou pou kòmanse achte ak vann.</string>
-    <string name="market_onboarding_dismiss">Fèmen</string>
-    <string name="market_onboarding_title">Byenveni nan Market</string>
     <string name="market_open_sidebar">Ouvri meni</string>
     <string name="market_price_from">Depi %1$s</string>
     <string name="market_price_per_month">%1$s / mwa</string>

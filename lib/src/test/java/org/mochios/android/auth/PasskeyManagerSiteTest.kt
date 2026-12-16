@@ -100,7 +100,7 @@ class PasskeyManagerSiteTest {
         FakeKeystore.install()
         sessions = SessionManager(context)
         runBlocking {
-            sessions.clearAll()
+            sessions.signOut(sessions.occupant().session)
             sessions.setServerUrl(SERVER)
         }
         passkeys = PasskeyManager(context, sessions)

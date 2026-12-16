@@ -41,7 +41,7 @@ class ReportConversationTest {
         when {
             path.startsWith("-/reports/list") -> ok("""{"reports": [], "total": 0}""")
             path.startsWith("-/threads/get") -> {
-                reads += path
+                reads += "${request.method} $path ${request.body.readUtf8()}"
                 if (refuse) {
                     MockResponse().setResponseCode(502).setBody("""{"error": "Comptroller is not available"}""")
                 } else {
@@ -93,7 +93,8 @@ class ReportConversationTest {
         val conversation = model.state.value.conversation!!
         assertEquals("Can you get me one?", conversation.single().body)
         assertEquals("Buyer", conversation.single().senderName)
-        assertEquals(listOf("-/threads/get?id=t1"), reads.toList())
+        // THE POINT: an audited read goes by POST, the id in its body, as the web sends it.
+        assertEquals(listOf("POST -/threads/get id=t1"), reads.toList())
         assertFalse(model.state.value.loadingConversation)
     }
 

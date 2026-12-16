@@ -27,6 +27,8 @@ import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.LifecycleRegistry
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -45,8 +47,11 @@ import org.mochios.chat.model.EncryptionOverview
 import org.mochios.chat.model.EncryptionPerson
 import org.mochios.chat.model.EncryptionStatus
 import org.mochios.chat.model.QuoteAuthor
+import org.mochios.chat.model.ChatStatus
 import org.mochios.chat.model.ReceiptState
 import org.mochios.chat.model.Verification
+import org.mochios.chat.model.alone
+import org.mochios.chat.ui.chat.AloneBar
 import org.mochios.chat.ui.chat.InvitationBar
 import org.mochios.chat.ui.chat.MessageBubble
 import org.mochios.chat.ui.chat.ThreadContent
@@ -277,6 +282,31 @@ class NetworksScreenTest {
         rule.onNodeWithText("Decline").performClick()
         assertEquals(1, accepted)
         assertEquals(1, declined)
+    }
+
+    @Test
+    fun `a conversation everyone else has left offers its deletion in place of the composer`() {
+        var deleted = 0
+        rule.setContent { AloneBar(deleting = false, onDelete = { deleted++ }) }
+        rule.onNodeWithText("Everyone else has left this chat").assertIsDisplayed()
+        rule.onNodeWithText("Delete chat").performClick()
+        assertEquals(1, deleted)
+    }
+
+    @Test
+    fun `while the conversation is deleted it cannot be asked again`() {
+        rule.setContent { AloneBar(deleting = true, onDelete = {}) }
+        rule.onNodeWithText("Delete chat").assertIsNotEnabled()
+    }
+
+    @Test
+    fun `the user is alone only in an active Mochi conversation whose roster holds no one else`() {
+        val mine = ChatDetail(members = listOf(ChatMember("me")))
+        assertTrue("THE POINT: the user alone in the roster", mine.alone("me"))
+        assertFalse("CONTROL: another member is still in it", direct.alone("me"))
+        assertFalse("a roster not yet read", ChatDetail().alone("me"))
+        assertFalse("a conversation the user has left", mine.copy(status = ChatStatus.LEFT).alone("me"))
+        assertFalse("a conversation on another network", mine.copy(account = "a1").alone("me"))
     }
 
     @Test

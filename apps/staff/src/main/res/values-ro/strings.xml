@@ -414,7 +414,7 @@
     <string name="staff_reports_conversation_show">Afișează conversația</string>
     <string name="staff_status_paid">Plătit</string>
     <string name="staff_status_shipped">Expediat</string>
-    <string name="staff_status_delivered">Livrat</string>
+    <string name="staff_moderation_reason_scored">Evaluarea riscului cu AI</string>
     <string name="staff_status_completed">Finalizat</string>
     <string name="staff_status_disputed">Disputat</string>
     <string name="staff_status_refunded">Rambursat</string>
@@ -505,4 +505,5 @@
     <string name="staff_listing_factor_ai_unavailable">Evaluarea AI nu este disponibilă</string>
     <string name="staff_listing_factor_no_factors">Scor scăzut fără factori justificativi</string>
     <string name="staff_listing_factor_parse_error">Răspunsul AI nu poate fi citit</string>
+    <string name="staff_listing_heading">Anunț</string>
 </resources>

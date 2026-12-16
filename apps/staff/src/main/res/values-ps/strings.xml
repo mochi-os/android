@@ -414,7 +414,7 @@
     <string name="staff_reports_conversation_show">خبرې اترې ښکاره کړئ</string>
     <string name="staff_status_paid">ورکړل شوی</string>
     <string name="staff_status_shipped">ولېږل شو</string>
-    <string name="staff_status_delivered">ورسول شو</string>
+    <string name="staff_moderation_reason_scored">د AI د خطر نمره ورکول</string>
     <string name="staff_status_completed">بشپړ شو</string>
     <string name="staff_status_disputed">شخړه شو</string>
     <string name="staff_status_refunded">بیرته ورکړل شوی</string>
@@ -503,4 +503,5 @@
     <string name="staff_listing_factor_ai_unavailable">د AI نمره ورکول نه شته</string>
     <string name="staff_listing_factor_no_factors">ټیټه نمره پرته له ملاتړي عواملو</string>
     <string name="staff_listing_factor_parse_error">د AI ځواب نه لوستل کېږي</string>
+    <string name="staff_listing_heading">لیسټینګ</string>
 </resources>

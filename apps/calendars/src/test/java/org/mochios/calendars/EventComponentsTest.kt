@@ -2621,7 +2621,7 @@ class EventComponentsTest {
 
     /** [rule] once a series starting on [from] moves to [to], each as `yyyy-MM-dd`. */
     private fun rolled(rule: String, from: String, to: String) =
-        org.mochios.calendars.ui.editor.turned(rule, LocalDate.parse(from), LocalDate.parse(to))
+        org.mochios.calendars.ui.editor.turning(rule, LocalDate.parse(from), LocalDate.parse(to))?.rule
 
     @Test
     fun `a weekly or daily rule's weekdays move by as many days as its start`() {
@@ -5182,8 +5182,8 @@ class EventComponentsTest {
                 monthly(bearing("20250128", "FREQ=MONTHLY;BYMONTHDAY=28,-1", listOf(property("EXDATE", "20250428T100000,20250430T100000", "TZID", LONDON))), "20250228T100000", 27)
                     .let { listOf(it[1], it[2]) },
                 monthly(dated("20250131", "FREQ=MONTHLY;BYMONTHDAY=28,-1"), "20250228T100000", 27).take(2),
-                org.mochios.calendars.ui.editor.turned("FREQ=MONTHLY;BYMONTHDAY=1,-28", LocalDate.of(2025, 2, 1), LocalDate.of(2025, 3, 3)),
-                org.mochios.calendars.ui.editor.turned("FREQ=MONTHLY;BYMONTHDAY=30,-2", LocalDate.of(2025, 1, 30), LocalDate.of(2025, 4, 30)),
+                org.mochios.calendars.ui.editor.turning("FREQ=MONTHLY;BYMONTHDAY=1,-28", LocalDate.of(2025, 2, 1), LocalDate.of(2025, 3, 3))?.rule,
+                org.mochios.calendars.ui.editor.turning("FREQ=MONTHLY;BYMONTHDAY=30,-2", LocalDate.of(2025, 1, 30), LocalDate.of(2025, 4, 30))?.rule,
             ),
         )
     }

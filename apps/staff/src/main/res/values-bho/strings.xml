@@ -414,7 +414,7 @@
     <string name="staff_reports_conversation_show">बातचीत देखाईं</string>
     <string name="staff_status_paid">भुगतान भइल</string>
     <string name="staff_status_shipped">भेज दिहल गइल</string>
-    <string name="staff_status_delivered">वितरित</string>
+    <string name="staff_moderation_reason_scored">AI जोखिम स्कोरिंग</string>
     <string name="staff_status_completed">पूरा कइल गइल</string>
     <string name="staff_status_disputed">विवादित</string>
     <string name="staff_status_refunded">रिफंड भइल</string>
@@ -503,4 +503,5 @@
     <string name="staff_listing_factor_ai_unavailable">AI स्कोरिंग उपलब्ध नइखे</string>
     <string name="staff_listing_factor_no_factors">सहायक कारक बिना कम स्कोर</string>
     <string name="staff_listing_factor_parse_error">AI जवाब पढ़ल ना जा सकल</string>
+    <string name="staff_listing_heading">लिस्टिंग</string>
 </resources>

@@ -45,7 +45,7 @@ class SyncSignalTest {
         shadowOf(AccountManager.get(context)).addAuthenticator(MochiAccount.TYPE)
         val session = SessionManager(context)
         runBlocking {
-            session.clearAll()
+            session.signOut(session.occupant().session)
             session.setBoundAccount("a1")
         }
         MochiAccount.upsert(context, "a1", "Ann", "ann@example.org", "https://one.example", null, "s1")

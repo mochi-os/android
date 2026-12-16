@@ -26,23 +26,6 @@ fun <T> mergeMessages(
 }
 
 /**
- * Append [incoming] to [existing], dropping duplicate [key]s and preserving
- * arrival order: feeds and forums page over a server-side score, so a local
- * sort would discard it, and both return overlapping pages, which Compose
- * rejects as duplicate keys.
- */
-fun <T> appendDistinct(
-    existing: List<T>,
-    incoming: List<T>,
-    key: (T) -> String,
-): List<T> {
-    if (incoming.isEmpty()) return existing
-    val seen = existing.mapTo(HashSet()) { key(it) }
-    val added = incoming.filter { seen.add(key(it)) }
-    return if (added.isEmpty()) existing else existing + added
-}
-
-/**
  * Fold a freshly fetched newest page into what is loaded, keeping scrollback.
  * [incoming] wins for an id in both, carrying edits, reactions and deletes.
  * Disjoint sets replace instead: stitching would hide a gap in the list.

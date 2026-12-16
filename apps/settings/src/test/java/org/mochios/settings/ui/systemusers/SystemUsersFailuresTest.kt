@@ -125,7 +125,7 @@ class SystemUsersFailuresTest {
             .addConverterFactory(GsonConverterFactory.create())
             .build()
         val session = SessionManager(context)
-        runBlocking { session.clearAll() }
+        runBlocking { session.signOut(session.occupant().session) }
         val made = SystemUsersViewModel(
             retrofit.create(SystemUsersApi::class.java),
             SettingsStepUpClient(retrofit.create(AccountApi::class.java), PasskeyManager(context, SessionManager(context))),

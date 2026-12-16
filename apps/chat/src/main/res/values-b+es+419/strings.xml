@@ -26,4 +26,5 @@
     <string name="chat_message_earlier">Los mensajes de antes de que esta cuenta se agregara a Mochi están cifrados y no se pueden leer aquí</string>
     <string name="chat_message_changed">La clave de cifrado del remitente cambió</string>
     <string name="chat_message_distrusted">Enviado desde un dispositivo que marcaste como no confiable</string>
+    <string name="chat_alone_message">Todos los demás salieron de este chat</string>
 </resources>

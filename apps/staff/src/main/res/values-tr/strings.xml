@@ -414,7 +414,7 @@
     <string name="staff_reports_conversation_show">Yazışmayı göster</string>
     <string name="staff_status_paid">Ödendi</string>
     <string name="staff_status_shipped">Gönderildi</string>
-    <string name="staff_status_delivered">Teslim edildi</string>
+    <string name="staff_moderation_reason_scored">AI risk puanlaması</string>
     <string name="staff_status_completed">Tamamlandı</string>
     <string name="staff_status_disputed">İtiraz edildi</string>
     <string name="staff_status_refunded">İade edildi</string>
@@ -503,4 +503,5 @@
     <string name="staff_listing_factor_ai_unavailable">AI puanlaması kullanılamıyor</string>
     <string name="staff_listing_factor_no_factors">Destekleyici faktör içermeyen düşük puan</string>
     <string name="staff_listing_factor_parse_error">AI yanıtı okunamadı</string>
+    <string name="staff_listing_heading">İlan</string>
 </resources>

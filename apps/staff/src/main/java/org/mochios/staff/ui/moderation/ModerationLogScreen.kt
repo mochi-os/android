@@ -58,7 +58,7 @@ import org.mochios.staff.model.ModerationEntry
 import org.mochios.staff.navigation.StaffApp
 import org.mochios.staff.ui.components.ScoreColorChip
 import org.mochios.staff.ui.components.StaffStatusBadge
-import org.mochios.staff.ui.components.reportReasonLabel
+import org.mochios.staff.ui.components.moderationReasonLabel
 
 /**
  * Read-only moderation feed, searched by listing title, and narrowed to one
@@ -213,7 +213,7 @@ private fun ModerationRow(
                 )
                 Spacer(Modifier.width(8.dp))
                 Text(
-                    text = reportReasonLabel(entry.reason),
+                    text = moderationReasonLabel(entry.reason),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 2,

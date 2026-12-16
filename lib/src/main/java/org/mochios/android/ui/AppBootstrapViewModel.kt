@@ -193,7 +193,7 @@ class AppBootstrapViewModel internal constructor(
     private var identifying: String? = null
 
     init {
-        // The ViewModel survives Activity.recreate(), so logout's clearAll
+        // The ViewModel survives Activity.recreate(), so logout's sign-out
         // would leave _stage at Ready. Re-evaluate when the session goes null:
         // signed out, or an identity never made abandoned.
         viewModelScope.launch {
@@ -319,7 +319,8 @@ class AppBootstrapViewModel internal constructor(
      */
     fun abandonIdentity() {
         val session = identifying ?: return
-        viewModelScope.launch { sessionManager.clearIfHeld(session) }
+        // A sign-out the user made: the network sign-in it began goes with it.
+        viewModelScope.launch { sessionManager.signOut(session) }
     }
 
     /** User declined every offered account; show the login flow. */
@@ -340,7 +341,7 @@ class AppBootstrapViewModel internal constructor(
 
     /**
      * User-initiated logout. The stage flips to NeedsLogin synchronously,
-     * before clearAll and MochiAccount.remove emit, so the observers above
+     * before the sign-out and MochiAccount.remove emit, so the observers above
      * cannot bounce it back through Ready and restore the previous session's
      * back stack.
      *
@@ -642,7 +643,7 @@ class AppBootstrapViewModel internal constructor(
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
-            Log.w(TAG, "Publishing the account failed", e)
+            Failures.log(TAG, "Publishing the account", e)
             null
         }
         if (holder != null && session != null) {

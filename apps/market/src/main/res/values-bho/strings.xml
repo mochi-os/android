@@ -215,10 +215,6 @@
     <string name="market_messages_inbox_title">संदेश</string>
     <string name="market_messages_send">भेजीं</string>
     <string name="market_messages_thread_title">बातचीत</string>
-    <string name="market_onboarding_activate">चालू करीं</string>
-    <string name="market_onboarding_body">खरीदे आ बेचे खातिर आपन खाता चालू करीं।</string>
-    <string name="market_onboarding_dismiss">खारिज करीं</string>
-    <string name="market_onboarding_title">Market में स्वागत बा</string>
     <string name="market_open_sidebar">मेनू खोलीं</string>
     <string name="market_price_from">%1$s से</string>
     <string name="market_price_per_month">%1$s / महीना</string>

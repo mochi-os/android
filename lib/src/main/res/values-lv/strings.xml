@@ -439,4 +439,6 @@
     <string name="auth_unsent_signup">Kods netika nosūtīts: šis serveris nepieņem jaunus kontus.</string>
     <string name="auth_unsent_address">Kods netika nosūtīts: e-pasta adrese nav derīga.</string>
     <string name="file_too_large">Fails ir pārāk liels</string>
+    <string name="common_arrow">" → "</string>
+    <string name="common_count_over">%1$s+</string>
 </resources>

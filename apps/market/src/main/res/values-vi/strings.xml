@@ -184,10 +184,6 @@
     <string name="market_listings_relist_failed">Không đăng lại được</string>
     <string name="market_listings_title">Tin đăng của tôi</string>
     <string name="market_messages_inbox_title">Tin nhắn</string>
-    <string name="market_onboarding_activate">Kích hoạt</string>
-    <string name="market_onboarding_body">Kích hoạt tài khoản để bắt đầu mua và bán.</string>
-    <string name="market_onboarding_dismiss">Bỏ qua</string>
-    <string name="market_onboarding_title">Chào mừng đến với Market</string>
     <string name="market_open_sidebar">Mở menu</string>
     <string name="market_profile_reviews_section">Đánh giá</string>
     <string name="market_profile_status_banned">Đã cấm</string>

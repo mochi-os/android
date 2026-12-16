@@ -439,4 +439,6 @@
     <string name="auth_unsent_signup">Nijedan kôd nije poslan: ovaj poslužitelj ne prima nove račune.</string>
     <string name="auth_unsent_address">Nijedan kôd nije poslan: adresa e-pošte nije valjana.</string>
     <string name="file_too_large">Datoteka prevelika</string>
+    <string name="common_arrow">" → "</string>
+    <string name="common_count_over">%1$s+</string>
 </resources>

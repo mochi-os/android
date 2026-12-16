@@ -69,8 +69,8 @@ class FeedPagingTest {
             override fun dispatch(request: RecordedRequest): MockResponse {
                 val url = request.requestUrl
                 return when (url?.encodedPath) {
-                    "/feeds/-/info" -> ok("""{"feeds": [{"id": "f1", "fingerprint": "f1", "name": "Feed", "sort": "new"}], "settings": {"sort": "new"}}""")
-                    "/feeds/f1/-/info" -> ok("""{"feed": {"id": "f1", "fingerprint": "f1", "name": "Feed", "sort": "new"}, "permissions": {}}""")
+                    "/feeds/-/information" -> ok("""{"feeds": [{"id": "f1", "fingerprint": "f1", "name": "Feed", "sort": "new"}], "settings": {"sort": "new"}}""")
+                    "/feeds/f1/-/information" -> ok("""{"feed": {"id": "f1", "fingerprint": "f1", "name": "Feed", "sort": "new"}, "permissions": {}}""")
                     "/feeds/f1/-/posts" -> {
                         val first = url.queryParameter("before") == null && url.queryParameter("cursor") == null
                         if (first) {

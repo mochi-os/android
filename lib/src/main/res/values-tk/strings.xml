@@ -437,4 +437,6 @@
     <string name="auth_unsent_signup">Hiç hili kod iberilmedi: bu serwer täze hasaplary kabul etmeýär.</string>
     <string name="auth_unsent_address">Hiç hili kod iberilmedi: e-poçta salgysy dogry däl.</string>
     <string name="file_too_large">Faýl gaty uly</string>
+    <string name="common_arrow">" → "</string>
+    <string name="common_count_over">%1$s+</string>
 </resources>

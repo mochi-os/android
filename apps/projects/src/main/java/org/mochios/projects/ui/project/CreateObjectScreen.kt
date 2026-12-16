@@ -185,8 +185,8 @@ fun CreateObjectScreen(
     }
 
     // Per-field values entered on the form, keyed by field id. The title
-    // field's value is sent as the object's title on create; the rest are
-    // applied one per request afterwards, as the web dialog does.
+    // field's value is sent as the object's title; the rest go as the
+    // create's values, in the same request.
     val fieldValues = viewModel.values
     val classFields = remember(fields, selectedClassId) {
         fields[selectedClassId].orEmpty().sortedBy { field -> field.rank }

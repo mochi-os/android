@@ -37,7 +37,7 @@ import javax.inject.Inject
 
 /**
  * UI state for [DisputesScreen]. `status` is one of
- * [org.mochios.staff.ui.components.Stored.Dispute.status], or null for any.
+ * [org.mochios.staff.ui.components.disputeStatusLabels]' keys, or null for any.
  */
 data class DisputesUiState(
     val status: String? = null,

@@ -194,4 +194,6 @@
     <string name="chat_message_gap_named">Sommige boodskappe van %1$s kon nie ontvang word nie</string>
     <string name="chat_message_unknown">Gestuur vanaf \'n onbekende of geskrapte toestel</string>
     <string name="chat_message_forwarded">Die egtheid van hierdie boodskap kan nie bevestig word nie</string>
+    <string name="chat_alone_delete">Verwyder klets</string>
+    <string name="chat_alone_message">Almal anders het hierdie klets verlaat</string>
 </resources>

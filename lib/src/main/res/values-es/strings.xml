@@ -437,4 +437,6 @@
     <string name="auth_unsent_signup">No se ha enviado ningún código: este servidor no admite cuentas nuevas.</string>
     <string name="auth_unsent_address">No se ha enviado ningún código: la dirección de correo electrónico no es válida.</string>
     <string name="file_too_large">Archivo demasiado grande</string>
+    <string name="common_arrow">" → "</string>
+    <string name="common_count_over">%1$s+</string>
 </resources>

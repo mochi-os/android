@@ -24,6 +24,7 @@ import org.mochios.calendars.ui.dialogs.SubscribeCalendarScreen
 import org.mochios.calendars.ui.editor.EventEditScreen
 import org.mochios.calendars.ui.preferences.PreferencesScreen
 import org.mochios.calendars.ui.settings.CalendarSettingsScreen
+import org.mochios.android.util.segment
 import java.net.URLDecoder
 import java.time.LocalDate
 import java.net.URLEncoder
@@ -119,8 +120,8 @@ object CalendarsApp {
         else -> null
     }
 
-    /** The settings of [calendar]. */
-    fun settings(calendar: String): String = "calendars/calendar/$calendar/settings"
+    /** The settings of [calendar]; null for an id no path segment can carry. */
+    fun settings(calendar: String): String? = segment(calendar)?.let { part -> "calendars/calendar/$part/settings" }
 
     /**
      * What the calendar screen's back-stack entry carries when a calendar's
@@ -162,7 +163,8 @@ object CalendarsApp {
      * that does not repeat. [reading] is the reading the listing gives the
      * occurrence where its zone skips it ([Instance.reading]), which the
      * editor opens it at, and [date] the date it gives an all-day one
-     * ([Instance.date]), which the editor names it by.
+     * ([Instance.date]), which the editor names it by. Null for an id no
+     * path segment can carry.
      */
     fun event(
         event: String,
@@ -171,11 +173,12 @@ object CalendarsApp {
         date: String? = null,
         override: Long? = null,
         listed: Long? = null,
-    ): String =
-        "calendars/events/edit/$event?occurrence=$occurrence" +
+    ): String? = segment(event)?.let { part ->
+        "calendars/events/edit/$part?occurrence=$occurrence" +
             (reading?.takeIf { it.isNotBlank() }?.let { "&reading=${encoded(it)}" } ?: "") +
             (date?.takeIf { it.isNotBlank() }?.let { "&date=${encoded(it)}" } ?: "") +
             (if (override != null && listed != null) "&override=$override&listed=$listed" else "")
+    }
 
     /**
      * The editor on the occurrence [instance] is: of a series, the occurrence
@@ -187,7 +190,7 @@ object CalendarsApp {
      * the editor opens it from ([Instance.governor]): an all-day one by the
      * UTC midnight of its date, as the form holds a day.
      */
-    fun event(instance: Instance): String =
+    fun event(instance: Instance): String? =
         if (instance.recurring) {
             val governor = instance.governor
             val listed = when {
@@ -300,12 +303,12 @@ fun NavGraphBuilder.calendarsNavGraph(
             onConnectDevice = { navController.navigate(CalendarsApp.DEVICES) },
             onPreferences = { navController.navigate(CalendarsApp.PREFERENCES) },
             onCalendarSettings = { calendar ->
-                navController.navigate(CalendarsApp.settings(calendar))
+                CalendarsApp.settings(calendar)?.let { route -> navController.navigate(route) }
             },
             onNewEvent = { start, allday, finish, calendar ->
                 navController.navigate(CalendarsApp.newEvent(start, allday, finish, calendar))
             },
-            onEditEvent = { instance -> navController.navigate(CalendarsApp.event(instance)) },
+            onEditEvent = { instance -> CalendarsApp.event(instance)?.let { route -> navController.navigate(route) } },
             onCopyOccurrence = { instance -> navController.navigate(CalendarsApp.copyOccurrence(instance)) },
             deleted = deleted,
             onDeletedShown = { entry.savedStateHandle[CalendarsApp.DELETED] = false },
@@ -396,8 +399,10 @@ fun NavGraphBuilder.calendarsNavGraph(
         EventEditScreen(
             onBack = { navController.popBackStack() },
             onOpen = { event, moment ->
-                navController.navigate(CalendarsApp.event(event, moment)) {
-                    popUpTo(CalendarsApp.EVENT_NEW) { inclusive = true }
+                CalendarsApp.event(event, moment)?.let { route ->
+                    navController.navigate(route) {
+                        popUpTo(CalendarsApp.EVENT_NEW) { inclusive = true }
+                    }
                 }
             },
             onDeleted = { navController.popBackStack() },
@@ -440,8 +445,10 @@ fun NavGraphBuilder.calendarsNavGraph(
             // The event a save left the occurrence in takes this editor's
             // place, as the web's side panel moves to it.
             onOpen = { event, moment ->
-                navController.navigate(CalendarsApp.event(event, moment)) {
-                    popUpTo(CalendarsApp.EVENT_EDIT) { inclusive = true }
+                CalendarsApp.event(event, moment)?.let { route ->
+                    navController.navigate(route) {
+                        popUpTo(CalendarsApp.EVENT_EDIT) { inclusive = true }
+                    }
                 }
             },
             onDeleted = {

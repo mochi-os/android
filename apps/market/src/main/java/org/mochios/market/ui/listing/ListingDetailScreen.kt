@@ -136,7 +136,7 @@ import org.mochios.market.model.userAvatarUrl
 import org.mochios.market.navigation.MarketApp
 import org.mochios.market.navigation.open
 import org.mochios.market.ui.components.AuctionBidHistory
-import org.mochios.market.ui.components.rememberRemaining
+import org.mochios.market.ui.components.rememberEnded
 import org.mochios.market.ui.components.AuditHistoryCard
 import org.mochios.market.ui.components.DigitalAssetsList
 import org.mochios.market.ui.components.ListingStatusBadge
@@ -626,11 +626,14 @@ private fun ListingDetailContent(
     // as it opens, so the outcome replaces the bid form. Until an answer has
     // the auction closed, one past its close says it is closing, with no bid
     // form to send a bid the Comptroller would refuse.
+    // Only whether the time has passed is read here, so the page is not
+    // redrawn each second of an auction's last hour; the counts that show
+    // the time read it themselves.
     val closing = when {
         auction?.status == AuctionStatus.ACTIVE && auction.closes > 0L ->
-            rememberRemaining(auction.closes, offset, onReload) == 0L
+            rememberEnded(auction.closes, offset, onReload)
         auction?.status == AuctionStatus.SCHEDULED && auction.opens > 0L -> {
-            rememberRemaining(auction.opens, offset, onReload)
+            rememberEnded(auction.opens, offset, onReload)
             false
         }
         else -> false

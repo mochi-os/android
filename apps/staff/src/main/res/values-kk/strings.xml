@@ -416,7 +416,7 @@
     <string name="staff_reports_conversation_show">Сөйлесуді көрсету</string>
     <string name="staff_status_paid">Төленген</string>
     <string name="staff_status_shipped">Жөнелтілді</string>
-    <string name="staff_status_delivered">Жеткізілді</string>
+    <string name="staff_moderation_reason_scored">AI тәуекелін бағалау</string>
     <string name="staff_status_completed">Аяқталды</string>
     <string name="staff_status_disputed">Дауланды</string>
     <string name="staff_status_refunded">Қайтарылды</string>
@@ -505,4 +505,5 @@
     <string name="staff_listing_factor_ai_unavailable">AI бағалауы қолжетімсіз</string>
     <string name="staff_listing_factor_no_factors">Растайтын факторларсыз төмен ұпай</string>
     <string name="staff_listing_factor_parse_error">AI жауабын оқу мүмкін емес</string>
+    <string name="staff_listing_heading">Хабарландыру</string>
 </resources>

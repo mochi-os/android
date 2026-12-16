@@ -441,4 +441,6 @@
     <string name="auth_unsent_signup">לא נשלח קוד: השרת הזה לא מקבל חשבונות חדשים.</string>
     <string name="auth_unsent_address">לא נשלח קוד: כתובת האימייל אינה תקינה.</string>
     <string name="file_too_large">הקובץ גדול מדי</string>
+    <string name="common_arrow">" ← "</string>
+    <string name="common_count_over">%1$s+</string>
 </resources>

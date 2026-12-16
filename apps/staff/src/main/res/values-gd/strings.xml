@@ -414,7 +414,7 @@
     <string name="staff_reports_conversation_show">Seall an còmhradh</string>
     <string name="staff_status_paid">Pàighte</string>
     <string name="staff_status_shipped">Air a chur</string>
-    <string name="staff_status_delivered">Air a lìbhrigeadh</string>
+    <string name="staff_moderation_reason_scored">Sgòradh cunnairt AI</string>
     <string name="staff_status_completed">Crìochnaichte</string>
     <string name="staff_status_disputed">Air a chonnspaid</string>
     <string name="staff_status_refunded">Air ath-dhìoladh</string>
@@ -507,4 +507,5 @@
     <string name="staff_listing_factor_ai_unavailable">Chan eil sgòradh AI ri làimh</string>
     <string name="staff_listing_factor_no_factors">Sgòr ìosal gun factaran taice</string>
     <string name="staff_listing_factor_parse_error">Cha ghabh freagairt AI leughadh</string>
+    <string name="staff_listing_heading">Liosta</string>
 </resources>

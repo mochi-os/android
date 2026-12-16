@@ -437,4 +437,6 @@
     <string name="auth_unsent_signup">Koodiin tokkollee hin ergamne: sarvarri kun herrega haaraa hin fudhatu.</string>
     <string name="auth_unsent_address">Koodiin tokkollee hin ergamne: teessoon imeelii sirrii miti.</string>
     <string name="file_too_large">Faayiliin guddaa</string>
+    <string name="common_arrow">" → "</string>
+    <string name="common_count_over">%1$s+</string>
 </resources>

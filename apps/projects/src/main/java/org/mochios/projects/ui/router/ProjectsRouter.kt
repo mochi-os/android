@@ -20,12 +20,15 @@ import org.mochios.projects.model.Project
 /**
  * Start destination: routes to the project the user last picked in the
  * drawer or the All projects list, or All projects when none was.
+ * [onResolve] answers whether it opened it: a link opened over the router as
+ * the app started is what opens instead, and the project kept was then not
+ * reopened.
  */
 @Composable
-fun ProjectsRouter(onResolve: (projectId: String) -> Unit) {
+fun ProjectsRouter(onResolve: (projectId: String) -> Boolean) {
     val context = LocalContext.current
     LaunchedEffect(Unit) {
-        onResolve(LastViewedStore.restore(context, PROJECTS_FEATURE))
+        LastViewedStore.reopen(context, PROJECTS_FEATURE, open = onResolve)
     }
     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         CircularProgressIndicator()

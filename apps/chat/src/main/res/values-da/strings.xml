@@ -194,4 +194,6 @@
     <string name="chat_message_gap_named">Nogle beskeder fra %1$s kunne ikke modtages</string>
     <string name="chat_message_unknown">Sendt fra en ukendt eller slettet enhed</string>
     <string name="chat_message_forwarded">Denne beskeds ægthed kan ikke bekræftes</string>
+    <string name="chat_alone_delete">Slet chat</string>
+    <string name="chat_alone_message">Alle andre har forladt denne chat</string>
 </resources>

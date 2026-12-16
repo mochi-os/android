@@ -437,4 +437,6 @@
     <string name="auth_unsent_signup">कवनो कोड ना भेजल गइल: ई सर्वर नया खाता ना लेत बा।</string>
     <string name="auth_unsent_address">कवनो कोड ना भेजल गइल: ईमेल पता सही नइखे।</string>
     <string name="file_too_large">फाइल बहुत बड़ बा</string>
+    <string name="common_arrow">" → "</string>
+    <string name="common_count_over">%1$s+</string>
 </resources>

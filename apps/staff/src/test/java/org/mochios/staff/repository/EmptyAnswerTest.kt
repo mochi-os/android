@@ -14,6 +14,7 @@ import org.junit.After
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.mochios.android.api.ApiClient
 import org.mochios.android.i18n.AppContext
 import org.mochios.staff.api.StaffApi
 import org.robolectric.RobolectricTestRunner
@@ -49,7 +50,7 @@ class EmptyAnswerTest {
         server.start()
         val api = Retrofit.Builder()
             .baseUrl(server.url("/staff/"))
-            .addConverterFactory(GsonConverterFactory.create())
+            .addConverterFactory(GsonConverterFactory.create(ApiClient.provideGson()))
             .build()
             .create(StaffApi::class.java)
         repository = StaffRepository(api)

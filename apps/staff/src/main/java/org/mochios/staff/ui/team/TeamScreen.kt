@@ -43,7 +43,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import org.mochios.android.R as MochiR
-import org.mochios.android.api.userMessage
+import org.mochios.android.api.messageOrFallback
 import org.mochios.android.format.formatFingerprint
 import org.mochios.android.i18n.LocalFormat
 import org.mochios.android.i18n.formatRelativeTime
@@ -84,7 +84,7 @@ fun TeamScreen(
                 is TeamEvent.Toast -> snackbarHostState.showSnackbar(resources.getString(event.messageRes))
                 is TeamEvent.Error -> {
                     val fallback = resources.getString(R.string.staff_team_toast_add_failed)
-                    val msg = event.error.userMessage().ifBlank { fallback }
+                    val msg = event.error.messageOrFallback(fallback)
                     snackbarHostState.showSnackbar(msg)
                 }
             }

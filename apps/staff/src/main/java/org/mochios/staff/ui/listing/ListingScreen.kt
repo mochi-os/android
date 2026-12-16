@@ -82,7 +82,7 @@ import org.mochios.staff.ui.components.StaffUserAvatar
 import org.mochios.staff.ui.components.conditionRes
 import org.mochios.staff.ui.components.listingTypeRes
 import org.mochios.staff.ui.components.pricingRes
-import org.mochios.staff.ui.components.reportReasonLabel
+import org.mochios.staff.ui.components.moderationReasonLabel
 import org.mochios.staff.ui.components.systemFactorRes
 import org.mochios.staff.ui.dialog.ListingActionDialog
 import org.mochios.staff.ui.listings.ListingActionType
@@ -133,8 +133,14 @@ fun ListingScreen(
         topBar = {
             TopAppBar(
                 title = {
+                    // "Untitled" says something of a listing: until one is
+                    // read, or when it cannot be, the bar names the page.
                     Text(
-                        text = view?.listing?.title?.ifBlank { null } ?: stringResource(R.string.staff_listing_untitled),
+                        text = if (view == null) {
+                            stringResource(R.string.staff_listing_heading)
+                        } else {
+                            view.listing.title.ifBlank { stringResource(R.string.staff_listing_untitled) }
+                        },
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -408,7 +414,7 @@ private fun HistoryRow(entry: ModerationEntry, onOpen: () -> Unit) {
                 )
             }
             if (entry.reason.isNotBlank()) {
-                Text(text = reportReasonLabel(entry.reason), style = MaterialTheme.typography.bodySmall)
+                Text(text = moderationReasonLabel(entry.reason), style = MaterialTheme.typography.bodySmall)
             }
         }
     }

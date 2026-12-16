@@ -169,6 +169,9 @@ private fun ActivityItem(
     val line = activityLine(item, fields)
     val mutedColor = MaterialTheme.colorScheme.onSurfaceVariant
     val who = personName(item.name, fingerprint(item.user))
+    // From the value before to the value after: a right-to-left catalogue
+    // turns the arrow, which Unicode does not mirror.
+    val arrow = stringResource(MochiR.string.common_arrow)
 
     Column(
         modifier = Modifier
@@ -189,7 +192,7 @@ private fun ActivityItem(
                         ) {
                             append(line.before)
                         }
-                        append(" → ")
+                        append(arrow)
                     }
                     append(line.after ?: "—")
                 }

@@ -437,4 +437,6 @@
     <string name="auth_unsent_signup">کوئی کوڈ نہیں بھیجا گیا: یہ سرور نئے اکاؤنٹ قبول نہیں کر رہا۔</string>
     <string name="auth_unsent_address">کوئی کوڈ نہیں بھیجا گیا: ای میل پتہ درست نہیں ہے۔</string>
     <string name="file_too_large">فائل بہت بڑی ہے</string>
+    <string name="common_arrow">" ← "</string>
+    <string name="common_count_over">%1$s+</string>
 </resources>

@@ -184,10 +184,6 @@
     <string name="market_listings_relist_failed">دوبارہ لسٹ کرنے میں ناکامی</string>
     <string name="market_listings_title">میری لسٹنگز</string>
     <string name="market_messages_inbox_title">پیغامات</string>
-    <string name="market_onboarding_activate">فعال کریں</string>
-    <string name="market_onboarding_body">خرید و فروخت شروع کرنے کے لیے اپنا اکاؤنٹ فعال کریں۔</string>
-    <string name="market_onboarding_dismiss">برخاست کریں</string>
-    <string name="market_onboarding_title">Market میں خوش آمدید</string>
     <string name="market_open_sidebar">مینو کھولیں</string>
     <string name="market_profile_reviews_section">ریویوز</string>
     <string name="market_profile_status_banned">پابندی شدہ</string>

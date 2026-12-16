@@ -85,7 +85,7 @@ class FeedListViewModel @Inject constructor(
     }
 
     /** The drawer's feeds, with unread counts as they are now: a class
-     *  `-/info` read already under way, the feed screen's sort lookup as it
+     *  `-/information` read already under way, the feed screen's sort lookup as it
      *  opens, is shared, and an older answer held is not. */
     fun loadFeeds() = synchronized(this) {
         feedsJob?.cancel()

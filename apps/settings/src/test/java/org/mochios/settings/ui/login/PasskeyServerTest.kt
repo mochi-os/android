@@ -169,7 +169,7 @@ class PasskeyServerTest {
         FakeKeystore.install()
         session = SessionManager(context)
         runBlocking {
-            session.clearAll()
+            session.signOut(session.occupant().session)
             session.setServerUrl(here())
         }
     }
@@ -388,7 +388,7 @@ class PasskeyServerTest {
     private data class Sent(val error: MochiError?, val here: List<String>, val there: List<String>)
 
     /** Keep [token] as the settings app's token, as a start on the server held mints it. */
-    private fun keep(token: String) = runBlocking { session.saveToken("settings", token) }
+    private fun keep(token: String) = runBlocking { session.keepToken("settings", token, session.moment()) }
 
     /**
      * Asks for [change] on a fresh view model, on [here] with its settings

@@ -193,4 +193,6 @@
     <string name="chat_message_gap_named">%1$spa wakin willakuyninkunataqa mana chaskiyta atikurqanchu</string>
     <string name="chat_message_unknown">Mana riqsisqa utaq qullusqa aparatomanta kachamusqa</string>
     <string name="chat_message_forwarded">Kay willakuypa chiqap kayninta mana takyachiyta atikunchu</string>
+    <string name="chat_alone_delete">Rimanakuyta wischuy</string>
+    <string name="chat_alone_message">Llapan wakinkuna kay rimanakuymanta lluqsirqanku</string>
 </resources>

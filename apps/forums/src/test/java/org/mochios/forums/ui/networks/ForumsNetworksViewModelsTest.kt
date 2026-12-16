@@ -120,7 +120,7 @@ class ForumsNetworksViewModelsTest {
                     "/forums/c2/-/p2" -> ok("""{"forum": {"id": "https://lemmy.example/c/books", "account": "l1",
                         "destination": {"community": "!books@lemmy.example", "account": "@me@lemmy.example"}}, "post": {"id": "p2", "forum": "c2", "title": "Linked", "body": "Text"}, "comments": []}""")
                     "/forums/f1/-/share" -> ok("""{"link": "mochi://12D3KooWPeer/f1"}""")
-                    "/forums/f1/-/info" -> ok("""{"forum": {"id": "f1", "name": "Books", "account": "l1", "address": "!books@lemmy.example"}, "permissions": {}}""")
+                    "/forums/f1/-/information" -> ok("""{"forum": {"id": "f1", "name": "Books", "account": "l1", "address": "!books@lemmy.example"}, "permissions": {}}""")
                     "/forums/f1/-/posts" -> ok("""{"forum": {"id": "f1", "fingerprint": "fp1", "name": "Books", "account": "l1", "address": "!books@lemmy.example"}, "posts": []}""")
                     "/forums/-/accounts/list" -> raw("""[{"id": "h2", "type": "fediverse", "identifier": "zed@here.example", "hosted": true},
                         {"id": "h1", "type": "fediverse", "identifier": "amy@here.example", "hosted": true},

@@ -439,4 +439,6 @@
     <string name="auth_unsent_signup">Der blev ikke sendt nogen kode: denne server tager ikke imod nye konti.</string>
     <string name="auth_unsent_address">Der blev ikke sendt nogen kode: e-mailadressen er ikke gyldig.</string>
     <string name="file_too_large">Fil for stor</string>
+    <string name="common_arrow">" → "</string>
+    <string name="common_count_over">%1$s+</string>
 </resources>

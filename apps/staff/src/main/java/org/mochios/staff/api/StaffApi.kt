@@ -99,9 +99,11 @@ interface StaffApi {
     // ---- Accounts ----
 
     /**
-     * `status` is `active`/`suspended`/`banned`; `seller` limits to onboarded
-     * sellers; `query` matches the account's entity id. `after` is the `next`
-     * the previous page answered.
+     * `status` is `active`/`suspended`/`banned`; `seller` is `yes` or `no`, by
+     * the account's seller flag; `query` is a name, a fingerprint (dashes
+     * optional) or an entity id, resolved by the staff app against the
+     * directory, a fingerprint also matched against every account's. `after`
+     * is the `next` the previous page answered.
      */
     @GET("-/accounts/list")
     suspend fun listAccounts(
@@ -293,10 +295,14 @@ interface StaffApi {
         @Field("notes") notes: String? = null,
     ): Response<ApiResponse<Report>>
 
-    /** The conversation a report was filed from. The Comptroller audits each read. */
-    @GET("-/threads/get")
+    /**
+     * The conversation a report was filed from. The Comptroller audits each
+     * read, so it is asked by POST: a link cannot make a browser read it.
+     */
+    @FormUrlEncoded
+    @POST("-/threads/get")
     suspend fun getConversation(
-        @Query("id") id: String,
+        @Field("id") id: String,
     ): Response<ApiResponse<ConversationResponse>>
 
     // ---- Disputes ----

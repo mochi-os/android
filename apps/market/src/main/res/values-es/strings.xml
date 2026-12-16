@@ -184,10 +184,6 @@
     <string name="market_listings_relist_failed">Error al volver a publicar</string>
     <string name="market_listings_title">Mis anuncios</string>
     <string name="market_messages_inbox_title">Mensajes</string>
-    <string name="market_onboarding_activate">Activar</string>
-    <string name="market_onboarding_body">Activa tu cuenta para empezar a comprar y vender.</string>
-    <string name="market_onboarding_dismiss">Descartar</string>
-    <string name="market_onboarding_title">Te damos la bienvenida al mercado</string>
     <string name="market_open_sidebar">Abrir menú</string>
     <string name="market_profile_reviews_section">Reseñas</string>
     <string name="market_profile_status_banned">Vetado</string>

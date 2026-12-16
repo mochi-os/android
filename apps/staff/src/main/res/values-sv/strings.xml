@@ -414,7 +414,7 @@
     <string name="staff_reports_conversation_show">Visa konversation</string>
     <string name="staff_status_paid">Betald</string>
     <string name="staff_status_shipped">Skickad</string>
-    <string name="staff_status_delivered">Levererad</string>
+    <string name="staff_moderation_reason_scored">AI-riskbedömning</string>
     <string name="staff_status_completed">Slutförd</string>
     <string name="staff_status_disputed">Bestridd</string>
     <string name="staff_status_refunded">Återbetald</string>
@@ -503,4 +503,5 @@
     <string name="staff_listing_factor_ai_unavailable">AI-bedömning otillgänglig</string>
     <string name="staff_listing_factor_no_factors">Låg poäng utan stödjande faktorer</string>
     <string name="staff_listing_factor_parse_error">AI-svaret kan inte läsas</string>
+    <string name="staff_listing_heading">Annons</string>
 </resources>

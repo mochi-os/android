@@ -194,4 +194,6 @@
     <string name="chat_message_gap_named">%1$s-এর কিছু বার্তা পাওয়া যায়নি</string>
     <string name="chat_message_unknown">অজানা বা মুছে ফেলা ডিভাইস থেকে পাঠানো</string>
     <string name="chat_message_forwarded">এই বার্তার সত্যতা নিশ্চিত করা যাচ্ছে না</string>
+    <string name="chat_alone_delete">চ্যাট মুছুন</string>
+    <string name="chat_alone_message">বাকি সবাই এই চ্যাট ছেড়ে গেছেন</string>
 </resources>

@@ -8,8 +8,9 @@ package org.mochios.staff.model
 import com.google.gson.annotations.SerializedName
 
 /**
- * Row of the Comptroller `moderation` table; `action` is one of
- * [org.mochios.staff.ui.components.Stored.MODERATION_ACTION].
+ * Row of the Comptroller `moderation` table; `action` is one of its
+ * `MODERATION_ACTIONS`, each labelled by
+ * [org.mochios.staff.ui.components.staffStatusLabelRes].
  */
 data class ModerationEntry(
     val id: String = "",

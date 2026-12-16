@@ -282,10 +282,6 @@
     <string name="market_messages_inbox_title">Mezuak</string>
     <string name="market_messages_send">Bidali</string>
     <string name="market_messages_thread_title">Elkarrizketa</string>
-    <string name="market_onboarding_activate">Aktibatu</string>
-    <string name="market_onboarding_body">Aktibatu zure kontua erosten eta saltzen hasteko.</string>
-    <string name="market_onboarding_dismiss">Baztertu</string>
-    <string name="market_onboarding_title">Ongi etorri Market-era</string>
     <string name="market_open_sidebar">Ireki menua</string>
     <string name="market_price_from">%1$s-tik</string>
     <string name="market_price_high_bid">Eskaintzarik altuena: %1$s</string>

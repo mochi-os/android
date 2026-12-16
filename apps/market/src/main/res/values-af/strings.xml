@@ -282,10 +282,6 @@
     <string name="market_messages_inbox_title">Boodskappe</string>
     <string name="market_messages_send">Stuur</string>
     <string name="market_messages_thread_title">Gesprek</string>
-    <string name="market_onboarding_activate">Aktiveer</string>
-    <string name="market_onboarding_body">Aktiveer jou rekening om te begin koop en verkoop.</string>
-    <string name="market_onboarding_dismiss">Sluit</string>
-    <string name="market_onboarding_title">Welkom by Market</string>
     <string name="market_open_sidebar">Maak kieslys oop</string>
     <string name="market_price_from">Vanaf %1$s</string>
     <string name="market_price_high_bid">Hoogste bod: %1$s</string>

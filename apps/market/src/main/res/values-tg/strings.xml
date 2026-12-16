@@ -184,10 +184,6 @@
     <string name="market_listings_relist_failed">Аз нав ба рӯйхат гузоштан ба анҷом нарасид</string>
     <string name="market_listings_title">Эълонҳои ман</string>
     <string name="market_messages_inbox_title">Паёмҳо</string>
-    <string name="market_onboarding_activate">Фаъол кардан</string>
-    <string name="market_onboarding_body">Барои оғози харид ва фурӯш ҳисоби худро фаъол кунед.</string>
-    <string name="market_onboarding_dismiss">Пӯшидан</string>
-    <string name="market_onboarding_title">Хуш омадед ба Market</string>
     <string name="market_open_sidebar">Кушодани меню</string>
     <string name="market_profile_reviews_section">Шарҳҳо</string>
     <string name="market_profile_status_banned">Манъшуда</string>

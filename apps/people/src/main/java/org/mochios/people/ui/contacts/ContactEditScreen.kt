@@ -94,6 +94,7 @@ import org.mochios.people.model.Contact
 import org.mochios.people.model.XmppContact
 import org.mochios.people.model.friendState
 import org.mochios.people.model.FriendState
+import org.mochios.people.util.searchMatches
 import org.mochios.android.R as MochiR
 
 /**
@@ -278,14 +279,7 @@ internal fun MergeDialog(
     onDismiss: () -> Unit,
 ) {
     var search by remember { mutableStateOf("") }
-    val query = search.trim()
-    val shown = if (query.isBlank()) {
-        contacts
-    } else {
-        contacts.filter {
-            it.name.contains(query, ignoreCase = true) || it.directory.contains(query, ignoreCase = true)
-        }
-    }
+    val shown = contacts.filter { searchMatches(it.name, search) || searchMatches(it.directory, search) }
     MochiAlertDialog(
         onDismissRequest = onDismiss,
         title = stringResource(R.string.people_contact_merge_title),

@@ -232,10 +232,6 @@
     <string name="market_messages_inbox_title">Mensajenaka</string>
     <string name="market_messages_send">Apayaña</string>
     <string name="market_messages_thread_title">Parlawi</string>
-    <string name="market_onboarding_activate">Activaña</string>
-    <string name="market_onboarding_body">Cuentam activaña, alañ ukat aljañ qalltañataki.</string>
-    <string name="market_onboarding_dismiss">Apaqaña</string>
-    <string name="market_onboarding_title">Mercador suma jutawi</string>
     <string name="market_open_sidebar">Menú jist\'arma</string>
     <string name="market_price_from">%1$s-ta</string>
     <string name="market_price_per_month">%1$s / phaxsi</string>

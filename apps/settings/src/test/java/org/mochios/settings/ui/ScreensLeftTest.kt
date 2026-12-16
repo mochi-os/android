@@ -75,7 +75,7 @@ class ScreensLeftTest {
     fun begin() {
         AppContext.set(context)
         FakeKeystore.install()
-        runBlocking { SessionManager(context).clearAll() }
+        runBlocking { SessionManager(context).let { it.signOut(it.occupant().session) } }
         server = MockWebServer()
         server.dispatcher = proving(object : Dispatcher() {
             override fun dispatch(request: RecordedRequest): MockResponse {

@@ -437,4 +437,6 @@
     <string name="auth_unsent_signup">ఏ కోడ్ పంపబడలేదు: ఈ సర్వర్ కొత్త ఖాతాలను స్వీకరించడం లేదు.</string>
     <string name="auth_unsent_address">ఏ కోడ్ పంపబడలేదు: ఇమెయిల్ చిరునామా చెల్లదు.</string>
     <string name="file_too_large">ఫైల్ చాలా పెద్దది</string>
+    <string name="common_arrow">" → "</string>
+    <string name="common_count_over">%1$s+</string>
 </resources>

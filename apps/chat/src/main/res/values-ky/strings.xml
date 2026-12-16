@@ -194,4 +194,6 @@
     <string name="chat_message_gap_named">%1$s жөнөткөн айрым билдирүүлөрдү алуу мүмкүн болгон жок</string>
     <string name="chat_message_unknown">Белгисиз же өчүрүлгөн түзмөктөн жөнөтүлгөн</string>
     <string name="chat_message_forwarded">Бул билдирүүнүн чындыгын ырастоо мүмкүн эмес</string>
+    <string name="chat_alone_delete">Чатты жок кылуу</string>
+    <string name="chat_alone_message">Калгандардын баары бул чаттан чыгып кетти</string>
 </resources>

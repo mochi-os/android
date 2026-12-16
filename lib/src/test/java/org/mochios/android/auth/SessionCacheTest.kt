@@ -100,7 +100,7 @@ class SessionCacheTest {
         server.start()
         session = SessionManager(context) { identity -> removed += identity }
         runBlocking {
-            session.clearAll()
+            session.signOut(session.occupant().session)
             session.setServerUrl(server.url("/").toString())
             session.saveSession("first", origin = origin())
         }
@@ -436,7 +436,7 @@ class SessionCacheTest {
                 queue.add(block)
             }
         }
-        val signing = CoroutineScope(paused).launch { session.clearAll() }
+        val signing = CoroutineScope(paused).launch { session.signOut(session.occupant().session) }
         val deadline = System.currentTimeMillis() + 5_000
         while (runBlocking { session.currentToken.first() } != null) {
             check(System.currentTimeMillis() < deadline) { "the sign-out never wrote" }
@@ -643,7 +643,7 @@ class SessionCacheTest {
     @Test
     fun `a sign-out of whatever is held tells the listener of the account it takes`() {
         bob()
-        runBlocking { session.clearAll() }
+        runBlocking { session.signOut(session.occupant().session) }
         assertNull(MochiAccount.byIdentity(context, "bob"))
         assertEquals("THE POINT", listOf("bob"), removed.toList())
     }
@@ -672,7 +672,7 @@ class SessionCacheTest {
     // of it: a sign-in could be neither cancelled nor move the screen on.
     @Test
     fun `a session is kept once vacant's work has had its time, and the work goes on`() {
-        runBlocking { session.clearAll() }
+        runBlocking { session.signOut(session.occupant().session) }
         val started = CompletableDeferred<Unit>()
         val release = CompletableDeferred<Unit>()
         val finished = CompletableDeferred<Unit>()
@@ -703,7 +703,7 @@ class SessionCacheTest {
     // a sign-in let through then could queue for first.
     @Test
     fun `vacant's work starts on the caller's thread before the wait`() {
-        runBlocking { session.clearAll() }
+        runBlocking { session.signOut(session.occupant().session) }
         val ran = AtomicReference<Thread?>()
         val release = CompletableDeferred<Unit>()
         try {
@@ -725,7 +725,7 @@ class SessionCacheTest {
     // calls on the main thread a sign-out runs on.
     @Test
     fun `vacant's work that moves to IO leaves the caller's thread`() {
-        runBlocking { session.clearAll() }
+        runBlocking { session.signOut(session.occupant().session) }
         val ran = AtomicReference<Thread?>()
         val caller = runBlocking {
             session.vacant(patience = 10_000) {
@@ -799,7 +799,7 @@ class SessionCacheTest {
     fun `signing out empties the image cache`() {
         hold()
         assertNotNull(images.memoryCache!![MemoryCache.Key("avatar")])
-        runBlocking { session.clearAll() }
+        runBlocking { session.signOut(session.occupant().session) }
         assertEquals(false, held())
     }
 
@@ -909,7 +909,7 @@ class SessionCacheTest {
     @Test
     fun `signing out forgets the items the apps last had open`() {
         LastViewedStore.set(context, "feeds", "feed1")
-        runBlocking { session.clearAll() }
+        runBlocking { session.signOut(session.occupant().session) }
         assertNull(LastViewedStore.get(context, "feeds"))
     }
 
@@ -937,14 +937,14 @@ class SessionCacheTest {
     fun `another account's session drops the apps' tokens and the same account's keeps them`() {
         runBlocking {
             session.saveSession("s1", "alice", origin())
-            session.saveToken("feeds", "alice-token")
+            session.keepToken("feeds", "alice-token", session.moment())
             session.saveSession("s1-again", "alice", origin())
         }
         assertEquals("the same account's", "alice-token", runBlocking { session.getToken("feeds") })
         runBlocking { session.saveSession("s2", "bob", origin()) }
         assertNull("THE POINT: not given to another account's requests", runBlocking { session.getToken("feeds") })
         runBlocking {
-            session.saveToken("feeds", "bob-token")
+            session.keepToken("feeds", "bob-token", session.moment())
             session.saveSession("s3", origin = origin())
         }
         assertNull("nor to a session whose account is not yet known", runBlocking { session.getToken("feeds") })
@@ -1037,9 +1037,9 @@ class SessionCacheTest {
     fun `signing out keeps the server address and its theme`() {
         runBlocking {
             session.saveTheme(1f, 2f, 3f)
-            session.saveToken("feeds", "token")
+            session.keepToken("feeds", "token", session.moment())
             session.setBoundAccount("first-identity")
-            session.clearAll()
+            session.signOut(session.occupant().session)
         }
         val origin = server.url("/").toString().trimEnd('/')
         assertEquals(origin, runBlocking { session.serverUrl.first() })
@@ -1056,7 +1056,7 @@ class SessionCacheTest {
             parentFile!!.mkdirs()
             writeText("x")
         }
-        runBlocking { session.clearAll() }
+        runBlocking { session.signOut(session.occupant().session) }
         assertEquals(false, held.exists())
     }
 
@@ -1070,7 +1070,7 @@ class SessionCacheTest {
                 writeText("x")
             }
         }
-        runBlocking { session.clearAll() }
+        runBlocking { session.signOut(session.occupant().session) }
         assertEquals("THE POINT", listOf(false, false), staged.map { file -> file.exists() })
     }
 
@@ -1104,15 +1104,22 @@ class SessionCacheTest {
 
     // The sign-in screen offers the Mastodon server or Bluesky handle a
     // network sign-in last began with, which would name the account to
-    // whoever signs in next.
+    // whoever signs in next: forgotten on a sign-out the user makes.
     @Test
-    fun `signing out forgets the server or handle a network sign-in began with`() {
+    fun `a sign-out the user makes forgets the server or handle a network sign-in began with`() {
         NetworkStore.set(context, origin(), "mastodon", "mastodon.example")
-        assertTrue(runBlocking { session.clearIfHeld("first") })
+        assertNotNull(runBlocking { session.signOut("first") })
         assertEquals("THE POINT: the user's sign-out", "", NetworkStore.get(context, origin(), "mastodon"))
+    }
+
+    // As the web keeps them through a logout the session forced: the user
+    // signs in again on their own phone, and is offered what they began with.
+    @Test
+    fun `a session the server ended keeps the server or handle a network sign-in began with`() {
         NetworkStore.set(context, origin(), "bluesky", "alice.bsky.social")
-        runBlocking { session.clearAll() }
-        assertEquals("THE POINT: a sign-out on a 401", "", NetworkStore.get(context, origin(), "bluesky"))
+        assertTrue(runBlocking { session.clearIfHeld("first") })
+        assertEquals("THE POINT: a 401 is no sign-out by the user", "alice.bsky.social", NetworkStore.get(context, origin(), "bluesky"))
+        assertNull("the session itself goes all the same", runBlocking { session.occupant().session })
     }
 
     @Test
@@ -1162,7 +1169,7 @@ class SessionCacheTest {
         assertNull(still.account.value)
         runBlocking { still.saveSession("s3", "dave", "https://elsewhere.example") }
         assertEquals("named with the server it signs in to", "dave https://elsewhere.example", still.account.value)
-        runBlocking { still.clearAll() }
+        runBlocking { still.signOut(still.occupant().session) }
         assertNull(still.account.value)
     }
 

@@ -215,10 +215,6 @@
     <string name="market_messages_inbox_title">Mga Mensahe</string>
     <string name="market_messages_send">Ipadala</string>
     <string name="market_messages_thread_title">Pag-uusap</string>
-    <string name="market_onboarding_activate">I-activate</string>
-    <string name="market_onboarding_body">I-activate ang iyong account para makapagsimulang bumili at magbenta.</string>
-    <string name="market_onboarding_dismiss">I-dismiss</string>
-    <string name="market_onboarding_title">Maligayang pagdating sa Market</string>
     <string name="market_open_sidebar">Buksan ang menu</string>
     <string name="market_price_from">Mula sa %1$s</string>
     <string name="market_price_per_month">%1$s / buwan</string>

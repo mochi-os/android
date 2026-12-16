@@ -40,6 +40,18 @@ object LastViewedStore {
     }
 
     /**
+     * Open the item a router opens at launch ([restore]) through [open], which
+     * answers whether it opened it. A link opened in the router's place as the
+     * app started answers false, and the item kept was then not reopened: its
+     * mark goes, so the linked item, should it be the same one and be missing,
+     * says so rather than giving way as a reopened one would.
+     */
+    fun reopen(context: Context, feature: String, none: String = ALL, open: (String) -> Boolean) {
+        val id = restore(context, feature, none)
+        if (!open(id)) reopened(feature, id)
+    }
+
+    /**
      * Whether [id] is the item [restore] reopened, rather than one opened from
      * a link, a notification or the drawer. Answers once: a later opening of
      * the same item was asked for.

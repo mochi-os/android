@@ -207,4 +207,6 @@
     <string name="chat_message_gap_named">Xi messaġġi minn %1$s ma setgħux jiġu riċevuti</string>
     <string name="chat_message_unknown">Mibgħut minn apparat mhux magħruf jew imħassar</string>
     <string name="chat_message_forwarded">L-awtentiċità ta\' dan il-messaġġ ma tistax tiġi kkonfermata</string>
+    <string name="chat_alone_delete">Ħassar chat</string>
+    <string name="chat_alone_message">Kulħadd ieħor telaq minn din il-chat</string>
 </resources>

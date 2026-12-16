@@ -184,10 +184,6 @@
     <string name="market_listings_relist_failed">Imeshindwa kuorodhesha tena</string>
     <string name="market_listings_title">Orodha zangu</string>
     <string name="market_messages_inbox_title">Ujumbe</string>
-    <string name="market_onboarding_activate">Wezesha</string>
-    <string name="market_onboarding_body">Washa akaunti yako ili kuanza kununua na kuuza.</string>
-    <string name="market_onboarding_dismiss">Ondoa</string>
-    <string name="market_onboarding_title">Karibu Market</string>
     <string name="market_open_sidebar">Fungua menyu</string>
     <string name="market_profile_reviews_section">Mapitio</string>
     <string name="market_profile_status_banned">Imepigwa marufuku</string>

@@ -184,10 +184,6 @@
     <string name="market_listings_relist_failed">Kunne ikke annoncere igen</string>
     <string name="market_listings_title">Mine annoncer</string>
     <string name="market_messages_inbox_title">Beskeder</string>
-    <string name="market_onboarding_activate">Aktivér</string>
-    <string name="market_onboarding_body">Aktivér din konto for at begynde at købe og sælge.</string>
-    <string name="market_onboarding_dismiss">Afvis</string>
-    <string name="market_onboarding_title">Velkommen til Market</string>
     <string name="market_open_sidebar">Åbn menu</string>
     <string name="market_profile_reviews_section">Anmeldelser</string>
     <string name="market_profile_status_banned">Bortvist</string>

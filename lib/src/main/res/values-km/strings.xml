@@ -436,4 +436,6 @@
     <string name="auth_unsent_signup">មិនបានផ្ញើកូដទេ៖ ម៉ាស៊ីនមេនេះមិនទទួលគណនីថ្មីទេ។</string>
     <string name="auth_unsent_address">មិនបានផ្ញើកូដទេ៖ អាសយដ្ឋានអ៊ីមែលមិនត្រឹមត្រូវទេ។</string>
     <string name="file_too_large">ឯកសារធំពេក</string>
+    <string name="common_arrow">" → "</string>
+    <string name="common_count_over">%1$s+</string>
 </resources>

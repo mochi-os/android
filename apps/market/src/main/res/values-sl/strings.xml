@@ -184,10 +184,6 @@
     <string name="market_listings_relist_failed">Neuspešna ponovna objava</string>
     <string name="market_listings_title">Moji oglasi</string>
     <string name="market_messages_inbox_title">Sporočila</string>
-    <string name="market_onboarding_activate">Aktiviraj</string>
-    <string name="market_onboarding_body">Aktivirajte račun, da začnete kupovati in prodajati.</string>
-    <string name="market_onboarding_dismiss">Opusti</string>
-    <string name="market_onboarding_title">Dobrodošli v Market</string>
     <string name="market_open_sidebar">Odpri meni</string>
     <string name="market_profile_reviews_section">Ocene</string>
     <string name="market_profile_status_banned">Prepovedano</string>

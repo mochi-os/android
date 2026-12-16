@@ -195,4 +195,6 @@
     <string name="chat_message_gap_named">Ergaawwan %1$s irraa dhufan tokko tokko fudhatamuu hin dandeenye</string>
     <string name="chat_message_unknown">Meeshaa hin beekamne ykn haqame irraa ergame</string>
     <string name="chat_message_forwarded">Dhugummaan ergaa kanaa mirkanaa\'uu hin danda\'u</string>
+    <string name="chat_alone_delete">Chaattii haqi</string>
+    <string name="chat_alone_message">Namoonni biroo hundi haasaa kana dhiisanii jiru</string>
 </resources>

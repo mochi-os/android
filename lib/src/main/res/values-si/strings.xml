@@ -437,4 +437,6 @@
     <string name="auth_unsent_signup">කිසිදු කේතයක් යවා නැත: මෙම සේවාදායකය නව ගිණුම් භාර නොගනී.</string>
     <string name="auth_unsent_address">කිසිදු කේතයක් යවා නැත: විද්‍යුත් තැපැල් ලිපිනය වලංගු නැත.</string>
     <string name="file_too_large">ගොනුව ඉතා විශාලයි</string>
+    <string name="common_arrow">" → "</string>
+    <string name="common_count_over">%1$s+</string>
 </resources>

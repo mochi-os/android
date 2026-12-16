@@ -709,13 +709,13 @@ class ContactEditViewModel @Inject constructor(
     }
 }
 
-/** The state a friend-switch request leaves: its failure, if it had one. */
 /** The friend switch's name among [ContactEditUiState.switching]. */
 internal const val FRIEND_SWITCH = "friend"
 
 /** An XMPP contact's switch's name among [ContactEditUiState.switching]. */
 internal val XmppContact.key: String get() = "xmpp $account $address"
 
+/** The state a friend-switch request leaves: its failure, if it had one. */
 internal fun ContactEditUiState.toggled(failure: MochiError?): ContactEditUiState =
     copy(isToggling = false, error = failure)
 

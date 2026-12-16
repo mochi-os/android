@@ -184,10 +184,6 @@
     <string name="market_listings_relist_failed">Неуспешно повторно обявяване</string>
     <string name="market_listings_title">Моите обяви</string>
     <string name="market_messages_inbox_title">Съобщения</string>
-    <string name="market_onboarding_activate">Активирай</string>
-    <string name="market_onboarding_body">Активирайте акаунта си, за да започнете да купувате и продавате.</string>
-    <string name="market_onboarding_dismiss">Отхвърли</string>
-    <string name="market_onboarding_title">Добре дошли в Market</string>
     <string name="market_open_sidebar">Отвори менюто</string>
     <string name="market_profile_reviews_section">Ревюта</string>
     <string name="market_profile_status_banned">Блокиран</string>

@@ -120,7 +120,7 @@ class NetworksArrivalTest {
         AppContext.set(context)
         FakeKeystore.install()
         session = SessionManager(context)
-        runBlocking { session.clearAll() }
+        runBlocking { session.signOut(session.occupant().session) }
     }
 
     @After

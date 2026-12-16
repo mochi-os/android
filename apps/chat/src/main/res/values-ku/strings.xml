@@ -194,4 +194,6 @@
     <string name="chat_message_gap_named">Hin peyamên %1$s nehatin wergirtin</string>
     <string name="chat_message_unknown">Ji amûreke nenas an jêbirî hatiye şandin</string>
     <string name="chat_message_forwarded">Rastiya vê peyamê nayê piştrastkirin</string>
+    <string name="chat_alone_delete">Chatê jê bibe</string>
+    <string name="chat_alone_message">Hemû yên din ev sohbet terikandin</string>
 </resources>

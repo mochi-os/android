@@ -437,4 +437,6 @@
     <string name="auth_unsent_signup">Δεν στάλθηκε κωδικός: αυτός ο διακομιστής δεν δέχεται νέους λογαριασμούς.</string>
     <string name="auth_unsent_address">Δεν στάλθηκε κωδικός: η διεύθυνση email δεν είναι έγκυρη.</string>
     <string name="file_too_large">Το αρχείο είναι πολύ μεγάλο</string>
+    <string name="common_arrow">" → "</string>
+    <string name="common_count_over">%1$s+</string>
 </resources>

@@ -437,4 +437,6 @@
     <string name="auth_unsent_signup">Walang naipadalang code: hindi tumatanggap ang server na ito ng mga bagong account.</string>
     <string name="auth_unsent_address">Walang naipadalang code: hindi wasto ang email address.</string>
     <string name="file_too_large">Masyadong malaki ang file</string>
+    <string name="common_arrow">" → "</string>
+    <string name="common_count_over">%1$s+</string>
 </resources>

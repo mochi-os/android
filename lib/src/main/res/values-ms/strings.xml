@@ -437,4 +437,6 @@
     <string name="auth_unsent_signup">Tiada kod dihantar: pelayan ini tidak menerima akaun baharu.</string>
     <string name="auth_unsent_address">Tiada kod dihantar: alamat e-mel tidak sah.</string>
     <string name="file_too_large">Fail terlalu besar</string>
+    <string name="common_arrow">" → "</string>
+    <string name="common_count_over">%1$s+</string>
 </resources>

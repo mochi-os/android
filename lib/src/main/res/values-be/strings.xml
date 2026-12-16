@@ -441,4 +441,6 @@
     <string name="auth_unsent_signup">Код не адпраўлены: гэты сервер не прымае новыя ўліковыя запісы.</string>
     <string name="auth_unsent_address">Код не адпраўлены: адрас электроннай пошты несапраўдны.</string>
     <string name="file_too_large">Файл занадта вялікі</string>
+    <string name="common_arrow">" → "</string>
+    <string name="common_count_over">%1$s+</string>
 </resources>

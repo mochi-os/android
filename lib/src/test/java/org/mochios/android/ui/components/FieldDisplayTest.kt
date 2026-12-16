@@ -59,6 +59,17 @@ class FieldDisplayTest {
     ) = fieldDisplay(type, value, format, name = "Billable", choice = choice, person = person, today = today)
 
     @Test
+    fun `an object field shows the object's title, never its id`() {
+        val id = "1ObjectEntityId"
+        val titles = mapOf(id to "Spring launch", "1Untitled" to "Untitled")
+        val title: (String) -> String? = { key -> titles[key] }
+        assertEquals(FieldDisplay.Text("Spring launch"), fieldDisplay("object", id, format, title = title, today = today))
+        assertEquals("the container's word for an untitled one", FieldDisplay.Text("Untitled"), fieldDisplay("object", "1Untitled", format, title = title, today = today))
+        assertNull("THE POINT: an object the container does not hold shows nothing", fieldDisplay("object", "1Unknown", format, title = title, today = today))
+        assertNull("nor with no resolver at all", shown("object", id))
+    }
+
+    @Test
     fun `a checklist shows its progress, not its JSON`() {
         val value = """[{"text":"Call","done":true},{"text":"Write","checked":false},{"text":"Send"}]"""
         assertEquals(FieldDisplay.Checklist(1, 3, "1/3"), shown("checklist", value))

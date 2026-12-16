@@ -190,4 +190,6 @@
     <string name="chat_message_gap_named">%1$s からの一部のメッセージを受信できませんでした</string>
     <string name="chat_message_unknown">不明なデバイスまたは削除されたデバイスから送信されました</string>
     <string name="chat_message_forwarded">このメッセージの真正性を確認できません</string>
+    <string name="chat_alone_delete">チャットを削除</string>
+    <string name="chat_alone_message">他の全員がこのチャットから退出しました</string>
 </resources>

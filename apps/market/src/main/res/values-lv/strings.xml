@@ -184,10 +184,6 @@
     <string name="market_listings_relist_failed">Neizdevās atkārtoti reģistrēt</string>
     <string name="market_listings_title">Mani sludinājumi</string>
     <string name="market_messages_inbox_title">Ziņojumi</string>
-    <string name="market_onboarding_activate">Aktivizēt</string>
-    <string name="market_onboarding_body">Aktivizējiet kontu, lai sāktu pirkt un pārdot.</string>
-    <string name="market_onboarding_dismiss">Aizvērt</string>
-    <string name="market_onboarding_title">Laipni lūdzam Market</string>
     <string name="market_open_sidebar">Atvērt izvēlni</string>
     <string name="market_profile_reviews_section">Atsauksmes</string>
     <string name="market_profile_status_banned">Bloķēts</string>

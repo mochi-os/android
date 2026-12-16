@@ -416,7 +416,7 @@
     <string name="staff_reports_conversation_show">پیشاندانی گفتوگۆ</string>
     <string name="staff_status_paid">پارەی دراوە</string>
     <string name="staff_status_shipped">نێردرا</string>
-    <string name="staff_status_delivered">گەیشت</string>
+    <string name="staff_moderation_reason_scored">خاڵدانانی مەترسی بە AI</string>
     <string name="staff_status_completed">تەواوبوو</string>
     <string name="staff_status_disputed">ناکۆکی هەیە</string>
     <string name="staff_status_refunded">گەڕێنرایەوە</string>
@@ -505,4 +505,5 @@
     <string name="staff_listing_factor_ai_unavailable">خاڵدانانی AI بەردەست نییە</string>
     <string name="staff_listing_factor_no_factors">خاڵی نزم بێ هۆکاری پشتگیری</string>
     <string name="staff_listing_factor_parse_error">وەڵامی AI ناخوێنرێتەوە</string>
+    <string name="staff_listing_heading">ناونووسکراو</string>
 </resources>

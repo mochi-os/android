@@ -66,6 +66,7 @@ import org.mochios.crm.model.CrmDetails
 import org.mochios.crm.model.CrmObject
 import org.mochios.crm.model.Person
 import org.mochios.crm.ui.board.fieldShown
+import org.mochios.crm.ui.board.objectNamed
 import org.mochios.crm.ui.`object`.DeleteObjectDialog
 import org.mochios.crm.ui.`object`.descendantCount
 import org.mochios.crm.ui.crm.CrmViewModel
@@ -199,7 +200,8 @@ fun TreeRow(
     val metaFields = bodyFields
         .filter { field -> field.id != descriptionField?.id }
         .mapNotNull { field ->
-            fieldShown(field, obj, viewModel, people, format)?.let { display -> field to display }
+            fieldShown(field, obj, viewModel, people, format) { id -> objectNamed(id, allObjects, crmDetails, untitled) }
+                ?.let { display -> field to display }
         }
         .sortedBy { (field, _) ->
             metaOrder.indexOf(field.fieldtype).takeIf { rank -> rank >= 0 } ?: metaOrder.size

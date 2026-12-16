@@ -282,10 +282,6 @@
     <string name="market_messages_inbox_title">Хабарламалар</string>
     <string name="market_messages_send">Жіберу</string>
     <string name="market_messages_thread_title">Сөйлесу</string>
-    <string name="market_onboarding_activate">Белсендіру</string>
-    <string name="market_onboarding_body">Сатып алу мен сатуды бастау үшін тіркелгіңізді іске қосыңыз.</string>
-    <string name="market_onboarding_dismiss">Жабу</string>
-    <string name="market_onboarding_title">Market-ке қош келдіңіз</string>
     <string name="market_open_sidebar">Мәзірді ашу</string>
     <string name="market_price_from">%1$s бастап</string>
     <string name="market_price_high_bid">Ең жоғары ұсыныс: %1$s</string>

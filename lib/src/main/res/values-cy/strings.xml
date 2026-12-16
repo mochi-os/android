@@ -446,4 +446,6 @@
     <string name="auth_unsent_signup">Ni anfonwyd cod: nid yw\'r gweinydd hwn yn derbyn cyfrifon newydd.</string>
     <string name="auth_unsent_address">Ni anfonwyd cod: nid yw\'r cyfeiriad e-bost yn ddilys.</string>
     <string name="file_too_large">Ffeil yn rhy fawr</string>
+    <string name="common_arrow">" → "</string>
+    <string name="common_count_over">%1$s+</string>
 </resources>

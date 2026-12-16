@@ -90,7 +90,7 @@ class ServiceTokenTest {
         server = MockWebServer().apply { start() }
         session = SessionManager(context)
         runBlocking {
-            session.clearAll()
+            session.signOut(session.occupant().session)
             session.setServerUrl(server.url("/").toString())
             session.saveSession("s1", origin = server.url("/").toString())
         }
@@ -192,7 +192,7 @@ class ServiceTokenTest {
     @Test
     fun `a notifications token cached from a mint by path is minted again, once`() {
         core(reads = true, route = true)
-        runBlocking { session.saveToken("notifications", year("route"), form = null) }
+        runBlocking { session.keepFormless("notifications", year("route")) }
         assertEquals("not used meanwhile", null, runBlocking { session.getToken("notifications") })
         assertEquals("THE POINT: minted again", "notifications-app-token", runBlocking { auth.fetchToken("notifications") }.getOrThrow())
         assertEquals(1, mints().size)
@@ -203,7 +203,7 @@ class ServiceTokenTest {
     fun `a token asked for by path and cached before is still used`() {
         core(reads = true)
         val held = year("feeds")
-        runBlocking { session.saveToken("feeds", held, form = null) }
+        runBlocking { session.keepFormless("feeds", held) }
         assertEquals(held, runBlocking { auth.fetchToken("feeds") }.getOrThrow())
         assertEquals(0, mints().size)
     }

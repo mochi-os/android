@@ -20,6 +20,7 @@ import org.junit.runner.RunWith
 import org.mochios.android.files.FileStore
 import org.mochios.people.api.PeopleApi
 import org.mochios.people.repository.PeopleRepository
+import org.mochios.people.util.searchMatches
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf

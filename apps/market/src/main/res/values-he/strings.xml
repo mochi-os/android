@@ -184,10 +184,6 @@
     <string name="market_listings_relist_failed">רישום מחדש נכשל</string>
     <string name="market_listings_title">הרישומים שלי</string>
     <string name="market_messages_inbox_title">הודעות</string>
-    <string name="market_onboarding_activate">הפעלה</string>
-    <string name="market_onboarding_body">הפעילו את החשבון כדי להתחיל לקנות ולמכור.</string>
-    <string name="market_onboarding_dismiss">סגור</string>
-    <string name="market_onboarding_title">ברוכים הבאים ל-Market</string>
     <string name="market_open_sidebar">פתח תפריט</string>
     <string name="market_profile_reviews_section">ביקורות</string>
     <string name="market_profile_status_banned">חסום</string>

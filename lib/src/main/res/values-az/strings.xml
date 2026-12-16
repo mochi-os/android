@@ -437,4 +437,6 @@
     <string name="auth_unsent_signup">Heç bir kod göndərilmədi: bu server yeni hesablar qəbul etmir.</string>
     <string name="auth_unsent_address">Heç bir kod göndərilmədi: e-poçt ünvanı etibarlı deyil.</string>
     <string name="file_too_large">Fayl çox böyükdür</string>
+    <string name="common_arrow">" → "</string>
+    <string name="common_count_over">%1$s+</string>
 </resources>

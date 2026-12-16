@@ -173,8 +173,8 @@ class NetworksViewModelsTest {
                 val body = request.body.readUtf8()
                 requests.add(path to body)
                 return when (path) {
-                    "/feeds/-/info" -> ok("""{"feeds": [{"id": "f1", "fingerprint": "f1", "name": "Mine", "owner": 1, "privacy": "public"}, {"id": "f2", "fingerprint": "f2", "name": "Theirs", "owner": 0}]}""")
-                    "/feeds/f1/-/info" -> ok("""{"feed": {"id": "f1", "fingerprint": "f1", "name": "Mine", "privacy": "public"}, "permissions": {"view": true, "react": true, "comment": true, "manage": true}}""")
+                    "/feeds/-/information" -> ok("""{"feeds": [{"id": "f1", "fingerprint": "f1", "name": "Mine", "owner": 1, "privacy": "public"}, {"id": "f2", "fingerprint": "f2", "name": "Theirs", "owner": 0}]}""")
+                    "/feeds/f1/-/information" -> ok("""{"feed": {"id": "f1", "fingerprint": "f1", "name": "Mine", "privacy": "public"}, "permissions": {"view": true, "react": true, "comment": true, "manage": true}}""")
                     "/feeds/f1/-/posts", "/feeds/-/posts" -> ok("""{"posts": $listing}""")
                     "/feeds/f1/-/p1" -> ok("""{"posts": [$post], "permissions": {"view": true, "react": true, "comment": true, "manage": true}}""")
                     "/feeds/f1/-/p1/tags" -> ok("""{"tags": []}""")

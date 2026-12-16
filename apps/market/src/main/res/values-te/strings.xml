@@ -215,10 +215,6 @@
     <string name="market_messages_inbox_title">సందేశాలు</string>
     <string name="market_messages_send">పంపండి</string>
     <string name="market_messages_thread_title">సంభాషణ</string>
-    <string name="market_onboarding_activate">సక్రియం చేయండి</string>
-    <string name="market_onboarding_body">కొనుగోలు మరియు అమ్మకం ప్రారంభించడానికి మీ ఖాతాను సక్రియం చేయండి.</string>
-    <string name="market_onboarding_dismiss">విస్మరించండి</string>
-    <string name="market_onboarding_title">Market కు స్వాగతం</string>
     <string name="market_open_sidebar">మెనుని ఓపెన్ చేయండి</string>
     <string name="market_price_from">%1$s నుండి</string>
     <string name="market_price_per_month">%1$s / నెల</string>

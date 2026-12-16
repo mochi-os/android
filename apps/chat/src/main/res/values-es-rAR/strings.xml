@@ -24,4 +24,5 @@
 
     <string name="chat_pin">Fijá</string>
     <string name="chat_list_select">Seleccioná un chat</string>
+    <string name="chat_alone_delete">Eliminá el chat</string>
 </resources>

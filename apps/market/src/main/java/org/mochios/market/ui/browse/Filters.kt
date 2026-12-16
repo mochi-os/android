@@ -65,13 +65,4 @@ data class HomeUiState(
     val paging: Paging = Paging(),
     val filterSheetOpen: Boolean = false,
     val focusedFilter: Filter? = null,
-    /**
-     * Drives the activation card, shown only for `false`: an account read that
-     * said inactive. Null until the account is read, and when the read fails.
-     * Dismissing the card also sets it for the session, so `true` does not
-     * prove the account is active.
-     */
-    val accountActive: Boolean? = null,
-    /** `true` while the activate-account request is in flight. */
-    val activatingAccount: Boolean = false,
 )

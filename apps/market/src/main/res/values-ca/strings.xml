@@ -184,10 +184,6 @@
     <string name="market_listings_relist_failed">No s\'ha pogut tornar a publicar</string>
     <string name="market_listings_title">Els meus anuncis</string>
     <string name="market_messages_inbox_title">Missatges</string>
-    <string name="market_onboarding_activate">Activa</string>
-    <string name="market_onboarding_body">Activeu el compte per començar a comprar i vendre.</string>
-    <string name="market_onboarding_dismiss">Descarta</string>
-    <string name="market_onboarding_title">Us donem la benvinguda a Market</string>
     <string name="market_open_sidebar">Obre el menú</string>
     <string name="market_profile_reviews_section">Ressenyes</string>
     <string name="market_profile_status_banned">Vetat</string>

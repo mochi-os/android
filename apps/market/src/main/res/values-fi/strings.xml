@@ -184,10 +184,6 @@
     <string name="market_listings_relist_failed">Uudelleenlistaus epäonnistui</string>
     <string name="market_listings_title">Omat ilmoitukset</string>
     <string name="market_messages_inbox_title">Viestit</string>
-    <string name="market_onboarding_activate">Aktivoi</string>
-    <string name="market_onboarding_body">Aktivoi tilisi aloittaaksesi ostamisen ja myymisen.</string>
-    <string name="market_onboarding_dismiss">Hylkää</string>
-    <string name="market_onboarding_title">Tervetuloa Marketiin</string>
     <string name="market_open_sidebar">Avaa valikko</string>
     <string name="market_profile_reviews_section">Arvostelut</string>
     <string name="market_profile_status_banned">Estetty</string>

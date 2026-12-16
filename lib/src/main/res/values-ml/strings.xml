@@ -437,4 +437,6 @@
     <string name="auth_unsent_signup">കോഡൊന്നും അയച്ചില്ല: ഈ സെർവർ പുതിയ അക്കൗണ്ടുകൾ സ്വീകരിക്കുന്നില്ല.</string>
     <string name="auth_unsent_address">കോഡൊന്നും അയച്ചില്ല: ഇമെയിൽ വിലാസം സാധുവല്ല.</string>
     <string name="file_too_large">ഫയൽ വളരെ വലുതാണ്</string>
+    <string name="common_arrow">" → "</string>
+    <string name="common_count_over">%1$s+</string>
 </resources>

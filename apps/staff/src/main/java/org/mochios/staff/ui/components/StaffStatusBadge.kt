@@ -59,8 +59,7 @@ private fun staffStatusTone(key: String): StatusTone = when (key) {
     "sold",
     "completed",
     "paid",
-    "shipped",
-    "delivered" -> StatusTone.Positive
+    "shipped" -> StatusTone.Positive
 
     "draft",
     "pending",
@@ -117,10 +116,11 @@ internal fun staffStatusLabelRes(key: String): Int? = when (key) {
     // Order
     "paid" -> R.string.staff_status_paid
     "shipped" -> R.string.staff_status_shipped
-    "delivered" -> R.string.staff_status_delivered
     "completed" -> R.string.staff_status_completed
     "disputed" -> R.string.staff_status_disputed
     "refunded" -> R.string.staff_status_refunded
+
+    // Subscription and auction
     "cancelled" -> R.string.staff_status_cancelled
 
     // Report

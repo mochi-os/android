@@ -72,7 +72,7 @@ class SavedLockTest {
         val base = server.url("/").toString().trimEnd('/')
         val session = SessionManager(context)
         runBlocking {
-            session.clearAll()
+            session.signOut(session.occupant().session)
             session.setServerUrl(base)
             session.setBoundAccount("first")
         }

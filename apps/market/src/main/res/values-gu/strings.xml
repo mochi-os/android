@@ -215,10 +215,6 @@
     <string name="market_messages_inbox_title">સંદેશાઓ</string>
     <string name="market_messages_send">મોકલો</string>
     <string name="market_messages_thread_title">વાતચીત</string>
-    <string name="market_onboarding_activate">સક્રિય કરો</string>
-    <string name="market_onboarding_body">ખરીદી અને વેચાણ શરૂ કરવા માટે તમારું ખાતું સક્રિય કરો.</string>
-    <string name="market_onboarding_dismiss">રદ કરો</string>
-    <string name="market_onboarding_title">Market માં આપનું સ્વાગત છે</string>
     <string name="market_open_sidebar">મેનૂ ખોલો</string>
     <string name="market_price_from">%1$s થી</string>
     <string name="market_price_per_month">%1$s / મહિનો</string>

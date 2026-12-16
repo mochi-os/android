@@ -16,12 +16,12 @@ import android.os.Bundle
 import android.os.RemoteException
 import android.provider.CalendarContract
 import android.provider.CalendarContract.Calendars
-import android.util.Log
 import androidx.core.content.ContextCompat
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
 import org.mochios.android.account.MochiAccount
+import org.mochios.android.util.Failures
 
 /**
  * The sync switch's view of calendar sync, and the per-calendar toggles under
@@ -106,9 +106,9 @@ object CalendarsSync {
                     ProviderCalendarsStore(provider, account).cursor(SyncCursor())
                 }
             } catch (e: SecurityException) {
-                Log.w(TAG, "Could not remove synced calendars", e)
+                Failures.log(TAG, "Removing synced calendars", e)
             } catch (e: RemoteException) {
-                Log.w(TAG, "Could not remove synced calendars", e)
+                Failures.log(TAG, "Removing synced calendars", e)
             }
         }
         preferences(context).edit().clear().apply()
@@ -135,9 +135,9 @@ object CalendarsSync {
                 )
             }
         } catch (e: SecurityException) {
-            Log.w(TAG, "Could not change calendar sync", e)
+            Failures.log(TAG, "Changing calendar sync", e)
         } catch (e: RemoteException) {
-            Log.w(TAG, "Could not change calendar sync", e)
+            Failures.log(TAG, "Changing calendar sync", e)
         }
         request(account)
     }
@@ -195,10 +195,10 @@ object CalendarsSync {
                 ProviderCalendarsStore(provider, account).calendars()
             }.orEmpty()
         } catch (e: SecurityException) {
-            Log.w(TAG, "Could not read synced calendars", e)
+            Failures.log(TAG, "Reading synced calendars", e)
             emptyList()
         } catch (e: RemoteException) {
-            Log.w(TAG, "Could not read synced calendars", e)
+            Failures.log(TAG, "Reading synced calendars", e)
             emptyList()
         }
     }

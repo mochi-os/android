@@ -414,7 +414,7 @@
     <string name="staff_reports_conversation_show">Dangos y sgwrs</string>
     <string name="staff_status_paid">Wedi talu</string>
     <string name="staff_status_shipped">Wedi\'i anfon</string>
-    <string name="staff_status_delivered">Wedi\'i ddanfon</string>
+    <string name="staff_moderation_reason_scored">Sgorio risg AI</string>
     <string name="staff_status_completed">Wedi cwblhau</string>
     <string name="staff_status_disputed">Anghydfod</string>
     <string name="staff_status_refunded">Wedi\'i ad-dalu</string>
@@ -511,4 +511,5 @@
     <string name="staff_listing_factor_ai_unavailable">Sgorio AI ddim ar gael</string>
     <string name="staff_listing_factor_no_factors">Sgôr isel heb ffactorau ategol</string>
     <string name="staff_listing_factor_parse_error">Methu darllen ymateb AI</string>
+    <string name="staff_listing_heading">Rhestriad</string>
 </resources>

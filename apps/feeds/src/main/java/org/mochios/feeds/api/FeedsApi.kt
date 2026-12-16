@@ -236,7 +236,7 @@ interface FeedsApi {
 
     // --- Class-level endpoints (no entity) ---
 
-    @GET("-/info")
+    @GET("-/information")
     suspend fun getInfo(): Response<ApiResponse<FeedListResponse>>
 
     @POST("-/create")
@@ -323,7 +323,7 @@ interface FeedsApi {
 
     // --- Entity-level endpoints ---
 
-    @GET("{feedId}/-/info")
+    @GET("{feedId}/-/information")
     suspend fun getFeedInfo(
         @Path("feedId") feedId: String
     ): Response<ApiResponse<FeedInfoResponse>>

@@ -190,4 +190,6 @@
     <string name="chat_message_gap_named">Sawetara pesen saka %1$s ora bisa ditampa</string>
     <string name="chat_message_unknown">Dikirim saka piranti sing ora dingerteni utawa wis dibusak</string>
     <string name="chat_message_forwarded">Keasliané pesen iki ora bisa dipesthèkaké</string>
+    <string name="chat_alone_delete">Busak chat</string>
+    <string name="chat_alone_message">Kabeh liyane wis ninggalake obrolan iki</string>
 </resources>

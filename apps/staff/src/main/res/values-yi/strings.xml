@@ -412,7 +412,7 @@
     <string name="staff_reports_conversation_show">ווײַז דעם שמועס</string>
     <string name="staff_status_paid">באַצאָלט</string>
     <string name="staff_status_shipped">געשיקט</string>
-    <string name="staff_status_delivered">צוגעשטעלט</string>
+    <string name="staff_moderation_reason_scored">AI־ריזיקע־אָפּשאַצונג</string>
     <string name="staff_status_completed">פֿאַרענדיקט</string>
     <string name="staff_status_disputed">אין סיכסוך</string>
     <string name="staff_status_refunded">אומגעקערט</string>
@@ -501,4 +501,5 @@
     <string name="staff_listing_factor_ai_unavailable">AI־אָפּשאַצונג נישט פֿאַראַן</string>
     <string name="staff_listing_factor_no_factors">נידעריקע צאָל אָן שטיצנדיקע פֿאַקטאָרן</string>
     <string name="staff_listing_factor_parse_error">AI־ענטפֿער נישט לייענבאַר</string>
+    <string name="staff_listing_heading">רשימה</string>
 </resources>

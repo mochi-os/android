@@ -437,4 +437,6 @@
     <string name="auth_unsent_signup">Код жөнөтүлгөн жок: бул сервер жаңы аккаунттарды кабыл албайт.</string>
     <string name="auth_unsent_address">Код жөнөтүлгөн жок: электрондук почтанын дареги жараксыз.</string>
     <string name="file_too_large">Файл өтө чоң</string>
+    <string name="common_arrow">" → "</string>
+    <string name="common_count_over">%1$s+</string>
 </resources>

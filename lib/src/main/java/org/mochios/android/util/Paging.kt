@@ -39,11 +39,16 @@ data class Paging(
 }
 
 /**
- * [page] added after these rows, leaving out a row whose [key] is already
- * listed. A row that moved between two page reads would otherwise be listed
- * twice, and a lazy list keyed by it refuses a repeated key.
+ * [page] added after these rows, in arrival order, leaving out a row whose
+ * [key] is already listed. A row that moved between two page reads would
+ * otherwise be listed twice, and a lazy list keyed by it refuses a repeated
+ * key; lists paged over a server-side score keep its order, which a local
+ * sort would discard. A page that adds nothing answers these rows
+ * themselves, so a state holding them is not changed for nothing.
  */
 fun <T> List<T>.append(page: List<T>, key: (T) -> Any): List<T> {
+    if (page.isEmpty()) return this
     val seen = mapTo(HashSet(size + page.size)) { row -> key(row) }
-    return this + page.filter { row -> seen.add(key(row)) }
+    val added = page.filter { row -> seen.add(key(row)) }
+    return if (added.isEmpty()) this else this + added
 }

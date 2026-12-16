@@ -37,7 +37,9 @@ import org.junit.runner.RunWith
 import org.mochios.android.auth.PasskeyManager
 import org.mochios.android.auth.SessionManager
 import org.mochios.android.files.FileStore
+import org.mochios.android.format.formatFingerprint
 import org.mochios.android.i18n.AppContext
+import org.mochios.android.util.fingerprint
 import org.mochios.forums.api.ForumsApi
 import org.mochios.forums.repository.ForumsRepository
 import org.mochios.forums.ui.moderation.ModerationViewModel
@@ -76,6 +78,9 @@ class ForumSettingsTabsTest {
 
     /** Whether the server takes a member's removal. */
     @Volatile private var removing = true
+
+    /** The forum's members, as `-/members` lists them. */
+    @Volatile private var members = """[{"id": "m1", "name": "Ann"}]"""
 
     /** Holds the removal's answer until released. */
     @Volatile private var removal: CountDownLatch? = null
@@ -121,7 +126,7 @@ class ForumSettingsTabsTest {
                     }
                     "f1/-/ai/settings" -> ok("""{"ok": true}""")
                     "f1/-/access" -> ok("""{"access": [], "levels": ["view", "vote", "comment", "post", "moderate"]}""")
-                    "f1/-/members" -> ok("""{"members": [{"id": "m1", "name": "Ann"}]}""")
+                    "f1/-/members" -> ok("""{"members": $members}""")
                     "f1/-/members/save" -> {
                         removal?.await(10, TimeUnit.SECONDS)
                         if (removing) ok("""{"success": true}""") else refused()
@@ -301,6 +306,18 @@ class ForumSettingsTabsTest {
         assertTrue(shown("Remove Ann?"))
         held.countDown()
         answered { !shown("Remove Ann?") }
+    }
+
+    @Test
+    fun `a member with no name is named by their fingerprint in the roster and the confirmation, never their id`() {
+        val id = "1MemberEntityIdWithNoName"
+        members = """[{"id": "$id", "name": ""}]"""
+        val label = formatFingerprint(fingerprint(id))
+        settings { AccessTab(it) }
+        answered { shown(label) }
+        rule.onNodeWithContentDescription("Remove").performClick()
+        assertTrue("THE POINT: the confirmation names the fingerprint", within { shown("Remove $label?") })
+        assertFalse("nor anywhere the id", shown(id) || shown("Remove $id?"))
     }
 
     @Test

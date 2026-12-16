@@ -414,7 +414,7 @@
     <string name="staff_reports_conversation_show">عرض المحادثة</string>
     <string name="staff_status_paid">مدفوع</string>
     <string name="staff_status_shipped">تم الشحن</string>
-    <string name="staff_status_delivered">تم التسليم</string>
+    <string name="staff_moderation_reason_scored">تقييم المخاطر بالذكاء الاصطناعي</string>
     <string name="staff_status_completed">مكتمل</string>
     <string name="staff_status_disputed">متنازع عليه</string>
     <string name="staff_status_refunded">تم الاسترداد</string>
@@ -511,4 +511,5 @@
     <string name="staff_listing_factor_ai_unavailable">تقييم الذكاء الاصطناعي غير متاح</string>
     <string name="staff_listing_factor_no_factors">نتيجة منخفضة بلا عوامل داعمة</string>
     <string name="staff_listing_factor_parse_error">تعذّرت قراءة ردّ الذكاء الاصطناعي</string>
+    <string name="staff_listing_heading">قائمة</string>
 </resources>

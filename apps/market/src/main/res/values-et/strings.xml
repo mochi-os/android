@@ -184,10 +184,6 @@
     <string name="market_listings_relist_failed">Uuesti loendisse panek ebaõnnestus</string>
     <string name="market_listings_title">Minu kuulutused</string>
     <string name="market_messages_inbox_title">Sõnumid</string>
-    <string name="market_onboarding_activate">Aktiveeri</string>
-    <string name="market_onboarding_body">Aktiveerige konto, et alustada ostmist ja müümist.</string>
-    <string name="market_onboarding_dismiss">Sulge</string>
-    <string name="market_onboarding_title">Tere tulemast Market\'isse</string>
     <string name="market_open_sidebar">Ava menüü</string>
     <string name="market_profile_reviews_section">Arvustused</string>
     <string name="market_profile_status_banned">Blokeeritud</string>

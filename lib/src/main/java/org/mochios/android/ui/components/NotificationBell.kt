@@ -95,7 +95,7 @@ fun CountBadge(
             .padding(horizontal = 5.dp, vertical = 1.dp),
     ) {
         Text(
-            text = if (count > 99) "${format.formatNumber(99)}+" else format.formatNumber(count),
+            text = if (count > 99) stringResource(R.string.common_count_over, format.formatNumber(99)) else format.formatNumber(count),
             style = MaterialTheme.typography.labelSmall,
             color = content,
         )

@@ -414,7 +414,7 @@
     <string name="staff_reports_conversation_show">Прикажи разговор</string>
     <string name="staff_status_paid">Платено</string>
     <string name="staff_status_shipped">Испратено</string>
-    <string name="staff_status_delivered">Испорачано</string>
+    <string name="staff_moderation_reason_scored">AI оценување на ризик</string>
     <string name="staff_status_completed">Завршено</string>
     <string name="staff_status_disputed">Спор</string>
     <string name="staff_status_refunded">Вратени средства</string>
@@ -503,4 +503,5 @@
     <string name="staff_listing_factor_ai_unavailable">AI оценувањето е недостапно</string>
     <string name="staff_listing_factor_no_factors">Низок резултат без поткрепувачки фактори</string>
     <string name="staff_listing_factor_parse_error">AI одговорот е нечитлив</string>
+    <string name="staff_listing_heading">Оглас</string>
 </resources>

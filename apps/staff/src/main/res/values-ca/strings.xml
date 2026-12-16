@@ -414,7 +414,7 @@
     <string name="staff_reports_conversation_show">Mostra la conversa</string>
     <string name="staff_status_paid">Pagat</string>
     <string name="staff_status_shipped">Enviat</string>
-    <string name="staff_status_delivered">Lliurat</string>
+    <string name="staff_moderation_reason_scored">Puntuació de risc per IA</string>
     <string name="staff_status_completed">Completat</string>
     <string name="staff_status_disputed">Disputat</string>
     <string name="staff_status_refunded">Reemborsat</string>
@@ -503,4 +503,5 @@
     <string name="staff_listing_factor_ai_unavailable">Puntuació per IA no disponible</string>
     <string name="staff_listing_factor_no_factors">Puntuació baixa sense factors que la justifiquin</string>
     <string name="staff_listing_factor_parse_error">Resposta de la IA il·legible</string>
+    <string name="staff_listing_heading">Anunci</string>
 </resources>

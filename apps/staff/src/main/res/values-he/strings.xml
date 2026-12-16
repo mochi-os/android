@@ -414,7 +414,7 @@
     <string name="staff_reports_conversation_show">הצג שיחה</string>
     <string name="staff_status_paid">שולם</string>
     <string name="staff_status_shipped">נשלח</string>
-    <string name="staff_status_delivered">נמסר</string>
+    <string name="staff_moderation_reason_scored">דירוג סיכון AI</string>
     <string name="staff_status_completed">הושלם</string>
     <string name="staff_status_disputed">במחלוקת</string>
     <string name="staff_status_refunded">הוחזר</string>
@@ -505,4 +505,5 @@
     <string name="staff_listing_factor_ai_unavailable">דירוג AI אינו זמין</string>
     <string name="staff_listing_factor_no_factors">ניקוד נמוך ללא גורמים תומכים</string>
     <string name="staff_listing_factor_parse_error">תשובת ה-AI אינה קריאה</string>
+    <string name="staff_listing_heading">מודעה</string>
 </resources>

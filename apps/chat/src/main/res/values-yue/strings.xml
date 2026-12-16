@@ -191,4 +191,6 @@
     <plurals name="chat_jump_newer">
         <item quantity="other">跳到 %1$s 條新訊息</item>
     </plurals>
+    <string name="chat_alone_delete">刪除對話</string>
+    <string name="chat_alone_message">其他人都已經離開咗呢個對話</string>
 </resources>

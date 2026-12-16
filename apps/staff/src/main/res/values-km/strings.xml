@@ -414,7 +414,7 @@
     <string name="staff_reports_conversation_show">បង្ហាញការសន្ទនា</string>
     <string name="staff_status_paid">បានបង់</string>
     <string name="staff_status_shipped">បានដឹកជញ្ជូន</string>
-    <string name="staff_status_delivered">បានដឹកជញ្ជូន</string>
+    <string name="staff_moderation_reason_scored">ការដាក់ពិន្ទុហានិភ័យ AI</string>
     <string name="staff_status_completed">បានបញ្ចប់</string>
     <string name="staff_status_disputed">មានវិវាទ</string>
     <string name="staff_status_refunded">បានសងវិញ</string>
@@ -501,4 +501,5 @@
     <string name="staff_listing_factor_ai_unavailable">ការដាក់ពិន្ទុ AI មិនអាចប្រើបាន</string>
     <string name="staff_listing_factor_no_factors">ពិន្ទុទាបដោយគ្មានកត្តាគាំទ្រ</string>
     <string name="staff_listing_factor_parse_error">មិនអាចអានការឆ្លើយតប AI បានទេ</string>
+    <string name="staff_listing_heading">ការដាក់លក់</string>
 </resources>

@@ -436,4 +436,6 @@
     <string name="auth_unsent_signup">Pa gen okenn kòd ki voye: sèvè sa a pa aksepte nouvo kont.</string>
     <string name="auth_unsent_address">Pa gen okenn kòd ki voye: adrès imel la pa valid.</string>
     <string name="file_too_large">Fichye twò gwo</string>
+    <string name="common_arrow">" → "</string>
+    <string name="common_count_over">%1$s+</string>
 </resources>

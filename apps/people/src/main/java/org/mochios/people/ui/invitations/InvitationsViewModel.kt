@@ -21,6 +21,7 @@ import org.mochios.android.api.toMochiError
 import org.mochios.android.util.attemptAll
 import org.mochios.people.model.FriendInvite
 import org.mochios.people.repository.PeopleRepository
+import org.mochios.people.util.searchMatches
 import javax.inject.Inject
 
 /** One-shot snackbar event emitted after an invite mutation. The screen
@@ -121,19 +122,13 @@ class InvitationsViewModel @Inject constructor(
         _uiState.value = _uiState.value.copy(searchQuery = query)
     }
 
-    fun filteredReceived(): List<FriendInvite> {
-        val q = _uiState.value.searchQuery.trim().lowercase()
-        val list = _uiState.value.received
-        if (q.isBlank()) return list
-        return list.filter { it.name.lowercase().contains(q) }
-    }
+    /** The invitations received the search finds by name, either case and accent, as the web's. */
+    fun filteredReceived(): List<FriendInvite> =
+        _uiState.value.received.filter { searchMatches(it.name, _uiState.value.searchQuery) }
 
-    fun filteredSent(): List<FriendInvite> {
-        val q = _uiState.value.searchQuery.trim().lowercase()
-        val list = _uiState.value.sent
-        if (q.isBlank()) return list
-        return list.filter { it.name.lowercase().contains(q) }
-    }
+    /** The invitations sent the search finds by name, either case and accent, as the web's. */
+    fun filteredSent(): List<FriendInvite> =
+        _uiState.value.sent.filter { searchMatches(it.name, _uiState.value.searchQuery) }
 
     // An action is taken on a list that is showing, so its failure is said in
     // the snackbar and the list stays.

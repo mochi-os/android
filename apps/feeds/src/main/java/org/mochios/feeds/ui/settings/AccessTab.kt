@@ -191,14 +191,14 @@ fun AccessTab(
                                     modifier = Modifier.size(24.dp),
                                 )
                                 Spacer(modifier = Modifier.width(12.dp))
+                                val name = personName(member.name, fingerprint(member.id))
                                 Text(
-                                    text = member.name.ifBlank { member.id },
+                                    text = name,
                                     style = MaterialTheme.typography.bodyLarge,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis,
                                     modifier = Modifier.weight(1f),
                                 )
-                                val name = member.name.ifBlank { member.id }
                                 MochiIconButton(onClick = { pending = PendingMember(member.id, name, block = false) }) {
                                     Icon(
                                         Icons.Default.Close,

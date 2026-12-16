@@ -184,10 +184,6 @@
     <string name="market_listings_relist_failed">Gagal mendaftarkan ulang</string>
     <string name="market_listings_title">Listing saya</string>
     <string name="market_messages_inbox_title">Pesan</string>
-    <string name="market_onboarding_activate">Aktifkan</string>
-    <string name="market_onboarding_body">Aktifkan akun Anda untuk mulai membeli dan menjual.</string>
-    <string name="market_onboarding_dismiss">Tutup</string>
-    <string name="market_onboarding_title">Selamat datang di Market</string>
     <string name="market_open_sidebar">Buka menu</string>
     <string name="market_profile_reviews_section">Ulasan</string>
     <string name="market_profile_status_banned">Diblokir</string>

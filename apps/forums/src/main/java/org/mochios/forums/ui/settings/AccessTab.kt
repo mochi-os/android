@@ -173,7 +173,7 @@ fun AccessTab(viewModel: ForumSettingsViewModel) {
                             )
                             Spacer(Modifier.width(12.dp))
                             Text(
-                                member.name.ifBlank { member.id },
+                                personName(member.name, fingerprint(member.id)),
                                 style = MaterialTheme.typography.bodyLarge,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
@@ -201,7 +201,7 @@ fun AccessTab(viewModel: ForumSettingsViewModel) {
     }
 
     confirming?.let { change ->
-        val name = change.member.name.ifBlank { change.member.id }
+        val name = personName(change.member.name, fingerprint(change.member.id))
         val done: (Boolean) -> Unit = { finished ->
             sending = false
             if (finished) confirming = null

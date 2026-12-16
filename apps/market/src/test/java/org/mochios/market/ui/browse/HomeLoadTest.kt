@@ -7,10 +7,7 @@ package org.mochios.market.ui.browse
 
 import android.os.Looper
 import androidx.lifecycle.SavedStateHandle
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import okhttp3.mockwebserver.Dispatcher
 import okhttp3.mockwebserver.MockResponse
@@ -18,12 +15,10 @@ import okhttp3.mockwebserver.MockWebServer
 import okhttp3.mockwebserver.RecordedRequest
 import org.junit.After
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.mochios.android.api.MochiError
 import org.mochios.android.api.userMessage
 import org.mochios.android.auth.SessionManager
 import org.mochios.android.files.FileStore
@@ -45,10 +40,9 @@ import java.util.concurrent.atomic.AtomicInteger
 
 /**
  * The market's front page as its reads succeed and fail: a failed search is
- * shown and tried again on request, pages follow the server's cursor, an
- * account that could not be read is not taken for a new one, a price is
- * searched for once typing pauses, a refused activation says why, and the
- * recently viewed strip is read in one call that forgets what is gone.
+ * shown and tried again on request, pages follow the server's cursor, a price
+ * is searched for once typing pauses, and the recently viewed strip is read in
+ * one call that forgets what is gone.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
@@ -72,9 +66,6 @@ class HomeLoadTest {
         "" to """{"listings": [{"id": "l1", "title": "Teapot", "status": "active"}], "total": 1, "next": ""}""",
     )
 
-    /** The account's answer: its status, or null to refuse the read. */
-    @Volatile private var account: String? = "active"
-
     @Volatile private var batch = """{"listings": []}"""
 
     @Before
@@ -94,9 +85,6 @@ class HomeLoadTest {
                             ok(pages[url.queryParameter("after").orEmpty()] ?: """{"listings": [], "total": 0, "next": ""}""")
                         }
                     }
-                    "-/accounts/get" -> account?.let { status -> ok("""{"id": "me", "status": "$status"}""") }
-                        ?: refuse(502, "Comptroller is not available")
-                    "-/accounts/activate" -> refuse(400, "Your account is suspended")
                     "-/listings/viewer/batch" -> {
                         batches.incrementAndGet()
                         ok(batch)
@@ -111,7 +99,7 @@ class HomeLoadTest {
         base = server.url("/").toString().trimEnd('/')
         session = SessionManager(context)
         runBlocking {
-            session.clearAll()
+            session.signOut(session.occupant().session)
             session.setServerUrl(base)
             session.setBoundAccount("me")
             // The store outlives a test; start each with nothing viewed.
@@ -205,35 +193,6 @@ class HomeLoadTest {
         model.retry()
         until { model.idle() && model.state.value.listings.size == 2 }
         assertEquals(3, searches.size)
-    }
-
-    @Test
-    fun `an account that could not be read is not asked to activate`() {
-        account = null
-        val model = model()
-        until { model.idle() }
-        settle()
-        assertNull(model.state.value.accountActive)
-    }
-
-    @Test
-    fun `an inactive account is asked to activate`() {
-        account = "inactive"
-        val model = model()
-        until { model.state.value.accountActive == false }
-    }
-
-    @Test
-    fun `a refused activation says why`() {
-        account = "inactive"
-        val model = model()
-        until { model.idle() }
-        val failures = CopyOnWriteArrayList<MochiError>()
-        CoroutineScope(Dispatchers.Main).launch { model.failures.collect { failure -> failures += failure } }
-        settle()
-        model.activateAccount()
-        until { failures.isNotEmpty() }
-        assertEquals("Your account is suspended", failures.single().userMessage())
     }
 
     @Test

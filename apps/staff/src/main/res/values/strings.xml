@@ -298,6 +298,7 @@
     <string name="staff_listing_pricing_subscription">Subscription</string>
     <string name="staff_listing_type">Type</string>
     <string name="staff_listing_untitled">Untitled listing</string>
+    <string name="staff_listing_heading">Listing</string>
     <string name="staff_listings_action_approve_title">Approve listing</string>
     <string name="staff_listings_action_reject_title">Reject listing</string>
     <string name="staff_listings_action_remove_title">Remove listing</string>
@@ -413,7 +414,7 @@
     <string name="staff_status_banned">Banned</string>
     <string name="staff_status_cancelled">Cancelled</string>
     <string name="staff_status_completed">Completed</string>
-    <string name="staff_status_delivered">Delivered</string>
+    <string name="staff_moderation_reason_scored">AI risk scoring</string>
     <string name="staff_status_denied">Appeal rejected</string>
     <string name="staff_status_dismissed">Dismissed</string>
     <string name="staff_status_disputed">Disputed</string>

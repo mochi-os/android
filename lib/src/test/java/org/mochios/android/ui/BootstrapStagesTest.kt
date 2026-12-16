@@ -39,6 +39,7 @@ import org.mochios.android.i18n.PreferencesManager
 import org.mochios.android.notifications.NotificationsApi
 import org.mochios.android.notifications.NotificationsRepository
 import org.mochios.android.notifications.NotificationsUnreadStore
+import org.mochios.android.ui.auth.NetworkStore
 import org.mochios.android.websocket.MochiWebSocket
 import org.mochios.android.websocket.SocketSession
 import org.robolectric.RobolectricTestRunner
@@ -93,7 +94,7 @@ class BootstrapStagesTest {
         val base = server.url("/").toString().trimEnd('/')
         session = SessionManager(context)
         runBlocking {
-            session.clearAll()
+            session.signOut(session.occupant().session)
             session.setServerUrl(base)
             session.saveSession("s1", origin = base)
         }
@@ -158,7 +159,7 @@ class BootstrapStagesTest {
         identity = "null"
         model.start("feeds")
         until { model.stage.value is AuthStage.NeedsIdentity }
-        runBlocking { session.clearAll() }
+        runBlocking { session.signOut(session.occupant().session) }
         until { model.stage.value is AuthStage.NeedsLogin }
     }
 
@@ -167,9 +168,14 @@ class BootstrapStagesTest {
         identity = "null"
         model.start("feeds")
         until { model.stage.value is AuthStage.NeedsIdentity }
+        val base = server.url("/").toString().trimEnd('/')
+        NetworkStore.set(context, base, "bluesky", "ann.bsky.social")
         model.abandonIdentity()
         idle { model.stage.value is AuthStage.NeedsLogin }
         assertNull("THE POINT: signed out", held())
+        // The stage moves as the session goes, before the rest of the sign-out is done.
+        idle { NetworkStore.get(context, base, "bluesky").isEmpty() }
+        assertEquals("a sign-out the user made forgets the network sign-in", "", NetworkStore.get(context, base, "bluesky"))
         assertEquals("the stage follows the session", AuthStage.NeedsLogin(), (model.stage.value as? AuthStage.NeedsLogin)?.copy(entry = 0))
     }
 
@@ -266,7 +272,7 @@ class BootstrapStagesTest {
 
     /** Come to the sign-in stage from the app, the session gone; its entry. */
     private fun signedOut(): Long {
-        aside { session.clearAll() }
+        aside { session.signOut(session.occupant().session) }
         until { model.stage.value is AuthStage.NeedsLogin || model.stage.value is AuthStage.NeedsAccountChoice }
         if (model.stage.value is AuthStage.NeedsAccountChoice) model.useDifferentServer()
         return (model.stage.value as AuthStage.NeedsLogin).entry

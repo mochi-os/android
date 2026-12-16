@@ -215,10 +215,6 @@
     <string name="market_messages_inbox_title">ຂໍ້ຄວາມ</string>
     <string name="market_messages_send">ສົ່ງ</string>
     <string name="market_messages_thread_title">ການສົນທະນາ</string>
-    <string name="market_onboarding_activate">ເປີດໃຊ້ງານ</string>
-    <string name="market_onboarding_body">ເປີດໃຊ້ບັນຊີຂອງທ່ານເພື່ອເລີ່ມຊື້ ແລະ ຂາຍ.</string>
-    <string name="market_onboarding_dismiss">ປິດ</string>
-    <string name="market_onboarding_title">ຍິນດີຕ້ອນຮັບສູ່ Market</string>
     <string name="market_open_sidebar">ເປີດເມນູ</string>
     <string name="market_price_from">ຈາກ %1$s</string>
     <string name="market_price_per_month">%1$s / ເດືອນ</string>

@@ -204,6 +204,7 @@ class ForumScreenTest {
     fun `All forums picked in the drawer is what Forums opens on`() {
         drawer {}
         LastViewedStore.set(rule.activity, FORUMS_FEATURE, "fp1")
+        assertEquals("CONTROL: the forum seeded is held", "fp1", LastViewedStore.get(rule.activity, FORUMS_FEATURE))
         rule.onNodeWithText(rule.activity.getString(org.mochios.forums.R.string.forums_all_forums)).performClick()
         rule.waitForIdle()
         assertEquals(LastViewedStore.ALL, LastViewedStore.get(rule.activity, FORUMS_FEATURE))

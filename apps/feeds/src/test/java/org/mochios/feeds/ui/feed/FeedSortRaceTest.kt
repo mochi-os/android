@@ -74,8 +74,8 @@ class FeedSortRaceTest {
             override fun dispatch(request: RecordedRequest): MockResponse {
                 val url = request.requestUrl ?: return MockResponse().setResponseCode(404)
                 return when (url.encodedPath) {
-                    "/feeds/-/info" -> ok(FEEDS_INFO)
-                    "/feeds/f1/-/info" -> ok(FEED_INFO)
+                    "/feeds/-/information" -> ok(FEEDS_INFO)
+                    "/feeds/f1/-/information" -> ok(FEED_INFO)
                     "/feeds/f1/-/posts" -> posts(
                         sort = url.queryParameter("sort") ?: "new",
                         cursor = url.queryParameter("cursor"),

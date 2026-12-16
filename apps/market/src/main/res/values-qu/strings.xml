@@ -215,10 +215,6 @@
     <string name="market_messages_inbox_title">Willakuykuna</string>
     <string name="market_messages_send">Apachiy</string>
     <string name="market_messages_thread_title">Rimanakuy</string>
-    <string name="market_onboarding_activate">Kallarichiy</string>
-    <string name="market_onboarding_body">Rantiyta qhatuytawan qallarinaykipaq cuentaykita kallarichiy.</string>
-    <string name="market_onboarding_dismiss">Mana kasuy</string>
-    <string name="market_onboarding_title">Qhatuman allin hamusqayki</string>
     <string name="market_open_sidebar">Menúta kichay</string>
     <string name="market_price_from">%1$s-manta</string>
     <string name="market_price_per_month">%1$s / killa</string>

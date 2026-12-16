@@ -416,7 +416,7 @@
     <string name="staff_reports_conversation_show">საუბრის ჩვენება</string>
     <string name="staff_status_paid">გადახდილი</string>
     <string name="staff_status_shipped">გაგზავნილია</string>
-    <string name="staff_status_delivered">მიწოდებულია</string>
+    <string name="staff_moderation_reason_scored">AI რისკის შეფასება</string>
     <string name="staff_status_completed">დასრულდა</string>
     <string name="staff_status_disputed">სადავო</string>
     <string name="staff_status_refunded">დაბრუნებული</string>
@@ -505,4 +505,5 @@
     <string name="staff_listing_factor_ai_unavailable">AI შეფასება მიუწვდომელია</string>
     <string name="staff_listing_factor_no_factors">დაბალი ქულა დამადასტურებელი ფაქტორების გარეშე</string>
     <string name="staff_listing_factor_parse_error">AI-ის პასუხი წაუკითხავია</string>
+    <string name="staff_listing_heading">განცხადება</string>
 </resources>

@@ -161,6 +161,16 @@ class InvitationsFlowTest {
     }
 
     @Test
+    fun `the search finds an invitation by name either case and accent, as the web's`() {
+        val (model, _) = loaded()
+        model.setSearchQuery(" ÁDA ")
+        assertEquals("THE POINT: the accent is folded", listOf("Ada"), model.filteredReceived().map { it.name })
+        model.setSearchQuery("grâce")
+        assertEquals(listOf("Grace"), model.filteredSent().map { it.name })
+        assertTrue(model.filteredReceived().isEmpty())
+    }
+
+    @Test
     fun `a first read that fails takes the lists' place`() {
         down = true
         val model = InvitationsViewModel(repository)

@@ -175,7 +175,7 @@ class AccountSwitchTest {
             removing(identity)
         }
         runBlocking {
-            session.clearAll()
+            session.signOut(session.occupant().session)
             session.setServerUrl(base)
             session.saveSession("sa", origin = base)
         }

@@ -416,7 +416,7 @@
     <string name="staff_reports_conversation_show">Taispeáin an comhrá</string>
     <string name="staff_status_paid">Íoctha</string>
     <string name="staff_status_shipped">Seolta</string>
-    <string name="staff_status_delivered">Seachadta</string>
+    <string name="staff_moderation_reason_scored">Scóráil riosca AI</string>
     <string name="staff_status_completed">Críochnaithe</string>
     <string name="staff_status_disputed">Faoi aighneas</string>
     <string name="staff_status_refunded">Aisíoctha</string>
@@ -511,4 +511,5 @@
     <string name="staff_listing_factor_ai_unavailable">Níl scóráil AI ar fáil</string>
     <string name="staff_listing_factor_no_factors">Scór íseal gan fachtóirí tacaíochta</string>
     <string name="staff_listing_factor_parse_error">Freagra AI doléite</string>
+    <string name="staff_listing_heading">Liostú</string>
 </resources>

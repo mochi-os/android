@@ -215,10 +215,6 @@
     <string name="market_messages_inbox_title">செய்திகள்</string>
     <string name="market_messages_send">அனுப்பு</string>
     <string name="market_messages_thread_title">உரையாடல்</string>
-    <string name="market_onboarding_activate">செயல்படுத்து</string>
-    <string name="market_onboarding_body">வாங்கவும் விற்கவும் தொடங்க உங்கள் கணக்கை செயல்படுத்தவும்.</string>
-    <string name="market_onboarding_dismiss">நிராகரி</string>
-    <string name="market_onboarding_title">Market க்கு வரவேற்கிறோம்</string>
     <string name="market_open_sidebar">மெனுவைத் திறக்கவும்</string>
     <string name="market_price_from">%1$s முதல்</string>
     <string name="market_price_per_month">%1$s / மாதம்</string>

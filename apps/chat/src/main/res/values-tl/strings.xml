@@ -195,4 +195,6 @@
     <string name="chat_message_gap_named">Hindi natanggap ang ilang mensahe mula kay %1$s</string>
     <string name="chat_message_unknown">Ipinadala mula sa hindi kilala o binurang device</string>
     <string name="chat_message_forwarded">Hindi makumpirma ang pagiging tunay ng mensaheng ito</string>
+    <string name="chat_alone_delete">I-delete ang chat</string>
+    <string name="chat_alone_message">Umalis na ang lahat ng iba pa sa chat na ito</string>
 </resources>
