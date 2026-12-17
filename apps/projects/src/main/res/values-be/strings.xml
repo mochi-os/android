@@ -187,7 +187,7 @@
     <string name="projects_request_view_diff">Прагледзець розніцу</string>
     <string name="projects_request_mark_ready">Пазначыць як гатовы</string>
     <string name="projects_request_merge_default_message">Зліць %1$s у %2$s</string>
-    <string name="projects_request_commit_message">Паведамленне камітa</string>
+    <string name="projects_request_commit_message">Паведамленне каміта</string>
     <string name="projects_request_method_squash">Сціснуць</string>
     <string name="projects_request_method_rebase">Перабазаваць</string>
     <string name="projects_request_create_title">Стварыць запыт на зліццё</string>

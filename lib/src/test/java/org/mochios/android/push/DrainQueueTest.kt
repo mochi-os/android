@@ -58,6 +58,7 @@ class DrainQueueTest {
             )
         )
         server.enqueue(MockResponse().setBody("{}"))
+        server.enqueue(MockResponse().setBody("""{"data": []}"""))
         val delivered = mutableListOf<Pair<String, String>>()
         drainQueue(OkHttpClient(), server.url("/").toString(), "token1", "device1", deliveries) { _, payload ->
             // The coroutine debugger names the coroutine after the thread.
@@ -113,6 +114,54 @@ class DrainQueueTest {
         drainQueue(OkHttpClient(), server.url("/").toString(), "token1", "device1", deliveries) { _, _ -> false }
         assertEquals("/notifications/-/push/drain", server.takeRequest(5, TimeUnit.SECONDS)!!.path)
         assertNull("THE POINT: no ack is sent for another phone's push", server.takeRequest(1, TimeUnit.SECONDS))
+    }
+
+    private fun page(vararg events: String) = MockResponse().setBody(
+        JSONObject().put("data", JSONArray(events.map { id ->
+            JSONObject().put("subscription", "s1").put("payload", "{}").put("account", "a1").put("event", id)
+        })).toString()
+    )
+
+    // The server answers a page of the queue at a time, oldest first.
+    @Test
+    fun `a drain asks for the next page while each was delivered and acked whole`() {
+        server.enqueue(page("e1"))
+        server.enqueue(MockResponse().setBody("{}"))
+        server.enqueue(page("e2"))
+        server.enqueue(MockResponse().setBody("{}"))
+        server.enqueue(page())
+        val delivered = mutableListOf<String>()
+        var seen = 0
+        drainQueue(OkHttpClient(), server.url("/").toString(), "token1", "device1", deliveries) { _, _ ->
+            delivered += "e${++seen}"
+            true
+        }
+        assertEquals("THE POINT: the second page too", listOf("e1", "e2"), delivered)
+        val paths = (0 until 5).map { server.takeRequest(5, TimeUnit.SECONDS)!!.path }
+        assertEquals(List(3) { "/notifications/-/push/drain" }, paths.filterIndexed { i, _ -> i % 2 == 0 })
+        assertNull("and no more once a page is empty", server.takeRequest(1, TimeUnit.SECONDS))
+    }
+
+    @Test
+    fun `a page with a push this phone could not deliver ends the drain`() {
+        server.enqueue(page("e1", "e2"))
+        server.enqueue(MockResponse().setBody("{}"))
+        var offered = 0
+        // The first is delivered and acked; the second is not.
+        drainQueue(OkHttpClient(), server.url("/").toString(), "token1", "device1", deliveries) { _, _ -> offered++ == 0 }
+        assertEquals("/notifications/-/push/drain", server.takeRequest(5, TimeUnit.SECONDS)!!.path)
+        assertEquals("/notifications/-/push/ack", server.takeRequest(5, TimeUnit.SECONDS)!!.path)
+        assertNull("THE POINT: the same rows are not asked for again", server.takeRequest(1, TimeUnit.SECONDS))
+    }
+
+    @Test
+    fun `a page whose ack the server refused ends the drain`() {
+        server.enqueue(page("e1"))
+        server.enqueue(MockResponse().setResponseCode(500))
+        drainQueue(OkHttpClient(), server.url("/").toString(), "token1", "device1", deliveries) { _, _ -> true }
+        assertEquals("/notifications/-/push/drain", server.takeRequest(5, TimeUnit.SECONDS)!!.path)
+        assertEquals("/notifications/-/push/ack", server.takeRequest(5, TimeUnit.SECONDS)!!.path)
+        assertNull("THE POINT: the unacked rows are not asked for again", server.takeRequest(1, TimeUnit.SECONDS))
     }
 
     @Test

@@ -158,7 +158,7 @@ class ShareTest {
     fun `a share is kept on disk by its token alone, so it outlives the process, and is taken once`() {
         // The source's name could climb out of the share's folder; it is never used.
         val image = served("content://photos.example/..%2F..%2Fevil.sh", "pixels")
-        val token = Shares.hold(application, Received("", images = listOf(image)))
+        val token = kept(Shares.hold(application, Received("", images = listOf(image))))
         val held = File(Shares.folder(application), token)
         assertEquals(listOf("image-1"), held.list().orEmpty().toList())
         assertEquals("pixels", File(held, "image-1").readText())
@@ -169,36 +169,56 @@ class ShareTest {
         assertEquals(File(Shares.folder(application), "$token.taken/image-1"), File(taken.images.single().path!!))
         assertEquals("pixels", File(Shares.folder(application), "$token.taken/image-1").readText())
         assertNull(Shares.take(application, token))
-        assertEquals("", Shares.hold(application, Received("")))
-        assertEquals("", Shares.hold(application, Received("", images = listOf(Uri.parse("content://photos.example/gone")))))
+        assertEquals(Shares.Held.Empty, Shares.hold(application, Received("")))
+        assertEquals(Shares.Held.Empty, Shares.hold(application, Received("", images = listOf(Uri.parse("content://photos.example/gone")))))
+    }
+
+    // Any app may share into this one, and each copy waits on the phone's
+    // disk until the composer lets it go: a share past the most one may hold
+    // is refused whole, and nothing of it is left.
+    @Test
+    fun `a share whose images come to more than the most a share holds is refused whole`() {
+        val images = listOf(served("content://photos.example/1", "1234"), served("content://photos.example/2", "56789"))
+        assertEquals("THE POINT", Shares.Held.Large, Shares.hold(application, Received("words", images = images), maximum = 8))
+        assertEquals("nothing of it is kept", emptyList<String>(), Shares.folder(application).list().orEmpty().toList())
+        val again = listOf(served("content://photos.example/3", "1234"), served("content://photos.example/4", "56789"))
+        val token = kept(Shares.hold(application, Received("words", images = again), maximum = 9))
+        assertEquals("CONTROL: at the most, it is kept", listOf("1234", "56789"), Shares.take(application, token)!!.images.map { uri -> File(uri.path!!).readText() })
+    }
+
+    @Test
+    fun `a share too large to hold opens nothing`() {
+        val image = served("content://photos.example/1", "pixels")
+        assertEquals(Delivery.LARGE, deliver(activity, Received("Books", images = listOf(image)), Destination.FEED, maximum = 5))
+        assertNull("THE POINT: no app is opened", started { it.action == Intent.ACTION_VIEW })
     }
 
     @Test
     fun `a share's words are kept beside its images, and come back with them`() {
         val image = served("content://photos.example/1", "pixels")
-        val token = Shares.hold(application, Received("Tea & cake\nat four", "https://here.example/e?a=1", listOf(image)))
+        val token = kept(Shares.hold(application, Received("Tea & cake\nat four", "https://here.example/e?a=1", listOf(image))))
         val taken = Shares.take(application, token)!!
         assertEquals("Tea & cake\nat four", taken.text)
         assertEquals("https://here.example/e?a=1", taken.url)
         assertEquals(1, taken.images.size)
         // Words alone are a share too, whose images are none.
-        assertEquals(Taken("Lunch at one?"), Shares.take(application, Shares.hold(application, Received("Lunch at one?"))))
+        assertEquals(Taken("Lunch at one?"), Shares.take(application, kept(Shares.hold(application, Received("Lunch at one?")))))
     }
 
     @Test
     fun `images come back in the order shared, the tenth after the ninth`() {
         val images = (1..11).map { place -> served("content://photos.example/$place", "image $place") }
-        val taken = Shares.take(application, Shares.hold(application, Received("", images = images)))!!
+        val taken = Shares.take(application, kept(Shares.hold(application, Received("", images = images))))!!
         assertEquals((1..11).map { place -> "image $place" }, taken.images.map { uri -> File(uri.path!!).readText() })
     }
 
     @Test
     fun `a composer restored after its process ended reads its share again, and only its own`() {
-        val token = Shares.hold(application, Received("The garden", images = listOf(served("content://photos.example/1", "pixels"))))
+        val token = kept(Shares.hold(application, Received("The garden", images = listOf(served("content://photos.example/1", "pixels")))))
         val first = Shares.take(application, token)
         assertNull("taken once", Shares.take(application, token))
         assertEquals("THE POINT", first, Shares.take(application, token, again = true))
-        val other = Shares.hold(application, Received("Not taken"))
+        val other = kept(Shares.hold(application, Received("Not taken")))
         assertNull("a share no composer took is not read again", Shares.take(application, other, again = true))
         Shares.release(application, token)
         assertNull(Shares.take(application, token, again = true))
@@ -206,7 +226,7 @@ class ShareTest {
 
     @Test
     fun `taken files go once the composer lets them go`() {
-        val token = Shares.hold(application, Received("", images = listOf(served("content://photos.example/1", "pixels"))))
+        val token = kept(Shares.hold(application, Received("", images = listOf(served("content://photos.example/1", "pixels")))))
         Shares.take(application, token)
         Shares.release(application, token)
         assertEquals(emptyList<String>(), Shares.folder(application).list().orEmpty().filter { it.startsWith(token) })
@@ -228,8 +248,8 @@ class ShareTest {
 
     @Test
     fun `a share left a day is cleared as the next one is taken`() {
-        val old = Shares.hold(application, Received("", images = listOf(served("content://photos.example/1", "old"))))
-        val fresh = Shares.hold(application, Received("", images = listOf(served("content://photos.example/2", "fresh"))))
+        val old = kept(Shares.hold(application, Received("", images = listOf(served("content://photos.example/1", "old")))))
+        val fresh = kept(Shares.hold(application, Received("", images = listOf(served("content://photos.example/2", "fresh")))))
         File(Shares.folder(application), old).setLastModified(System.currentTimeMillis() - Shares.KEPT - 60_000)
         assertEquals(1, Shares.take(application, fresh)?.images?.size)
         assertFalse(File(Shares.folder(application), old).exists())
@@ -363,13 +383,16 @@ class ShareTest {
         return query.getValue("link")
     }
 
+    /** The token of a share [hold][Shares.hold] kept. */
+    private fun kept(held: Shares.Held): String = (held as Shares.Held.Kept).token
+
     /** The share's token the [link] carries. */
     private fun token(link: String): String = Uri.parse("mochi:/$link").getQueryParameter("share").orEmpty()
 
     @Test
     fun `Post to a feed opens Feeds' new post in Feeds, with the words, the address and the images`() {
         val image = served("content://photos.example/1", "pixels")
-        assertTrue(deliver(activity, Received("Books", "https://here.example/forums/fp1", listOf(image)), Destination.FEED))
+        assertEquals(Delivery.OPENED, deliver(activity, Received("Books", "https://here.example/forums/fp1", listOf(image)), Destination.FEED))
         val started = launched()
         assertEquals("${application.packageName}.MochiFeedsLauncher", started.component?.className)
         assertEquals("mochi", started.data?.scheme)
@@ -386,7 +409,7 @@ class ShareTest {
 
     @Test
     fun `Send in a chat opens Chat's choice of chat, and text alone grants nothing`() {
-        assertTrue(deliver(activity, Received("Lunch at one?"), Destination.CHAT))
+        assertEquals(Delivery.OPENED, deliver(activity, Received("Lunch at one?"), Destination.CHAT))
         val started = launched()
         assertEquals("${application.packageName}.MochiChatLauncher", started.component?.className)
         val link = link(started)
@@ -399,7 +422,7 @@ class ShareTest {
     @Test
     fun `a long share's words wait on disk, and the launch carries its token alone`() {
         val words = "長".repeat(100_000)
-        assertTrue(deliver(activity, Received(words, "https://here.example/e"), Destination.FEED))
+        assertEquals(Delivery.OPENED, deliver(activity, Received(words, "https://here.example/e"), Destination.FEED))
         val started = launched()
         assertTrue("THE POINT: ${started.dataString?.length}", started.dataString!!.length < 200)
         assertEquals(Taken(words, "https://here.example/e"), Shares.take(application, token(link(started))))

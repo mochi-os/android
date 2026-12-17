@@ -16,6 +16,8 @@ import kotlinx.coroutines.flow.Flow
 import org.json.JSONObject
 import java.io.File
 import java.io.IOException
+import java.io.InputStream
+import java.io.OutputStream
 import java.net.URLEncoder
 import java.util.UUID
 
@@ -129,6 +131,25 @@ object Shares {
     internal const val KEPT = 24 * 60 * 60 * 1000L
 
     /**
+     * The most a share's images may come to together, in bytes: any app may
+     * share into this one, and each copy is held on the phone's disk until
+     * the composer lets it go.
+     */
+    internal const val MAXIMUM = 256L * 1024 * 1024
+
+    /** What [hold] made of a share. */
+    sealed interface Held {
+        /** Kept under [token]. */
+        data class Kept(val token: String) : Held
+
+        /** Nothing in it could be kept. */
+        data object Empty : Held
+
+        /** Its images came to more than the most a share may hold; nothing of it is kept. */
+        data object Large : Held
+    }
+
+    /**
      * The key under which a composer notes in its saved state that it took
      * its share, so that restored after its process ended it reads the share
      * again ([take]) rather than finding it gone.
@@ -152,14 +173,14 @@ object Shares {
     /**
      * Hold [received]: its words and address, and copies of its images, each
      * named by its place and its type, never by the name its source gives
-     * it; answers the share's token, or "" when it holds nothing that could
-     * be kept.
+     * it. Its images may come to [maximum] bytes together; past that the
+     * share is refused whole, its copies so far deleted.
      */
-    fun hold(context: Context, received: Received): String {
-        if (received.text.isEmpty() && received.url.isEmpty() && received.images.isEmpty()) return ""
+    fun hold(context: Context, received: Received, maximum: Long = MAXIMUM): Held {
+        if (received.text.isEmpty() && received.url.isEmpty() && received.images.isEmpty()) return Held.Empty
         val token = UUID.randomUUID().toString()
         val share = File(folder(context), token)
-        if (!share.mkdirs()) return ""
+        if (!share.mkdirs()) return Held.Empty
         if (received.text.isNotEmpty() || received.url.isNotEmpty()) {
             val written = try {
                 File(share, WORDS).writeText(JSONObject().put("text", received.text).put("url", received.url).toString())
@@ -169,26 +190,51 @@ object Shares {
             }
             if (!written) {
                 share.deleteRecursively()
-                return ""
+                return Held.Empty
             }
         }
         val resolver = context.contentResolver
-        received.images.forEachIndexed { index, image ->
+        var left = maximum
+        for ((index, image) in received.images.withIndex()) {
             val extension = resolver.getType(image)?.let { type -> MimeTypeMap.getSingleton().getExtensionFromMimeType(type) }
             val file = File(share, "$IMAGE${index + 1}" + if (extension.isNullOrEmpty()) "" else ".$extension")
             // Another app's provider can fail any way it likes; that image is left out.
             val copied = try {
-                resolver.openInputStream(image)?.use { input -> file.outputStream().use { output -> input.copyTo(output) } } != null
+                resolver.openInputStream(image)?.use { input -> file.outputStream().use { output -> copy(input, output, left) } }
             } catch (_: Exception) {
-                false
+                null
             }
-            if (!copied) file.delete()
+            when {
+                copied == null -> file.delete()
+                copied > left -> {
+                    share.deleteRecursively()
+                    return Held.Large
+                }
+                else -> left -= copied
+            }
         }
         if (share.listFiles().isNullOrEmpty()) {
             share.deleteRecursively()
-            return ""
+            return Held.Empty
         }
-        return token
+        return Held.Kept(token)
+    }
+
+    /**
+     * Copy [input] to [output] until it ends or one byte past [limit] has
+     * been written, so a longer source is read no further; answers the bytes
+     * written.
+     */
+    private fun copy(input: InputStream, output: OutputStream, limit: Long): Long {
+        val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
+        var written = 0L
+        while (written <= limit) {
+            val read = input.read(buffer, 0, minOf(buffer.size.toLong(), limit + 1 - written).toInt())
+            if (read < 0) break
+            output.write(buffer, 0, read)
+            written += read
+        }
+        return written
     }
 
     /**

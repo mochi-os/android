@@ -12,9 +12,10 @@ import android.content.Context
  * Mochi server and provider, so the next sign-in need not ask for it again;
  * the web keeps the same in the browser's storage, which is the Mochi
  * server's own. Kept on the phone alone, as nothing on the server needs it,
- * and forgotten as the user signs an account out or takes it off the phone
- * ([forget]), so it names nothing of that account to whoever signs in next.
- * A session the server ends keeps it, as the web's does.
+ * and forgotten at the tap that signs an account out, and as an account is
+ * taken off the phone ([forget]), so it names nothing of that account to
+ * whoever signs in next. A session the server ends keeps it, as the web's
+ * does.
  */
 object NetworkStore {
 

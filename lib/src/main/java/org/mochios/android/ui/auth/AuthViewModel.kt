@@ -212,8 +212,10 @@ class AuthViewModel @Inject constructor(
      */
     fun abandonIdentity() {
         val session = identifying
+        // A sign-out the user made: the network sign-in it began goes at the
+        // tap, before the sign-out waits on anything ([NetworkStore]).
+        if (session != null) NetworkStore.forget(AppContext.get())
         viewModelScope.launch {
-            // A sign-out the user made: the network sign-in it began goes with it.
             if (session != null) sessionManager.signOut(session)
             resetForLogin()
         }

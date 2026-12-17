@@ -605,10 +605,13 @@ class SessionManager internal constructor(
     /**
      * A sign-out the user asked for, if [session] is still the session held,
      * compared under the same lock as the sign-out itself: the session, every
-     * app token, the binding, any ceremony in flight and the server or handle
-     * a network sign-in began with ([NetworkStore]) go, with the account the
-     * session signs in, when that is known ([owner]), and its synced contacts
-     * and calendars; the server address and its theme stay ([KEPT]). The
+     * app token, the binding and any ceremony in flight go, with the account
+     * the session signs in, when that is known ([owner]), and its synced
+     * contacts and calendars; the server address and its theme stay ([KEPT]).
+     * The server or handle a network sign-in began with ([NetworkStore]) is
+     * the caller's to forget, at the tap that asked for the sign-out: here,
+     * after the wait on the server, it would be forgotten late, and would
+     * take what the next person typed meanwhile. The
      * account bound is not taken for the session's: a session whose identity
      * read failed is still held beside the binding of the account before it,
      * which is not the one signing out. [removed] hears each account taken
@@ -623,7 +626,7 @@ class SessionManager internal constructor(
      * and the account's row and sealed session behind, which the next start
      * signs in with again.
      */
-    suspend fun signOut(session: String?): Set<String>? = end(session, forget = true)
+    suspend fun signOut(session: String?): Set<String>? = end(session)
 
     /**
      * A session the server ended (it answered 401), cleared as [signOut]
@@ -633,23 +636,13 @@ class SessionManager internal constructor(
      * the web keeps it through a logout the session forced. False, and
      * nothing cleared, when another session has been put in its place.
      */
-    suspend fun clearIfHeld(session: String?): Boolean = end(session, forget = false) != null
+    suspend fun clearIfHeld(session: String?): Boolean = end(session) != null
 
-    /**
-     * [signOut] and [clearIfHeld]: [forget] says whether [NetworkStore] goes
-     * with the session. A sign-out the user asked for whose session is
-     * already gone, with none in its place, still forgets it: a 401 to
-     * another request while the sign-out waited clears the session as the
-     * server's ending ([clearIfHeld]), which keeps it, and the next person
-     * at the phone would be offered the signed-out user's server or handle.
-     */
-    private suspend fun end(session: String?, forget: Boolean): Set<String>? = withContext(NonCancellable) {
+    /** [signOut] and [clearIfHeld], neither of which forgets [NetworkStore]. */
+    private suspend fun end(session: String?): Set<String>? = withContext(NonCancellable) {
         changing.withLock {
-            if (stored() != session) {
-                if (forget && stored() == null) NetworkStore.forget(context)
-                return@withLock null
-            }
-            clear(forget)
+            if (stored() != session) return@withLock null
+            clear(forget = false)
         }?.also(::announce)
     }
 
@@ -789,7 +782,9 @@ class SessionManager internal constructor(
      * off the phone, the session's own when known ([owner]) and those signed
      * out while it was not ([dropAccount]). The caller tells [removed] of
      * them, once [changing] is let go. [forget] takes the remembered network
-     * sign-in with it ([NetworkStore]), on a sign-out the user made.
+     * sign-in with it ([NetworkStore]), for an account taken off the phone
+     * elsewhere ([clearIfBound]); a sign-out the user makes in the app has
+     * forgotten it already, at the tap.
      */
     private suspend fun clear(forget: Boolean): Set<String> {
         // Read before the edit: the session and its identity change only
@@ -808,10 +803,10 @@ class SessionManager internal constructor(
         sign(null)
         forgetAccount()
         // The Mastodon server or Bluesky handle its sign-in began with, which
-        // the sign-in screen would offer whoever signs in next: forgotten on a
-        // sign-out the user made, kept through a session the server ended, as
-        // the web keeps it. Kept across a change of server too, which is no
-        // sign-out, so not with forgetAccount.
+        // the sign-in screen would offer whoever signs in next: forgotten for
+        // an account taken off the phone, kept through a session the server
+        // ended, as the web keeps it. Kept across a change of server too,
+        // which is no sign-out, so not with forgetAccount.
         if (forget) NetworkStore.forget(context)
         // Only the accounts signed out: another app's, or the one bound
         // before a session whose identity was never read, stay.

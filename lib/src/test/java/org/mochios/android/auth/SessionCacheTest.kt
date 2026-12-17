@@ -1104,12 +1104,15 @@ class SessionCacheTest {
 
     // The sign-in screen offers the Mastodon server or Bluesky handle a
     // network sign-in last began with, which would name the account to
-    // whoever signs in next: forgotten on a sign-out the user makes.
+    // whoever signs in next: the tap that asks for a sign-out forgets it
+    // (AppBootstrapViewModel.logout), before the wait on the server. The
+    // sign-out itself, after that wait, would forget late and take what the
+    // next person typed on the sign-in screen meanwhile.
     @Test
-    fun `a sign-out the user makes forgets the server or handle a network sign-in began with`() {
-        NetworkStore.set(context, origin(), "mastodon", "mastodon.example")
+    fun `a sign-out leaves the server or handle a network sign-in began with to the tap that asked for it`() {
+        NetworkStore.set(context, origin(), "mastodon", "next.example")
         assertNotNull(runBlocking { session.signOut("first") })
-        assertEquals("THE POINT: the user's sign-out", "", NetworkStore.get(context, origin(), "mastodon"))
+        assertEquals("THE POINT: what the next person typed stays", "next.example", NetworkStore.get(context, origin(), "mastodon"))
     }
 
     // As the web keeps them through a logout the session forced: the user
@@ -1123,14 +1126,14 @@ class SessionCacheTest {
     }
 
     // A 401 to another request while the user's sign-out waited on the
-    // server clears the session as the server's ending, which keeps it: the
-    // sign-out the user asked for still forgets it when it finds no session.
+    // server cleared the session first; the next person then began a network
+    // sign-in on the screen the sign-out left up.
     @Test
-    fun `a sign-out the user makes after a 401 took its session still forgets the server or handle`() {
-        NetworkStore.set(context, origin(), "mastodon", "mastodon.example")
+    fun `a sign-out that finds its session gone leaves the server or handle the next person typed`() {
         assertTrue(runBlocking { session.clearIfHeld("first") })
+        NetworkStore.set(context, origin(), "mastodon", "next.example")
         assertNull("nothing left to sign out", runBlocking { session.signOut("first") })
-        assertEquals("THE POINT", "", NetworkStore.get(context, origin(), "mastodon"))
+        assertEquals("THE POINT", "next.example", NetworkStore.get(context, origin(), "mastodon"))
     }
 
     @Test

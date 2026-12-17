@@ -10,6 +10,7 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -93,7 +94,8 @@ class ShareActivity : ComponentActivity() {
         if (chosen) return
         chosen = true
         lifecycleScope.launch {
-            withContext(Dispatchers.IO) { deliver(this@ShareActivity, shared, destination) }
+            val delivered = withContext(Dispatchers.IO) { deliver(this@ShareActivity, shared, destination) }
+            if (delivered == Delivery.LARGE) Toast.makeText(this@ShareActivity, R.string.file_too_large, Toast.LENGTH_LONG).show()
             finish()
         }
     }
@@ -108,6 +110,9 @@ data class Received(
 
 /** Where Mochi takes a share. */
 enum class Destination { FEED, CHAT }
+
+/** What came of [deliver]: the app opened, it could not be, or the share was too large to hold. */
+enum class Delivery { OPENED, FAILED, LARGE }
 
 /**
  * The share [intent] carries, or null when it holds nothing to share: the
@@ -181,11 +186,15 @@ private fun foreign(context: Context, uri: Uri): Boolean {
  * grant to read them that came with the share lasts: it ends with the
  * activity it came to, and the copies outlast the process. The link carries
  * the share's token alone, so the intent stays small whatever is shared.
- * Reads files, so it runs off the main thread. Answers whether the app was
- * started.
+ * Reads files, so it runs off the main thread. A share whose images come
+ * to more than [maximum] bytes opens nothing.
  */
-fun deliver(context: Context, received: Received, destination: Destination): Boolean {
-    val share = Shares.hold(context, received)
+fun deliver(context: Context, received: Received, destination: Destination, maximum: Long = Shares.MAXIMUM): Delivery {
+    val share = when (val held = Shares.hold(context, received, maximum)) {
+        is Shares.Held.Kept -> held.token
+        Shares.Held.Empty -> ""
+        Shares.Held.Large -> return Delivery.LARGE
+    }
     val discard = {
         Shares.take(context, share)
         Shares.release(context, share)
@@ -197,7 +206,7 @@ fun deliver(context: Context, received: Received, destination: Destination): Boo
     val component = launcherComponentFor(context, app)
     if (component == null) {
         discard()
-        return false
+        return Delivery.FAILED
     }
     val store = NonceStore(context)
     val nonce = store.issue()
@@ -207,13 +216,13 @@ fun deliver(context: Context, received: Received, destination: Destination): Boo
         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
     return try {
         context.startActivity(intent)
-        true
+        Delivery.OPENED
     } catch (_: RuntimeException) {
         // No such activity, a launch the system will not allow, or a
         // transaction it will not carry.
         store.consume(nonce)
         discard()
-        false
+        Delivery.FAILED
     }
 }
 

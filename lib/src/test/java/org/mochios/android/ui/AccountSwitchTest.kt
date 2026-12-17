@@ -66,6 +66,7 @@ import org.mochios.android.push.PushTransport
 import org.mochios.android.push.Registration
 import org.mochios.android.push.RegistrationStore
 import org.mochios.android.ui.auth.AuthViewModel
+import org.mochios.android.ui.auth.NetworkStore
 import org.mochios.android.websocket.MochiWebSocket
 import org.mochios.android.websocket.SocketSession
 import org.robolectric.RobolectricTestRunner
@@ -565,6 +566,33 @@ class AccountSwitchTest {
         assertTrue("still signed in", model.stage.value is AuthStage.Ready)
         assertNull("THE POINT: A is signed out", MochiAccount.byIdentity(context, "A"))
         assertEquals("THE POINT: A's push alone is retired", listOf("A"), unregistered.toList())
+    }
+
+    // The sign-in screen offered the signed-out user's Mastodon server or
+    // Bluesky handle while the sign-out waited on the server, and the late
+    // forgetting took what the next person typed there meanwhile.
+    @Test
+    fun `a sign-out forgets the network sign-in at the tap and keeps what is typed while it waits`() {
+        val asked = CompletableDeferred<Unit>()
+        val answered = CompletableDeferred<Unit>()
+        model.viewModelScope.cancel()
+        model = AppBootstrapViewModel(session, auth, preferences, socket, store, context) {
+            asked.complete(Unit)
+            answered.await()
+        }
+        model.start("feeds")
+        until { ready(1) }
+        NetworkStore.set(context, base, "mastodon", "mastodon.example")
+        model.logout()
+        assertEquals("THE POINT: forgotten at the tap", "", NetworkStore.get(context, base, "mastodon"))
+        until { asked.isCompleted }
+        // The next person begins a Bluesky sign-in on the screen the sign-out left up.
+        NetworkStore.set(context, base, "bluesky", "next.bsky.social")
+        answered.complete(Unit)
+        idle { MochiAccount.byIdentity(context, "A") == null }
+        settle()
+        assertNull("signed out", runBlocking { session.currentToken.first() })
+        assertEquals("THE POINT: what was typed meanwhile stays", "next.bsky.social", NetworkStore.get(context, base, "bluesky"))
     }
 
     // The mint was refused as another account's session was put in place:

@@ -171,11 +171,10 @@ class BootstrapStagesTest {
         val base = server.url("/").toString().trimEnd('/')
         NetworkStore.set(context, base, "bluesky", "ann.bsky.social")
         model.abandonIdentity()
+        // At the tap, before the sign-out waits on anything.
+        assertEquals("THE POINT: a sign-out the user made forgets the network sign-in at once", "", NetworkStore.get(context, base, "bluesky"))
         idle { model.stage.value is AuthStage.NeedsLogin }
         assertNull("THE POINT: signed out", held())
-        // The stage moves as the session goes, before the rest of the sign-out is done.
-        idle { NetworkStore.get(context, base, "bluesky").isEmpty() }
-        assertEquals("a sign-out the user made forgets the network sign-in", "", NetworkStore.get(context, base, "bluesky"))
         assertEquals("the stage follows the session", AuthStage.NeedsLogin(), (model.stage.value as? AuthStage.NeedsLogin)?.copy(entry = 0))
     }
 

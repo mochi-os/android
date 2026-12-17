@@ -576,7 +576,10 @@ internal fun receivePush(
  * pushes are delivered on one at a time, and ack those it answers delivered.
  * A push it does not deliver is another phone's, whose row stays for it. The
  * ack is a separate POST, so a crash mid-drain leaves the rows for the next
- * open.
+ * open. The server answers a page at a time, oldest first, so the next page
+ * is asked for while the last was delivered and acked whole, up to
+ * [DRAIN_PAGES] pages; a row this phone could not deliver ends the drain, as
+ * the next page would answer it again.
  */
 internal fun drainQueue(
     client: OkHttpClient,
@@ -586,6 +589,23 @@ internal fun drainQueue(
     deliveries: CoroutineDispatcher,
     dispatch: (subscription: String, payload: String) -> Boolean,
 ) {
+    repeat(DRAIN_PAGES) {
+        if (!drainPage(client, server, token, device, deliveries, dispatch)) return
+    }
+}
+
+/** The most pages one [drainQueue] asks for, so a queue that refills as it drains cannot hold the socket's opening. */
+internal const val DRAIN_PAGES = 20
+
+/** One page of [drainQueue]: true when it held rows and each was delivered and acked, so another may wait. */
+private fun drainPage(
+    client: OkHttpClient,
+    server: String,
+    token: String,
+    device: String,
+    deliveries: CoroutineDispatcher,
+    dispatch: (subscription: String, payload: String) -> Boolean,
+): Boolean {
     val url = server.trimEnd('/') + "/notifications/-/push/drain"
     // The Device header has the server answer only this phone's push
     // accounts' rows.
@@ -595,15 +615,15 @@ internal fun drainQueue(
         .header("Device", device)
         .post("".toRequestBody("application/x-www-form-urlencoded".toMediaType()))
         .build()
-    runCatching {
+    return runCatching {
         val queued = client.newCall(request).execute().use { resp ->
             if (!resp.isSuccessful) {
                 Log.w(PushService.TAG, "/notifications/-/push/drain returned ${resp.code}")
-                return@runCatching
+                return@runCatching false
             }
-            JSONObject(resp.body.string()).optJSONArray("data") ?: return@runCatching
+            JSONObject(resp.body.string()).optJSONArray("data") ?: return@runCatching false
         }
-        if (queued.length() == 0) return@runCatching
+        if (queued.length() == 0) return@runCatching false
         Log.i(PushService.TAG, "Draining ${queued.length()} queued event(s)")
         val acks = org.json.JSONArray()
         // Waited for, so the ack follows the delivery and a second drain
@@ -622,15 +642,17 @@ internal fun drainQueue(
                 }
             }
         }
-        if (acks.length() > 0) ackPushes(client, server, token, device, acks)
-    }.onFailure { Failures.log(PushService.TAG, "Drain", it) }
+        val acked = acks.length() > 0 && ackPushes(client, server, token, device, acks)
+        acked && acks.length() == queued.length()
+    }.onFailure { Failures.log(PushService.TAG, "Drain", it) }.getOrDefault(false)
 }
 
 /**
  * Ack [acks], each an account and event, so [server] drops their queued rows:
  * only those of this [device]'s push accounts, which the Device header names.
  */
-internal fun ackPushes(client: OkHttpClient, server: String, token: String, device: String, acks: org.json.JSONArray) {
+/** Ack [acks] on [server]; answers whether the server took them. */
+internal fun ackPushes(client: OkHttpClient, server: String, token: String, device: String, acks: org.json.JSONArray): Boolean {
     val url = server.trimEnd('/') + "/notifications/-/push/ack"
     val form = okhttp3.FormBody.Builder()
         .add("events", acks.toString())
@@ -641,13 +663,14 @@ internal fun ackPushes(client: OkHttpClient, server: String, token: String, devi
         .header("Device", device)
         .post(form)
         .build()
-    runCatching {
+    return runCatching {
         client.newCall(request).execute().use { resp ->
             if (!resp.isSuccessful) {
                 Log.w(PushService.TAG, "/notifications/-/push/ack returned ${resp.code}")
             }
+            resp.isSuccessful
         }
-    }.onFailure { Failures.log(PushService.TAG, "Ack", it) }
+    }.onFailure { Failures.log(PushService.TAG, "Ack", it) }.getOrDefault(false)
 }
 
 /** The push channel of one account: the ids to hand back when it leaves. */

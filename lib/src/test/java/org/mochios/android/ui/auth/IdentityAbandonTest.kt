@@ -28,6 +28,7 @@ import org.mochios.android.auth.AuthRepository
 import org.mochios.android.auth.PasskeyManager
 import org.mochios.android.auth.SessionManager
 import org.mochios.android.auth.TokenApi
+import org.mochios.android.i18n.AppContext
 import org.mochios.android.i18n.FakeKeystore
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
@@ -52,6 +53,7 @@ class IdentityAbandonTest {
 
     @Before
     fun begin() {
+        AppContext.set(context)
         FakeKeystore.install()
         server = MockWebServer()
         server.start()
@@ -125,10 +127,11 @@ class IdentityAbandonTest {
         model.updateIdentityName("Ann")
         NetworkStore.set(context, origin(), "mastodon", "mastodon.example")
         model.abandonIdentity()
+        // At the tap, before the sign-out waits on anything.
+        assertEquals("THE POINT: a sign-out the user made forgets the network sign-in at once", "", NetworkStore.get(context, origin(), "mastodon"))
         // The form starts afresh once the sign-out is done.
         until { !model.uiState.value.needsIdentity }
         assertNull("THE POINT: signed out", runBlocking { session.currentToken.first() })
-        assertEquals("a sign-out the user made forgets the network sign-in", "", NetworkStore.get(context, origin(), "mastodon"))
         assertEquals("", model.uiState.value.identityName)
         assertTrue("the server step stays behind", model.uiState.value.serverValidated)
         assertEquals("on the same server", origin(), runBlocking { session.serverUrl.first() })

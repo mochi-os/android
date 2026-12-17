@@ -48,6 +48,7 @@ import org.mochios.android.push.Departure
 import org.mochios.android.push.PushService
 import org.mochios.android.push.PushTransport
 import org.mochios.android.push.RegistrationStore
+import org.mochios.android.ui.auth.NetworkStore
 import org.mochios.android.util.Failures
 import org.mochios.android.util.catching
 import org.mochios.android.util.serverOrigin
@@ -319,7 +320,10 @@ class AppBootstrapViewModel internal constructor(
      */
     fun abandonIdentity() {
         val session = identifying ?: return
-        // A sign-out the user made: the network sign-in it began goes with it.
+        // A sign-out the user made: the network sign-in it began goes at the
+        // tap, before the sign-out waits on anything, so a sign-in begun on
+        // the screen it leaves up is offered none of it.
+        NetworkStore.forget(context)
         viewModelScope.launch { sessionManager.signOut(session) }
     }
 
@@ -356,9 +360,14 @@ class AppBootstrapViewModel internal constructor(
      * contacts and calendars and its push. The account is the one the session
      * signs in, not the one bound, which after an identity read that failed
      * is still the account before it. The session is not taken up again
-     * ([evaluate]) while it waits.
+     * ([evaluate]) while it waits. The Mastodon server or Bluesky handle a
+     * network sign-in began with ([NetworkStore]) is forgotten at once, before
+     * the sign-in screen is up: forgotten after the wait, a tap on Mastodon
+     * or Bluesky meanwhile would be offered the signed-out user's, and what
+     * the next person typed meanwhile would be wiped.
      */
     fun logout() {
+        NetworkStore.forget(context)
         _stage.value = login()
         remint?.cancel()
         // Marked before the session is read, so an accounts change heard in
