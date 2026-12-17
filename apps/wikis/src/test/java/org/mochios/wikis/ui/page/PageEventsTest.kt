@@ -43,7 +43,7 @@ class PageEventsTest {
 
     private val wiki = TestWiki { method, path ->
         when ("$method $path") {
-            "GET /wikis/w1/-/info" ->
+            "GET /wikis/w1/-/information" ->
                 ok("""{"wiki": {"id": "w1", "fingerprint": "wfp", "name": "Wiki"}, "permissions": {"view": true, "edit": true, "delete": true}}""")
             "GET /wikis/w1/-/pages/home" -> ok("""{"page": {"id": "p1", "slug": "home", "title": "Home", "content": "Text", "tags": ["alpha"]}}""")
             "POST /wikis/w1/-/pages/home/tag/remove" -> ok("{}")

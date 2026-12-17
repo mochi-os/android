@@ -211,7 +211,7 @@
     <string name="forums_ai_prompt_score_label">ქულის მოთხოვნა</string>
     <string name="forums_ai_prompt_tag_label">ტეგის მოთხოვნა</string>
     <string name="forums_ai_prompt_variables">ცვლადები: %1$s</string>
-    <string name="forums_moderation_ban_message">დაკარგავს ფორუმზე წვდომას, სანამ შეზღუდvას არ მოხსნით.</string>
+    <string name="forums_moderation_ban_message">დაკარგავს ფორუმზე წვდომას, სანამ შეზღუდვას არ მოხსნით.</string>
     <string name="forums_moderation_ban_title">დაიბლოკოს %1$s?</string>
     <string name="forums_moderation_log_empty_subtitle">მოდერაციის მოქმედებები ჯერ არ დაფიქსირებულა</string>
     <string name="forums_moderation_mute_message">დარჩება ფორუმზე, მაგრამ ვერ დაპოსტავს და ვერ დააკომენტარებს, სანამ შეზღუდვას არ მოხსნით.</string>

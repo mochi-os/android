@@ -43,7 +43,7 @@ class PageTagsTest {
 
     private val wiki = TestWiki { method, path ->
         when ("$method $path") {
-            "GET /wikis/w1/-/info" -> ok("""{"wiki": {"id": "w1", "fingerprint": "wfp", "name": "Wiki"}, "permissions": {"view": true, "edit": true}}""")
+            "GET /wikis/w1/-/information" -> ok("""{"wiki": {"id": "w1", "fingerprint": "wfp", "name": "Wiki"}, "permissions": {"view": true, "edit": true}}""")
             "GET /wikis/w1/-/pages/home" -> ok("""{"page": {"id": "p1", "slug": "home", "title": "Home", "content": "Text", "tags": $tags}}""")
             "POST /wikis/w1/-/pages/home/tag/remove", "POST /wikis/w1/-/pages/home/tag/add" -> {
                 gate.await(5, TimeUnit.SECONDS)

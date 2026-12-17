@@ -31,6 +31,7 @@ import androidx.compose.material.icons.outlined.Block
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.Key
+import androidx.compose.material.icons.outlined.LockOpen
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -189,6 +190,11 @@ fun SystemUsersScreen(
                                 onEdit = { editTarget = user },
                                 onDelete = { deleteTarget = user },
                                 onToggleStatus = { viewModel.toggleStatus(user) {} },
+                                onUnlock = if (state.unlockable) {
+                                    { viewModel.unlock(user) }
+                                } else {
+                                    null
+                                },
                                 onSessions = {
                                     sessionsTarget = user
                                     viewModel.loadSessions(user.uid)
@@ -307,6 +313,7 @@ internal fun systemUsersToastMessages(revokedCount: Int): Map<SystemUsersToast, 
         SystemUsersToast.USER_DELETED to stringResource(R.string.system_users_toast_deleted),
         SystemUsersToast.USER_SUSPENDED to stringResource(R.string.system_users_toast_suspended),
         SystemUsersToast.SUSPENSION_REMOVED to stringResource(R.string.system_users_toast_suspension_removed),
+        SystemUsersToast.UNLOCKED to stringResource(R.string.system_users_toast_unlocked),
         SystemUsersToast.SESSION_REVOKED to stringResource(R.string.system_users_toast_session_revoked),
         SystemUsersToast.SESSIONS_REVOKED to plural,
     )
@@ -378,6 +385,7 @@ private fun UserCard(
     onDelete: () -> Unit,
     onToggleStatus: () -> Unit,
     onSessions: () -> Unit,
+    onUnlock: (() -> Unit)? = null,
 ) {
     val format = LocalFormat.current
     val isAdmin = user.role == "administrator"
@@ -462,6 +470,16 @@ private fun UserCard(
                         },
                         leadingIcon = { Icon(Icons.Outlined.Key, contentDescription = null) },
                     )
+                    if (onUnlock != null) {
+                        MochiDropdownMenuItem(
+                            text = { Text(stringResource(R.string.system_users_unlock)) },
+                            onClick = {
+                                menu = false
+                                onUnlock()
+                            },
+                            leadingIcon = { Icon(Icons.Outlined.LockOpen, contentDescription = null) },
+                        )
+                    }
                     if (!isSelf) {
                         MochiDropdownMenuItem(
                             text = { Text(stringResource(

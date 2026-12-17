@@ -51,6 +51,7 @@ enum class SystemUsersToast {
     USER_DELETED,
     USER_SUSPENDED,
     SUSPENSION_REMOVED,
+    UNLOCKED,
     SESSION_REVOKED,
     SESSIONS_REVOKED,
 }
@@ -59,6 +60,8 @@ data class SystemUsersUiState(
     val isLoading: Boolean = true,
     val users: List<SystemUser> = emptyList(),
     val count: Int = 0,
+    /** Whether the server can lift a user's sign-in lock. */
+    val unlockable: Boolean = false,
     val search: String = "",
     val limit: Int = 25,
     val offset: Int = 0,
@@ -149,6 +152,7 @@ class SystemUsersViewModel @Inject constructor(
                     isLoading = false,
                     users = data.users,
                     count = data.count,
+                    unlockable = data.unlock,
                 )
             } catch (e: CancellationException) {
                 throw e
@@ -250,6 +254,18 @@ class SystemUsersViewModel @Inject constructor(
                 if (suspended) api.activate(user.uid, token, pinned).unwrapRaw()
                 else api.suspendUser(user.uid, token, pinned).unwrapRaw()
             }
+        }
+    }
+
+    /** Lift a user's sign-in lock, where a failure is said in the snackbar. */
+    fun unlock(user: SystemUser) {
+        stepUp.request { token ->
+            mutate(
+                success = SystemUsersToast.UNLOCKED,
+                fallback = R.string.system_users_toast_unlock_failed,
+                onDone = {},
+                said = true,
+            ) { api.unlock(user.uid, token, stepUpClient.pin(token)).unwrapRaw() }
         }
     }
 

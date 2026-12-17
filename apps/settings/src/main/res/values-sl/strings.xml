@@ -731,4 +731,7 @@
     <string name="domain_tls_off_title">Želite izklopiti samodejna potrdila?</string>
     <string name="domain_tls_off_message">Za \"%1$s\" ni nameščenega nobenega potrdila, zato ne bo več na voljo prek HTTPS, dokler ga ne namestite.</string>
     <string name="domain_tls_off">Izklopi</string>
+    <string name="system_users_unlock">Odkleni prijavo</string>
+    <string name="system_users_toast_unlocked">Prijava odklenjena</string>
+    <string name="system_users_toast_unlock_failed">Odklepanje prijave ni uspelo</string>
 </resources>

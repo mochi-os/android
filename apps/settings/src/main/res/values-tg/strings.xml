@@ -704,4 +704,7 @@
     <string name="domain_tls_off_title">Сертификатҳои худкор хомӯш карда шаванд?</string>
     <string name="domain_tls_off_message">Барои \"%1$s\" ягон сертификат насб нашудааст, бинобар ин то он даме ки шумо якеро насб накунед, хизматрасонӣ тавассути HTTPS қатъ мешавад.</string>
     <string name="domain_tls_off">Хомӯш кардан</string>
+    <string name="system_users_unlock">Кушодани қулфи воридшавӣ</string>
+    <string name="system_users_toast_unlocked">Қулфи воридшавӣ кушода шуд</string>
+    <string name="system_users_toast_unlock_failed">Кушодани қулфи воридшавӣ иҷро нашуд</string>
 </resources>

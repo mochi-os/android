@@ -46,6 +46,16 @@ annotation class AnonymousAssetHttpClient
 const val OWNED = "Mochi-Owned"
 
 /**
+ * Whether [challenge], an answer's WWW-Authenticate header, says the bearer
+ * sent was not honoured: core marks every answer to a token it could not
+ * verify so (an ended or unknown one), whatever the status. A refusal without
+ * it is the asset's own (a private feed's attachment answers 403 to a reader
+ * it withholds it from), and the token stays.
+ */
+internal fun bearerInvalid(challenge: String?): Boolean =
+    challenge != null && challenge.startsWith("Bearer", ignoreCase = true) && challenge.contains("error=\"invalid_token\"")
+
+/**
  * Whether [address] is one of this app's own: server-relative ("/feeds/..."),
  * as every address the app builds from its own routes is, and as the user's
  * server gives the ones it serves. An absolute URL is never one, even on the
@@ -170,7 +180,7 @@ object AssetHttpModule {
                 val sent = credentialed(request) { app -> asset(app)?.also { held -> carried = app to held } }
                 if (mark != account().orEmpty()) return@addNetworkInterceptor chain.proceed(request)
                 val response = chain.proceed(sent)
-                if (response.code == 401 || response.code == 403) {
+                if (bearerInvalid(response.header("WWW-Authenticate"))) {
                     carried?.let { (app, held) -> refused(app, held) }
                 }
                 response

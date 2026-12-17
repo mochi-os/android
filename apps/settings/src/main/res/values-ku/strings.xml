@@ -705,4 +705,7 @@
     <string name="domain_tls_off_title">Sertîfîkayên otomatîk werin girtin?</string>
     <string name="domain_tls_off_message">Ji bo \"%1$s\" tu sertîfîka nehatiye sazkirin, ji ber vê yekê heta ku hûn yekê saz nekin dê bi HTTPS neyê pêşkêşkirin.</string>
     <string name="domain_tls_off">Bigire</string>
+    <string name="system_users_unlock">Kilîda têketinê veke</string>
+    <string name="system_users_toast_unlocked">Kilîda têketinê hate vekirin</string>
+    <string name="system_users_toast_unlock_failed">Vekirina kilîda têketinê bi ser neket</string>
 </resources>

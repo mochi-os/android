@@ -705,4 +705,7 @@
     <string name="domain_tls_off_title">স্বয়ংক্রিয় সার্টিফিকেট বন্ধ করবেন?</string>
     <string name="domain_tls_off_message">\"%1$s\"-এর জন্য কোনো সার্টিফিকেট ইনস্টল করা হয়নি, তাই আপনি একটি ইনস্টল না করা পর্যন্ত এটি HTTPS-এ পরিষেবা দেওয়া বন্ধ করবে।</string>
     <string name="domain_tls_off">বন্ধ করুন</string>
+    <string name="system_users_unlock">সাইন-ইন আনলক করুন</string>
+    <string name="system_users_toast_unlocked">সাইন-ইন আনলক হয়েছে</string>
+    <string name="system_users_toast_unlock_failed">সাইন-ইন আনলক করা যায়নি</string>
 </resources>

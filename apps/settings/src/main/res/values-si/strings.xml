@@ -705,4 +705,7 @@
     <string name="domain_tls_off_title">ස්වයංක්‍රීය සහතික ක්‍රියාවිරහිත කරන්නද?</string>
     <string name="domain_tls_off_message">\"%1$s\" සඳහා සහතිකයක් ස්ථාපනය කර නොමැත, එබැවින් ඔබ එකක් ස්ථාපනය කරන තුරු එය HTTPS හරහා සේවය කිරීම නවතිනු ඇත.</string>
     <string name="domain_tls_off">ක්‍රියාවිරහිත කරන්න</string>
+    <string name="system_users_unlock">පිවිසුම අගුළු හරින්න</string>
+    <string name="system_users_toast_unlocked">පිවිසුම අගුළු හැරිණි</string>
+    <string name="system_users_toast_unlock_failed">පිවිසුම අගුළු හැරීමට නොහැකි විය</string>
 </resources>

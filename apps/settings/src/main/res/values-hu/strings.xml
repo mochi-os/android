@@ -705,4 +705,7 @@
     <string name="domain_tls_off_title">Kikapcsolja az automatikus tanúsítványokat?</string>
     <string name="domain_tls_off_message">A(z) \"%1$s\" tartományhoz nincs tanúsítvány telepítve, ezért nem lesz többé HTTPS-en kiszolgálva, amíg nem telepít egyet.</string>
     <string name="domain_tls_off">Kikapcsolás</string>
+    <string name="system_users_unlock">Bejelentkezés feloldása</string>
+    <string name="system_users_toast_unlocked">Bejelentkezés feloldva</string>
+    <string name="system_users_toast_unlock_failed">Nem sikerült feloldani a bejelentkezést</string>
 </resources>

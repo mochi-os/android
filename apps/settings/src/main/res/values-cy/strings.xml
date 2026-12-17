@@ -757,4 +757,7 @@
     <string name="domain_tls_off_title">Diffodd tystysgrifau awtomatig?</string>
     <string name="domain_tls_off_message">Nid oes tystysgrif wedi\'i gosod ar gyfer \"%1$s\", felly bydd yn peidio â gwasanaethu dros HTTPS nes i chi osod un.</string>
     <string name="domain_tls_off">Diffodd</string>
+    <string name="system_users_unlock">Datgloi mewngofnodi</string>
+    <string name="system_users_toast_unlocked">Mewngofnodi wedi\'i ddatgloi</string>
+    <string name="system_users_toast_unlock_failed">Methwyd datgloi mewngofnodi</string>
 </resources>

@@ -47,7 +47,7 @@ import javax.inject.Inject
 
 /**
  * UI state for [WikiHomeScreen]. Tiny by design — this screen just loads
- * `/-/info` and immediately redirects to the wiki's home page route.
+ * `/-/information` and immediately redirects to the wiki's home page route.
  */
 data class WikiHomeUiState(
     val isLoading: Boolean = true,

@@ -705,4 +705,7 @@
     <string name="domain_tls_off_title">გამოირთოს ავტომატური სერტიფიკატები?</string>
     <string name="domain_tls_off_message">\"%1$s\"-ისთვის სერტიფიკატი დაყენებული არ არის, ამიტომ ის შეწყვეტს HTTPS-ით მომსახურებას, სანამ არ დააყენებთ.</string>
     <string name="domain_tls_off">გამორთვა</string>
+    <string name="system_users_unlock">შესვლის განბლოკვა</string>
+    <string name="system_users_toast_unlocked">შესვლა განბლოკილია</string>
+    <string name="system_users_toast_unlock_failed">შესვლის განბლოკვა ვერ მოხერხდა</string>
 </resources>

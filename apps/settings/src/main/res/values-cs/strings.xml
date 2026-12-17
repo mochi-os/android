@@ -722,4 +722,7 @@
     <string name="domain_tls_off_title">Vypnout automatické certifikáty?</string>
     <string name="domain_tls_off_message">Pro \"%1$s\" není nainstalován žádný certifikát, takže se přestane poskytovat přes HTTPS, dokud nějaký nenainstalujete.</string>
     <string name="domain_tls_off">Vypnout</string>
+    <string name="system_users_unlock">Odemknout přihlášení</string>
+    <string name="system_users_toast_unlocked">Přihlášení odemčeno</string>
+    <string name="system_users_toast_unlock_failed">Odemknutí přihlášení se nezdařilo</string>
 </resources>

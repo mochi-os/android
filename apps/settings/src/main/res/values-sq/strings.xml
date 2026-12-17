@@ -705,4 +705,7 @@
     <string name="domain_tls_off_title">Të çaktivizohen certifikatat automatike?</string>
     <string name="domain_tls_off_message">Nuk është instaluar asnjë certifikatë për \"%1$s\", prandaj do të ndalojë shërbimin përmes HTTPS derisa të instaloni një.</string>
     <string name="domain_tls_off">Çaktivizo</string>
+    <string name="system_users_unlock">Zhblloko hyrjen</string>
+    <string name="system_users_toast_unlocked">Hyrja u zhbllokua</string>
+    <string name="system_users_toast_unlock_failed">Zhbllokimi i hyrjes dështoi</string>
 </resources>

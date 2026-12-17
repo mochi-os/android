@@ -693,4 +693,7 @@
     <string name="domain_tls_off_title">Pa àwọn ìwé ẹ̀rí aládàáṣe?</string>
     <string name="domain_tls_off_message">Kò sí ìwé ẹ̀rí tí a fi sí \"%1$s\", nítorí náà yóò dá iṣẹ́ ìsìn lórí HTTPS dúró títí ìwọ yóò fi fi ọ̀kan sí i.</string>
     <string name="domain_tls_off">Pa á</string>
+    <string name="system_users_unlock">Ṣí ìwọlé</string>
+    <string name="system_users_toast_unlocked">A ti ṣí ìwọlé</string>
+    <string name="system_users_toast_unlock_failed">Kò ṣeé ṣe láti ṣí ìwọlé</string>
 </resources>

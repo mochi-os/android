@@ -255,6 +255,7 @@
     <string name="system_users_delete_title">刪除用戶？</string>
     <string name="system_users_delete_message">呢個會永久刪除用戶「%1$s」。此操作無法復原。</string>
     <string name="system_users_manage_sessions">管理工作階段</string>
+    <string name="system_users_unlock">解除登入鎖定</string>
     <string name="system_users_sessions_title">%1$s 嘅工作階段</string>
     <string name="system_users_sessions_empty">呢位用戶冇使用中嘅工作階段。</string>
     <string name="system_users_session_last_accessed">上次存取：%1$s</string>
@@ -276,11 +277,13 @@
     <string name="system_users_toast_deleted">用戶已刪除</string>
     <string name="system_users_toast_suspended">用戶已暫停</string>
     <string name="system_users_toast_suspension_removed">已解除暫停</string>
+    <string name="system_users_toast_unlocked">已解除登入鎖定</string>
     <string name="system_users_toast_session_revoked">工作階段已撤銷</string>
     <string name="system_users_toast_create_failed">建立用戶失敗</string>
     <string name="system_users_toast_update_failed">更新用戶失敗</string>
     <string name="system_users_toast_delete_failed">刪除用戶失敗</string>
     <string name="system_users_toast_status_failed">更新用戶狀態失敗</string>
+    <string name="system_users_toast_unlock_failed">解除登入鎖定失敗</string>
     <string name="system_users_toast_revoke_failed">撤銷工作階段失敗</string>
 
     <string name="account_identity_directory_toggle">允許其他人在目錄中找到您</string>

@@ -74,7 +74,7 @@ class AttachmentsActionsTest {
         server.dispatcher = object : Dispatcher() {
             override fun dispatch(request: RecordedRequest): MockResponse =
                 when (request.path.orEmpty().substringBefore("?")) {
-                    "/wikis/w1/-/info" -> ok("""{"wiki": {"id": "w1", "fingerprint": "wfp", "name": "Wiki"}, "permissions": $permissions}""")
+                    "/wikis/w1/-/information" -> ok("""{"wiki": {"id": "w1", "fingerprint": "wfp", "name": "Wiki"}, "permissions": $permissions}""")
                     "/wikis/w1/-/attachment/list" -> ok("""{"attachments": []}""")
                     "/wikis/w1/-/attachment/upload" ->
                         ok("""{"attachments": [{"id": "a1", "name": "one.pdf", "type": "application/pdf"}]}""")

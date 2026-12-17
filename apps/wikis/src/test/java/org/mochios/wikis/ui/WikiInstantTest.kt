@@ -71,7 +71,7 @@ class WikiInstantTest {
             override fun dispatch(request: RecordedRequest): MockResponse {
                 val path = request.path.orEmpty().substringBefore("?")
                 return when (path) {
-                    "/wikis/w1/-/info" -> ok("""{"wiki": {"id": "w1", "fingerprint": "wfp", "name": "Wiki"}, "permissions": {}}""")
+                    "/wikis/w1/-/information" -> ok("""{"wiki": {"id": "w1", "fingerprint": "wfp", "name": "Wiki"}, "permissions": {}}""")
                     "/wikis/w1/-/attachment/list" ->
                         ok("""{"attachments": [{"id": "a1", "name": "one.png", "caption": "Old"}, {"id": "a2", "name": "two.png", "caption": ""}]}""")
                     "/wikis/w1/-/attachment/update" -> {

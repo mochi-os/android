@@ -250,7 +250,7 @@ class WikiUpdateTest {
     }
 
     private companion object {
-        const val INFO = "/wikis/w1/-/info"
+        const val INFO = "/wikis/w1/-/information"
         const val HOME = "/wikis/w1/-/pages/home"
         const val OLD = "/wikis/w1/-/pages/old"
         const val COMMENTS = "/wikis/w1/-/pages/home/comments"

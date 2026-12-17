@@ -705,4 +705,7 @@
     <string name="domain_tls_off_title">Avtomatik sertifikatlar söndürülsün?</string>
     <string name="domain_tls_off_message">\"%1$s\" üçün sertifikat quraşdırılmayıb, ona görə də siz birini quraşdırana qədər HTTPS üzərindən xidmət dayanacaq.</string>
     <string name="domain_tls_off">Söndür</string>
+    <string name="system_users_unlock">Girişin kilidini aç</string>
+    <string name="system_users_toast_unlocked">Girişin kilidi açıldı</string>
+    <string name="system_users_toast_unlock_failed">Girişin kilidini açmaq alınmadı</string>
 </resources>

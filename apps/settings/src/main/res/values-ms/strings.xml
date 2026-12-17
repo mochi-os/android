@@ -693,4 +693,7 @@
     <string name="domain_tls_off_title">Matikan sijil automatik?</string>
     <string name="domain_tls_off_message">Tiada sijil dipasang untuk \"%1$s\", jadi ia akan berhenti disajikan melalui HTTPS sehingga anda memasang satu.</string>
     <string name="domain_tls_off">Matikan</string>
+    <string name="system_users_unlock">Buka kunci log masuk</string>
+    <string name="system_users_toast_unlocked">Log masuk dibuka kunci</string>
+    <string name="system_users_toast_unlock_failed">Gagal membuka kunci log masuk</string>
 </resources>

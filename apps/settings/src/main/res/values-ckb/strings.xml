@@ -705,4 +705,7 @@
     <string name="domain_tls_off_title">بڕوانامەی خۆکار بکوژێنرێتەوە؟</string>
     <string name="domain_tls_off_message">هیچ بڕوانامەیەک بۆ \"%1$s\" دانەمەزراوە، بۆیە خزمەتگوزاری لەڕێی HTTPS ڕادەوەستێت تا یەکێک دابمەزرێنیت.</string>
     <string name="domain_tls_off">کوژاندنەوە</string>
+    <string name="system_users_unlock">کردنەوەی قوفڵی چوونەژوورەوە</string>
+    <string name="system_users_toast_unlocked">قوفڵی چوونەژوورەوە کرایەوە</string>
+    <string name="system_users_toast_unlock_failed">کردنەوەی قوفڵی چوونەژوورەوە سەرکەوتوو نەبوو</string>
 </resources>

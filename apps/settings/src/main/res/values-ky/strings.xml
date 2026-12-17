@@ -705,4 +705,7 @@
     <string name="domain_tls_off_title">Автоматтык сертификаттар өчүрүлсүнбү?</string>
     <string name="domain_tls_off_message">\"%1$s\" үчүн сертификат орнотулган эмес, ошондуктан аны орнотконго чейин HTTPS аркылуу тейлөө токтойт.</string>
     <string name="domain_tls_off">Өчүрүү</string>
+    <string name="system_users_unlock">Кирүүнү бөгөттөн чыгаруу</string>
+    <string name="system_users_toast_unlocked">Кирүү бөгөттөн чыгарылды</string>
+    <string name="system_users_toast_unlock_failed">Кирүүнү бөгөттөн чыгаруу ишке ашкан жок</string>
 </resources>

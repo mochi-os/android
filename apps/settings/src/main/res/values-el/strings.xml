@@ -705,4 +705,7 @@
     <string name="domain_tls_off_title">Απενεργοποίηση αυτόματων πιστοποιητικών;</string>
     <string name="domain_tls_off_message">Δεν έχει εγκατασταθεί πιστοποιητικό για το \"%1$s\", επομένως θα σταματήσει να εξυπηρετείται μέσω HTTPS μέχρι να εγκαταστήσετε ένα.</string>
     <string name="domain_tls_off">Απενεργοποίηση</string>
+    <string name="system_users_unlock">Ξεκλείδωμα σύνδεσης</string>
+    <string name="system_users_toast_unlocked">Η σύνδεση ξεκλειδώθηκε</string>
+    <string name="system_users_toast_unlock_failed">Αποτυχία ξεκλειδώματος σύνδεσης</string>
 </resources>

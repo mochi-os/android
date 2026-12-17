@@ -28,7 +28,7 @@ import org.mochios.wikis.model.WikiPermissions
 data class WikiContextValue(
     /** Entity id or fingerprint, whichever the route uses. */
     val wikiId: String,
-    /** Loaded once at wiki entry via `/-/info` and cached in the host. */
+    /** Loaded once at wiki entry via `/-/information` and cached in the host. */
     val info: WikiInfo,
     /** What the signed-in user is allowed to do in this wiki. */
     val permissions: WikiPermissions,

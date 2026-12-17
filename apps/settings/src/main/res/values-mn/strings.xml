@@ -705,4 +705,7 @@
     <string name="domain_tls_off_title">Автомат гэрчилгээг унтраах уу?</string>
     <string name="domain_tls_off_message">\"%1$s\"-д гэрчилгээ суулгаагүй тул та нэгийг суулгах хүртэл HTTPS-ээр үйлчлэхээ болино.</string>
     <string name="domain_tls_off">Унтраах</string>
+    <string name="system_users_unlock">Нэвтрэлтийн түгжээг тайлах</string>
+    <string name="system_users_toast_unlocked">Нэвтрэлтийн түгжээг тайллаа</string>
+    <string name="system_users_toast_unlock_failed">Нэвтрэлтийн түгжээг тайлж чадсангүй</string>
 </resources>

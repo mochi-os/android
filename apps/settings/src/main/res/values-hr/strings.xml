@@ -718,4 +718,7 @@
     <string name="domain_tls_off_title">Isključiti automatske certifikate?</string>
     <string name="domain_tls_off_message">Za \"%1$s\" nije instaliran certifikat pa će se prestati posluživati putem HTTPS-a dok ga ne instalirate.</string>
     <string name="domain_tls_off">Isključi</string>
+    <string name="system_users_unlock">Otključaj prijavu</string>
+    <string name="system_users_toast_unlocked">Prijava otključana</string>
+    <string name="system_users_toast_unlock_failed">Otključavanje prijave nije uspjelo</string>
 </resources>

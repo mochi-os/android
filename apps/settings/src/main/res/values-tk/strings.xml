@@ -705,4 +705,7 @@
     <string name="domain_tls_off_title">Awtomatik şahadatnamalar öçürülsünmi?</string>
     <string name="domain_tls_off_message">\"%1$s\" üçin şahadatnama gurnalmady, şonuň üçin siz birini gurnaýançaňyz HTTPS arkaly hyzmat bes ediler.</string>
     <string name="domain_tls_off">Öçür</string>
+    <string name="system_users_unlock">Girişi aç</string>
+    <string name="system_users_toast_unlocked">Giriş açyldy</string>
+    <string name="system_users_toast_unlock_failed">Girişi açyp bolmady</string>
 </resources>

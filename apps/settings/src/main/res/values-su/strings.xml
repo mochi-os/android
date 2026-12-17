@@ -693,4 +693,7 @@
     <string name="domain_tls_off_title">Pareuman sertipikat otomatis?</string>
     <string name="domain_tls_off_message">Teu aya sertipikat anu dipasang pikeun \"%1$s\", jadi bakal eureun dilayanan ngaliwatan HTTPS dugi ka anjeun masang hiji.</string>
     <string name="domain_tls_off">Pareuman</string>
+    <string name="system_users_unlock">Buka konci asup</string>
+    <string name="system_users_toast_unlocked">Konci asup dibuka</string>
+    <string name="system_users_toast_unlock_failed">Gagal muka konci asup</string>
 </resources>

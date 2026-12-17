@@ -705,4 +705,7 @@
     <string name="domain_tls_off_title">I-off ang awtomatikong mga sertipiko?</string>
     <string name="domain_tls_off_message">Walang sertipikong na-install para sa \"%1$s\", kaya titigil itong maghatid sa HTTPS hanggang mag-install ka ng isa.</string>
     <string name="domain_tls_off">I-off</string>
+    <string name="system_users_unlock">I-unlock ang pag-sign in</string>
+    <string name="system_users_toast_unlocked">Na-unlock ang pag-sign in</string>
+    <string name="system_users_toast_unlock_failed">Hindi na-unlock ang pag-sign in</string>
 </resources>

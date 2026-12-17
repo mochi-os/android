@@ -723,4 +723,7 @@
     <string name="domain_tls_off_title">Išjungti automatinius sertifikatus?</string>
     <string name="domain_tls_off_message">Domenui \"%1$s\" neįdiegtas joks sertifikatas, todėl jis nustos būti teikiamas per HTTPS, kol jo neįdiegsite.</string>
     <string name="domain_tls_off">Išjungti</string>
+    <string name="system_users_unlock">Atrakinti prisijungimą</string>
+    <string name="system_users_toast_unlocked">Prisijungimas atrakintas</string>
+    <string name="system_users_toast_unlock_failed">Nepavyko atrakinti prisijungimo</string>
 </resources>

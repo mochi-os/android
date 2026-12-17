@@ -238,7 +238,7 @@
     <string name="settings_timestamp_absolute">აბსოლუტური</string>
     <string name="settings_units_usa">აშშ</string>
     <string name="game_chat_load_more">ძველი შეტყობინებების ჩატვირთვა</string>
-    <string name="stepup_title">დაადასტურეთ, რომ ეs თქვენ ხართ</string>
+    <string name="stepup_title">დაადასტურეთ, რომ ეს თქვენ ხართ</string>
     <string name="stepup_description">ეს არის თქვენი ანგარიშის უსაფრთხოების ცვლილება. გასაგრძელებლად დაადასტურეთ, რომ ეს თქვენ ხართ.</string>
     <string name="stepup_email_label">ელფოსტის კოდი</string>
     <string name="stepup_totp_label">ავთენტიფიკატორის კოდი</string>

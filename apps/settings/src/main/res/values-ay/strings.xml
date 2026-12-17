@@ -704,4 +704,7 @@
     <string name="domain_tls_off_title">¿Automático certificadonak desactivañati?</string>
     <string name="domain_tls_off_message">\"%1$s\" ukatakix janiw kuna certificados instalatäkiti, ukatwa mä instalañkamax HTTPS tuqi irnaqañ tukuyani.</string>
     <string name="domain_tls_off">Desactivaña</string>
+    <string name="system_users_unlock">Mantañ jist\'araña</string>
+    <string name="system_users_toast_unlocked">Mantañax jist\'aratawa</string>
+    <string name="system_users_toast_unlock_failed">Janiw mantañ jist\'arañjamäkiti</string>
 </resources>

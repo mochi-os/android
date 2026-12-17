@@ -1122,6 +1122,25 @@ class SessionCacheTest {
         assertNull("the session itself goes all the same", runBlocking { session.occupant().session })
     }
 
+    // A 401 to another request while the user's sign-out waited on the
+    // server clears the session as the server's ending, which keeps it: the
+    // sign-out the user asked for still forgets it when it finds no session.
+    @Test
+    fun `a sign-out the user makes after a 401 took its session still forgets the server or handle`() {
+        NetworkStore.set(context, origin(), "mastodon", "mastodon.example")
+        assertTrue(runBlocking { session.clearIfHeld("first") })
+        assertNull("nothing left to sign out", runBlocking { session.signOut("first") })
+        assertEquals("THE POINT", "", NetworkStore.get(context, origin(), "mastodon"))
+    }
+
+    @Test
+    fun `a sign-out whose session another has taken the place of keeps the server or handle`() {
+        runBlocking { session.saveSession("s2", "bob", origin()) }
+        NetworkStore.set(context, origin(), "mastodon", "mastodon.example")
+        assertNull(runBlocking { session.signOut("first") })
+        assertEquals("CONTROL: the next account's", "mastodon.example", NetworkStore.get(context, origin(), "mastodon"))
+    }
+
     @Test
     fun `an account taken off the phone forgets the server or handle a network sign-in began with`() {
         runBlocking {

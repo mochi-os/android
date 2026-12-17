@@ -705,4 +705,7 @@
     <string name="domain_tls_off_title">Automatische Zertifikate ausschalten?</string>
     <string name="domain_tls_off_message">Für \"%1$s\" wurde kein Zertifikat installiert, daher wird es nicht mehr über HTTPS ausgeliefert, bis Sie eines installieren.</string>
     <string name="domain_tls_off">Ausschalten</string>
+    <string name="system_users_unlock">Anmeldung entsperren</string>
+    <string name="system_users_toast_unlocked">Anmeldung entsperrt</string>
+    <string name="system_users_toast_unlock_failed">Anmeldung konnte nicht entsperrt werden</string>
 </resources>

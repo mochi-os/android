@@ -39,6 +39,9 @@ data class StepUpResponse(
     val token: String? = null,
     val remaining: List<String>? = null,
     val ok: Boolean? = null,
+    /** Recovery codes an authenticator enrolment made, where nothing else
+     *  would open the account once wrong codes lock it. Shown this once. */
+    val codes: List<String>? = null,
 )
 
 /** What the OAuth step-up begin action answers: the consent to open and, when

@@ -705,4 +705,7 @@
     <string name="domain_tls_off_title">Slå av automatiske sertifikater?</string>
     <string name="domain_tls_off_message">Det er ikke installert noe sertifikat for \"%1$s\", så det vil slutte å bli levert over HTTPS til du installerer ett.</string>
     <string name="domain_tls_off">Slå av</string>
+    <string name="system_users_unlock">Lås opp innlogging</string>
+    <string name="system_users_toast_unlocked">Innlogging låst opp</string>
+    <string name="system_users_toast_unlock_failed">Kunne ikke låse opp innlogging</string>
 </resources>

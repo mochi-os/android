@@ -704,4 +704,7 @@
     <string name="domain_tls_off_title">¿Emboty certificado automático?</string>
     <string name="domain_tls_off_message">Noñemohendái mba\'eveichagua certificado \"%1$s\" peg̃uarã, upévare ndoikovéima HTTPS rupive remohenda peve peteĩ.</string>
     <string name="domain_tls_off">Emboty</string>
+    <string name="system_users_unlock">Embojepe\'a jeike</string>
+    <string name="system_users_toast_unlocked">Jeike ojepe\'áma</string>
+    <string name="system_users_toast_unlock_failed">Ndaikatúi ojepe\'a jeike</string>
 </resources>

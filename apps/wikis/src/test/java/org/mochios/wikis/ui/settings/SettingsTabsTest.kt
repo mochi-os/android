@@ -72,7 +72,7 @@ class SettingsTabsTest {
 
     private val wiki = TestWiki { method, path ->
         when ("$method $path") {
-            "GET /wikis/w1/-/info" ->
+            "GET /wikis/w1/-/information" ->
                 ok("""{"wiki": {"id": "w1", "fingerprint": "wfp", "name": "Wiki", "home": "home", "source": "$source"}, "fingerprint": "wfp", "permissions": {"manage": true}}""")
             "GET /wikis/w1/-/redirects" -> if (readable) {
                 ok("""{"redirects": [{"source": "zeta", "target": "home"}, {"source": "Alpha", "target": "home"}, {"source": "beta", "target": "home"}]}""")

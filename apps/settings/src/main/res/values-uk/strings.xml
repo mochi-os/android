@@ -731,4 +731,7 @@
     <string name="domain_tls_off_title">Вимкнути автоматичні сертифікати?</string>
     <string name="domain_tls_off_message">Для \"%1$s\" не встановлено сертифіката, тому обслуговування через HTTPS припиниться, доки ви його не встановите.</string>
     <string name="domain_tls_off">Вимкнути</string>
+    <string name="system_users_unlock">Розблокувати вхід</string>
+    <string name="system_users_toast_unlocked">Вхід розблоковано</string>
+    <string name="system_users_toast_unlock_failed">Не вдалося розблокувати вхід</string>
 </resources>

@@ -718,4 +718,7 @@
     <string name="domain_tls_off_title">Искључити аутоматске сертификате?</string>
     <string name="domain_tls_off_message">За \"%1$s\" није инсталиран сертификат, па ће престати да се услужује преко HTTPS-а док га не инсталирате.</string>
     <string name="domain_tls_off">Искључи</string>
+    <string name="system_users_unlock">Откључај пријаву</string>
+    <string name="system_users_toast_unlocked">Пријава је откључана</string>
+    <string name="system_users_toast_unlock_failed">Откључавање пријаве није успело</string>
 </resources>

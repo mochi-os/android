@@ -705,4 +705,7 @@
     <string name="domain_tls_off_title">स्वचालित प्रमाणपत्र बंद करीं?</string>
     <string name="domain_tls_off_message">\"%1$s\" खातिर कवनो प्रमाणपत्र इंस्टॉल नइखे भइल, एह से जब ले रउआ एगो इंस्टॉल ना करीं तब ले ई HTTPS पर काम करल बंद कर दी।</string>
     <string name="domain_tls_off">बंद करीं</string>
+    <string name="system_users_unlock">साइन-इन अनलॉक करीं</string>
+    <string name="system_users_toast_unlocked">साइन-इन अनलॉक हो गइल</string>
+    <string name="system_users_toast_unlock_failed">साइन-इन अनलॉक ना हो पाइल</string>
 </resources>

@@ -246,4 +246,28 @@ class LoginTurnedOffTest {
         model.cancelTotpSetup()
         assertEquals(TotpCheck(), model.totpCheck.value)
     }
+
+    /**
+     * Where the authenticator would be the account's only way in, the server
+     * makes recovery codes with the enrolment and answers them this once:
+     * they are shown as freshly generated codes are.
+     */
+    @Test
+    fun `recovery codes an enrolment made are shown once`() {
+        val model = model()
+        totp = json("""{"ok": true, "codes": ["aaaa-bbbb", "cccc-dddd"]}""")
+        model.verifyTotp("123456")
+        until { model.uiState.value.totpEnabled }
+        assertEquals(listOf("aaaa-bbbb", "cccc-dddd"), model.newRecoveryCodes.value)
+        assertEquals(2, model.uiState.value.recoveryCount)
+    }
+
+    @Test
+    fun `an enrolment that made no codes shows none`() {
+        val model = model()
+        totp = json("""{"ok": true}""")
+        model.verifyTotp("123456")
+        until { model.uiState.value.totpEnabled }
+        assertEquals(null, model.newRecoveryCodes.value)
+    }
 }

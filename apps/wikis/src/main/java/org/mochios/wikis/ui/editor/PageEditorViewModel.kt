@@ -62,7 +62,7 @@ data class PageEditorUiState(
     val saved: Boolean = false,
     val showPreview: Boolean = false,
     val attachments: List<Attachment> = emptyList(),
-    /** The wiki the page belongs to, once `/-/info` has answered. */
+    /** The wiki the page belongs to, once `/-/information` has answered. */
     val wiki: WikiInfo? = null,
     val permissions: WikiPermissions = WikiPermissions(),
     val error: MochiError? = null,

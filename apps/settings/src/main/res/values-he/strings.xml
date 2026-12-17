@@ -723,4 +723,7 @@
     <string name="domain_tls_off_title">לכבות אישורים אוטומטיים?</string>
     <string name="domain_tls_off_message">לא הותקן אישור עבור \"%1$s\", ולכן הוא יפסיק להיות מוגש ב-HTTPS עד שתתקין אחד.</string>
     <string name="domain_tls_off">כבה</string>
+    <string name="system_users_unlock">ביטול נעילת התחברות</string>
+    <string name="system_users_toast_unlocked">נעילת ההתחברות בוטלה</string>
+    <string name="system_users_toast_unlock_failed">ביטול נעילת ההתחברות נכשל</string>
 </resources>

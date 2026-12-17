@@ -744,4 +744,7 @@
     <string name="domain_tls_off_title">Múch teastais uathoibríocha?</string>
     <string name="domain_tls_off_message">Níor suiteáladh teastas ar bith le haghaidh \"%1$s\", mar sin stopfaidh sé de bheith á sheirbheáil thar HTTPS go dtí go suiteálfaidh tú ceann.</string>
     <string name="domain_tls_off">Múch</string>
+    <string name="system_users_unlock">Díghlasáil síniú isteach</string>
+    <string name="system_users_toast_unlocked">Síniú isteach díghlasáilte</string>
+    <string name="system_users_toast_unlock_failed">Theip ar dhíghlasáil an tsínithe isteach</string>
 </resources>

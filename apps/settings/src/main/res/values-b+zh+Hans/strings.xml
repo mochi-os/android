@@ -693,4 +693,7 @@
     <string name="domain_tls_off_title">要关闭自动获取证书吗？</string>
     <string name="domain_tls_off_message">\"%1$s\" 尚未安装证书，因此在您安装证书之前将停止通过 HTTPS 提供服务。</string>
     <string name="domain_tls_off">关闭</string>
+    <string name="system_users_unlock">解除登录锁定</string>
+    <string name="system_users_toast_unlocked">已解除登录锁定</string>
+    <string name="system_users_toast_unlock_failed">解除登录锁定失败</string>
 </resources>

@@ -708,4 +708,7 @@
     <string name="domain_tls_off_title">Désactiver les certificats automatiques ?</string>
     <string name="domain_tls_off_message">Aucun certificat n\'a été installé pour \"%1$s\", il cessera donc d\'être servi en HTTPS jusqu\'à ce que vous en installiez un.</string>
     <string name="domain_tls_off">Désactiver</string>
+    <string name="system_users_unlock">Déverrouiller la connexion</string>
+    <string name="system_users_toast_unlocked">Connexion déverrouillée</string>
+    <string name="system_users_toast_unlock_failed">Échec du déverrouillage de la connexion</string>
 </resources>

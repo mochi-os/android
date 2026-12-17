@@ -280,9 +280,10 @@ class AuthRepository @Inject constructor(
     fun assetBlocking(app: String): String? = runBlocking { asset(app) }
 
     /**
-     * Drops [app]'s held asset token [token], which the server refused: a
-     * token it no longer honours would otherwise go with every image until
-     * the phone counted it out. Another token held since is kept.
+     * Drops [app]'s held asset token [token], which the server said it no
+     * longer honours (its `invalid_token` mark, which AssetHttp reads): it would otherwise go
+     * with every image until the phone counted it out. Another token held since
+     * is kept.
      */
     fun refused(app: String, token: String) {
         assets.computeIfPresent(app) { _, held -> held.takeUnless { it.token == token } }

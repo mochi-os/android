@@ -705,4 +705,7 @@
     <string name="domain_tls_off_title">خودکار سرٹیفکیٹ بند کریں؟</string>
     <string name="domain_tls_off_message">\"%1$s\" کے لیے کوئی سرٹیفکیٹ نصب نہیں کیا گیا، اس لیے جب تک آپ ایک نصب نہیں کرتے یہ HTTPS پر خدمت دینا بند کر دے گا۔</string>
     <string name="domain_tls_off">بند کریں</string>
+    <string name="system_users_unlock">سائن ان ان لاک کریں</string>
+    <string name="system_users_toast_unlocked">سائن ان ان لاک ہو گیا</string>
+    <string name="system_users_toast_unlock_failed">سائن ان ان لاک نہیں ہو سکا</string>
 </resources>

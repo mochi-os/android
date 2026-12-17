@@ -731,4 +731,7 @@
     <string name="domain_tls_off_title">A bheil thu airson teisteanasan fèin-obrachail a chur dheth?</string>
     <string name="domain_tls_off_message">Cha deach teisteanas a stàladh airson \"%1$s\", mar sin sguiridh e de bhith ga fhrithealadh thar HTTPS gus an stàlaich thu fear.</string>
     <string name="domain_tls_off">Cuir dheth</string>
+    <string name="system_users_unlock">Thoir a\' ghlas far a\' chlàraidh a-steach</string>
+    <string name="system_users_toast_unlocked">Chaidh an glas a thoirt far a\' chlàraidh a-steach</string>
+    <string name="system_users_toast_unlock_failed">Cha b\' urrainn dhuinn an glas a thoirt far a\' chlàraidh a-steach</string>
 </resources>

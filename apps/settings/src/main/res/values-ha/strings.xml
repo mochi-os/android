@@ -705,4 +705,7 @@
     <string name="domain_tls_off_title">A kashe takardun shaida ta atomatik?</string>
     <string name="domain_tls_off_message">Ba a shigar da takardar shaida ba don \"%1$s\", saboda haka zai daina hidima ta HTTPS har sai ka shigar da ɗaya.</string>
     <string name="domain_tls_off">Kashe</string>
+    <string name="system_users_unlock">Buɗe shiga</string>
+    <string name="system_users_toast_unlocked">An buɗe shiga</string>
+    <string name="system_users_toast_unlock_failed">An kasa buɗe shiga</string>
 </resources>

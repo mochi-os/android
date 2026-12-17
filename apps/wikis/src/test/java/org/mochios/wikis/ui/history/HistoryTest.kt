@@ -115,7 +115,7 @@ class HistoryTest {
             override fun dispatch(request: RecordedRequest): MockResponse {
                 val url = request.requestUrl!!
                 return when (val path = url.encodedPath) {
-                    "/wikis/w1/-/info" -> ok("""{"wiki": {"id": "w1", "fingerprint": "wfp", "name": "Wiki"}, "permissions": {"view": true, "edit": $edit}}""")
+                    "/wikis/w1/-/information" -> ok("""{"wiki": {"id": "w1", "fingerprint": "wfp", "name": "Wiki"}, "permissions": {"view": true, "edit": $edit}}""")
                     "/wikis/w1/-/pages/home/history" -> page(url.queryParameter("cursor")) { index ->
                         """{"id": "r$index", "version": ${versionOf(index)}, "title": "Home", "author": "a", "name": "Ann"}"""
                     }?.let { (rows, next) ->

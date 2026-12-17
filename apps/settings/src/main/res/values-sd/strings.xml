@@ -705,4 +705,7 @@
     <string name="domain_tls_off_title">خودڪار سرٽيفڪيٽ بند ڪجن؟</string>
     <string name="domain_tls_off_message">\"%1$s\" لاءِ ڪوبه سرٽيفڪيٽ نصب ٿيل ناهي، تنهنڪري جيستائين توهان هڪ نصب نه ڪريو HTTPS ذريعي خدمت بند ٿي ويندي.</string>
     <string name="domain_tls_off">بند ڪريو</string>
+    <string name="system_users_unlock">سائن ان کوليو</string>
+    <string name="system_users_toast_unlocked">سائن ان کلي ويو</string>
+    <string name="system_users_toast_unlock_failed">سائن ان کولي نه سگهيو</string>
 </resources>

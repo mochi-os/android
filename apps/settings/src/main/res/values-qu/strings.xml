@@ -704,4 +704,7 @@
     <string name="domain_tls_off_title">¿Kikinmanta certificadokunata desactivankichu?</string>
     <string name="domain_tls_off_message">\"%1$s\"-paq mana ima certificadopas instalasqachu, chayrayku HTTPS-wan servichiyta sayachinqa huk certificadota instalanaykikama.</string>
     <string name="domain_tls_off">Desactivay</string>
+    <string name="system_users_unlock">Yaykuyta kichay</string>
+    <string name="system_users_toast_unlocked">Yaykuyqa kichasqañam</string>
+    <string name="system_users_toast_unlock_failed">Manam yaykuyta kichayta atikurqanchu</string>
 </resources>

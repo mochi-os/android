@@ -692,4 +692,7 @@
     <string name="domain_tls_off_title">Mateni sertifikat otomatis?</string>
     <string name="domain_tls_off_message">Ora ana sertifikat sing dipasang kanggo \"%1$s\", mula bakal mandheg dilayani liwat HTTPS nganti sampeyan masang siji.</string>
     <string name="domain_tls_off">Pateni</string>
+    <string name="system_users_unlock">Bukak kunci mlebu</string>
+    <string name="system_users_toast_unlocked">Kunci mlebu wis dibukak</string>
+    <string name="system_users_toast_unlock_failed">Gagal mbukak kunci mlebu</string>
 </resources>

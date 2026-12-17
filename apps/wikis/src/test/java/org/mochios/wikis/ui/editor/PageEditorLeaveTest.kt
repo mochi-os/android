@@ -53,7 +53,7 @@ class PageEditorLeaveTest {
 
     private val wiki = TestWiki { method, path ->
         when ("$method $path") {
-            "GET /wikis/w1/-/info" -> ok("""{"wiki": {"id": "w1", "fingerprint": "wfp", "name": "Wiki", "home": "home"}, "permissions": {"view": true, "edit": true}}""")
+            "GET /wikis/w1/-/information" -> ok("""{"wiki": {"id": "w1", "fingerprint": "wfp", "name": "Wiki", "home": "home"}, "permissions": {"view": true, "edit": true}}""")
             "GET /wikis/w1/-/pages/home" -> ok("""{"page": {"id": "p1", "slug": "home", "title": "Home", "content": "Text"}}""")
             else -> null
         }

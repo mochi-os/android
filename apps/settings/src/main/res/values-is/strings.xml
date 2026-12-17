@@ -705,4 +705,7 @@
     <string name="domain_tls_off_title">Slökkva á sjálfvirkum vottorðum?</string>
     <string name="domain_tls_off_message">Ekkert vottorð hefur verið sett upp fyrir \"%1$s\", svo það hættir að vera afgreitt yfir HTTPS þar til þú setur upp eitt.</string>
     <string name="domain_tls_off">Slökkva</string>
+    <string name="system_users_unlock">Aflæsa innskráningu</string>
+    <string name="system_users_toast_unlocked">Innskráning aflæst</string>
+    <string name="system_users_toast_unlock_failed">Ekki tókst að aflæsa innskráningu</string>
 </resources>

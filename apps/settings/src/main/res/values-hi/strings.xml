@@ -705,4 +705,7 @@
     <string name="domain_tls_off_title">स्वचालित प्रमाणपत्र बंद करें?</string>
     <string name="domain_tls_off_message">\"%1$s\" के लिए कोई प्रमाणपत्र स्थापित नहीं किया गया है, इसलिए जब तक आप एक स्थापित नहीं करते, यह HTTPS पर सेवा देना बंद कर देगा।</string>
     <string name="domain_tls_off">बंद करें</string>
+    <string name="system_users_unlock">साइन-इन अनलॉक करें</string>
+    <string name="system_users_toast_unlocked">साइन-इन अनलॉक हो गया</string>
+    <string name="system_users_toast_unlock_failed">साइन-इन अनलॉक नहीं हो सका</string>
 </resources>

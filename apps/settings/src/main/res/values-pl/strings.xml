@@ -731,4 +731,7 @@
     <string name="domain_tls_off_title">Wyłączyć certyfikaty automatyczne?</string>
     <string name="domain_tls_off_message">Dla \"%1$s\" nie zainstalowano żadnego certyfikatu, więc przestanie być obsługiwana przez HTTPS, dopóki go nie zainstalujesz.</string>
     <string name="domain_tls_off">Wyłącz</string>
+    <string name="system_users_unlock">Odblokuj logowanie</string>
+    <string name="system_users_toast_unlocked">Logowanie odblokowane</string>
+    <string name="system_users_toast_unlock_failed">Nie udało się odblokować logowania</string>
 </resources>

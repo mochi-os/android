@@ -108,7 +108,7 @@ class CommentDraftTest {
         server.dispatcher = object : Dispatcher() {
             override fun dispatch(request: RecordedRequest): MockResponse =
                 when (request.path.orEmpty().substringBefore("?")) {
-                    "/wikis/w1/-/info" -> ok("""{"wiki": {"id": "w1", "fingerprint": "wfp", "name": "Wiki"}, "permissions": {"edit": true}}""")
+                    "/wikis/w1/-/information" -> ok("""{"wiki": {"id": "w1", "fingerprint": "wfp", "name": "Wiki"}, "permissions": {"edit": true}}""")
                     "/wikis/w1/-/pages/home" -> ok("""{"page": {"id": "p1", "page": "home", "title": "Home", "content": "Text"}}""")
                     "/wikis/w1/-/pages/home/comments" -> ok(thread)
                     "/wikis/w1/-/pages/home/comment/create", "/wikis/w1/-/pages/home/comment/edit" -> {

@@ -705,4 +705,7 @@
     <string name="domain_tls_off_title">Uzime vyeti otomatiki?</string>
     <string name="domain_tls_off_message">Hakuna cheti kilichosakinishwa kwa \"%1$s\", kwa hivyo kitaacha kuhudumiwa kupitia HTTPS hadi usakinishe kimoja.</string>
     <string name="domain_tls_off">Zima</string>
+    <string name="system_users_unlock">Fungua kuingia</string>
+    <string name="system_users_toast_unlocked">Kuingia kumefunguliwa</string>
+    <string name="system_users_toast_unlock_failed">Imeshindwa kufungua kuingia</string>
 </resources>

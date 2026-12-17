@@ -298,4 +298,7 @@
     <string name="system_settings_file_large">Arquivo muito grande</string>
     <string name="sessions_revoke_token_message">Nada que o use poderá agir em seu nome novamente.</string>
     <string name="domain_tls_off_message">Nenhum certificado foi instalado para \"%1$s\", portanto ele deixará de ser servido por HTTPS até que você instale um.</string>
+    <string name="system_users_unlock">Desbloquear login</string>
+    <string name="system_users_toast_unlocked">Login desbloqueado</string>
+    <string name="system_users_toast_unlock_failed">Falha ao desbloquear o login</string>
 </resources>

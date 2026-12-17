@@ -47,7 +47,7 @@ class WikiShortcutsTest {
         shadowOf(manager).setIsRequestPinShortcutSupported(true)
         server.dispatcher = object : Dispatcher() {
             override fun dispatch(request: RecordedRequest): MockResponse =
-                if (request.path.orEmpty().substringBefore("?") == "/wikis/-/info") {
+                if (request.path.orEmpty().substringBefore("?") == "/wikis/-/information") {
                     MockResponse().setBody("""{"data": {"wikis": [{"id": "w1", "fingerprint": "fp1", "name": "Notes"}, {"id": "w2", "fingerprint": "fp2", "name": "Other"}]}}""")
                 } else {
                     MockResponse().setResponseCode(404)

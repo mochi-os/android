@@ -744,4 +744,7 @@
     <string name="domain_tls_off_title">Titfi ċ-ċertifikati awtomatiċi?</string>
     <string name="domain_tls_off_message">Ma ġie installat l-ebda ċertifikat għal \"%1$s\", għalhekk se jieqaf jiġi servut fuq HTTPS sakemm tinstalla wieħed.</string>
     <string name="domain_tls_off">Itfi</string>
+    <string name="system_users_unlock">Iftaħ l-aċċess</string>
+    <string name="system_users_toast_unlocked">L-aċċess infetaħ</string>
+    <string name="system_users_toast_unlock_failed">Ma rnexxiex jinfetaħ l-aċċess</string>
 </resources>

@@ -705,4 +705,7 @@
     <string name="domain_tls_off_title">Ucima iisatifikethi ezizenzekelayo?</string>
     <string name="domain_tls_off_message">Akukho satifikethi sifakelweyo se-\"%1$s\", ngoko iza kuyeka ukunikezelwa nge-HTTPS de ufakele esinye.</string>
     <string name="domain_tls_off">Cima</string>
+    <string name="system_users_unlock">Vula ukungena</string>
+    <string name="system_users_toast_unlocked">Ukungena kuvuliwe</string>
+    <string name="system_users_toast_unlock_failed">Akukwazanga ukuvula ukungena</string>
 </resources>

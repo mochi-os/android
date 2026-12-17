@@ -705,4 +705,7 @@
     <string name="domain_tls_off_title">Kas lülitada automaatsed sertifikaadid välja?</string>
     <string name="domain_tls_off_message">\"%1$s\" jaoks ei ole sertifikaati paigaldatud, seega lõpetab see HTTPS-i kaudu teenindamise, kuni te selle paigaldate.</string>
     <string name="domain_tls_off">Lülita välja</string>
+    <string name="system_users_unlock">Ava sisselogimine</string>
+    <string name="system_users_toast_unlocked">Sisselogimine avatud</string>
+    <string name="system_users_toast_unlock_failed">Sisselogimise avamine ebaõnnestus</string>
 </resources>

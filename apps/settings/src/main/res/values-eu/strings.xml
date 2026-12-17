@@ -705,4 +705,7 @@
     <string name="domain_tls_off_title">Ziurtagiri automatikoak desaktibatu?</string>
     <string name="domain_tls_off_message">Ez da ziurtagiririk instalatu \"%1$s\" domeinurako, beraz, HTTPS bidez zerbitzatzeari utziko dio bat instalatu arte.</string>
     <string name="domain_tls_off">Desaktibatu</string>
+    <string name="system_users_unlock">Desblokeatu saio-hasiera</string>
+    <string name="system_users_toast_unlocked">Saio-hasiera desblokeatu da</string>
+    <string name="system_users_toast_unlock_failed">Ezin izan da saio-hasiera desblokeatu</string>
 </resources>

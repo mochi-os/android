@@ -75,12 +75,12 @@ interface WikisApi {
 
     /** Top-level wiki list (no wiki context). */
     
-    @GET("-/info")
+    @GET("-/information")
     suspend fun getClassInfo(): Response<ApiResponse<WikiInfoResponse>>
 
     /** Per-wiki info, including permissions and sidebar list. */
     
-    @GET("{wiki}/-/info")
+    @GET("{wiki}/-/information")
     suspend fun getInfo(
         @Path(value = "wiki", encoded = true) wiki: String,
     ): Response<ApiResponse<WikiInfoResponse>>

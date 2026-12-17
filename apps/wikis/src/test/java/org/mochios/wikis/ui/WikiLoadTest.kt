@@ -91,7 +91,7 @@ class WikiLoadTest {
                 val path = request.path.orEmpty().substringBefore("?")
                 counts.getOrPut(path) { AtomicInteger() }.incrementAndGet()
                 return when (path) {
-                    "/wikis/w1/-/info" ->
+                    "/wikis/w1/-/information" ->
                         if (failing.getAndUpdate { left -> if (left > 0) left - 1 else 0 } > 0) {
                             MockResponse().setResponseCode(503).setBody("""{"error": "Try again later"}""")
                         } else {
@@ -165,11 +165,11 @@ class WikiLoadTest {
      */
     private fun retried(screen: @Composable () -> Unit, shown: String) {
         rule.setContent { screen() }
-        until { count("/wikis/w1/-/info") == 1 && runCatching { rule.onNodeWithText("Retry").assertExists() }.isSuccess }
+        until { count("/wikis/w1/-/information") == 1 && runCatching { rule.onNodeWithText("Retry").assertExists() }.isSuccess }
         rule.onNodeWithText("Try again later").assertExists()
         rule.onNodeWithText("Retry").performClick()
         until { runCatching { rule.onNodeWithText(shown).assertExists() }.isSuccess }
-        assertEquals("THE POINT: Retry asked for the information again", 2, count("/wikis/w1/-/info"))
+        assertEquals("THE POINT: Retry asked for the information again", 2, count("/wikis/w1/-/information"))
     }
 
     @Test

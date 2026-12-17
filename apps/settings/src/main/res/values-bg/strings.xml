@@ -705,4 +705,7 @@
     <string name="domain_tls_off_title">Изключване на автоматичните сертификати?</string>
     <string name="domain_tls_off_message">За \"%1$s\" не е инсталиран сертификат, затова той ще спре да се обслужва през HTTPS, докато не инсталирате такъв.</string>
     <string name="domain_tls_off">Изключване</string>
+    <string name="system_users_unlock">Отключване на влизането</string>
+    <string name="system_users_toast_unlocked">Влизането е отключено</string>
+    <string name="system_users_toast_unlock_failed">Неуспешно отключване на влизането</string>
 </resources>

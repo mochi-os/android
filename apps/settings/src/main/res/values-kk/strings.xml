@@ -705,4 +705,7 @@
     <string name="domain_tls_off_title">Автоматты сертификаттар өшірілсін бе?</string>
     <string name="domain_tls_off_message">\"%1$s\" үшін сертификат орнатылмаған, сондықтан сіз оны орнатқанша HTTPS арқылы қызмет көрсету тоқтайды.</string>
     <string name="domain_tls_off">Өшіру</string>
+    <string name="system_users_unlock">Кіруді бұғаттан шығару</string>
+    <string name="system_users_toast_unlocked">Кіру бұғаттан шығарылды</string>
+    <string name="system_users_toast_unlock_failed">Кіруді бұғаттан шығару сәтсіз аяқталды</string>
 </resources>

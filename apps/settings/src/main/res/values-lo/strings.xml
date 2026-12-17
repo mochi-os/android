@@ -692,4 +692,7 @@
     <string name="domain_tls_off_title">ປິດໃບຮັບຮອງອັດຕະໂນມັດບໍ?</string>
     <string name="domain_tls_off_message">ບໍ່ມີໃບຮັບຮອງຕິດຕັ້ງສຳລັບ \"%1$s\" ດັ່ງນັ້ນມັນຈະຢຸດໃຫ້ບໍລິການຜ່ານ HTTPS ຈົນກວ່າທ່ານຈະຕິດຕັ້ງໜຶ່ງອັນ.</string>
     <string name="domain_tls_off">ປິດ</string>
+    <string name="system_users_unlock">ປົດລັອກການເຂົ້າສູ່ລະບົບ</string>
+    <string name="system_users_toast_unlocked">ປົດລັອກການເຂົ້າສູ່ລະບົບແລ້ວ</string>
+    <string name="system_users_toast_unlock_failed">ປົດລັອກການເຂົ້າສູ່ລະບົບບໍ່ສຳເລັດ</string>
 </resources>

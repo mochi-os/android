@@ -705,4 +705,7 @@
     <string name="domain_tls_off_title">گواهی‌های خودکار خاموش شود؟</string>
     <string name="domain_tls_off_message">هیچ گواهی‌ای برای \"%1$s\" نصب نشده است، بنابراین تا زمانی که یکی نصب کنید، ارائه از طریق HTTPS متوقف می‌شود.</string>
     <string name="domain_tls_off">خاموش کردن</string>
+    <string name="system_users_unlock">باز کردن قفل ورود</string>
+    <string name="system_users_toast_unlocked">قفل ورود باز شد</string>
+    <string name="system_users_toast_unlock_failed">باز کردن قفل ورود ناموفق بود</string>
 </resources>

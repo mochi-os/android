@@ -705,4 +705,7 @@
     <string name="domain_tls_off_title">ಸ್ವಯಂಚಾಲಿತ ಪ್ರಮಾಣಪತ್ರಗಳನ್ನು ಆಫ್ ಮಾಡುವುದೇ?</string>
     <string name="domain_tls_off_message">\"%1$s\" ಗಾಗಿ ಯಾವುದೇ ಪ್ರಮಾಣಪತ್ರವನ್ನು ಸ್ಥಾಪಿಸಲಾಗಿಲ್ಲ, ಆದ್ದರಿಂದ ನೀವು ಒಂದನ್ನು ಸ್ಥಾಪಿಸುವವರೆಗೆ ಅದು HTTPS ಮೂಲಕ ಸೇವೆ ನೀಡುವುದನ್ನು ನಿಲ್ಲಿಸುತ್ತದೆ.</string>
     <string name="domain_tls_off">ಆಫ್ ಮಾಡಿ</string>
+    <string name="system_users_unlock">ಸೈನ್-ಇನ್ ಅನ್‌ಲಾಕ್ ಮಾಡಿ</string>
+    <string name="system_users_toast_unlocked">ಸೈನ್-ಇನ್ ಅನ್‌ಲಾಕ್ ಆಗಿದೆ</string>
+    <string name="system_users_toast_unlock_failed">ಸೈನ್-ಇನ್ ಅನ್‌ಲಾಕ್ ಮಾಡಲು ವಿಫಲವಾಗಿದೆ</string>
 </resources>

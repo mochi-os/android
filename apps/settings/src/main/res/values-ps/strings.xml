@@ -705,4 +705,7 @@
     <string name="domain_tls_off_title">خودکاره سندونه بند شي؟</string>
     <string name="domain_tls_off_message">د \"%1$s\" لپاره هیڅ سند نه دی نصب شوی، نو تر هغه چې تاسو یو نصب نه کړئ د HTTPS له لارې خدمت به ودریږي.</string>
     <string name="domain_tls_off">بندول</string>
+    <string name="system_users_unlock">ننوتل خلاص کړئ</string>
+    <string name="system_users_toast_unlocked">ننوتل خلاص شو</string>
+    <string name="system_users_toast_unlock_failed">د ننوتلو خلاصول ناکام شول</string>
 </resources>

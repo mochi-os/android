@@ -693,4 +693,7 @@
     <string name="domain_tls_off_title">Matikan sertifikat otomatis?</string>
     <string name="domain_tls_off_message">Tidak ada sertifikat yang dipasang untuk \"%1$s\", sehingga tidak akan dilayani melalui HTTPS sampai Anda memasang satu.</string>
     <string name="domain_tls_off">Matikan</string>
+    <string name="system_users_unlock">Buka kunci masuk</string>
+    <string name="system_users_toast_unlocked">Kunci masuk dibuka</string>
+    <string name="system_users_toast_unlock_failed">Gagal membuka kunci masuk</string>
 </resources>

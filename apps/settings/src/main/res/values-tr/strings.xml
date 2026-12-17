@@ -705,4 +705,7 @@
     <string name="domain_tls_off_title">Otomatik sertifikalar kapatılsın mı?</string>
     <string name="domain_tls_off_message">\"%1$s\" için sertifika yüklenmedi, bu nedenle siz bir tane yükleyene kadar HTTPS üzerinden hizmet vermeyi durduracak.</string>
     <string name="domain_tls_off">Kapat</string>
+    <string name="system_users_unlock">Oturum açma kilidini kaldır</string>
+    <string name="system_users_toast_unlocked">Oturum açma kilidi kaldırıldı</string>
+    <string name="system_users_toast_unlock_failed">Oturum açma kilidi kaldırılamadı</string>
 </resources>

@@ -718,4 +718,7 @@
     <string name="domain_tls_off_title">Vai izslēgt automātiskos sertifikātus?</string>
     <string name="domain_tls_off_message">Domēnam \"%1$s\" nav instalēts sertifikāts, tāpēc tas vairs netiks apkalpots caur HTTPS, līdz jūs to instalēsiet.</string>
     <string name="domain_tls_off">Izslēgt</string>
+    <string name="system_users_unlock">Atbloķēt pierakstīšanos</string>
+    <string name="system_users_toast_unlocked">Pierakstīšanās atbloķēta</string>
+    <string name="system_users_toast_unlock_failed">Neizdevās atbloķēt pierakstīšanos</string>
 </resources>

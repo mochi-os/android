@@ -361,6 +361,7 @@
     <string name="system_users_delete_title">Delete user?</string>
     <string name="system_users_delete_message">This will permanently delete the user \"%1$s\". This action cannot be undone.</string>
     <string name="system_users_manage_sessions">Manage sessions</string>
+    <string name="system_users_unlock">Unlock sign-in</string>
     <string name="system_users_sessions_title">Sessions for %1$s</string>
     <string name="system_users_sessions_empty">This user has no active sessions.</string>
     <string name="system_users_session_last_accessed">Last accessed: %1$s</string>
@@ -383,11 +384,13 @@
     <string name="system_users_toast_deleted">User deleted</string>
     <string name="system_users_toast_suspended">User suspended</string>
     <string name="system_users_toast_suspension_removed">Suspension removed</string>
+    <string name="system_users_toast_unlocked">Sign-in unlocked</string>
     <string name="system_users_toast_session_revoked">Session revoked</string>
     <string name="system_users_toast_create_failed">Failed to create user</string>
     <string name="system_users_toast_update_failed">Failed to update user</string>
     <string name="system_users_toast_delete_failed">Failed to delete user</string>
     <string name="system_users_toast_status_failed">Failed to update user status</string>
+    <string name="system_users_toast_unlock_failed">Failed to unlock sign-in</string>
     <string name="system_users_toast_revoke_failed">Failed to revoke session</string>
 
     <plurals name="notifprefs_test_sent">

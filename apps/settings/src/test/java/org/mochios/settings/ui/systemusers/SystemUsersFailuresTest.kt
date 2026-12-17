@@ -36,6 +36,8 @@ import org.mochios.settings.R
 import org.mochios.settings.api.AccountApi
 import org.mochios.settings.api.SystemUsersApi
 import org.mochios.settings.ui.login.SettingsStepUpClient
+import org.mochios.settings.ui.login.prove
+import org.mochios.settings.ui.login.proving
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
@@ -63,6 +65,12 @@ class SystemUsersFailuresTest {
     /** The create's answer. */
     @Volatile private var created: MockResponse = json("{}")
 
+    /** Whether the list says the server's core can lift a sign-in lock. */
+    @Volatile private var unlockable = true
+
+    /** The forms the unlock action was sent. */
+    private val unlocks = CopyOnWriteArrayList<Map<String, String>>()
+
     /** Holds each read of the list after the first back until released, when set. */
     @Volatile private var gate: CountDownLatch? = null
 
@@ -87,7 +95,7 @@ class SystemUsersFailuresTest {
         val offset = form["offset"]!!.toInt()
         val users = (offset until minOf(offset + form["limit"]!!.toInt(), count))
             .joinToString(",") { """{"uid": "u$it", "username": "user$it@a.example"}""" }
-        return json("""{"users": [$users], "count": $count}""")
+        return json("""{"users": [$users], "count": $count, "unlock": $unlockable}""")
     }
 
     private fun form(raw: String): Map<String, String> = raw.split("&").filter { it.contains("=") }
@@ -97,7 +105,7 @@ class SystemUsersFailuresTest {
     fun begin() {
         AppContext.set(context)
         server = MockWebServer()
-        server.dispatcher = object : Dispatcher() {
+        server.dispatcher = proving(object : Dispatcher() {
             override fun dispatch(request: RecordedRequest): MockResponse =
                 when (request.path.orEmpty().substringBefore("?").removePrefix("/")) {
                     "settings/-/system/users/list" -> {
@@ -106,9 +114,13 @@ class SystemUsersFailuresTest {
                         page(body)
                     }
                     "settings/-/system/users/create" -> created
+                    "settings/-/system/users/unlock" -> {
+                        unlocks += form(request.body.readUtf8())
+                        json("""{"data": {"ok": true}}""")
+                    }
                     else -> MockResponse().setResponseCode(404)
                 }
-        }
+        })
         server.start()
     }
 
@@ -164,6 +176,28 @@ class SystemUsersFailuresTest {
         model.create("user0@a.example", "user") { answers += it }
         until { answers.isNotEmpty() }
         assertEquals(listOf<String?>(context.getString(R.string.system_users_toast_create_failed)), answers)
+    }
+
+    /**
+     * An administrator lifts a user's sign-in lock behind a step-up, so
+     * someone others' wrong codes locked out of their only factor can sign in.
+     */
+    @Test
+    fun `unlocking a user's sign-in is sent with its proof and said done`() {
+        val model = model()
+        assertEquals(true, model.uiState.value.unlockable)
+        model.unlock(model.uiState.value.users.first())
+        assertEquals(emptyList<Map<String, String>>(), unlocks)
+        model.stepUp.prove("proof")
+        until { model.uiState.value.toast == SystemUsersToast.UNLOCKED }
+        assertEquals(listOf(mapOf("uid" to "u0", "token" to "proof")), unlocks)
+    }
+
+    @Test
+    fun `no unlock is offered where the server's core cannot lift a lock`() {
+        unlockable = false
+        val model = model()
+        assertEquals(false, model.uiState.value.unlockable)
     }
 
     private fun shown(text: String) = rule.onAllNodes(hasText(text)).fetchSemanticsNodes().isNotEmpty()

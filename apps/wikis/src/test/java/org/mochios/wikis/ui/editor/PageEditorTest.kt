@@ -37,7 +37,7 @@ class PageEditorTest {
 
     private val wiki = TestWiki { method, path ->
         when ("$method $path") {
-            "GET /wikis/w1/-/info" -> if (available) {
+            "GET /wikis/w1/-/information" -> if (available) {
                 ok("""{"wiki": {"id": "w1", "fingerprint": "wfp", "name": "Wiki", "home": "home"}, "permissions": {"view": true, "edit": true, "delete": true}}""")
             } else {
                 refused(503, "Wiki unavailable")
@@ -122,7 +122,7 @@ class PageEditorTest {
     fun `a save goes to the page the server says it saved`() {
         val answered = TestWiki { method, path ->
             when ("$method $path") {
-                "GET /wikis/w1/-/info" -> ok("""{"wiki": {"id": "w1", "name": "Wiki"}, "permissions": {"edit": true}}""")
+                "GET /wikis/w1/-/information" -> ok("""{"wiki": {"id": "w1", "name": "Wiki"}, "permissions": {"edit": true}}""")
                 "GET /wikis/w1/-/pages/home" -> ok("""{"page": {"id": "p1", "slug": "home", "title": "Home", "content": "Text"}}""")
                 "POST /wikis/w1/-/pages/home/edit" -> ok("""{"id": "p1", "slug": "moved", "version": 2, "created": false}""")
                 else -> null
@@ -148,7 +148,7 @@ class PageEditorTest {
         val stored = java.util.concurrent.atomic.AtomicInteger(3)
         val moved = TestWiki { method, path ->
             when ("$method $path") {
-                "GET /wikis/w1/-/info" -> ok("""{"wiki": {"id": "w1", "name": "Wiki"}, "permissions": {"edit": true}}""")
+                "GET /wikis/w1/-/information" -> ok("""{"wiki": {"id": "w1", "name": "Wiki"}, "permissions": {"edit": true}}""")
                 "GET /wikis/w1/-/pages/home" ->
                     ok("""{"page": {"id": "p1", "slug": "home", "title": "Home", "content": "Text ${current.get()}", "version": ${current.get()}}}""")
                 "POST /wikis/w1/-/pages/home/edit" -> if (stored.get() == current.get()) {

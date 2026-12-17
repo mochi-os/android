@@ -718,4 +718,7 @@
     <string name="domain_tls_off_title">Dezactivați certificatele automate?</string>
     <string name="domain_tls_off_message">Nu a fost instalat niciun certificat pentru \"%1$s\", așa că va înceta să fie servit prin HTTPS până când instalați unul.</string>
     <string name="domain_tls_off">Dezactivează</string>
+    <string name="system_users_unlock">Deblochează autentificarea</string>
+    <string name="system_users_toast_unlocked">Autentificare deblocată</string>
+    <string name="system_users_toast_unlock_failed">Deblocarea autentificării a eșuat</string>
 </resources>

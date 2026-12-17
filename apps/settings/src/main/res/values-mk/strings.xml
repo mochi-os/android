@@ -705,4 +705,7 @@
     <string name="domain_tls_off_title">Да се исклучат автоматските сертификати?</string>
     <string name="domain_tls_off_message">За \"%1$s\" не е инсталиран сертификат, па ќе престане да се служи преку HTTPS додека не инсталирате еден.</string>
     <string name="domain_tls_off">Исклучи</string>
+    <string name="system_users_unlock">Отклучи најава</string>
+    <string name="system_users_toast_unlocked">Најавата е отклучена</string>
+    <string name="system_users_toast_unlock_failed">Отклучувањето на најавата не успеа</string>
 </resources>

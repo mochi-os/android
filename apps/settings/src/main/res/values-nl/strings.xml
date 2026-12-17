@@ -705,4 +705,7 @@
     <string name="domain_tls_off_title">Automatische certificaten uitschakelen?</string>
     <string name="domain_tls_off_message">Er is geen certificaat geïnstalleerd voor \"%1$s\", dus het wordt niet meer via HTTPS aangeboden totdat u er een installeert.</string>
     <string name="domain_tls_off">Uitschakelen</string>
+    <string name="system_users_unlock">Aanmelding ontgrendelen</string>
+    <string name="system_users_toast_unlocked">Aanmelding ontgrendeld</string>
+    <string name="system_users_toast_unlock_failed">Aanmelding ontgrendelen mislukt</string>
 </resources>

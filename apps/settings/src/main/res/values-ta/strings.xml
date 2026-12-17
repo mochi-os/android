@@ -705,4 +705,7 @@
     <string name="domain_tls_off_title">தானியங்கு சான்றிதழ்களை அணைக்கவா?</string>
     <string name="domain_tls_off_message">\"%1$s\" க்கு எந்தச் சான்றிதழும் நிறுவப்படவில்லை, எனவே நீங்கள் ஒன்றை நிறுவும் வரை அது HTTPS வழியாகச் சேவை வழங்குவதை நிறுத்தும்.</string>
     <string name="domain_tls_off">அணை</string>
+    <string name="system_users_unlock">உள்நுழைவைத் திற</string>
+    <string name="system_users_toast_unlocked">உள்நுழைவு திறக்கப்பட்டது</string>
+    <string name="system_users_toast_unlock_failed">உள்நுழைவைத் திறக்க முடியவில்லை</string>
 </resources>

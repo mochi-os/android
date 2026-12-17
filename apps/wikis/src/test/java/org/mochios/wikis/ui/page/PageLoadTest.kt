@@ -86,7 +86,7 @@ class PageLoadTest {
     }
 
     private companion object {
-        const val INFO = "GET /wikis/w1/-/info"
+        const val INFO = "GET /wikis/w1/-/information"
         const val PAGE = "GET /wikis/w1/-/pages/home"
     }
 }

@@ -635,10 +635,20 @@ class SessionManager internal constructor(
      */
     suspend fun clearIfHeld(session: String?): Boolean = end(session, forget = false) != null
 
-    /** [signOut] and [clearIfHeld]: [forget] says whether [NetworkStore] goes with the session. */
+    /**
+     * [signOut] and [clearIfHeld]: [forget] says whether [NetworkStore] goes
+     * with the session. A sign-out the user asked for whose session is
+     * already gone, with none in its place, still forgets it: a 401 to
+     * another request while the sign-out waited clears the session as the
+     * server's ending ([clearIfHeld]), which keeps it, and the next person
+     * at the phone would be offered the signed-out user's server or handle.
+     */
     private suspend fun end(session: String?, forget: Boolean): Set<String>? = withContext(NonCancellable) {
         changing.withLock {
-            if (stored() != session) return@withLock null
+            if (stored() != session) {
+                if (forget && stored() == null) NetworkStore.forget(context)
+                return@withLock null
+            }
             clear(forget)
         }?.also(::announce)
     }

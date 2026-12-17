@@ -693,4 +693,7 @@
     <string name="domain_tls_off_title">Tắt chứng chỉ tự động?</string>
     <string name="domain_tls_off_message">Chưa có chứng chỉ nào được cài đặt cho \"%1$s\", vì vậy nó sẽ ngừng phục vụ qua HTTPS cho đến khi bạn cài đặt một chứng chỉ.</string>
     <string name="domain_tls_off">Tắt</string>
+    <string name="system_users_unlock">Mở khóa đăng nhập</string>
+    <string name="system_users_toast_unlocked">Đã mở khóa đăng nhập</string>
+    <string name="system_users_toast_unlock_failed">Không thể mở khóa đăng nhập</string>
 </resources>

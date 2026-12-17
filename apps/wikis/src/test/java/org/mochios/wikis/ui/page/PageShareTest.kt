@@ -84,7 +84,7 @@ class PageShareTest {
                 requests.add(request.method.orEmpty() to request.path.orEmpty())
                 return when (path) {
                     // A reader: neither the owner nor a manager.
-                    "/wikis/w1/-/info" -> ok("""{"wiki": {"id": "w1", "fingerprint": "wfp", "name": "Recipes"}, "permissions": {"view": true}}""")
+                    "/wikis/w1/-/information" -> ok("""{"wiki": {"id": "w1", "fingerprint": "wfp", "name": "Recipes"}, "permissions": {"view": true}}""")
                     "/wikis/w1/-/pages/home" -> ok(
                         """{"page": {"id": "p1", "slug": "home", "title": "Home", "content": "# Soups\n\nA **leek** and [potato](https://soup.example) one."},
                         "comments": {"count": 0}, "links": {"missing": []}}""",

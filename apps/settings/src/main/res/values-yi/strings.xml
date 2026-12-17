@@ -705,4 +705,7 @@
     <string name="domain_tls_off_title">אויסשאַלטן אויטאָמאַטישע סערטיפֿיקאַטן?</string>
     <string name="domain_tls_off_message">קיין סערטיפֿיקאַט איז נישט אינסטאַלירט געוואָרן פֿאַר \"%1$s\", אַזוי וועט עס אויפֿהערן צו דינען איבער HTTPS ביז איר וועט אינסטאַלירן איינעם.</string>
     <string name="domain_tls_off">אויסשאַלטן</string>
+    <string name="system_users_unlock">אויפֿשליסן אַרײַנלאָגירן</string>
+    <string name="system_users_toast_unlocked">אַרײַנלאָגירן אויפֿגעשלאָסן</string>
+    <string name="system_users_toast_unlock_failed">האָט נישט געקענט אויפֿשליסן דאָס אַרײַנלאָגירן</string>
 </resources>

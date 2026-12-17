@@ -731,4 +731,7 @@
     <string name="domain_tls_off_title">Выключить автоматические сертификаты?</string>
     <string name="domain_tls_off_message">Для \"%1$s\" не установлен сертификат, поэтому обслуживание по HTTPS прекратится, пока вы его не установите.</string>
     <string name="domain_tls_off">Выключить</string>
+    <string name="system_users_unlock">Разблокировать вход</string>
+    <string name="system_users_toast_unlocked">Вход разблокирован</string>
+    <string name="system_users_toast_unlock_failed">Не удалось разблокировать вход</string>
 </resources>

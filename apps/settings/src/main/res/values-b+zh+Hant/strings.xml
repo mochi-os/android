@@ -693,4 +693,7 @@
     <string name="domain_tls_off_title">要關閉自動取得憑證嗎？</string>
     <string name="domain_tls_off_message">\"%1$s\" 尚未安裝憑證，因此在您安裝憑證之前將停止透過 HTTPS 提供服務。</string>
     <string name="domain_tls_off">關閉</string>
+    <string name="system_users_unlock">解除登入鎖定</string>
+    <string name="system_users_toast_unlocked">已解除登入鎖定</string>
+    <string name="system_users_toast_unlock_failed">解除登入鎖定失敗</string>
 </resources>

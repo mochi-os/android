@@ -705,4 +705,7 @@
     <string name="domain_tls_off_title">સ્વયંસંચાલિત પ્રમાણપત્રો બંધ કરીએ?</string>
     <string name="domain_tls_off_message">\"%1$s\" માટે કોઈ પ્રમાણપત્ર ઇન્સ્ટોલ કરેલું નથી, તેથી તમે એક ઇન્સ્ટોલ ન કરો ત્યાં સુધી તે HTTPS પર સેવા આપવાનું બંધ કરશે.</string>
     <string name="domain_tls_off">બંધ કરો</string>
+    <string name="system_users_unlock">સાઇન-ઇન અનલૉક કરો</string>
+    <string name="system_users_toast_unlocked">સાઇન-ઇન અનલૉક થયું</string>
+    <string name="system_users_toast_unlock_failed">સાઇન-ઇન અનલૉક કરી શકાયું નહીં</string>
 </resources>

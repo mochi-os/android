@@ -705,4 +705,7 @@
     <string name="domain_tls_off_title">స్వయంచాలక ధ్రువపత్రాలను ఆఫ్ చేయాలా?</string>
     <string name="domain_tls_off_message">\"%1$s\" కోసం ఏ ధ్రువపత్రమూ ఇన్‌స్టాల్ చేయబడలేదు, కాబట్టి మీరు ఒకటి ఇన్‌స్టాల్ చేసే వరకు అది HTTPS ద్వారా సేవలందించడం ఆపేస్తుంది.</string>
     <string name="domain_tls_off">ఆఫ్ చేయి</string>
+    <string name="system_users_unlock">సైన్-ఇన్ అన్‌లాక్ చేయండి</string>
+    <string name="system_users_toast_unlocked">సైన్-ఇన్ అన్‌లాక్ అయింది</string>
+    <string name="system_users_toast_unlock_failed">సైన్-ఇన్ అన్‌లాక్ చేయడం విఫలమైంది</string>
 </resources>

@@ -708,4 +708,7 @@
     <string name="domain_tls_off_title">¿Desactivar los certificados automáticos?</string>
     <string name="domain_tls_off_message">No se ha instalado ningún certificado para \"%1$s\", por lo que dejará de servirse por HTTPS hasta que instale uno.</string>
     <string name="domain_tls_off">Desactivar</string>
+    <string name="system_users_unlock">Desbloquear inicio de sesión</string>
+    <string name="system_users_toast_unlocked">Inicio de sesión desbloqueado</string>
+    <string name="system_users_toast_unlock_failed">Error al desbloquear el inicio de sesión</string>
 </resources>

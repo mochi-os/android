@@ -708,4 +708,7 @@
     <string name="domain_tls_off_title">Voleu desactivar els certificats automàtics?</string>
     <string name="domain_tls_off_message">No s\'ha instal·lat cap certificat per a \"%1$s\", de manera que deixarà de servir-se per HTTPS fins que en instal·leu un.</string>
     <string name="domain_tls_off">Desactiva</string>
+    <string name="system_users_unlock">Desbloqueja l\'inici de sessió</string>
+    <string name="system_users_toast_unlocked">S\'ha desbloquejat l\'inici de sessió</string>
+    <string name="system_users_toast_unlock_failed">No s\'ha pogut desbloquejar l\'inici de sessió</string>
 </resources>

@@ -693,4 +693,7 @@
     <string name="domain_tls_off_title">ปิดใบรับรองอัตโนมัติหรือไม่</string>
     <string name="domain_tls_off_message">ยังไม่ได้ติดตั้งใบรับรองสำหรับ \"%1$s\" ดังนั้นจะหยุดให้บริการผ่าน HTTPS จนกว่าคุณจะติดตั้ง</string>
     <string name="domain_tls_off">ปิด</string>
+    <string name="system_users_unlock">ปลดล็อกการเข้าสู่ระบบ</string>
+    <string name="system_users_toast_unlocked">ปลดล็อกการเข้าสู่ระบบแล้ว</string>
+    <string name="system_users_toast_unlock_failed">ปลดล็อกการเข้าสู่ระบบไม่สำเร็จ</string>
 </resources>

@@ -692,4 +692,7 @@
     <string name="domain_tls_off_title">បិទវិញ្ញាបនបត្រស្វ័យប្រវត្តិ?</string>
     <string name="domain_tls_off_message">មិនមានវិញ្ញាបនបត្រត្រូវបានដំឡើងសម្រាប់ \"%1$s\" ទេ ដូច្នេះវានឹងឈប់ផ្តល់សេវាតាម HTTPS រហូតដល់អ្នកដំឡើងមួយ។</string>
     <string name="domain_tls_off">បិទ</string>
+    <string name="system_users_unlock">ដោះសោការចូល</string>
+    <string name="system_users_toast_unlocked">បានដោះសោការចូល</string>
+    <string name="system_users_toast_unlock_failed">មិនអាចដោះសោការចូលបានទេ</string>
 </resources>

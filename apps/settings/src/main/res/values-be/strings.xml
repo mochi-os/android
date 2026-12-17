@@ -731,4 +731,7 @@
     <string name="domain_tls_off_title">Выключыць аўтаматычныя сертыфікаты?</string>
     <string name="domain_tls_off_message">Для \"%1$s\" не ўсталяваны сертыфікат, таму ён перастане абслугоўвацца праз HTTPS, пакуль вы не ўсталюеце яго.</string>
     <string name="domain_tls_off">Выключыць</string>
+    <string name="system_users_unlock">Разблакіраваць уваход</string>
+    <string name="system_users_toast_unlocked">Уваход разблакіраваны</string>
+    <string name="system_users_toast_unlock_failed">Не ўдалося разблакіраваць уваход</string>
 </resources>

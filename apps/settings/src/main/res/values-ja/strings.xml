@@ -693,4 +693,7 @@
     <string name="domain_tls_off_title">証明書の自動取得をオフにしますか？</string>
     <string name="domain_tls_off_message">\"%1$s\" には証明書がインストールされていないため、インストールするまで HTTPS での配信が停止します。</string>
     <string name="domain_tls_off">オフにする</string>
+    <string name="system_users_unlock">サインインのロックを解除</string>
+    <string name="system_users_toast_unlocked">サインインのロックを解除しました</string>
+    <string name="system_users_toast_unlock_failed">サインインのロックを解除できませんでした</string>
 </resources>

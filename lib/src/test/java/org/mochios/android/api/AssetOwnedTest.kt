@@ -152,27 +152,43 @@ class AssetOwnedTest {
         assertNull("THE POINT: and no session", recorded.getHeader("Cookie"))
     }
 
-    /** Answers a marked request for [path] with [code]. */
-    private fun answered(path: String, code: Int) {
-        server.enqueue(MockResponse().setResponseCode(code).setBody("x"))
+    /** Answers a marked request for [path] with [code], and [challenge] as its WWW-Authenticate. */
+    private fun answered(path: String, code: Int, challenge: String? = null) {
+        val response = MockResponse().setResponseCode(code).setBody("x")
+        if (challenge != null) response.setHeader("WWW-Authenticate", challenge)
+        server.enqueue(response)
         val request = Request.Builder().url(origin() + path)
         for ((name, value) in assetHeaders(OwnedAddress.of(path), "alice")) request.header(name, value)
         client().newCall(request.build()).execute().close()
     }
 
     // An asset token the server no longer honours (its clock says it ended)
-    // was sent with every image until the phone's clock said the same.
+    // was sent with every image until the phone's clock said the same. Core
+    // says so on the answer, whatever its status: a public image answers 200
+    // to the anonymous request a dropped token leaves.
     @Test
-    fun `an asset token the server refuses is given up, and only one that was sent`() {
-        answered("/forums/1abc/-/attachments/9", 401)
-        answered("/feeds/1abc/-/attachments/9", 403)
+    fun `an asset token the server says it does not honour is given up, and only one that was sent`() {
+        val invalid = "Bearer error=\"invalid_token\""
+        answered("/forums/1abc/-/attachments/9", 401, invalid)
+        answered("/feeds/1abc/-/attachments/9", 200, invalid)
         assertEquals("THE POINT", listOf("forums" to "asset-forums", "feeds" to "asset-feeds"), refused)
         refused.clear()
         answered("/forums/1abc/-/attachments/9", 200)
         answered("/forums/1abc/-/attachments/9", 404)
+        answered("/forums/1abc/-/attachments/9", 401, "Basic realm=\"x\"")
         assets = { null }
+        answered("/forums/1abc/-/attachments/9", 401, invalid)
+        assertEquals("an answer, a missing file, another challenge, or a token's mark on what carried none", emptyList<Pair<String, String>>(), refused)
+    }
+
+    // A private feed's attachment answers 403 to a reader it withholds it
+    // from, with a token the server honours: dropping it there minted a token
+    // for every such image on a page a peer filled with them.
+    @Test
+    fun `a refusal the server does not mark as the token's own keeps the token`() {
+        answered("/feeds/1abc/-/attachments/9", 403)
         answered("/forums/1abc/-/attachments/9", 401)
-        assertEquals("an answer, a missing file, or a refusal of what carried none", emptyList<Pair<String, String>>(), refused)
+        assertEquals("THE POINT", emptyList<Pair<String, String>>(), refused)
     }
 
     // A load made for one account, still running as another signs in, would

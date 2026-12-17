@@ -257,11 +257,17 @@ class LoginViewModel @Inject constructor(
         _totpCheck.value = TotpCheck(verifying = true)
         viewModelScope.launch {
             try {
-                val ok = api.verifyTotp(code).unwrapRaw().ok == true
-                if (ok) {
+                val answer = api.verifyTotp(code).unwrapRaw()
+                if (answer.ok == true) {
                     _newTotpSetup.value = null
                     _uiState.value = _uiState.value.copy(totpEnabled = true)
                     _totpCheck.value = TotpCheck()
+                    // The codes the enrolment made are shown as freshly
+                    // generated ones are, this once.
+                    answer.codes?.takeIf { it.isNotEmpty() }?.let { codes ->
+                        _newRecoveryCodes.value = codes
+                        _uiState.value = _uiState.value.copy(recoveryCount = codes.size)
+                    }
                 } else {
                     _totpCheck.value = TotpCheck(failure = AppContext.get().getString(R.string.login_invalid_code), code = true)
                 }

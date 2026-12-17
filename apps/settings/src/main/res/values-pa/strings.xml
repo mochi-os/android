@@ -705,4 +705,7 @@
     <string name="domain_tls_off_title">ਆਟੋਮੈਟਿਕ ਸਰਟੀਫਿਕੇਟ ਬੰਦ ਕਰਨੇ ਹਨ?</string>
     <string name="domain_tls_off_message">\"%1$s\" ਲਈ ਕੋਈ ਸਰਟੀਫਿਕੇਟ ਇੰਸਟਾਲ ਨਹੀਂ ਕੀਤਾ ਗਿਆ, ਇਸ ਲਈ ਜਦੋਂ ਤੱਕ ਤੁਸੀਂ ਇੱਕ ਇੰਸਟਾਲ ਨਹੀਂ ਕਰਦੇ ਇਹ HTTPS ਉੱਤੇ ਸੇਵਾ ਦੇਣਾ ਬੰਦ ਕਰ ਦੇਵੇਗਾ।</string>
     <string name="domain_tls_off">ਬੰਦ ਕਰੋ</string>
+    <string name="system_users_unlock">ਸਾਈਨ-ਇਨ ਅਨਲੌਕ ਕਰੋ</string>
+    <string name="system_users_toast_unlocked">ਸਾਈਨ-ਇਨ ਅਨਲੌਕ ਹੋ ਗਿਆ</string>
+    <string name="system_users_toast_unlock_failed">ਸਾਈਨ-ਇਨ ਅਨਲੌਕ ਨਹੀਂ ਹੋ ਸਕਿਆ</string>
 </resources>

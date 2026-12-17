@@ -705,4 +705,7 @@
     <string name="domain_tls_off_title">Անջատե՞լ ավտոմատ վկայագրերը</string>
     <string name="domain_tls_off_message">\"%1$s\"-ի համար վկայագիր տեղադրված չէ, ուստի այն կդադարի սպասարկվել HTTPS-ով, մինչև չտեղադրեք մեկը:</string>
     <string name="domain_tls_off">Անջատել</string>
+    <string name="system_users_unlock">Ապակողպել մուտքը</string>
+    <string name="system_users_toast_unlocked">Մուտքն ապակողպված է</string>
+    <string name="system_users_toast_unlock_failed">Չհաջողվեց ապակողպել մուտքը</string>
 </resources>

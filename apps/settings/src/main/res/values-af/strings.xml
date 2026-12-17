@@ -705,4 +705,7 @@
     <string name="domain_tls_off_title">Skakel outomatiese sertifikate af?</string>
     <string name="domain_tls_off_message">Geen sertifikaat is vir \"%1$s\" geïnstalleer nie, dus sal dit ophou om oor HTTPS te bedien totdat jy een installeer.</string>
     <string name="domain_tls_off">Skakel af</string>
+    <string name="system_users_unlock">Ontsluit aanmelding</string>
+    <string name="system_users_toast_unlocked">Aanmelding ontsluit</string>
+    <string name="system_users_toast_unlock_failed">Kon nie aanmelding ontsluit nie</string>
 </resources>

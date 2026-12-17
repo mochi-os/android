@@ -705,4 +705,7 @@
     <string name="domain_tls_off_title">Poistetaanko automaattiset varmenteet käytöstä?</string>
     <string name="domain_tls_off_message">Kohteelle \"%1$s\" ei ole asennettu varmennetta, joten sen tarjoaminen HTTPS-yhteydellä lakkaa, kunnes asennat sellaisen.</string>
     <string name="domain_tls_off">Poista käytöstä</string>
+    <string name="system_users_unlock">Avaa kirjautumisen lukitus</string>
+    <string name="system_users_toast_unlocked">Kirjautumisen lukitus avattu</string>
+    <string name="system_users_toast_unlock_failed">Kirjautumisen lukituksen avaaminen epäonnistui</string>
 </resources>

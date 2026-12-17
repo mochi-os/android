@@ -708,4 +708,7 @@
     <string name="domain_tls_off_title">Disattivare i certificati automatici?</string>
     <string name="domain_tls_off_message">Nessun certificato è stato installato per \"%1$s\", quindi smetterà di essere servito su HTTPS finché non ne installi uno.</string>
     <string name="domain_tls_off">Disattiva</string>
+    <string name="system_users_unlock">Sblocca l\'accesso</string>
+    <string name="system_users_toast_unlocked">Accesso sbloccato</string>
+    <string name="system_users_toast_unlock_failed">Impossibile sbloccare l\'accesso</string>
 </resources>

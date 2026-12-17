@@ -36,6 +36,8 @@ data class SystemUser(
 data class SystemUsersList(
     @SerializedName("users") val users: List<SystemUser> = emptyList(),
     @SerializedName("count") val count: Int = 0,
+    /** Whether the server's core can lift a user's sign-in lock. */
+    @SerializedName("unlock") val unlock: Boolean = false,
 )
 
 data class SystemUserSession(
@@ -102,6 +104,12 @@ interface SystemUsersApi {
     @FormUrlEncoded
     @POST("settings/-/system/users/activate")
     suspend fun activate(@Field("uid") uid: String, @Field("token") token: String, @Tag pinned: Pinned): Response<Map<String, Any>>
+
+    /** Forget a user's run of wrong sign-in codes and lift their
+     *  authenticator's lock. Gated on step-up re-authentication. */
+    @FormUrlEncoded
+    @POST("settings/-/system/users/unlock")
+    suspend fun unlock(@Field("uid") uid: String, @Field("token") token: String, @Tag pinned: Pinned): Response<Map<String, Any>>
 
     @FormUrlEncoded
     @POST("settings/-/system/users/sessions")

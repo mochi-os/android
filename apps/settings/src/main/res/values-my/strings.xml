@@ -692,4 +692,7 @@
     <string name="domain_tls_off_title">အလိုအလျောက် လက်မှတ်များကို ပိတ်မလား။</string>
     <string name="domain_tls_off_message">\"%1$s\" အတွက် လက်မှတ်တစ်ခုမျှ ထည့်သွင်းထားခြင်း မရှိသဖြင့် သင်တစ်ခုထည့်သွင်းသည်အထိ HTTPS ဖြင့် ဝန်ဆောင်မှုပေးခြင်း ရပ်တန့်သွားပါမည်။</string>
     <string name="domain_tls_off">ပိတ်ရန်</string>
+    <string name="system_users_unlock">ဝင်ရောက်မှု သော့ဖွင့်ရန်</string>
+    <string name="system_users_toast_unlocked">ဝင်ရောက်မှု သော့ဖွင့်ပြီးပါပြီ</string>
+    <string name="system_users_toast_unlock_failed">ဝင်ရောက်မှု သော့ဖွင့်၍ မရပါ</string>
 </resources>

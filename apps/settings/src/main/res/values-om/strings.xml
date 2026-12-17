@@ -705,4 +705,7 @@
     <string name="domain_tls_off_title">Ragga ofumaan cufamuu?</string>
     <string name="domain_tls_off_message">\"%1$s\" irratti ragaan tokko hin ijaaramne, kanaaf hanga tokko ijaartutti HTTPS irratti tajaajiluu ni dhaaba.</string>
     <string name="domain_tls_off">Cufi</string>
+    <string name="system_users_unlock">Seensa bani</string>
+    <string name="system_users_toast_unlocked">Seensi baname</string>
+    <string name="system_users_toast_unlock_failed">Seensa banuun hin milkoofne</string>
 </resources>

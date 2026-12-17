@@ -705,4 +705,7 @@
     <string name="domain_tls_off_title">ራስ-ሰር የምስክር ወረቀቶችን አጥፋ?</string>
     <string name="domain_tls_off_message">ለ \"%1$s\" ምንም የምስክር ወረቀት አልተጫነም፣ ስለዚህ አንዱን እስክትጭን ድረስ በHTTPS ማገልገሉን ያቆማል።</string>
     <string name="domain_tls_off">አጥፋ</string>
+    <string name="system_users_unlock">መግቢያን ክፈት</string>
+    <string name="system_users_toast_unlocked">መግቢያ ተከፍቷል</string>
+    <string name="system_users_toast_unlock_failed">መግቢያን መክፈት አልተሳካም</string>
 </resources>

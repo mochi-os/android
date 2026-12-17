@@ -705,4 +705,7 @@
     <string name="domain_tls_off_title">Vala izitifiketi ezizenzakalelayo?</string>
     <string name="domain_tls_off_message">Asikho isitifiketi esifakiwe se-\"%1$s\", ngakho-ke sizoyeka ukusebenza nge-HTTPS uze ufake esisodwa.</string>
     <string name="domain_tls_off">Vala</string>
+    <string name="system_users_unlock">Vula ukungena</string>
+    <string name="system_users_toast_unlocked">Ukungena kuvuliwe</string>
+    <string name="system_users_toast_unlock_failed">Kuhlulekile ukuvula ukungena</string>
 </resources>
