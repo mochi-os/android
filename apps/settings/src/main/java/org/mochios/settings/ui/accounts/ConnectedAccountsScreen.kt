@@ -387,7 +387,10 @@ internal fun AccountRow(
                     onCheckedChange = onToggleNotify,
                 )
             }
-            Box {
+            // An account that only signs the user in has no actions here: it
+            // has nothing to test, its address is the provider's, and it is
+            // ended on the Login page, by unlinking it there.
+            if (!loginOnly) Box {
                 MochiIconButton(onClick = { menu = true }) {
                     Icon(Icons.Default.MoreHoriz, contentDescription = stringResource(R.string.networks_account_actions))
                 }
@@ -416,22 +419,17 @@ internal fun AccountRow(
                             leadingIcon = { Icon(Icons.Outlined.AutoAwesome, contentDescription = null) },
                         )
                     }
-                    // An account that only signs the user in is ended on the
-                    // Login page, by unlinking it there; removing it here would
-                    // say it goes when it stays.
-                    if (!loginOnly) {
-                        MochiDropdownMenuItem(
-                            text = {
-                                Text(
-                                    stringResource(
-                                        if (revocable) R.string.accounts_revoke else R.string.accounts_remove,
-                                    ),
-                                )
-                            },
-                            onClick = { menu = false; onRemove() },
-                            leadingIcon = { Icon(Icons.Outlined.Delete, contentDescription = null) },
-                        )
-                    }
+                    MochiDropdownMenuItem(
+                        text = {
+                            Text(
+                                stringResource(
+                                    if (revocable) R.string.accounts_revoke else R.string.accounts_remove,
+                                ),
+                            )
+                        },
+                        onClick = { menu = false; onRemove() },
+                        leadingIcon = { Icon(Icons.Outlined.Delete, contentDescription = null) },
+                    )
                 }
             }
         }
@@ -566,16 +564,19 @@ private fun VerifyDialog(
 }
 
 @Composable
-private fun AccountSettingsDialog(
+internal fun AccountSettingsDialog(
     account: ConnectedAccount,
     onDismiss: () -> Unit,
     onSave: (String, String) -> Unit,
 ) {
-    var name by remember { mutableStateOf(account.label.ifBlank { displayName(account) }) }
+    val originalName = account.label.ifBlank { displayName(account) }
+    val originalModel = if (account.identifier == "default") "" else account.identifier
+    var name by remember { mutableStateOf(originalName) }
     val isAi = account.type == "openai" || account.type == "claude"
-    var model by remember {
-        mutableStateOf(if (account.identifier == "default") "" else account.identifier)
-    }
+    var model by remember { mutableStateOf(originalModel) }
+    // Saving what the dialog opened with would write the shown name, an
+    // address when the account has no name of its own, over the empty label.
+    val changed = name.trim() != originalName.trim() || (isAi && model.trim() != originalModel.trim())
     MochiAlertDialog(
         onDismissRequest = onDismiss,
         title = stringResource(R.string.accounts_settings),
@@ -601,6 +602,7 @@ private fun AccountSettingsDialog(
         },
         confirmText = stringResource(MochiR.string.common_save),
         onConfirm = { onSave(name.trim(), model.trim()) },
+        confirmEnabled = changed,
         dismissText = stringResource(MochiR.string.common_cancel),
     )
 }

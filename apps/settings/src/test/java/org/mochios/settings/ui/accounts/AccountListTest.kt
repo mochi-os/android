@@ -8,21 +8,33 @@ package org.mochios.settings.ui.accounts
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import android.content.Context
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTextReplacement
+import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mochios.android.i18n.AppContext
+import org.mochios.settings.R
 import org.mochios.settings.api.ConnectedAccount
 import org.mochios.settings.api.Device
 import org.mochios.settings.api.Provider
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
+import org.mochios.android.R as MochiR
 
 /** Lists of names read as the language writes a list, as the web's formatList does. */
 @RunWith(RobolectricTestRunner::class)
@@ -31,6 +43,8 @@ class AccountListTest {
 
     @get:Rule
     val rule = createComposeRule()
+
+    private val context: Context get() = RuntimeEnvironment.getApplication()
 
     // An account's type is named through the app's resources.
     @Before
@@ -95,5 +109,65 @@ class AccountListTest {
         rule.onAllNodes(isToggleable()).assertCountEquals(0)
         shown = ConnectedAccount(id = "e", type = "email", identifier = "ada@example.org", enabled = 1)
         rule.onAllNodes(isToggleable()).assertCountEquals(1)
+    }
+
+    /**
+     * Test and Settings used to be offered on an account that only signs the
+     * user in: core has no test for GitHub's ("Unknown account type"), a
+     * Google one with no calendar answered "No calendar access has been
+     * granted", and its name was the provider's address.
+     */
+    @Test
+    fun `an account that only signs the user in offers no actions, one holding a calendar does`() {
+        val providers = listOf(
+            Provider(type = "github", capabilities = listOf("login"), flow = "oauth"),
+            Provider(type = "google", capabilities = listOf("login", "calendar"), flow = "oauth"),
+        )
+        var shown by mutableStateOf(ConnectedAccount(id = "g", type = "github", identifier = "ada@example.org", granted = listOf("login")))
+        rule.setContent {
+            AccountRow(
+                account = shown,
+                providers = providers,
+                onVerify = {},
+                onSettings = {},
+                onTest = {},
+                onRemove = {},
+                onToggleNotify = {},
+                onSetAiDefault = {},
+            )
+        }
+        val actions = context.getString(R.string.networks_account_actions)
+        rule.onNodeWithText("ada@example.org").assertExists()
+        rule.onNodeWithContentDescription(actions).assertDoesNotExist()
+        shown = ConnectedAccount(id = "o", type = "google", identifier = "ada@example.org", granted = listOf("login", "calendar"))
+        rule.onNodeWithContentDescription(actions).performClick()
+        rule.onNodeWithText(context.getString(R.string.accounts_test)).assertExists()
+        rule.onNodeWithText(context.getString(R.string.accounts_settings)).assertExists()
+        rule.onNodeWithText(context.getString(R.string.accounts_revoke)).assertExists()
+    }
+
+    /**
+     * Saving the dialog as it opened wrote the name it showed, the address of
+     * an account with no name of its own, over the empty label.
+     */
+    @Test
+    fun `account settings save only a change`() {
+        val saved = mutableListOf<String>()
+        rule.setContent {
+            AccountSettingsDialog(
+                account = ConnectedAccount(id = "c", type = "caldav", identifier = "ada@example.org"),
+                onDismiss = {},
+                onSave = { name, _ -> saved += name },
+            )
+        }
+        val save = rule.onNodeWithText(context.getString(MochiR.string.common_save))
+        rule.onNode(hasSetTextAction()).assert(hasText("ada@example.org"))
+        save.assertIsNotEnabled()
+        save.performClick()
+        assertEquals(emptyList<String>(), saved)
+        rule.onNode(hasSetTextAction()).performTextReplacement("Work calendar")
+        save.assertIsEnabled()
+        save.performClick()
+        assertEquals(listOf("Work calendar"), saved)
     }
 }
