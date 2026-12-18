@@ -344,7 +344,10 @@ internal fun AccountRow(
     val oauth = provider?.flow == "oauth"
     val granted = LocalFormat.current.formatList(account.granted.map { capability -> capabilityLabel(capability) })
     val revocable = oauth && account.granted.any { it != CAPABILITY_LOGIN }
-    val loginOnly = oauth && account.granted == listOf(CAPABILITY_LOGIN)
+    // Only a sign-in provider grants the sign-in, so the grants decide alone:
+    // the server leaves a provider out of its list once its sign-in is turned
+    // off, while the account it linked still signs the user in.
+    val loginOnly = account.granted == listOf(CAPABILITY_LOGIN)
     var menu by remember { mutableStateOf(false) }
 
     MochiCard(modifier = Modifier.fillMaxWidth()) {

@@ -147,6 +147,29 @@ class AccountListTest {
     }
 
     /**
+     * The server lists no provider whose sign-in the administrator has turned
+     * off, yet the account it linked still signs the user in, and Test still
+     * fails on it.
+     */
+    @Test
+    fun `a sign-in account whose provider the server no longer lists still offers no actions`() {
+        rule.setContent {
+            AccountRow(
+                account = ConnectedAccount(id = "g", type = "github", identifier = "ada@example.org", granted = listOf("login")),
+                providers = emptyList(),
+                onVerify = {},
+                onSettings = {},
+                onTest = {},
+                onRemove = {},
+                onToggleNotify = {},
+                onSetAiDefault = {},
+            )
+        }
+        rule.onNodeWithText("ada@example.org").assertExists()
+        rule.onNodeWithContentDescription(context.getString(R.string.networks_account_actions)).assertDoesNotExist()
+    }
+
+    /**
      * Saving the dialog as it opened wrote the name it showed, the address of
      * an account with no name of its own, over the empty label.
      */

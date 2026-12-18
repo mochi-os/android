@@ -89,9 +89,11 @@ class CalendarFlowTest {
 
     /**
      * Held until released: the preferences write, and a listing that starts
-     * at or after [held], which answers with a concert at its start. [last]
-     * is the last event the bounds report.
+     * at or after [held], which answers with a concert at its start. [first]
+     * and [last] are the first and last events the bounds report; a first of
+     * 0 is none.
      */
+    @Volatile private var first = 0L
     @Volatile private var saving: CountDownLatch? = null
     @Volatile private var paging: CountDownLatch? = null
     @Volatile private var held = Long.MAX_VALUE
@@ -151,7 +153,7 @@ class CalendarFlowTest {
                         saving?.await(10, TimeUnit.SECONDS)
                         ok("""{"preferences": {"view": "list"}}""")
                     }
-                    "-/events/bounds" -> ok("""{"first": 0, "last": $last, "endless": false}""")
+                    "-/events/bounds" -> ok("""{"first": $first, "last": $last, "endless": false}""")
                     "-/events/get" -> {
                         reading?.await(10, TimeUnit.SECONDS)
                         val refused = refusals > 0
@@ -2520,6 +2522,30 @@ class CalendarFlowTest {
         settle()
         assertEquals(earlier, model.uiState.value.anchor)
         assertEquals(0, model.uiState.value.latest)
+        assertFalse(model.uiState.value.instances.any { it.event == "e2" })
+    }
+
+    /** Landing after Today, the page moved the list's first day and the list jumped back to it. */
+    @Test
+    fun `an earlier page still being read when the list is sent back to its anchor is dropped`() {
+        val day = LocalDate.of(2026, 10, 5)
+        first = day.minusYears(1).atStartOfDay(london).toEpochSecond()
+        val model = model()
+        model.view(CalendarsSection.LIST)
+        until { model.uiState.value.preferences.view == "list" }
+        model.anchor(day)
+        until { model.uiState.value.fetched == day && !model.uiState.value.isLoading }
+        val read = CountDownLatch(1)
+        paging = read
+        held = 0
+        val before = listings().size
+        model.earlier()
+        until { listings().size > before }
+        // Today, as the date panel's pick of the day the list is on does.
+        model.anchor(day)
+        read.countDown()
+        until { !model.uiState.value.paging }
+        assertEquals(0, model.uiState.value.earliest)
         assertFalse(model.uiState.value.instances.any { it.event == "e2" })
     }
 

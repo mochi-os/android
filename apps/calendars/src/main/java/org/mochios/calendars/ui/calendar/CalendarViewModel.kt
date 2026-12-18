@@ -671,10 +671,13 @@ class CalendarViewModel @Inject constructor(
                     val (instances, truncated) = repository.wholeEvents(span.start, span.finish, shown(), zone.id)
                     // The page lands in the state as it is now, so whatever
                     // changed while it was read stands; pages read again
-                    // meanwhile for another day or range leave it no place.
+                    // meanwhile for another day or range leave it no place,
+                    // nor does a list sent back to its anchor meanwhile, which
+                    // an earlier page landing would pull away again.
                     val now = _uiState.value
                     if (now.anchor != current.anchor || now.fetched != current.fetched ||
-                        now.earliest != current.earliest || now.latest != current.latest
+                        now.earliest != current.earliest || now.latest != current.latest ||
+                        now.returning != current.returning
                     ) {
                         break
                     }
