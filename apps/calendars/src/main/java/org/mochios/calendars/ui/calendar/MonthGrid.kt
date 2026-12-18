@@ -861,8 +861,9 @@ private fun Modifier.pick(day: LocalDate, onPick: (Offset) -> Unit): Modifier {
  * [onTop] is told the day of the topmost row in view as the list scrolls,
  * whose month the toolbar names. The day it opens on, the anchor, leads it
  * even when empty, as its heading alone, and the list scrolls back to it
- * whenever the anchor moves; with nothing from the anchor on in everything
- * there is to load, the list says "No events" instead. A new
+ * whenever the anchor moves or is asked for again; with nothing from the
+ * anchor on in everything there is to load, the list says "No events"
+ * instead. A new
  * anchor the pages already held reach is shown at once; one beyond them
  * shows a spinner in place of the old range until it has been read, so
  * nothing is drawn and then pushed aside. A page read in before the earliest, from a pull
@@ -995,7 +996,7 @@ fun AgendaList(
         head = state.earliest
     }
     val landing = rows.indexOfFirst { row -> row.day >= state.anchor }
-    LaunchedEffect(state.anchor, rows.getOrNull(landing)?.key) {
+    LaunchedEffect(state.anchor, state.returning, rows.getOrNull(landing)?.key) {
         if (landing >= 0) {
             // Past the "Earlier events" button, which leads the list.
             listState.scrollToItem(landing + if (earlier) 1 else 0)

@@ -472,6 +472,25 @@ class ListViewTest {
         assertEquals(0f, top, 1f)
     }
 
+    @Test
+    fun `Today brings a list scrolled away back to today, which its anchor never left`() {
+        val today = LocalDate.now(london)
+        events = listOf(today to "Now") + (1..30).map { today.plusDays(it.toLong()) to "Item $it" }
+        first = noon(today)
+        last = noon(today.plusDays(30))
+        val model = show(open = today)
+        waitFor("Now")
+        rule.onNode(androidx.compose.ui.test.hasScrollAction()).performScrollToNode(hasText("Item 30"))
+        rule.waitForIdle()
+        assertEquals(0, rule.onAllNodesWithText("Now").fetchSemanticsNodes().size)
+        // Scrolling moved the list and not its anchor, so today is no new day to go to.
+        assertEquals(today, model.uiState.value.anchor)
+        model.today()
+        waitFor("Now")
+        rule.onNodeWithText("Now").assertIsDisplayed()
+        assertEquals(0, rule.onAllNodesWithText("Item 30").fetchSemanticsNodes().size)
+    }
+
     /** How many of [pixels] are the events' red. */
     private fun reds(pixels: androidx.compose.ui.graphics.PixelMap): Int {
         var count = 0

@@ -359,6 +359,23 @@ class CalendarFlowTest {
     }
 
     @Test
+    fun `the anchor asked for again sends the list back to it, and changes nothing in a view that cannot have left it`() {
+        val model = model()
+        model.view(CalendarsSection.MONTH)
+        model.today()
+        val month = model.uiState.value.returning
+        model.today()
+        assertEquals(month, model.uiState.value.returning)
+        model.view(CalendarsSection.LIST)
+        val list = model.uiState.value.returning
+        model.today()
+        assertEquals(list + 1, model.uiState.value.returning)
+        // The date panel's pick of the same day goes the same way.
+        model.anchor(model.uiState.value.anchor)
+        assertEquals(list + 2, model.uiState.value.returning)
+    }
+
+    @Test
     fun `a new event from the toolbar lands on today while the view shows it, whatever day was chosen, as the web's does`() {
         val model = model()
         val day = { seconds: Long -> Instant.ofEpochSecond(seconds).atZone(london).toLocalDate() }

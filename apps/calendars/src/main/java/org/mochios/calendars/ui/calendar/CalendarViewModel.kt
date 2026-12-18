@@ -110,6 +110,8 @@ data class CalendarUiState(
     val search: String = "",
     /** How many times search was asked for from the toolbar; each puts the cursor in the list's box. */
     val seeking: Int = 0,
+    /** How many times the list view was sent to the anchor it already had; each scrolls it back there. */
+    val returning: Int = 0,
     /** Where the visible calendars' events begin and end, for the list view. */
     val bounds: Bounds = Bounds(),
     /** The pages the list view holds, as offsets from the anchor day. */
@@ -808,6 +810,11 @@ class CalendarViewModel @Inject constructor(
     fun anchor(date: LocalDate) {
         if (date == _uiState.value.anchor) {
             focus(date)
+            // The list scrolls without moving its anchor, so the day asked
+            // for may be far from the one in view: the list goes back to it.
+            if (_uiState.value.view == CalendarsSection.LIST) {
+                _uiState.value = _uiState.value.copy(returning = _uiState.value.returning + 1)
+            }
             return
         }
         _uiState.value = _uiState.value.copy(anchor = date, focus = date, listed = null)
