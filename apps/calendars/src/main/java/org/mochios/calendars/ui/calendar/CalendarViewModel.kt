@@ -664,8 +664,10 @@ class CalendarViewModel @Inject constructor(
         if (if (forward) !hasLater(state) else !hasEarlier(state)) return
         viewModelScope.launch {
             _uiState.value = _uiState.value.copy(paging = true)
-            // The state the page in hand was asked for in.
+            // The state the page in hand was asked for in, and how many
+            // listings of the range had been asked for by then.
             var current = _uiState.value
+            val asked = reads
             try {
                 do {
                     val index = if (forward) current.latest + 1 else current.earliest - 1
@@ -675,7 +677,7 @@ class CalendarViewModel @Inject constructor(
                     // changed while it was read stands, unless the list has
                     // moved on from it.
                     val now = _uiState.value
-                    if (moved(current, now)) {
+                    if (moved(current, now, asked)) {
                         break
                     }
                     // Merged rather than appended: a multi-day occurrence
@@ -693,7 +695,7 @@ class CalendarViewModel @Inject constructor(
                 _uiState.value = _uiState.value.copy(paging = false)
             } catch (e: Exception) {
                 val now = _uiState.value
-                _uiState.value = if (moved(current, now)) {
+                _uiState.value = if (moved(current, now, asked)) {
                     now.copy(paging = false)
                 } else {
                     now.copy(paging = false, stalled = Stalled(e.toMochiError(), forward))
@@ -703,13 +705,15 @@ class CalendarViewModel @Inject constructor(
     }
 
     /**
-     * Whether the list moved on from [then], when a page was asked for, by
-     * [now]: pages read again for another day or range leave the page no
-     * place, nor does a list sent back to its anchor, which an earlier page
-     * landing would pull away again.
+     * Whether the list moved on from [then], when a page was asked for after
+     * [asked] listings of the range, by [now]: pages read again for another
+     * day or range leave the page no place, nor does a list being read again,
+     * whose reading replaces what it holds though it has yet to land, nor one
+     * sent back to its anchor, which an earlier page landing would pull away
+     * again.
      */
-    private fun moved(then: CalendarUiState, now: CalendarUiState): Boolean =
-        now.anchor != then.anchor || now.fetched != then.fetched ||
+    private fun moved(then: CalendarUiState, now: CalendarUiState, asked: Int): Boolean =
+        reads != asked || now.anchor != then.anchor || now.fetched != then.fetched ||
             now.earliest != then.earliest || now.latest != then.latest ||
             now.returning != then.returning
 

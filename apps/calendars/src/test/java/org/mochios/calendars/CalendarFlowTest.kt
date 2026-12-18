@@ -152,7 +152,14 @@ class CalendarFlowTest {
                     "-/preferences/get" -> ok("""{"preferences": $preferences}""")
                     "-/preferences/set" -> {
                         saving?.await(10, TimeUnit.SECONDS)
-                        ok("""{"preferences": {"view": "list"}}""")
+                        // As the server: what is sent over what it holds,
+                        // answered whole. The body is read from a copy, which
+                        // a test may read again.
+                        val whole = com.google.gson.JsonParser.parseString(preferences).asJsonObject
+                        com.google.gson.JsonParser.parseString(request.body.clone().readUtf8()).asJsonObject
+                            .entrySet().forEach { (key, value) -> whole.add(key, value) }
+                        preferences = whole.toString()
+                        ok("""{"preferences": $preferences}""")
                     }
                     "-/events/bounds" -> ok("""{"first": $first, "last": $last, "endless": false}""")
                     "-/events/get" -> {
@@ -1577,6 +1584,9 @@ class CalendarFlowTest {
         val model = model("America/Panama")
         until { model.uiState.value.preferences.zones == own }
         model.view(CalendarsSection.WEEK)
+        // The view's write answered before the drop, as it is long before a
+        // user drags anything: its answer is the whole set, own zones kept.
+        until { model.uiState.value.preferences.view == CalendarsSection.WEEK }
         model.anchor(LocalDate.of(2024, 3, 10))
         until { model.uiState.value.instances.map { it.start }.containsAll(days) }
         val said = said(model)
@@ -2583,6 +2593,36 @@ class CalendarFlowTest {
         until { model.uiState.value.stalled != null }
         assertFalse(model.uiState.value.stalled!!.forward)
         assertFalse(model.uiState.value.paging)
+    }
+
+    /**
+     * A reading of the list clears its stall as it starts but changes its
+     * range only as it lands, so a page failing in between stalled the list
+     * the reading then brought, its Retry at the foot.
+     */
+    @Test
+    fun `an earlier page that fails while the list is being read again stalls nothing`() {
+        val day = LocalDate.of(2026, 10, 5)
+        first = day.minusYears(1).atStartOfDay(london).toEpochSecond()
+        val model = model()
+        model.view(CalendarsSection.LIST)
+        until { model.uiState.value.preferences.view == "list" }
+        model.anchor(day)
+        until { model.uiState.value.fetched == day && !model.uiState.value.isLoading }
+        val read = CountDownLatch(1)
+        paging = read
+        held = 0
+        failing = true
+        val before = listings().size
+        model.earlier()
+        until { listings().size > before }
+        // Read again, keeping the pages held, as a refresh does: its listing
+        // is held with the page's.
+        model.load(reset = false)
+        until { listings().size > before + 1 }
+        read.countDown()
+        until { !model.uiState.value.paging && model.uiState.value.stale != null }
+        assertNull(model.uiState.value.stalled)
     }
 
     // ---- a series move's preview ----
