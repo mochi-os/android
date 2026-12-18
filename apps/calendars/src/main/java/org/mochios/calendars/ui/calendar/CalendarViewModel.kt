@@ -655,7 +655,8 @@ class CalendarViewModel @Inject constructor(
      * Loads the next page, or the one before. An earlier page with nothing
      * new on it would leave nothing to see, so the search carries on back
      * until something lands or the first event is reached, as the web's list
-     * does. A page that fails stops the list paging on its own until Retry.
+     * does. A page that fails stops the list paging on its own until Retry,
+     * unless the list has [moved] on from it while it was read.
      */
     private fun paginate(forward: Boolean) {
         val state = _uiState.value
@@ -663,22 +664,18 @@ class CalendarViewModel @Inject constructor(
         if (if (forward) !hasLater(state) else !hasEarlier(state)) return
         viewModelScope.launch {
             _uiState.value = _uiState.value.copy(paging = true)
+            // The state the page in hand was asked for in.
+            var current = _uiState.value
             try {
                 do {
-                    val current = _uiState.value
                     val index = if (forward) current.latest + 1 else current.earliest - 1
                     val span = page(current.anchor, index, zone)
                     val (instances, truncated) = repository.wholeEvents(span.start, span.finish, shown(), zone.id)
                     // The page lands in the state as it is now, so whatever
-                    // changed while it was read stands; pages read again
-                    // meanwhile for another day or range leave it no place,
-                    // nor does a list sent back to its anchor meanwhile, which
-                    // an earlier page landing would pull away again.
+                    // changed while it was read stands, unless the list has
+                    // moved on from it.
                     val now = _uiState.value
-                    if (now.anchor != current.anchor || now.fetched != current.fetched ||
-                        now.earliest != current.earliest || now.latest != current.latest ||
-                        now.returning != current.returning
-                    ) {
+                    if (moved(current, now)) {
                         break
                     }
                     // Merged rather than appended: a multi-day occurrence
@@ -691,13 +688,30 @@ class CalendarViewModel @Inject constructor(
                         earliest = if (forward) now.earliest else index,
                         latest = if (forward) index else now.latest,
                     )
-                } while (!forward && !grew && hasEarlier(_uiState.value))
+                    current = _uiState.value
+                } while (!forward && !grew && hasEarlier(current))
                 _uiState.value = _uiState.value.copy(paging = false)
             } catch (e: Exception) {
-                _uiState.value = _uiState.value.copy(paging = false, stalled = Stalled(e.toMochiError(), forward))
+                val now = _uiState.value
+                _uiState.value = if (moved(current, now)) {
+                    now.copy(paging = false)
+                } else {
+                    now.copy(paging = false, stalled = Stalled(e.toMochiError(), forward))
+                }
             }
         }
     }
+
+    /**
+     * Whether the list moved on from [then], when a page was asked for, by
+     * [now]: pages read again for another day or range leave the page no
+     * place, nor does a list sent back to its anchor, which an earlier page
+     * landing would pull away again.
+     */
+    private fun moved(then: CalendarUiState, now: CalendarUiState): Boolean =
+        now.anchor != then.anchor || now.fetched != then.fetched ||
+            now.earliest != then.earliest || now.latest != then.latest ||
+            now.returning != then.returning
 
     /** Tries the list page that failed again. */
     fun resume() {

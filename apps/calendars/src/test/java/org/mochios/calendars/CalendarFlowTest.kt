@@ -89,7 +89,8 @@ class CalendarFlowTest {
 
     /**
      * Held until released: the preferences write, and a listing that starts
-     * at or after [held], which answers with a concert at its start. [first]
+     * at or after [held], which answers with a concert at its start, or with
+     * [failing], refuses. [first]
      * and [last] are the first and last events the bounds report; a first of
      * 0 is none.
      */
@@ -189,10 +190,14 @@ class CalendarFlowTest {
                         (request.requestUrl?.queryParameter("start")?.toLongOrNull() ?: 0) >= held -> {
                             paging?.await(10, TimeUnit.SECONDS)
                             val from = request.requestUrl?.queryParameter("start")?.toLongOrNull() ?: 0
-                            ok(
-                                """{"instances": [{"event": "e2", "calendar": "c1", "summary": "Concert",
-                                    "start": $from, "finish": ${from + 3_600}}], "truncated": false}""",
-                            )
+                            if (failing) {
+                                MockResponse().setResponseCode(500).setBody("""{"error": "down"}""")
+                            } else {
+                                ok(
+                                    """{"instances": [{"event": "e2", "calendar": "c1", "summary": "Concert",
+                                        "start": $from, "finish": ${from + 3_600}}], "truncated": false}""",
+                                )
+                            }
                         }
                         failing -> MockResponse().setResponseCode(500).setBody("""{"error": "down"}""")
                         holding in query.split(",") && cut != null -> ok("""{"instances": [$cut], "truncated": false}""")
@@ -2547,6 +2552,37 @@ class CalendarFlowTest {
         until { !model.uiState.value.paging }
         assertEquals(0, model.uiState.value.earliest)
         assertFalse(model.uiState.value.instances.any { it.event == "e2" })
+    }
+
+    /**
+     * Failing after Today, a page the list no longer wanted stopped it paging
+     * either way until Retry, its error at the foot of a list back on today.
+     */
+    @Test
+    fun `an earlier page that fails once the list is sent back to its anchor stalls nothing, one it still wants does`() {
+        val day = LocalDate.of(2026, 10, 5)
+        first = day.minusYears(1).atStartOfDay(london).toEpochSecond()
+        val model = model()
+        model.view(CalendarsSection.LIST)
+        until { model.uiState.value.preferences.view == "list" }
+        model.anchor(day)
+        until { model.uiState.value.fetched == day && !model.uiState.value.isLoading }
+        val read = CountDownLatch(1)
+        paging = read
+        held = 0
+        failing = true
+        val before = listings().size
+        model.earlier()
+        until { listings().size > before }
+        model.anchor(day)
+        read.countDown()
+        until { !model.uiState.value.paging }
+        assertNull(model.uiState.value.stalled)
+        paging = null
+        model.earlier()
+        until { model.uiState.value.stalled != null }
+        assertFalse(model.uiState.value.stalled!!.forward)
+        assertFalse(model.uiState.value.paging)
     }
 
     // ---- a series move's preview ----

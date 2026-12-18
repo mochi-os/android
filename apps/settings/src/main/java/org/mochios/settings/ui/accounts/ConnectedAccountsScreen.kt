@@ -232,8 +232,7 @@ fun ConnectedAccountsScreen(
         // granted; the identity itself stays until it is unlinked on the
         // Login page, and the confirmation says so.
         val provider = state.providers.firstOrNull { it.type == acc.type }
-        val revoking = provider?.flow == "oauth" && acc.granted.any { it != CAPABILITY_LOGIN }
-        val removal = removal(acc, revoking)
+        val removal = removal(acc, revocable(acc, provider))
         MochiAlertDialog(
             onDismissRequest = { deleting = null },
             title = when (removal) {
@@ -341,9 +340,9 @@ internal fun AccountRow(
     // An account the user signed in through carries what it has been granted
     // so far, which is the useful thing to say about it: "Sign-in" alone, or
     // "Sign-in and Calendar" once a calendar has been linked through it.
-    val oauth = provider?.flow == "oauth"
+    val oauth = isOauth(account, provider)
     val granted = LocalFormat.current.formatList(account.granted.map { capability -> capabilityLabel(capability) })
-    val revocable = oauth && account.granted.any { it != CAPABILITY_LOGIN }
+    val revocable = revocable(account, provider)
     // Only a sign-in provider grants the sign-in, so the grants decide alone:
     // the server leaves a provider out of its list once its sign-in is turned
     // off, while the account it linked still signs the user in.
@@ -637,6 +636,21 @@ private fun capabilityLabel(capability: String): String = when (capability) {
     "mcp" -> stringResource(R.string.accounts_capability_mcp)
     else -> capability
 }
+
+/**
+ * Whether a provider's sign-in owns [account]. Its grants say so as well as
+ * its [provider]'s listing, since the server stops listing a provider whose
+ * sign-in is turned off and only such a provider grants the sign-in.
+ */
+internal fun isOauth(account: ConnectedAccount, provider: Provider?): Boolean =
+    provider?.flow == "oauth" || CAPABILITY_LOGIN in account.granted
+
+/**
+ * Whether removing [account] revokes what a provider's sign-in granted it
+ * besides the sign-in, which stays until it is unlinked on the Login page.
+ */
+internal fun revocable(account: ConnectedAccount, provider: Provider?): Boolean =
+    isOauth(account, provider) && account.granted.any { it != CAPABILITY_LOGIN }
 
 /**
  * What removing an account does, for its confirmation to say: revoking a

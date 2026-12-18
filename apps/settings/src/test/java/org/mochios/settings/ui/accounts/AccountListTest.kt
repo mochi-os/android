@@ -170,6 +170,29 @@ class AccountListTest {
     }
 
     /**
+     * Such an account read "Connected", and one holding a calendar offered
+     * Remove, though removing it only revokes the calendar.
+     */
+    @Test
+    fun `a sign-in account whose provider the server no longer lists still reads what it was granted`() {
+        rule.setContent {
+            AccountRow(
+                account = ConnectedAccount(id = "o", type = "google", identifier = "ada@example.org", granted = listOf("login", "calendar")),
+                providers = emptyList(),
+                onVerify = {},
+                onSettings = {},
+                onTest = {},
+                onRemove = {},
+                onToggleNotify = {},
+                onSetAiDefault = {},
+            )
+        }
+        rule.onNodeWithText("Sign-in and Calendar").assertExists()
+        rule.onNodeWithContentDescription(context.getString(R.string.networks_account_actions)).performClick()
+        rule.onNodeWithText(context.getString(R.string.accounts_revoke)).assertExists()
+    }
+
+    /**
      * Saving the dialog as it opened wrote the name it showed, the address of
      * an account with no name of its own, over the empty label.
      */

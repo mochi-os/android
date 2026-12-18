@@ -7,6 +7,7 @@ package org.mochios.settings.ui.accounts
 
 import com.google.gson.Gson
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Test
 import org.mochios.settings.api.ConnectedAccount
 
@@ -45,5 +46,20 @@ class RemovalTest {
     fun `a sign-in provider's grants are revoked`() {
         val acc = parse("""{"id": "g1", "type": "google", "identifier": "me@example.com"}""")
         assertEquals(Removal.Revoke, removal(acc, revoking = true))
+    }
+
+    /**
+     * The server stops listing a provider whose sign-in is turned off, and
+     * its account holding a calendar was then confirmed as a plain removal,
+     * though removing it only revokes the calendar.
+     */
+    @Test
+    fun `a sign-in provider's grants are revoked though the server no longer lists it`() {
+        val acc = parse("""{"id": "g1", "type": "google", "identifier": "me@example.com", "granted": ["login", "calendar"]}""")
+        assertEquals(Removal.Revoke, removal(acc, revocable(acc, null)))
+        val signin = parse("""{"id": "g2", "type": "github", "identifier": "me@example.com", "granted": ["login"]}""")
+        assertFalse(revocable(signin, null))
+        val other = parse("""{"id": "a1", "type": "claude", "identifier": "", "granted": ["ai"]}""")
+        assertFalse(revocable(other, null))
     }
 }
