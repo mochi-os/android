@@ -707,4 +707,5 @@
     <string name="system_users_unlock">Debloke koneksyon</string>
     <string name="system_users_toast_unlocked">Koneksyon debloke</string>
     <string name="system_users_toast_unlock_failed">Pa t kapab debloke koneksyon</string>
+    <string name="networks_failure_encryption">Yo pa ka li mesaj chifre yo jiskaske kont sa a konekte ankò</string>
 </resources>

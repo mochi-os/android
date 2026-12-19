@@ -747,4 +747,5 @@
     <string name="system_users_unlock">Iftaħ l-aċċess</string>
     <string name="system_users_toast_unlocked">L-aċċess infetaħ</string>
     <string name="system_users_toast_unlock_failed">Ma rnexxiex jinfetaħ l-aċċess</string>
+    <string name="networks_failure_encryption">Il-messaġġi kriptati ma jistgħux jinqraw sakemm dan il-kont jerġa\' jiġi marbut</string>
 </resources>

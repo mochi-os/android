@@ -708,4 +708,5 @@
     <string name="system_users_unlock">సైన్-ఇన్ అన్‌లాక్ చేయండి</string>
     <string name="system_users_toast_unlocked">సైన్-ఇన్ అన్‌లాక్ అయింది</string>
     <string name="system_users_toast_unlock_failed">సైన్-ఇన్ అన్‌లాక్ చేయడం విఫలమైంది</string>
+    <string name="networks_failure_encryption">ఈ ఖాతాను మళ్లీ లింక్ చేసే వరకు ఎన్‌క్రిప్ట్ చేసిన సందేశాలను చదవలేరు</string>
 </resources>

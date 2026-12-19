@@ -708,4 +708,5 @@
     <string name="system_users_unlock">אויפֿשליסן אַרײַנלאָגירן</string>
     <string name="system_users_toast_unlocked">אַרײַנלאָגירן אויפֿגעשלאָסן</string>
     <string name="system_users_toast_unlock_failed">האָט נישט געקענט אויפֿשליסן דאָס אַרײַנלאָגירן</string>
+    <string name="networks_failure_encryption">פֿאַרשליסלטע מעלדונגען קענען נישט געלייענט ווערן ביז דער חשבון ווערט ווידער פֿאַרבונדן</string>
 </resources>

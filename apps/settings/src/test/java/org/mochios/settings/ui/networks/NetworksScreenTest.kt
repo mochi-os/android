@@ -505,6 +505,7 @@ class NetworksScreenTest {
             "closed" to R.string.networks_failure_closed,
             "blocked" to R.string.networks_failure_blocked,
             "signed_out" to R.string.networks_failure_signed_out,
+            "encryption" to R.string.networks_failure_encryption,
             "failed" to R.string.networks_failure_failed,
             "unknown" to R.string.networks_failure_failed,
         )

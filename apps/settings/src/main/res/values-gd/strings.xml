@@ -734,4 +734,5 @@
     <string name="system_users_unlock">Thoir a\' ghlas far a\' chlàraidh a-steach</string>
     <string name="system_users_toast_unlocked">Chaidh an glas a thoirt far a\' chlàraidh a-steach</string>
     <string name="system_users_toast_unlock_failed">Cha b\' urrainn dhuinn an glas a thoirt far a\' chlàraidh a-steach</string>
+    <string name="networks_failure_encryption">Cha ghabh teachdaireachdan crioptaichte an leughadh gus an tèid an cunntas seo a cheangal a-rithist</string>
 </resources>

@@ -708,4 +708,5 @@
     <string name="system_users_unlock">സൈൻ ഇൻ അൺലോക്ക് ചെയ്യുക</string>
     <string name="system_users_toast_unlocked">സൈൻ ഇൻ അൺലോക്ക് ചെയ്തു</string>
     <string name="system_users_toast_unlock_failed">സൈൻ ഇൻ അൺലോക്ക് ചെയ്യാനായില്ല</string>
+    <string name="networks_failure_encryption">ഈ അക്കൗണ്ട് വീണ്ടും ലിങ്ക് ചെയ്യുന്നതുവരെ എൻക്രിപ്റ്റ് ചെയ്ത സന്ദേശങ്ങൾ വായിക്കാനാകില്ല</string>
 </resources>

@@ -726,4 +726,5 @@
     <string name="system_users_unlock">Odomknúť prihlásenie</string>
     <string name="system_users_toast_unlocked">Prihlásenie odomknuté</string>
     <string name="system_users_toast_unlock_failed">Odomknutie prihlásenia zlyhalo</string>
+    <string name="networks_failure_encryption">Šifrované správy nemožno prečítať, kým tento účet znova neprepojíte</string>
 </resources>

@@ -708,4 +708,5 @@
     <string name="system_users_unlock">ਸਾਈਨ-ਇਨ ਅਨਲੌਕ ਕਰੋ</string>
     <string name="system_users_toast_unlocked">ਸਾਈਨ-ਇਨ ਅਨਲੌਕ ਹੋ ਗਿਆ</string>
     <string name="system_users_toast_unlock_failed">ਸਾਈਨ-ਇਨ ਅਨਲੌਕ ਨਹੀਂ ਹੋ ਸਕਿਆ</string>
+    <string name="networks_failure_encryption">ਜਦੋਂ ਤੱਕ ਇਹ ਖਾਤਾ ਦੁਬਾਰਾ ਲਿੰਕ ਨਹੀਂ ਹੁੰਦਾ, ਇਨਕ੍ਰਿਪਟ ਕੀਤੇ ਸੁਨੇਹੇ ਪੜ੍ਹੇ ਨਹੀਂ ਜਾ ਸਕਦੇ</string>
 </resources>

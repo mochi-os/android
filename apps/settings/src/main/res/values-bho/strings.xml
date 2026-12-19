@@ -708,4 +708,5 @@
     <string name="system_users_unlock">साइन-इन अनलॉक करीं</string>
     <string name="system_users_toast_unlocked">साइन-इन अनलॉक हो गइल</string>
     <string name="system_users_toast_unlock_failed">साइन-इन अनलॉक ना हो पाइल</string>
+    <string name="networks_failure_encryption">ई खाता फेर से जोड़ल ना जाई तबले एन्क्रिप्टेड संदेश ना पढ़ल जा सकी</string>
 </resources>

@@ -696,4 +696,5 @@
     <string name="system_users_unlock">サインインのロックを解除</string>
     <string name="system_users_toast_unlocked">サインインのロックを解除しました</string>
     <string name="system_users_toast_unlock_failed">サインインのロックを解除できませんでした</string>
+    <string name="networks_failure_encryption">このアカウントを再度リンクするまで、暗号化されたメッセージは読めません</string>
 </resources>

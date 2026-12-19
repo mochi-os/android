@@ -708,4 +708,5 @@
     <string name="system_users_unlock">Кіруді бұғаттан шығару</string>
     <string name="system_users_toast_unlocked">Кіру бұғаттан шығарылды</string>
     <string name="system_users_toast_unlock_failed">Кіруді бұғаттан шығару сәтсіз аяқталды</string>
+    <string name="networks_failure_encryption">Бұл тіркелгі қайта байланыстырылмайынша шифрланған хабарларды оқу мүмкін емес</string>
 </resources>

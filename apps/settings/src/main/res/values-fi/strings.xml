@@ -708,4 +708,5 @@
     <string name="system_users_unlock">Avaa kirjautumisen lukitus</string>
     <string name="system_users_toast_unlocked">Kirjautumisen lukitus avattu</string>
     <string name="system_users_toast_unlock_failed">Kirjautumisen lukituksen avaaminen epäonnistui</string>
+    <string name="networks_failure_encryption">Salattuja viestejä ei voi lukea, ennen kuin tämä tili yhdistetään uudelleen</string>
 </resources>

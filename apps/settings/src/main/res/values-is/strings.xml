@@ -708,4 +708,5 @@
     <string name="system_users_unlock">Aflæsa innskráningu</string>
     <string name="system_users_toast_unlocked">Innskráning aflæst</string>
     <string name="system_users_toast_unlock_failed">Ekki tókst að aflæsa innskráningu</string>
+    <string name="networks_failure_encryption">Ekki er hægt að lesa dulkóðuð skilaboð fyrr en þessi aðgangur hefur verið tengdur aftur</string>
 </resources>

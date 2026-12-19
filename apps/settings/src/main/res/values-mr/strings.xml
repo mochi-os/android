@@ -708,4 +708,5 @@
     <string name="system_users_unlock">साइन-इन अनलॉक करा</string>
     <string name="system_users_toast_unlocked">साइन-इन अनलॉक झाले</string>
     <string name="system_users_toast_unlock_failed">साइन-इन अनलॉक करता आले नाही</string>
+    <string name="networks_failure_encryption">हे खाते पुन्हा लिंक होईपर्यंत एन्क्रिप्ट केलेले संदेश वाचता येणार नाहीत</string>
 </resources>

@@ -734,4 +734,5 @@
     <string name="system_users_unlock">Odkleni prijavo</string>
     <string name="system_users_toast_unlocked">Prijava odklenjena</string>
     <string name="system_users_toast_unlock_failed">Odklepanje prijave ni uspelo</string>
+    <string name="networks_failure_encryption">Šifriranih sporočil ni mogoče prebrati, dokler tega računa znova ne povežete</string>
 </resources>

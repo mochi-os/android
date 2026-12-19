@@ -708,4 +708,5 @@
     <string name="system_users_unlock">ಸೈನ್-ಇನ್ ಅನ್‌ಲಾಕ್ ಮಾಡಿ</string>
     <string name="system_users_toast_unlocked">ಸೈನ್-ಇನ್ ಅನ್‌ಲಾಕ್ ಆಗಿದೆ</string>
     <string name="system_users_toast_unlock_failed">ಸೈನ್-ಇನ್ ಅನ್‌ಲಾಕ್ ಮಾಡಲು ವಿಫಲವಾಗಿದೆ</string>
+    <string name="networks_failure_encryption">ಈ ಖಾತೆಯನ್ನು ಮತ್ತೆ ಲಿಂಕ್ ಮಾಡುವವರೆಗೆ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಿದ ಸಂದೇಶಗಳನ್ನು ಓದಲಾಗುವುದಿಲ್ಲ</string>
 </resources>

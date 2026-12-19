@@ -78,13 +78,13 @@ class DrainQueueTest {
     }
 
     @Test
-    fun `a drain names the device and acks only what this phone delivered`() {
+    fun `a drain names the device and acks every row the server answered for it`() {
         server.enqueue(
             MockResponse().setBody(
                 """{"data": [
                     {"subscription": "mine", "payload": "{\"title\": \"one\"}", "account": "a1", "event": "e1"},
                     {"subscription": "theirs", "payload": "{\"title\": \"two\"}", "account": "a2", "event": "e2"}
-                ]}"""
+                ], "device": "device1"}"""
             )
         )
         server.enqueue(MockResponse().setBody("{}"))
@@ -98,28 +98,17 @@ class DrainQueueTest {
         assertEquals("THE POINT: so does the ack", "device1", ack.getHeader("Device"))
         val events = JSONArray(URLDecoder.decode(ack.body.readUtf8().removePrefix("events="), "UTF-8"))
         assertEquals(
-            "THE POINT: another phone's push is not acked, so its queued row stays for it",
-            listOf("a1"),
+            "THE POINT: a row this phone could not deliver is acked too, since the server answers this phone's rows alone and no other will take it",
+            listOf("a1", "a2"),
             (0 until events.length()).map { i -> events.getJSONObject(i).getString("account") },
         )
     }
 
-    @Test
-    fun `nothing delivered is nothing acked`() {
-        server.enqueue(
-            MockResponse().setBody(
-                """{"data": [{"subscription": "theirs", "payload": "{\"title\": \"two\"}", "account": "a2", "event": "e2"}]}"""
-            )
-        )
-        drainQueue(OkHttpClient(), server.url("/").toString(), "token1", "device1", deliveries) { _, _ -> false }
-        assertEquals("/notifications/-/push/drain", server.takeRequest(5, TimeUnit.SECONDS)!!.path)
-        assertNull("THE POINT: no ack is sent for another phone's push", server.takeRequest(1, TimeUnit.SECONDS))
-    }
-
-    private fun page(vararg events: String) = MockResponse().setBody(
+    // A page the server answered for [device], or the whole queue for none.
+    private fun page(vararg events: String, device: String? = "device1") = MockResponse().setBody(
         JSONObject().put("data", JSONArray(events.map { id ->
             JSONObject().put("subscription", "s1").put("payload", "{}").put("account", "a1").put("event", id)
-        })).toString()
+        })).apply { if (device != null) put("device", device) }.toString()
     )
 
     // The server answers a page of the queue at a time, oldest first.
@@ -142,16 +131,60 @@ class DrainQueueTest {
         assertNull("and no more once a page is empty", server.takeRequest(1, TimeUnit.SECONDS))
     }
 
+    // A push account still bound to this phone whose subscription the phone
+    // has dropped keeps queueing rows it cannot deliver, the oldest first.
     @Test
-    fun `a page with a push this phone could not deliver ends the drain`() {
+    fun `a page of pushes this phone cannot deliver does not hold back the pushes behind it`() {
         server.enqueue(page("e1", "e2"))
         server.enqueue(MockResponse().setBody("{}"))
+        server.enqueue(page("e3"))
+        server.enqueue(MockResponse().setBody("{}"))
+        server.enqueue(page())
+        val delivered = mutableListOf<String>()
         var offered = 0
-        // The first is delivered and acked; the second is not.
-        drainQueue(OkHttpClient(), server.url("/").toString(), "token1", "device1", deliveries) { _, _ -> offered++ == 0 }
+        // The first page's two are refused; the next page's one is delivered.
+        drainQueue(OkHttpClient(), server.url("/").toString(), "token1", "device1", deliveries) { _, _ ->
+            (++offered > 2).also { if (it) delivered += "e$offered" }
+        }
+        assertEquals("THE POINT: the push behind them is delivered", listOf("e3"), delivered)
         assertEquals("/notifications/-/push/drain", server.takeRequest(5, TimeUnit.SECONDS)!!.path)
-        assertEquals("/notifications/-/push/ack", server.takeRequest(5, TimeUnit.SECONDS)!!.path)
-        assertNull("THE POINT: the same rows are not asked for again", server.takeRequest(1, TimeUnit.SECONDS))
+        val ack = server.takeRequest(5, TimeUnit.SECONDS)!!
+        val events = JSONArray(URLDecoder.decode(ack.body.readUtf8().removePrefix("events="), "UTF-8"))
+        assertEquals(
+            "THE POINT: the refused ones are acked, so the next drain is not answered them again",
+            listOf("e1", "e2"),
+            (0 until events.length()).map { i -> events.getJSONObject(i).getString("event") },
+        )
+    }
+
+    // A server from before devices, or one that does not know this phone,
+    // answers the whole queue, the user's other phones' rows among it.
+    @Test
+    fun `a push refused from a whole-queue answer is left for the phone it is queued for`() {
+        server.enqueue(page("e1", "e2", device = null))
+        server.enqueue(MockResponse().setBody("{}"))
+        var offered = 0
+        drainQueue(OkHttpClient(), server.url("/").toString(), "token1", "device1", deliveries) { _, _ ->
+            ++offered == 2
+        }
+        assertEquals("/notifications/-/push/drain", server.takeRequest(5, TimeUnit.SECONDS)!!.path)
+        val ack = server.takeRequest(5, TimeUnit.SECONDS)!!
+        val events = JSONArray(URLDecoder.decode(ack.body.readUtf8().removePrefix("events="), "UTF-8"))
+        assertEquals(
+            "THE POINT: only the row this phone delivered is acked; the refused one may be another phone's",
+            listOf("e2"),
+            (0 until events.length()).map { i -> events.getJSONObject(i).getString("event") },
+        )
+        assertNull("and the drain ends, as the next page would answer the refused row again", server.takeRequest(1, TimeUnit.SECONDS))
+    }
+
+    @Test
+    fun `an answer for another device is the whole queue's`() {
+        server.enqueue(page("e1", device = "device2"))
+        server.enqueue(MockResponse().setBody("{}"))
+        drainQueue(OkHttpClient(), server.url("/").toString(), "token1", "device1", deliveries) { _, _ -> false }
+        assertEquals("/notifications/-/push/drain", server.takeRequest(5, TimeUnit.SECONDS)!!.path)
+        assertNull("THE POINT: a row answered for another device is not acked", server.takeRequest(1, TimeUnit.SECONDS))
     }
 
     @Test

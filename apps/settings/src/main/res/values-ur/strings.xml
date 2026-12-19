@@ -708,4 +708,5 @@
     <string name="system_users_unlock">سائن ان ان لاک کریں</string>
     <string name="system_users_toast_unlocked">سائن ان ان لاک ہو گیا</string>
     <string name="system_users_toast_unlock_failed">سائن ان ان لاک نہیں ہو سکا</string>
+    <string name="networks_failure_encryption">جب تک یہ اکاؤنٹ دوبارہ لنک نہیں ہوتا، مرموز پیغامات پڑھے نہیں جا سکتے</string>
 </resources>

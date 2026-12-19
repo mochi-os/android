@@ -707,4 +707,5 @@
     <string name="system_users_unlock">Yaykuyta kichay</string>
     <string name="system_users_toast_unlocked">Yaykuyqa kichasqañam</string>
     <string name="system_users_toast_unlock_failed">Manam yaykuyta kichayta atikurqanchu</string>
+    <string name="networks_failure_encryption">Pakasqa willakuykunaqa manam ñawinchakuyta atikunchu kay cuenta yapamanta tinkichisqa kanankama</string>
 </resources>

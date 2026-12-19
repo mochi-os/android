@@ -695,4 +695,5 @@
     <string name="system_users_unlock">ປົດລັອກການເຂົ້າສູ່ລະບົບ</string>
     <string name="system_users_toast_unlocked">ປົດລັອກການເຂົ້າສູ່ລະບົບແລ້ວ</string>
     <string name="system_users_toast_unlock_failed">ປົດລັອກການເຂົ້າສູ່ລະບົບບໍ່ສຳເລັດ</string>
+    <string name="networks_failure_encryption">ບໍ່ສາມາດອ່ານຂໍ້ຄວາມທີ່ເຂົ້າລະຫັດໄດ້ ຈົນກວ່າບັນຊີນີ້ຈະຖືກເຊື່ອມຕໍ່ອີກຄັ້ງ</string>
 </resources>

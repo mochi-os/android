@@ -708,4 +708,5 @@
     <string name="system_users_unlock">Bejelentkezés feloldása</string>
     <string name="system_users_toast_unlocked">Bejelentkezés feloldva</string>
     <string name="system_users_toast_unlock_failed">Nem sikerült feloldani a bejelentkezést</string>
+    <string name="networks_failure_encryption">A titkosított üzenetek nem olvashatók, amíg ezt a fiókot újra össze nem kapcsolod</string>
 </resources>

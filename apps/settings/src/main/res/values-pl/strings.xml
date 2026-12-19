@@ -734,4 +734,5 @@
     <string name="system_users_unlock">Odblokuj logowanie</string>
     <string name="system_users_toast_unlocked">Logowanie odblokowane</string>
     <string name="system_users_toast_unlock_failed">Nie udało się odblokować logowania</string>
+    <string name="networks_failure_encryption">Zaszyfrowanych wiadomości nie można odczytać, dopóki to konto nie zostanie ponownie połączone</string>
 </resources>

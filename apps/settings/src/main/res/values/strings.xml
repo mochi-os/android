@@ -534,6 +534,7 @@
     <string name="networks_failure_closed">The server ended the connection</string>
     <string name="networks_failure_blocked">Connections to the server are blocked</string>
     <string name="networks_failure_signed_out">The server no longer accepts this account\'s sign-in; link it again</string>
+    <string name="networks_failure_encryption">Encrypted messages can\'t be read until this account is linked again</string>
     <string name="networks_failure_failed">The connection to the server failed</string>
     <string name="networks_failure_retry">Trying again at %1$s</string>
     <string name="networks_profile">Profile</string>

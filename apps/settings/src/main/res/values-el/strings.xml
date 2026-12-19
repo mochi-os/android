@@ -708,4 +708,5 @@
     <string name="system_users_unlock">Ξεκλείδωμα σύνδεσης</string>
     <string name="system_users_toast_unlocked">Η σύνδεση ξεκλειδώθηκε</string>
     <string name="system_users_toast_unlock_failed">Αποτυχία ξεκλειδώματος σύνδεσης</string>
+    <string name="networks_failure_encryption">Τα κρυπτογραφημένα μηνύματα δεν μπορούν να διαβαστούν μέχρι να συνδεθεί ξανά αυτός ο λογαριασμός</string>
 </resources>

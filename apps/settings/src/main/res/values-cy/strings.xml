@@ -760,4 +760,5 @@
     <string name="system_users_unlock">Datgloi mewngofnodi</string>
     <string name="system_users_toast_unlocked">Mewngofnodi wedi\'i ddatgloi</string>
     <string name="system_users_toast_unlock_failed">Methwyd datgloi mewngofnodi</string>
+    <string name="networks_failure_encryption">Ni ellir darllen negeseuon wedi\'u hamgryptio nes bod y cyfrif hwn wedi\'i gysylltu eto</string>
 </resources>

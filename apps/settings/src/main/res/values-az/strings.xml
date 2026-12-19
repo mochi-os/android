@@ -708,4 +708,5 @@
     <string name="system_users_unlock">Girişin kilidini aç</string>
     <string name="system_users_toast_unlocked">Girişin kilidi açıldı</string>
     <string name="system_users_toast_unlock_failed">Girişin kilidini açmaq alınmadı</string>
+    <string name="networks_failure_encryption">Bu hesab yenidən bağlanana qədər şifrələnmiş mesajlar oxuna bilməz</string>
 </resources>

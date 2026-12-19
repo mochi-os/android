@@ -711,4 +711,5 @@
     <string name="system_users_unlock">Desbloqueja l\'inici de sessió</string>
     <string name="system_users_toast_unlocked">S\'ha desbloquejat l\'inici de sessió</string>
     <string name="system_users_toast_unlock_failed">No s\'ha pogut desbloquejar l\'inici de sessió</string>
+    <string name="networks_failure_encryption">Els missatges xifrats no es poden llegir fins que aquest compte es torni a vincular</string>
 </resources>

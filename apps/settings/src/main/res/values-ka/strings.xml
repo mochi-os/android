@@ -708,4 +708,5 @@
     <string name="system_users_unlock">შესვლის განბლოკვა</string>
     <string name="system_users_toast_unlocked">შესვლა განბლოკილია</string>
     <string name="system_users_toast_unlock_failed">შესვლის განბლოკვა ვერ მოხერხდა</string>
+    <string name="networks_failure_encryption">დაშიფრული შეტყობინებების წაკითხვა შეუძლებელია, სანამ ეს ანგარიში ხელახლა არ დაუკავშირდება</string>
 </resources>

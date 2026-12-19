@@ -708,4 +708,5 @@
     <string name="system_users_unlock">Aanmelding ontgrendelen</string>
     <string name="system_users_toast_unlocked">Aanmelding ontgrendeld</string>
     <string name="system_users_toast_unlock_failed">Aanmelding ontgrendelen mislukt</string>
+    <string name="networks_failure_encryption">Versleutelde berichten kunnen pas worden gelezen als dit account opnieuw is gekoppeld</string>
 </resources>

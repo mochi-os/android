@@ -110,4 +110,5 @@
     <string name="notifications_rss_delete_message">Hiermee wordt deze feed definitief verwijderd. RSS-lezers die hem gebruiken, hebben geen toegang meer tot je meldingen.</string>
     <string name="handles_give_failed">Kon de gebruikersnaam niet toekennen</string>
     <string name="sessions_revoke_token_message">Niets dat het gebruikt, kan nog in jouw naam handelen.</string>
+    <string name="networks_failure_encryption">Versleutelde berichten kunnen pas worden gelezen als dit account opnieuw gekoppeld is</string>
 </resources>

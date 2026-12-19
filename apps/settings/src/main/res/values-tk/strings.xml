@@ -708,4 +708,5 @@
     <string name="system_users_unlock">Girişi aç</string>
     <string name="system_users_toast_unlocked">Giriş açyldy</string>
     <string name="system_users_toast_unlock_failed">Girişi açyp bolmady</string>
+    <string name="networks_failure_encryption">Bu hasap täzeden baglanýança şifrlenen habarlary okap bolmaýar</string>
 </resources>

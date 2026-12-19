@@ -708,4 +708,5 @@
     <string name="system_users_unlock">સાઇન-ઇન અનલૉક કરો</string>
     <string name="system_users_toast_unlocked">સાઇન-ઇન અનલૉક થયું</string>
     <string name="system_users_toast_unlock_failed">સાઇન-ઇન અનલૉક કરી શકાયું નહીં</string>
+    <string name="networks_failure_encryption">આ એકાઉન્ટ ફરીથી લિંક ન થાય ત્યાં સુધી એન્ક્રિપ્ટેડ સંદેશા વાંચી શકાશે નહીં</string>
 </resources>

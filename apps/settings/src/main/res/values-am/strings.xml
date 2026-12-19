@@ -708,4 +708,5 @@
     <string name="system_users_unlock">መግቢያን ክፈት</string>
     <string name="system_users_toast_unlocked">መግቢያ ተከፍቷል</string>
     <string name="system_users_toast_unlock_failed">መግቢያን መክፈት አልተሳካም</string>
+    <string name="networks_failure_encryption">ይህ መለያ እንደገና እስኪገናኝ ድረስ የተመሰጠሩ መልዕክቶችን ማንበብ አይቻልም</string>
 </resources>

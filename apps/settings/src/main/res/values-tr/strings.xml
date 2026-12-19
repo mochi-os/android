@@ -708,4 +708,5 @@
     <string name="system_users_unlock">Oturum açma kilidini kaldır</string>
     <string name="system_users_toast_unlocked">Oturum açma kilidi kaldırıldı</string>
     <string name="system_users_toast_unlock_failed">Oturum açma kilidi kaldırılamadı</string>
+    <string name="networks_failure_encryption">Bu hesap yeniden bağlanana kadar şifreli mesajlar okunamaz</string>
 </resources>

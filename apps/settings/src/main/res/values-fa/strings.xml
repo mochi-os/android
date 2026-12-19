@@ -708,4 +708,5 @@
     <string name="system_users_unlock">باز کردن قفل ورود</string>
     <string name="system_users_toast_unlocked">قفل ورود باز شد</string>
     <string name="system_users_toast_unlock_failed">باز کردن قفل ورود ناموفق بود</string>
+    <string name="networks_failure_encryption">تا وقتی این حساب دوباره پیوند داده نشود، پیام‌های رمزگذاری‌شده خوانده نمی‌شوند</string>
 </resources>

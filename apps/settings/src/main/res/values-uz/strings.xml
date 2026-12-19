@@ -708,4 +708,5 @@
     <string name="system_users_unlock">Kirishni blokdan chiqarish</string>
     <string name="system_users_toast_unlocked">Kirish blokdan chiqarildi</string>
     <string name="system_users_toast_unlock_failed">Kirishni blokdan chiqarib bo\'lmadi</string>
+    <string name="networks_failure_encryption">Bu hisob qayta bog‘lanmaguncha shifrlangan xabarlarni o‘qib bo‘lmaydi</string>
 </resources>

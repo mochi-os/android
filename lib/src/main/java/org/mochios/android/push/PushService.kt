@@ -573,13 +573,17 @@ internal fun receivePush(
 /**
  * Fetch what [server] queued at `/notifications/-/push/drain` for [token] and
  * this [device], hand each push to [dispatch] on [deliveries], the queue live
- * pushes are delivered on one at a time, and ack those it answers delivered.
- * A push it does not deliver is another phone's, whose row stays for it. The
- * ack is a separate POST, so a crash mid-drain leaves the rows for the next
- * open. The server answers a page at a time, oldest first, so the next page
- * is asked for while the last was delivered and acked whole, up to
- * [DRAIN_PAGES] pages; a row this phone could not deliver ends the drain, as
- * the next page would answer it again.
+ * pushes are delivered on one at a time, and ack those it delivered. Where the
+ * server says it answered for this [device] alone (the Device header, which a
+ * server names back as `device`), a push [dispatch] refuses (its subscription
+ * gone from this phone, or registered to another package) is one no other
+ * phone will take: acked with the rest, it does not head every page until it
+ * ages out. A server that answered the whole queue (one from before devices,
+ * or a device it does not know) holds the user's other phones' rows too, and
+ * a refused row is left for them. The ack is a separate POST, so a crash
+ * mid-drain leaves the rows for the next open. The server answers a page at a
+ * time, oldest first, so the next page is asked for while the last was acked
+ * whole, up to [DRAIN_PAGES] pages.
  */
 internal fun drainQueue(
     client: OkHttpClient,
@@ -597,7 +601,7 @@ internal fun drainQueue(
 /** The most pages one [drainQueue] asks for, so a queue that refills as it drains cannot hold the socket's opening. */
 internal const val DRAIN_PAGES = 20
 
-/** One page of [drainQueue]: true when it held rows and each was delivered and acked, so another may wait. */
+/** One page of [drainQueue]: true when it held rows and each was acked, so another may follow. */
 private fun drainPage(
     client: OkHttpClient,
     server: String,
@@ -616,13 +620,16 @@ private fun drainPage(
         .post("".toRequestBody("application/x-www-form-urlencoded".toMediaType()))
         .build()
     return runCatching {
-        val queued = client.newCall(request).execute().use { resp ->
+        val answer = client.newCall(request).execute().use { resp ->
             if (!resp.isSuccessful) {
                 Log.w(PushService.TAG, "/notifications/-/push/drain returned ${resp.code}")
                 return@runCatching false
             }
-            JSONObject(resp.body.string()).optJSONArray("data") ?: return@runCatching false
+            JSONObject(resp.body.string())
         }
+        val queued = answer.optJSONArray("data") ?: return@runCatching false
+        // The server answered this phone's rows alone: none is another's.
+        val own = device.isNotBlank() && answer.optString("device") == device
         if (queued.length() == 0) return@runCatching false
         Log.i(PushService.TAG, "Draining ${queued.length()} queued event(s)")
         val acks = org.json.JSONArray()
@@ -635,9 +642,8 @@ private fun drainPage(
                 val payload = event.optString("payload")
                 val account = event.optString("account")
                 val eventId = event.optString("event")
-                if (subId.isBlank() || payload.isBlank()) continue
-                if (!dispatch(subId, payload)) continue
-                if (account.isNotBlank() && eventId.isNotBlank()) {
+                val delivered = subId.isNotBlank() && payload.isNotBlank() && dispatch(subId, payload)
+                if ((delivered || own) && account.isNotBlank() && eventId.isNotBlank()) {
                     acks.put(JSONObject().put("account", account).put("event", eventId))
                 }
             }
@@ -650,8 +656,8 @@ private fun drainPage(
 /**
  * Ack [acks], each an account and event, so [server] drops their queued rows:
  * only those of this [device]'s push accounts, which the Device header names.
+ * Answers whether the server took them.
  */
-/** Ack [acks] on [server]; answers whether the server took them. */
 internal fun ackPushes(client: OkHttpClient, server: String, token: String, device: String, acks: org.json.JSONArray): Boolean {
     val url = server.trimEnd('/') + "/notifications/-/push/ack"
     val form = okhttp3.FormBody.Builder()

@@ -708,4 +708,5 @@
     <string name="system_users_unlock">Ontsluit aanmelding</string>
     <string name="system_users_toast_unlocked">Aanmelding ontsluit</string>
     <string name="system_users_toast_unlock_failed">Kon nie aanmelding ontsluit nie</string>
+    <string name="networks_failure_encryption">Geënkripteerde boodskappe kan nie gelees word voordat hierdie rekening weer gekoppel is nie</string>
 </resources>

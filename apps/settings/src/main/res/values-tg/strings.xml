@@ -707,4 +707,5 @@
     <string name="system_users_unlock">Кушодани қулфи воридшавӣ</string>
     <string name="system_users_toast_unlocked">Қулфи воридшавӣ кушода шуд</string>
     <string name="system_users_toast_unlock_failed">Кушодани қулфи воридшавӣ иҷро нашуд</string>
+    <string name="networks_failure_encryption">То ин ҳисоб дубора пайваст нашавад, паёмҳои рамзгузоришударо хондан ғайриимкон аст</string>
 </resources>

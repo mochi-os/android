@@ -708,4 +708,5 @@
     <string name="system_users_unlock">ننوتل خلاص کړئ</string>
     <string name="system_users_toast_unlocked">ننوتل خلاص شو</string>
     <string name="system_users_toast_unlock_failed">د ننوتلو خلاصول ناکام شول</string>
+    <string name="networks_failure_encryption">تر هغه چې دا حساب بیا ونښلول شي، کوډ شوي پیغامونه نشي لوستل کېدای</string>
 </resources>

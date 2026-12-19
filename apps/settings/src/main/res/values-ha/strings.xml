@@ -708,4 +708,5 @@
     <string name="system_users_unlock">Buɗe shiga</string>
     <string name="system_users_toast_unlocked">An buɗe shiga</string>
     <string name="system_users_toast_unlock_failed">An kasa buɗe shiga</string>
+    <string name="networks_failure_encryption">Ba za a iya karanta saƙonnin da aka ɓoye ba har sai an sake haɗa wannan asusun</string>
 </resources>

@@ -734,4 +734,5 @@
     <string name="system_users_unlock">Разблакіраваць уваход</string>
     <string name="system_users_toast_unlocked">Уваход разблакіраваны</string>
     <string name="system_users_toast_unlock_failed">Не ўдалося разблакіраваць уваход</string>
+    <string name="networks_failure_encryption">Зашыфраваныя паведамленні нельга прачытаць, пакуль гэты ўліковы запіс не будзе звязаны зноў</string>
 </resources>

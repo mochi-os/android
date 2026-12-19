@@ -708,4 +708,5 @@
     <string name="system_users_unlock">Ապակողպել մուտքը</string>
     <string name="system_users_toast_unlocked">Մուտքն ապակողպված է</string>
     <string name="system_users_toast_unlock_failed">Չհաջողվեց ապակողպել մուտքը</string>
+    <string name="networks_failure_encryption">Գաղտնագրված հաղորդագրությունները հնարավոր չէ կարդալ, քանի դեռ այս հաշիվը նորից չի կապվել</string>
 </resources>

@@ -696,4 +696,5 @@
     <string name="system_users_unlock">解除登录锁定</string>
     <string name="system_users_toast_unlocked">已解除登录锁定</string>
     <string name="system_users_toast_unlock_failed">解除登录锁定失败</string>
+    <string name="networks_failure_encryption">在重新关联此账户之前，无法读取加密消息</string>
 </resources>

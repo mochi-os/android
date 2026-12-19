@@ -708,4 +708,5 @@
     <string name="system_users_unlock">Kilîda têketinê veke</string>
     <string name="system_users_toast_unlocked">Kilîda têketinê hate vekirin</string>
     <string name="system_users_toast_unlock_failed">Vekirina kilîda têketinê bi ser neket</string>
+    <string name="networks_failure_encryption">Peyamên şîfrekirî nayên xwendin heta ku ev hesab dîsa were girêdan</string>
 </resources>

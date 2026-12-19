@@ -696,4 +696,5 @@
     <string name="system_users_unlock">ปลดล็อกการเข้าสู่ระบบ</string>
     <string name="system_users_toast_unlocked">ปลดล็อกการเข้าสู่ระบบแล้ว</string>
     <string name="system_users_toast_unlock_failed">ปลดล็อกการเข้าสู่ระบบไม่สำเร็จ</string>
+    <string name="networks_failure_encryption">ไม่สามารถอ่านข้อความที่เข้ารหัสได้จนกว่าจะเชื่อมโยงบัญชีนี้อีกครั้ง</string>
 </resources>

@@ -708,4 +708,5 @@
     <string name="system_users_unlock">Lås login op</string>
     <string name="system_users_toast_unlocked">Login låst op</string>
     <string name="system_users_toast_unlock_failed">Kunne ikke låse login op</string>
+    <string name="networks_failure_encryption">Krypterede beskeder kan ikke læses, før denne konto er tilknyttet igen</string>
 </resources>

@@ -708,4 +708,5 @@
     <string name="system_users_unlock">Отклучи најава</string>
     <string name="system_users_toast_unlocked">Најавата е отклучена</string>
     <string name="system_users_toast_unlock_failed">Отклучувањето на најавата не успеа</string>
+    <string name="networks_failure_encryption">Шифрираните пораки не можат да се прочитаат додека оваа сметка не се поврзе повторно</string>
 </resources>

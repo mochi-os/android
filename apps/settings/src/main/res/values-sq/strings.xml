@@ -708,4 +708,5 @@
     <string name="system_users_unlock">Zhblloko hyrjen</string>
     <string name="system_users_toast_unlocked">Hyrja u zhbllokua</string>
     <string name="system_users_toast_unlock_failed">Zhbllokimi i hyrjes dështoi</string>
+    <string name="networks_failure_encryption">Mesazhet e enkriptuara nuk mund të lexohen derisa kjo llogari të lidhet sërish</string>
 </resources>

@@ -711,4 +711,5 @@
     <string name="system_users_unlock">Sblocca l\'accesso</string>
     <string name="system_users_toast_unlocked">Accesso sbloccato</string>
     <string name="system_users_toast_unlock_failed">Impossibile sbloccare l\'accesso</string>
+    <string name="networks_failure_encryption">I messaggi cifrati non possono essere letti finché questo account non viene collegato di nuovo</string>
 </resources>

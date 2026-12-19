@@ -708,4 +708,5 @@
     <string name="system_users_unlock">Anmeldung entsperren</string>
     <string name="system_users_toast_unlocked">Anmeldung entsperrt</string>
     <string name="system_users_toast_unlock_failed">Anmeldung konnte nicht entsperrt werden</string>
+    <string name="networks_failure_encryption">Verschlüsselte Nachrichten können erst gelesen werden, wenn dieses Konto erneut verknüpft wurde</string>
 </resources>

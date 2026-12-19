@@ -708,4 +708,5 @@
     <string name="system_users_unlock">Vula ukungena</string>
     <string name="system_users_toast_unlocked">Ukungena kuvuliwe</string>
     <string name="system_users_toast_unlock_failed">Kuhlulekile ukuvula ukungena</string>
+    <string name="networks_failure_encryption">Imilayezo ebethelwe ayikwazi ukufundwa kuze kube yilapho le akhawunti ixhunywa futhi</string>
 </resources>

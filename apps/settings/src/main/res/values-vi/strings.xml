@@ -696,4 +696,5 @@
     <string name="system_users_unlock">Mở khóa đăng nhập</string>
     <string name="system_users_toast_unlocked">Đã mở khóa đăng nhập</string>
     <string name="system_users_toast_unlock_failed">Không thể mở khóa đăng nhập</string>
+    <string name="networks_failure_encryption">Không thể đọc tin nhắn được mã hóa cho đến khi tài khoản này được liên kết lại</string>
 </resources>

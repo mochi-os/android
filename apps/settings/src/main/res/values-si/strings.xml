@@ -708,4 +708,5 @@
     <string name="system_users_unlock">පිවිසුම අගුළු හරින්න</string>
     <string name="system_users_toast_unlocked">පිවිසුම අගුළු හැරිණි</string>
     <string name="system_users_toast_unlock_failed">පිවිසුම අගුළු හැරීමට නොහැකි විය</string>
+    <string name="networks_failure_encryption">මෙම ගිණුම නැවත සම්බන්ධ කරන තෙක් සංකේතනය කළ පණිවිඩ කියවිය නොහැක</string>
 </resources>

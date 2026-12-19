@@ -695,4 +695,5 @@
     <string name="system_users_unlock">ဝင်ရောက်မှု သော့ဖွင့်ရန်</string>
     <string name="system_users_toast_unlocked">ဝင်ရောက်မှု သော့ဖွင့်ပြီးပါပြီ</string>
     <string name="system_users_toast_unlock_failed">ဝင်ရောက်မှု သော့ဖွင့်၍ မရပါ</string>
+    <string name="networks_failure_encryption">ဤအကောင့်ကို ထပ်မံချိတ်ဆက်သည်အထိ ကုဒ်ဝှက်ထားသော မက်ဆေ့ချ်များကို ဖတ်၍မရပါ</string>
 </resources>

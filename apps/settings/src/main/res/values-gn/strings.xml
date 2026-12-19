@@ -707,4 +707,5 @@
     <string name="system_users_unlock">Embojepe\'a jeike</string>
     <string name="system_users_toast_unlocked">Jeike ojepe\'áma</string>
     <string name="system_users_toast_unlock_failed">Ndaikatúi ojepe\'a jeike</string>
+    <string name="networks_failure_encryption">Ñe\'ẽmondo ñemigua ndaikatúi ojelee ko mba\'ete ojoaju jey peve</string>
 </resources>

@@ -263,6 +263,7 @@ internal fun failureText(failure: NetworkFailure): String {
         "closed" -> stringResource(R.string.networks_failure_closed)
         "blocked" -> stringResource(R.string.networks_failure_blocked)
         "signed_out" -> stringResource(R.string.networks_failure_signed_out)
+        "encryption" -> stringResource(R.string.networks_failure_encryption)
         else -> stringResource(R.string.networks_failure_failed)
     }
     if (failure.retry <= 0) return reason

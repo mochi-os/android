@@ -695,4 +695,5 @@
     <string name="system_users_unlock">Bukak kunci mlebu</string>
     <string name="system_users_toast_unlocked">Kunci mlebu wis dibukak</string>
     <string name="system_users_toast_unlock_failed">Gagal mbukak kunci mlebu</string>
+    <string name="networks_failure_encryption">Pesen sing dienkripsi ora bisa diwaca nganti akun iki disambungake maneh</string>
 </resources>

@@ -708,4 +708,5 @@
     <string name="system_users_unlock">Desblokeatu saio-hasiera</string>
     <string name="system_users_toast_unlocked">Saio-hasiera desblokeatu da</string>
     <string name="system_users_toast_unlock_failed">Ezin izan da saio-hasiera desblokeatu</string>
+    <string name="networks_failure_encryption">Mezu zifratuak ezin dira irakurri kontu hau berriro lotu arte</string>
 </resources>

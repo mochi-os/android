@@ -708,4 +708,5 @@
     <string name="system_users_unlock">I-unlock ang pag-sign in</string>
     <string name="system_users_toast_unlocked">Na-unlock ang pag-sign in</string>
     <string name="system_users_toast_unlock_failed">Hindi na-unlock ang pag-sign in</string>
+    <string name="networks_failure_encryption">Hindi mababasa ang mga naka-encrypt na mensahe hangga\'t hindi muling naili-link ang account na ito</string>
 </resources>

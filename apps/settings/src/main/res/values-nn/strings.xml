@@ -710,4 +710,5 @@
     <string name="system_users_unlock">Lås opp innlogging</string>
     <string name="system_users_toast_unlocked">Innlogging låst opp</string>
     <string name="system_users_toast_unlock_failed">Kunne ikkje låsa opp innlogging</string>
+    <string name="networks_failure_encryption">Krypterte meldingar kan ikkje lesast før denne kontoen er kopla til att</string>
 </resources>

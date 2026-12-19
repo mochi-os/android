@@ -301,4 +301,5 @@
     <string name="system_users_unlock">Desbloquear login</string>
     <string name="system_users_toast_unlocked">Login desbloqueado</string>
     <string name="system_users_toast_unlock_failed">Falha ao desbloquear o login</string>
+    <string name="networks_failure_encryption">As mensagens criptografadas não podem ser lidas até que esta conta seja vinculada novamente</string>
 </resources>

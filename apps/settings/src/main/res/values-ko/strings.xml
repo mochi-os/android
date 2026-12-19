@@ -696,4 +696,5 @@
     <string name="system_users_unlock">로그인 잠금 해제</string>
     <string name="system_users_toast_unlocked">로그인 잠금이 해제됐어요</string>
     <string name="system_users_toast_unlock_failed">로그인 잠금 해제에 실패했어요</string>
+    <string name="networks_failure_encryption">이 계정을 다시 연결할 때까지 암호화된 메시지를 읽을 수 없습니다</string>
 </resources>
