@@ -111,4 +111,5 @@
     <string name="projects_create_attachment_unreadable">Falha ao ler arquivo</string>
     <string name="projects_request_merge_failed">Não foi possível mesclar os branches.</string>
     <string name="projects_request_merge_unrecorded">Os branches foram mesclados, mas ainda não foi possível marcar a merge request como mesclada.</string>
+    <string name="projects_field_remember">Lembrar o último valor</string>
 </resources>

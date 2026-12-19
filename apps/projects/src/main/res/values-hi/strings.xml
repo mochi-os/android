@@ -227,6 +227,7 @@
     <string name="projects_field_readonly">केवल पढ़ने के लिए</string>
     <string name="projects_field_sortable">क्रमबद्ध करने योग्य</string>
     <string name="projects_field_filterable">फ़िल्टर करने योग्य</string>
+    <string name="projects_field_remember">अंतिम मान याद रखें</string>
     <string name="projects_field_show_on_card">कार्ड पर दिखाएँ</string>
     <string name="projects_field_position">प्रदर्शन स्थिति</string>
     <string name="projects_field_position_header">हेडर</string>

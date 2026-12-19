@@ -6,6 +6,8 @@
 package org.mochios.crm.util
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.mochios.crm.model.CrmField
 
@@ -19,6 +21,17 @@ class ObjectFormTest {
         CrmField(id = "notes", name = "Notes", fieldtype = "text", rank = 1),
         CrmField(id = "email", name = "Email", fieldtype = "text", rank = 3),
     )
+
+    @Test
+    fun `a flag is a whole entry of the list, never a word inside another`() {
+        val field = CrmField(id = "stage", fieldtype = "enumerated", flags = "unsorted, required ,refilter")
+        assertTrue(field.isRequired)
+        assertFalse(field.isSortable)
+        assertFalse(field.isFilterable)
+        assertFalse(field.isReadonly)
+        assertFalse(field.isRemembered)
+        assertTrue(field.copy(flags = "sort,remember").isRemembered)
+    }
 
     @Test
     fun `an object's form shows every field of its class`() {

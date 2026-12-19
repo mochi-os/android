@@ -227,6 +227,7 @@
     <string name="projects_field_readonly">Зөвхөн уншигдах</string>
     <string name="projects_field_sortable">Эрэмбэлэх боломжтой</string>
     <string name="projects_field_filterable">Шүүх боломжтой</string>
+    <string name="projects_field_remember">Сүүлийн утгыг санах</string>
     <string name="projects_field_show_on_card">Карт дээр харуулах</string>
     <string name="projects_field_position">Харагдах байрлал</string>
     <string name="projects_field_position_header">Толгой хэсэг</string>

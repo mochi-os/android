@@ -227,6 +227,7 @@
     <string name="projects_field_readonly">Միայն կարդալու համար</string>
     <string name="projects_field_sortable">Տեսակավորելի</string>
     <string name="projects_field_filterable">Զտելի</string>
+    <string name="projects_field_remember">Հիշել վերջին արժեքը</string>
     <string name="projects_field_show_on_card">Ցուցադրել քարտի վրա</string>
     <string name="projects_field_position">Ցուցադրման դիրք</string>
     <string name="projects_field_position_header">Վերնագիր</string>

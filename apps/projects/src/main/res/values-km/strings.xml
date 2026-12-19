@@ -227,6 +227,7 @@
     <string name="projects_field_readonly">អានបានតែប៉ុណ្ណោះ</string>
     <string name="projects_field_sortable">អាចតម្រៀបបាន</string>
     <string name="projects_field_filterable">អាចត្រងបាន</string>
+    <string name="projects_field_remember">ចងចាំតម្លៃចុងក្រោយ</string>
     <string name="projects_field_show_on_card">បង្ហាញលើកាត</string>
     <string name="projects_field_position">ទីតាំងបង្ហាញ</string>
     <string name="projects_field_position_header">បឋមកថា</string>

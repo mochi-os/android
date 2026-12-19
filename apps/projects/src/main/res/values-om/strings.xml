@@ -227,6 +227,7 @@
     <string name="projects_field_readonly">Dubbisuu qofa</string>
     <string name="projects_field_sortable">Tartiibessuu danda\'amu</string>
     <string name="projects_field_filterable">Calaluu danda\'amu</string>
+    <string name="projects_field_remember">Gatii dhumaa yaadadhu</string>
     <string name="projects_field_show_on_card">Kaardii irratti mul\'isi</string>
     <string name="projects_field_position">Iddoo agarsiisaa</string>
     <string name="projects_field_position_header">Mata-duree</string>

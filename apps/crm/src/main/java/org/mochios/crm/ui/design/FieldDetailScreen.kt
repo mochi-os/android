@@ -94,16 +94,19 @@ private fun positionLabel(value: String): String = when (value) {
 }
 
 /** The flags the form edits, as the server spells them. */
-private val EDITED_FLAGS = listOf("required", "readonly", "sort", "filter")
+private val EDITED_FLAGS = listOf("required", "readonly", "sort", "filter", "remember")
 
 /**
- * The flags to store: [stored] with each of [EDITED_FLAGS] on as [on] says,
- * in that order, and any other flag kept after them. None at all is "".
+ * The flags to store: [stored] in its own order, less each of [EDITED_FLAGS]
+ * that [on] leaves out, then each of [on] it lacks, in [EDITED_FLAGS] order,
+ * as the web toggles them. A flag the form does not edit is kept. None at all
+ * is "".
  */
 internal fun fieldFlags(stored: String, on: Set<String>): String {
     val kept = stored.split(",").map { flag -> flag.trim() }
-        .filter { flag -> flag.isNotEmpty() && flag !in EDITED_FLAGS }
-    return (EDITED_FLAGS.filter { flag -> flag in on } + kept).joinToString(",")
+        .filter { flag -> flag.isNotEmpty() && (flag !in EDITED_FLAGS || flag in on) }
+        .distinct()
+    return (kept + EDITED_FLAGS.filter { flag -> flag in on && flag !in kept }).joinToString(",")
 }
 
 /** [flags] as a set, for comparing two spellings of the same flags. */
@@ -204,6 +207,7 @@ fun FieldDetailScreen(
             var isReadonly by remember(field) { mutableStateOf(field.isReadonly) }
             var isSortable by remember(field) { mutableStateOf(field.isSortable) }
             var isFilterable by remember(field) { mutableStateOf(field.isFilterable) }
+            var isRemembered by remember(field) { mutableStateOf(field.isRemembered) }
             var showOnCard by remember(field) { mutableStateOf(field.showOnCard) }
             var editRows by remember(field) { mutableStateOf(if (field.rows > 0) field.rows.toString() else "") }
             var editPosition by remember(field) { mutableStateOf(field.position) }
@@ -257,6 +261,10 @@ fun FieldDetailScreen(
                 FlagRow(stringResource(R.string.crm_field_readonly), isReadonly) { isReadonly = it }
                 FlagRow(stringResource(R.string.crm_field_sortable), isSortable) { isSortable = it }
                 FlagRow(stringResource(R.string.crm_field_filterable), isFilterable) { isFilterable = it }
+                // Only a select has a value a new item can take from the last.
+                if (field.fieldtype == "enumerated") {
+                    FlagRow(stringResource(R.string.crm_field_remember), isRemembered) { isRemembered = it }
+                }
                 FlagRow(stringResource(R.string.crm_field_show_on_card), showOnCard) { showOnCard = it }
 
                 Spacer(modifier = Modifier.height(12.dp))
@@ -347,6 +355,7 @@ fun FieldDetailScreen(
                         if (isReadonly) add("readonly")
                         if (isSortable) add("sort")
                         if (isFilterable) add("filter")
+                        if (isRemembered) add("remember")
                     }
                 )
                 val rowsValue = rowsOrDefault(editRows.toIntOrNull())

@@ -292,4 +292,5 @@
     <string name="crm_export_csv_id">លេខសម្គាល់</string>
     <string name="crm_export_csv_class">ថ្នាក់</string>
     <string name="crm_create_allow_search">អនុញ្ញាតឱ្យអ្នកណាក៏អាចស្វែងរក CRM</string>
+    <string name="crm_field_remember">ចងចាំតម្លៃចុងក្រោយ</string>
 </resources>

@@ -227,6 +227,7 @@
     <string name="projects_field_readonly">Kirjutuskaitstud</string>
     <string name="projects_field_sortable">Sorditav</string>
     <string name="projects_field_filterable">Filtreeritav</string>
+    <string name="projects_field_remember">Jäta viimane väärtus meelde</string>
     <string name="projects_field_show_on_card">Kuva kaardil</string>
     <string name="projects_field_position">Kuvamise asukoht</string>
     <string name="projects_field_position_header">Päis</string>

@@ -227,6 +227,7 @@
     <string name="projects_field_readonly">Lekti sèlman</string>
     <string name="projects_field_sortable">Kapab triye</string>
     <string name="projects_field_filterable">Kapab filtre</string>
+    <string name="projects_field_remember">Sonje dènye valè a</string>
     <string name="projects_field_show_on_card">Montre sou kat la</string>
     <string name="projects_field_position">Pozisyon afichaj</string>
     <string name="projects_field_position_header">Antèt</string>

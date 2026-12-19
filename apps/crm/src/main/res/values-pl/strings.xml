@@ -301,4 +301,5 @@
     <string name="crm_export_csv_id">ID</string>
     <string name="crm_export_csv_class">Klasa</string>
     <string name="crm_create_allow_search">Zezwól każdemu na wyszukiwanie CRM</string>
+    <string name="crm_field_remember">Zapamiętaj ostatnią wartość</string>
 </resources>

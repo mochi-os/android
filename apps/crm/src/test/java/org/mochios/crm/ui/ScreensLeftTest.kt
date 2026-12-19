@@ -27,6 +27,7 @@ import org.mochios.android.api.MochiError
 import org.mochios.android.websocket.MochiWebSocket
 import org.mochios.crm.CrmServer
 import org.mochios.crm.lib.ActiveViewStore
+import org.mochios.crm.lib.RememberedValuesStore
 import org.mochios.crm.model.CrmObject
 import org.mochios.crm.settle
 import org.mochios.crm.ui.`object`.ObjectDetailViewModel
@@ -145,7 +146,7 @@ class ScreensLeftTest {
         )
         server.data("p1/-/objects", """{"objects": []}""")
         server.on("p1/-/people", held("""{"people": []}"""))
-        val model = CreateObjectViewModel(SavedStateHandle(mapOf("crmId" to "p1")), server.repository(), ActiveViewStore(context))
+        val model = CreateObjectViewModel(SavedStateHandle(mapOf("crmId" to "p1")), server.repository(), ActiveViewStore(context), RememberedValuesStore(context))
         leave(model)
         assertTrue("THE POINT: nothing shown loaded once left", model.uiState.value.isLoading)
         assertNull("nor an error", model.uiState.value.loadError)

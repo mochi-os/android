@@ -295,4 +295,5 @@
     <string name="crm_export_csv_id">پېژندنه</string>
     <string name="crm_export_csv_class">ټولګی</string>
     <string name="crm_create_allow_search">هر چا ته اجازه ورکړئ چې د CRM لټون وکړي</string>
+    <string name="crm_field_remember">وروستی ارزښت په یاد ولره</string>
 </resources>

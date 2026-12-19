@@ -37,6 +37,7 @@ import org.mochios.android.i18n.AppContext
 import org.mochios.projects.R
 import org.mochios.projects.api.ProjectsApi
 import org.mochios.projects.lib.ActiveViewStore
+import org.mochios.projects.lib.RememberedValuesStore
 import org.mochios.projects.repository.ProjectsRepository
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
@@ -87,12 +88,17 @@ class CreateObjectTest {
                     return MockResponse().setResponseCode(500).setBody("""{"error": "Unreachable"}""")
                 }
                 val data = when (path) {
-                    "p1/-/information" -> """{"project": {"id": "p1", "prefix": "P"},
+                    // The project is opened at p1 and its entity is e1, as a
+                    // fingerprint opens it.
+                    "p1/-/information" -> """{"project": {"id": "e1", "fingerprint": "p1", "prefix": "P"},
                         "classes": [{"id": "card", "name": "Card", "title": "title"}],
                         "fields": {"card": [
                             {"id": "title", "name": "Title", "fieldtype": "text", "rank": 1},
-                            {"id": "status", "name": "Status", "fieldtype": "text", "rank": 2}]},
-                        "options": {}, "views": [], "hierarchy": {"card": [""]}}"""
+                            {"id": "status", "name": "Status", "fieldtype": "text", "rank": 2},
+                            {"id": "stage", "name": "Stage", "fieldtype": "enumerated", "flags": "remember", "rank": 3}]},
+                        "options": {"card": {"stage": [{"id": "planned", "name": "Planned", "rank": 1},
+                            {"id": "shipped", "name": "Shipped", "rank": 2}]}},
+                        "views": [], "hierarchy": {"card": [""]}}"""
                     "p1/-/objects" -> """{"objects": [{"id": "o1", "class": "card", "parent": "", "values": {"title": "Original"}}]}"""
                     "p1/-/objects/o1/attachments" -> """{"attachments": [{"id": "a1", "name": "plan.png"}]}"""
                     "p1/-/people" -> """{"people": []}"""
@@ -122,9 +128,26 @@ class CreateObjectTest {
                 put("value", preset.second)
             }
         }
-        val model = CreateObjectViewModel(SavedStateHandle(route), repository, ActiveViewStore(context))
+        val model = CreateObjectViewModel(SavedStateHandle(route), repository, ActiveViewStore(context), RememberedValuesStore(context))
         until { !model.uiState.value.isLoading }
         return model
+    }
+
+    /** What this device remembers for the next card of the project. */
+    private val remembered = RememberedValuesStore(context)
+
+    /** Opens the form of [model], which seeds its values. */
+    private fun show(model: CreateObjectViewModel): CreateObjectViewModel {
+        rule.setContent { CreateObjectScreen(onBack = {}, onCreated = {}, viewModel = model) }
+        rule.waitForIdle()
+        return model
+    }
+
+    /** Makes a card with [values] and waits for the create to finish. */
+    private fun make(model: CreateObjectViewModel, values: Map<String, String>) {
+        val before = asked.size
+        model.createObject("card", "Made", initialValues = values)
+        until { asked.size > before && !model.uiState.value.isCreating }
     }
 
     private fun until(done: () -> Boolean) {
@@ -287,5 +310,49 @@ class CreateObjectTest {
         store.clear()
         Thread({ slow.outputStream().use { output -> output.write(1) } }, "writer").apply { isDaemon = true }.start()
         until { !copy.exists() }
+    }
+
+    // ---- Remembered values ----
+
+    @Test
+    fun `a select flagged remember opens on the value the last card left`() {
+        remembered.set("e1", "card", mapOf("stage" to "shipped"))
+        val model = show(model())
+        assertEquals("THE POINT: the next card starts where the last one was", "shipped", model.values["stage"])
+    }
+
+    @Test
+    fun `a column's value beats the remembered one`() {
+        remembered.set("e1", "card", mapOf("stage" to "shipped"))
+        val model = show(model(preset = "stage" to "planned"))
+        assertEquals("THE POINT: the column tapped decides", "planned", model.values["stage"])
+    }
+
+    @Test
+    fun `a remembered option since deleted is passed over`() {
+        remembered.set("e1", "card", mapOf("stage" to "abandoned"))
+        val model = show(model())
+        assertNull("THE POINT: no value the field no longer offers", model.values["stage"])
+    }
+
+    @Test
+    fun `a copy neither starts with remembered values nor leaves any`() {
+        remembered.set("e1", "card", mapOf("stage" to "shipped"))
+        val model = show(model(copy = "o1"))
+        assertEquals("the form is the copied card's", "Original", model.values["title"])
+        assertNull("THE POINT: the copied card's empty stage stays empty", model.values["stage"])
+        make(model, model.values.toMap())
+        assertEquals("o9", model.uiState.value.createdObjectId)
+        assertEquals("THE POINT: a copy is no choice for the next card", mapOf("stage" to "shipped"), remembered.get("e1", "card"))
+    }
+
+    @Test
+    fun `a card made leaves its value for the next, and an emptied field leaves it empty`() {
+        make(model(), mapOf("stage" to "shipped"))
+        assertEquals("THE POINT: kept once the card is made", mapOf("stage" to "shipped"), remembered.get("e1", "card"))
+        assertEquals("kept by the project's entity, not the address it was opened at", emptyMap<String, String>(), remembered.get("p1", "card"))
+        make(model(), emptyMap())
+        assertEquals("THE POINT: emptied, and kept as empty", mapOf("stage" to ""), remembered.get("e1", "card"))
+        assertNull("so the next card starts empty", show(model()).values["stage"])
     }
 }

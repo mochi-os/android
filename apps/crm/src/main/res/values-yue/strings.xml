@@ -294,4 +294,5 @@
         <item quantity="other">你確定要刪除「%1$s」同佢下面嘅 %2$s 個物件？呢個動作冇得還原。</item>
     </plurals>
     <string name="crm_export_csv_parent">父項</string>
+    <string name="crm_field_remember">記住上次嘅值</string>
 </resources>

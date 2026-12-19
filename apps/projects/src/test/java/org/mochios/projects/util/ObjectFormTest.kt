@@ -30,6 +30,17 @@ class ObjectFormTest {
     )
 
     @Test
+    fun `a flag is a whole entry of the list, never a word inside another`() {
+        val field = ProjectField(id = "stage", fieldtype = "enumerated", flags = "unsorted, required ,refilter")
+        assertTrue(field.isRequired)
+        assertFalse(field.isSortable)
+        assertFalse(field.isFilterable)
+        assertFalse(field.isReadonly)
+        assertFalse(field.isRemembered)
+        assertTrue(field.copy(flags = "sort,remember").isRemembered)
+    }
+
+    @Test
     fun `a required enumerated field left blank opens on its first option`() {
         val values = formValues(fields, options, emptyMap(), emptyMap())
         assertEquals("todo", values["status"])

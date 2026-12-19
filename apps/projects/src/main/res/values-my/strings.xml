@@ -227,6 +227,7 @@
     <string name="projects_field_readonly">ဖတ်ရန်သာ</string>
     <string name="projects_field_sortable">စီစဉ်နိုင်သော</string>
     <string name="projects_field_filterable">စစ်ထုတ်နိုင်သော</string>
+    <string name="projects_field_remember">နောက်ဆုံးတန်ဖိုးကို မှတ်ထားရန်</string>
     <string name="projects_field_show_on_card">ကတ်ပေါ်တွင် ပြသရန်</string>
     <string name="projects_field_position">ပြသမှု တည်နေရာ</string>
     <string name="projects_field_position_header">ခေါင်းစီး</string>

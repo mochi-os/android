@@ -227,6 +227,7 @@
     <string name="projects_field_readonly">Inléite amháin</string>
     <string name="projects_field_sortable">In-shórtáilte</string>
     <string name="projects_field_filterable">In-scagtha</string>
+    <string name="projects_field_remember">Cuimhnigh ar an luach deireanach</string>
     <string name="projects_field_show_on_card">Taispeáin ar an gcárta</string>
     <string name="projects_field_position">Suíomh taispeána</string>
     <string name="projects_field_position_header">Ceanntásc</string>

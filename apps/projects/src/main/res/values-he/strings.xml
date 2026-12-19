@@ -227,6 +227,7 @@
     <string name="projects_field_readonly">לקריאה בלבד</string>
     <string name="projects_field_sortable">ניתן למיון</string>
     <string name="projects_field_filterable">ניתן לסינון</string>
+    <string name="projects_field_remember">לזכור את הערך האחרון</string>
     <string name="projects_field_show_on_card">הצג על הכרטיס</string>
     <string name="projects_field_position">מיקום תצוגה</string>
     <string name="projects_field_position_header">כותרת</string>

@@ -301,4 +301,5 @@
     <string name="crm_export_csv_id">ID</string>
     <string name="crm_export_csv_class">Razred</string>
     <string name="crm_create_allow_search">Dovoli vsem iskanje CRM-a</string>
+    <string name="crm_field_remember">Zapomni si zadnjo vrednost</string>
 </resources>

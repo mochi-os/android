@@ -293,4 +293,5 @@
     <string name="crm_export_csv_id">ID</string>
     <string name="crm_export_csv_class">Синф</string>
     <string name="crm_create_allow_search">Иҷозат додан, ки ҳар кас CRM-ро ҷустуҷӯ кунад</string>
+    <string name="crm_field_remember">Қимати охиринро дар хотир нигоҳ доштан</string>
 </resources>

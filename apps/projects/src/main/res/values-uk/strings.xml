@@ -227,6 +227,7 @@
     <string name="projects_field_readonly">Лише для читання</string>
     <string name="projects_field_sortable">Можна сортувати</string>
     <string name="projects_field_filterable">Можна фільтрувати</string>
+    <string name="projects_field_remember">Запам\'ятовувати останнє значення</string>
     <string name="projects_field_show_on_card">Показувати на картці</string>
     <string name="projects_field_position">Позиція відображення</string>
     <string name="projects_field_position_header">Заголовок</string>

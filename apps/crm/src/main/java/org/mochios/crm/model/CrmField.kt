@@ -21,8 +21,18 @@ data class CrmField(
     val maxlength: Int = 0
 ) {
     val showOnCard get() = card != 0
-    val isRequired get() = "required" in flags
-    val isReadonly get() = "readonly" in flags
-    val isSortable get() = "sort" in flags
-    val isFilterable get() = "filter" in flags
+    val isRequired get() = has("required")
+    val isReadonly get() = has("readonly")
+    val isSortable get() = has("sort")
+    val isFilterable get() = has("filter")
+
+    /**
+     * Whether the field is flagged "remember": a select's value the next new
+     * item takes from the last one created on this device.
+     */
+    val isRemembered get() = has("remember")
+
+    // A whole flag of the comma-separated list: a word inside another flag
+    // ("sort" in "unsorted") is not it.
+    private fun has(flag: String) = flags.split(",").any { each -> each.trim() == flag }
 }

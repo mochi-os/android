@@ -223,6 +223,7 @@
     <string name="projects_field_readonly">ለንባብ ብቻ</string>
     <string name="projects_field_sortable">ሊደረደር የሚችል</string>
     <string name="projects_field_filterable">ሊጣራ የሚችል</string>
+    <string name="projects_field_remember">የመጨረሻውን እሴት አስታውስ</string>
     <string name="projects_field_show_on_card">በካርዱ ላይ አሳይ</string>
     <string name="projects_field_position">የማሳያ ቦታ</string>
     <string name="projects_field_position_header">ራስጌ</string>

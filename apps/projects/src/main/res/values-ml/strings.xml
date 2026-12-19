@@ -169,6 +169,7 @@
     <string name="projects_field_readonly">വായിക്കാൻ മാത്രം</string>
     <string name="projects_field_sortable">ക്രമീകരിക്കാവുന്നത്</string>
     <string name="projects_field_filterable">ഫിൽട്ടർ ചെയ്യാവുന്നത്</string>
+    <string name="projects_field_remember">അവസാന മൂല്യം ഓർമ്മിക്കുക</string>
     <string name="projects_field_show_on_card">കാർഡിൽ കാണിക്കുക</string>
     <string name="projects_field_position">ഡിസ്പ്ലേ സ്ഥാനം</string>
     <string name="projects_field_position_header">ഹെഡർ</string>

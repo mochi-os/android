@@ -227,6 +227,7 @@
     <string name="projects_field_readonly">Ñawinchanallapaq</string>
     <string name="projects_field_sortable">Ordenakuq</string>
     <string name="projects_field_filterable">Filtrakuq</string>
+    <string name="projects_field_remember">Qhipa chanita yuyay</string>
     <string name="projects_field_show_on_card">Tarjetapi rikuchiy</string>
     <string name="projects_field_position">Rikuchina kasqan</string>
     <string name="projects_field_position_header">Uma</string>

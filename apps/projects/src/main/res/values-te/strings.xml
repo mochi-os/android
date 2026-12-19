@@ -227,6 +227,7 @@
     <string name="projects_field_readonly">చదవడానికి మాత్రమే</string>
     <string name="projects_field_sortable">క్రమబద్ధీకరించదగినది</string>
     <string name="projects_field_filterable">వడపోయదగినది</string>
+    <string name="projects_field_remember">చివరి విలువను గుర్తుంచుకో</string>
     <string name="projects_field_show_on_card">కార్డుపై చూపండి</string>
     <string name="projects_field_position">ప్రదర్శన స్థానం</string>
     <string name="projects_field_position_header">హెడర్</string>

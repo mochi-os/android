@@ -23,7 +23,9 @@ import org.mochios.android.model.Attachment
 import org.mochios.android.model.User
 import org.mochios.android.util.catching
 import org.mochios.crm.lib.ActiveViewStore
+import org.mochios.crm.lib.RememberedValuesStore
 import org.mochios.crm.model.CrmDetails
+import org.mochios.crm.model.CrmField
 import org.mochios.crm.model.CrmObject
 import org.mochios.crm.model.CrmView
 import org.mochios.crm.model.FieldOption
@@ -78,7 +80,8 @@ data class CreateObjectForm(
 class CreateObjectViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
     private val repository: CrmsRepository,
-    private val activeViewStore: ActiveViewStore
+    private val activeViewStore: ActiveViewStore,
+    private val rememberedValuesStore: RememberedValuesStore,
 ) : ViewModel() {
 
     /** The CRM the new object belongs to. */
@@ -190,10 +193,12 @@ class CreateObjectViewModel @Inject constructor(
 
     /**
      * Seeds the values of [classId] once: [preset] (a board column's "+", a
-     * copy's every value) where the class can take it, then the first option
-     * of each required enumerated field still blank. The grouping field is
-     * left to the preset. A return to the screen finds them seeded and keeps
-     * what was typed since.
+     * copy's every value) where the class can take it, then, except on a
+     * copy, the value each field flagged "remember" held on the last object
+     * of the class created on this device, while still one of its options,
+     * then the first option of each required enumerated field still blank.
+     * The grouping field is left to the preset. A return to the screen finds
+     * them seeded and keeps what was typed since.
      */
     fun seedValues(classId: String, preset: Map<String, String>) {
         if (classId.isBlank() || valuesSeeded == classId) return
@@ -202,6 +207,14 @@ class CreateObjectViewModel @Inject constructor(
         val values = mutableMapOf<String, String>()
         preset.forEach { (fieldId, value) ->
             if (usableValue(classId, fieldId, value)) values[fieldId] = value
+        }
+        // A copy reproduces the object it copies, its empty fields included.
+        if (copyOf == null) {
+            rememberedFields(classId).forEach { field ->
+                if (!values[field.id].isNullOrBlank()) return@forEach
+                val kept = rememberedValuesStore.get(details.crm.id, classId, field.id)
+                if (kept != null && usableValue(classId, field.id, kept)) values[field.id] = kept
+            }
         }
         details.fields[classId].orEmpty().forEach { field ->
             if (field.fieldtype == "enumerated" && field.isRequired && values[field.id].isNullOrBlank()) {
@@ -234,6 +247,32 @@ class CreateObjectViewModel @Inject constructor(
     /** Clears the pending-navigation id once the screen has opened the object. */
     fun consumeCreatedObject() {
         _uiState.value = _uiState.value.copy(createdObjectId = null)
+    }
+
+    /** The selects of [classId] whose value the next new object takes from the last. */
+    private fun rememberedFields(classId: String): List<CrmField> =
+        _uiState.value.details?.fields?.get(classId).orEmpty()
+            .filter { field -> field.fieldtype == "enumerated" && field.isRemembered }
+
+    /**
+     * Keeps, for the next new object of [classId], the value each field
+     * flagged "remember" was created with: [values] by field id, with the
+     * object's [title] under the class's title field. One left empty is kept
+     * as "", so the next starts empty too. A copy keeps none: it repeats
+     * another object, which is no choice for the next.
+     */
+    private fun remember(classId: String, title: String, values: Map<String, String>) {
+        if (copyOf != null) return
+        val details = _uiState.value.details ?: return
+        val fields = rememberedFields(classId)
+        if (fields.isEmpty()) return
+        val titleField = details.classes.find { cls -> cls.id == classId }?.title.orEmpty()
+        val sent = if (titleField.isBlank()) values else values + (titleField to title)
+        rememberedValuesStore.set(
+            details.crm.id,
+            classId,
+            fields.associate { field -> field.id to sent[field.id].orEmpty() },
+        )
     }
 
     private fun optionsForField(classId: String, fieldId: String): List<FieldOption> {
@@ -312,6 +351,7 @@ class CreateObjectViewModel @Inject constructor(
             if (failures.isEmpty()) {
                 uploaded.clear()
                 copied = false
+                remember(classId, title, initialValues)
                 _uiState.value = _uiState.value.copy(
                     isCreating = false,
                     made = null,

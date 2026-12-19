@@ -227,6 +227,7 @@
     <string name="projects_field_readonly">Jinqara biss</string>
     <string name="projects_field_sortable">Jista\' jiġi ordnat</string>
     <string name="projects_field_filterable">Jista\' jiġi ffiltrat</string>
+    <string name="projects_field_remember">Ftakar l-aħħar valur</string>
     <string name="projects_field_show_on_card">Uri fuq il-karta</string>
     <string name="projects_field_position">Pożizzjoni tal-wiri</string>
     <string name="projects_field_position_header">Intestatura</string>

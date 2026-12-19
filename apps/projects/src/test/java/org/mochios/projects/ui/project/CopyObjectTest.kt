@@ -29,6 +29,7 @@ import org.mochios.android.files.FileStore
 import org.mochios.projects.R
 import org.mochios.projects.api.ProjectsApi
 import org.mochios.projects.lib.ActiveViewStore
+import org.mochios.projects.lib.RememberedValuesStore
 import org.mochios.projects.repository.ProjectsRepository
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
@@ -96,7 +97,7 @@ class CopyObjectTest {
             put("projectId", "p1")
             if (copy != null) put("copy", copy)
         }
-        return CreateObjectViewModel(SavedStateHandle(route), repository, ActiveViewStore(context))
+        return CreateObjectViewModel(SavedStateHandle(route), repository, ActiveViewStore(context), RememberedValuesStore(context))
     }
 
     private fun until(done: () -> Boolean) {

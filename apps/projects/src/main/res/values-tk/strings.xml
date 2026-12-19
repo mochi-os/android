@@ -227,6 +227,7 @@
     <string name="projects_field_readonly">Diňe okamak üçin</string>
     <string name="projects_field_sortable">Tertipläp bolýan</string>
     <string name="projects_field_filterable">Süzgüçlenip bolýan</string>
+    <string name="projects_field_remember">Soňky bahany ýatda sakla</string>
     <string name="projects_field_show_on_card">Kartoçkada görkez</string>
     <string name="projects_field_position">Görkeziş ýerleşişi</string>
     <string name="projects_field_position_header">Sözbaşy</string>

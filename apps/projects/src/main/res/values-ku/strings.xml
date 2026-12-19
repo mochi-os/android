@@ -227,6 +227,7 @@
     <string name="projects_field_readonly">Tenê xwendin</string>
     <string name="projects_field_sortable">Rêzkirinbar</string>
     <string name="projects_field_filterable">Parzûnbar</string>
+    <string name="projects_field_remember">Nirxa dawîn bi bîr bîne</string>
     <string name="projects_field_show_on_card">Li ser kartê nîşan bide</string>
     <string name="projects_field_position">Cihê nîşandanê</string>
     <string name="projects_field_position_header">Sernivîs</string>

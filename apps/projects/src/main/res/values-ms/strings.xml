@@ -227,6 +227,7 @@
     <string name="projects_field_readonly">Baca sahaja</string>
     <string name="projects_field_sortable">Boleh diisih</string>
     <string name="projects_field_filterable">Boleh ditapis</string>
+    <string name="projects_field_remember">Ingat nilai terakhir</string>
     <string name="projects_field_show_on_card">Tunjukkan pada kad</string>
     <string name="projects_field_position">Kedudukan paparan</string>
     <string name="projects_field_position_header">Pengepala</string>

@@ -28,6 +28,7 @@ import org.mochios.android.files.FileStore
 import org.mochios.crm.R
 import org.mochios.crm.api.CrmsApi
 import org.mochios.crm.lib.ActiveViewStore
+import org.mochios.crm.lib.RememberedValuesStore
 import org.mochios.crm.repository.CrmsRepository
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
@@ -95,7 +96,7 @@ class CopyObjectTest {
             put("crmId", "p1")
             if (copy != null) put("copy", copy)
         }
-        return CreateObjectViewModel(SavedStateHandle(route), repository, ActiveViewStore(context))
+        return CreateObjectViewModel(SavedStateHandle(route), repository, ActiveViewStore(context), RememberedValuesStore(context))
     }
 
     private fun until(done: () -> Boolean) {

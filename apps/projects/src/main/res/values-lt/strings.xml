@@ -227,6 +227,7 @@
     <string name="projects_field_readonly">Tik skaitymui</string>
     <string name="projects_field_sortable">Rūšiuojamas</string>
     <string name="projects_field_filterable">Filtruojamas</string>
+    <string name="projects_field_remember">Įsiminti paskutinę reikšmę</string>
     <string name="projects_field_show_on_card">Rodyti kortelėje</string>
     <string name="projects_field_position">Rodymo padėtis</string>
     <string name="projects_field_position_header">Antraštė</string>

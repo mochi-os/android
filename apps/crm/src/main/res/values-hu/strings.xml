@@ -295,4 +295,5 @@
     <string name="crm_export_csv_id">Azonosító</string>
     <string name="crm_export_csv_class">Osztály</string>
     <string name="crm_create_allow_search">Bárki kereshet a CRM-re</string>
+    <string name="crm_field_remember">Utolsó érték megjegyzése</string>
 </resources>

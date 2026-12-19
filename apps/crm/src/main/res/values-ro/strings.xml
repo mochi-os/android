@@ -298,4 +298,5 @@
     <string name="crm_export_csv_id">ID</string>
     <string name="crm_export_csv_class">Clasă</string>
     <string name="crm_create_allow_search">Permite oricui să caute CRM-ul</string>
+    <string name="crm_field_remember">Reține ultima valoare</string>
 </resources>

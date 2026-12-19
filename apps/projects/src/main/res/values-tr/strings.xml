@@ -227,6 +227,7 @@
     <string name="projects_field_readonly">Salt okunur</string>
     <string name="projects_field_sortable">Sıralanabilir</string>
     <string name="projects_field_filterable">Filtrelenebilir</string>
+    <string name="projects_field_remember">Son değeri hatırla</string>
     <string name="projects_field_show_on_card">Kartta göster</string>
     <string name="projects_field_position">Görüntüleme konumu</string>
     <string name="projects_field_position_header">Başlık</string>

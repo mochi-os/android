@@ -227,6 +227,7 @@
     <string name="projects_field_readonly">Read-only</string>
     <string name="projects_field_sortable">Pwedeng i-sort</string>
     <string name="projects_field_filterable">Pwedeng i-filter</string>
+    <string name="projects_field_remember">Tandaan ang huling halaga</string>
     <string name="projects_field_show_on_card">Ipakita sa card</string>
     <string name="projects_field_position">Posisyon ng display</string>
     <string name="projects_field_position_header">Header</string>

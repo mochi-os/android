@@ -295,4 +295,5 @@
     <string name="crm_export_csv_id">ناسنامە</string>
     <string name="crm_export_csv_class">پۆل</string>
     <string name="crm_create_allow_search">ڕێگە بدە بە هەرکەسێک بگەڕێت بۆ CRM</string>
+    <string name="crm_field_remember">هەڵگرتنی دوایین بەها</string>
 </resources>

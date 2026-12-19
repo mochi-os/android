@@ -227,6 +227,7 @@
     <string name="projects_field_readonly">Samo za branje</string>
     <string name="projects_field_sortable">Razvrstljivo</string>
     <string name="projects_field_filterable">Filtrirno</string>
+    <string name="projects_field_remember">Zapomni si zadnjo vrednost</string>
     <string name="projects_field_show_on_card">Pokaži na kartici</string>
     <string name="projects_field_position">Položaj prikaza</string>
     <string name="projects_field_position_header">Glava</string>

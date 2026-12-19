@@ -223,6 +223,7 @@
     <string name="projects_field_readonly">Darllen yn unig</string>
     <string name="projects_field_sortable">Trefnadwy</string>
     <string name="projects_field_filterable">Hidladwy</string>
+    <string name="projects_field_remember">Cofio\'r gwerth diwethaf</string>
     <string name="projects_field_show_on_card">Dangos ar y cerdyn</string>
     <string name="projects_field_position">Safle arddangos</string>
     <string name="projects_field_position_header">Pennyn</string>

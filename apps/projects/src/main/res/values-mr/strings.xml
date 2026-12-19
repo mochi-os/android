@@ -227,6 +227,7 @@
     <string name="projects_field_readonly">केवळ-वाचनीय</string>
     <string name="projects_field_sortable">क्रमवारी लावण्यायोग्य</string>
     <string name="projects_field_filterable">फिल्टर करण्यायोग्य</string>
+    <string name="projects_field_remember">शेवटचे मूल्य लक्षात ठेवा</string>
     <string name="projects_field_show_on_card">कार्डवर दर्शवा</string>
     <string name="projects_field_position">प्रदर्शन स्थान</string>
     <string name="projects_field_position_header">शीर्षलेख</string>

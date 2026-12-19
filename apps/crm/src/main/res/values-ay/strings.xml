@@ -293,4 +293,5 @@
     <string name="crm_export_csv_id">ID</string>
     <string name="crm_export_csv_class">Clase</string>
     <string name="crm_create_allow_search">Khitirus CRM thaqhañ iyawsaña</string>
+    <string name="crm_field_remember">Qhipïr chani amtaña</string>
 </resources>

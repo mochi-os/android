@@ -223,6 +223,7 @@
     <string name="projects_field_readonly">للقراءة فقط</string>
     <string name="projects_field_sortable">قابل للفرز</string>
     <string name="projects_field_filterable">قابل للتصفية</string>
+    <string name="projects_field_remember">تذكّر القيمة الأخيرة</string>
     <string name="projects_field_show_on_card">إظهار على البطاقة</string>
     <string name="projects_field_position">موضع العرض</string>
     <string name="projects_field_position_header">الترويسة</string>

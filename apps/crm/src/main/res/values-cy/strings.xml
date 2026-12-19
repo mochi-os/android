@@ -307,4 +307,5 @@
     <string name="crm_export_csv_id">ID</string>
     <string name="crm_export_csv_class">Dosbarth</string>
     <string name="crm_create_allow_search">Caniatáu i unrhyw un chwilio am CRM</string>
+    <string name="crm_field_remember">Cofio\'r gwerth diwethaf</string>
 </resources>

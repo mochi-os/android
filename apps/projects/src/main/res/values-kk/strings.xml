@@ -227,6 +227,7 @@
     <string name="projects_field_readonly">Тек оқуға арналған</string>
     <string name="projects_field_sortable">Сұрыпталатын</string>
     <string name="projects_field_filterable">Сүзгіленетін</string>
+    <string name="projects_field_remember">Соңғы мәнді есте сақтау</string>
     <string name="projects_field_show_on_card">Картада көрсету</string>
     <string name="projects_field_position">Көрсету орны</string>
     <string name="projects_field_position_header">Тақырыпша</string>

@@ -227,6 +227,7 @@
     <string name="projects_field_readonly">Yokufunda kuphela</string>
     <string name="projects_field_sortable">Iyahlelwa</string>
     <string name="projects_field_filterable">Iyahluzwa</string>
+    <string name="projects_field_remember">Khumbula ixabiso lokugqibela</string>
     <string name="projects_field_show_on_card">Bonisa kwikhadi</string>
     <string name="projects_field_position">Indawo yokubonisa</string>
     <string name="projects_field_position_header">Isihloko</string>

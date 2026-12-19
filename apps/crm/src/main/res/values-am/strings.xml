@@ -295,4 +295,5 @@
     <string name="crm_export_csv_id">መታወቂያ</string>
     <string name="crm_export_csv_class">ክፍል</string>
     <string name="crm_create_allow_search">ማንኛውም ሰው CRM እንዲፈልግ ፍቀድ</string>
+    <string name="crm_field_remember">የመጨረሻውን እሴት አስታውስ</string>
 </resources>

@@ -227,6 +227,7 @@
     <string name="projects_field_readonly">Kíkà nìkan</string>
     <string name="projects_field_sortable">Lè tò</string>
     <string name="projects_field_filterable">Lè yọ́</string>
+    <string name="projects_field_remember">Rántí iye ìkẹyìn</string>
     <string name="projects_field_show_on_card">Fihàn lórí káàdì</string>
     <string name="projects_field_position">Ipò ìfihàn</string>
     <string name="projects_field_position_header">Orí</string>

@@ -223,6 +223,7 @@
     <string name="projects_field_readonly">Толькі для чытання</string>
     <string name="projects_field_sortable">З сартаваннем</string>
     <string name="projects_field_filterable">З фільтраваннем</string>
+    <string name="projects_field_remember">Запамінаць апошняе значэнне</string>
     <string name="projects_field_show_on_card">Паказваць на картцы</string>
     <string name="projects_field_position">Пазіцыя адлюстравання</string>
     <string name="projects_field_position_header">Загаловак</string>

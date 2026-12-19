@@ -40,6 +40,7 @@ import org.mochios.android.websocket.MochiWebSocket
 import org.mochios.android.websocket.SocketSession
 import org.mochios.projects.api.ProjectsApi
 import org.mochios.projects.lib.ActiveViewStore
+import org.mochios.projects.lib.RememberedValuesStore
 import org.mochios.projects.model.ProjectObject
 import org.mochios.projects.repository.ProjectsRepository
 import org.mochios.projects.ui.`object`.ObjectDetailViewModel
@@ -230,7 +231,12 @@ class ScreensLeftTest {
         )
         data("p1/-/objects", """{"objects": []}""")
         routes["p1/-/people"] = held("""{"people": []}""")
-        val model = CreateObjectViewModel(SavedStateHandle(mapOf("projectId" to "p1")), repository(), ActiveViewStore(context))
+        val model = CreateObjectViewModel(
+            SavedStateHandle(mapOf("projectId" to "p1")),
+            repository(),
+            ActiveViewStore(context),
+            RememberedValuesStore(context),
+        )
         leave(model)
         assertTrue("THE POINT: nothing shown loaded once left", model.uiState.value.isLoading)
         assertNull("nor an error", model.uiState.value.loadError)

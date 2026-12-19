@@ -227,6 +227,7 @@
     <string name="projects_field_readonly">Doar citire</string>
     <string name="projects_field_sortable">Sortabil</string>
     <string name="projects_field_filterable">Filtrabil</string>
+    <string name="projects_field_remember">Reține ultima valoare</string>
     <string name="projects_field_show_on_card">Afișează pe card</string>
     <string name="projects_field_position">Poziție de afișare</string>
     <string name="projects_field_position_header">Antet</string>

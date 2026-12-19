@@ -223,6 +223,7 @@
     <string name="projects_field_readonly">Yalnız oxunan</string>
     <string name="projects_field_sortable">Sıralana bilən</string>
     <string name="projects_field_filterable">Süzgəclənə bilən</string>
+    <string name="projects_field_remember">Son dəyəri yadda saxla</string>
     <string name="projects_field_show_on_card">Kartda göstər</string>
     <string name="projects_field_position">Göstərmə mövqeyi</string>
     <string name="projects_field_position_header">Başlıq</string>

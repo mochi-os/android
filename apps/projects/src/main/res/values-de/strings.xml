@@ -227,6 +227,7 @@
     <string name="projects_field_readonly">Schreibgeschützt</string>
     <string name="projects_field_sortable">Sortierbar</string>
     <string name="projects_field_filterable">Filterbar</string>
+    <string name="projects_field_remember">Letzten Wert merken</string>
     <string name="projects_field_show_on_card">Auf Karte anzeigen</string>
     <string name="projects_field_position">Anzeigeposition</string>
     <string name="projects_field_position_header">Kopfbereich</string>

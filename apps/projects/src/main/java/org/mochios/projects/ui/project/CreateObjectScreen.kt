@@ -197,9 +197,20 @@ fun CreateObjectScreen(
     // "Unassigned", so the form seeds the first column unless the caller
     // named one (the tapped column header). A copy keeps the original's.
     val column = activeView?.takeIf { view -> view.viewtype == "board" && source == null }?.columns.orEmpty()
-    LaunchedEffect(selectedClassId, classFields, classOptions, preset) {
-        viewModel.seedValues(listOf(selectedClassId, classFields, classOptions, preset, column)) { previous ->
-            formValues(classFields, classOptions, previous, preset, column)
+    // A select flagged "remember" starts with the value the last object of the
+    // class made on this device left in it, unless the opening values (a
+    // column's, or a copy's) say otherwise. The class is the one this
+    // composition read, which classFields and classOptions belong to:
+    // selectedClassId read inside the effect is the class as it stands when
+    // the effect runs, already the opening one while the fields are still
+    // those of none, and the remembered values would be spent on no fields.
+    val chosen = selectedClassId
+    LaunchedEffect(chosen, classFields, classOptions, preset) {
+        viewModel.seedValues(
+            chosen,
+            listOf(chosen, classFields, classOptions, preset, column),
+        ) { previous, remembered ->
+            formValues(classFields, classOptions, previous, preset, column, remembered)
         }
     }
 

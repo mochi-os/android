@@ -223,6 +223,7 @@
     <string name="projects_field_readonly">केवल पठन</string>
     <string name="projects_field_sortable">क्रमबद्ध करे लायक</string>
     <string name="projects_field_filterable">छानल जा सके वाला</string>
+    <string name="projects_field_remember">आखिरी मान याद रखीं</string>
     <string name="projects_field_show_on_card">कार्ड पर देखाईं</string>
     <string name="projects_field_position">प्रदर्शन स्थिति</string>
     <string name="projects_field_position_header">शीर्षक</string>

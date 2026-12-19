@@ -227,6 +227,7 @@
     <string name="projects_field_readonly">Mung waca</string>
     <string name="projects_field_sortable">Bisa diurutake</string>
     <string name="projects_field_filterable">Bisa disaring</string>
+    <string name="projects_field_remember">Elingi nilai pungkasan</string>
     <string name="projects_field_show_on_card">Tampilake ing kertu</string>
     <string name="projects_field_position">Posisi tampilan</string>
     <string name="projects_field_position_header">Sirah</string>

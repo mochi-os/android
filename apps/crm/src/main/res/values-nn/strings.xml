@@ -295,4 +295,5 @@
     <string name="crm_export_csv_id">ID</string>
     <string name="crm_export_csv_class">Klasse</string>
     <string name="crm_create_allow_search">Tillat alle å søkje etter CRM</string>
+    <string name="crm_field_remember">Hugs siste verdi</string>
 </resources>

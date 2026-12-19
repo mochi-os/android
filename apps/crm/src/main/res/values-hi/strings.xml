@@ -295,4 +295,5 @@
     <string name="crm_export_csv_id">आईडी</string>
     <string name="crm_export_csv_class">वर्ग</string>
     <string name="crm_create_allow_search">किसी को भी CRM खोजने की अनुमति दें</string>
+    <string name="crm_field_remember">अंतिम मान याद रखें</string>
 </resources>

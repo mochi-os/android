@@ -295,4 +295,5 @@
     <string name="crm_export_csv_id">ஐடி</string>
     <string name="crm_export_csv_class">வகுப்பு</string>
     <string name="crm_create_allow_search">CRM-ஐ யாராவது தேட அனுமதி</string>
+    <string name="crm_field_remember">கடைசி மதிப்பை நினைவில் வை</string>
 </resources>

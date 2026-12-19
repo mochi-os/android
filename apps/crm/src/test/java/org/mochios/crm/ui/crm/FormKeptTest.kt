@@ -27,6 +27,7 @@ import org.junit.runner.RunWith
 import org.mochios.crm.CrmServer
 import org.mochios.crm.R
 import org.mochios.crm.lib.ActiveViewStore
+import org.mochios.crm.lib.RememberedValuesStore
 import org.mochios.crm.ui.crmlist.CreateCrmScreen
 import org.mochios.crm.ui.crmlist.CreateCrmViewModel
 import org.mochios.crm.until
@@ -86,7 +87,7 @@ class FormKeptTest {
 
     @Test
     fun `the new item's values stay when its screen is built again`() {
-        val model = CreateObjectViewModel(SavedStateHandle(mapOf("crmId" to "p1")), server.repository(), ActiveViewStore(context))
+        val model = CreateObjectViewModel(SavedStateHandle(mapOf("crmId" to "p1")), server.repository(), ActiveViewStore(context), RememberedValuesStore(context))
         until("the form") { !model.uiState.value.isLoading }
         rule.setContent { if (shown) CreateObjectScreen(onBack = {}, onCreated = {}, viewModel = model) }
         rule.waitForIdle()
@@ -97,7 +98,7 @@ class FormKeptTest {
 
     @Test
     fun `the class picked for the new item stays when its screen is built again`() {
-        val model = CreateObjectViewModel(SavedStateHandle(mapOf("crmId" to "p1")), server.repository(), ActiveViewStore(context))
+        val model = CreateObjectViewModel(SavedStateHandle(mapOf("crmId" to "p1")), server.repository(), ActiveViewStore(context), RememberedValuesStore(context))
         until("the form") { !model.uiState.value.isLoading }
         rule.setContent { if (shown) CreateObjectScreen(onBack = {}, onCreated = {}, viewModel = model) }
         rule.waitForIdle()

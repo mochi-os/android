@@ -227,6 +227,7 @@
     <string name="projects_field_readonly">Leughadh a-mhàin</string>
     <string name="projects_field_sortable">So-sheòrsachaidh</string>
     <string name="projects_field_filterable">So-chriathraidh</string>
+    <string name="projects_field_remember">Cuimhnich air an luach mu dheireadh</string>
     <string name="projects_field_show_on_card">Seall air a\' chairt</string>
     <string name="projects_field_position">Suidheachadh taisbeanaidh</string>
     <string name="projects_field_position_header">Bann-cinn</string>

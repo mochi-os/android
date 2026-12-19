@@ -227,6 +227,7 @@
     <string name="projects_field_readonly">Solo lectura</string>
     <string name="projects_field_sortable">Ordenable</string>
     <string name="projects_field_filterable">Filtrable</string>
+    <string name="projects_field_remember">Recordar el último valor</string>
     <string name="projects_field_show_on_card">Mostrar en la tarjeta</string>
     <string name="projects_field_position">Posición de visualización</string>
     <string name="projects_field_position_header">Encabezado</string>

@@ -227,6 +227,7 @@
     <string name="projects_field_readonly">Только для чтения</string>
     <string name="projects_field_sortable">Сортируемое</string>
     <string name="projects_field_filterable">Фильтруемое</string>
+    <string name="projects_field_remember">Запоминать последнее значение</string>
     <string name="projects_field_show_on_card">Показывать на карточке</string>
     <string name="projects_field_position">Положение отображения</string>
     <string name="projects_field_position_header">Заголовок</string>

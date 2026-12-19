@@ -294,6 +294,7 @@
     <string name="crm_field_readonly">Read-only</string>
     <string name="crm_field_sortable">Sortable</string>
     <string name="crm_field_filterable">Filterable</string>
+    <string name="crm_field_remember">Remember last value</string>
     <string name="crm_field_show_on_card">Show on card</string>
     <string name="crm_field_position">Display position</string>
     <string name="crm_field_position_default">Default</string>

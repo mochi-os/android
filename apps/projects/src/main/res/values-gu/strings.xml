@@ -227,6 +227,7 @@
     <string name="projects_field_readonly">ફક્ત-વાંચન</string>
     <string name="projects_field_sortable">ક્રમબદ્ધ કરી શકાય તેવું</string>
     <string name="projects_field_filterable">ફિલ્ટર કરી શકાય તેવું</string>
+    <string name="projects_field_remember">છેલ્લું મૂલ્ય યાદ રાખો</string>
     <string name="projects_field_show_on_card">કાર્ડ પર બતાવો</string>
     <string name="projects_field_position">પ્રદર્શન સ્થાન</string>
     <string name="projects_field_position_header">હેડર</string>

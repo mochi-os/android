@@ -102,6 +102,19 @@ private fun parseColor(hex: String): Color {
     }
 }
 
+/**
+ * The flags a field is saved with: those in [saved] the screen has no switch
+ * for (one set on the web, or by a later version) kept where they were, those
+ * in [controlled] switched off taken out, and those switched on added at the
+ * end if they were not already there.
+ */
+internal fun fieldFlags(saved: String, controlled: Map<String, Boolean>): List<String> {
+    val kept = saved.split(",")
+        .map { flag -> flag.trim() }
+        .filter { flag -> flag.isNotEmpty() && controlled[flag] != false }
+        .distinct()
+    return kept + controlled.filter { (flag, on) -> on && flag !in kept }.keys
+}
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -186,6 +199,7 @@ fun FieldDetailScreen(
             var isReadonly by remember(field.id, seed) { mutableStateOf(field.isReadonly) }
             var isSortable by remember(field.id, seed) { mutableStateOf(field.isSortable) }
             var isFilterable by remember(field.id, seed) { mutableStateOf(field.isFilterable) }
+            var isRemembered by remember(field.id, seed) { mutableStateOf(field.isRemembered) }
             var showOnCard by remember(field.id, seed) { mutableStateOf(field.showOnCard) }
             var editRows by remember(field.id, seed) { mutableStateOf(if (field.rows > 0) field.rows.toString() else "") }
             var editPosition by remember(field.id, seed) { mutableStateOf(field.position) }
@@ -238,6 +252,10 @@ fun FieldDetailScreen(
                 FlagRow(stringResource(R.string.projects_field_required), isRequired) { isRequired = it }
                 FlagRow(stringResource(R.string.projects_field_readonly), isReadonly) { isReadonly = it }
                 FlagRow(stringResource(R.string.projects_field_sortable), isSortable) { isSortable = it }
+                // A select's value can be handed from one new object to the next.
+                if (field.fieldtype == "enumerated") {
+                    FlagRow(stringResource(R.string.projects_field_remember), isRemembered) { isRemembered = it }
+                }
                 FlagRow(stringResource(R.string.projects_field_filterable), isFilterable) { isFilterable = it }
                 FlagRow(stringResource(R.string.projects_field_show_on_card), showOnCard) { showOnCard = it }
 
@@ -321,12 +339,16 @@ fun FieldDetailScreen(
                 Spacer(modifier = Modifier.height(16.dp))
 
                 // Save button
-                val flags = buildList {
-                    if (isRequired) add("required")
-                    if (isReadonly) add("readonly")
-                    if (isSortable) add("sort")
-                    if (isFilterable) add("filter")
-                }
+                val flags = fieldFlags(
+                    field.flags,
+                    mapOf(
+                        "required" to isRequired,
+                        "readonly" to isReadonly,
+                        "sort" to isSortable,
+                        "filter" to isFilterable,
+                        "remember" to isRemembered,
+                    ),
+                )
                 val savedFlags = field.flags.split(",").map { flag -> flag.trim() }.filter { flag -> flag.isNotEmpty() }.toSet()
 
                 val rowsInt = editRows.toIntOrNull()

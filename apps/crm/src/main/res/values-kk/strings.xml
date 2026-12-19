@@ -295,4 +295,5 @@
     <string name="crm_export_csv_id">Идентификатор</string>
     <string name="crm_export_csv_class">Сынып</string>
     <string name="crm_create_allow_search">Кез келгенге CRM іздеуге рұқсат ету</string>
+    <string name="crm_field_remember">Соңғы мәнді есте сақтау</string>
 </resources>

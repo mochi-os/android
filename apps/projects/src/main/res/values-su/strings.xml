@@ -227,6 +227,7 @@
     <string name="projects_field_readonly">Maca-wungkul</string>
     <string name="projects_field_sortable">Bisa diurutkeun</string>
     <string name="projects_field_filterable">Bisa disaring</string>
+    <string name="projects_field_remember">Émut nilai panungtung</string>
     <string name="projects_field_show_on_card">Témbongkeun dina kartu</string>
     <string name="projects_field_position">Posisi tampilan</string>
     <string name="projects_field_position_header">Lulugu</string>

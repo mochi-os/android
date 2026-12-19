@@ -295,4 +295,5 @@
     <string name="crm_export_csv_id">Kimlik</string>
     <string name="crm_export_csv_class">Sınıf</string>
     <string name="crm_create_allow_search">Herkesin CRM\'i aramasına izin ver</string>
+    <string name="crm_field_remember">Son değeri hatırla</string>
 </resources>

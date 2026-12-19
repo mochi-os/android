@@ -227,6 +227,7 @@
     <string name="projects_field_readonly">ਸਿਰਫ਼-ਪੜ੍ਹਨਯੋਗ</string>
     <string name="projects_field_sortable">ਛਾਂਟਣਯੋਗ</string>
     <string name="projects_field_filterable">ਫਿਲਟਰਯੋਗ</string>
+    <string name="projects_field_remember">ਆਖਰੀ ਮੁੱਲ ਯਾਦ ਰੱਖੋ</string>
     <string name="projects_field_show_on_card">ਕਾਰਡ ਉੱਤੇ ਦਿਖਾਓ</string>
     <string name="projects_field_position">ਡਿਸਪਲੇ ਸਥਿਤੀ</string>
     <string name="projects_field_position_header">ਸਿਰਲੇਖ</string>

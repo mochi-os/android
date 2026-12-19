@@ -155,6 +155,31 @@ class FieldDetailTest {
     }
 
     @Test
+    fun `a select offers Remember last value, and a save keeps the flags the form does not edit, in their order`() {
+        field = """{"id": "notes", "name": "Notes", "fieldtype": "enumerated", "flags": "custom,required"}"""
+        show()
+        rule.onNodeWithText(context.getString(R.string.crm_field_remember)).performClick()
+        rule.waitForIdle()
+        assertEquals("THE POINT", "custom,required,remember", saved().get("flags").asString)
+    }
+
+    @Test
+    fun `Remember last value switched off takes only its own flag away`() {
+        field = """{"id": "notes", "name": "Notes", "fieldtype": "enumerated", "flags": "remember,custom,sort"}"""
+        show()
+        rule.onNodeWithText(context.getString(R.string.crm_field_remember)).performClick()
+        rule.waitForIdle()
+        assertEquals("THE POINT", "custom,sort", saved().get("flags").asString)
+    }
+
+    @Test
+    fun `a field other than a select does not offer Remember last value`() {
+        show()
+        assertTrue(offered(context.getString(R.string.crm_field_required)))
+        assertFalse(offered(context.getString(R.string.crm_field_remember)))
+    }
+
+    @Test
     fun `a refused save says why over the form`() {
         show()
         server.refuse(update, "Name in use")

@@ -297,4 +297,5 @@
     <string name="crm_export_csv_id">ID</string>
     <string name="crm_export_csv_class">Clase</string>
     <string name="crm_create_allow_search">Permitir a cualquiera buscar el CRM</string>
+    <string name="crm_field_remember">Recordar el último valor</string>
 </resources>

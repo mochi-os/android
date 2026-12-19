@@ -227,6 +227,7 @@
     <string name="projects_field_readonly">یوازې د لوستلو</string>
     <string name="projects_field_sortable">د ترتیب وړ</string>
     <string name="projects_field_filterable">د فلټر وړ</string>
+    <string name="projects_field_remember">وروستی ارزښت په یاد ولره</string>
     <string name="projects_field_show_on_card">په کارت کې ښودل</string>
     <string name="projects_field_position">د ښودلو ځای</string>
     <string name="projects_field_position_header">سرلیک</string>

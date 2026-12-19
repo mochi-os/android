@@ -227,6 +227,7 @@
     <string name="projects_field_readonly">Skrifvarið</string>
     <string name="projects_field_sortable">Hægt að raða</string>
     <string name="projects_field_filterable">Hægt að sía</string>
+    <string name="projects_field_remember">Muna síðasta gildi</string>
     <string name="projects_field_show_on_card">Sýna á spjaldi</string>
     <string name="projects_field_position">Birtingarstaður</string>
     <string name="projects_field_position_header">Haus</string>

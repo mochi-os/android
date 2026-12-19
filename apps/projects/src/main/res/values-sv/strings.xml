@@ -227,6 +227,7 @@
     <string name="projects_field_readonly">Skrivskyddad</string>
     <string name="projects_field_sortable">Sorterbar</string>
     <string name="projects_field_filterable">Filtrerbar</string>
+    <string name="projects_field_remember">Kom ihåg senaste värdet</string>
     <string name="projects_field_show_on_card">Visa på kort</string>
     <string name="projects_field_position">Visningsposition</string>
     <string name="projects_field_position_header">Sidhuvud</string>

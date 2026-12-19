@@ -223,6 +223,7 @@
     <string name="projects_field_readonly">Само за четене</string>
     <string name="projects_field_sortable">Сортируемо</string>
     <string name="projects_field_filterable">Филтрируемо</string>
+    <string name="projects_field_remember">Запомняне на последната стойност</string>
     <string name="projects_field_show_on_card">Показване на картата</string>
     <string name="projects_field_position">Позиция на показване</string>
     <string name="projects_field_position_header">Заглавна част</string>

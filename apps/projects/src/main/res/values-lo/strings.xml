@@ -227,6 +227,7 @@
     <string name="projects_field_readonly">ອ່ານຢ່າງດຽວ</string>
     <string name="projects_field_sortable">ຈັດລຽງໄດ້</string>
     <string name="projects_field_filterable">ກັ່ນຕອງໄດ້</string>
+    <string name="projects_field_remember">ຈື່ຄ່າສຸດທ້າຍ</string>
     <string name="projects_field_show_on_card">ສະແດງເທິງບັດ</string>
     <string name="projects_field_position">ຕຳແໜ່ງສະແດງ</string>
     <string name="projects_field_position_header">ສ່ວນຫົວ</string>

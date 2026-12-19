@@ -227,6 +227,7 @@
     <string name="projects_field_readonly">Vain luku</string>
     <string name="projects_field_sortable">Lajiteltavissa</string>
     <string name="projects_field_filterable">Suodatettavissa</string>
+    <string name="projects_field_remember">Muista viimeisin arvo</string>
     <string name="projects_field_show_on_card">Näytä kortilla</string>
     <string name="projects_field_position">Näyttösijainti</string>
     <string name="projects_field_position_header">Otsake</string>

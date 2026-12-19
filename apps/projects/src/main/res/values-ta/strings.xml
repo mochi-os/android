@@ -227,6 +227,7 @@
     <string name="projects_field_readonly">படிக்க மட்டும்</string>
     <string name="projects_field_sortable">வரிசைப்படுத்தக்கூடியது</string>
     <string name="projects_field_filterable">வடிகட்டக்கூடியது</string>
+    <string name="projects_field_remember">கடைசி மதிப்பை நினைவில் வை</string>
     <string name="projects_field_show_on_card">அட்டையில் காட்டு</string>
     <string name="projects_field_position">காட்சி நிலை</string>
     <string name="projects_field_position_header">தலைப்பு</string>

@@ -227,6 +227,7 @@
     <string name="projects_field_readonly">Iba na čítanie</string>
     <string name="projects_field_sortable">Zoraditeľné</string>
     <string name="projects_field_filterable">Filtrovateľné</string>
+    <string name="projects_field_remember">Zapamätať poslednú hodnotu</string>
     <string name="projects_field_show_on_card">Zobraziť na karte</string>
     <string name="projects_field_position">Pozícia zobrazenia</string>
     <string name="projects_field_position_header">Hlavička</string>

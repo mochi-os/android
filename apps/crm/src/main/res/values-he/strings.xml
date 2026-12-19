@@ -298,4 +298,5 @@
     <string name="crm_export_csv_id">מזהה</string>
     <string name="crm_export_csv_class">מחלקה</string>
     <string name="crm_create_allow_search">אפשר לכולם לחפש את ה-CRM</string>
+    <string name="crm_field_remember">לזכור את הערך האחרון</string>
 </resources>

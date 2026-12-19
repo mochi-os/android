@@ -295,4 +295,5 @@
     <string name="crm_export_csv_id">ഐഡി</string>
     <string name="crm_export_csv_class">ക്ലാസ്</string>
     <string name="crm_create_allow_search">ആർക്കും CRM തിരയാൻ അനുവദിക്കുക</string>
+    <string name="crm_field_remember">അവസാന മൂല്യം ഓർമ്മിക്കുക</string>
 </resources>

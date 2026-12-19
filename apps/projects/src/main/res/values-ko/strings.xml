@@ -227,6 +227,7 @@
     <string name="projects_field_readonly">읽기 전용</string>
     <string name="projects_field_sortable">정렬 가능</string>
     <string name="projects_field_filterable">필터링 가능</string>
+    <string name="projects_field_remember">마지막 값 기억</string>
     <string name="projects_field_show_on_card">카드에 표시</string>
     <string name="projects_field_position">표시 위치</string>
     <string name="projects_field_position_header">헤더</string>

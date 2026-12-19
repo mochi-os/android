@@ -29,6 +29,7 @@ import org.mochios.android.model.User
 import org.mochios.android.util.catching
 import org.mochios.projects.R
 import org.mochios.projects.lib.ActiveViewStore
+import org.mochios.projects.lib.RememberedValuesStore
 import org.mochios.projects.model.Person
 import org.mochios.projects.model.ProjectDetails
 import org.mochios.projects.model.ProjectObject
@@ -63,7 +64,8 @@ data class CreateObjectUiState(
 class CreateObjectViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
     private val repository: ProjectsRepository,
-    private val activeViewStore: ActiveViewStore
+    private val activeViewStore: ActiveViewStore,
+    private val rememberedValuesStore: RememberedValuesStore,
 ) : ViewModel() {
 
     /** The project the new object belongs to. */
@@ -134,6 +136,9 @@ class CreateObjectViewModel @Inject constructor(
     /** What the values were last seeded from: the class, its fields and options, and the preset. */
     private var valuesSeed: Any? = null
 
+    /** The class the values were last seeded for. */
+    private var valuesClass: String? = null
+
     private var copiesSeeded = false
 
     /** Opens the form on [initial] until a class is picked. */
@@ -151,14 +156,54 @@ class CreateObjectViewModel @Inject constructor(
     /**
      * Replaces the values with [next] of them when [seed], what they are
      * seeded from, has changed since the last time; a screen drawn again over
-     * the same class keeps what was typed.
+     * the same class keeps what was typed. [next] is handed the values held
+     * and, where the form has come onto [objectClass] (it opened, or the class
+     * was changed), the values remembered for the class; a design read again
+     * over the same class hands none, so a remembered value is not put back
+     * over one the user picked.
      */
-    fun seedValues(seed: Any, next: (Map<String, String>) -> Map<String, String>) {
+    fun seedValues(
+        objectClass: String,
+        seed: Any,
+        next: (previous: Map<String, String>, remembered: Map<String, String>) -> Map<String, String>,
+    ) {
         if (seed == valuesSeed) return
         valuesSeed = seed
-        val seeded = next(values.toMap())
+        val remembered = if (objectClass == valuesClass) emptyMap() else remembered(objectClass)
+        valuesClass = objectClass
+        val seeded = next(values.toMap(), remembered)
         values.clear()
         values.putAll(seeded)
+    }
+
+    /**
+     * The values the last object of [objectClass] made on this device left in
+     * the fields that remember theirs. A copy repeats the object copied, empty
+     * fields and all, so it starts with none.
+     */
+    private fun remembered(objectClass: String): Map<String, String> {
+        if (copyOf != null) return emptyMap()
+        val project = _uiState.value.details?.project?.id.orEmpty()
+        return rememberedValuesStore.get(project, objectClass)
+    }
+
+    /**
+     * Keeps, for the next new object of [objectClass], the value each of its
+     * fields that remember theirs was made with in [values], "" for one left
+     * empty, so an emptied field starts empty next time. A copy is no choice
+     * for the next object and keeps none.
+     */
+    private fun remember(objectClass: String, values: Map<String, String>) {
+        if (copyOf != null) return
+        val details = _uiState.value.details ?: return
+        val fields = details.fields[objectClass].orEmpty()
+            .filter { field -> field.fieldtype == "enumerated" && field.isRemembered }
+        if (fields.isEmpty()) return
+        rememberedValuesStore.set(
+            details.project.id,
+            objectClass,
+            fields.associate { field -> field.id to values[field.id].orEmpty() },
+        )
     }
 
     /** Carries over a copy's attachments once they are read. */
@@ -304,6 +349,10 @@ class CreateObjectViewModel @Inject constructor(
                 }
             }
             if (missing.isEmpty()) {
+                // The object was made with these values, which the class's
+                // remembered fields hand to the next one, as the web's form
+                // does once the whole create has gone through.
+                remember(classId, initialValues)
                 attached.clear()
                 copiedOnto.clear()
                 _uiState.value = _uiState.value.copy(

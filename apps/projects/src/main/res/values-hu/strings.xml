@@ -227,6 +227,7 @@
     <string name="projects_field_readonly">Csak olvasható</string>
     <string name="projects_field_sortable">Rendezhető</string>
     <string name="projects_field_filterable">Szűrhető</string>
+    <string name="projects_field_remember">Utolsó érték megjegyzése</string>
     <string name="projects_field_show_on_card">Megjelenítés a kártyán</string>
     <string name="projects_field_position">Megjelenítési pozíció</string>
     <string name="projects_field_position_header">Fejléc</string>

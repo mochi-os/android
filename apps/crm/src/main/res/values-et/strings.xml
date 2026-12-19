@@ -295,4 +295,5 @@
     <string name="crm_export_csv_id">ID</string>
     <string name="crm_export_csv_class">Klass</string>
     <string name="crm_create_allow_search">Luba kõigil otsida CRM-i</string>
+    <string name="crm_field_remember">Jäta viimane väärtus meelde</string>
 </resources>

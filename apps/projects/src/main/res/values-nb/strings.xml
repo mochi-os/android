@@ -227,6 +227,7 @@
     <string name="projects_field_readonly">Skrivebeskyttet</string>
     <string name="projects_field_sortable">Sorterbar</string>
     <string name="projects_field_filterable">Filtrerbar</string>
+    <string name="projects_field_remember">Husk siste verdi</string>
     <string name="projects_field_show_on_card">Vis på kort</string>
     <string name="projects_field_position">Visningsposisjon</string>
     <string name="projects_field_position_header">Topptekst</string>

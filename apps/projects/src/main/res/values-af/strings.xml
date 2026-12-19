@@ -223,6 +223,7 @@
     <string name="projects_field_readonly">Leesalleen</string>
     <string name="projects_field_sortable">Sorteerbaar</string>
     <string name="projects_field_filterable">Filtreerbaar</string>
+    <string name="projects_field_remember">Onthou laaste waarde</string>
     <string name="projects_field_show_on_card">Wys op kaart</string>
     <string name="projects_field_position">Vertoonposisie</string>
     <string name="projects_field_position_header">Kopstuk</string>

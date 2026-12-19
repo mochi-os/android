@@ -227,6 +227,7 @@
     <string name="projects_field_readonly">Kusoma tu</string>
     <string name="projects_field_sortable">Inayoweza kupangwa</string>
     <string name="projects_field_filterable">Inayoweza kuchujwa</string>
+    <string name="projects_field_remember">Kumbuka thamani ya mwisho</string>
     <string name="projects_field_show_on_card">Onyesha kwenye kadi</string>
     <string name="projects_field_position">Nafasi ya kuonyesha</string>
     <string name="projects_field_position_header">Kichwa</string>

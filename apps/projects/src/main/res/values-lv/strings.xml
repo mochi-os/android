@@ -227,6 +227,7 @@
     <string name="projects_field_readonly">Tikai lasāms</string>
     <string name="projects_field_sortable">Kārtojams</string>
     <string name="projects_field_filterable">Filtrējams</string>
+    <string name="projects_field_remember">Atcerēties pēdējo vērtību</string>
     <string name="projects_field_show_on_card">Rādīt uz kartītes</string>
     <string name="projects_field_position">Attēlošanas pozīcija</string>
     <string name="projects_field_position_header">Galvene</string>

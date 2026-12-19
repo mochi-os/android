@@ -227,6 +227,7 @@
     <string name="projects_field_readonly">อ่านอย่างเดียว</string>
     <string name="projects_field_sortable">เรียงลำดับได้</string>
     <string name="projects_field_filterable">กรองได้</string>
+    <string name="projects_field_remember">จดจำค่าล่าสุด</string>
     <string name="projects_field_show_on_card">แสดงบนการ์ด</string>
     <string name="projects_field_position">ตำแหน่งการแสดงผล</string>
     <string name="projects_field_position_header">ส่วนหัว</string>

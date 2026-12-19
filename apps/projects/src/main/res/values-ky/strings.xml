@@ -227,6 +227,7 @@
     <string name="projects_field_readonly">Окуу үчүн гана</string>
     <string name="projects_field_sortable">Сорттолуучу</string>
     <string name="projects_field_filterable">Чыпкалануучу</string>
+    <string name="projects_field_remember">Акыркы маанини эстеп калуу</string>
     <string name="projects_field_show_on_card">Картада көрсөтүү</string>
     <string name="projects_field_position">Көрсөтүү орду</string>
     <string name="projects_field_position_header">Аталыш</string>

@@ -295,4 +295,5 @@
     <string name="crm_export_csv_id">ID</string>
     <string name="crm_export_csv_class">კლასი</string>
     <string name="crm_create_allow_search">ნებისმიერს CRM-ის ძიების ნება დართე</string>
+    <string name="crm_field_remember">ბოლო მნიშვნელობის დამახსოვრება</string>
 </resources>

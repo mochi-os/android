@@ -223,6 +223,7 @@
     <string name="projects_field_readonly">Pouze pro čtení</string>
     <string name="projects_field_sortable">Lze řadit</string>
     <string name="projects_field_filterable">Lze filtrovat</string>
+    <string name="projects_field_remember">Pamatovat poslední hodnotu</string>
     <string name="projects_field_show_on_card">Zobrazit na kartě</string>
     <string name="projects_field_position">Pozice zobrazení</string>
     <string name="projects_field_position_header">Záhlaví</string>

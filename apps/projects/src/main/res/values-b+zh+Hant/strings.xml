@@ -227,6 +227,7 @@
     <string name="projects_field_readonly">唯讀</string>
     <string name="projects_field_sortable">可排序</string>
     <string name="projects_field_filterable">可篩選</string>
+    <string name="projects_field_remember">記住上次的值</string>
     <string name="projects_field_show_on_card">於卡片上顯示</string>
     <string name="projects_field_position">顯示位置</string>
     <string name="projects_field_position_header">標頭</string>

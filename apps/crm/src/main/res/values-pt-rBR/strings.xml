@@ -88,4 +88,5 @@
         <item quantity="one">Tem certeza de que deseja excluir \"%1$s\" e o %2$s item abaixo dele? Esta ação não pode ser desfeita.</item>
         <item quantity="other">Tem certeza de que deseja excluir \"%1$s\" e os %2$s itens abaixo dele? Esta ação não pode ser desfeita.</item>
     </plurals>
+    <string name="crm_field_remember">Lembrar o último valor</string>
 </resources>

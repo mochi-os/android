@@ -227,6 +227,7 @@
     <string name="projects_field_readonly">Chỉ đọc</string>
     <string name="projects_field_sortable">Có thể sắp xếp</string>
     <string name="projects_field_filterable">Có thể lọc</string>
+    <string name="projects_field_remember">Ghi nhớ giá trị cuối</string>
     <string name="projects_field_show_on_card">Hiển thị trên thẻ</string>
     <string name="projects_field_position">Vị trí hiển thị</string>
     <string name="projects_field_position_header">Tiêu đề</string>

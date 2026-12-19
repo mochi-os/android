@@ -227,6 +227,7 @@
     <string name="projects_field_readonly">Skriveverna</string>
     <string name="projects_field_sortable">Sorterbar</string>
     <string name="projects_field_filterable">Filtrerbar</string>
+    <string name="projects_field_remember">Hugs siste verdi</string>
     <string name="projects_field_show_on_card">Vis på kort</string>
     <string name="projects_field_position">Visingsposisjon</string>
     <string name="projects_field_position_header">Topptekst</string>

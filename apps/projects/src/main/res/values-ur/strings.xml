@@ -227,6 +227,7 @@
     <string name="projects_field_readonly">صرف پڑھنے کے لیے</string>
     <string name="projects_field_sortable">ترتیب دینے کے قابل</string>
     <string name="projects_field_filterable">فلٹر کرنے کے قابل</string>
+    <string name="projects_field_remember">آخری قدر یاد رکھیں</string>
     <string name="projects_field_show_on_card">کارڈ پر دکھائیں</string>
     <string name="projects_field_position">ڈسپلے پوزیشن</string>
     <string name="projects_field_position_header">ہیڈر</string>

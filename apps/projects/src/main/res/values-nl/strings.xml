@@ -227,6 +227,7 @@
     <string name="projects_field_readonly">Alleen-lezen</string>
     <string name="projects_field_sortable">Sorteerbaar</string>
     <string name="projects_field_filterable">Filterbaar</string>
+    <string name="projects_field_remember">Laatste waarde onthouden</string>
     <string name="projects_field_show_on_card">Toon op kaart</string>
     <string name="projects_field_position">Weergavepositie</string>
     <string name="projects_field_position_header">Koptekst</string>

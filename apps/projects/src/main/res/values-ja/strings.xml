@@ -227,6 +227,7 @@
     <string name="projects_field_readonly">読み取り専用</string>
     <string name="projects_field_sortable">並べ替え可能</string>
     <string name="projects_field_filterable">フィルター可能</string>
+    <string name="projects_field_remember">前回の値を記憶</string>
     <string name="projects_field_show_on_card">カードに表示</string>
     <string name="projects_field_position">表示位置</string>
     <string name="projects_field_position_header">ヘッダー</string>

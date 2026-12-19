@@ -295,4 +295,5 @@
     <string name="crm_export_csv_id">හැඳුනුම</string>
     <string name="crm_export_csv_class">පංතිය</string>
     <string name="crm_create_allow_search">CRM සොයා ගැනීමට ඕනෑම කෙනෙකුට අවසර දෙන්න</string>
+    <string name="crm_field_remember">අවසන් අගය මතක තබා ගන්න</string>
 </resources>

@@ -227,6 +227,7 @@
     <string name="projects_field_readonly">Irakurtzeko soilik</string>
     <string name="projects_field_sortable">Ordenagarria</string>
     <string name="projects_field_filterable">Iragazgarria</string>
+    <string name="projects_field_remember">Gogoratu azken balioa</string>
     <string name="projects_field_show_on_card">Erakutsi txartelean</string>
     <string name="projects_field_position">Bistaratze-kokapena</string>
     <string name="projects_field_position_header">Goiburua</string>

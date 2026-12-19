@@ -227,6 +227,7 @@
     <string name="projects_field_readonly">Vetëm për lexim</string>
     <string name="projects_field_sortable">E renditshme</string>
     <string name="projects_field_filterable">E filtrueshme</string>
+    <string name="projects_field_remember">Mbaj mend vlerën e fundit</string>
     <string name="projects_field_show_on_card">Shfaq në kartë</string>
     <string name="projects_field_position">Pozicioni i shfaqjes</string>
     <string name="projects_field_position_header">Kreu</string>

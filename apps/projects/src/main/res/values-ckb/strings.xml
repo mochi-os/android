@@ -165,6 +165,7 @@
     <string name="projects_field_readonly">تەنیا بۆ خوێندنەوە</string>
     <string name="projects_field_sortable">ڕیزکردن دەکرێت</string>
     <string name="projects_field_filterable">پاڵاوتن دەکرێت</string>
+    <string name="projects_field_remember">هەڵگرتنی دوایین بەها</string>
     <string name="projects_field_show_on_card">پیشاندان لەسەر کارت</string>
     <string name="projects_field_position">شوێنی پیشاندان</string>
     <string name="projects_field_position_header">سەردێڕ</string>

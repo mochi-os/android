@@ -227,6 +227,7 @@
     <string name="projects_field_readonly">Μόνο για ανάγνωση</string>
     <string name="projects_field_sortable">Με δυνατότητα ταξινόμησης</string>
     <string name="projects_field_filterable">Με δυνατότητα φιλτραρίσματος</string>
+    <string name="projects_field_remember">Απομνημόνευση τελευταίας τιμής</string>
     <string name="projects_field_show_on_card">Εμφάνιση στην κάρτα</string>
     <string name="projects_field_position">Θέση εμφάνισης</string>
     <string name="projects_field_position_header">Κεφαλίδα</string>

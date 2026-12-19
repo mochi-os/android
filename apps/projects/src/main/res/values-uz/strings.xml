@@ -227,6 +227,7 @@
     <string name="projects_field_readonly">Faqat oʻqish uchun</string>
     <string name="projects_field_sortable">Saralanadigan</string>
     <string name="projects_field_filterable">Filtrlanadigan</string>
+    <string name="projects_field_remember">Oxirgi qiymatni eslab qolish</string>
     <string name="projects_field_show_on_card">Kartada ko\'rsatish</string>
     <string name="projects_field_position">Koʻrsatish joyi</string>
     <string name="projects_field_position_header">Sarlavha</string>

@@ -10,10 +10,13 @@ import org.mochios.projects.model.ProjectField
 
 /**
  * The values a create form holds once it is on a class: those of [previous]
- * the class takes, then the [preset] ones a board column's "+" hands over,
- * then the first option of any required enumerated field still blank, as the
- * web dialog seeds it. [column] is a board's column field: an object blank
- * there would land in "Unassigned", so it takes its first option too.
+ * the class takes, then the [remembered] values the last object of the class
+ * made on this device left in the selects flagged "remember", then the
+ * [preset] ones a board column's "+" hands over, then the first option of any
+ * required enumerated field still blank, as the web dialog seeds it. A
+ * remembered value no longer among the field's options, or left empty, is
+ * passed over. [column] is a board's column field: an object blank there would
+ * land in "Unassigned", so it takes its first option too.
  */
 fun formValues(
     fields: List<ProjectField>,
@@ -21,10 +24,16 @@ fun formValues(
     previous: Map<String, String>,
     preset: Map<String, String>,
     column: String = "",
+    remembered: Map<String, String> = emptyMap(),
 ): Map<String, String> {
     val values = mutableMapOf<String, String>()
     for ((id, value) in previous) {
         if (usable(fields, options, id, value)) values[id] = value
+    }
+    for (field in fields) {
+        if (field.fieldtype != "enumerated" || !field.isRemembered) continue
+        val value = remembered[field.id] ?: continue
+        if (usable(fields, options, field.id, value)) values[field.id] = value
     }
     for ((id, value) in preset) {
         if (usable(fields, options, id, value)) values[id] = value

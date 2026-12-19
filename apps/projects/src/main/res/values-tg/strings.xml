@@ -227,6 +227,7 @@
     <string name="projects_field_readonly">Танҳо барои хондан</string>
     <string name="projects_field_sortable">Мураттабшаванда</string>
     <string name="projects_field_filterable">Полоишшаванда</string>
+    <string name="projects_field_remember">Қимати охиринро дар хотир нигоҳ доштан</string>
     <string name="projects_field_show_on_card">Дар корт нишон додан</string>
     <string name="projects_field_position">Мавқеи намоиш</string>
     <string name="projects_field_position_header">Сарлавҳа</string>

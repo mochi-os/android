@@ -295,4 +295,5 @@
     <string name="crm_export_csv_id">ಐಡಿ</string>
     <string name="crm_export_csv_class">ವರ್ಗ</string>
     <string name="crm_create_allow_search">ಯಾರಾದರೂ CRM ಹುಡುಕಲು ಅನುಮತಿಸಿ</string>
+    <string name="crm_field_remember">ಕೊನೆಯ ಮೌಲ್ಯವನ್ನು ನೆನಪಿಡಿ</string>
 </resources>

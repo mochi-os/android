@@ -295,4 +295,5 @@
     <string name="crm_export_csv_id">ID</string>
     <string name="crm_export_csv_class">Klass</string>
     <string name="crm_create_allow_search">Islendik adamyň CRM gözlemegine rugsat bermek</string>
+    <string name="crm_field_remember">Soňky bahany ýatda sakla</string>
 </resources>

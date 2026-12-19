@@ -227,6 +227,7 @@
     <string name="projects_field_readonly">ಓದಲು-ಮಾತ್ರ</string>
     <string name="projects_field_sortable">ವಿಂಗಡಿಸಬಹುದಾದ</string>
     <string name="projects_field_filterable">ಫಿಲ್ಟರ್ ಮಾಡಬಹುದಾದ</string>
+    <string name="projects_field_remember">ಕೊನೆಯ ಮೌಲ್ಯವನ್ನು ನೆನಪಿಡಿ</string>
     <string name="projects_field_show_on_card">ಕಾರ್ಡ್‌ನಲ್ಲಿ ತೋರಿಸಿ</string>
     <string name="projects_field_position">ಪ್ರದರ್ಶನ ಸ್ಥಾನ</string>
     <string name="projects_field_position_header">ಶಿರೋಲೇಖ</string>

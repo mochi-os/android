@@ -64,6 +64,9 @@ class DesignFormsTest {
     @Volatile private var summary = """{"id": "summary", "name": "Summary", "fieldtype": "text", "flags": "required",
         "position": "header", "pattern": "^x", "rows": 3, "rank": 1, "minlength": 5, "maxlength": 40}"""
 
+    /** The status field's flags as the server holds them: "custom" is one this client has no switch for. */
+    @Volatile private var statusFlags = "custom"
+
     /** Whether the server fails the design's read. */
     @Volatile private var unreadable = false
 
@@ -89,7 +92,7 @@ class DesignFormsTest {
                 val data = when (path) {
                     "p1/-/information" -> """{"project": {"id": "p1", "name": "Board", "access": "owner"},
                         "classes": [{"id": "task", "name": "Task", "title": "summary", "rank": 1}],
-                        "fields": {"task": [$summary, {"id": "status", "name": "Status", "fieldtype": "enumerated", "rank": 2},
+                        "fields": {"task": [$summary, {"id": "status", "name": "Status", "fieldtype": "enumerated", "flags": "$statusFlags", "rank": 2},
                             {"id": "signed", "name": "Signed", "fieldtype": "checkbox", "rank": 3}]},
                         "options": {"task": {"status": [{"id": "open", "name": "Open", "colour": "#ff0000", "icon": "star", "rank": 1}]}},
                         "views": [{"id": "v1", "name": "Board", "viewtype": "board", "columns": "status", "rows": "status",
@@ -195,6 +198,42 @@ class DesignFormsTest {
         rule.onNodeWithText(context.getString(MochiR.string.common_save)).performScrollTo().performClick()
         until { asked.any { (path, _) -> path == "p1/-/classes/task/fields/summary/update" } }
         return sent("p1/-/classes/task/fields/summary/update")
+    }
+
+    /** Saves the status field and returns what the update sent. */
+    private fun saveStatus(): JsonObject {
+        val path = "p1/-/classes/task/fields/status/update"
+        rule.onNodeWithText(context.getString(MochiR.string.common_save)).performScrollTo().performClick()
+        until { asked.any { (asked, _) -> asked == path } }
+        return sent(path)
+    }
+
+    @Test
+    fun `a flag the field screen has no switch for is kept when the field is saved`() {
+        field("status")
+        rule.onNodeWithText(context.getString(R.string.projects_field_required)).performClick()
+        assertEquals("THE POINT: the flag set elsewhere survives", "custom,required", saveStatus()["flags"]?.asString)
+    }
+
+    @Test
+    fun `remember last value turns a select's remember flag on`() {
+        field("status")
+        rule.onNodeWithText(context.getString(R.string.projects_field_remember)).performScrollTo().performClick()
+        assertEquals("custom,remember", saveStatus()["flags"]?.asString)
+    }
+
+    @Test
+    fun `remember last value turns a select's remember flag off`() {
+        statusFlags = "remember,custom"
+        field("status")
+        rule.onNodeWithText(context.getString(R.string.projects_field_remember)).performScrollTo().performClick()
+        assertEquals("custom", saveStatus()["flags"]?.asString)
+    }
+
+    @Test
+    fun `remember last value is offered only for a select`() {
+        field("summary")
+        assertTrue(rule.onAllNodesWithText(context.getString(R.string.projects_field_remember)).fetchSemanticsNodes().isEmpty())
     }
 
     @Test

@@ -227,6 +227,7 @@
     <string name="projects_field_readonly">მხოლოდ წაკითხვადი</string>
     <string name="projects_field_sortable">დახარისხებადი</string>
     <string name="projects_field_filterable">ფილტრირებადი</string>
+    <string name="projects_field_remember">ბოლო მნიშვნელობის დამახსოვრება</string>
     <string name="projects_field_show_on_card">ბარათზე ჩვენება</string>
     <string name="projects_field_position">ჩვენების პოზიცია</string>
     <string name="projects_field_position_header">სათაური</string>
