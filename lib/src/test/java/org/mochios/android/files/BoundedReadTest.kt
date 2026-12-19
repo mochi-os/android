@@ -19,6 +19,7 @@ import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 import java.io.FileNotFoundException
 import java.io.InputStream
+import java.lang.management.ManagementFactory
 import java.util.zip.ZipEntry
 import java.util.zip.ZipOutputStream
 
@@ -67,6 +68,19 @@ class BoundedReadTest {
         val uri = document("endless.json") { endless }
         assertEquals(FileStore.Reading.Large, runBlocking { store.readText(uri, 100_000) })
         assertEquals(100_001L, endless.given)
+    }
+
+    @Test
+    fun `a file past the limit is refused before its buffer grows past what the limit needs`() {
+        val limit = 4 shl 20
+        val threads = ManagementFactory.getThreadMXBean() as com.sun.management.ThreadMXBean
+        val before = threads.currentThreadAllocatedBytes
+        assertEquals(FileStore.Reading.Large, runBlocking { bounded(Endless(), limit) })
+        val allocated = threads.currentThreadAllocatedBytes - before
+        // Growing to the limit's size allocates about twice the limit, every
+        // smaller buffer along the way included; doubling once more to keep
+        // the byte past it would take the total to four times.
+        assertTrue("THE POINT: allocated $allocated bytes for a $limit byte limit", allocated < 3L * limit)
     }
 
     @Test

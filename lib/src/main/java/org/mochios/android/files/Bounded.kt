@@ -44,8 +44,11 @@ internal suspend fun bounded(stream: InputStream, limit: Int): FileStore.Reading
         currentCoroutineContext().ensureActive()
         val read = stream.read(chunk, 0, minOf(chunk.size, limit + 1 - kept.size()))
         if (read < 0) break
+        // Refused before the byte past the limit is kept: a buffer already
+        // the limit's size would double to hold it, so a file one byte too
+        // large would take three times the limit in memory to be refused.
+        if (kept.size() + read > limit) return FileStore.Reading.Large
         kept.write(chunk, 0, read)
-        if (kept.size() > limit) return FileStore.Reading.Large
     }
     return FileStore.Reading.Text(kept.toString(Charsets.UTF_8.name()))
 }

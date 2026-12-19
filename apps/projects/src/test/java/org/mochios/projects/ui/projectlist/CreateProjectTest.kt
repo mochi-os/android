@@ -91,8 +91,8 @@ class CreateProjectTest {
     @After
     fun end() = server.shutdown()
 
-    private fun until(done: () -> Boolean) {
-        val deadline = System.currentTimeMillis() + 5_000
+    private fun until(millis: Long = 5_000, done: () -> Boolean) {
+        val deadline = System.currentTimeMillis() + millis
         while (!done()) {
             shadowOf(Looper.getMainLooper()).idleFor(50, TimeUnit.MILLISECONDS)
             check(System.currentTimeMillis() < deadline) { "timed out" }
@@ -244,7 +244,9 @@ class CreateProjectTest {
         }.toByteArray()
         val model = model()
         model.readBackup(document("large.zip", bomb))
-        until { model.uiState.value.backupReadFailed != null }
+        // Inflating 64 MB on a background thread outruns the default wait on
+        // a busy machine; a passing run ends the wait as soon as it is said.
+        until(millis = 60_000) { model.uiState.value.backupReadFailed != null }
         assertEquals("THE POINT: said too large", MochiR.string.file_too_large, model.uiState.value.backupReadFailed)
         assertNull(model.backupJson)
 

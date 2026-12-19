@@ -125,9 +125,13 @@ class CrmServer(private val context: Context) {
     }
 }
 
-/** Wait for [check], running the main looper the answers resume on. */
-fun until(what: String, check: () -> Boolean) {
-    repeat(500) {
+/**
+ * Wait for [check], running the main looper the answers resume on. Each of
+ * the [rounds] runs the looper for 20 ms and sleeps 10 ms, so the default
+ * gives work on another thread at least five seconds.
+ */
+fun until(what: String, rounds: Int = 500, check: () -> Boolean) {
+    repeat(rounds) {
         shadowOf(Looper.getMainLooper()).idleFor(20, TimeUnit.MILLISECONDS)
         if (check()) return
         Thread.sleep(10)

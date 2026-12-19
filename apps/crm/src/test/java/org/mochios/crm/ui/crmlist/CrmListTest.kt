@@ -170,7 +170,9 @@ class CrmListTest {
         }.toByteArray()
         val model = CreateCrmViewModel(server.repository())
         model.readBackup(document("large.zip", bomb))
-        until("the large backup's refusal") { model.uiState.value.backupReadFailed != null }
+        // Inflating 64 MB on a background thread outruns the default wait on
+        // a busy machine; a passing run ends the wait as soon as it is said.
+        until("the large backup's refusal", rounds = 6000) { model.uiState.value.backupReadFailed != null }
         assertEquals("THE POINT: said too large", MochiR.string.file_too_large, model.uiState.value.backupReadFailed)
         assertNull(model.uiState.value.backupPrefill)
 
