@@ -183,7 +183,7 @@ object CalendarsApp {
 
     /** The editor going on as [follow], where a save left the occurrence it was open on. */
     fun event(follow: Follow): String? =
-        event(follow.event, follow.occurrence, null, follow.override, follow.start.takeIf { it > 0 })
+        event(follow.event, follow.occurrence, null, follow.override, follow.start.takeIf { it != 0L })
 
     /**
      * The editor on the occurrence [instance] is: of a series, the occurrence

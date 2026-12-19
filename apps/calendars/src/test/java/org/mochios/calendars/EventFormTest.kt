@@ -100,6 +100,15 @@ class EventFormTest {
     }
 
     @Test
+    fun `a reminder of seconds goes back as it was held while the form still says it`() {
+        val draft = timed().copy(reminders = listOf(0.5, 15.0))
+        assertEquals("THE POINT: an untouched form sends the alarm as held", draft, round(draft))
+        val opened = form(draft)
+        assertEquals("one removed keeps the other as held", listOf(0.5), draft(opened.copy(reminders = listOf(1)), "c1", LONDON).reminders)
+        assertEquals("one changed goes as the form says it", listOf(5.0, 15.0), draft(opened.copy(reminders = listOf(5, 15)), "c1", LONDON).reminders)
+    }
+
+    @Test
     fun `an end's seconds past its minute come back with it`() {
         val draft = timed().copy(seconds = Seconds(start = 30))
         assertEquals(draft, round(draft))

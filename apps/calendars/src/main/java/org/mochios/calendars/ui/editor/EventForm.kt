@@ -78,6 +78,12 @@ data class EventForm(
     val original: String = "",
     val recurrence: Recurrence = Recurrence(),
     val reminders: List<Int> = emptyList(),
+    /**
+     * Each reminder as the event holds it, in minutes, which one another
+     * client wrote in seconds holds a part of: one the form still says goes
+     * back as it was held, so the alarm behind it is kept.
+     */
+    val held: List<Double> = emptyList(),
     val floating: String = "",
     val reading: Reading = Reading(),
     val carried: Carried? = null,
@@ -231,7 +237,7 @@ fun draft(form: EventForm, calendar: String, user: String): EventDraft {
         description = form.description,
         original = form.original,
         repeat = repeat(form.recurrence),
-        reminders = form.reminders.map { it.toDouble() },
+        reminders = restored(form.reminders, form.held),
     )
     if (form.allday) {
         val first = Instant.ofEpochSecond(form.start).atZone(ZoneOffset.UTC).toLocalDate()
@@ -254,6 +260,19 @@ fun draft(form: EventForm, calendar: String, user: String): EventDraft {
         instants = instants.takeIf { it.start != null || it.finish != null },
         seconds = seconds.takeIf { it.start != null || it.finish != null },
     )
+}
+
+/**
+ * The [reminders] the form says, in minutes: each that reads as one the event
+ * [held] goes back as held, so an alarm another client wrote in seconds is
+ * kept while the form still says it, and the rest as the form says them.
+ */
+private fun restored(reminders: List<Int>, held: List<Double>): List<Double> {
+    val left = held.toMutableList()
+    return reminders.map { minutes ->
+        val at = left.indexOfFirst { it.roundToInt() == minutes }
+        if (at >= 0) left.removeAt(at) else minutes.toDouble()
+    }
 }
 
 /** The end at [instant] as its clock reads in [zone]: [reading] while it is still the end's own ([live]), else its instant's. */
@@ -281,6 +300,7 @@ fun form(draft: EventDraft): EventForm {
         // The editor says whole minutes: a reminder of seconds reads as the
         // nearest, as the phone read alarms before the server did.
         reminders = draft.reminders.map { it.roundToInt() },
+        held = draft.reminders,
         floating = draft.floating.orEmpty(),
         carried = draft.carried,
     )

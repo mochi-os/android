@@ -62,10 +62,11 @@ import javax.inject.Inject
  * original, whose title opens selected to be typed over. [occurrence] is the
  * occurrence the user opened as the listing gives it, the one an override
  * replaces for an override, which a save or delete of part of a series is
- * made from; 0 for a new event, one that does not repeat, or a series opened
- * on no occurrence. [zone] is the zone each end is typed in, the user's own
- * for a new event. The server reads the event into the form and writes it
- * from it, as an [EventDraft]; the editor only fills the form.
+ * made from, negative before 1970; 0 for a new event, one that does not
+ * repeat, or a series opened on no occurrence. [zone] is the zone each end is
+ * typed in, the user's own for a new event. The server reads the event into
+ * the form and writes it from it, as an [EventDraft]; the editor only fills
+ * the form.
  */
 data class EditorUiState(
     val event: String? = null,
@@ -103,6 +104,8 @@ data class EditorUiState(
     /** The repeat's custom settings are open, as the web editor's Custom choice opens them. */
     val custom: Boolean = false,
     val reminders: List<Int> = emptyList(),
+    /** Each reminder as the event holds it ([EventForm.held]). */
+    val held: List<Double> = emptyList(),
     /**
      * The times of day the ends had, minutes past midnight, while All day is
      * on: turning it off again puts them back. Null for an event that opened
@@ -309,7 +312,7 @@ class EventEditViewModel @Inject constructor(
 
     /** The form [event] opens on at [occurrence], as the server reads it. */
     private suspend fun open(event: String, occurrence: Long): OpenResponse =
-        repository.openEvent(event, zone, occurrence.takeIf { it > 0 }, given, governing)
+        repository.openEvent(event, zone, occurrence.takeIf { it != 0L }, given, governing)
 
     /**
      * Opens the stored [event], or a new one at [start] when it names none:
@@ -569,7 +572,7 @@ class EventEditViewModel @Inject constructor(
             )
             return
         }
-        if (state.recurring && state.occurrence > 0) {
+        if (state.recurring && state.occurrence != 0L) {
             _uiState.value = state.copy(prompt = Prompt.SAVE, closing = closing)
             return
         }
@@ -649,7 +652,7 @@ class EventEditViewModel @Inject constructor(
     fun copy() {
         val state = _uiState.value
         if (state.event == null) return
-        if (state.recurring && state.occurrence > 0) {
+        if (state.recurring && state.occurrence != 0L) {
             _uiState.value = state.copy(prompt = Prompt.COPY)
         } else {
             clone(Scope.ALL)
@@ -674,15 +677,19 @@ class EventEditViewModel @Inject constructor(
             writing.withLock {
                 val state = _uiState.value
                 val event = state.event ?: return@withLock
-                val one = scope == Scope.ONE && state.recurring && state.occurrence > 0
-                val occurrence = state.occurrence.takeIf { it > 0 }
+                val one = scope == Scope.ONE && state.recurring && state.occurrence != 0L
+                val occurrence = state.occurrence.takeIf { it != 0L }
                 val edited = dirty(state)
                 try {
+                    // An occurrence an override for this and future
+                    // occurrences governs is copied as it shows, from that
+                    // override.
                     val plain = repository.openEvent(
                         event,
                         zone,
                         occurrence = occurrence,
                         given = given.takeIf { occurrence != null },
+                        governing = governing.takeIf { occurrence != null },
                         copy = if (one) "one" else "all",
                     ).draft
                     val form = draft(state, zone)
@@ -709,7 +716,7 @@ class EventEditViewModel @Inject constructor(
     fun confirm() {
         val state = _uiState.value
         if (state.event == null) return
-        if (state.recurring && state.occurrence > 0) {
+        if (state.recurring && state.occurrence != 0L) {
             _uiState.value = state.copy(prompt = Prompt.DELETE, confirming = false)
         } else {
             _uiState.value = state.copy(confirming = true)
@@ -748,7 +755,7 @@ class EventEditViewModel @Inject constructor(
                 val event = state.event ?: return@withLock
                 _uiState.value = state.copy(isSaving = true, error = null)
                 val sent = draft(state, zone)
-                val part = state.recurring && state.occurrence > 0
+                val part = state.recurring && state.occurrence != 0L
                 try {
                     val answer = repository.saveEvent(
                         SaveRequest(
@@ -847,7 +854,7 @@ class EventEditViewModel @Inject constructor(
         val state = _uiState.value
         val event = state.event ?: return
         val kept = stored
-        val part = state.recurring && state.occurrence > 0 && scope != Scope.ALL
+        val part = state.recurring && state.occurrence != 0L && scope != Scope.ALL
         viewModelScope.launch {
             _uiState.value = state.copy(isDeleting = true, error = null)
             try {
@@ -924,6 +931,7 @@ internal fun form(state: EditorUiState, user: String) = EventForm(
     original = state.original,
     recurrence = state.recurrence,
     reminders = state.reminders,
+    held = state.held,
     floating = state.floating,
     carried = state.carried,
 )
@@ -955,6 +963,7 @@ internal fun applied(state: EditorUiState, draft: EventDraft): EditorUiState {
         original = form.original,
         recurrence = form.recurrence,
         reminders = form.reminders,
+        held = form.held,
         carried = form.carried,
         clock = state.clock.takeIf { form.allday && state.allday },
     )

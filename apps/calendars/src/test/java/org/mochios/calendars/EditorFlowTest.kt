@@ -467,6 +467,19 @@ class EditorFlowTest {
         assertEquals(null, followed)
     }
 
+    /** An occurrence before 1970, a negative instant, is an occurrence as any other: a save asks which occurrences and names it. */
+    @Test
+    fun `a series saves an occurrence before 1970 as any other, asking which occurrences`() {
+        val before = utc("1969-12-15T09:00:00Z")
+        respond("-/events/open", opened("a", daily(), recurring = true))
+        respond("-/events/save", saved("b", recurring = true))
+        val model = show("event" to "e1", "occurrence" to before.toString(), "listed" to before.toString())
+        waitFor("Stand-up")
+        title().performTextReplacement("Retro")
+        saved(model, Scope.ALL)
+        assertEquals(listOf("all", before.toString()), listOf("scope", "occurrence").map { body().get(it).asString })
+    }
+
     /**
      * An event opened as one-time names no occurrence. Once a save makes it
      * repeat, it is open on the series' first occurrence, where the save
@@ -879,6 +892,32 @@ class EditorFlowTest {
         assertEquals(null, followed)
         assertFalse("a new event of its own", body().has("event"))
         assertEquals(stand("Stand-up, copied").copy(tentative = true), sent())
+    }
+
+    /**
+     * A copy of an occurrence an override for this and future occurrences
+     * governs names that override, so the server copies it as it shows.
+     */
+    @Test
+    fun `a copy of a governed occurrence names the override governing it`() {
+        respond("-/events/open", opened("a", daily("Later"), recurring = true))
+        val model = show(
+            "event" to "e1",
+            "occurrence" to utc("2026-10-08T10:00:00Z").toString(),
+            "override" to utc("2026-10-05T10:00:00Z").toString(),
+            "listed" to utc("2026-10-08T11:00:00Z").toString(),
+        )
+        waitFor("Later")
+        model.copy()
+        rule.waitUntil(5_000) { model.uiState.value.prompt != null }
+        model.scope(Scope.ONE)
+        answered { model.uiState.value.event == null && !model.uiState.value.isLoading }
+        val one = opens.last()
+        assertEquals("one", one.queryParameter("copy"))
+        assertEquals(
+            JsonParser.parseString("""{"override": ${utc("2026-10-05T10:00:00Z")}, "start": ${utc("2026-10-08T11:00:00Z")}}"""),
+            JsonParser.parseString(one.queryParameter("governing")),
+        )
     }
 
     @Test
