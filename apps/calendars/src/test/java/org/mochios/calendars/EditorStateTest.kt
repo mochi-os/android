@@ -22,7 +22,6 @@ import org.mochios.calendars.ui.editor.recurred
 import org.mochios.calendars.ui.editor.recurrence
 import org.mochios.calendars.ui.editor.Reading
 import org.mochios.calendars.ui.editor.finished
-import org.mochios.calendars.ui.editor.listed
 import org.mochios.calendars.ui.editor.repeated
 import org.mochios.calendars.ui.editor.started
 import org.mochios.calendars.ui.editor.starting
@@ -266,23 +265,6 @@ class EditorStateTest {
         )
     }
 
-    @Test
-    fun `an all-day occurrence a save follows is the one the server lists at a midnight the clocks skip or read twice`() {
-        val day = { date: LocalDate ->
-            EditorUiState(
-                allday = true,
-                start = date.atStartOfDay(ZoneOffset.UTC).toEpochSecond(),
-                finish = date.plusDays(1).atStartOfDay(ZoneOffset.UTC).toEpochSecond(),
-                recurrence = Recurrence(Frequency.DAILY),
-            )
-        }
-        assertEquals(
-            "THE POINT: an hour on in Havana, the first midnight in Amman",
-            listOf(utc("2024-03-10T05:00:00Z"), utc("2020-10-29T21:00:00Z")),
-            listOf(listed(day(LocalDate.of(2024, 3, 10)), "America/Havana"), listed(day(LocalDate.of(2020, 10, 30)), "Asia/Amman")),
-        )
-    }
-
     /** An hour from 10:00 on [date] in [zone], as typed. */
     private fun hour(date: LocalDate, zone: String): EditorUiState {
         val opens = date.atTime(10, 0)
@@ -436,70 +418,6 @@ class EditorStateTest {
             "THE POINT: from 01:30 UTC still, not the first 01:30",
             listOf(utc("2024-10-27T01:30:00Z"), utc("2024-10-27T06:30:00Z")),
             zoned(state, Zone(london, york), london).let { listOf(it.start, it.finish) },
-        )
-    }
-
-    @Test
-    fun `a save that puts the occurrence open elsewhere opens on it as the listing gives it`() {
-        // A weekly all-day series in Havana, open on 2 March 2025, which the
-        // save put on the 9th, whose midnight the clocks skip: the listing
-        // gives it at 01:00 in summer time, 05:00 UTC.
-        val havana = "America/Havana"
-        val second = utc("2025-03-02T00:00:00Z")
-        val ninth = utc("2025-03-09T00:00:00Z")
-        val whole = EditorUiState(
-            event = "e1", allday = true, start = second, finish = second + 86_400, recurring = true,
-            occurrence = second, moment = utc("2025-03-02T05:00:00Z"), series = second,
-        )
-        val day = org.mochios.calendars.ui.editor.written(
-            whole, whole, org.mochios.calendars.ui.editor.Scope.ALL, "b", havana, series = second, recurring = true,
-            landed = org.mochios.calendars.ui.editor.form(whole, havana).copy(start = ninth, finish = ninth + 86_400, occurrence = ninth),
-        )
-        // A timed one is listed at its start.
-        val ten = utc("2025-03-09T14:00:00Z")
-        val timed = EditorUiState(
-            event = "e1", start = utc("2025-03-02T15:00:00Z"), finish = utc("2025-03-02T16:00:00Z"), recurring = true,
-            occurrence = utc("2025-03-02T15:00:00Z"), moment = utc("2025-03-02T15:00:00Z"), series = utc("2025-03-02T15:00:00Z"),
-        )
-        val hour = org.mochios.calendars.ui.editor.written(
-            timed, timed, org.mochios.calendars.ui.editor.Scope.ALL, "b", havana, series = timed.series, recurring = true,
-            landed = org.mochios.calendars.ui.editor.form(timed, havana).copy(start = ten, finish = ten + 3_600, occurrence = ten),
-        )
-        assertEquals(
-            "THE POINT: open on the 9th, listed at Havana's 01:00 that day",
-            listOf(ninth, ninth, utc("2025-03-09T05:00:00Z"), ten, ten, ten),
-            listOf(day.start, day.occurrence, day.moment, hour.start, hour.occurrence, hour.moment),
-        )
-    }
-
-    /** A one-time event at [start] in London open in the editor, as it opened. */
-    private fun once(start: Long): EditorUiState {
-        val state = EditorUiState(
-            event = "e1", occurrence = start, moment = start, calendar = "c1", title = "Night shift",
-            start = start, finish = start + 3_600, zone = Zone(london, london), series = start, recurring = false, isLoading = false,
-        )
-        return state.copy(opened = org.mochios.calendars.ui.editor.form(state, london) to "c1")
-    }
-
-    @Test
-    fun `an event a save makes repeat is open on its first occurrence, at the moment the listing gives it`() {
-        // A one-time event at 10:00 in London on 2 October 2026, made weekly
-        // in its first save, and in a save after its title's.
-        val all = org.mochios.calendars.ui.editor.Scope.ALL
-        val start = utc("2026-10-02T09:00:00Z")
-        val first = once(start).copy(recurrence = Recurrence(Frequency.WEEKLY))
-        val direct = org.mochios.calendars.ui.editor.written(first, first, all, "b", london, recurrence("FREQ=WEEKLY", london, start), start, true)
-        val titled = once(start).copy(title = "Night shift, late")
-        val saved = org.mochios.calendars.ui.editor.written(titled, titled, all, "b", london, null, start, false)
-        val weekly = saved.copy(recurrence = Recurrence(Frequency.WEEKLY))
-        val later = org.mochios.calendars.ui.editor.written(weekly, weekly, all, "c", london, recurrence("FREQ=WEEKLY", london, start), start, true)
-        // Then moved a day for all events: open on the moved occurrence.
-        val moved = direct.copy(start = start + 86_400, finish = start + 90_000)
-        val again = org.mochios.calendars.ui.editor.written(moved, moved, all, "c", london, null, start + 86_400, true)
-        assertEquals(
-            "THE POINT: its first occurrence and its moment either way, and the moved one's after, not 0 and then 1970",
-            listOf(start, start, start, start, start + 86_400, start + 86_400),
-            listOf(direct.occurrence, direct.moment, later.occurrence, later.moment, again.occurrence, again.moment),
         )
     }
 }

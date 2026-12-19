@@ -42,5 +42,4 @@
     <string name="calendars_subscribe_google_enable_action">Ativar contas do Google</string>
     <string name="calendars_location_flight">Acompanhar voo</string>
     <string name="calendars_poll_interrupted">A última busca não terminou</string>
-    <string name="calendars_move_refused">Não é possível mover esta série desse jeito. Altere a repetição no editor.</string>
 </resources>

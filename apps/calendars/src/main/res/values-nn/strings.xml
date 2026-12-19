@@ -260,5 +260,4 @@
     <string name="calendars_location_flight">Følg flyginga</string>
     <string name="calendars_preferences_week_numbers">Vis vekenummer</string>
     <string name="calendars_poll_interrupted">Den siste hentinga vart ikkje fullført</string>
-    <string name="calendars_move_refused">Denne serien kan ikkje flyttast slik. Endra gjentakinga i redigeringsvindauget.</string>
 </resources>

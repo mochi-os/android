@@ -251,5 +251,4 @@
     <string name="calendars_location_flight">항공편 추적</string>
     <string name="calendars_preferences_week_numbers">주 번호 표시</string>
     <string name="calendars_poll_interrupted">마지막 가져오기가 끝나지 않았어요</string>
-    <string name="calendars_move_refused">이 반복 일정은 그렇게 옮길 수 없어요. 편집기에서 반복을 변경하세요.</string>
 </resources>

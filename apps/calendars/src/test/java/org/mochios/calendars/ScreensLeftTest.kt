@@ -191,7 +191,7 @@ class ScreensLeftTest {
     // editor once gone.
     @Test
     fun `a new event created as the editor is left says no failure`() {
-        hold("-/events/create", """{"event": {"id": "e2", "calendar": "c1", "etag": "b", "recurring": false, "components": []}}""")
+        hold("-/events/save", """{"event": {"id": "e2", "calendar": "c1", "etag": "b", "recurring": false, "components": []}}""")
         val model = EventEditViewModel(context, repository, London, SavedStateHandle())
         until { !model.uiState.value.isLoading }
         model.title("Stand-up")
@@ -209,26 +209,18 @@ class ScreensLeftTest {
         assertTrue("THE POINT: no form shown once left", model.uiState.value.isLoading)
     }
 
-    // An occurrence moved to another calendar whose series could not be
-    // written, left while its copy is taken back: the series' failure was
-    // said over the editor once gone.
+    // An occurrence moved to another calendar, left while the server writes
+    // it: the cancellation was said over the editor once gone.
     @Test
     fun `an occurrence moved as the editor is left says no failure`() {
         data(
-            "-/events/get",
-            """{"event": {"id": "e1", "calendar": "c1", "etag": "a", "recurring": true, "components": [
-                {"name": "VEVENT", "properties": [
-                    {"name": "UID", "params": {}, "value": "uid-1"},
-                    {"name": "SUMMARY", "params": {}, "value": "Stand-up"},
-                    {"name": "DTSTART", "params": {}, "value": "20261002T100000Z"},
-                    {"name": "DTEND", "params": {}, "value": "20261002T110000Z"},
-                    {"name": "RRULE", "params": {}, "value": "FREQ=DAILY"}
-                ], "components": []}
-            ]}}""",
+            "-/events/open",
+            """{"event": {"id": "e1", "calendar": "c1", "etag": "a", "recurring": true, "components": []},
+                "draft": {"title": "Stand-up", "calendar": "c1", "allday": false, "start": "2026-10-02", "startTime": 660,
+                    "finish": "2026-10-02", "finishTime": 720, "zone": {"start": "Europe/London", "finish": "Europe/London"},
+                    "repeat": {"frequency": "daily", "interval": 1, "weekdays": [], "ending": "never", "until": "", "count": 10, "rule": "FREQ=DAILY"}}}""",
         )
-        data("-/events/create", """{"event": {"id": "e2", "calendar": "c2", "etag": "b", "recurring": false, "components": []}}""")
-        routes["-/events/update"] = { MockResponse().setResponseCode(500).setBody("""{"error": "down"}""") }
-        hold("-/events/delete", """{}""")
+        hold("-/events/save", """{"event": {"id": "e1", "calendar": "c1", "etag": "b", "recurring": true, "components": []}}""")
         val model = EventEditViewModel(context, repository, London, SavedStateHandle(mapOf("event" to "e1", "occurrence" to "1791021600")))
         until { !model.uiState.value.isLoading && model.uiState.value.title == "Stand-up" }
         model.calendar("c2")

@@ -5,327 +5,508 @@
 
 package org.mochios.calendars
 
+import android.os.Looper
+import com.google.gson.JsonObject
+import com.google.gson.JsonParser
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.launch
+import okhttp3.mockwebserver.Dispatcher
+import okhttp3.mockwebserver.MockResponse
+import okhttp3.mockwebserver.MockWebServer
+import okhttp3.mockwebserver.RecordedRequest
+import org.junit.After
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNull
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
+import org.junit.Before
 import org.junit.Test
-import org.mochios.android.sync.CalendarsMapping
-import org.mochios.android.sync.EventComponent
-import org.mochios.android.sync.property
+import org.junit.runner.RunWith
+import org.mochios.android.api.MochiError
+import org.mochios.android.files.FileStore
+import org.mochios.calendars.api.CalendarsApi
+import org.mochios.calendars.api.MenuApi
 import org.mochios.calendars.model.Instance
+import org.mochios.calendars.repository.CalendarsRepository
+import org.mochios.calendars.storage.VisibilityStore
+import org.mochios.calendars.ui.calendar.CalendarEvent
+import org.mochios.calendars.ui.calendar.CalendarViewModel
+import org.mochios.calendars.ui.calendar.Moved
 import org.mochios.calendars.ui.editor.Scope
-import org.mochios.calendars.ui.editor.advanced
-import org.mochios.calendars.ui.editor.components
-import org.mochios.calendars.ui.editor.draft
-import org.mochios.calendars.ui.editor.instant
-import org.mochios.calendars.ui.editor.named
-import org.mochios.calendars.ui.editor.shifted
-import org.mochios.calendars.ui.editor.split
-import org.mochios.calendars.ui.editor.truncated
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
+import org.robolectric.annotation.Config
+import retrofit2.Retrofit
+import retrofit2.converter.gson.GsonConverterFactory
 import java.time.LocalDate
+import java.time.LocalDateTime
 import java.time.ZoneId
-import java.time.ZoneOffset
-import java.time.ZonedDateTime
+import java.util.concurrent.ConcurrentLinkedQueue
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 
 /**
- * What a drag writes: the draft it starts from, how far it moves, and the
- * two events a series cut at an occurrence becomes.
+ * A drag on the calendar against a server, as the web's move hook makes it:
+ * the drop goes to `-/events/move` as the web's grid describes it, with the
+ * occurrence as the listing gave it, over the event as read, and the server
+ * works out what it makes of the event. The occurrence dragged is drawn where
+ * it was dropped until a listing after the answer holds it; the rest of a
+ * series moves when the range is read again. Undo writes the event back as
+ * it was read, and takes away what the move made.
  */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35])
 class EventMoveTest {
 
-    private val LONDON = "Europe/London"
+    private val context = RuntimeEnvironment.getApplication()
+    private lateinit var server: MockWebServer
+    private lateinit var repository: CalendarsRepository
+    private val asked = ConcurrentLinkedQueue<RecordedRequest>()
+    private val london = ZoneId.of("Europe/London")
 
-    private fun at(year: Int, month: Int, day: Int, hour: Int, minute: Int = 0): Long =
-        ZonedDateTime.of(year, month, day, hour, minute, 0, 0, ZoneId.of(LONDON)).toEpochSecond()
+    /** 2026-10-05 10:00 in London, a Monday. */
+    private val start = LocalDate.of(2026, 10, 5).atTime(10, 0).atZone(london).toEpochSecond()
 
-    /** A daily stand-up from the 16th, 09:00 to 10:00 London. */
-    private val FIRST = at(2026, 9, 16, 9)
-    private val SECOND = at(2026, 9, 17, 9)
-    private val THIRD = at(2026, 9, 18, 9)
+    /** The stored event's version: a move must name it, as the server's etags do. */
+    @Volatile private var version = 1
 
-    private fun master(rule: String = "FREQ=DAILY", vararg extra: org.mochios.android.sync.EventProperty) = EventComponent(
-        name = "VEVENT",
-        properties = listOf(
-            property("UID", "uid-1@mochi"),
-            property("SUMMARY", "Standup"),
-            property("DTSTART", "20260916T090000", "TZID", LONDON),
-            property("DTEND", "20260916T100000", "TZID", LONDON),
-            property("RRULE", rule),
-        ) + extra,
-        components = listOf(CalendarsMapping.alarm(15, "Standup")),
-    )
+    /** Whether the stand-up repeats weekly. */
+    @Volatile private var weekly = false
 
-    /** An override of the 20th, moved to 14:00 to 15:00 and renamed. */
-    private fun later() = EventComponent(
-        name = "VEVENT",
-        properties = listOf(
-            property("UID", "uid-1@mochi"),
-            property("SUMMARY", "Later"),
-            property("RECURRENCE-ID", "20260920T090000", "TZID", LONDON),
-            property("DTSTART", "20260920T140000", "TZID", LONDON),
-            property("DTEND", "20260920T150000", "TZID", LONDON),
-        ),
-    )
+    /** Holds the stored event's read until released, or with [lost], refuses it. */
+    @Volatile private var reading: CountDownLatch? = null
+    @Volatile private var lost = false
 
-    /** An override of the 18th, moved to 14:00 to 15:00 and renamed. */
-    private fun once() = EventComponent(
-        name = "VEVENT",
-        properties = listOf(
-            property("UID", "uid-1@mochi"),
-            property("SUMMARY", "Once"),
-            property("RECURRENCE-ID", "20260918T090000", "TZID", LONDON),
-            property("DTSTART", "20260918T140000", "TZID", LONDON),
-            property("DTEND", "20260918T150000", "TZID", LONDON),
-        ),
-    )
+    /** How the next moves are answered, in turn, the last repeating; a written move by default. */
+    private val answers = ConcurrentLinkedQueue<() -> MockResponse>()
 
-    /** An override of the 17th, renamed but at its time. */
-    private fun earlier() = EventComponent(
-        name = "VEVENT",
-        properties = listOf(
-            property("UID", "uid-1@mochi"),
-            property("SUMMARY", "Earlier"),
-            property("RECURRENCE-ID", "20260917T090000", "TZID", LONDON),
-            property("DTSTART", "20260917T090000", "TZID", LONDON),
-            property("DTEND", "20260917T100000", "TZID", LONDON),
-        ),
-    )
+    /** Whether the range can be read. */
+    @Volatile private var failing = false
 
-    private fun start(component: EventComponent) = CalendarsMapping.moment(component.property("DTSTART")!!) / 1000
-
-    private fun finish(component: EventComponent) = CalendarsMapping.moment(component.property("DTEND")!!) / 1000
-
-    // ---- the draft ----
-
-    @Test
-    fun `a draft reads the master as it stands`() {
-        val form = draft(master(), LONDON)
-        assertEquals("Standup", form.title)
-        assertEquals(FIRST, form.start)
-        assertEquals(FIRST + 3600, form.finish)
-        assertEquals(LONDON, form.zone.start)
-        assertEquals(listOf(15), form.reminders)
-        assertEquals("FREQ=DAILY", form.recurrence.rule())
+    @Before
+    fun begin() {
+        VisibilityStore.hidden(context, emptySet())
+        server = MockWebServer()
+        server.dispatcher = object : Dispatcher() {
+            override fun dispatch(request: RecordedRequest): MockResponse {
+                asked.add(request)
+                val path = request.path.orEmpty().substringAfter("/calendars/").substringBefore("?")
+                return when (path) {
+                    "-/calendars" -> ok("""{"calendars": [{"id": "c1", "name": "Home", "default": true}]}""")
+                    "-/preferences/get" -> ok("""{"preferences": {}}""")
+                    "-/events/bounds" -> ok("""{"first": 0, "last": 0, "endless": false}""")
+                    "-/events/get" -> {
+                        reading?.await(10, TimeUnit.SECONDS)
+                        if (lost) MockResponse().setResponseCode(500).setBody("""{"error": "down"}""") else ok(stored())
+                    }
+                    "-/events/move" -> {
+                        val answer = if (answers.size > 1) answers.poll()!! else answers.peek()
+                        answer?.invoke() ?: written()
+                    }
+                    "-/events/update" -> {
+                        version++
+                        ok(stored())
+                    }
+                    "-/events/delete" -> ok("{}")
+                    "-/events" -> if (failing) {
+                        MockResponse().setResponseCode(500).setBody("""{"error": "down"}""")
+                    } else {
+                        ok(
+                            """{"instances": [{"event": "e1", "calendar": "c1", "summary": "Stand-up",
+                                "start": $start, "finish": ${start + 3_600}, "recurring": $weekly}], "truncated": false}""",
+                        )
+                    }
+                    else -> MockResponse().setResponseCode(404)
+                }
+            }
+        }
+        server.start()
+        val retrofit = Retrofit.Builder()
+            .baseUrl(server.url("/calendars/"))
+            .addConverterFactory(GsonConverterFactory.create())
+            .build()
+        repository = CalendarsRepository(
+            retrofit.create(CalendarsApi::class.java),
+            retrofit.create(MenuApi::class.java),
+            FileStore(context),
+            context,
+        )
     }
 
-    @Test
-    fun `a draft moved onto an occurrence reads the series as it stands there`() {
-        val form = draft(master(), LONDON, THIRD)
-        assertEquals(THIRD, form.start)
-        assertEquals(THIRD + 3600, form.finish)
-        assertEquals("FREQ=DAILY", form.recurrence.rule())
+    private val scopes = mutableListOf<CoroutineScope>()
+
+    @After
+    fun end() {
+        scopes.forEach { it.cancel() }
+        server.shutdown()
     }
 
-    @Test
-    fun `a shift moves both ends and keeps the length`() {
-        val form = shifted(draft(master(), LONDON), 7200)
-        assertEquals(FIRST + 7200, form.start)
-        assertEquals(FIRST + 3600 + 7200, form.finish)
+    private fun ok(data: String) = MockResponse().setBody("""{"data": $data}""")
+
+    /** The stored event, with a tree the phone never reads, only hands back. */
+    private fun stored() =
+        """{"event": {"id": "e1", "calendar": "c1", "etag": "v$version", "recurring": $weekly, "components": [
+            {"name": "VEVENT", "properties": [{"name": "SUMMARY", "params": {}, "value": "Stand-up"}], "components": []}
+        ]}}"""
+
+    /** A move written, the event at its next version, with [also] beside it. */
+    private fun written(also: String = ""): MockResponse {
+        version++
+        return ok("""{"event": {"id": "e1", "calendar": "c1", "etag": "v$version", "recurring": $weekly, "components": []}$also}""")
     }
 
-    @Test
-    fun `a move by days keeps the clock reading across a clock change`() {
-        // London leaves summer time on 25 October 2026; 09:00 stays 09:00.
-        val form = advanced(draft(master(), LONDON), 40)
-        assertEquals(at(2026, 10, 26, 9), form.start)
-        assertEquals(at(2026, 10, 26, 10), form.finish)
+    /** Runs the main thread until [done], the server answering on its own. */
+    private fun until(done: () -> Boolean) {
+        val deadline = System.currentTimeMillis() + 5_000
+        while (!done()) {
+            shadowOf(Looper.getMainLooper()).idle()
+            check(System.currentTimeMillis() < deadline) { "timed out" }
+            Thread.sleep(10)
+        }
     }
 
+    /** Runs the main thread for [millis], for a reply that leaves nothing changed to wait on. */
+    private fun settle(millis: Long = 500) {
+        val deadline = System.currentTimeMillis() + millis
+        while (System.currentTimeMillis() < deadline) {
+            shadowOf(Looper.getMainLooper()).idle()
+            Thread.sleep(10)
+        }
+    }
+
+    private fun listings() = asked.filter { it.path.orEmpty().contains("/-/events?") }
+
+    private fun model(): CalendarViewModel = CalendarViewModel(context, repository, London).also { model ->
+        until { !model.uiState.value.isLoading && model.uiState.value.instances.isNotEmpty() }
+    }
+
+    private fun said(model: CalendarViewModel): MutableList<CalendarEvent> {
+        val said = mutableListOf<CalendarEvent>()
+        val scope = CoroutineScope(Dispatchers.Main.immediate)
+        scope.launch { model.events.collect { said += it } }
+        scopes += scope
+        return said
+    }
+
+    /** The bodies sent to [path], in order. */
+    private fun sent(path: String): List<JsonObject> = asked
+        .filter { it.path.orEmpty().substringAfter("/calendars/").substringBefore("?") == path }
+        .map { JsonParser.parseString(it.body.clone().readUtf8()).asJsonObject }
+
+    /** The form fields of the requests to [path], in order. */
+    private fun fields(path: String): List<Map<String, String>> = asked
+        .filter { it.path.orEmpty().substringAfter("/calendars/").substringBefore("?") == path }
+        .map { request ->
+            request.body.clone().readUtf8().split('&').associate { pair ->
+                val parts = pair.split('=', limit = 2)
+                parts[0] to java.net.URLDecoder.decode(parts.getOrElse(1) { "" }, "UTF-8")
+            }
+        }
+
+    /** The drop the last move sent, as JSON. */
+    private fun drop() = sent("-/events/move").last().getAsJsonObject("drop")
+
+    /** Moves [instance] as [move] does, and waits for the move to be said. */
+    private fun moved(model: CalendarViewModel, move: () -> Unit): List<CalendarEvent> {
+        val said = said(model)
+        move()
+        until { said.isNotEmpty() }
+        return said
+    }
+
+    // ---- the drop ----
+
     @Test
-    fun `an all-day form begins for the user at their own midnight`() {
-        val allday = EventComponent(
-            name = "VEVENT",
-            properties = listOf(
-                property("DTSTART", "20260916", "VALUE", "DATE"),
-                property("DTEND", "20260917", "VALUE", "DATE"),
+    fun `a block dragged to a new time sends the drop as the web's grid gives it, with the reading it was dropped at`() {
+        val model = model()
+        val instance = model.uiState.value.instances.single()
+        val said = moved(model) {
+            model.move(instance, Moved.Time(start + 3_600, start + 7_200, LocalDateTime.of(2026, 10, 5, 11, 0)), Scope.ALL)
+        }
+        assertEquals(CalendarEvent.Moved, said.single())
+        val body = sent("-/events/move").single()
+        assertEquals(
+            listOf("e1", "v1", "all", "Europe/London", "false"),
+            listOf("event", "etag", "scope", "timezone", "zones").map { body.get(it).asString },
+        )
+        assertEquals(
+            JsonParser.parseString(
+                """{"kind": "time", "start": ${start + 3_600}, "finish": ${start + 7_200},
+                    "reading": {"day": "2026-10-05", "minutes": 660, "zone": "Europe/London"}}""",
             ),
+            body.get("drop"),
         )
-        val form = draft(allday, LONDON)
-        assertTrue(form.allday)
-        assertEquals(LocalDate.of(2026, 9, 16).atStartOfDay(ZoneOffset.UTC).toEpochSecond(), form.start)
-        assertEquals(LocalDate.of(2026, 9, 16).atStartOfDay(ZoneId.of(LONDON)).toEpochSecond(), instant(form, LONDON))
-        // Moved by a day, it is still whole days.
-        assertEquals(form.start + 86_400, advanced(form, 1).start)
-    }
-
-    // ---- this event, all events ----
-
-    @Test
-    fun `this event lands the override on the occurrence`() {
-        // The third occurrence dragged an hour later.
-        val form = shifted(draft(master(), LONDON, THIRD), 3600).copy(occurrence = THIRD)
-        val tree = components(form, listOf(master()), Scope.ONE, LONDON)
-        assertEquals(2, tree.size)
-        assertEquals(FIRST, start(tree[0]))
-        assertEquals(THIRD + 3600, start(tree[1]))
-        assertEquals(THIRD, CalendarsMapping.moment(tree[1].property("RECURRENCE-ID")!!) / 1000)
+        // The occurrence as the listing gave it.
+        val sent = body.getAsJsonObject("instance")
+        assertEquals(listOf("e1", "c1", "Stand-up"), listOf("event", "calendar", "summary").map { sent.get(it).asString })
+        assertEquals(start, sent.get("start").asLong)
+        assertFalse(sent.has("mark"))
     }
 
     @Test
-    fun `all events shifts the whole series rather than jumping onto the occurrence`() {
-        val form = shifted(draft(master(), LONDON), 3600)
-        val tree = components(form, listOf(master()), Scope.ALL, LONDON)
-        assertEquals(FIRST + 3600, start(tree[0]))
-        assertEquals("FREQ=DAILY", tree[0].value("RRULE"))
+    fun `a block at seconds past the minute is dropped on the minute, lasting as long, and drawn with its seconds`() {
+        val model = model()
+        reading = CountDownLatch(1)
+        // 10:00:30 to 11:00:30, dropped on 11:00: the grid carries its seconds along.
+        val instance = model.uiState.value.instances.single().copy(start = start + 30, finish = start + 3_630)
+        model.move(instance, Moved.Time(start + 3_630, start + 7_230, LocalDateTime.of(2026, 10, 5, 11, 0)), Scope.ALL)
+        val shown = model.uiState.value.instances.single()
+        assertEquals("drawn at 11:00:30, as the write keeps its seconds", start + 3_630, shown.start)
+        reading?.countDown()
+        until { sent("-/events/move").isNotEmpty() }
+        assertEquals("THE POINT: 11:00 on the minute, as the web's grid drops it", start + 3_600, drop().get("start").asLong)
+        assertEquals(start + 7_200, drop().get("finish").asLong)
     }
 
     @Test
-    fun `all events carries the overrides and listed dates along when the series moves`() {
-        val carried = listOf(master("FREQ=DAILY", property("EXDATE", "20260919T090000", "TZID", LONDON)), later())
-        val tree = components(shifted(draft(carried[0], LONDON), 3600), carried, Scope.ALL, LONDON)
-        assertEquals(2, tree.size)
-        assertEquals("20260919T100000", tree[0].value("EXDATE"))
-        val moved = tree[1]
-        assertEquals("Later", moved.value("SUMMARY"))
-        assertEquals(at(2026, 9, 20, 15), start(moved))
-        assertEquals(at(2026, 9, 20, 16), finish(moved))
-        assertEquals("20260920T100000", moved.value("RECURRENCE-ID"))
-        assertEquals(LONDON, moved.property("RECURRENCE-ID")!!.parameter("TZID"))
+    fun `a resize sends the occurrence's own start and where it now ends, with no reading`() {
+        val model = model()
+        val instance = model.uiState.value.instances.single()
+        moved(model) { model.move(instance, Moved.Time(start, start + 5_400, null), Scope.ALL) }
+        assertEquals(JsonParser.parseString("""{"kind": "time", "start": $start, "finish": ${start + 5_400}}"""), drop())
     }
 
     @Test
-    fun `all events leaves the overrides alone when only the title changed`() {
-        val carried = listOf(master(), later())
-        val tree = components(draft(carried[0], LONDON).copy(title = "Renamed"), carried, Scope.ALL, LONDON)
-        assertEquals("Renamed", tree[0].value("SUMMARY"))
-        assertEquals(later(), tree[1])
-    }
-
-    // ---- cutting the series ----
-
-    @Test
-    fun `the old series ends just before the occurrence in UTC and loses its COUNT`() {
-        val before = truncated(listOf(master("FREQ=DAILY;COUNT=10")), THIRD)!!
-        // 09:00 BST is 08:00 UTC; the last moment before it.
-        assertEquals("FREQ=DAILY;UNTIL=20260918T075959Z", before[0].value("RRULE"))
+    fun `an event with no length dragged lasts a quarter of an hour, as the web's grid makes it`() {
+        val model = model()
+        val instance = model.uiState.value.instances.single().copy(finish = start)
+        moved(model) { model.move(instance, Moved.Time(start + 3_600, start + 3_600, LocalDateTime.of(2026, 10, 5, 11, 0)), Scope.ALL) }
+        assertEquals(start + 3_600 + 900, drop().get("finish").asLong)
     }
 
     @Test
-    fun `an all-day series ends on the day before`() {
-        val allday = EventComponent(
-            name = "VEVENT",
-            properties = listOf(
-                property("DTSTART", "20260916", "VALUE", "DATE"),
-                property("DTEND", "20260917", "VALUE", "DATE"),
-                property("RRULE", "FREQ=DAILY"),
+    fun `a chip dragged to another day sends the day it landed on`() {
+        val model = model()
+        moved(model) { model.move(model.uiState.value.instances.single(), LocalDate.of(2026, 10, 7), Scope.ALL) }
+        assertEquals(JsonParser.parseString("""{"kind": "day", "day": "2026-10-07"}"""), drop())
+    }
+
+    @Test
+    fun `a bar moved along the band, or a block dropped in it, is all day from the day it landed on`() {
+        val model = model()
+        val said = said(model)
+        model.move(model.uiState.value.instances.single(), Moved.Whole(LocalDate.of(2026, 10, 7)), Scope.ALL)
+        val shown = model.uiState.value.instances.single()
+        assertTrue("drawn all day where it was dropped", shown.allday)
+        assertEquals("2026-10-07", shown.date)
+        until { said.size == 1 }
+        assertEquals(JsonParser.parseString("""{"kind": "allday", "day": "2026-10-07"}"""), drop())
+        until { !model.uiState.value.instances.single().allday }
+        model.move(model.uiState.value.instances.single(), Moved.Days(LocalDate.of(2026, 10, 9)), Scope.ALL)
+        until { said.size == 2 }
+        assertEquals(JsonParser.parseString("""{"kind": "allday", "day": "2026-10-09"}"""), drop())
+    }
+
+    @Test
+    fun `a bar dropped in the grid is timed from the reading it landed on, as long as a new event`() {
+        val model = model()
+        val midnight = LocalDate.of(2026, 10, 8).atStartOfDay(london).toEpochSecond()
+        val bar = Instance(event = "e1", calendar = "c1", start = midnight, finish = midnight + 86_400, allday = true, date = "2026-10-08")
+        moved(model) { model.move(bar, Moved.Timed(LocalDate.of(2026, 10, 11), 11.25f), Scope.ALL) }
+        val at = LocalDate.of(2026, 10, 11).atTime(11, 15).atZone(london).toEpochSecond()
+        assertEquals(
+            JsonParser.parseString(
+                """{"kind": "time", "start": $at, "finish": ${at + 3_600},
+                    "reading": {"day": "2026-10-11", "minutes": 675, "zone": "Europe/London"}}""",
             ),
+            drop(),
         )
-        val day = LocalDate.of(2026, 9, 18).atStartOfDay(ZoneOffset.UTC).toEpochSecond()
-        assertEquals("FREQ=DAILY;UNTIL=20260917", truncated(listOf(allday), day)!![0].value("RRULE"))
     }
 
     @Test
-    fun `the old series keeps what came before the cut and drops the rest`() {
-        val carried = listOf(master("FREQ=DAILY", property("EXDATE", "20260919T090000", "TZID", LONDON)), earlier(), later())
-        val before = truncated(carried, THIRD)!!
-        assertEquals(listOf("Standup", "Earlier"), before.map { it.value("SUMMARY") })
-        assertNull(before[0].property("EXDATE"))
+    fun `a series moves for the scope chosen, and an event that does not repeat moves whole`() {
+        weekly = true
+        val model = model()
+        moved(model) { model.move(model.uiState.value.instances.single(), start + 3_600, start + 7_200, Scope.FOLLOWING) }
+        assertEquals("following", sent("-/events/move").last().get("scope").asString)
+        weekly = false
+        val single = model.uiState.value.instances.single().copy(recurring = false)
+        val said = said(model)
+        model.move(single, start + 3_600, start + 7_200, Scope.ONE)
+        until { said.isNotEmpty() }
+        assertEquals("all", sent("-/events/move").last().get("scope").asString)
+    }
+
+    // ---- while it is written ----
+
+    @Test
+    fun `two quick moves both land, the second after the first, over the copy the first left`() {
+        val model = model()
+        val said = said(model)
+        val instance = model.uiState.value.instances.single()
+        model.move(instance, start + 3_600, start + 7_200, Scope.ALL)
+        model.move(instance, start + 7_200, start + 10_800, Scope.ALL)
+        until { said.count { it is CalendarEvent.Moved } == 2 }
+        assertEquals(listOf("v1", "v2"), sent("-/events/move").map { it.get("etag").asString })
     }
 
     @Test
-    fun `nothing is cut at the first occurrence or off an event that does not repeat`() {
-        assertNull(truncated(listOf(master()), FIRST))
-        val once = master().let { it.copy(properties = it.properties.filterNot { property -> property.name == "RRULE" }) }
-        assertNull(truncated(listOf(once), THIRD))
+    fun `a dropped block shows where it landed before the move is written`() {
+        val model = model()
+        val said = said(model)
+        reading = CountDownLatch(1)
+        model.move(model.uiState.value.instances.single(), start + 3_600, start + 7_200, Scope.ALL)
+        val shown = model.uiState.value.instances.single()
+        assertEquals("THE POINT: at the new time while the stored event is still being read", start + 3_600, shown.start)
+        assertEquals(start + 7_200, shown.finish)
+        reading?.countDown()
+        until { said.isNotEmpty() }
+        assertEquals(CalendarEvent.Moved, said.single())
     }
 
     @Test
-    fun `the new series starts where the occurrence landed and carries the later overrides along`() {
-        val carried = listOf(master("FREQ=DAILY", property("EXDATE", "20260919T090000", "TZID", LONDON)), earlier(), later())
-        // The third occurrence dragged an hour later: 10:00 on the 18th.
-        val moved = shifted(draft(carried[0], LONDON, THIRD), 3600)
-        val (before, after) = split(carried, moved, THIRD, LONDON)!!
-        assertEquals("FREQ=DAILY;UNTIL=20260918T075959Z", before[0].value("RRULE"))
-        assertEquals(2, before.size)
-
-        assertEquals("20260918T100000", after[0].value("DTSTART"))
-        assertEquals("FREQ=DAILY", after[0].value("RRULE"))
-        assertEquals("20260919T100000", after[0].value("EXDATE"))
-        assertEquals(2, after.size)
-        val following = after[1]
-        assertEquals("Later", following.value("SUMMARY"))
-        assertEquals("20260920T150000", following.value("DTSTART"))
-        assertEquals("20260920T160000", following.value("DTEND"))
-        assertEquals("20260920T100000", following.value("RECURRENCE-ID"))
-        assertEquals(LONDON, following.property("RECURRENCE-ID")!!.parameter("TZID"))
-        assertNull(following.property("RRULE"))
+    fun `an occurrence moved with this event is drawn as the override of the occurrence it was`() {
+        weekly = true
+        val model = model()
+        val said = said(model)
+        reading = CountDownLatch(1)
+        model.move(model.uiState.value.instances.single(), start + 3_600, start + 7_200, Scope.ONE)
+        val shown = model.uiState.value.instances.single()
+        assertEquals(start + 3_600, shown.start)
+        assertTrue("THE POINT: an override, as the write makes it", shown.exception)
+        assertEquals("of the occurrence it was", start, shown.occurrence)
+        assertFalse("a second drag may take it", shown.readonly)
+        reading?.countDown()
+        until { said.isNotEmpty() }
     }
 
     @Test
-    fun `this and following from a changed occurrence starts from the form without its old override`() {
-        val carried = listOf(master(), once(), later())
-        // The 18th as the editor opens it: its override's own values and the
-        // series' rule, given a location.
-        val form = draft(once(), LONDON).copy(
-            location = "Room 2",
-            recurrence = draft(master(), LONDON).recurrence,
-            occurrence = THIRD,
-            series = FIRST,
+    fun `an occurrence moved with this and following or all events alone is drawn moved, read-only until listed again`() {
+        weekly = true
+        val model = model()
+        val said = said(model)
+        for ((index, scope) in listOf(Scope.FOLLOWING, Scope.ALL).withIndex()) {
+            until { !model.uiState.value.instances.single().readonly }
+            reading = CountDownLatch(1)
+            model.move(model.uiState.value.instances.single(), start + 3_600, start + 7_200, scope)
+            val shown = model.uiState.value.instances.single()
+            assertEquals(start + 3_600, shown.start)
+            assertTrue("THE POINT: $scope gives it a place in the series only a new listing names", shown.readonly)
+            reading?.countDown()
+            until { said.size == index + 1 }
+        }
+    }
+
+    @Test
+    fun `an occurrence moved with this event and dragged again before it is listed again names the occurrence it was`() {
+        weekly = true
+        val model = model()
+        val said = said(model)
+        reading = CountDownLatch(1)
+        // Monday 5 October's 10:00 to 11:00, then, before that is written, on to 12:00.
+        model.move(model.uiState.value.instances.single(), start + 3_600, start + 7_200, Scope.ONE)
+        model.move(model.uiState.value.instances.single(), start + 7_200, start + 10_800, Scope.ONE)
+        reading?.countDown()
+        until { said.size == 2 }
+        assertEquals(listOf(CalendarEvent.Moved, CalendarEvent.Moved), said)
+        val second = sent("-/events/move").last().getAsJsonObject("instance")
+        assertEquals(
+            "THE POINT: the override of the 5th's 10:00, at 11:00, as the first move left it",
+            listOf<Any>(start + 3_600, true, start),
+            listOf<Any>(second.get("start").asLong, second.get("exception").asBoolean, second.get("occurrence").asLong),
         )
-        val (before, after) = split(carried, form, THIRD, LONDON)!!
-        assertEquals("FREQ=DAILY;UNTIL=20260918T075959Z", before[0].value("RRULE"))
-        assertEquals("20260918T140000", after[0].value("DTSTART"))
-        assertEquals("FREQ=DAILY", after[0].value("RRULE"))
-        assertEquals("Room 2", after[0].value("LOCATION"))
-        assertEquals(listOf("Once", "Later"), after.map { it.value("SUMMARY") })
-        assertEquals("20260920T140000", after[1].value("RECURRENCE-ID"))
     }
 
     @Test
-    fun `a dragged occurrence carries its override into the new series`() {
-        val carried = listOf(master(), once(), later())
-        val moved = shifted(draft(carried[0], LONDON, THIRD), 3600)
-        val (_, after) = split(carried, moved, THIRD, LONDON)!!
-        assertEquals(listOf("Standup", "Once", "Later"), after.map { it.value("SUMMARY") })
+    fun `a listing that lands while the move is written keeps it where it was dropped, and one after lets it go`() {
+        val model = model()
+        val said = said(model)
+        reading = CountDownLatch(1)
+        model.move(model.uiState.value.instances.single(), start + 3_600, start + 7_200, Scope.ALL)
+        val before = listings().size
+        model.load(reset = false)
+        until { listings().size >= before + 3 }
+        settle()
+        assertEquals("THE POINT: the listing from before the write does not take it back", start + 3_600, model.uiState.value.instances.single().start)
+        reading?.countDown()
+        until { said.isNotEmpty() }
+        // This server does not move it, so the listing read since says where it is.
+        until { model.uiState.value.instances.single().start == start }
+    }
+
+    // ---- what goes wrong ----
+
+    @Test
+    fun `a move that cannot be read goes back to where the server has it, though the range cannot be read again`() {
+        val model = model()
+        val said = said(model)
+        lost = true
+        failing = true
+        model.move(model.uiState.value.instances.single(), Moved.Whole(LocalDate.of(2026, 10, 7)), Scope.ALL)
+        assertTrue("drawn all day where it was dropped", model.uiState.value.instances.single().allday)
+        until { said.isNotEmpty() }
+        assertTrue(said.single() is CalendarEvent.Failed)
+        assertFalse("THE POINT: where the server last listed it", model.uiState.value.instances.single().allday)
+        assertTrue("nothing written", sent("-/events/move").isEmpty())
     }
 
     @Test
-    fun `the new series keeps the reminder and what the editor has no field for`() {
-        val (_, after) = split(listOf(master()), draft(master(), LONDON, THIRD), THIRD, LONDON)!!
-        assertEquals("uid-1@mochi", after[0].value("UID"))
-        assertEquals("-PT15M", after[0].components.single { it.name == "VALARM" }.value("TRIGGER"))
+    fun `a move the series' repeat cannot carry says the server's own message, and goes back`() {
+        weekly = true
+        answers += {
+            MockResponse().setResponseCode(400)
+                .setBody("""{"error": "This series can't be moved that way.", "label": "errors.event_unmovable"}""")
+        }
+        val model = model()
+        val said = moved(model) { model.move(model.uiState.value.instances.single(), start + 3_600, start + 7_200, Scope.ALL) }
+        val failed = said.single() as CalendarEvent.Failed
+        assertEquals("THE POINT: as the server says it", "This series can't be moved that way.", (failed.error as MochiError.Unknown).message)
+        until { model.uiState.value.instances.single().start == start }
+        assertFalse(model.uiState.value.instances.single().readonly)
     }
 
     @Test
-    fun `this and following on the first occurrence is the whole series`() {
-        val moved = shifted(draft(master(), LONDON, FIRST), 3600)
-        assertNull(split(listOf(master()), moved, FIRST, LONDON))
-        val tree = components(moved, listOf(master()), Scope.FOLLOWING, LONDON)
-        assertEquals(1, tree.size)
-        assertEquals("20260916T100000", tree[0].value("DTSTART"))
-        assertEquals("FREQ=DAILY", tree[0].value("RRULE"))
+    fun `a move over an event changed elsewhere says so, and goes back`() {
+        answers += { MockResponse().setResponseCode(412).setBody("""{"error": "changed"}""") }
+        val model = model()
+        val said = moved(model) { model.move(model.uiState.value.instances.single(), start + 3_600, start + 7_200, Scope.ALL) }
+        assertEquals(CalendarEvent.Changed, said.single())
+        until { model.uiState.value.instances.single().start == start }
     }
 
-    // ---- the occurrence an override is matched by ----
+    // ---- undo ----
 
     @Test
-    fun `an occurrence is the one its override replaces, as the listing names it`() {
-        assertEquals(THIRD, Instance(start = THIRD).occurrence)
-        val moved = Instance(start = THIRD + 5 * 3600, exception = true, replaced = THIRD)
-        assertEquals(THIRD, moved.occurrence)
-    }
-
-    @Test
-    fun `the listing's occurrence field is the one an override replaces`() {
-        val read = com.google.gson.Gson().fromJson(
-            """{"event": "e1", "start": 1790172000, "exception": true, "occurrence": 1790067600}""",
-            Instance::class.java,
+    fun `undo writes the event back as it was read, over the copy the move answered`() {
+        val model = model()
+        val said = moved(model) { model.move(model.uiState.value.instances.single(), start + 3_600, start + 7_200, Scope.ALL) }
+        assertEquals(CalendarEvent.Moved, said.single())
+        model.undo()
+        until { sent("-/events/update").isNotEmpty() }
+        val back = sent("-/events/update").single()
+        assertEquals(listOf("e1", "v2", "c1"), listOf("event", "etag", "calendar").map { back.get(it).asString })
+        assertEquals(
+            "THE POINT: the tree as it was read before the move",
+            JsonParser.parseString("""[{"name": "VEVENT", "properties": [{"name": "SUMMARY", "params": {}, "value": "Stand-up"}], "components": []}]"""),
+            back.get("components"),
         )
-        assertEquals(1_790_067_600L, read.replaced)
-        assertEquals(1_790_067_600L, read.occurrence)
+        assertTrue(fields("-/events/delete").isEmpty())
     }
 
     @Test
-    fun `an all-day occurrence the listing gives at the user's midnight is named by its date`() {
-        val allday = EventComponent(
-            name = "VEVENT",
-            properties = listOf(
-                property("DTSTART", "20260916", "VALUE", "DATE"),
-                property("RRULE", "FREQ=DAILY"),
-            ),
-        )
-        val listed = LocalDate.of(2026, 9, 18).atStartOfDay(ZoneId.of(LONDON)).toEpochSecond()
-        assertEquals(LocalDate.of(2026, 9, 18).atStartOfDay(ZoneOffset.UTC).toEpochSecond(), named(listOf(allday), listed, LONDON))
-        assertEquals(THIRD, named(listOf(master()), THIRD, LONDON))
+    fun `undo of a series cut takes away the event the move made, then writes the series back`() {
+        weekly = true
+        answers += { written(""", "following": {"id": "e3", "calendar": "c1", "etag": "w1", "recurring": true}""") }
+        val model = model()
+        moved(model) { model.move(model.uiState.value.instances.single(), start + 3_600, start + 7_200, Scope.FOLLOWING) }
+        model.undo()
+        until { sent("-/events/update").isNotEmpty() }
+        assertEquals(listOf(mapOf("event" to "e3", "etag" to "w1")), fields("-/events/delete"))
+        assertEquals("v2", sent("-/events/update").single().get("etag").asString)
+        val order = asked.map { it.path.orEmpty().substringAfter("/calendars/") }.filter { it == "-/events/delete" || it == "-/events/update" }
+        assertEquals("the new event goes first", listOf("-/events/delete", "-/events/update"), order)
+    }
+
+    @Test
+    fun `nothing is undone once undo has been taken`() {
+        val model = model()
+        moved(model) { model.move(model.uiState.value.instances.single(), start + 3_600, start + 7_200, Scope.ALL) }
+        model.undo()
+        until { sent("-/events/update").isNotEmpty() }
+        model.undo()
+        settle()
+        assertEquals(1, sent("-/events/update").size)
     }
 }

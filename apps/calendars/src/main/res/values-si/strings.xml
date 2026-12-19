@@ -260,5 +260,4 @@
     <string name="calendars_location_flight">ගුවන් ගමන ලුහුබඳින්න</string>
     <string name="calendars_preferences_week_numbers">සති අංක පෙන්වන්න</string>
     <string name="calendars_poll_interrupted">අවසන් ලබාගැනීම සම්පූර්ණ නොවීය</string>
-    <string name="calendars_move_refused">මෙම මාලාව එලෙස ගෙන යා නොහැක. සංස්කාරකයේ එහි පුනරාවර්තනය වෙනස් කරන්න.</string>
 </resources>

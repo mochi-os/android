@@ -246,5 +246,4 @@
     <string name="calendars_subscribed">已訂閱</string>
     <string name="calendars_sync_permission_reason">同步會將你嘅活動複製到呢部手機嘅日曆應用程式，所以需要存取你嘅日曆。</string>
     <string name="calendars_sync_permission_blocked">呢個應用程式嘅日曆存取權已經關閉。你可以喺應用程式設定嘅「權限」入面開啟。</string>
-    <string name="calendars_move_refused">呢個系列活動唔可以咁樣移動。請喺編輯器度改佢嘅重複設定。</string>
 </resources>

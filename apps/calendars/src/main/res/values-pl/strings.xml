@@ -288,5 +288,4 @@
     <string name="calendars_location_flight">Śledź lot</string>
     <string name="calendars_preferences_week_numbers">Pokazuj numery tygodni</string>
     <string name="calendars_poll_interrupted">Ostatnie pobieranie nie zostało ukończone</string>
-    <string name="calendars_move_refused">Tej serii nie można tak przenieść. Zmień jej powtarzanie w edytorze.</string>
 </resources>

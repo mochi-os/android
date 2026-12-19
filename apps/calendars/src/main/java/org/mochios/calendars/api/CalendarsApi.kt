@@ -12,19 +12,25 @@ import org.mochios.calendars.model.AccountsResponse
 import org.mochios.calendars.model.CalendarResponse
 import org.mochios.calendars.model.CalendarsResponse
 import org.mochios.calendars.model.ChangesResponse
+import org.mochios.calendars.model.DeleteResponse
+import org.mochios.calendars.model.EventDraft
 import org.mochios.calendars.model.EventResponse
 import org.mochios.calendars.model.EventsResponse
+import org.mochios.calendars.model.Governing
 import org.mochios.calendars.model.Hours
 import org.mochios.calendars.model.ImportResponse
+import org.mochios.calendars.model.Instance
 import org.mochios.calendars.model.InstancesResponse
 import org.mochios.calendars.model.LinkResponse
+import org.mochios.calendars.model.MoveResponse
 import org.mochios.calendars.model.Multiweek
+import org.mochios.calendars.model.OpenResponse
 import org.mochios.calendars.model.PollResponse
 import org.mochios.calendars.model.RefreshResponse
 import org.mochios.calendars.model.PreferencesResponse
 import org.mochios.calendars.model.GrantResponse
 import org.mochios.calendars.model.RemoteResponse
-import org.mochios.calendars.model.SplitResponse
+import org.mochios.calendars.model.SaveResponse
 import org.mochios.calendars.model.TokenDeleteResponse
 import org.mochios.calendars.model.TokenResponse
 import org.mochios.calendars.model.TokensResponse
@@ -89,20 +95,66 @@ data class EventUpdateRequest(
 )
 
 /**
- * Body of `-/events/split`: a series cut in two at the occurrence starting
- * at [start], epoch seconds as the server listed it. [components] is the
- * old event's whole tree, ending before that occurrence, and [following]
- * the new event's, going on from it; the server writes the new event first
- * and shortens a `COUNT` itself. [etag] is the copy the caller read, refused
- * with 412 when stale. [calendar] puts the new event in another calendar.
+ * Body of `-/events/save`, what the editor writes: [draft] the form, over
+ * [event] as read at [etag], a 412 when stale; no [event] makes a new one in
+ * [calendar]. For a series [scope] says which of it the change is for,
+ * `one`, `following` or `all`, from [occurrence], the occurrence open as the
+ * listing gives it, with [given], the reading or date the listing gives it
+ * ([Instance.reading], [Instance.date]), and [governing], the override for
+ * this and future occurrences it was opened from. [timezone] is the user's,
+ * which floating times and days are read in.
  */
-data class EventSplitRequest(
-    val event: String,
+data class SaveRequest(
+    val event: String? = null,
     val etag: String? = null,
-    val start: Long,
-    val components: List<EventComponent>,
-    val following: List<EventComponent>,
     val calendar: String? = null,
+    val draft: EventDraft,
+    val scope: String? = null,
+    val occurrence: Long? = null,
+    val given: String? = null,
+    val governing: Governing? = null,
+    val timezone: String,
+)
+
+/**
+ * Where a drag left an occurrence, as the web's move hook is called with it:
+ * [kind] `time` for a block moved or resized in the day and week grids, its
+ * new span [start] to [finish], with [reading], the clock reading a block
+ * moved within the grid was dropped at, and none for a resize; `day` for a
+ * chip dragged to another [day] in the month and multiweek views; `allday`
+ * for a block or bar dropped in the all-day band on [day].
+ */
+data class Drop(
+    val kind: String,
+    val start: Long? = null,
+    val finish: Long? = null,
+    val reading: Dropped? = null,
+    val day: String? = null,
+) {
+    companion object {
+        const val TIME = "time"
+        const val DAY = "day"
+        const val ALLDAY = "allday"
+    }
+}
+
+/** The clock reading a block was dropped at: [day] and [minutes] past its midnight, in [zone]. */
+data class Dropped(val day: String, val minutes: Int, val zone: String? = null)
+
+/**
+ * Body of `-/events/move`: the drag [drop] of [instance], the occurrence as
+ * the listing gave it, written over [event] as read at [etag], for [scope].
+ * [zones] is the preference to draw each event in its own zones, which the
+ * grids placed the drop by; [timezone] the user's.
+ */
+data class MoveRequest(
+    val event: String,
+    val etag: String,
+    val scope: String,
+    val drop: Drop,
+    val instance: Instance,
+    val zones: Boolean,
+    val timezone: String,
 )
 
 /**
@@ -266,21 +318,68 @@ interface CalendarsApi {
     @POST("-/events/batch")
     suspend fun batchEvents(@Body request: EventsBatchRequest): Response<ApiResponse<EventsResponse>>
 
+    /**
+     * The form [event] opens on, or the occurrence at [occurrence] as the
+     * listing gives it, with [given], the reading or date the listing gives
+     * it, and [governing], the override it is drawn from, as JSON; with
+     * [copy] `one` or `all`, the form a copy of the occurrence, or of the
+     * whole series, opens on.
+     */
+    @GET("-/events/open")
+    suspend fun openEvent(
+        @Query("event") event: String,
+        @Query("occurrence") occurrence: Long?,
+        @Query("given") given: String?,
+        @Query("governing") governing: String?,
+        @Query("copy") copy: String?,
+        @Query("timezone") timezone: String,
+    ): Response<ApiResponse<OpenResponse>>
+
+    /**
+     * [openEvent] for a copy of the whole series made from the editor's
+     * unsaved form, [form] as JSON, which opens on the series that form
+     * would save: posted, as the form is too long for an address, as the
+     * web client posts it.
+     */
+    @FormUrlEncoded
+    @POST("-/events/open")
+    suspend fun copyEvent(
+        @Field("event") event: String,
+        @Field("occurrence") occurrence: Long?,
+        @Field("given") given: String?,
+        @Field("copy") copy: String,
+        @Field("form") form: String,
+        @Field("timezone") timezone: String,
+    ): Response<ApiResponse<OpenResponse>>
+
+    @POST("-/events/save")
+    suspend fun saveEvent(@Body request: SaveRequest): Response<ApiResponse<SaveResponse>>
+
+    @POST("-/events/move")
+    suspend fun moveEvent(@Body request: MoveRequest): Response<ApiResponse<MoveResponse>>
+
     @POST("-/events/create")
     suspend fun createEvent(@Body request: EventCreateRequest): Response<ApiResponse<EventResponse>>
 
     @POST("-/events/update")
     suspend fun updateEvent(@Body request: EventUpdateRequest): Response<ApiResponse<EventResponse>>
 
-    @POST("-/events/split")
-    suspend fun splitEvent(@Body request: EventSplitRequest): Response<ApiResponse<SplitResponse>>
-
+    /**
+     * Deletes [event], or with [scope] `one` the occurrence at [occurrence]
+     * alone, as the listing gives it, and with `following` that occurrence
+     * and every one after it; [given] is the reading or date the listing
+     * gives it, and [timezone] the user's, which a floating series is read in.
+     */
     @FormUrlEncoded
     @POST("-/events/delete")
     suspend fun deleteEvent(
         @Field("event") event: String,
         @Field("etag") etag: String,
-    ): Response<ApiResponse<EmptyResponse>>
+        @Field("scope") scope: String? = null,
+        @Field("occurrence") occurrence: Long? = null,
+        @Field("given") given: String? = null,
+        @Field("timezone") timezone: String? = null,
+    ): Response<ApiResponse<DeleteResponse>>
 
     @FormUrlEncoded
     @POST("-/events/changes")

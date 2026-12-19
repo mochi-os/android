@@ -260,5 +260,4 @@
     <string name="calendars_location_flight">Нислэгийг хянах</string>
     <string name="calendars_preferences_week_numbers">Долоо хоногийн дугаарыг харуулах</string>
     <string name="calendars_poll_interrupted">Сүүлийн таталт дуусаагүй</string>
-    <string name="calendars_move_refused">Энэ цувралыг ингэж зөөх боломжгүй. Түүний давталтыг засварлагч дээр өөрчилнө үү.</string>
 </resources>

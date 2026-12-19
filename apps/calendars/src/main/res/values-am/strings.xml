@@ -260,5 +260,4 @@
     <string name="calendars_location_flight">በረራን ተከታተል</string>
     <string name="calendars_preferences_week_numbers">የሳምንት ቁጥሮችን አሳይ</string>
     <string name="calendars_poll_interrupted">የመጨረሻው ማምጣት አልተጠናቀቀም</string>
-    <string name="calendars_move_refused">ይህ ተከታታይ በዚያ መንገድ ሊንቀሳቀስ አይችልም። ድግግሞሹን በአርታዒው ውስጥ ይቀይሩ።</string>
 </resources>

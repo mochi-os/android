@@ -27,33 +27,36 @@ import org.mochios.android.files.FileRepository
 import org.mochios.android.files.FileStore
 import org.mochios.android.files.UploadTracker
 import org.mochios.android.launcher.Shortcuts
-import org.mochios.android.sync.CalendarsMapping
 import org.mochios.android.sync.EventComponent
 import org.mochios.calendars.api.CalendarsApi
 import org.mochios.calendars.api.EventCreateRequest
-import org.mochios.calendars.api.EventSplitRequest
 import org.mochios.calendars.api.EventUpdateRequest
 import org.mochios.calendars.api.EventsBatchRequest
 import org.mochios.calendars.api.MenuApi
+import org.mochios.calendars.api.MoveRequest
 import org.mochios.calendars.api.PreferencesRequest
+import org.mochios.calendars.api.SaveRequest
 import org.mochios.calendars.model.AccountsResponse
 import org.mochios.calendars.model.Calendar
 import org.mochios.calendars.model.CalendarAccount
 import org.mochios.calendars.model.TokenResponse
 import org.mochios.calendars.model.TokensResponse
 import org.mochios.calendars.model.Event
+import org.mochios.calendars.model.EventDraft
+import org.mochios.calendars.model.Governing
 import org.mochios.calendars.model.Instance
 import org.mochios.calendars.model.InstancesResponse
 import org.mochios.calendars.model.LinkResponse
+import org.mochios.calendars.model.MoveResponse
+import org.mochios.calendars.model.OpenResponse
 import org.mochios.calendars.model.Preferences
 import org.mochios.calendars.model.GrantResponse
 import org.mochios.calendars.model.ImportResponse
 import org.mochios.calendars.model.PollResponse
 import org.mochios.calendars.model.RemoteCalendar
+import org.mochios.calendars.model.SaveResponse
 import org.mochios.calendars.ui.calendar.Bounds
 import org.mochios.calendars.ui.calendar.Icalendar
-import org.mochios.calendars.ui.editor.excluded
-import org.mochios.calendars.ui.editor.truncated
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.RequestBody.Companion.toRequestBody
 import java.io.File
@@ -103,6 +106,9 @@ class CalendarsRepository @Inject constructor(
 
     /** Fires when an event is created, changed or deleted from this client. */
     val eventsChanged: SharedFlow<Unit> = _eventsChanged.asSharedFlow()
+
+    /** Writes the values `-/events/open` takes as JSON in its query. */
+    private val gson = Gson()
 
     // ---- calendars ----
 
@@ -360,122 +366,116 @@ class CalendarsRepository @Inject constructor(
         api.batchEvents(EventsBatchRequest(events)).unwrap().events
     }
 
+    /**
+     * The form [event] opens on, as [OpenResponse] gives it with the event:
+     * the occurrence at [occurrence], as the listing gives it, where one is
+     * named, read as [given] and from [governing] where the listing gives
+     * them. With [copy], `one` or `all`, the form a copy of the occurrence,
+     * or of the whole series, opens on. [timezone] is the user's.
+     */
+    suspend fun openEvent(
+        event: String,
+        timezone: String,
+        occurrence: Long? = null,
+        given: String? = null,
+        governing: Governing? = null,
+        copy: String? = null,
+    ): OpenResponse = call {
+        api.openEvent(
+            event = event,
+            occurrence = occurrence,
+            given = given,
+            governing = governing?.let(gson::toJson),
+            copy = copy,
+            timezone = timezone,
+        ).unwrap()
+    }
+
+    /**
+     * The form a copy of the whole series opens on when the editor's form
+     * holds changes not yet saved: [draft], the form, moved back to the
+     * series' start as saving it would move it, from the occurrence at
+     * [occurrence] the listing gave [given]. A move the series' repeat
+     * cannot carry is refused, as a save of it is.
+     */
+    suspend fun copyEvent(
+        event: String,
+        timezone: String,
+        draft: EventDraft,
+        occurrence: Long? = null,
+        given: String? = null,
+    ): OpenResponse = call {
+        api.copyEvent(
+            event = event,
+            occurrence = occurrence,
+            given = given,
+            copy = "all",
+            form = gson.toJson(draft),
+            timezone = timezone,
+        ).unwrap()
+    }
+
+    /**
+     * Writes what the editor holds ([SaveRequest]), answering where the
+     * occurrence edited went and the form it goes on as. [answered] is
+     * given the answer the moment the server gives it, before anything is
+     * told the events changed and reads them again.
+     */
+    suspend fun saveEvent(request: SaveRequest, answered: (SaveResponse) -> Unit = {}): SaveResponse = call {
+        api.saveEvent(request).unwrap()
+    }.also { answer ->
+        answered(answer)
+        _eventsChanged.tryEmit(Unit)
+    }
+
+    /**
+     * Writes a drag ([MoveRequest]); the server works out what it makes of
+     * the event. [answered] is given the answer as [saveEvent]'s is.
+     */
+    suspend fun moveEvent(request: MoveRequest, answered: (MoveResponse) -> Unit = {}): MoveResponse = call {
+        api.moveEvent(request).unwrap()
+    }.also { answer ->
+        answered(answer)
+        _eventsChanged.tryEmit(Unit)
+    }
+
+    /** Makes an event of [components], as undoing a delete puts one back. */
     suspend fun createEvent(calendar: String?, components: List<EventComponent>, slug: String? = null): Event =
         call {
             api.createEvent(EventCreateRequest(components, calendar, slug)).unwrap().event
         }.also { _eventsChanged.tryEmit(Unit) }
 
     /**
-     * Rewrites [event] as [components]. [answered] is given the event as
-     * written the moment the server answers, before anything is told the
-     * events changed and reads them again.
+     * Rewrites [event] as [components], the tree the server gave for it, as
+     * undoing a move or a delete writes it back: in [calendar], when given.
      */
     suspend fun updateEvent(
         event: String,
         etag: String?,
         calendar: String?,
         components: List<EventComponent>?,
-        answered: (Event) -> Unit = {},
     ): Event = call {
         api.updateEvent(EventUpdateRequest(event, etag, calendar, components)).unwrap().event
-    }.also { written ->
-        answered(written)
-        _eventsChanged.tryEmit(Unit)
-    }
+    }.also { _eventsChanged.tryEmit(Unit) }
 
     /**
-     * Cuts a series in two at the occurrence starting at [start], epoch
-     * seconds as the server listed it: the event is rewritten as
-     * [components], ending before that occurrence, and a new event is
-     * created from [following], in [calendar] when given. Both halves go in
-     * one call, so the series is never left with both or neither. Answers
-     * the old event and the new one, which [answered] is given the moment
-     * the server answers, before anything is told the events changed.
+     * Deletes [event] as read at [etag], or with [scope] `one` the
+     * occurrence at [occurrence] alone, as the listing gives it, and with
+     * `following` that occurrence and every one after it, [given] being the
+     * reading or date the listing gives it and [timezone] the user's.
+     * Answers the series as rewritten, null where the whole event went, as
+     * one cut at its first occurrence does.
      */
-    suspend fun splitEvent(
+    suspend fun deleteEvent(
         event: String,
-        etag: String?,
-        start: Long,
-        components: List<EventComponent>,
-        following: List<EventComponent>,
-        calendar: String? = null,
-        answered: (Pair<Event, Event>) -> Unit = {},
-    ): Pair<Event, Event> = call {
-        val body = api.splitEvent(EventSplitRequest(event, etag, start, components, following, calendar)).unwrap()
-        body.event to body.following
-    }.also { halves ->
-        answered(halves)
-        _eventsChanged.tryEmit(Unit)
-    }
-
-    suspend fun deleteEvent(event: String, etag: String) {
-        call { api.deleteEvent(event, etag).unwrap() }
-        _eventsChanged.tryEmit(Unit)
-    }
-
-    /**
-     * Removes one occurrence of a recurring event: its override goes and its
-     * start joins the master's `EXDATE`, which is how an occurrence is taken
-     * out of a series. [occurrence] is the occurrence's own start, epoch
-     * seconds. A 412 means the server moved on, so the event is read again
-     * and the exclusion applied to that copy. Given the event as the caller
-     * [stored] it, the exclusion is written over that copy alone, and a 412
-     * is the caller's to answer: the editor refuses rather than delete from
-     * an event that changed under it. [given] is the reading the listing
-     * gives the occurrence where its zone skips it, which names it.
-     */
-    suspend fun excludeOccurrence(
-        event: String,
-        occurrence: Long,
-        stored: Event? = null,
-        user: String = CalendarsMapping.UTC,
+        etag: String,
+        scope: String? = null,
+        occurrence: Long? = null,
         given: String? = null,
-    ): Event {
-        // A floating series' occurrence is named as the clock reads in the [user]'s zone.
-        if (stored != null) return updateEvent(event, stored.etag, null, excluded(stored.components, occurrence, user, given))
-        val current = getEvent(event)
-        return try {
-            updateEvent(event, current.etag, null, excluded(current.components, occurrence, user, given))
-        } catch (_: EventChangedException) {
-            val fresh = getEvent(event)
-            updateEvent(event, fresh.etag, null, excluded(fresh.components, occurrence, user, given))
-        }
-    }
-
-    /**
-     * Removes one occurrence of a recurring event and every one after it:
-     * the series is cut to end just before it. [occurrence] is the start an
-     * override of it is matched by. The series' first occurrence has nothing
-     * before it, so removing from there deletes the event. A 412 means the
-     * server moved on, so the event is read again and the cut applied to
-     * that copy; given the event as the caller [stored] it, the cut is
-     * written over that copy alone and a 412 is the caller's to answer. A
-     * floating series reads, and is cut, in the [user]'s zone. [given] is the
-     * reading the listing gives the occurrence where its zone skips it, which
-     * a floating series is cut before.
-     */
-    suspend fun truncateEvent(
-        event: String,
-        occurrence: Long,
-        stored: Event? = null,
-        user: String = CalendarsMapping.UTC,
-        given: String? = null,
-    ): Event? {
-        suspend fun cut(current: Event): Event? {
-            val components = truncated(current.components, occurrence, user, given)
-            if (components == null) {
-                deleteEvent(event, current.etag)
-                return null
-            }
-            return updateEvent(event, current.etag, null, components)
-        }
-        if (stored != null) return cut(stored)
-        return try {
-            cut(getEvent(event))
-        } catch (_: EventChangedException) {
-            cut(getEvent(event))
-        }
-    }
+        timezone: String? = null,
+    ): Event? = call {
+        api.deleteEvent(event, etag, scope, occurrence, given, timezone).unwrap().event?.takeIf { it.id.isNotEmpty() }
+    }.also { _eventsChanged.tryEmit(Unit) }
 
     /**
      * How to put back what the editor last deleted, held until the calendar

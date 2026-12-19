@@ -266,5 +266,4 @@
     <string name="calendars_location_flight">Suivre le vol</string>
     <string name="calendars_preferences_week_numbers">Afficher les numéros de semaine</string>
     <string name="calendars_poll_interrupted">La dernière récupération ne s\'est pas terminée</string>
-    <string name="calendars_move_refused">Cette série ne peut pas être déplacée ainsi. Modifiez sa répétition dans l\'éditeur.</string>
 </resources>

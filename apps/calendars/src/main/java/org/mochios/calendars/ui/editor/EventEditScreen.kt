@@ -155,7 +155,7 @@ import org.mochios.android.R as MochiR
 @Composable
 fun EventEditScreen(
     onBack: () -> Unit,
-    onOpen: (event: String, moment: Long) -> Unit,
+    onOpen: (Follow) -> Unit,
     onDeleted: () -> Unit,
     onCreated: () -> Unit,
     viewModel: EventEditViewModel = hiltViewModel(),
@@ -178,7 +178,7 @@ fun EventEditScreen(
     BackHandler(enabled = !creating || dirty || uiState.isSaving) { close() }
 
     LaunchedEffect(uiState.follow) {
-        uiState.follow?.let { onOpen(it.event, it.moment) }
+        uiState.follow?.let(onOpen)
     }
     LaunchedEffect(uiState.left) { if (uiState.left) onBack() }
     LaunchedEffect(uiState.created) { if (uiState.created) onCreated() }
@@ -203,15 +203,6 @@ fun EventEditScreen(
             }
         }
     }
-    // A save or copy of the series its repeat cannot carry says so, and
-    // the editor stays open on what was typed.
-    val immovable = stringResource(R.string.calendars_move_refused)
-    LaunchedEffect(uiState.immovable) {
-        if (uiState.immovable) {
-            viewModel.warned()
-            scope.launch { snackbar.showSnackbar(immovable) }
-        }
-    }
     // Nothing more can be asked of the event while it saves or deletes, or
     // when it never loaded.
     val busy = uiState.isLoading || uiState.isSaving || uiState.isDeleting || uiState.failure != null
@@ -224,7 +215,7 @@ fun EventEditScreen(
                     Text(
                         when {
                             creating -> stringResource(R.string.calendars_event_new)
-                            else -> uiState.opened?.first?.title?.ifBlank { null }
+                            else -> uiState.base?.title?.ifBlank { null }
                                 ?: stringResource(R.string.calendars_event_edit)
                         },
                     )

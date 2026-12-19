@@ -26,11 +26,13 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
+import java.net.URLDecoder
 
 /**
- * What the editor's Undo needs from a delete: the series as a deleted
- * occurrence left it, to write the original back over, or nothing when the
- * whole event went; and the way back held for the calendar to take once.
+ * What the editor's Undo needs from a delete: the server cuts the occurrence,
+ * or the ones from it on, out of the series, and answers the series it left,
+ * to write the original back over, or nothing when the whole event went; and
+ * the way back held for the calendar to take once.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
@@ -58,61 +60,55 @@ class UndoTest {
     @After
     fun stop() = server.shutdown()
 
-    /** A weekly series from 2026-09-22 10:00 UTC, as the server answers it. */
+    /** The series as the server answers it, at [etag]. */
     private fun series(etag: String) = MockResponse().setBody(
-        """{"data": {"event": {"id": "e1", "calendar": "c1", "etag": "$etag", "recurring": true, "components": [
-            {"name": "VEVENT", "properties": [
-                {"name": "UID", "params": {}, "value": "uid-1"},
-                {"name": "SUMMARY", "params": {}, "value": "Stand-up"},
-                {"name": "DTSTART", "params": {}, "value": "20260922T100000Z"},
-                {"name": "DTEND", "params": {}, "value": "20260922T110000Z"},
-                {"name": "RRULE", "params": {}, "value": "FREQ=WEEKLY"}
-            ], "components": []}
-        ]}}}""",
+        """{"data": {"event": {"id": "e1", "calendar": "c1", "etag": "$etag", "recurring": true, "components": []}}}""",
     )
 
+    /** The form fields of a request's body, decoded. */
+    private fun fields(body: String) = body.split('&').associate { pair ->
+        val (key, value) = pair.split('=', limit = 2).let { it[0] to it.getOrElse(1) { "" } }
+        key to URLDecoder.decode(value, "UTF-8")
+    }
+
     @Test
-    fun `deleting one occurrence answers the series it left, for Undo to write back over`() = runBlocking {
-        server.enqueue(series("a"))
+    fun `deleting one occurrence sends its scope and place, and answers the series it left`() = runBlocking {
         server.enqueue(series("b"))
-        val changed = repository.excludeOccurrence("e1", 1_790_676_000)
-        assertEquals("e1", changed.id)
+        val changed = repository.deleteEvent("e1", "a", "one", 1_790_676_000, "20261006T023000", "Europe/London")
+        assertEquals("e1", changed!!.id)
         assertEquals("b", changed.etag)
+        val sent = fields(server.takeRequest().body.readUtf8())
+        assertEquals(
+            mapOf(
+                "event" to "e1", "etag" to "a", "scope" to "one", "occurrence" to "1790676000",
+                "given" to "20261006T023000", "timezone" to "Europe/London",
+            ),
+            sent,
+        )
     }
 
     @Test
-    fun `deleting from the first occurrence on deletes the event, so there is no series to answer`() = runBlocking {
-        server.enqueue(series("a"))
+    fun `deleting the whole event sends no scope, and answers nothing`() = runBlocking {
         server.enqueue(MockResponse().setBody("""{"data": {}}"""))
-        assertNull(repository.truncateEvent("e1", 1_790_071_200 - 3_600))
+        assertNull(repository.deleteEvent("e1", "a"))
+        assertEquals(mapOf("event" to "e1", "etag" to "a"), fields(server.takeRequest().body.readUtf8()))
     }
 
     @Test
-    fun `deleting the later occurrences answers the series cut short`() = runBlocking {
-        server.enqueue(series("a"))
-        server.enqueue(series("c"))
-        val changed = repository.truncateEvent("e1", 1_790_676_000)
-        assertNotNull(changed)
-        assertEquals("c", changed!!.etag)
+    fun `a delete the server answers with no event of its own answers none`() = runBlocking {
+        // From the first occurrence on, nothing of the series is left.
+        server.enqueue(MockResponse().setBody("""{"data": {"event": {"id": ""}}}"""))
+        assertNull(repository.deleteEvent("e1", "a", "following", 1_790_071_200))
     }
 
     @Test
     fun `a delete over the event as the editor read it is refused when it changed since`() = runBlocking {
-        // The stored copy is all the editor sends: no read first, and a 412 is
-        // the editor's to answer with Reload rather than a write over the change.
-        server.enqueue(series("a"))
-        val stored = repository.getEvent("e1")
+        // The etag read is all the editor sends, and a 412 is the editor's to
+        // answer with Reload rather than a write over the change.
         server.enqueue(MockResponse().setResponseCode(412).setBody("""{"error": "changed"}"""))
-        val one = runCatching { repository.excludeOccurrence("e1", 1_790_676_000, stored) }
+        val one = runCatching { repository.deleteEvent("e1", "a", "one", 1_790_676_000) }
         assertTrue(one.exceptionOrNull() is EventChangedException)
-        server.enqueue(MockResponse().setResponseCode(412).setBody("""{"error": "changed"}"""))
-        val following = runCatching { repository.truncateEvent("e1", 1_790_676_000, stored) }
-        assertTrue(following.exceptionOrNull() is EventChangedException)
-        // One read, then the two refused writes: nothing read again behind the editor's back.
-        assertEquals(3, server.requestCount)
-        server.takeRequest()
-        val written = server.takeRequest().body.readUtf8()
-        assertTrue(written, written.contains("\"etag\":\"a\""))
+        assertEquals("THE POINT: nothing read again behind the editor's back", 1, server.requestCount)
     }
 
     @Test

@@ -7,15 +7,11 @@ package org.mochios.calendars.ui.calendar
 
 import org.mochios.android.sync.CalendarsMapping
 import org.mochios.calendars.model.Instance
-import org.mochios.calendars.ui.editor.EventForm
-import org.mochios.calendars.ui.editor.Scope
-import org.mochios.calendars.ui.editor.stated
 import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.LocalTime
 import java.time.ZoneId
-import java.time.ZoneOffset
 import java.time.temporal.ChronoUnit
 import kotlin.math.roundToInt
 
@@ -64,42 +60,6 @@ fun reading(day: LocalDate, hours: Float): LocalDateTime {
  * summer time. [second] is the second past that minute, a start's own kept.
  */
 fun at(day: LocalDate, hours: Float, zone: ZoneId, second: Int = 0): Long = CalendarsMapping.placed(reading(day, hours).withSecond(second), zone)
-
-/**
- * Where [seconds], an occurrence of a series or the series' own start, lands
- * when a drag moves the occurrence at [from] to [to]: as far on by the clock
- * in [zone] as that one moved, so a time across a clock change from it keeps
- * its time of day there, placed where the server places it
- * ([CalendarsMapping.placed]). The occurrence dragged lands where it was
- * dropped. [seconds] and [from] read as [own] and [opened], the readings
- * the listing gives them where their zone skips the one their instants read
- * ([Instance.reading]), so a series written at 02:30 on a day the clocks
- * skip, drawn at 03:30, moves from 02:30; [to] reads as [dropped], the
- * clock reading the drop was made at on [zone]'s clock, where it names [to],
- * so one dropped on 02:30 that day moves to 02:30. A drop names a minute,
- * and the occurrence keeps its seconds there, as the write keeps them: one
- * at 09:00:30 dropped on 10:00 lands at 10:00:30, and every other an hour on.
- * A [to] that is [from], as a resize gives, moves nothing.
- */
-fun slid(
-    seconds: Long,
-    from: Long,
-    to: Long,
-    zone: ZoneId,
-    own: String? = null,
-    opened: String? = null,
-    dropped: LocalDateTime? = null,
-): Long {
-    if (to == from) return seconds
-    val clock = { at: Long, given: String? -> stated(given) ?: Instant.ofEpochSecond(at).atZone(zone).toLocalDateTime() }
-    val start = clock(from, opened)
-    val seconded = { at: LocalDateTime -> at.withSecond(start.second).withNano(start.nano) }
-    val landed = dropped?.let(seconded)?.takeIf { CalendarsMapping.placed(it, zone) == to } ?: seconded(clock(to, null))
-    // The one dragged lands at [to] itself where that holds its seconds, which
-    // may be the second time a reading comes round, as the write puts it.
-    if (seconds == from) return if (clock(to, null).second == start.second) to else CalendarsMapping.placed(landed, zone)
-    return CalendarsMapping.placed(clock(seconds, own).plusSeconds(ChronoUnit.SECONDS.between(start, landed)), zone)
-}
 
 /**
  * [seconds] moved on by whole [days] by the clock in [zone], as a chip
@@ -156,19 +116,16 @@ fun lands(
 }
 
 /**
- * Whether a move of [instance] over [scope] takes [occurrence], which the
- * move's preview then draws where the move puts it: the occurrence itself,
- * known by its identity rather than its start, since "This event" may have
- * moved an override onto another occurrence's start; every occurrence of a
- * series moved whole; and each from the one moved on for "This and
- * following", by its place in the series, as the series is cut there: an
- * override's is the occurrence it replaces, wherever it was moved.
+ * Whether a move of [instance] takes [occurrence] from where it was listed,
+ * which the move's preview then draws where the drag left it: the
+ * occurrence itself, known by its identity rather than its start, since
+ * "This event" may have moved an override onto another occurrence's start,
+ * and the one occurrence of an event that does not repeat, wherever it is
+ * listed. The rest of a series a move covers stays where it was until the
+ * server, which works out where the move puts them, lists them again.
  */
-fun takes(instance: Instance, scope: Scope, occurrence: Instance): Boolean =
-    occurrence.event == instance.event && (
-        !instance.recurring || occurrence.identity == instance.identity ||
-            scope == Scope.ALL || (scope == Scope.FOLLOWING && occurrence.occurrence >= instance.occurrence)
-        )
+fun takes(instance: Instance, occurrence: Instance): Boolean =
+    occurrence.event == instance.event && (!instance.recurring || occurrence.identity == instance.identity)
 
 /** How long a drag rests at a grid's edge before the page turns, and again for each further page. */
 const val PAGE_HOLD = 500L
@@ -218,30 +175,4 @@ fun edge(x: Float, first: Float, last: Float, edge: Float): Int {
         across > width - edge -> 1
         else -> 0
     }
-}
-
-/**
- * A form made all day for a block dropped in the all-day band: from the day
- * [days] after its own first day, as the views read that day in [zone], over
- * [length] days. An all-day form holds the UTC midnights of its first day
- * and of the day after its last.
- */
-fun whole(form: EventForm, days: Long, length: Long, zone: ZoneId): EventForm {
-    val first = Instant.ofEpochSecond(form.start).atZone(if (form.allday) ZoneOffset.UTC else zone).toLocalDate().plusDays(days)
-    return form.copy(
-        allday = true,
-        start = first.atStartOfDay(ZoneOffset.UTC).toEpochSecond(),
-        finish = first.plusDays(maxOf(1L, length)).atStartOfDay(ZoneOffset.UTC).toEpochSecond(),
-    )
-}
-
-/**
- * A form made timed for an all-day bar dropped in the time grid: on the day
- * [days] after its own first day, from [hours] past midnight by the [user]'s
- * clock, lasting [length] seconds, [second] seconds past its minute.
- */
-fun clocked(form: EventForm, days: Long, hours: Float, length: Long, user: ZoneId, second: Int = 0): EventForm {
-    val first = Instant.ofEpochSecond(form.start).atZone(if (form.allday) ZoneOffset.UTC else user).toLocalDate()
-    val begins = at(first.plusDays(days), hours, user, second)
-    return form.copy(allday = false, start = begins, finish = begins + length)
 }

@@ -274,5 +274,4 @@
     <string name="calendars_location_flight">Urmărește zborul</string>
     <string name="calendars_preferences_week_numbers">Afișează numerele săptămânilor</string>
     <string name="calendars_poll_interrupted">Ultima preluare nu s-a încheiat</string>
-    <string name="calendars_move_refused">Această serie nu poate fi mutată așa. Schimbă-i repetarea în editor.</string>
 </resources>

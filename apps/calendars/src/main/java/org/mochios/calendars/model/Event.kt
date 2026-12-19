@@ -9,10 +9,11 @@ import org.mochios.android.sync.EventComponent
 
 /**
  * One event as the server holds it, from `-/events/get`, `-/events/batch`,
- * `-/events/create` and `-/events/update`. [components] is the master
- * `VEVENT` and any overrides beside it; [ics] is the stored iCalendar text,
- * which nothing on the phone parses. [etag] is the precondition an update or
- * delete carries.
+ * `-/events/open` and every action that writes one. [components] is the
+ * master `VEVENT` and any overrides beside it, which the phone never reads:
+ * it only hands them back whole, to undo a move or a delete, as the sync
+ * adapter hands back a device's; [ics] is the stored iCalendar text. [etag]
+ * is the precondition a write or delete carries.
  */
 data class Event(
     val id: String = "",
@@ -30,28 +31,13 @@ data class Event(
     val updated: Long = 0,
     val ics: String = "",
     val components: List<EventComponent> = emptyList(),
-) {
-    /** The master `VEVENT`, the one an "All events" edit changes. */
-    fun master(): EventComponent? =
-        components.firstOrNull { it.name.equals("VEVENT", ignoreCase = true) && !it.exception() }
-
-    /** The overrides, each replacing one occurrence of the master. */
-    fun overrides(): List<EventComponent> =
-        components.filter { it.name.equals("VEVENT", ignoreCase = true) && it.exception() }
-}
+)
 
 /** The body of every action that answers one event. */
 data class EventResponse(val event: Event = Event())
 
 /** The body of `-/events/batch`. */
 data class EventsResponse(val events: List<Event> = emptyList())
-
-/**
- * The body of `-/events/split`: [event] is the old event, now ending before
- * the occurrence the series was cut at, and [following] the new one that
- * goes on from there.
- */
-data class SplitResponse(val event: Event = Event(), val following: Event = Event())
 
 /**
  * The body of `-/events/changes`. [reset] means the phone should list

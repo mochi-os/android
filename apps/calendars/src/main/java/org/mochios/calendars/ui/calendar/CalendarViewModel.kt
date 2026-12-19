@@ -30,7 +30,6 @@ import kotlinx.coroutines.withContext
 import org.mochios.android.api.MochiError
 import org.mochios.android.api.toMochiError
 import org.mochios.android.sync.CalendarsMapping
-import org.mochios.android.sync.EventComponent
 import org.mochios.android.files.Upload
 import org.mochios.android.files.UploadTracker
 import org.mochios.android.ui.components.LastViewedStore
@@ -39,34 +38,21 @@ import org.mochios.android.util.Zones
 import org.mochios.android.util.catching
 import org.mochios.android.files.PendingExport
 import org.mochios.calendars.R
+import org.mochios.calendars.api.Drop
+import org.mochios.calendars.api.Dropped
+import org.mochios.calendars.api.MoveRequest
 import org.mochios.calendars.di.Viewer
 import org.mochios.calendars.model.Calendar
 import org.mochios.calendars.model.Instance
+import org.mochios.calendars.model.MoveResponse
 import org.mochios.calendars.model.Preferences
 import org.mochios.calendars.model.regional
 import org.mochios.calendars.model.tint
 import org.mochios.calendars.repository.CalendarsRepository
 import org.mochios.calendars.repository.EventChangedException
 import org.mochios.calendars.storage.VisibilityStore
-import org.mochios.calendars.ui.editor.EventForm
-import org.mochios.calendars.ui.editor.Immovable
 import org.mochios.calendars.ui.editor.Scope
-import org.mochios.calendars.ui.editor.Span
-import org.mochios.calendars.ui.editor.advanced
-import org.mochios.calendars.ui.editor.components
 import org.mochios.calendars.ui.editor.defaultStart
-import org.mochios.calendars.ui.editor.draft
-import org.mochios.calendars.ui.editor.drafted
-import org.mochios.calendars.ui.editor.dropped
-import org.mochios.calendars.ui.editor.governing
-import org.mochios.calendars.ui.editor.instant
-import org.mochios.calendars.ui.editor.landings
-import org.mochios.calendars.ui.editor.matches
-import org.mochios.calendars.ui.editor.monthly
-import org.mochios.calendars.ui.editor.named
-import org.mochios.calendars.ui.editor.opening
-import org.mochios.calendars.ui.editor.origin
-import org.mochios.calendars.ui.editor.split
 import org.mochios.calendars.ui.editor.stated
 import org.mochios.calendars.ui.router.CALENDARS_FEATURE
 import org.mochios.calendars.ui.router.CalendarsSection
@@ -77,7 +63,6 @@ import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.ZoneId
-import java.time.ZoneOffset
 import java.time.ZonedDateTime
 import java.time.temporal.ChronoUnit
 import javax.inject.Inject
@@ -165,9 +150,6 @@ sealed class CalendarEvent {
     /** The event changed elsewhere since it was read, so nothing was written. */
     data object Changed : CalendarEvent()
 
-    /** A series was dragged in a way its repeat cannot carry, so nothing was written. */
-    data object Refused : CalendarEvent()
-
     /** The file picked to import could not be read. */
     data object Unreadable : CalendarEvent()
 
@@ -185,48 +167,38 @@ sealed class CalendarEvent {
 }
 
 /**
- * A move drawn where it put its occurrences, laid over every listing that
- * lands until its write settles: [covers] picks the listed occurrences it
- * replaces and [placed] is what it draws instead of those held at the drop.
- * A move of a whole series, or of an occurrence and those after it, covers
- * occurrences no listing held then too, such as those of a month paged to
- * while it is written: [place] draws each where the move leaves it, unless
- * [known], the occurrences of the series by event that [placed] was made
- * from or draws, has it already. [hides] is what the moves the drag started
- * from covered, which stays hidden if they let go first. [since] is how many
- * listings had been asked for when the server answered its write, and
- * [written] says the write was answered; a listing asked for after both
- * holds the move itself, and the preview goes. [made] is the events the
- * answer says the write made of what the move covers, as "This and
- * following" makes the series from the moved occurrence on: what [placed]
- * draws, so a listing that holds them before the preview goes draws them
- * once.
+ * A move drawn where it put the occurrence dragged, laid over every listing
+ * that lands until its write settles: [covers] picks the listed occurrence
+ * it takes and [placed] is what it draws instead. [hides] is what the moves
+ * the drag started from took, which stays hidden if they let go first.
+ * [since] is how many listings had been asked for when the server answered
+ * its write, and [written] says the write was answered; a listing asked for
+ * after both holds the move itself, and the preview goes. A move of a whole
+ * [series], or of an occurrence and those after it, gives the occurrence a
+ * place in the series only a listing names, so a listing that holds the
+ * write already, with an occurrence of [event], or of the events the answer
+ * says the move [made], where [placed] is, draws it there itself, and the
+ * preview draws it no second time.
  */
 internal class Preview(
     val covers: (Instance) -> Boolean,
-    var placed: List<Instance>,
-    val place: ((Instance) -> Instance?)?,
-    var known: Set<Pair<String, Long>>,
+    val placed: Instance,
     val hides: (Instance) -> Boolean,
+    val series: Boolean = false,
+    val event: String = placed.event,
 ) {
     var since = Int.MAX_VALUE
     var written = false
     var made: Set<String> = emptySet()
 
-    /**
-     * Gives, once the stored event is read, where the move puts each
-     * occurrence it covers, from the occurrence and where it was drawn: where
-     * it was drawn unless the write puts it elsewhere, or null where the
-     * write leaves it none. Each is drawn there.
-     */
-    var land: ((Instance, Instance) -> Instance?) -> Unit = {}
-
     /** [shown] as this move leaves it. */
     fun over(shown: List<Instance>): List<Instance> {
-        val beyond = place?.let { moved ->
-            shown.filter { occurrence -> covers(occurrence) && (occurrence.event to occurrence.occurrence) !in known }.mapNotNull(moved)
-        }.orEmpty()
-        return shown.filterNot { occurrence -> covers(occurrence) || hides(occurrence) || occurrence.event in made } + placed + beyond
+        val left = shown.filterNot { occurrence -> covers(occurrence) || hides(occurrence) }
+        val there = series && left.any { occurrence ->
+            (occurrence.event == event || occurrence.event in made) &&
+                occurrence.start == placed.start && occurrence.finish == placed.finish
+        }
+        return if (there) left else left + placed
     }
 }
 
@@ -973,10 +945,10 @@ class CalendarViewModel @Inject constructor(
     private var undo: (suspend () -> Unit)? = null
 
     /**
-     * Moves, and their undoing, one at a time: each reads the event and writes
-     * it back, so a second started while the first is saving would read the
-     * copy the first is replacing and be refused as changed elsewhere. The
-     * web queues them the same way.
+     * Moves, and their undoing, one at a time: each reads the event for the
+     * copy its write names, so a second started while the first is saving
+     * would name the copy the first is replacing and be refused as changed
+     * elsewhere. The web queues them the same way.
      */
     private val writing = Mutex()
 
@@ -984,100 +956,41 @@ class CalendarViewModel @Inject constructor(
      * A block dragged or resized in the day and week views: the occurrence
      * now runs from [start] to [finish], epoch seconds, its start at the
      * clock [reading] the drop was made at in the zone the views draw its
-     * start in, where the grid gives it. The stored event moves by as far
-     * as the occurrence did, so a whole series shifts rather than jumping
-     * onto the occurrence; one occurrence alone takes the new length, and a
-     * series keeps its own, changed by as much as a resize changed the
-     * occurrence's. A start that is the occurrence's own is a resize, which
-     * moves the end alone.
+     * start in. A start that is the occurrence's own is a resize, which
+     * moves the end alone. The drop goes to the server as the web's grid
+     * gives it (toTime): a moved block's start where the reading it was
+     * dropped at names, on the minute, lasting as long as the occurrence
+     * does but never less than a quarter of an hour; a resize's own start,
+     * and no reading. The server works out what the drop makes of the event.
      */
     fun move(instance: Instance, start: Long, finish: Long, scope: Scope, reading: LocalDateTime? = null) {
         val resize = start == instance.start
         // The zone the views drew the start in, which the drop's reading is on.
         val drawn = if (zones) zoneOf(regional(instance.zone?.start), zone) else zone
-        val dropping = reading?.takeIf { !resize }
-        // A start the drop did not land on moves by as far by the clock
-        // (slid), so a series shifted across a clock change keeps its time
-        // of day there, each read from the reading the listing gives it
-        // where its zone skips the one its instant reads, as the write does,
-        // from the first frame, to the reading the drop was made at.
-        // All events, and this and following, keep the series' own length,
-        // changed by as much as a resize changed the occurrence's, and leave
-        // every override's own: one dragged moves with the series, one
-        // resized stays as it was.
-        val whole = scope != Scope.ONE && instance.recurring
-        // A series moves on its own clock, never the one an override dragged
-        // is written on ([repeating]), the dragged one's where none of its
-        // plain occurrences is listed, until the stored event, read, names it;
-        // one occurrence alone on its own.
-        val own = zoneOf(instance.zone?.start, zone)
-        var clock = if (whole) repeating(instance) ?: own else own
-        // A reading the listing gives is on its occurrence's own clock.
-        val given = { occurrence: Instance -> occurrence.reading?.takeIf { Zones.same(zoneOf(occurrence.zone?.start, zone).id, clock.id) } }
-        val stretch = (finish - start) - (instance.finish - instance.start)
-        val shown = preview(instance, scope) { occurrence ->
-            if (whole && resize && occurrence.exception) return@preview occurrence
-            val landed = dropping?.takeIf { Zones.same(drawn.id, clock.id) }
-            // An all-day override stays all day, as the write keeps it, and
-            // moves by the whole days the day of the occurrence it replaces
-            // moves on the series' clock.
-            val replaced = occurrence.replaced?.takeIf { whole && occurrence.exception && occurrence.allday }
-            if (replaced != null) {
-                val moved = slid(replaced, instance.start, start, clock, null, given(instance), landed)
-                val days = ChronoUnit.DAYS.between(day(replaced, clock.id), day(moved, clock.id))
-                return@preview shifted(occurrence, days).copy(replaced = moved)
-            }
-            val begins = slid(occurrence.start, instance.start, start, clock, given(occurrence), given(instance), landed)
-            val length = when {
-                !whole -> finish - start
-                occurrence.exception -> occurrence.finish - occurrence.start
-                else -> occurrence.finish - occurrence.start + stretch
-            }
-            occurrence.copy(start = begins, finish = begins + length, allday = false, date = null)
+        // The occurrence dragged keeps its seconds, as the write keeps them.
+        val second = if (resize) 0L else Math.floorMod(instance.start, 60L)
+        val dropped = reading?.takeIf { !resize }?.withSecond(0)?.withNano(0)
+        val begins = when {
+            resize -> instance.start
+            dropped != null -> CalendarsMapping.placed(dropped, drawn)
+            else -> start - second
         }
-        val single = alone(instance, scope)
-        rewrite(instance, scope, shown) { form, opened ->
-            // The clock the series repeats on, its start's own zone, the
-            // user's for one all day, never the override dragged: the preview
-            // moves on it from now.
-            val series = if (form.allday) zone else zoneOf(form.zone.start, zone)
-            if (whole && !Zones.same(series.id, clock.id)) {
-                clock = series
-                shown.land { _, moved -> moved }
-            }
-            // A series moves by the days and time of day the clock moved the
-            // occurrence dragged, from its reading in the series, as the
-            // editor opens it, to the one it was dropped at, in the zone the
-            // series is written in (dropped): one written at a time the
-            // clocks skip, such as 02:30 on New York's 10 March 2024, which
-            // is drawn at 03:30 in summer time, moves from 02:30, and one
-            // dropped on 02:30 there moves to 02:30. A resize keeps the
-            // series' start as written.
-            if (!single && !form.allday && !opened.allday) {
-                val landed = dropping?.takeIf { Zones.same(drawn.id, form.zone.start.ifBlank { CalendarsMapping.UTC }) }
-                val length = if (whole) form.finish - form.start + stretch else finish - start
-                return@rewrite dropped(form, opened, start, length, landed, resize)
-            }
-            // The series moves by the clock it repeats on and keeps its own
-            // length, a day for one all day, dragged by an occurrence it is
-            // not all day or timed as.
-            if (single) return@rewrite form.copy(allday = false, start = start, finish = finish)
-            val begins = slid(instant(form, zone.id), instance.start, start, series)
-            // A monthly or yearly series moves by months as the occurrence
-            // did ([monthly]), by the days the drag took its start's day: its
-            // start on its first occurrence's image, at the time of day the
-            // drag gives it.
-            val days = ChronoUnit.DAYS.between(day(instant(form, zone.id), series.id), day(begins, series.id))
-            val months = monthly(form, opened, days).takeIf { it.span != null }
-            val time = LocalDateTime.ofInstant(Instant.ofEpochSecond(begins), series).toLocalTime()
-            val opens = months?.let { moved ->
-                val first = Instant.ofEpochSecond(moved.start).atZone(if (moved.allday) ZoneOffset.UTC else series).toLocalDate()
-                CalendarsMapping.placed(first.atTime(time), series)
-            } ?: begins
-            // The occurrence lands at the time of day the drag gives too.
-            val span = months?.span?.let { Span(it.from, it.to.toLocalDate().atTime(time)) }
-            form.copy(allday = false, start = opens, finish = opens + if (whole) form.finish - form.start + stretch else finish - start, span = span)
+        val ends = if (resize) finish else begins + maxOf(SHORTEST, instance.finish - instance.start)
+        val drop = Drop(
+            kind = Drop.TIME,
+            start = begins,
+            finish = ends,
+            reading = dropped?.let { Dropped(it.toLocalDate().toString(), it.hour * 60 + it.minute, drawn.id) },
+        )
+        // An override resized for its series keeps its own length, as every
+        // override of it does; anything else is drawn where it was dropped.
+        val aside = instance.exception && !alone(instance, scope)
+        val placed = if (aside && resize) {
+            instance
+        } else {
+            instance.copy(start = begins + second, finish = ends + second, allday = false, date = null, reading = null)
         }
+        write(instance, scope, drop, placed)
     }
 
     /**
@@ -1101,45 +1014,20 @@ class CalendarViewModel @Inject constructor(
         return if (plain.allday) zone else zoneOf(plain.zone?.start, zone)
     }
 
-    /** The day [form] begins on read in [zone], an all-day form's own date, as [whole] and [clocked] read it. */
-    private fun opens(form: EventForm, zone: ZoneId): LocalDate =
-        Instant.ofEpochSecond(form.start).atZone(if (form.allday) ZoneOffset.UTC else zone).toLocalDate()
-
     /**
      * A chip dragged onto another day in the month and multiweek views: the
-     * occurrence's first day is now [day], and the stored event moves by as
-     * many days by its own clock as put the occurrence there ([spaced]), its
-     * start keeping its clock reading.
+     * occurrence's first day is now [day], which the server is told
+     * (toDay). It is drawn there meanwhile, moved by as many days by its own
+     * clock as put it there ([spaced]), its start keeping its clock reading.
      */
     fun move(instance: Instance, day: LocalDate, scope: Scope) {
         val single = alone(instance, scope)
-        // A series moves its occurrences from the readings the listing gives
-        // them where their zone skips the one their instants read, as the
-        // write does, from the first frame, and by the clock it repeats on,
-        // an override written on another too ([repeating]), until the stored
-        // event, read, names it; one occurrence alone moves as it is drawn
-        // ([shifted]).
-        var clock = repeating(instance)
+        // An occurrence of a series moved with it moves by the clock the
+        // series repeats on ([repeating]); one alone as it is drawn ([shifted]).
+        val clock = repeating(instance)
         val days = spaced(ChronoUnit.DAYS.between(day(instance), day), day) { day(shifted(instance, it, !single, clock)) }
-        val shown = if (days != 0L) preview(instance, scope) { occurrence -> shifted(occurrence, days, !single, clock) } else null
-        rewrite(instance, scope, shown) { form, opened ->
-            val series = if (form.allday) zone else zoneOf(form.zone.start, zone)
-            if (!single && shown != null && clock?.let { Zones.same(it.id, series.id) } != true) {
-                clock = series
-                shown.land { _, moved -> moved }
-            }
-            // A monthly or yearly series dropped by a later occurrence on
-            // another month's day moves by months, as the editor moves it
-            // ([monthly]).
-            if (!single) return@rewrite monthly(form, opened, days)
-            // One occurrence alone written in UTC moves by the user's clock,
-            // keeping the time of day it is drawn at across a change of
-            // clocks. The form's first day is read where the views draw it,
-            // as day() reads the occurrence's.
-            val drawn = if (zones) zoneOf(regional(form.zone.start), zone) else zone
-            val ahead = ChronoUnit.DAYS.between(opens(form, drawn), day)
-            advanced(form, spaced(ahead, day) { opens(advanced(form, it, zone.id), drawn) }, zone.id)
-        }
+        val placed = if (days != 0L) shifted(instance, days, !single, clock) else null
+        write(instance, scope, Drop(kind = Drop.DAY, day = day.toString()), placed)
     }
 
     /**
@@ -1159,125 +1047,58 @@ class CalendarViewModel @Inject constructor(
     }
 
     /**
-     * Where a drag in the day and week views put an occurrence: a block to a
-     * new time, a bar to another day, a block into the all-day band, where
-     * it becomes all day over as many days as it covered, or a bar into the
-     * grid, where it becomes timed and as long as a new event.
+     * Where a drag in the day and week views put an occurrence, which the
+     * server is told as the web's grid tells it: a block to a new time
+     * (toTime); a bar to another day of the all-day band, or a block into
+     * it, where it becomes all day over as many days as it covered
+     * (toAllday); or a bar into the grid, where it becomes timed and as long
+     * as a new event, from the reading it was dropped at on the user's clock
+     * (toTime).
      */
     fun move(instance: Instance, moved: Moved, scope: Scope) {
         val first = day(instance)
+        val single = alone(instance, scope)
+        // An override dragged for its series keeps its own form, as the
+        // write keeps it ([beside]).
+        val aside = !single && instance.exception
         when (moved) {
             is Moved.Time -> move(instance, moved.start, moved.finish, scope, moved.reading)
-            is Moved.Days -> move(instance, moved.first, scope)
-            is Moved.Whole -> {
-                val days = ChronoUnit.DAYS.between(first, moved.first)
-                val span = ChronoUnit.DAYS.between(first, finish(instance)) + 1
-                val single = alone(instance, scope)
-                // A series dragged by an override, whose own days are not
-                // the series', keeps its own days, as each occurrence does.
-                val aside = !single && instance.exception
-                // A series moves on one clock, its own ([repeating]), the
-                // user's where none is listed, on which each occurrence's day
-                // is read as the listing gives its reading: from the dragged
-                // one's day there to the day it was dropped on, or, dragged by
-                // an override, as many days as the override's own day moved.
-                val clock = repeating(instance) ?: zone
-                val own = { occurrence: Instance ->
-                    if (occurrence.allday) {
-                        day(occurrence)
-                    } else {
-                        val zoned = zoneOf(occurrence.zone?.start, zone)
-                        stated(occurrence.reading)?.takeIf { CalendarsMapping.placed(it, zoned) == occurrence.start }?.toLocalDate()
-                            ?: day(occurrence.start, zoned.id)
-                    }
+            is Moved.Days, is Moved.Whole -> {
+                val day = if (moved is Moved.Days) moved.first else (moved as Moved.Whole).first
+                val days = ChronoUnit.DAYS.between(first, day)
+                val placed = if (aside) {
+                    beside(instance, days, null, repeating(instance) ?: zone)
+                } else {
+                    val begins = CalendarsMapping.placed(day.atStartOfDay(), zone)
+                    val covers = ChronoUnit.DAYS.between(first, finish(instance)) + 1
+                    instance.copy(allday = true, date = day.toString(), start = begins, finish = begins + covers * 86_400, zone = null)
                 }
-                val along = if (aside) days else ChronoUnit.DAYS.between(own(instance), moved.first)
-                val shown = preview(instance, scope) { occurrence ->
-                    // A series' override keeps its own form (beside).
-                    if (!single && occurrence.exception) return@preview beside(occurrence, along, null, clock)
-                    val opens = if (single) day(occurrence).plusDays(days) else own(occurrence).plusDays(along)
-                    val begins = CalendarsMapping.placed(opens.atStartOfDay(), zone)
-                    val covers = if (aside) ChronoUnit.DAYS.between(day(occurrence), finish(occurrence)) + 1 else span
-                    occurrence.copy(allday = true, date = opens.toString(), start = begins, finish = begins + covers * 86_400, zone = null)
-                }
-                rewrite(instance, scope, shown) { form, opened ->
-                    // The form's first day read in the zone the views put the
-                    // occurrence on its days in, so the shift lands where it was dropped.
-                    val zone = if (zones) zoneOf(form.zone.start, this.zone) else this.zone
-                    val covers = if (aside) covered(form, zone) else span
-                    if (single) return@rewrite whole(form, ChronoUnit.DAYS.between(opens(form, zone), moved.first), covers, zone)
-                    // The series' clock, on which the occurrence moves from its
-                    // day to the one it lands on, by months for a monthly or
-                    // yearly series as a drag between days moves it ([monthly]),
-                    // and its start's day is read.
-                    val series = if (form.allday) ZoneOffset.UTC else zoneOf(form.zone.start.ifBlank { CalendarsMapping.UTC }, this.zone)
-                    val was = origin(form, opened).toLocalDate()
-                    val now = if (aside) was.plusDays(days) else moved.first
-                    whole(monthly(form, opened, ChronoUnit.DAYS.between(was, now)), 0, covers, series)
-                }
+                write(instance, scope, Drop(kind = Drop.ALLDAY, day = day.toString()), placed)
             }
             is Moved.Timed -> {
-                val days = ChronoUnit.DAYS.between(first, moved.day)
+                val reading = reading(moved.day, moved.hours)
+                val begins = CalendarsMapping.placed(reading, zone)
                 val length = 60L * maxOf(15, _uiState.value.preferences.duration)
-                val single = alone(instance, scope)
-                // A timed series dragged by an all-day override keeps its own
-                // length, as each of its occurrences does.
-                val aside = !single && instance.exception
-                val shown = preview(instance, scope) { occurrence ->
-                    // A series' override keeps its own form (beside).
-                    if (!single && occurrence.exception) return@preview beside(occurrence, days, moved.hours)
-                    // By the clock, as the write reads the hours, so a day
-                    // the clocks change on draws it where it will land; a
-                    // timed series' own seconds kept.
-                    val timed = aside && !occurrence.allday
-                    val second = if (timed) Instant.ofEpochSecond(occurrence.start).atZone(zone).second else 0
-                    val begins = at(day(occurrence).plusDays(days), moved.hours, zone, second)
-                    val lasts = if (timed) occurrence.finish - occurrence.start else length
-                    occurrence.copy(allday = false, date = null, start = begins, finish = begins + lasts)
+                val drop = Drop(
+                    kind = Drop.TIME,
+                    start = begins,
+                    finish = begins + length,
+                    reading = Dropped(reading.toLocalDate().toString(), reading.hour * 60 + reading.minute, zone.id),
+                )
+                val placed = if (aside && instance.allday) {
+                    beside(instance, ChronoUnit.DAYS.between(first, moved.day), moved.hours)
+                } else {
+                    instance.copy(allday = false, date = null, start = begins, finish = begins + length)
                 }
-                rewrite(instance, scope, shown) { form, opened ->
-                    // A timed series keeps its own length and its start's
-                    // seconds, which the grid's hours do not give.
-                    val timed = aside && !form.allday
-                    val lasts = if (timed) form.finish - form.start else length
-                    val second = if (timed) Instant.ofEpochSecond(form.start).atZone(zoneOf(form.zone.start, zone)).second else 0
-                    if (single) return@rewrite clocked(form, ChronoUnit.DAYS.between(opens(form, zone), moved.day), moved.hours, lasts, zone)
-                    // Where the drop puts the series' start; a monthly or
-                    // yearly series moves by months as the occurrence did
-                    // ([monthly]), by the days that start's day moved on the
-                    // series' own clock, at the time of day the drop gives it,
-                    // so its start and its rule's days move on one clock.
-                    val put = clocked(form, days, moved.hours, lasts, zone, second)
-                    val series = if (form.allday) zone else zoneOf(form.zone.start, zone)
-                    val was = Instant.ofEpochSecond(form.start).atZone(if (form.allday) ZoneOffset.UTC else series).toLocalDate()
-                    val lands = Instant.ofEpochSecond(put.start).atZone(series)
-                    val months = monthly(form, opened, ChronoUnit.DAYS.between(was, lands.toLocalDate())).takeIf { it.span != null } ?: return@rewrite put
-                    val day = Instant.ofEpochSecond(months.start).atZone(if (months.allday) ZoneOffset.UTC else series).toLocalDate()
-                    val begins = CalendarsMapping.placed(day.atTime(lands.toLocalTime()), series)
-                    // The occurrence lands at the time of day dropped on too.
-                    val span = months.span?.let { Span(it.from, it.to.toLocalDate().atTime(lands.toLocalTime())) }
-                    put.copy(start = begins, finish = begins + lasts, span = span)
-                }
+                write(instance, scope, drop, placed)
             }
         }
     }
 
     /**
-     * How many days [form] covers, read in [zone]: an all-day form's own, a
-     * timed one's from the day it starts to the day it ends, as a chip
-     * stretched across them is drawn.
-     */
-    private fun covered(form: EventForm, zone: ZoneId): Long {
-        if (form.allday) return maxOf(1L, Math.round((form.finish - form.start) / 86_400.0))
-        val first = Instant.ofEpochSecond(form.start).atZone(zone).toLocalDate()
-        val last = Instant.ofEpochSecond(maxOf(form.start, form.finish - 1)).atZone(zone).toLocalDate()
-        return ChronoUnit.DAYS.between(first, last) + 1
-    }
-
-    /**
      * A series' override where a move that makes the series all day, or
-     * timed at [hours], puts it: in its own form, as the write keeps it
-     * ([components]). The occurrence it replaces lands on its day on the
+     * timed at [hours], puts it: in its own form, as the server keeps it.
+     * The occurrence it replaces lands on its day on the
      * series' [clock] [days] on, at midnight or at [hours] on the user's
      * clock; an all-day override moves by as many whole days, and a timed one
      * as far as its occurrence, its length kept.
@@ -1322,82 +1143,44 @@ class CalendarViewModel @Inject constructor(
     }
 
     /**
-     * The occurrences a move covers drawn where it puts them, from the drop,
-     * until its write settles: the grid lets go of the dragged block there,
-     * and [rewriting] reads the stored event before it writes, so until the
-     * range is read again the old place would show. [place] gives an
-     * occurrence as the move leaves it. Each carries the identity the server
-     * will give it, so a second drag before the range is read again finds it:
-     * "This event" on a series makes an override of the occurrence it was,
-     * and "This and following" and "All events" give the occurrences a place
-     * in the series that only a fresh listing names, so they are read-only
-     * until it comes. Those carry the place the save gives them, an
-     * override's moved by as far as its start moved, as the save moves its
-     * `RECURRENCE-ID`, and a [Instance.mark] of the move's own, so none is
-     * taken for an occurrence the move leaves, such as one before a cut that
-     * holds the place it moves onto.
+     * The occurrence dragged drawn where it was dropped, [placed], from the
+     * drop until its write settles: the grid lets go of the dragged block
+     * there, and the server answers before the range is read again, so until
+     * then the old place would show. The rest of a series moved with it
+     * stays where it is until the range is read again after the answer,
+     * since only the server knows where the move puts each. The occurrence
+     * carries the identity the server will give it, so a second drag before
+     * the range is read again finds it: "This event" on a series makes an
+     * override of the occurrence it was. "This and following" and "All
+     * events" give it a place in the series that only a fresh listing names,
+     * so it is read-only until it comes, under a [Instance.mark] of the
+     * move's own, so it is not taken for an occurrence the move leaves.
      */
-    private fun preview(instance: Instance, scope: Scope, place: (Instance) -> Instance): Preview {
-        val covers = { occurrence: Instance -> takes(instance, scope, occurrence) }
+    private fun preview(instance: Instance, scope: Scope, placed: Instance): Preview {
         val state = _uiState.value
-        val mark = "${instance.event}:moved:${++marks}"
+        val series = instance.recurring && scope != Scope.ONE
         // The reading the listing gives is of the start it lists, which one
         // moved off it no longer has, nor one of a series' taken on its own,
         // which is written where it is drawn.
-        val put = { occurrence: Instance ->
-            place(occurrence).let { moved ->
-                val stays = moved.start == occurrence.start && (occurrence.exception || !occurrence.recurring)
-                if (stays) moved else moved.copy(reading = null)
-            }
+        val stays = placed.start == instance.start && (instance.exception || !instance.recurring)
+        val put = if (stays) placed else placed.copy(reading = null)
+        val drawn = when {
+            !instance.recurring -> put
+            series -> put.copy(readonly = true, mark = "${instance.event}:moved:${++marks}")
+            else -> put.copy(exception = true, replaced = instance.occurrence)
         }
-        // Where the write puts an occurrence the move does not draw there, or
-        // none, once the stored event is read (land).
-        var landing: ((Instance, Instance) -> Instance?)? = null
-        val carried = { occurrence: Instance ->
-            val drawn = put(occurrence).let { moved ->
-                moved.copy(
-                    readonly = true,
-                    mark = mark,
-                    // Where its place names its occurrence anew ([beside]), as named.
-                    replaced = occurrence.replaced?.let { key -> if (moved.replaced != key) moved.replaced else key + moved.start - occurrence.start },
-                )
-            }
-            landing.let { if (it == null) drawn else it(occurrence, drawn) }
-        }
-        // An event that does not repeat has the one occurrence, which moves.
-        val moving = if (instance.recurring) (state.instances.filter(covers) + instance).distinctBy { it.occurrence } else listOf(instance)
-        val draw = {
-            moving.mapNotNull { occurrence ->
-                when {
-                    !instance.recurring -> put(occurrence)
-                    scope == Scope.ONE -> put(occurrence).copy(exception = true, replaced = occurrence.occurrence)
-                    else -> carried(occurrence)
-                }
-            }
-        }
-        val placed = draw()
         // A drag of an occurrence an earlier move drew goes on hiding what
-        // that move covered, which shows again if that move fails first. The
+        // that move took, which shows again if that move fails first. The
         // occurrence is known by its identity: "This event" may have drawn
         // one onto another occurrence's start, which is not the one it drew.
-        val earlier = previews.filter { preview ->
-            preview.placed.any { drawn -> drawn.identity == instance.identity }
-        }
+        val earlier = previews.filter { preview -> preview.placed.identity == instance.identity }
         val shown = Preview(
-            covers = covers,
-            placed = placed,
-            // The whole series, or this occurrence and those after it, moves
-            // the occurrences no listing held at the drop as well.
-            place = if (instance.recurring && scope != Scope.ONE) carried else null,
-            known = (moving + placed).map { occurrence -> occurrence.event to occurrence.occurrence }.toSet(),
+            covers = { occurrence -> takes(instance, occurrence) },
+            placed = drawn,
             hides = { occurrence -> earlier.any { preview -> preview.covers(occurrence) || preview.hides(occurrence) } },
+            series = series,
+            event = instance.event,
         )
-        shown.land = { next ->
-            landing = next
-            shown.placed = draw()
-            shown.known += shown.placed.map { occurrence -> occurrence.event to occurrence.occurrence }
-            _uiState.value = _uiState.value.copy(instances = overlaid(arrived))
-        }
         previews += shown
         _uiState.value = state.copy(instances = overlaid(arrived))
         return shown
@@ -1414,7 +1197,7 @@ class CalendarViewModel @Inject constructor(
      * ([Instance.reading]) moves from that reading, as it is written, where it
      * moves on its own clock, but for one of a series' taken on its own, which
      * is written where it is drawn. Its end follows its start by its length in
-     * elapsed time, as the write moves it ([advanced]).
+     * elapsed time, as the write moves it.
      */
     private fun shifted(occurrence: Instance, days: Long, series: Boolean = false, clock: ZoneId? = null): Instance {
         if (occurrence.allday) {
@@ -1436,24 +1219,23 @@ class CalendarViewModel @Inject constructor(
     }
 
     /**
-     * Rewrites the stored event for a drag. The event is read first: a move
-     * rewrites the same component the editor would, so a series keeps its
-     * rule and an override keeps being an override. The draft a [change]
-     * starts from is the whole series' master, one occurrence's own override
-     * or, failing one, the master moved onto the occurrence, so a change by
-     * a day or an hour lands where the occurrence is rather than where the
-     * series began. Every write says what it did, with a way back. [shown]
-     * is the move's preview, which stands until the write settles.
+     * Writes a drag: the server is told [drop], where it left [instance], for
+     * [scope], and works out what that makes of the event, as the web's move
+     * hook does. [placed] is the occurrence drawn where it was dropped until
+     * the write settles ([preview]); null draws nothing, for a drop that has
+     * not moved it. Every write says what it did, with a way back.
      */
-    private fun rewrite(instance: Instance, scope: Scope, shown: Preview?, change: (EventForm, EventForm) -> EventForm) {
+    private fun write(instance: Instance, scope: Scope, drop: Drop, placed: Instance?) {
+        val shown = placed?.let { preview(instance, scope, it) }
         viewModelScope.launch {
             val written = writing.withLock {
-                rewriting(instance, scope, change, { landing -> shown?.land?.invoke(landing) }) { made ->
+                perform(instance, scope, drop) { made ->
                     // From the answer on, a listing asked for holds the move,
                     // and the events it made: the write's own announcement
                     // asks for one at once.
                     shown?.since = reads
                     shown?.made = made
+                    if (made.isNotEmpty()) _uiState.value = _uiState.value.copy(instances = overlaid(arrived))
                 }
             }
             settle(shown, written)
@@ -1479,184 +1261,43 @@ class CalendarViewModel @Inject constructor(
 
     /**
      * Whether the move was written; a write announces itself, which reads the
-     * range again. [answered] is told the moment the server answers, before
-     * the write announces itself, with the events the write made of what the
-     * move took besides the one moved.
+     * range again. The event is read first, for the copy the write names and
+     * the tree undoing it writes back. An event that does not repeat moves
+     * whole, whatever [scope] says. [answered] is told the moment the server
+     * answers, before the write announces itself, with the events the move
+     * made besides the one moved. A move the series' repeat cannot carry is
+     * refused by the server with a message of its own, which is said as any
+     * failure is, and nothing is written.
      */
-    private suspend fun rewriting(
+    private suspend fun perform(
         instance: Instance,
         scope: Scope,
-        change: (EventForm, EventForm) -> EventForm,
-        land: ((Instance, Instance) -> Instance?) -> Unit,
+        drop: Drop,
         answered: (Set<String>) -> Unit,
     ): Boolean {
         try {
             val event = repository.getEvent(instance.event)
-            val master = event.master() ?: return false
-            val user = zone.id
-            // The occurrence as the server lists it, an override's the one it
-            // replaces, and as the event's tree names it.
-            val moment = instance.occurrence
-            // An all-day one by the date the listing gives it, which its
-            // start does not read on where the clocks skip that whole day;
-            // an override's own date is not the one it replaces.
-            val key = named(event.components, moment, user, instance.date.takeIf { instance.occurrence == instance.start })
-            val override = event.overrides().firstOrNull { matches(it, key, user) }
-            // The occurrence as the series has it, at its reading there, as
-            // the editor opens it, and the occurrence dragged so, its own
-            // override where it has one: a move of the series is measured
-            // from the one dragged. The listing gives that reading where the
-            // zone skips the one its start reads; an override's is its own
-            // start's.
-            val given = instance.reading.takeIf { !instance.exception }
-            // One no override names that an override for this and future
-            // occurrences governs was drawn from that override, at the
-            // place the listing gave it ([Instance.governor]): it is dragged
-            // from there, as the editor opens it ([governing]), so "This
-            // event" writes the override's details where it was dropped,
-            // "This and following" goes on from them, and the whole series
-            // moves as far as the drag, not by the override's offset too.
-            val governed = instance.governor?.takeIf { override == null }?.let { governor ->
-                val named = named(event.components, governor, user)
-                event.overrides().firstOrNull { matches(it, named, user) }
-            }?.let { ruling ->
-                val listed = if (instance.allday) {
-                    instance.date?.let { day -> runCatching { LocalDate.parse(day).atStartOfDay(ZoneOffset.UTC).toEpochSecond() }.getOrNull() } ?: key
-                } else {
-                    instance.start
-                }
-                governing(ruling, master, key, listed, user)
+            val chosen = if (event.recurring) scope else Scope.ALL
+            val request = MoveRequest(event.id, event.etag, chosen.value, drop, instance, zones, zone.id)
+            val made = { answer: MoveResponse ->
+                listOfNotNull(answer.following, answer.created).filter { made -> made.id.isNotEmpty() && made.id != event.id }
             }
-            val placed = governed ?: drafted(master, key, user, given)
-            // An override's own, which knows the occurrence it replaces, whose
-            // month move a series' move by months follows ([dropped]), read as
-            // its RECURRENCE-ID is written.
-            val opened = override?.let { draft(it, user).copy(occurrence = key, slot = CalendarsMapping.reading(it.property("RECURRENCE-ID"))) } ?: placed
-            val restore: suspend (String) -> Unit = { etag ->
-                repository.updateEvent(event.id, etag, null, event.components)
+            val answer = repository.moveEvent(request) { answer -> answered(made(answer).map { it.id }.toSet()) }
+            // What the move made goes, and the event is written back as it
+            // was read, into the calendar it was in.
+            val back = made(answer)
+            undo = {
+                back.forEach { repository.deleteEvent(it.id, it.etag) }
+                repository.updateEvent(event.id, answer.event.etag, event.calendar, event.components)
             }
-
-            // This occurrence and the ones after it: the series is cut
-            // there. The first occurrence has nothing before it, so that
-            // is the whole series. It moves from the series' reading of it,
-            // as the editor opens it, so a day-drag of one the clocks skip
-            // keeps the series' time of day.
-            var chosen = scope
-            if (chosen == Scope.FOLLOWING && event.recurring) {
-                val halves = split(event.components, change(placed, opened), key, user, given, governed?.start)
-                if (halves != null) {
-                    landed(land, master, halves.second.first(), key, user, given)
-                    val (kept, following) = repository.splitEvent(
-                        event.id,
-                        event.etag,
-                        moment,
-                        halves.first,
-                        halves.second,
-                    ) { (_, made) -> answered(setOf(made.id) - event.id) }
-                    undo = {
-                        repository.deleteEvent(following.id, following.etag)
-                        restore(kept.etag)
-                    }
-                    _events.tryEmit(CalendarEvent.Moved)
-                    return true
-                }
-                chosen = Scope.ALL
-            }
-
-            val base = when {
-                chosen == Scope.ALL || !event.recurring -> draft(master, user)
-                override != null -> draft(override, user)
-                governed != null -> governed
-                else -> draft(master, user, key)
-            }
-            val form = change(base, opened).copy(occurrence = if (chosen == Scope.ONE) key else 0)
-            val components = components(form, event.components, if (event.recurring) chosen else Scope.ALL, user, given)
-            if (event.recurring && chosen == Scope.ALL) landed(land, master, components.first(), Long.MIN_VALUE, user, span = form.span)
-            // Rewritten in place, the event keeps its id.
-            val written = repository.updateEvent(event.id, event.etag, null, components) { answered(emptySet()) }
-            undo = { restore(written.etag) }
             _events.tryEmit(CalendarEvent.Moved)
             return true
         } catch (_: EventChangedException) {
             _events.tryEmit(CalendarEvent.Changed)
-        } catch (_: Immovable) {
-            // The series' repeat cannot carry the move: nothing is written,
-            // and the occurrences go back where they were.
-            _events.tryEmit(CalendarEvent.Refused)
         } catch (e: Exception) {
             _events.tryEmit(CalendarEvent.Failed(e.toMochiError()))
         }
         return false
-    }
-
-    /**
-     * Draws the occurrences of [master]'s series a move covers from [from] on
-     * where the series written as [series] puts them ([landings]), where that
-     * is not as far on as the move draws them: on the days a turned ordinal
-     * weekday gives them, or none where the month has no such weekday, and
-     * after a cut at a date listed at another time of day than the series',
-     * at the series' new time of day. An override is drawn beside the
-     * occurrence it replaces, as far on as that lands, as the write moves it.
-     * [given] is the reading the listing gives the occurrence cut at; [span],
-     * how the occurrences move where a move by months set the series' start
-     * ([EventForm.span]).
-     */
-    private fun landed(
-        land: ((Instance, Instance) -> Instance?) -> Unit,
-        master: EventComponent,
-        series: EventComponent,
-        from: Long,
-        user: String,
-        given: String? = null,
-        span: Span? = null,
-    ) {
-        val lands = landings(master, series, from, user, given, span) ?: return
-        val clock = { component: EventComponent -> zoneOf(component.property("DTSTART")?.let { CalendarsMapping.zone(it, user) } ?: user, zone) }
-        val whole = { component: EventComponent -> component.property("DTSTART")?.let { CalendarsMapping.date(it) } == true }
-        // The clock the series repeated on, and repeats on: the user's for one
-        // all day, whose timed values the write reads and writes on it.
-        val source = if (whole(master)) zone else clock(master)
-        val target = if (whole(series)) zone else clock(series)
-        land { occurrence, moved ->
-            val replaced = occurrence.replaced?.takeIf { occurrence.exception }
-            // A day at its midnight, the listing giving an all-day one at the
-            // user's; a time on the clock the series repeated on, as the
-            // listing gives it where that clock skips the one its instant
-            // reads.
-            val day = { seconds: Long -> Instant.ofEpochSecond(seconds).atZone(zone).toLocalDate().atStartOfDay() }
-            val reading = { seconds: Long, listed: String? ->
-                stated(listed)?.takeIf { CalendarsMapping.placed(it, source) == seconds }
-                    ?: LocalDateTime.ofInstant(Instant.ofEpochSecond(seconds), source)
-            }
-            val dated = occurrence.date?.takeIf { occurrence.allday }?.let { runCatching { LocalDate.parse(it) }.getOrNull() }
-            val own = dated?.atStartOfDay() ?: if (occurrence.allday) day(occurrence.start) else reading(occurrence.start, occurrence.reading)
-            // The occurrence it replaces, in the series' form.
-            // As its RECURRENCE-ID reads, which may be one the clocks skip,
-            // as the series gives it, not as its instant reads.
-            val was = replaced?.let { if (whole(master)) day(it) else opening(master, it, user).start ?: reading(it, null) } ?: own
-            val now = lands(was) ?: return@land null
-            // The occurrence it replaces where the listing will give it: an
-            // all-day series' at its day's midnight on the user's clock.
-            val named = replaced?.let { CalendarsMapping.placed(now, target) }
-            if (moved.allday) {
-                // An all-day override by the whole days its occurrence's day moves.
-                val at = own.plusDays(ChronoUnit.DAYS.between(was.toLocalDate(), now.toLocalDate()))
-                val begins = CalendarsMapping.placed(at.toLocalDate().atStartOfDay(), zone)
-                return@land moved.copy(
-                    date = at.toLocalDate().toString(),
-                    start = begins,
-                    finish = begins + moved.finish - moved.start,
-                    replaced = named ?: moved.replaced,
-                )
-            }
-            // A timed one as far on as the occurrence it replaces lands.
-            val begins = CalendarsMapping.placed(own.plusSeconds(ChronoUnit.SECONDS.between(was, now)), target)
-            moved.copy(
-                start = begins,
-                finish = begins + moved.finish - moved.start,
-                replaced = named ?: moved.replaced,
-            )
-        }
     }
 
     /** Puts the last move back: a split's new event goes, and the old one is restored. */
@@ -2058,6 +1699,9 @@ class CalendarViewModel @Inject constructor(
     /** The first day of the week, for the views' column headers. */
     fun start(): Int = weekStart
 }
+
+/** The shortest a moved block lasts, in seconds, as the web's grid holds it: a quarter of an hour. */
+private const val SHORTEST = 15 * 60L
 
 /**
  * The anchor [direction] steps forward (positive) or back (negative) by the

@@ -251,5 +251,4 @@
     <string name="calendars_location_flight">ติดตามเที่ยวบิน</string>
     <string name="calendars_preferences_week_numbers">แสดงหมายเลขสัปดาห์</string>
     <string name="calendars_poll_interrupted">การดึงข้อมูลครั้งล่าสุดไม่เสร็จสิ้น</string>
-    <string name="calendars_move_refused">ไม่สามารถย้ายชุดนี้แบบนั้นได้ เปลี่ยนการทำซ้ำในตัวแก้ไข</string>
 </resources>

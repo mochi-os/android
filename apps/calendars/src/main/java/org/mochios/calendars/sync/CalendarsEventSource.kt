@@ -72,7 +72,7 @@ class CalendarsEventSource @Inject constructor(
         call { api.updateEvent(EventUpdateRequest(id, etag, calendar, components)) }.event.synced()
 
     override suspend fun delete(id: String, etag: String) {
-        call { api.deleteEvent(id, etag) }
+        call { api.deleteEvent(id, etag, null, null, null, null) }
     }
 
     /**

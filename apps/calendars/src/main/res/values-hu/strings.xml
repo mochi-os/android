@@ -260,5 +260,4 @@
     <string name="calendars_location_flight">Járat követése</string>
     <string name="calendars_preferences_week_numbers">Hetek sorszámának megjelenítése</string>
     <string name="calendars_poll_interrupted">A legutóbbi letöltés nem fejeződött be</string>
-    <string name="calendars_move_refused">Ez a sorozat nem helyezhető át így. Módosítsa az ismétlését a szerkesztőben.</string>
 </resources>

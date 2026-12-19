@@ -251,5 +251,4 @@
     <string name="calendars_location_flight">追蹤航班</string>
     <string name="calendars_preferences_week_numbers">顯示週數</string>
     <string name="calendars_poll_interrupted">上次擷取未完成</string>
-    <string name="calendars_move_refused">無法這樣移動此系列。請在編輯器中變更其重複設定。</string>
 </resources>

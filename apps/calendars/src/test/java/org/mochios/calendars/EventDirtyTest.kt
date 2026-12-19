@@ -10,14 +10,14 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.mochios.calendars.ui.editor.EditorUiState
 import org.mochios.calendars.ui.editor.dirty
-import org.mochios.calendars.ui.editor.form
+import org.mochios.calendars.ui.editor.draft
 
 /** Whether leaving the editor would drop something, measured against the form as it was opened. */
 class EventDirtyTest {
 
     private val user = "Europe/London"
 
-    private fun opened(state: EditorUiState) = state.copy(opened = form(state, user) to state.calendar)
+    private fun opened(state: EditorUiState) = state.copy(base = draft(state, user))
 
     private val stored = opened(
         EditorUiState(calendar = "work", title = "Stand-up", start = 1_790_067_600, finish = 1_790_071_200, isLoading = false),
@@ -47,6 +47,12 @@ class EventDirtyTest {
     fun `a colour or a link is a change`() {
         assertTrue(dirty(stored.copy(colour = "#f87171"), user))
         assertTrue(dirty(stored.copy(url = "https://example.org"), user))
+    }
+
+    @Test
+    fun `the times kept beneath an all-day event are no change`() {
+        val day = opened(EditorUiState(calendar = "work", title = "Away", allday = true, start = 1_790_035_200, finish = 1_790_121_600))
+        assertFalse(dirty(day.copy(clock = 540 to 600), user))
     }
 
     @Test

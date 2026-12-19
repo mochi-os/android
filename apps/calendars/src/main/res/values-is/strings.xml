@@ -260,5 +260,4 @@
     <string name="calendars_location_flight">Fylgjast með flugi</string>
     <string name="calendars_preferences_week_numbers">Sýna vikunúmer</string>
     <string name="calendars_poll_interrupted">Síðasta niðurhali lauk ekki</string>
-    <string name="calendars_move_refused">Ekki er hægt að færa þessa röð þannig. Breyttu endurtekningu hennar í ritlinum.</string>
 </resources>

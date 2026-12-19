@@ -260,5 +260,4 @@
     <string name="calendars_location_flight">Flug verfolgen</string>
     <string name="calendars_preferences_week_numbers">Kalenderwochen anzeigen</string>
     <string name="calendars_poll_interrupted">Der letzte Abruf wurde nicht abgeschlossen</string>
-    <string name="calendars_move_refused">Diese Serie kann nicht so verschoben werden. Ändern Sie ihre Wiederholung im Editor.</string>
 </resources>

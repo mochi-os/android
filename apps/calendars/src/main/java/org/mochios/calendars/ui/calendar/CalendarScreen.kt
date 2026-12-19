@@ -224,7 +224,6 @@ fun CalendarScreen(
                         if (chosen == SnackbarResult.ActionPerformed) viewModel.undo()
                     }
                     CalendarEvent.Changed -> snackbar.showSnackbar(resources.getString(R.string.calendars_event_changed))
-                    CalendarEvent.Refused -> snackbar.showSnackbar(resources.getString(R.string.calendars_move_refused))
                     CalendarEvent.Unreadable -> snackbar.showSnackbar(resources.getString(MochiR.string.common_file_open_failed))
                     is CalendarEvent.Save -> saver.launch(event.name)
                     is CalendarEvent.Exported -> snackbar.showSnackbar(

@@ -10,23 +10,19 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import org.mochios.android.sync.CalendarsMapping
-import org.mochios.android.sync.EventComponent
-import org.mochios.android.sync.property
 import org.mochios.calendars.ui.editor.Ending
 import org.mochios.calendars.ui.editor.Frequency
 import org.mochios.calendars.ui.editor.Recurrence
-import org.mochios.calendars.ui.editor.alarmMinutes
 import org.mochios.calendars.ui.editor.defaultReminders
 import org.mochios.calendars.ui.editor.nextReminder
 import org.mochios.calendars.ui.editor.reminderLeads
-import org.mochios.calendars.ui.editor.minutes
 import org.mochios.calendars.ui.editor.recurrence
 import java.time.LocalDate
 
 /**
- * The editor's Repeat and Reminder fields: the `RRULE` a choice builds, the
- * choice a rule reads back as, and the `VALARM` a reminder becomes.
+ * The editor's Repeat and Reminder fields: the `RRULE` a choice builds, which
+ * the repeat's summary reads, the choice a rule reads back as, and the
+ * reminders offered.
  */
 class RecurrenceTest {
 
@@ -211,37 +207,6 @@ class RecurrenceTest {
     // ---- reminders ----
 
     @Test
-    fun `a reminder becomes a VALARM that fires before the start`() {
-        val alarm = CalendarsMapping.alarm(15, "Stand-up")
-        assertEquals("VALARM", alarm.name)
-        assertEquals("DISPLAY", alarm.value("ACTION"))
-        assertEquals("Stand-up", alarm.value("DESCRIPTION"))
-        assertEquals("-PT15M", alarm.value("TRIGGER"))
-    }
-
-    @Test
-    fun `a trigger reads back as the minutes the editor shows`() {
-        assertEquals(15, minutes("-PT15M"))
-        assertEquals(0, minutes("PT0S"))
-        assertEquals(60, minutes("-PT1H"))
-        assertEquals(1440, minutes("-P1D"))
-        assertEquals(-10, minutes("PT10M"))
-        assertEquals(-1, minutes("20260922T090000Z"))
-    }
-
-    @Test
-    fun `only the alarms the reminder setting can say are read`() {
-        fun alarm(trigger: String, parameter: String? = null, argument: String? = null) =
-            EventComponent("VALARM", listOf(property("TRIGGER", trigger, parameter, argument)))
-        assertEquals(15, alarmMinutes(alarm("-PT15M")))
-        assertEquals(0, alarmMinutes(alarm("PT0S")))
-        assertNull("relative to the end", alarmMinutes(alarm("-PT15M", "RELATED", "END")))
-        assertNull("at a fixed time", alarmMinutes(alarm("20260922T090000Z", "VALUE", "DATE-TIME")))
-        assertNull("after the start", alarmMinutes(alarm("PT10M")))
-        assertNull("no trigger", alarmMinutes(EventComponent("VALARM")))
-    }
-
-    @Test
     fun `a reminder set elsewhere to a time not offered joins the choices in its place`() {
         assertEquals(listOf(0, 5, 15, 30, 60, 1440), reminderLeads(15))
         assertEquals(listOf(0, 5, 10, 15, 30, 60, 1440), reminderLeads(10))
@@ -271,14 +236,6 @@ class RecurrenceTest {
     fun `a new event opens with the default reminder, or none`() {
         assertEquals(listOf(15), defaultReminders(15))
         assertEquals(emptyList<Int>(), defaultReminders(-1))
-    }
-
-    @Test
-    fun `every reminder the editor offers survives a round trip`() {
-        for (chosen in listOf(0, 5, 15, 30, 60, 1440)) {
-            val alarm = CalendarsMapping.alarm(chosen, "Stand-up")
-            assertEquals(chosen, minutes(alarm.value("TRIGGER")))
-        }
     }
 
     @Test

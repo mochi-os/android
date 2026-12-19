@@ -22,6 +22,7 @@ import org.mochios.calendars.ui.devices.ConnectDeviceScreen
 import org.mochios.calendars.ui.dialogs.CreateCalendarScreen
 import org.mochios.calendars.ui.dialogs.SubscribeCalendarScreen
 import org.mochios.calendars.ui.editor.EventEditScreen
+import org.mochios.calendars.ui.editor.Follow
 import org.mochios.calendars.ui.preferences.PreferencesScreen
 import org.mochios.calendars.ui.settings.CalendarSettingsScreen
 import org.mochios.android.util.segment
@@ -75,7 +76,7 @@ object CalendarsApp {
         "&finish={finish}&allday={allday}&date={date}" +
         "&summary={summary}&location={location}&description={description}&zones={zones}" +
         "&calendar={calendar}"
-    const val EVENT_EDIT = "calendars/events/edit/{event}?occurrence={occurrence}&reading={reading}&date={date}" +
+    const val EVENT_EDIT = "calendars/events/edit/{event}?occurrence={occurrence}&given={given}" +
         "&override={override}&listed={listed}"
 
     /** The flag it carries once the editor deleted something, which it offers to undo. */
@@ -160,56 +161,51 @@ object CalendarsApp {
     /**
      * An event's editor. [occurrence] is the occurrence the user opened, epoch
      * seconds, as the server lists it, which "This event" detaches; 0 for one
-     * that does not repeat. [reading] is the reading the listing gives the
-     * occurrence where its zone skips it ([Instance.reading]), which the
-     * editor opens it at, and [date] the date it gives an all-day one
-     * ([Instance.date]), which the editor names it by. Null for an id no
-     * path segment can carry.
+     * that does not repeat. [given] is what the listing gives the occurrence,
+     * the reading its zone skips or an all-day one's date ([Instance.reading],
+     * [Instance.date]), which names it to the server; [listed] is the start
+     * the listing gives it, and [override] the override for this and future
+     * occurrences that governs it there, which the server opens it from. Null
+     * for an id no path segment can carry.
      */
     fun event(
         event: String,
         occurrence: Long = 0,
-        reading: String? = null,
-        date: String? = null,
+        given: String? = null,
         override: Long? = null,
         listed: Long? = null,
     ): String? = segment(event)?.let { part ->
         "calendars/events/edit/$part?occurrence=$occurrence" +
-            (reading?.takeIf { it.isNotBlank() }?.let { "&reading=${encoded(it)}" } ?: "") +
-            (date?.takeIf { it.isNotBlank() }?.let { "&date=${encoded(it)}" } ?: "") +
-            (if (override != null && listed != null) "&override=$override&listed=$listed" else "")
+            (given?.takeIf { it.isNotBlank() }?.let { "&given=${encoded(it)}" } ?: "") +
+            (override?.let { "&override=$it" } ?: "") +
+            (listed?.let { "&listed=$it" } ?: "")
     }
+
+    /** The editor going on as [follow], where a save left the occurrence it was open on. */
+    fun event(follow: Follow): String? =
+        event(follow.event, follow.occurrence, null, follow.override, follow.start.takeIf { it > 0 })
 
     /**
      * The editor on the occurrence [instance] is: of a series, the occurrence
-     * of it an override replaces, wherever it was moved, and the reading and
-     * the date the listing gives it, which an override's own start, or its
-     * own date where it was moved off the occurrence's, does not have. An
-     * occurrence an override for this and future occurrences governs also
-     * names that override and where the listing places the occurrence, which
-     * the editor opens it from ([Instance.governor]): an all-day one by the
-     * UTC midnight of its date, as the form holds a day.
+     * of it an override replaces, wherever it was moved, where the listing
+     * gives it, and what the listing gives it, the reading its zone skips or
+     * an all-day one's date, which an override's own start does not have, as
+     * the web's opens it. An occurrence an override for this and future
+     * occurrences governs also names that override ([Instance.governor]).
+     * An event that does not repeat names only where it is listed, which a
+     * save that moves it is measured from.
      */
     fun event(instance: Instance): String? =
         if (instance.recurring) {
-            val governor = instance.governor
-            val listed = when {
-                governor == null -> null
-                instance.allday -> instance.date?.let { day ->
-                    runCatching { java.time.LocalDate.parse(day).atStartOfDay(java.time.ZoneOffset.UTC).toEpochSecond() }.getOrNull()
-                }
-                else -> instance.start
-            }
             event(
                 instance.event,
                 instance.occurrence,
-                instance.reading.takeIf { !instance.exception },
-                instance.date.takeIf { instance.allday && instance.occurrence == instance.start },
-                governor,
-                listed,
+                (instance.reading ?: instance.date).takeIf { !instance.exception },
+                instance.governor,
+                instance.start,
             )
         } else {
-            event(instance.event)
+            event(instance.event, listed = instance.start)
         }
 
     /**
@@ -398,8 +394,8 @@ fun NavGraphBuilder.calendarsNavGraph(
     ) {
         EventEditScreen(
             onBack = { navController.popBackStack() },
-            onOpen = { event, moment ->
-                CalendarsApp.event(event, moment)?.let { route ->
+            onOpen = { follow ->
+                CalendarsApp.event(follow)?.let { route ->
                     navController.navigate(route) {
                         popUpTo(CalendarsApp.EVENT_NEW) { inclusive = true }
                     }
@@ -422,11 +418,7 @@ fun NavGraphBuilder.calendarsNavGraph(
                 type = NavType.StringType
                 defaultValue = "0"
             },
-            navArgument("reading") {
-                type = NavType.StringType
-                defaultValue = ""
-            },
-            navArgument("date") {
+            navArgument("given") {
                 type = NavType.StringType
                 defaultValue = ""
             },
@@ -444,8 +436,8 @@ fun NavGraphBuilder.calendarsNavGraph(
             onBack = { navController.popBackStack() },
             // The event a save left the occurrence in takes this editor's
             // place, as the web's side panel moves to it.
-            onOpen = { event, moment ->
-                CalendarsApp.event(event, moment)?.let { route ->
+            onOpen = { follow ->
+                CalendarsApp.event(follow)?.let { route ->
                     navController.navigate(route) {
                         popUpTo(CalendarsApp.EVENT_EDIT) { inclusive = true }
                     }
