@@ -172,6 +172,7 @@ import org.mochios.android.ui.components.rememberCopier
 import org.mochios.android.share.ShareSheet
 import org.mochios.android.util.addressed
 import org.mochios.android.util.attachmentAddress
+import org.mochios.android.util.shareLink
 import org.mochios.feeds.R
 import org.mochios.feeds.model.Feed
 import org.mochios.feeds.model.Post
@@ -226,6 +227,7 @@ fun FeedScreen(
 ) {
     val context = LocalContext.current
     val resources = LocalResources.current
+    val shareTitle = stringResource(MochiR.string.share_title)
     val copier = rememberCopier()
     val drawerState = rememberDrawerState(DrawerValue.Closed)
     val drawerScope = rememberCoroutineScope()
@@ -970,6 +972,9 @@ fun FeedScreen(
                                             booster = boostAccount(post, hosted)?.takeIf { post.elsewhere },
                                             onPin = { viewModel.togglePin(routeFeedId, post.id) },
                                             onBoost = { viewModel.toggleBoost(routeFeedId, post.id) },
+                                            onShare = viewModel.postLink(post)?.let { link ->
+                                                { shareLink(context, link, post.feedName.ifEmpty { shareTitle }) }
+                                            },
                                         )
                                     }
                                     val renderPost: @Composable (Int) -> Unit = { index ->
@@ -1581,6 +1586,8 @@ internal fun PostCard(
     booster: PublishAccount? = null,
     onPin: () -> Unit = {},
     onBoost: () -> Unit = {},
+    // Hand the post's address to the share sheet; null where it has none.
+    onShare: (() -> Unit)? = null,
 ) {
     // A post behind a content warning shows its warning until the reader asks
     // for the rest.
@@ -1892,6 +1899,7 @@ internal fun PostCard(
             boosted = booster != null && boostedFrom(post, booster),
             onPin = onPin,
             onBoost = onBoost,
+            onShare = onShare,
         )
     }
 
@@ -2069,6 +2077,7 @@ internal fun PostActionBar(
     boosted: Boolean = false,
     onPin: () -> Unit = {},
     onBoost: () -> Unit = {},
+    onShare: (() -> Unit)? = null,
 ) {
     var more by remember { mutableStateOf(false) }
     val copies = openable(post.copies)
@@ -2121,6 +2130,19 @@ internal fun PostActionBar(
                     color = commentColor
                 )
             }
+        }
+        // After Comment, as on the web, where each comment has its own Share.
+        if (onShare != null) {
+            Icon(
+                Icons.Outlined.Share,
+                contentDescription = stringResource(MochiR.string.share_title),
+                modifier = Modifier
+                    .clip(RoundedCornerShape(8.dp))
+                    .clickable(onClick = onShare)
+                    .padding(horizontal = 8.dp, vertical = 4.dp)
+                    .size(24.dp),
+                tint = MaterialTheme.colorScheme.onSurfaceVariant
+            )
         }
         Icon(
             if (isSaved) Icons.Default.Bookmark else Icons.Default.BookmarkBorder,

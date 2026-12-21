@@ -25,6 +25,8 @@ import org.mochios.android.files.FileStore
 import org.mochios.android.websocket.MochiWebSocket
 import org.mochios.android.websocket.SocketSession
 import org.mochios.forums.api.ForumsApi
+import org.mochios.forums.model.Post
+import org.mochios.forums.model.forumPath
 import org.mochios.forums.repository.ForumsRepository
 import org.mochios.forums.repository.SavedRepository
 import org.robolectric.RobolectricTestRunner
@@ -50,6 +52,9 @@ class ForumPagingTest {
     private lateinit var socket: MochiWebSocket
     private lateinit var api: ForumsApi
     private lateinit var session: SessionManager
+
+    /** The server's address, as the session holds it. */
+    private lateinit var base: String
 
     /** The cursor the first page answers with; null for a server without it. */
     @Volatile private var given: String? = null
@@ -80,7 +85,7 @@ class ForumPagingTest {
             }
         }
         server.start()
-        val base = server.url("/").toString().trimEnd('/')
+        base = server.url("/").toString().trimEnd('/')
         api = Retrofit.Builder()
             .baseUrl(server.url("/forums/"))
             .addConverterFactory(GsonConverterFactory.create())
@@ -145,5 +150,23 @@ class ForumPagingTest {
         val query = next()
         assertEquals("1790000000", query["before"])
         assertNull(query["cursor"])
+    }
+
+    @Test
+    fun `a post's address names the post's own forum, by its fingerprint where it has one`() {
+        val model = ForumViewModel(
+            SavedStateHandle(mapOf("forumId" to "f1")),
+            ForumsRepository(api, FileStore(context), context, session),
+            SavedRepository(api, Gson(), session),
+            socket,
+            session,
+        )
+        assertEquals("THE POINT: the post's forum, not the one on screen", "$base/forums/fp9/p1", model.postLink(Post(id = "p1", forum = "f9", fingerprint = "fp9")))
+        assertEquals("$base/forums/f9/p1", model.postLink(Post(id = "p1", forum = "f9")))
+        assertEquals("a post naming no forum is the one on screen", "$base/forums/f1/p1", model.postLink(Post(id = "p1")))
+        val community = "https://lemmy.example/c/tea"
+        assertEquals("a community on another network goes by the path the web gives it", "$base/forums/${forumPath(community)}/p1", model.postLink(Post(id = "p1", forum = community)))
+        assertEquals("an id stays one segment", "$base/forums/f9/a%2Fb", model.postLink(Post(id = "a/b", forum = "f9")))
+        assertNull("no address for an id no segment can carry", model.postLink(Post(id = "..", forum = "f9")))
     }
 }

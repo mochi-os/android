@@ -59,6 +59,12 @@ class PostFailuresTest {
     private lateinit var session: SessionManager
     private lateinit var repository: FeedsRepository
 
+    /** The server's address, as the session holds it. */
+    private lateinit var base: String
+
+    /** The post's feed's fingerprint, as the server writes it. */
+    @Volatile private var fingerprint = ""
+
     /** Holds the pin's answer until released. */
     private val gate = CountDownLatch(1)
 
@@ -105,7 +111,7 @@ class PostFailuresTest {
                 return when (path) {
                     "/feeds/f1/-/p1" -> {
                         val comments = shown?.let { """[{"id": "$it", "parent": "c0", "body": "Hello", "pending": $pending}]""" } ?: "[]"
-                        ok("""{"posts": [{"id": "p1", "feed": "f1", "pinned": $pinned, "comments": $comments}], "permissions": {}}""")
+                        ok("""{"posts": [{"id": "p1", "feed": "f1", "feed_fingerprint": "$fingerprint", "pinned": $pinned, "comments": $comments}], "permissions": {}}""")
                     }
                     "/feeds/f1/-/p1/pin" -> {
                         gate.await(5, TimeUnit.SECONDS)
@@ -157,7 +163,7 @@ class PostFailuresTest {
             }
         }
         server.start()
-        val base = server.url("/").toString().trimEnd('/')
+        base = server.url("/").toString().trimEnd('/')
         val retrofit = Retrofit.Builder()
             .baseUrl(server.url("/feeds/"))
             .addConverterFactory(GsonConverterFactory.create())
@@ -416,6 +422,12 @@ class PostFailuresTest {
         val model = page()
         val failure = runCatching { runBlocking { model.searchMembers("al") } }.exceptionOrNull()
         assertNotNull("THE POINT: the comment field's search refusal is thrown", failure)
+    }
+
+    @Test
+    fun `the post's address names its feed by fingerprint`() {
+        fingerprint = "fp1"
+        assertEquals("THE POINT: the feed's fingerprint, not the route's id", "$base/feeds/fp1/p1", page().postLink())
     }
 
     /** Sends "Hello" from [composer] and waits until it is answered. */

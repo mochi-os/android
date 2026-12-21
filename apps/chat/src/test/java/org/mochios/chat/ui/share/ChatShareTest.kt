@@ -161,7 +161,7 @@ class ChatShareTest {
     fun `the chosen chat opens with the share and its images in its message box, and nothing is sent`() {
         val image = Uri.parse("content://photos.example/1")
         shadowOf(context.contentResolver).registerInputStream(image, ByteArrayInputStream("pixels".toByteArray()))
-        val token = Shares.hold(context, Received("Books", "https://here.example/forums/fp1", listOf(image)))
+        val token = (Shares.hold(context, Received("Books", "https://here.example/forums/fp1", listOf(image))) as Shares.Held.Kept).token
         val message = "Books\n\nhttps://here.example/forums/fp1"
         val store = ViewModelStore()
         val model = ViewModelProvider(store, object : ViewModelProvider.Factory {
@@ -234,7 +234,7 @@ class ChatShareTest {
     fun `a restored chat opens with what its message box held of a share, and nothing of a share sent`() {
         val image = Uri.parse("content://photos.example/2")
         shadowOf(context.contentResolver).registerInputStream(image, ByteArrayInputStream("pixels".toByteArray()))
-        val token = Shares.hold(context, Received("Books", "", listOf(image)))
+        val token = (Shares.hold(context, Received("Books", "", listOf(image))) as Shares.Held.Kept).token
         val handle = SavedStateHandle(mapOf("chatId" to "c1", "share" to token))
         fun made(from: SavedStateHandle) = ChatViewModel(
             from,

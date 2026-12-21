@@ -46,6 +46,7 @@ import androidx.compose.material.icons.outlined.NotificationsActive
 import androidx.compose.material.icons.outlined.NotificationsNone
 import androidx.compose.material.icons.outlined.PushPin
 import androidx.compose.material.icons.outlined.Repeat
+import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -486,6 +487,9 @@ internal fun PostDetailContent(
                         showBody = showBody,
                         voting = voting,
                         onVote = { viewModel.vote(it) },
+                        onShare = viewModel.postLink()?.let { link ->
+                            { shareLink(context, link, currentPost.feedName.ifEmpty { shareTitle }) }
+                        },
                         commentCount = { att -> anchoredCommentCount(currentPost.comments, att.id) },
                         comments = { att ->
                             AttachmentComments(
@@ -632,6 +636,8 @@ internal fun PostContent(
     showBody: Boolean = true,
     voting: Boolean = false,
     onVote: (List<Int>) -> Unit = {},
+    // Hand the post's address to the share sheet; null where it has none.
+    onShare: (() -> Unit)? = null,
     // The lightbox comments slot, per image attachment.
     commentCount: ((Attachment) -> Int)? = null,
     comments: (@Composable (Attachment) -> Unit)? = null,
@@ -912,6 +918,19 @@ internal fun PostContent(
                     onAdjustInterest = onAdjustInterest,
                     horizontalPadding = 8.dp,
                     iconSize = 24.dp,
+                )
+            }
+            // Every reader may share the post, as each comment has its own Share.
+            if (onShare != null) {
+                Icon(
+                    Icons.Outlined.Share,
+                    contentDescription = stringResource(MochiR.string.share_title),
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(8.dp))
+                        .clickable(onClick = onShare)
+                        .padding(horizontal = 8.dp, vertical = 4.dp)
+                        .size(24.dp),
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
             Spacer(modifier = Modifier.weight(1f))

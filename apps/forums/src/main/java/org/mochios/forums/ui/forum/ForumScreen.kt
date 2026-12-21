@@ -130,6 +130,7 @@ import org.mochios.android.ui.components.NotificationBell
 import org.mochios.android.ui.components.RefreshButton
 import org.mochios.android.ui.components.rememberCopier
 import org.mochios.android.share.ShareSheet
+import org.mochios.android.util.shareLink
 import org.mochios.forums.R
 import org.mochios.forums.model.communityHandle
 import org.mochios.forums.model.forumPath
@@ -155,7 +156,7 @@ import org.mochios.android.R as MochiR
  * Width of a post card's action strip, sized for the full set so hiding a
  * zero-count entry never shifts the byline.
  */
-private val ACTION_STRIP_WIDTH = 192.dp
+private val ACTION_STRIP_WIDTH = 218.dp
 
 /** A post-sort choice as rendered in the forum overflow menu. */
 private data class SortOption(
@@ -382,6 +383,7 @@ private fun ForumContent(
     val copier = rememberCopier()
     val context = LocalContext.current
     val resources = LocalResources.current
+    val shareTitle = stringResource(MochiR.string.share_title)
     val rssClipboardLabel = stringResource(R.string.forums_rss_clipboard_label)
     val rssCopiedMessage = stringResource(R.string.forums_rss_copied)
 
@@ -788,6 +790,9 @@ private fun ForumContent(
                                         onPostClick(targetForum, post.id)
                                     },
                                     onToggleSave = { viewModel.toggleSave(post) },
+                                    onShare = viewModel.postLink(post)?.let { link ->
+                                        { shareLink(context, link, post.title.ifBlank { shareTitle }) }
+                                    },
                                 )
                             }
                             if (uiState.hasMore) {
@@ -875,6 +880,8 @@ private fun PostCard(
     onClick: () -> Unit,
     onToggleSave: () -> Unit,
     showForumName: Boolean = false,
+    // Hand the post's address to the share sheet; null where it has none.
+    onShare: (() -> Unit)? = null,
 ) {
     val format = LocalFormat.current
     MochiCard(
@@ -940,13 +947,13 @@ private fun PostCard(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 // The action strip keeps a fixed width whether or not the
                 // zero-count entries render, so every card's byline begins at the
-                // same x. The width fits a full row of five with 3-digit counts.
+                // same x. The width fits a full row of six with 3-digit counts.
                 Row(
                     modifier = Modifier.width(ACTION_STRIP_WIDTH),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    // Left to right: save · tags · like · dislike · comments.
-                    // Save toggles in place; every other action opens the post,
+                    // Left to right: save · tags · like · dislike · comments · share.
+                    // Save and Share act in place; every other action opens the post,
                     // where the vote and tag controls live. A zero-count entry
                     // drops out entirely.
                     val saveLabel = stringResource(
@@ -990,6 +997,19 @@ private fun PostCard(
                         count = post.comments,
                         onClick = onClick,
                     )
+                    // After the comments, as on the web's list card.
+                    if (onShare != null) {
+                        Icon(
+                            Icons.Outlined.Share,
+                            contentDescription = stringResource(MochiR.string.share_title),
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(8.dp))
+                                .clickable(onClick = onShare)
+                                .padding(horizontal = 4.dp, vertical = 4.dp)
+                                .size(18.dp),
+                        )
+                    }
                 }
 
                 // Byline, right of the strip: avatar · name · time.

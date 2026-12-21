@@ -30,6 +30,7 @@ import org.mochios.android.files.UploadTracker
 import org.mochios.android.util.REFRESH_DEBOUNCE
 import org.mochios.android.util.Resend
 import org.mochios.android.util.UndoChain
+import org.mochios.android.util.segment
 import org.mochios.android.model.WebSocketEvent
 import org.mochios.android.websocket.MochiWebSocket
 import org.mochios.forums.R
@@ -105,6 +106,16 @@ class PostViewModel @Inject constructor(
     fun commentLink(comment: String): String {
         val forum = _uiState.value.forum.fingerprint.ifEmpty { forumId }
         return "$serverUrl/forums/$forum/$postId?comment=${Uri.encode(comment)}"
+    }
+
+    /**
+     * The web address of this post, as the web client's Share builds it, or
+     * null where no address can carry its ids.
+     */
+    fun postLink(): String? {
+        val forum = segment(_uiState.value.forum.fingerprint.ifEmpty { forumId }) ?: return null
+        val post = segment(postId) ?: return null
+        return "$serverUrl/forums/$forum/$post"
     }
 
     private val _uiState = MutableStateFlow(PostUiState())

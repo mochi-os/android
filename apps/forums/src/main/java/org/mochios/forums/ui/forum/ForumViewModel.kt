@@ -27,6 +27,7 @@ import org.mochios.android.ui.components.LastViewedStore
 import org.mochios.android.util.REFRESH_DEBOUNCE
 import org.mochios.android.util.append
 import org.mochios.android.util.mergeReload
+import org.mochios.android.util.segment
 import org.mochios.android.model.WebSocketEvent
 import org.mochios.android.websocket.MochiWebSocket
 import org.mochios.android.share.Shared
@@ -36,6 +37,7 @@ import org.mochios.forums.api.NotificationSettings
 import org.mochios.forums.model.Forum
 import org.mochios.forums.model.forumServer
 import org.mochios.forums.model.Post
+import org.mochios.forums.model.forumPath
 import org.mochios.forums.model.rejectMessage
 import org.mochios.forums.model.unique
 import org.mochios.forums.repository.ForumsRepository
@@ -747,6 +749,17 @@ class ForumViewModel @Inject constructor(
                 _events.emit(ForumEvent.ShowError(e.toMochiError()))
             }
         }
+    }
+
+    /**
+     * The web address of [post], as the web client's Share builds it, or null
+     * where no address can carry its ids. A post in the aggregate names its
+     * own forum.
+     */
+    fun postLink(post: Post): String? {
+        val forum = segment(forumPath(post.fingerprint.ifEmpty { post.forum }.ifEmpty { forumId })) ?: return null
+        val id = segment(post.id) ?: return null
+        return sessionManager.getServerUrlBlocking().trimEnd('/') + "/forums/$forum/$id"
     }
 
     /**

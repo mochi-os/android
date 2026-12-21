@@ -29,6 +29,7 @@ import org.mochios.android.ui.components.quoteInto
 import org.mochios.android.util.REFRESH_DEBOUNCE
 import org.mochios.android.util.Resend
 import org.mochios.android.util.UndoChain
+import org.mochios.android.util.segment
 import org.mochios.android.websocket.MochiWebSocket
 import org.mochios.android.websocket.REOPEN
 import org.mochios.android.model.Comment
@@ -81,6 +82,16 @@ class PostDetailViewModel @Inject constructor(
     fun commentLink(comment: String): String {
         val feed = _post.value?.feedFingerprint?.takeIf { it.isNotEmpty() } ?: feedId
         return "$serverUrl/feeds/$feed/$postId?comment=${Uri.encode(comment)}"
+    }
+
+    /**
+     * The web address of this post, as the web client's Share builds it, or
+     * null where no address can carry its ids.
+     */
+    fun postLink(): String? {
+        val feed = segment(_post.value?.feedFingerprint?.takeIf { it.isNotEmpty() } ?: feedId) ?: return null
+        val post = segment(postId) ?: return null
+        return "$serverUrl/feeds/$feed/$post"
     }
 
     private val _post = MutableStateFlow<Post?>(null)

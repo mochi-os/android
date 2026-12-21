@@ -511,6 +511,9 @@ fun PostScreen(
                                 onAddTag = { label -> viewModel.addPostTag(label) },
                                 onRemoveTag = { tagId -> viewModel.removePostTag(tagId) },
                                 onTagInterest = { qid, direction -> viewModel.adjustTagInterest(qid, direction) },
+                                onShare = viewModel.postLink()?.let { link ->
+                                    { shareLink(context, link, uiState.post.title.ifBlank { shareTitle }) }
+                                },
                                 commentCount = attachmentCommentCount,
                                 comments = attachmentPanel,
                                 onOpenPost = onOpenPost,
@@ -961,6 +964,8 @@ internal fun PostHeader(
     onAddTag: (String) -> Unit,
     onRemoveTag: (String) -> Unit,
     onTagInterest: (qid: String, direction: String) -> Unit,
+    // Hand the post's address to the share sheet; null where it has none.
+    onShare: (() -> Unit)? = null,
     // The lightbox comments slot, per image attachment.
     commentCount: ((Attachment) -> Int)? = null,
     comments: (@Composable (Attachment) -> Unit)? = null,
@@ -1110,6 +1115,20 @@ internal fun PostHeader(
                 count = post.comments,
                 onClick = onComment,
             )
+            // After the comments, as on the web, where each comment has its
+            // own Share. Every reader may share the post.
+            if (onShare != null) {
+                Icon(
+                    Icons.Outlined.Share,
+                    contentDescription = stringResource(MochiR.string.share_title),
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(8.dp))
+                        .clickable(onClick = onShare)
+                        .padding(horizontal = 6.dp, vertical = 4.dp)
+                        .size(20.dp),
+                )
+            }
             // Status closes the row on the trailing edge, a size up from the
             // list card since this is the post's own screen.
             Spacer(Modifier.weight(1f))

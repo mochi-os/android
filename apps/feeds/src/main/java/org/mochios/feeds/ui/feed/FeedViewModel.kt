@@ -34,6 +34,7 @@ import org.mochios.android.util.UndoChain
 import org.mochios.android.util.append
 import org.mochios.android.util.catching
 import org.mochios.android.util.mergeReload
+import org.mochios.android.util.segment
 import org.mochios.android.websocket.MochiWebSocket
 import org.mochios.android.websocket.REOPEN
 import org.mochios.android.model.WebSocketEvent
@@ -340,6 +341,17 @@ class FeedViewModel @Inject constructor(
                 _actionEvents.emit(FeedActionEvent.Failure(e.toMochiError()))
             }
         }
+    }
+
+    /**
+     * The web address of [post], as the web client's Share builds it, or null
+     * where no address can carry its ids. A post in the aggregate names its
+     * own feed.
+     */
+    fun postLink(post: Post): String? {
+        val feed = segment(post.feedFingerprint.ifEmpty { post.feed }.ifEmpty { feedId }) ?: return null
+        val id = segment(post.id) ?: return null
+        return "$serverUrl/feeds/$feed/$id"
     }
 
     /**

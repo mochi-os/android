@@ -481,7 +481,7 @@ class NetworksViewModelsTest {
     fun `a post another app shares takes the words and images shared with it, once, and lets them go with the screen`() {
         val image = Uri.parse("content://photos.example/1")
         shadowOf(context.contentResolver).registerInputStream(image, java.io.ByteArrayInputStream("pixels".toByteArray()))
-        val token = Shares.hold(context, Received("The garden", "https://here.example/g", listOf(image)))
+        val token = (Shares.hold(context, Received("The garden", "https://here.example/g", listOf(image))) as Shares.Held.Kept).token
         val store = ViewModelStore()
         val saved = SavedStateHandle(mapOf("share" to token))
         val model = ViewModelProvider(store, object : ViewModelProvider.Factory {

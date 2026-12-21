@@ -5,6 +5,7 @@
 
 package org.mochios.forums.ui.post
 
+import android.content.Intent
 import android.os.Looper
 import android.text.Selection
 import android.text.Spannable
@@ -82,6 +83,9 @@ class PostScreenTest {
     private lateinit var socket: MochiWebSocket
     private lateinit var repository: ForumsRepository
 
+    /** The server's address, as the session holds it. */
+    private lateinit var base: String
+
     /** Whether the server refuses every write. */
     @Volatile private var refuse = false
 
@@ -138,7 +142,7 @@ class PostScreenTest {
             }
         }
         server.start()
-        val base = server.url("/").toString().trimEnd('/')
+        base = server.url("/").toString().trimEnd('/')
         val api = Retrofit.Builder()
             .baseUrl(server.url("/forums/"))
             .addConverterFactory(GsonConverterFactory.create())
@@ -471,6 +475,21 @@ class PostScreenTest {
         Thread.sleep(500)
         assertNull("THE POINT: nothing changed off the main thread", model.uiState.value.gone)
         idle { model.uiState.value.gone != null }
+    }
+
+    @Test
+    fun `the post's Share hands the share sheet the post's own address`() {
+        // No comment, so the post's is the one Share on the page.
+        comments = "[]"
+        show()
+        rule.onNodeWithContentDescription(text(MochiR.string.share_title)).performClick()
+        rule.waitForIdle()
+        val chooser = shadowOf(context).nextStartedActivity
+        assertEquals(Intent.ACTION_CHOOSER, chooser.action)
+        @Suppress("DEPRECATION")
+        val sent = chooser.getParcelableExtra<Intent>(Intent.EXTRA_INTENT)!!
+        assertEquals("THE POINT: the post's address, by its forum's fingerprint", "$base/forums/fp1/p1", sent.getStringExtra(Intent.EXTRA_TEXT))
+        assertEquals("A thread", sent.getStringExtra(Intent.EXTRA_TITLE))
     }
 
     private companion object {
