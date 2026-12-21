@@ -408,13 +408,19 @@ interface CrmsApi {
         @Part files: List<MultipartBody.Part>
     ): Response<ApiResponse<Comment>>
 
-    @FormUrlEncoded
+    /**
+     * [remove] is a JSON array of the comment's attachment ids to delete,
+     * null when none goes; [files] are added to its attachments.
+     */
+    @Multipart
     @POST("{crmId}/-/objects/{objectId}/comments/{commentId}/update")
     suspend fun updateComment(
         @Path("crmId") crmId: String,
         @Path("objectId") objectId: String,
         @Path("commentId") commentId: String,
-        @Field("content") content: String
+        @Part("content") content: RequestBody,
+        @Part("remove") remove: RequestBody?,
+        @Part files: List<MultipartBody.Part>
     ): Response<ApiResponse<SuccessResponse>>
 
     @POST("{crmId}/-/objects/{objectId}/comments/{commentId}/delete")

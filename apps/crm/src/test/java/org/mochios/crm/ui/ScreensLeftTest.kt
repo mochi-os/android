@@ -30,6 +30,7 @@ import org.mochios.crm.lib.ActiveViewStore
 import org.mochios.crm.lib.RememberedValuesStore
 import org.mochios.crm.model.CrmObject
 import org.mochios.crm.settle
+import org.mochios.crm.ui.`object`.CommentEdit
 import org.mochios.crm.ui.`object`.ObjectDetailViewModel
 import org.mochios.crm.ui.crm.CreateObjectViewModel
 import org.mochios.crm.ui.crmlist.CreateCrmViewModel
@@ -210,6 +211,26 @@ class ScreensLeftTest {
         server.on("p1/-/objects/o1/comments/create", held("""{"id": "m1"}"""))
         val before = cached()
         model.createComment("Hello", uris = listOf(picked()))
+        leave(model)
+        assertEquals("THE POINT: the staged copy is deleted", before, cached())
+    }
+
+    @Test
+    fun `a comment edit sent as the object is left says no failure`() {
+        val failures = mutableListOf<MochiError>()
+        val model = opened(failures) { false }
+        server.on("p1/-/objects/o1/comments/c1/update", held("""{"success": true}"""))
+        model.updateComment(CommentEdit("c1", "Reworded"))
+        leave(model)
+        assertEquals("THE POINT: no failure said once left", emptyList<MochiError>(), failures)
+    }
+
+    @Test
+    fun `a comment edit's file sent as the object is left leaves no copy in the cache`() {
+        val model = opened(mutableListOf()) { false }
+        server.on("p1/-/objects/o1/comments/c1/update", held("""{"success": true}"""))
+        val before = cached()
+        model.updateComment(CommentEdit("c1", "Reworded", files = listOf(picked())))
         leave(model)
         assertEquals("THE POINT: the staged copy is deleted", before, cached())
     }

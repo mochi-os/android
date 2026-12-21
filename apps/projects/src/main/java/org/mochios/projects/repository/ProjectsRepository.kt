@@ -14,6 +14,7 @@ import org.mochios.android.auth.SessionManager
 import java.util.concurrent.atomic.AtomicInteger
 import android.content.Context
 import android.net.Uri
+import com.google.gson.JsonArray
 import com.google.gson.JsonObject
 import dagger.hilt.android.qualifiers.ApplicationContext
 import okhttp3.MediaType.Companion.toMediaTypeOrNull
@@ -430,8 +431,28 @@ class ProjectsRepository @Inject constructor(
         return api.createComment(projectId, objectId, contentBody, parentBody, fileParts).unwrap()
     }
 
-    suspend fun updateComment(projectId: String, objectId: String, commentId: String, content: String) {
-        api.updateComment(projectId, objectId, commentId, content).unwrap()
+    /**
+     * Saves an edit of a comment: its text, the deletion of the attachments of
+     * it [remove] names, and [files] added to them.
+     */
+    suspend fun updateComment(
+        projectId: String,
+        objectId: String,
+        commentId: String,
+        content: String,
+        remove: List<String> = emptyList(),
+        files: List<File> = emptyList(),
+        tracker: UploadTracker? = null,
+    ) {
+        val contentBody = content.toRequestBody("text/plain".toMediaTypeOrNull())
+        // One JSON array of ids, and only when one is removed.
+        val removeBody = remove.takeIf { ids -> ids.isNotEmpty() }?.let { ids ->
+            JsonArray().apply { ids.forEach { id -> add(id) } }.toString()
+                .toRequestBody("text/plain".toMediaTypeOrNull())
+        }
+        // Named "files", as the create sends them.
+        val fileParts = fileStore.fileParts("files", files, tracker)
+        api.updateComment(projectId, objectId, commentId, contentBody, removeBody, fileParts).unwrap()
     }
 
     suspend fun deleteComment(projectId: String, objectId: String, commentId: String) {

@@ -100,6 +100,11 @@ fun CommentItem(
     onEditTextChange: (String) -> Unit = {},
     onSaveEdit: () -> Unit = {},
     onCancelEdit: () -> Unit = {},
+    // The attachments of the comment being edited, drawn between its text and
+    // Save, for an app whose edit can change them; see [CommentEditor].
+    editAttachments: (@Composable () -> Unit)? = null,
+    // False while the edit is being saved, which holds it as it was sent.
+    editEnabled: Boolean = true,
     horizontalPadding: Dp = LocalSpacing.current.gap(16.dp),
     anchorThumbnailUrl: OwnedAddress? = null,
     anchorCaption: String = "",
@@ -284,6 +289,8 @@ fun CommentItem(
                     onTextChange = onEditTextChange,
                     onCancel = onCancelEdit,
                     onSave = onSaveEdit,
+                    attachments = editAttachments,
+                    enabled = editEnabled,
                 )
             } else {
                 HtmlContent(
@@ -477,7 +484,10 @@ fun CommentThreadBack(onClick: () -> Unit, modifier: Modifier = Modifier) {
  * The editor a comment turns into while it is edited in place: the text, then
  * Cancel and Save beneath it on the right. Every app's comments edit through
  * this, so they all look and behave the same. Save is off while [text] is
- * blank.
+ * blank. An app whose edit can change the comment's files passes
+ * [attachments], drawn under the text, so Save sends both. While [enabled] is
+ * false (the edit is being saved) nothing in it takes input, as on the web, so
+ * text typed after Save is not lost when the save ends the edit.
  */
 @Composable
 fun CommentEditor(
@@ -486,6 +496,8 @@ fun CommentEditor(
     onCancel: () -> Unit,
     onSave: () -> Unit,
     modifier: Modifier = Modifier,
+    attachments: (@Composable () -> Unit)? = null,
+    enabled: Boolean = true,
 ) {
     var field by remember { mutableStateOf(TextFieldValue(text, TextRange(text.length))) }
     val shown = if (field.text == text) field else TextFieldValue(text, TextRange(text.length))
@@ -500,17 +512,19 @@ fun CommentEditor(
                 modifier = Modifier
                     .fillMaxWidth()
                     .focusRequester(rememberAutoFocus()),
+                enabled = enabled,
                 minLines = 2,
                 maxLines = 8,
             )
+            attachments?.invoke()
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.End,
             ) {
-                MochiTextButton(onClick = onCancel) {
+                MochiTextButton(onClick = onCancel, enabled = enabled) {
                     Text(stringResource(R.string.common_cancel))
                 }
-                MochiTextButton(onClick = onSave, enabled = text.isNotBlank()) {
+                MochiTextButton(onClick = onSave, enabled = enabled && text.isNotBlank()) {
                     Text(stringResource(R.string.common_save))
                 }
             }

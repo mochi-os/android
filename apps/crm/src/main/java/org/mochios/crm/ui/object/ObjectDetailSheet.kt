@@ -269,13 +269,16 @@ fun ObjectDetailSheet(
                                 viewModel.createComment(content, parent, uris)
                             },
                             resolveFileName = viewModel::fileName,
-                            onUpdateComment = { id, content ->
-                                viewModel.updateComment(id, content)
+                            onUpdateComment = { edit, saved ->
+                                viewModel.updateComment(edit, saved)
                             },
                             onDeleteComment = { id ->
                                 viewModel.deleteComment(id)
                             },
                             onSearchUsers = { query -> viewModel.searchUsers(query) },
+                            edits = viewModel.edits,
+                            editUpload = viewModel::editUpload,
+                            saving = viewModel.commentSaves.collectAsState().value,
                             avatarUrlBuilder = { comment ->
                                 commentAvatars[comment.authorId] ?: commentAvatar(crmId, comment.id)
                             }

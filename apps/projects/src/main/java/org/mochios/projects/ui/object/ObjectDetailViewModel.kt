@@ -112,10 +112,21 @@ class ObjectDetailViewModel @Inject constructor(
      */
     val drafts = CommentDrafts()
 
+    /** The attachment changes of the comment edits under way, beside [drafts]' text. */
+    val edits = CommentEdits()
+
     // Uploads in flight, by object: the sheet can switch object while one is
     // still going, and the object switched to must not show it.
     private val attachmentUploads = mutableMapOf<String, UploadTracker>()
     private val commentUploads = mutableMapOf<String, UploadTracker>()
+
+    // The files of comment edits being saved, by comment.
+    private val editUploads = mutableMapOf<String, UploadTracker>()
+
+    private val _commentSaves = MutableStateFlow<Set<String>>(emptySet())
+
+    /** Comments whose edit is being saved, whose editor holds still until it is answered. */
+    val commentSaves: StateFlow<Set<String>> = _commentSaves.asStateFlow()
 
     /** Attachments being uploaded to [objectId], for its attachments section. */
     fun attachmentUpload(objectId: String): StateFlow<Upload?> =
@@ -124,6 +135,10 @@ class ObjectDetailViewModel @Inject constructor(
     /** The files of a comment being sent on [objectId], for its composer. */
     fun commentUpload(objectId: String): StateFlow<Upload?> =
         commentUploads.getOrPut(objectId) { UploadTracker() }.state
+
+    /** The files an edit of [commentId] is saving, for its editor. */
+    fun editUpload(commentId: String): StateFlow<Upload?> =
+        editUploads.getOrPut(commentId) { UploadTracker() }.state
 
     private var debounceJobs = mutableMapOf<String, Job>()
 
@@ -456,13 +471,48 @@ class ObjectDetailViewModel @Inject constructor(
     /** The picked file's real name, for labelling a draft attachment. */
     suspend fun fileName(uri: Uri): String = repository.fileName(uri)
 
-    fun updateComment(commentId: String, content: String) {
+    /**
+     * Saves [edit]: the comment's text, the deletion of the attachments it
+     * names, and its picked files, staged and added. [saved] runs once the
+     * server has it, which ends the edit; a refusal is said and the edit stays
+     * open as it was. A second Save of the same comment while one is sent is
+     * ignored, so its files are not added twice.
+     */
+    fun updateComment(edit: CommentEdit, saved: () -> Unit = {}) {
+        val projectId = currentProjectId
+        val objectId = currentObjectId
+        if (edit.comment in _commentSaves.value) return
+        _commentSaves.value = _commentSaves.value + edit.comment
+        val tracker = editUploads.getOrPut(edit.comment) { UploadTracker() }
         viewModelScope.launch {
             try {
-                repository.updateComment(currentProjectId, currentObjectId, commentId, content)
-                refreshSlice("comments") { loadComments() }
+                tracker.track(edit.files) {
+                    val files = repository.stageFiles(edit.files)
+                    try {
+                        repository.updateComment(projectId, objectId, edit.comment, edit.text, edit.remove, files, tracker)
+                        // Read before the edit closes, so the comment shows as
+                        // saved rather than as it was.
+                        val comments = catching {
+                            repository.getComments(projectId, objectId)
+                        }.getOrNull()
+                        if (objectId == currentObjectId) {
+                            if (comments != null) {
+                                _uiState.value = _uiState.value.copy(comments = comments)
+                            } else {
+                                refreshSlice("comments") { loadComments() }
+                            }
+                        }
+                    } finally {
+                        repository.discardStaged(files)
+                    }
+                }
+                saved()
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 _actionFailed.tryEmit(e.toMochiError())
+            } finally {
+                _commentSaves.value = _commentSaves.value - edit.comment
             }
         }
     }
