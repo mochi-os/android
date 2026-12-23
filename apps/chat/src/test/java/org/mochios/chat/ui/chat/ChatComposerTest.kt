@@ -24,6 +24,7 @@ import okhttp3.mockwebserver.RecordedRequest
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -166,7 +167,16 @@ class ChatComposerTest {
 
     private fun count(path: String): Int = requests.count { it.path == path }
 
-    private fun sent(path: String): String? = requests.lastOrNull { it.path == path }?.body
+    /** The body last sent to [path], but for the id a message takes, which [ids] reads. */
+    private fun sent(path: String): String? =
+        requests.lastOrNull { it.path == path }?.body?.replace(Regex("&id=[0-9a-f]{32}$"), "")
+
+    /** The id each send carried, in a form or, with files, a part. */
+    private fun ids(): List<String> = requests.filter { it.path == "/chat/c1/-/send" }.map { taken ->
+        val found = Regex("&id=([0-9a-f]{32})$").find(taken.body)
+            ?: Regex("name=\"id\"[\\s\\S]*?\r\n\r\n([0-9a-f]{32})\r\n").find(taken.body)
+        checkNotNull(found) { "no id in ${taken.body}" }.groupValues[1]
+    }
 
     private fun until(what: String, done: () -> Boolean) {
         val deadline = System.currentTimeMillis() + 5_000
@@ -249,8 +259,64 @@ class ChatComposerTest {
         model.retry(failed.key)
         until("the retry") { count("/chat/c1/-/send") == 2 && !model.uiState.value.isSending }
         assertEquals("body=first", sent("/chat/c1/-/send"))
+        assertEquals("THE POINT: the retry goes under the message's id", ids()[0], ids()[1])
         assertTrue(model.uiState.value.unsent.isEmpty())
         assertEquals("second", model.uiState.value.draft)
+        model.sendMessage()
+        until("the next") { count("/chat/c1/-/send") == 3 && !model.uiState.value.isSending }
+        assertNotEquals("the next message has its own", ids()[0], ids()[2])
+    }
+
+    /** Sends what the composer holds and waits for the answer to it, the [times]th. */
+    private fun send(model: ChatViewModel, times: Int) {
+        model.sendMessage()
+        until("send $times") { count("/chat/c1/-/send") == times && !model.uiState.value.isSending }
+    }
+
+    @Test
+    fun `a message back in the composer goes again under its id, and one changed or written anew under another`() {
+        val model = open()
+        sendStatus = 500
+        model.setDraft("once")
+        send(model, 1)
+        send(model, 2)
+        assertEquals("THE POINT: sent again as it stood, it is the same message", ids()[0], ids()[1])
+        model.setDraft("once more")
+        send(model, 3)
+        assertNotEquals("changed, it is another", ids()[1], ids()[2])
+        model.setDraft("")
+        model.setDraft("once more")
+        send(model, 4)
+        assertNotEquals("emptied and written again, it is another", ids()[2], ids()[3])
+        sendStatus = 200
+        send(model, 5)
+        assertEquals(ids()[3], ids()[4])
+        model.setDraft("once more")
+        send(model, 6)
+        assertNotEquals("gone, the same text again is another", ids()[4], ids()[5])
+    }
+
+    @Test
+    fun `a thread reply back in its box goes again under its id, and one changed or written anew under another`() {
+        val model = open()
+        model.openThread(model.uiState.value.messages.single())
+        until("the thread") { model.uiState.value.thread?.isLoading == false }
+        val reply = { times: Int ->
+            model.sendThreadReply()
+            until("reply $times") { count("/chat/c1/-/send") == times && model.uiState.value.thread?.isSending == false }
+        }
+        sendStatus = 500
+        model.setThreadDraft("once")
+        reply(1)
+        reply(2)
+        assertEquals("THE POINT: sent again as it stood, it is the same reply", ids()[0], ids()[1])
+        model.setThreadDraft("once more")
+        reply(3)
+        assertNotEquals("changed, it is another", ids()[1], ids()[2])
+        model.setThreadDraft("")
+        model.setThreadDraft("once more")
+        reply(4)
+        assertNotEquals("emptied and written again, it is another", ids()[2], ids()[3])
     }
 
     @Test
@@ -274,6 +340,7 @@ class ChatComposerTest {
         model.retryReply(failed.key)
         until("the retry") { count("/chat/c1/-/send") == 2 && model.uiState.value.thread?.isSending == false }
         assertEquals("body=first reply&thread=m1", sent("/chat/c1/-/send"))
+        assertEquals("THE POINT: the retry goes under the reply's id", ids()[0], ids()[1])
         assertEquals("the box keeps the next reply", "second reply", model.uiState.value.thread?.draft)
         assertTrue(model.uiState.value.thread!!.unsent.isEmpty())
     }
@@ -382,6 +449,7 @@ class ChatComposerTest {
         val body = sent("/chat/c1/-/send")!!
         assertTrue(body, body.contains("name=\"unencrypted\""))
         assertTrue(body, body.contains("filename=\"plan.txt\""))
+        assertEquals("under its id, files and all", ids()[0], ids()[1])
         assertTrue(model.uiState.value.unsent.isEmpty())
         assertEquals("next", model.uiState.value.draft)
         assertNull("the composer's message was never refused", model.uiState.value.refusal)

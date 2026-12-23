@@ -261,7 +261,9 @@ class NetworksViewModelsTest {
 
     private fun count(path: String): Int = requests.count { it.path == path }
 
-    private fun sent(path: String): String? = requests.lastOrNull { it.path == path }?.body
+    /** The body last sent to [path], but for the id a message takes, which is new each time. */
+    private fun sent(path: String): String? =
+        requests.lastOrNull { it.path == path }?.body?.replace(Regex("&id=[0-9a-f]{32}$"), "")
 
     private fun conversation(): ChatViewModel {
         val model = ChatViewModel(

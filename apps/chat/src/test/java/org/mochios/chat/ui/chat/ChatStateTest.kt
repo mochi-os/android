@@ -34,7 +34,7 @@ class ChatStateTest {
     private val picture = Uri.parse("content://media/1")
 
     private fun failed(text: String = "hello", thread: String = "") =
-        Unsent(key = 7, text = text, attachments = listOf(picture), reply = message("r"), thread = thread, error = MochiError.NetworkError())
+        Unsent(key = 7, id = "u7", text = text, attachments = listOf(picture), reply = message("r"), thread = thread, error = MochiError.NetworkError())
 
     @Test
     fun `a send takes the message out of the composer as it starts`() {

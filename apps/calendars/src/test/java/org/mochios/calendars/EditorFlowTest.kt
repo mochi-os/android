@@ -7,6 +7,7 @@ package org.mochios.calendars
 
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
@@ -465,6 +466,86 @@ class EditorFlowTest {
         assertEquals("Retro", sent().title)
         assertEquals(listOf("all", utc("2026-10-02T10:00:00Z").toString()), listOf("scope", "occurrence").map { body().get(it).asString })
         assertEquals(null, followed)
+    }
+
+    /** The field named [label], enabled or not. */
+    private fun field(label: Int) = rule.onNodeWithContentDescription(string(label))
+
+    /** Waits for a save to be under way, and the form to be drawn as it is then. */
+    private fun saving(model: EventEditViewModel) {
+        answered { model.uiState.value.isSaving }
+        rule.waitForIdle()
+        assertTrue("the save is still under way", model.uiState.value.isSaving)
+    }
+
+    /** A disabled field loses the focus, and with it the phone's keyboard. */
+    @Test
+    fun `the field typed in keeps the focus through the save its rest makes, and what is typed meanwhile is saved next`() {
+        respond("-/events/open", opened("a"))
+        respond("-/events/save", saved("b").setBodyDelay(1, TimeUnit.SECONDS), saved("c"))
+        val model = show("event" to "e1")
+        waitFor("Stand-up")
+        field(R.string.calendars_event_title).performTextReplacement("Stand-up, moved")
+        field(R.string.calendars_event_title).assertIsFocused()
+        rest()
+        saving(model)
+        field(R.string.calendars_event_title).assertIsEnabled().assertIsFocused()
+        field(R.string.calendars_event_title).performTextReplacement("Stand-up, moved again")
+        answered { model.uiState.value.etag == "b" }
+        rule.waitForIdle()
+        field(R.string.calendars_event_title).assertIsFocused()
+        rest()
+        answered { model.uiState.value.etag == "c" }
+        assertEquals("Stand-up, moved again", sent().title)
+    }
+
+    /** Opens a series, types its title and goes on to the location, which asks which occurrences the title is for. */
+    private fun asking(): EventEditViewModel {
+        val second = utc("2026-10-02T10:00:00Z").toString()
+        respond("-/events/open", opened("a", daily(), recurring = true))
+        val model = show("event" to "e1", "occurrence" to second, "listed" to second)
+        waitFor("Stand-up")
+        field(R.string.calendars_event_title).performTextReplacement("Retro")
+        field(R.string.calendars_event_location).performClick()
+        rule.waitUntil(5_000) { model.uiState.value.prompt != null }
+        return model
+    }
+
+    @Test
+    fun `the field gone on to keeps the focus through a series' save, which asks once`() {
+        respond("-/events/save", saved("b", recurring = true).setBodyDelay(1, TimeUnit.SECONDS))
+        val model = asking()
+        model.scope(Scope.ONE)
+        saving(model)
+        field(R.string.calendars_event_location).assertIsEnabled().assertIsFocused()
+        // Gone on again before the save lands, with nothing more typed.
+        field(R.string.calendars_event_url).performClick()
+        rule.waitForIdle()
+        assertTrue("the save is still under way", model.uiState.value.isSaving)
+        assertNull("THE POINT: what is being saved is not asked about again", model.uiState.value.prompt)
+        answered { model.uiState.value.etag == "b" }
+        rule.waitForIdle()
+        field(R.string.calendars_event_url).assertIsFocused()
+        assertNull(model.uiState.value.prompt)
+    }
+
+    /** What was typed meanwhile would be lost, as the editor reads the other event afresh. */
+    @Test
+    fun `nothing is typed while a save goes on as another event, and it asks once`() {
+        val second = utc("2026-10-02T10:00:00Z")
+        respond(
+            "-/events/save",
+            saved("b", recurring = true, also = """, "following": {"id": "e7", "calendar": "c1", "etag": "w1", "recurring": true}, "start": $second, "occurrence": $second""")
+                .setBodyDelay(1, TimeUnit.SECONDS),
+        )
+        val model = asking()
+        model.scope(Scope.FOLLOWING)
+        saving(model)
+        field(R.string.calendars_event_title).assertIsNotEnabled()
+        field(R.string.calendars_event_location).assertIsNotEnabled()
+        assertNull("THE POINT: the field losing the focus asks nothing", model.uiState.value.prompt)
+        answered { followed != null }
+        assertEquals("e7", followed?.event)
     }
 
     /** An occurrence before 1970, a negative instant, is an occurrence as any other: a save asks which occurrences and names it. */

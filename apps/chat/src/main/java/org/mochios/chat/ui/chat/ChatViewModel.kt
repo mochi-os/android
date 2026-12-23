@@ -44,6 +44,7 @@ import org.mochios.android.model.WebSocketEvent
 import org.mochios.android.push.VisibleEntity
 import org.mochios.android.ui.components.LastViewedStore
 import org.mochios.android.util.REFRESH_DEBOUNCE
+import org.mochios.android.util.Resend
 import org.mochios.android.util.SEARCH_DEBOUNCE
 import org.mochios.android.util.attempt
 import org.mochios.android.util.catching
@@ -98,6 +99,13 @@ data class ChatUiState(
     val refusal: MochiError? = null,
     /** Messages whose send failed while the composer held the next one, each to retry or copy. */
     val unsent: List<Unsent> = emptyList(),
+    /**
+     * The message a failed send put back into the composer: sent again
+     * unchanged, it goes under the id it had. Forgotten once the user empties
+     * the composer: what they write then is a new message, though it read the
+     * same.
+     */
+    val returned: Unsent? = null,
     val searchOpen: Boolean = false,
     val searchQuery: String = "",
     /** The search's matches, newest first. */
@@ -157,6 +165,8 @@ data class ThreadState(
     val error: MochiError? = null,
     /** Replies whose send failed while the box held the next one. */
     val unsent: List<Unsent> = emptyList(),
+    /** The reply a failed send put back into the box, as [ChatUiState.returned]. */
+    val returned: Unsent? = null,
     /** Why the box's reply came back into it, where it was refused for want of encryption, as [ChatUiState.refusal]. */
     val refusal: MochiError? = null,
 )
@@ -165,10 +175,12 @@ data class ThreadState(
  * A message whose send failed after the composer was given the next one: its
  * text, files, the message it replied to and the thread it was a reply in,
  * with why, to retry or copy, and whether it went [unencrypted] by the user's
- * choice, which a retry keeps.
+ * choice, which a retry keeps. It keeps its [id] too, so the server, which may
+ * have it already, does not make it twice.
  */
 data class Unsent(
     val key: Long,
+    val id: String,
     val text: String,
     val attachments: List<Uri> = emptyList(),
     val reply: ChatMessage? = null,
@@ -178,6 +190,10 @@ data class Unsent(
 ) {
     /** Refused for want of encryption: the user may send it unencrypted. */
     val refused: Boolean get() = refusesEncryption(error)
+
+    /** The id [text] with its [attachments] and [reply] goes under: this one's where they are the same, or a new one. */
+    fun again(text: String, attachments: List<Uri> = emptyList(), reply: ChatMessage? = null): String =
+        if (text == this.text && attachments == this.attachments && reply?.id == this.reply?.id) id else Resend.mintId()
 }
 
 /**
@@ -357,7 +373,10 @@ class ChatViewModel @Inject constructor(
      */
     fun setDraft(text: String) {
         val previous = _uiState.value.draft
-        _uiState.value = _uiState.value.copy(draft = text)
+        _uiState.update { state ->
+            val emptied = text.isBlank() && state.pendingAttachments.isEmpty()
+            state.copy(draft = text, returned = if (emptied) null else state.returned)
+        }
         if (!_uiState.value.chat.typing() || text.isBlank() || text.length <= previous.length) return
         val now = SystemClock.uptimeMillis()
         val last = typingSent
@@ -937,7 +956,8 @@ class ChatViewModel @Inject constructor(
         if (overLimit(text)) return
         // The message leaves the composer, which the user may then write the next one in.
         _uiState.update { current -> current.sending() }
-        send(text, state.pendingAttachments, state.replyingTo, unencrypted)
+        val id = state.returned?.again(text, state.pendingAttachments, state.replyingTo) ?: Resend.mintId()
+        send(id, text, state.pendingAttachments, state.replyingTo, unencrypted)
     }
 
     /**
@@ -952,11 +972,11 @@ class ChatViewModel @Inject constructor(
         val clear = unencrypted || message.unencrypted
         _uiState.update { current -> current.copy(unsent = current.unsent.filterNot { unsent -> unsent.key == key }) }
         if (message.thread.isNotEmpty()) {
-            sendReply(message.thread, message.text, clear)
+            sendReply(message.thread, message.id, message.text, clear)
         } else {
             // From its row, not the composer, which keeps the next message.
             _uiState.update { current -> current.copy(isSending = true) }
-            send(message.text, message.attachments, message.reply, clear)
+            send(message.id, message.text, message.attachments, message.reply, clear)
         }
     }
 
@@ -965,17 +985,17 @@ class ChatViewModel @Inject constructor(
         _uiState.update { state -> state.copy(unsent = state.unsent.filterNot { unsent -> unsent.key == key }) }
     }
 
-    private fun send(text: String, attachments: List<Uri>, reply: ChatMessage?, unencrypted: Boolean) {
+    private fun send(id: String, text: String, attachments: List<Uri>, reply: ChatMessage?, unencrypted: Boolean) {
         viewModelScope.launch {
             try {
                 if (attachments.isEmpty()) {
-                    val sent = repository.sendMessage(chatId, text, reply = reply?.id, unencrypted = unencrypted)
+                    val sent = repository.sendMessage(chatId, id, text, reply = reply?.id, unencrypted = unencrypted)
                     sent.unsent.orEmpty().forEach { _events.emit(it) }
                     refresh()
                 } else {
                     tracker.track {
                         val sent = repository.sendMessageFromUris(
-                            chatId, text, attachments, reply = reply?.id, tracker = tracker, unencrypted = unencrypted,
+                            chatId, id, text, attachments, reply = reply?.id, tracker = tracker, unencrypted = unencrypted,
                         )
                         // What the message went without on another network.
                         sent.unsent.orEmpty().forEach { _events.emit(it) }
@@ -987,7 +1007,7 @@ class ChatViewModel @Inject constructor(
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                val failed = Unsent(unsentKey++, text, attachments, reply, error = e.toMochiError(), unencrypted = unencrypted)
+                val failed = Unsent(unsentKey++, id, text, attachments, reply, error = e.toMochiError(), unencrypted = unencrypted)
                 _uiState.update { state -> state.unsent(failed) }
                 if (refusesAlone(failed.error)) readChat()
             } finally {
@@ -1167,7 +1187,9 @@ class ChatViewModel @Inject constructor(
 
     fun setThreadDraft(text: String) {
         val thread = _uiState.value.thread ?: return
-        _uiState.value = _uiState.value.copy(thread = thread.copy(draft = text))
+        _uiState.value = _uiState.value.copy(
+            thread = thread.copy(draft = text, returned = if (text.isBlank()) null else thread.returned),
+        )
     }
 
     /**
@@ -1181,8 +1203,8 @@ class ChatViewModel @Inject constructor(
         val text = thread.draft.trim()
         if (text.isEmpty() || thread.isSending || overLimit(text)) return
         // The reply leaves the box, which the user may then write the next one in.
-        _uiState.update { state -> state.copy(thread = state.thread?.copy(draft = "", refusal = null)) }
-        sendReply(thread.root.id, text, unencrypted)
+        _uiState.update { state -> state.copy(thread = state.thread?.copy(draft = "", refusal = null, returned = null)) }
+        sendReply(thread.root.id, thread.returned?.again(text) ?: Resend.mintId(), text, unencrypted)
     }
 
     /** Send again a reply whose send failed; [unencrypted] as [retry]. */
@@ -1193,7 +1215,7 @@ class ChatViewModel @Inject constructor(
         _uiState.update { state ->
             state.copy(thread = state.thread?.copy(unsent = thread.unsent.filterNot { unsent -> unsent.key == key }))
         }
-        sendReply(thread.root.id, reply.text, unencrypted || reply.unencrypted)
+        sendReply(thread.root.id, reply.id, reply.text, unencrypted || reply.unencrypted)
     }
 
     /** Give up on a reply whose send failed. */
@@ -1203,19 +1225,19 @@ class ChatViewModel @Inject constructor(
         }
     }
 
-    /** [text] sent into [root]'s thread; a box holding the next reply keeps it. */
-    private fun sendReply(root: String, text: String, unencrypted: Boolean) {
+    /** [text] sent into [root]'s thread as [id]; a box holding the next reply keeps it. */
+    private fun sendReply(root: String, id: String, text: String, unencrypted: Boolean) {
         _uiState.update { state -> state.copy(thread = state.thread?.copy(isSending = true)) }
         viewModelScope.launch {
             try {
-                repository.sendMessage(chatId, text, thread = root, unencrypted = unencrypted)
+                repository.sendMessage(chatId, id, text, thread = root, unencrypted = unencrypted)
                 _uiState.update { state -> state.copy(thread = state.thread?.copy(isSending = false)) }
                 loadThread()
                 refresh()
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                val failed = Unsent(unsentKey++, text, thread = root, error = e.toMochiError(), unencrypted = unencrypted)
+                val failed = Unsent(unsentKey++, id, text, thread = root, error = e.toMochiError(), unencrypted = unencrypted)
                 _uiState.update { state ->
                     val thread = state.thread?.takeIf { thread -> thread.root.id == root }
                     when {
@@ -1225,9 +1247,9 @@ class ChatViewModel @Inject constructor(
                         // Back into the empty box, the refusal said under it
                         // with the offer to send it unencrypted.
                         thread.draft.isBlank() && failed.refused ->
-                            state.copy(thread = thread.copy(isSending = false, draft = text, refusal = failed.error))
+                            state.copy(thread = thread.copy(isSending = false, draft = text, refusal = failed.error, returned = failed))
                         thread.draft.isBlank() ->
-                            state.copy(thread = thread.copy(isSending = false, draft = text, refusal = null)).failed(failed.error)
+                            state.copy(thread = thread.copy(isSending = false, draft = text, refusal = null, returned = failed)).failed(failed.error)
                         else -> state.copy(thread = thread.copy(isSending = false, unsent = thread.unsent + failed))
                     }
                 }
@@ -1638,7 +1660,7 @@ internal fun ChatUiState.failed(error: MochiError): ChatUiState =
  * user may then write the next one in.
  */
 internal fun ChatUiState.sending(): ChatUiState =
-    copy(draft = "", pendingAttachments = emptyList(), replyingTo = null, isSending = true, refusal = null)
+    copy(draft = "", pendingAttachments = emptyList(), replyingTo = null, isSending = true, refusal = null, returned = null)
 
 /**
  * The state after [message]'s send failed. Into a composer still empty it
@@ -1649,7 +1671,7 @@ internal fun ChatUiState.sending(): ChatUiState =
  */
 internal fun ChatUiState.unsent(message: Unsent): ChatUiState =
     if (message.thread.isEmpty() && draft.isBlank() && pendingAttachments.isEmpty() && replyingTo == null) {
-        val back = copy(draft = message.text, pendingAttachments = message.attachments, replyingTo = message.reply)
+        val back = copy(draft = message.text, pendingAttachments = message.attachments, replyingTo = message.reply, returned = message)
         if (message.refused) back.copy(refusal = message.error) else back.copy(refusal = null).failed(message.error)
     } else {
         copy(unsent = unsent + message)

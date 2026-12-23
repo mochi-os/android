@@ -179,6 +179,8 @@ interface ChatApi {
 
     // unencrypted is "true" only where the user chose to send the message so,
     // after the send refused it for want of encryption; left out otherwise.
+    // id is the message's own, kept when it is sent again: the server finishes
+    // a send it already has, never making it twice.
     @FormUrlEncoded
     @POST("{chatId}/-/send")
     suspend fun sendMessage(
@@ -187,6 +189,7 @@ interface ChatApi {
         @Field("reply") reply: String? = null,
         @Field("thread") thread: String? = null,
         @Field("unencrypted") unencrypted: String? = null,
+        @Field("id") id: String,
     ): Response<ApiResponse<SendMessageResponse>>
 
     @Multipart
@@ -197,6 +200,7 @@ interface ChatApi {
         @Part("reply") reply: RequestBody? = null,
         @Part("thread") thread: RequestBody? = null,
         @Part("unencrypted") unencrypted: RequestBody? = null,
+        @Part("id") id: RequestBody,
         @Part files: List<MultipartBody.Part>
     ): Response<ApiResponse<SendMessageResponse>>
 

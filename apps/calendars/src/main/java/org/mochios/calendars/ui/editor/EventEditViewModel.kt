@@ -122,6 +122,8 @@ data class EditorUiState(
     val closing: Boolean = false,
     val isLoading: Boolean = true,
     val isSaving: Boolean = false,
+    /** The save under way, or the last one, leaves this form: see [locked]. */
+    val departing: Boolean = false,
     val isDeleting: Boolean = false,
     val confirming: Boolean = false,
     val error: MochiError? = null,
@@ -146,6 +148,14 @@ data class EditorUiState(
     val discarding: Boolean = false,
 ) {
     val writable: Boolean get() = calendars.firstOrNull { it.id == calendar }?.readonly != true
+
+    /**
+     * Whether the form takes nothing more: the save under way makes the new
+     * event, goes on as another one or closes the editor, so what was typed
+     * meanwhile would be lost. Any other save leaves the form open, since a
+     * field disabled as it is typed in loses the focus and the keyboard.
+     */
+    val locked: Boolean get() = isSaving && departing
 
     /** An event in one of the user's own calendars, which Share offers: calendars are private. */
     val shareable: Boolean get() = event != null && calendars.firstOrNull { it.id == calendar }?.kind == Calendar.KIND_OWN
@@ -280,6 +290,9 @@ class EventEditViewModel @Inject constructor(
     /** Saves, and everything that writes the event, go one at a time. */
     private val writing = Mutex()
     private var pause: Job? = null
+
+    /** The form the save under way, or the last one, is writing. */
+    private var sending: EventDraft? = null
 
     /**
      * A save was refused because the event changed elsewhere: nothing more
@@ -550,12 +563,14 @@ class EventEditViewModel @Inject constructor(
      * asks before it is dropped. [closing] is the save leaving makes, after
      * which the screen goes. Once a save was refused nothing is written until
      * Reload, so leaving asks before what was typed is dropped, or goes at
-     * once when nothing was.
+     * once when nothing was. A form that still says what the save under way
+     * is writing has nothing more to save, so a series does not ask again.
      */
     fun save(closing: Boolean = false) {
         pause?.cancel()
         val state = _uiState.value
         if (state.event == null || state.prompt != null) return
+        if (state.isSaving && !closing && draft(state, zone) == sending) return
         if (refused) {
             if (closing) _uiState.value = if (dirty(state)) state.copy(discarding = true) else state.copy(left = true)
             return
@@ -610,7 +625,7 @@ class EventEditViewModel @Inject constructor(
         }
         if (!state.ordered) return
         viewModelScope.launch {
-            _uiState.value = _uiState.value.copy(isSaving = true, error = null)
+            _uiState.value = _uiState.value.copy(isSaving = true, departing = true, error = null)
             try {
                 val answer = repository.saveEvent(SaveRequest(calendar = state.calendar, draft = draft(state, zone), timezone = zone))
                 VisibilityStore.reveal(context, answer.event.calendar.ifBlank { state.calendar })
@@ -753,9 +768,14 @@ class EventEditViewModel @Inject constructor(
                     return@withLock
                 }
                 val event = state.event ?: return@withLock
-                _uiState.value = state.copy(isSaving = true, error = null)
                 val sent = draft(state, zone)
+                sending = sent
                 val part = state.recurring && state.occurrence != 0L
+                // The series from this occurrence on, or the occurrence alone
+                // taken to another calendar, goes on as an event of its own.
+                val parting = part &&
+                    (scope == Scope.FOLLOWING || (scope == Scope.ONE && state.calendar != state.base?.calendar))
+                _uiState.value = state.copy(isSaving = true, departing = closing || parting, error = null)
                 try {
                     val answer = repository.saveEvent(
                         SaveRequest(

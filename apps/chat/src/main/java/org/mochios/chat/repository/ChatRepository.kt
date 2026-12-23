@@ -89,23 +89,27 @@ class ChatRepository @Inject constructor(
     /**
      * Send a message without files, into the thread under [thread] where one
      * is named; [unencrypted] where the user chose to send it so after the
-     * send refused it for want of encryption.
+     * send refused it for want of encryption. The message takes [id], and
+     * keeps it when it is sent again, so the server makes it once.
      */
     suspend fun sendMessage(
         chatId: String,
+        id: String,
         body: String,
         reply: String? = null,
         thread: String? = null,
         unencrypted: Boolean = false,
     ): SendMessageResponse =
-        api.sendMessage(chatId, body, reply, thread?.ifEmpty { null }, if (unencrypted) "true" else null).unwrap()
+        api.sendMessage(chatId, body, reply, thread?.ifEmpty { null }, if (unencrypted) "true" else null, id).unwrap()
 
     /**
-     * Send a message with the files picked as [uris], the upload's progress
-     * told to [tracker]; [unencrypted], its files go unencrypted too.
+     * Send a message with the files picked as [uris] under [id], as
+     * [sendMessage], the upload's progress told to [tracker]; [unencrypted],
+     * its files go unencrypted too.
      */
     suspend fun sendMessageFromUris(
         chatId: String,
+        id: String,
         body: String,
         uris: List<android.net.Uri>,
         reply: String? = null,
@@ -113,7 +117,7 @@ class ChatRepository @Inject constructor(
         unencrypted: Boolean = false,
     ): SendMessageResponse {
         if (uris.isEmpty()) {
-            return sendMessage(chatId, body, reply, unencrypted = unencrypted)
+            return sendMessage(chatId, id, body, reply, unencrypted = unencrypted)
         }
         val bodyPart = body.toRequestBody("text/plain".toMediaTypeOrNull())
         val replyPart = reply?.toRequestBody("text/plain".toMediaTypeOrNull())
@@ -126,6 +130,7 @@ class ChatRepository @Inject constructor(
                 body = bodyPart,
                 reply = replyPart,
                 unencrypted = unencryptedPart,
+                id = id.toRequestBody("text/plain".toMediaTypeOrNull()),
                 files = parts,
             ).unwrap()
         } finally {

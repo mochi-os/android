@@ -291,7 +291,7 @@ fun EventEditScreen(
                 url = uiState.url,
                 untitled = uiState.untitled,
                 asked = uiState.asked,
-                enabled = !uiState.isSaving,
+                enabled = !uiState.locked,
                 onTitle = viewModel::title,
                 onDescription = viewModel::description,
                 onLocation = viewModel::location,
@@ -319,7 +319,7 @@ fun EventEditScreen(
                             style = MaterialTheme.typography.bodyLarge,
                             modifier = Modifier.padding(end = 8.dp),
                         )
-                        Switch(checked = uiState.allday, onCheckedChange = viewModel::allday, enabled = !uiState.isSaving)
+                        Switch(checked = uiState.allday, onCheckedChange = viewModel::allday, enabled = !uiState.locked)
                     }
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(
@@ -334,7 +334,7 @@ fun EventEditScreen(
                             style = MaterialTheme.typography.bodyLarge,
                             modifier = Modifier.padding(end = 8.dp),
                         )
-                        Switch(checked = uiState.tentative, onCheckedChange = viewModel::tentative, enabled = !uiState.isSaving)
+                        Switch(checked = uiState.tentative, onCheckedChange = viewModel::tentative, enabled = !uiState.locked)
                     }
                 }
             }
@@ -383,7 +383,7 @@ fun EventEditScreen(
             EditorDivider()
             EventColour(
                 colour = uiState.colour,
-                enabled = !uiState.isSaving,
+                enabled = !uiState.locked,
                 onColour = viewModel::colour,
             )
             if (creating) {

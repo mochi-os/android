@@ -167,7 +167,7 @@ class ThreadBubbleTest {
         val taps = mutableListOf<String>()
         rule.setContent {
             UnsentRow(
-                message = Unsent(key = 1, text = "Did not go", error = org.mochios.android.api.MochiError.Unknown("The server could not take it", 400)),
+                message = Unsent(key = 1, id = "u1", text = "Did not go", error = org.mochios.android.api.MochiError.Unknown("The server could not take it", 400)),
                 onRetry = { taps += "retry" },
                 onUnencrypted = { taps += "unencrypted" },
                 onCopy = { taps += "copy" },
@@ -190,6 +190,7 @@ class ThreadBubbleTest {
             UnsentRow(
                 message = Unsent(
                     key = 1,
+                    id = "u1",
                     text = "Secret",
                     error = org.mochios.android.api.MochiError.Unknown("The message can no longer be encrypted for everyone in this conversation", 409),
                 ),
