@@ -148,6 +148,10 @@ class ForumViewModel @Inject constructor(
     private val _newPostsCount = MutableStateFlow(0)
     val newPostsCount: StateFlow<Int> = _newPostsCount.asStateFlow()
 
+    /** The posts [_newPostsCount] counts, so each is counted once and one that
+     *  goes again before the reader asks for it no longer is. */
+    private val waiting = HashSet<String>()
+
     /** One-shot side effects for the screen — see [ForumEvent]. */
     private val _events = MutableSharedFlow<ForumEvent>()
     val events: SharedFlow<ForumEvent> = _events.asSharedFlow()
@@ -160,6 +164,12 @@ class ForumViewModel @Inject constructor(
 
     /** The pending or in-flight list refresh; cancelled when a newer one starts. */
     private var refreshJob: Job? = null
+
+    /** The latest fetch of each post a frame changed - see [patch]. */
+    private val patches = HashMap<String, Job>()
+
+    /** The pending fetch of the forum's tags after a change to a post. */
+    private var tagsJob: Job? = null
 
     /** The next page in flight, cancelled when the list loads in another order or tag. */
     private var loadMoreJob: Job? = null
@@ -282,8 +292,7 @@ class ForumViewModel @Inject constructor(
             )
             return
         }
-        // New posts queue behind the count so the list doesn't shift;
-        // everything else mutates visible items, so refresh silently.
+        // New posts queue behind the count so the list doesn't shift.
         if (event.type == "post/create") {
             // The user's own post shouldn't hide behind a count they'd have to
             // tap. It arrives here when the create response beat the list
@@ -295,20 +304,107 @@ class ForumViewModel @Inject constructor(
                     refreshLatest()
                 }
             } else {
-                _newPostsCount.value += 1
+                count(event.post)
             }
         } else {
             // A rejection deletes the author's optimistic copy on the
-            // subscriber's server, so a silent refresh would just make
-            // their post vanish. Name the owner's reason first.
+            // subscriber's server, so their post would just vanish. Name the
+            // owner's reason first.
             if (event.type == "post/reject" || event.type == "comment/reject") {
                 val message = rejectMessage(event.reason, event.type == "comment/reject")
                 viewModelScope.launch { _events.emit(ForumEvent.ShowMessage(message)) }
             }
             if (!hidden) {
-                refreshLatest()
+                change(event)
             }
         }
+    }
+
+    /**
+     * Show the change [event] tells of. One about a post changes that post
+     * where it stands: reading the list again for it would bring in the posts
+     * waiting behind the count, and end the count, before the reader asked.
+     * Anything else reads the list again, as does a change that comes while
+     * the list is being read, since the answer may predate it.
+     */
+    private fun change(event: WebSocketEvent) {
+        val post = event.post
+        if (post.isNullOrEmpty() || refreshJob?.isActive == true || _uiState.value.isLoading) {
+            refreshLatest()
+            return
+        }
+        when (event.type) {
+            "post/delete", "post/reject" -> {
+                uncount(post)
+                drop(post)
+            }
+            // Its author and the moderators still see it, marked.
+            "post/remove" -> {
+                uncount(post)
+                patch(post)
+            }
+            // Not in the list, it waits to be asked for as a new post does.
+            "post/restore" -> if (isListed(post)) patch(post) else count(post)
+            else -> patch(post)
+        }
+        if (!event.type.orEmpty().startsWith("comment/")) {
+            tagsJob?.cancel()
+            tagsJob = viewModelScope.launch {
+                delay(REFRESH_DEBOUNCE)
+                loadTags()
+            }
+        }
+    }
+
+    /**
+     * Fetch [id] again and change it where it stands, or take it out where the
+     * reader may no longer see it. Waits [REFRESH_DEBOUNCE] first, so a burst
+     * of frames about one post - a frame per tag as it is tagged - makes one
+     * fetch. A post that is not in the list has nothing to change.
+     */
+    private fun patch(id: String) {
+        patches[id]?.cancel()
+        patches[id] = viewModelScope.launch {
+            delay(REFRESH_DEBOUNCE)
+            if (!isListed(id)) return@launch
+            val fresh = try {
+                repository.listedPost(forumId, id)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                // After any other failure the post keeps what it showed.
+                if (e.toMochiError() is MochiError.NotFoundError) drop(id)
+                return@launch
+            }
+            _uiState.value = _uiState.value.copy(
+                posts = _uiState.value.posts.map { post ->
+                    // A post fetched by itself does not name its forum.
+                    if (post.id == id) fresh.copy(fingerprint = post.fingerprint) else post
+                },
+            )
+        }
+    }
+
+    /** Take the post [id] out of the list. */
+    private fun drop(id: String) {
+        patches.remove(id)?.cancel()
+        _uiState.value = _uiState.value.copy(posts = _uiState.value.posts.filterNot { post -> post.id == id })
+    }
+
+    /** Count the post [id] among those waiting for the reader to ask. */
+    private fun count(id: String?) {
+        if (id.isNullOrEmpty() || waiting.add(id)) _newPostsCount.value += 1
+    }
+
+    /** The post [id] is gone: the reader has nothing left to ask for. */
+    private fun uncount(id: String) {
+        if (waiting.remove(id)) _newPostsCount.value -= 1
+    }
+
+    /** The list holds every post counted. */
+    private fun clearCount() {
+        waiting.clear()
+        _newPostsCount.value = 0
     }
 
     /** Whether the post [id] names is already in the list, so a frame for it adds nothing. */
@@ -422,7 +518,7 @@ class ForumViewModel @Inject constructor(
             // anything arriving after this belongs to somebody else and gets counted.
             val known = held.mapTo(HashSet()) { post -> post.id }
             if (fresh.any { post -> post.id !in known }) awaitingOwnPost = false
-            _newPostsCount.value = 0
+            clearCount()
             loadTags()
         } catch (e: CancellationException) {
             // Cancelled, a newer refresh has the state now.
@@ -526,7 +622,7 @@ class ForumViewModel @Inject constructor(
                 )
                 // The fresh list incorporates any queued posts — a count left
                 // up would just promise posts the user now has.
-                _newPostsCount.value = 0
+                clearCount()
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {

@@ -78,6 +78,12 @@ class ForumRefreshTest {
     /** The sort each list was asked for in, "" for none. */
     private val sorts = ConcurrentLinkedQueue<String>()
 
+    /** Each request for a post by itself. */
+    private val views = ConcurrentLinkedQueue<String>()
+
+    /** How many times the forum's tags have been asked for. */
+    private val tags = AtomicInteger()
+
     private lateinit var api: ForumsApi
     private lateinit var session: SessionManager
 
@@ -95,6 +101,18 @@ class ForumRefreshTest {
                         hold?.await(10, TimeUnit.SECONDS)
                         if (down) MockResponse().setResponseCode(500).setBody("""{"error": "down"}""")
                         else ok("""{"forum": {"id": "f1", "fingerprint": "fp1", "name": "Forum", "sort": "$stored"}, "posts": [$posts]}""")
+                    }
+                    "/forums/f1/-/p1" -> {
+                        views.add(request.path.orEmpty())
+                        ok("""{"post": {"id": "p1", "title": "Changed", "comments": 4}}""")
+                    }
+                    "/forums/f1/-/p2" -> {
+                        views.add(request.path.orEmpty())
+                        MockResponse().setResponseCode(404).setBody("""{"error": "Post not found"}""")
+                    }
+                    "/forums/f1/-/tags" -> {
+                        tags.incrementAndGet()
+                        ok("""{"tags": []}""")
                     }
                     "/forums/-/information" -> ok("""{"forums": [], "settings": {"sort": "$standard"}}""")
                     "/forums/-/list" -> {
@@ -287,6 +305,72 @@ class ForumRefreshTest {
         assertEquals(before, lists.get())
         arrive("p9")
         assertEquals(1, model.newPostsCount.value)
+    }
+
+    /** The forum tells of a change of [type] to [post]. */
+    private fun tell(type: String, post: String) {
+        live!!.send("""{"type": "$type", "post": "$post"}""")
+    }
+
+    private fun titles() = model.uiState.value.posts.map { post -> post.id to post.title }
+
+    @Test
+    fun `a change to a post changes it where it stands, and the posts waiting stay counted`() {
+        refresh()
+        settle()
+        arrive("p9")
+        val before = lists.get()
+        val asked = tags.get()
+        tell("tag/add", "p1")
+        tell("tag/add", "p1")
+        until { titles() == listOf("p1" to "Changed", "p2" to "") }
+        settle()
+        assertEquals(4, model.uiState.value.posts.first().comments)
+        assertEquals(listOf("/forums/f1/-/p1?listed=true"), views.toList())
+        assertEquals(asked + 1, tags.get())
+        assertEquals(before, lists.get())
+        assertEquals(1, model.newPostsCount.value)
+    }
+
+    @Test
+    fun `a post deleted, or removed from the reader's sight, leaves the list alone`() {
+        refresh()
+        settle()
+        arrive("p9")
+        val before = lists.get()
+        tell("post/remove", "p2")
+        until { titles() == listOf("p1" to "") }
+        tell("post/delete", "p1")
+        until { titles().isEmpty() }
+        settle()
+        assertEquals(before, lists.get())
+        assertEquals(1, model.newPostsCount.value)
+    }
+
+    @Test
+    fun `a post waiting is no longer counted once deleted or removed, and is again when restored`() {
+        settle()
+        val before = lists.get()
+        arrive("p8")
+        arrive("p9")
+        tell("post/delete", "p8")
+        until { model.newPostsCount.value == 1 }
+        tell("post/remove", "p9")
+        until { model.newPostsCount.value == 0 }
+        tell("post/restore", "p9")
+        until { model.newPostsCount.value == 1 }
+        settle()
+        assertEquals(before, lists.get())
+        assertTrue(views.isEmpty())
+    }
+
+    @Test
+    fun `a forum read again from its owner lists the posts waiting and ends the count`() {
+        settle()
+        arrive("p2")
+        live!!.send("""{"type": "forum/resynced", "forum": "f1"}""")
+        until { model.uiState.value.posts.size == 2 }
+        assertEquals(0, model.newPostsCount.value)
     }
 
     @Test

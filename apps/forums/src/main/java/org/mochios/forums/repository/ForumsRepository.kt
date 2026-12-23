@@ -58,6 +58,7 @@ import org.mochios.forums.model.AiSettings
 import org.mochios.forums.model.DirectoryEntry
 import org.mochios.forums.model.Forum
 import org.mochios.forums.model.ModerationSettings
+import org.mochios.forums.model.Post
 import java.util.concurrent.atomic.AtomicInteger
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -208,6 +209,10 @@ class ForumsRepository @Inject constructor(
 
     suspend fun viewPost(forumId: String, postId: String): ViewPostResponse =
         api.viewPost(forumId, postId).unwrap()
+
+    /** The post as the forum's list shows it, without its thread. */
+    suspend fun listedPost(forumId: String, postId: String): Post =
+        api.viewPost(forumId, postId, listed = true).unwrap().post
 
     suspend fun votePost(forumId: String, postId: String, vote: String) {
         api.votePost(forumId, postId, vote.ifEmpty { "none" }).unwrap()

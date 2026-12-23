@@ -428,7 +428,9 @@ interface ForumsApi {
     suspend fun viewPost(
         @Path("forumId") forumId: String,
         @Path("postId") postId: String,
-        @Query("server") server: String? = null
+        @Query("server") server: String? = null,
+        /** The post as the forum's list shows it, without its thread. */
+        @Query("listed") listed: Boolean? = null
     ): Response<ApiResponse<ViewPostResponse>>
 
     @POST("{forumId}/-/{postId}/vote/{vote}")
