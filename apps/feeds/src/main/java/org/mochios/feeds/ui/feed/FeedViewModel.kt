@@ -1143,6 +1143,7 @@ class FeedViewModel @Inject constructor(
             _isLoading.value = true
             try {
                 save?.invoke()
+                val filtered = _currentTag.value != null
                 if (isAllFeeds) {
                     // The aggregate view fans out per feed (and honours
                     // unreadOnly / sort there); "__all__" is not a real entity,
@@ -1163,6 +1164,9 @@ class FeedViewModel @Inject constructor(
                     cursor = result.cursor
                 }
                 reached = null
+                // The fresh list holds the queued posts, unless they lack the
+                // tag it is filtered by: those still wait to be shown.
+                if (!filtered) newPosts.clear()
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -1218,8 +1222,10 @@ class FeedViewModel @Inject constructor(
         // Server event types are slash-namespaced (feeds.star commit hook
         // + handlers); the old underscore names never matched anything.
         when (event.type) {
-            // The socket was down: whatever it carried meanwhile is gone.
-            REOPEN -> catchUp()
+            // The socket was down: whatever it carried meanwhile is gone. Or
+            // the server has read the feed from its owner again, and anything
+            // in it may have changed.
+            REOPEN, "feed/resynced" -> catchUp()
             // The feed is no longer the user's: the held class `-/information` answer
             // still lists it. Every feed's view stays, without that feed's
             // posts - taken out here, since a reload keeps whatever the reader
@@ -1359,11 +1365,11 @@ class FeedViewModel @Inject constructor(
     }
 
     /**
-     * Read again what the feed shows: on a return to the screen, or a socket
-     * of its opening again. Waits [wait] and cancels the pending one, so the
-     * several feeds' sockets of a server with no aggregate key, opening again
-     * together, read once, and a reopen arriving within a return's wait reads
-     * in its place.
+     * Read again what the feed shows: on a return to the screen, a socket of
+     * its opening again, or a resync. Waits [wait] and cancels the pending
+     * one, so the several feeds' sockets of a server with no aggregate key,
+     * opening again together, read once, and a reopen arriving within a
+     * return's wait reads in its place.
      */
     private fun catchUp(wait: Duration = REFRESH_DEBOUNCE) {
         synchronized(this) {

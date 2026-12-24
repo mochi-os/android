@@ -573,12 +573,13 @@ class ForumViewModel @Inject constructor(
                 // the saved sort is resolved first and the list matches the
                 // checkmark the menu will show.
                 var resolved = sort ?: preferred()
-                var r = repository.viewForum(forumId, sort = resolved, tag = _uiState.value.currentTag)
+                val tag = _uiState.value.currentTag
+                var r = repository.viewForum(forumId, sort = resolved, tag = tag)
                 // The answer carries the forum's own sort: one the roster did
                 // not hold, or saved elsewhere since it was read, lists again.
                 if (sort == null && r.forum.sort.isNotEmpty() && r.forum.sort != resolved) {
                     resolved = r.forum.sort
-                    r = repository.viewForum(forumId, sort = resolved, tag = _uiState.value.currentTag)
+                    r = repository.viewForum(forumId, sort = resolved, tag = tag)
                 }
                 _uiState.value = _uiState.value.copy(
                     forum = r.forum,
@@ -592,6 +593,9 @@ class ForumViewModel @Inject constructor(
                     cursor = r.cursor,
                     isLoading = false,
                 )
+                // The fresh list holds the queued posts, unless they lack the
+                // tag it is filtered by: those still wait to be shown.
+                if (tag == null) clearCount()
                 subscribeWebSocket(r.forum.fingerprint)
             } catch (e: Exception) {
                 _uiState.value = _uiState.value.copy(isLoading = false, error = e.toMochiError())

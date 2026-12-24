@@ -178,7 +178,7 @@ class FeedListViewModel @Inject constructor(
                 // hook + handlers); the old underscore names never matched.
                 // A reopened socket missed whatever was sent while it was down.
                 when (event.type) {
-                    "post/create", "post/delete", "feed/update",
+                    "post/create", "post/delete", "feed/update", "feed/resynced",
                     "feed/removed", "feed/deleted", REOPEN -> {
                         if (!hidden) {
                             refreshSilently()

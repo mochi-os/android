@@ -305,6 +305,37 @@ class FeedReloadTest {
     }
 
     @Test
+    fun `a resync lists the posts waiting past what the reader has reached, and ends their count`() {
+        open()
+        land("a", "b", "c")
+        frames("""{"type": "post/create", "feed": "f1", "post": "n1"}""")
+        until { model.newPostsCount.value == 1 }
+        // The owner's feed holds the new post, and no longer holds e.
+        listing = listOf("n1", "a", "b", "c", "d", "f", "g", "h", "i", "j")
+        frames("""{"type": "feed/resynced", "feed": "f1"}""")
+        until { model.newPostsCount.value == 0 }
+        assertEquals(listOf("a", "b", "c", "n1", "d", "f", "g", "h", "i", "j"), ids())
+    }
+
+    @Test
+    fun `a new sort ends the count of the posts it lists, and a tag filter leaves it standing`() {
+        open()
+        frames("""{"type": "post/create", "feed": "f1", "post": "n1"}""")
+        until { model.newPostsCount.value == 1 }
+        val before = lists.get()
+        model.setTag("news")
+        until { lists.get() > before && !model.isLoading.value }
+        settle()
+        assertEquals("a filtered list may not hold them", 1, model.newPostsCount.value)
+        model.setTag(null)
+        until { model.newPostsCount.value == 0 }
+        frames("""{"type": "post/create", "feed": "f1", "post": "n2"}""")
+        until { model.newPostsCount.value == 1 }
+        model.setSort("top")
+        until { model.newPostsCount.value == 0 }
+    }
+
+    @Test
     fun `a frame about a post fetches that post alone, and changes it in place`() {
         open()
         val listed = lists.get()

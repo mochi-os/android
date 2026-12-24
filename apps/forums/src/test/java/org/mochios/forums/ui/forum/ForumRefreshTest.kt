@@ -373,6 +373,36 @@ class ForumRefreshTest {
         assertEquals(0, model.newPostsCount.value)
     }
 
+    /** Loads the list as [change] asks, and waits for the answer. */
+    private fun load(change: () -> Unit) {
+        val before = lists.get()
+        change()
+        until { lists.get() > before && !model.uiState.value.isLoading }
+        settle()
+    }
+
+    @Test
+    fun `a new sort lists the posts waiting and ends the count, and one that cannot be read leaves it standing`() {
+        settle()
+        arrive("p8")
+        down = true
+        load { model.setSort("hot") }
+        assertEquals(1, model.newPostsCount.value)
+        down = false
+        load { model.setSort("top") }
+        assertEquals(0, model.newPostsCount.value)
+    }
+
+    @Test
+    fun `a tag filter leaves the count standing, and lifting it ends the count`() {
+        settle()
+        arrive("p8")
+        load { model.setTagFilter("news") }
+        assertEquals("a filtered list may not hold them", 1, model.newPostsCount.value)
+        load { model.setTagFilter(null) }
+        assertEquals(0, model.newPostsCount.value)
+    }
+
     @Test
     fun `a sort saved for the forum elsewhere lists it in that order on coming back`() {
         model.reloadOnForeground()

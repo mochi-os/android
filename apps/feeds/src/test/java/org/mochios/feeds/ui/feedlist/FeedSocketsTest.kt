@@ -363,6 +363,61 @@ class FeedSocketsTest {
         until { count("/feeds/f1/-/p1") > before }
     }
 
+    /** The frame a server sends once it has read [feed] from its owner again. */
+    private fun resynced(feed: String) = """{"type": "feed/resynced", "feed": "$feed"}"""
+
+    @Test
+    fun `the drawer reads its feeds again after a resync of one it lists, not of one held only as a source`() {
+        val drawer = drawer()
+        until { drawer.feeds.value.size == 3 && live.containsKey("feeds") && socket.isLive("feeds") }
+        settle()
+        val before = count("/feeds/-/information")
+        send("feeds", wrapped("s9", resynced("s9")))
+        settle()
+        assertEquals("a source's resync reads nothing", before, count("/feeds/-/information"))
+        send("feeds", wrapped("f2", resynced("f2")))
+        until { count("/feeds/-/information") == before + 1 }
+    }
+
+    @Test
+    fun `every feed's view reads its posts again after a resync of one it lists, not of one held only as a source`() {
+        val model = everything()
+        until { model.posts.value.isNotEmpty() && live.containsKey("feeds") && socket.isLive("feeds") }
+        settle()
+        val before = count("/feeds/-/posts")
+        send("feeds", wrapped("s9", resynced("s9")))
+        settle()
+        assertEquals("a source's resync reads nothing", before, count("/feeds/-/posts"))
+        send("feeds", wrapped("f2", resynced("f2")))
+        until { count("/feeds/-/posts") == before + 1 }
+    }
+
+    @Test
+    fun `a feed reads its posts and itself again after a resync`() {
+        val model = feed("f1")
+        until { model.posts.value.isNotEmpty() && live.containsKey("f1") && socket.isLive("f1") }
+        settle()
+        val posts = count("/feeds/f1/-/posts")
+        val information = count("/feeds/f1/-/information")
+        send("f1", resynced("f1"))
+        until { count("/feeds/f1/-/posts") > posts && count("/feeds/f1/-/information") > information }
+    }
+
+    @Test
+    fun `a post reads itself again after a resync of its feed`() {
+        val model = PostDetailViewModel(
+            SavedStateHandle(mapOf("feedId" to "f1", "postId" to "p1")),
+            repository,
+            socket,
+            session,
+        )
+        until { model.post.value != null && live.containsKey("f1") && socket.isLive("f1") }
+        settle()
+        val before = count("/feeds/f1/-/p1")
+        send("f1", resynced("f1"))
+        until { count("/feeds/f1/-/p1") > before }
+    }
+
     /** Runs the main thread for [millis] of real time, its clock moving with it. */
     private fun pass(millis: Long) {
         val deadline = System.currentTimeMillis() + millis

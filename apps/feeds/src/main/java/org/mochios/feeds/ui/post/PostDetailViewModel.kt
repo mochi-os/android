@@ -727,16 +727,19 @@ class PostDetailViewModel @Inject constructor(
     }
 
     /**
-     * Fetch the post again for a frame about it, or for the socket opening
-     * again after a gap. While a tap waits on the server the fetch is held
-     * until none does, as a fetch landing before the answer would put the
-     * old value back over the tap's guess.
+     * Fetch the post again for a frame about it, for the socket opening again
+     * after a gap, or for its feed read from the owner again. While a tap
+     * waits on the server the fetch is held until none does, as a fetch
+     * landing before the answer would put the old value back over the tap's
+     * guess.
      */
     internal fun onFrame(event: WebSocketEvent) {
-        // The socket was down: a comment or reaction sent meanwhile is gone.
-        // Server event types are slash-namespaced (feeds.star commit hook and
+        // The socket was down, so a comment or reaction sent meanwhile is
+        // gone; or a resync, whose frame names the feed and no post. Server
+        // event types are slash-namespaced (feeds.star commit hook and
         // handlers).
-        val about = event.type == REOPEN || event.post == postId && event.type in FRAMES
+        val whole = event.type == REOPEN || event.type == "feed/resynced"
+        val about = whole || event.post == postId && event.type in FRAMES
         if (!about) return
         if (waiting > 0) stopped = true else refreshPost()
     }
