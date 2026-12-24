@@ -93,7 +93,9 @@ bounded = --no-daemon --max-workers=3 -Pkotlin.compiler.execution.strategy=in-pr
 # the SSH agent. Finding no keystore, gradle leaves the APK unsigned, and
 # `sign` signs it outside. heavy.py holds the build to its 11 GB, in line with
 # every session's heavy jobs, and timeout to an hour, counted from the start
-# of the build rather than of the wait.
+# of the build rather than of the wait. It reads no input: timeout runs it in
+# the background of the terminal, where a read of the keyboard stops it, and
+# timeout with it, for good.
 apk: snapshot
 	@source=$$(git rev-parse --verify -q "refs/releases/$(version)^{tree}") || \
 	    { echo ">>> refs/releases/$(version) names no tree to build: not releasing"; exit 1; }; \
@@ -105,7 +107,7 @@ apk: snapshot
 	    echo "$$stamp" > $(tree).source || \
 	    { echo ">>> tree $$source could not be exported to $(tree) at version $(version)"; exit 1; }; \
 	fi
-	cd $(tree) && BWRAP_GRADLE=release python3 $(heavy) 11 --name android-release -- timeout 3600 $(sandbox) ./gradlew $(bounded) :app:assembleRelease
+	cd $(tree) && BWRAP_GRADLE=release python3 $(heavy) 11 --name android-release -- timeout 3600 $(sandbox) ./gradlew $(bounded) :app:assembleRelease </dev/null
 
 # Align and sign the APK `apk` built, outside the sandbox, with the SDK's own
 # zipalign and apksigner and the release keystore: the key and the signature
@@ -196,7 +198,7 @@ locales:
 # for the run (BWRAP_GRADLE=fresh) and removes it after: what it fetches is new
 # and not yet checked, so it never runs where the developer's keys are.
 verification:
-	BWRAP_GRADLE=fresh python3 $(heavy) 7 --name android-verification -- timeout 3600 $(sandbox) ./gradlew --write-verification-metadata sha256 --init-script gradle/verification.gradle help :app:assembleDebug :app:assembleRelease testDebugUnitTest lintAnalyzeDebug
+	BWRAP_GRADLE=fresh python3 $(heavy) 7 --name android-verification -- timeout 3600 $(sandbox) ./gradlew --write-verification-metadata sha256 --init-script gradle/verification.gradle help :app:assembleDebug :app:assembleRelease testDebugUnitTest lintAnalyzeDebug </dev/null
 
 # Gradle's clean removes each project's build directory and nothing else, so
 # this removes them itself: run straight from this directory, ./gradlew clean
