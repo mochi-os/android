@@ -36,7 +36,6 @@
 
     <string name="chess_resign_message">האם אתה בטוח שברצונך לפרוש? %1$s ינצח במשחק.</string>
     <string name="chess_draw_offered">%1$s הציע תיקו</string>
-    <string name="chess_draw_waiting">הוצעה תיקו — ממתין ל-%1$s</string>
     <string name="chess_status_checkmate_opponent_wins">שחמט — %1$s ניצח</string>
     <string name="chess_status_resigned_you">התפטרת — %1$s ניצח</string>
     <string name="chess_status_resigned_opponent">%1$s התפטר — ניצחת!</string>
@@ -48,7 +47,6 @@
     <string name="chess_piece_bishop">רץ</string>
     <string name="chess_piece_knight">פרש</string>
     <string name="chess_piece_pawn">רגלי</string>
-    <string name="chess_move_played">%1$s שיחק %2$s</string>
     <string name="chess_channel_name">התראות שחמט</string>
     <string name="chess_channel_description">התראות על מהלכים, הצעות תיקו ותוצאות משחקים.</string>
     <string name="chess_open_sidebar">פתח סרגל צד</string>
@@ -58,11 +56,8 @@
     <string name="chess_ws_connecting">מתחבר…</string>
     <string name="chess_ws_disconnected">לא מקוון</string>
     <string name="chess_ws_reconnecting">מתחבר מחדש…</string>
-    <string name="chess_move_capture">%1$s לקח %2$s</string>
     <string name="chess_captured_multiplier">×%1$s</string>
 
     <string name="chess_piece_white">%1$s לבן</string>
     <string name="chess_piece_black">%1$s שחור</string>
-    <string name="chess_move_played_you">שיחקת %1$s</string>
-    <string name="chess_move_capture_you">לקחת %1$s</string>
 </resources>

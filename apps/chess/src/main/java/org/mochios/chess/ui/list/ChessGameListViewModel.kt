@@ -118,6 +118,7 @@ class ChessGameListViewModel @Inject constructor(
             id = id,
             opponentId = opponentId(identity),
             opponentName = opponentName(identity),
+            waiting = isTurnOf(identity),
         )
     }
 }

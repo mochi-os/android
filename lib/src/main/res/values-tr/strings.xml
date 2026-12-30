@@ -439,4 +439,21 @@
     <string name="file_too_large">Dosya çok büyük</string>
     <string name="common_arrow">" → "</string>
     <string name="common_count_over">%1$s+</string>
+    <string name="game_you">Sen</string>
+    <string name="game_time_used">Kullanılan süre</string>
+    <string name="game_draw_offered">Beraberlik teklif edildi</string>
+    <string name="game_move_first">İlk hamle</string>
+    <string name="game_move_previous">Önceki hamle</string>
+    <string name="game_move_next">Sonraki hamle</string>
+    <string name="game_move_last">Son hamle</string>
+    <string name="game_stats_title">İstatistikler</string>
+    <string name="game_stats_played">Oynanan</string>
+    <string name="game_stats_won">Galibiyet</string>
+    <string name="game_stats_lost">Mağlubiyet</string>
+    <string name="game_stats_drawn">Beraberlik</string>
+    <string name="game_stats_empty">Tamamlanmış oyun yok</string>
+    <plurals name="game_moves">
+        <item quantity="one">%1$s hamle</item>
+        <item quantity="other">%1$s hamle</item>
+    </plurals>
 </resources>

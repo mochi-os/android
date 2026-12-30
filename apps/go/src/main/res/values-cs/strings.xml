@@ -17,11 +17,9 @@
     <string name="go_delete_confirm">Smazat</string>
     <string name="go_delete_message">Tato hra bude odstraněna z vašeho seznamu. Tuto akci nelze vrátit zpět.</string>
     <string name="go_delete_title">Smazat hru?</string>
-    <string name="go_detail_title_with_size">%1$s (%2$s×%2$s)</string>
     <string name="go_draw_accept">Přijmout</string>
     <string name="go_draw_decline">Odmítnout</string>
     <string name="go_draw_offered_received">%1$s nabídl remízu</string>
-    <string name="go_draw_offered_waiting">Nabídnuta remíza — čeká se na %1$s</string>
     <string name="go_error_delete_failed">Nepodařilo se smazat hru</string>
     <string name="go_error_draw_accept_failed">Nepodařilo se přijmout remízu</string>
     <string name="go_error_draw_decline_failed">Nepodařilo se odmítnout remízu</string>
@@ -41,7 +39,7 @@
     <string name="go_new_game_start">Začít hru</string>
     <string name="go_pass_confirm">Vynechat</string>
     <string name="go_pass_end_confirm">Ukončit hru</string>
-    <string name="go_pass_end_message">%1$s také pasoval. Potvrzení ukončí hru a vyhodnotí desku.</string>
+    <string name="go_pass_end_message">%1$s také pasoval. Potvrzení spočítá desku a navrhne skóre, na kterém se oba musíte shodnout.</string>
     <string name="go_pass_end_title">Ukončit hru?</string>
     <string name="go_pass_message">Přeskočte svůj tah a předejte soupeři.</string>
     <string name="go_pass_title">Vynechat tah?</string>
@@ -81,6 +79,5 @@
     <string name="go_score_resume">Pokračovat ve hře</string>
     <string name="go_error_score_resume_failed">Nepodařilo se pokračovat ve hře</string>
     <string name="go_error_score_accept_failed">Nepodařilo se přijmout skóre</string>
-    <string name="go_chat_player_passed">%1$s vynechal tah</string>
-    <string name="go_chat_you_passed">Pasovali jste</string>
+    <string name="go_board_shown">Kámen zobrazen na %1$s%2$s, dalším klepnutím ho umístíte</string>
 </resources>

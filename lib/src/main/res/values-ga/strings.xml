@@ -445,4 +445,24 @@
     <string name="file_too_large">Comhad ró-mhór</string>
     <string name="common_arrow">" → "</string>
     <string name="common_count_over">%1$s+</string>
+    <string name="game_you">Tusa</string>
+    <string name="game_time_used">Am úsáidte</string>
+    <string name="game_draw_offered">Comhscór tairgthe</string>
+    <string name="game_move_first">An chéad ghluaiseacht</string>
+    <string name="game_move_previous">An ghluaiseacht roimhe</string>
+    <string name="game_move_next">An chéad ghluaiseacht eile</string>
+    <string name="game_move_last">An ghluaiseacht dheireanach</string>
+    <string name="game_stats_title">Staitisticí</string>
+    <string name="game_stats_played">Imeartha</string>
+    <string name="game_stats_won">Bua</string>
+    <string name="game_stats_lost">Cailleadh</string>
+    <string name="game_stats_drawn">Cothrom</string>
+    <string name="game_stats_empty">Níl aon chluiche críochnaithe</string>
+    <plurals name="game_moves">
+        <item quantity="one">%1$s ghluaiseacht</item>
+        <item quantity="two">%1$s ghluaiseacht</item>
+        <item quantity="few">%1$s ghluaiseacht</item>
+        <item quantity="many">%1$s ngluaiseacht</item>
+        <item quantity="other">%1$s gluaiseacht</item>
+    </plurals>
 </resources>

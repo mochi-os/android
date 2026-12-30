@@ -17,11 +17,9 @@
     <string name="go_delete_confirm">Slett</string>
     <string name="go_delete_message">Dette spillet fjernes fra listen din. Dette kan ikke angres.</string>
     <string name="go_delete_title">Slette spillet?</string>
-    <string name="go_detail_title_with_size">%1$s (%2$s×%2$s)</string>
     <string name="go_draw_accept">Godta</string>
     <string name="go_draw_decline">Avslå</string>
     <string name="go_draw_offered_received">%1$s tilbød remis</string>
-    <string name="go_draw_offered_waiting">Remis tilbudt — venter på %1$s</string>
     <string name="go_error_delete_failed">Kunne ikke slette spill</string>
     <string name="go_error_draw_accept_failed">Kunne ikke godta remis</string>
     <string name="go_error_draw_decline_failed">Kunne ikke avslå remis</string>
@@ -41,7 +39,7 @@
     <string name="go_new_game_start">Start spill</string>
     <string name="go_pass_confirm">Pass</string>
     <string name="go_pass_end_confirm">Avslutt spill</string>
-    <string name="go_pass_end_message">%1$s passet også. Bekreftelse vil avslutte spillet og telle brettet.</string>
+    <string name="go_pass_end_message">%1$s passet også. Bekreftelse vil telle brettet og foreslå en poengsum dere begge må bli enige om.</string>
     <string name="go_pass_end_title">Avslutte spillet?</string>
     <string name="go_pass_message">Hopp over turen din og gi videre til motstanderen.</string>
     <string name="go_pass_title">Passe tur?</string>
@@ -81,6 +79,5 @@
     <string name="go_score_resume">Gjenoppta spill</string>
     <string name="go_error_score_resume_failed">Kunne ikke gjenoppta spillet</string>
     <string name="go_error_score_accept_failed">Kunne ikke godta poengsummen</string>
-    <string name="go_chat_player_passed">%1$s meldte pass</string>
-    <string name="go_chat_you_passed">Du passet</string>
+    <string name="go_board_shown">Steinen vises på %1$s%2$s, trykk igjen for å plassere den</string>
 </resources>

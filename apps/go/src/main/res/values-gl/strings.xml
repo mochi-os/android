@@ -16,11 +16,9 @@
     <string name="go_delete_confirm">Eliminar</string>
     <string name="go_delete_message">Esta partida eliminarase da túa lista. Isto non se pode desfacer.</string>
     <string name="go_delete_title">Eliminar a partida?</string>
-    <string name="go_detail_title_with_size">%1$s (%2$s×%2$s)</string>
     <string name="go_draw_accept">Aceptar</string>
     <string name="go_draw_decline">Rexeitar</string>
     <string name="go_draw_offered_received">%1$s ofreceu un empate</string>
-    <string name="go_draw_offered_waiting">Empate ofrecido — agardando por %1$s</string>
     <string name="go_error_delete_failed">Non se puido eliminar a partida</string>
     <string name="go_error_draw_accept_failed">Non se puido aceptar o empate</string>
     <string name="go_error_draw_decline_failed">Non se puido rexeitar o empate</string>
@@ -40,7 +38,7 @@
     <string name="go_new_game_start">Iniciar partida</string>
     <string name="go_pass_confirm">Pasar</string>
     <string name="go_pass_end_confirm">Rematar partida</string>
-    <string name="go_pass_end_message">%1$s tamén pasou. Confirmar rematará a partida e puntuará o taboleiro.</string>
+    <string name="go_pass_end_message">%1$s tamén pasou. Confirmar contará o taboleiro e proporá unha puntuación que ambos debedes acordar.</string>
     <string name="go_pass_end_title">Rematar partida?</string>
     <string name="go_pass_message">Saltar a túa quenda e pasar ao adversario.</string>
     <string name="go_pass_title">Pasar a quenda?</string>
@@ -78,6 +76,5 @@
     <string name="go_score_resume">Retomar a partida</string>
     <string name="go_error_score_resume_failed">Non se puido retomar a partida</string>
     <string name="go_error_score_accept_failed">Non se puido aceptar a puntuación</string>
-    <string name="go_chat_player_passed">%1$s pasou</string>
-    <string name="go_chat_you_passed">Pasaches</string>
+    <string name="go_board_shown">Pedra mostrada en %1$s%2$s, toca de novo para colocala</string>
 </resources>

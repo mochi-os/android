@@ -35,15 +35,18 @@ class LabelsTest {
     val rule = createComposeRule()
 
     @Test
-    fun `tiles left is a label beside its number, and seats are counted by a plural`() {
+    fun `tiles left is a label beside its number, and every seat has its score`() {
         var model: WordsHeaderModel? = null
-        val game = Game(id = "g", player_count = 3, player1 = "me", player2 = "you", player3 = "them", bag_count = 1)
+        val game = Game(id = "g", player_count = 3, player1 = "me", player2 = "you", player3 = "them", player3_score = 12, current_turn = 3, bag_count = 1)
         rule.setContent { model = buildHeaderModel(game, "me") }
         rule.waitForIdle()
         val header = model!!
         assertEquals("Tiles left", header.tilesLeftLabel)
         assertEquals("1", header.tilesLeft)
-        assertEquals("3 players", header.playersLabel)
+        assertEquals(listOf("You", "Player 2", "Player 3"), header.players.map { player -> player.label })
+        assertEquals("Player 1", header.players.first().name)
+        assertEquals(listOf(0, 0, 12), header.players.map { player -> player.score })
+        assertEquals(listOf(false, false, true), header.players.map { player -> player.isCurrentTurn })
     }
 
     @Test
@@ -52,6 +55,17 @@ class LabelsTest {
         rule.setContent { items = wordsDrawerItems(listOf(GameListItem(id = "g", player_count = 2)), "me") }
         rule.waitForIdle()
         assertEquals("2 players (0 · 0)", items.single().title)
+    }
+
+    @Test
+    fun `the drawer marks a live game waiting on the user's move`() {
+        var items: List<DrawerItem> = emptyList()
+        val game = GameListItem(id = "g", player_count = 2, player1 = "you", player2 = "me", current_turn = 2)
+        rule.setContent {
+            items = wordsDrawerItems(listOf(game, game.copy(current_turn = 1), game.copy(status = "finished")), "me")
+        }
+        rule.waitForIdle()
+        assertEquals(listOf("Your move", null, null), items.map { item -> item.waiting })
     }
 
     @Test

@@ -17,11 +17,9 @@
     <string name="go_delete_confirm">કાઢી નાખો</string>
     <string name="go_delete_message">આ રમત તમારી સૂચીમાંથી દૂર કરવામાં આવશે. આને પાછું ફેરવી શકાતું નથી.</string>
     <string name="go_delete_title">ગેમ કાઢી નાખવી છે?</string>
-    <string name="go_detail_title_with_size">%1$s (%2$s×%2$s)</string>
     <string name="go_draw_accept">સ્વીકારો</string>
     <string name="go_draw_decline">નકારો</string>
     <string name="go_draw_offered_received">%1$sએ ડ્રોની ઓફર કરી</string>
-    <string name="go_draw_offered_waiting">ડ્રોની ઓફર કરી — %1$sની રાહ જોઈ રહ્યા છીએ</string>
     <string name="go_error_delete_failed">ગેમ કાઢી નાખવામાં નિષ્ફળ</string>
     <string name="go_error_draw_accept_failed">ડ્રો સ્વીકારવામાં નિષ્ફળ</string>
     <string name="go_error_draw_decline_failed">ડ્રો નકારવામાં નિષ્ફળ</string>
@@ -41,7 +39,7 @@
     <string name="go_new_game_start">રમત શરૂ કરો</string>
     <string name="go_pass_confirm">પાસ</string>
     <string name="go_pass_end_confirm">ગેમ સમાપ્ત કરો</string>
-    <string name="go_pass_end_message">%1$sએ પણ પાસ કર્યું. પુષ્ટિ કરવાથી રમત સમાપ્ત થશે અને બોર્ડનો સ્કોર થશે.</string>
+    <string name="go_pass_end_message">%1$sએ પણ પાસ કર્યું. પુષ્ટિ કરવાથી બોર્ડની ગણતરી થશે અને એક સ્કોર સૂચવવામાં આવશે જેના પર તમારે બંનેએ સંમત થવું પડશે.</string>
     <string name="go_pass_end_title">ગેમ સમાપ્ત કરવી છે?</string>
     <string name="go_pass_message">તમારી પાળી છોડો અને તમારા પ્રતિસ્પર્ધીને પાસ કરો.</string>
     <string name="go_pass_title">ટર્ન પાસ કરો?</string>
@@ -81,6 +79,5 @@
     <string name="go_score_resume">રમત ફરી શરૂ કરો</string>
     <string name="go_error_score_resume_failed">રમત ફરી શરૂ કરવામાં નિષ્ફળ</string>
     <string name="go_error_score_accept_failed">સ્કોર સ્વીકારવામાં નિષ્ફળ</string>
-    <string name="go_chat_player_passed">%1$s પાસ થયા</string>
-    <string name="go_chat_you_passed">તમે પાસ કર્યું</string>
+    <string name="go_board_shown">પથ્થર %1$s%2$s પર બતાવ્યો છે, મૂકવા માટે ફરી ટૅપ કરો</string>
 </resources>

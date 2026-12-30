@@ -17,11 +17,9 @@
     <string name="go_delete_confirm">Törlés</string>
     <string name="go_delete_message">Ez a játszma eltávolításra kerül a listáról. Ez nem vonható vissza.</string>
     <string name="go_delete_title">Törli a játékot?</string>
-    <string name="go_detail_title_with_size">%1$s (%2$s×%2$s)</string>
     <string name="go_draw_accept">Elfogadás</string>
     <string name="go_draw_decline">Elutasítás</string>
     <string name="go_draw_offered_received">%1$s döntetlent ajánlott</string>
-    <string name="go_draw_offered_waiting">Döntetlent ajánlott — várakozás %1$s válaszára</string>
     <string name="go_error_delete_failed">Nem sikerült törölni a játékot</string>
     <string name="go_error_draw_accept_failed">Nem sikerült elfogadni a döntetlent</string>
     <string name="go_error_draw_decline_failed">Nem sikerült elutasítani a döntetlent</string>
@@ -41,7 +39,7 @@
     <string name="go_new_game_start">Játék indítása</string>
     <string name="go_pass_confirm">Passz</string>
     <string name="go_pass_end_confirm">Játék vége</string>
-    <string name="go_pass_end_message">%1$s is passzolt. A megerősítés befejezi a játékot és kiértékeli a táblát.</string>
+    <string name="go_pass_end_message">%1$s is passzolt. A megerősítés kiszámolja a táblát, és javasol egy pontszámot, amelyben mindkettőtöknek meg kell egyeznetek.</string>
     <string name="go_pass_end_title">Befejezi a játékot?</string>
     <string name="go_pass_message">Hagyja ki a körét és adja át az ellenfélnek.</string>
     <string name="go_pass_title">Átadja a kört?</string>
@@ -81,6 +79,5 @@
     <string name="go_score_resume">Játék folytatása</string>
     <string name="go_error_score_resume_failed">Nem sikerült folytatni a játékot</string>
     <string name="go_error_score_accept_failed">Nem sikerült elfogadni a pontszámot</string>
-    <string name="go_chat_player_passed">%1$s passzolt</string>
-    <string name="go_chat_you_passed">Ön passzolt</string>
+    <string name="go_board_shown">A kő a(z) %1$s%2$s helyen látható, koppintson újra a lerakáshoz</string>
 </resources>

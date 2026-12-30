@@ -36,7 +36,6 @@
 
     <string name="chess_resign_message">Is jy seker jy wil oorgee? %1$s sal die spel wen.</string>
     <string name="chess_draw_offered">%1$s het gelykop aangebied</string>
-    <string name="chess_draw_waiting">Gelykop aangebied — wag vir %1$s</string>
     <string name="chess_status_checkmate_opponent_wins">Skaakmat — %1$s wen</string>
     <string name="chess_status_resigned_you">Jy het bedank — %1$s wen</string>
     <string name="chess_status_resigned_opponent">%1$s het bedank — jy wen!</string>
@@ -48,7 +47,6 @@
     <string name="chess_piece_bishop">Loper</string>
     <string name="chess_piece_knight">Ruiter</string>
     <string name="chess_piece_pawn">Pion</string>
-    <string name="chess_move_played">%1$s het %2$s gespeel</string>
     <string name="chess_channel_name">Chess notifications</string>
     <string name="chess_channel_description">Kennisgewings oor skaakbewegings, gelykop-aanbiedinge en speluitslae.</string>
     <string name="chess_open_sidebar">Open sybalk</string>
@@ -58,11 +56,8 @@
     <string name="chess_ws_connecting">Verbind tans…</string>
     <string name="chess_ws_disconnected">Offline</string>
     <string name="chess_ws_reconnecting">Herkoppel…</string>
-    <string name="chess_move_capture">%1$s het %2$s geneem</string>
     <string name="chess_captured_multiplier">×%1$s</string>
 
     <string name="chess_piece_white">Wit %1$s</string>
     <string name="chess_piece_black">Swart %1$s</string>
-    <string name="chess_move_played_you">Jy het %1$s gespeel</string>
-    <string name="chess_move_capture_you">Jy het %1$s geneem</string>
 </resources>

@@ -438,4 +438,20 @@
     <string name="file_too_large">ဖိုင် ကြီးလွန်းသည်</string>
     <string name="common_arrow">" → "</string>
     <string name="common_count_over">%1$s+</string>
+    <string name="game_you">သင်</string>
+    <string name="game_time_used">အသုံးပြုချိန်</string>
+    <string name="game_draw_offered">သရေ ကမ်းလှမ်းထားသည်</string>
+    <string name="game_move_first">ပထမ အကွက်</string>
+    <string name="game_move_previous">ယခင် အကွက်</string>
+    <string name="game_move_next">နောက် အကွက်</string>
+    <string name="game_move_last">နောက်ဆုံး အကွက်</string>
+    <string name="game_stats_title">စာရင်းအင်းများ</string>
+    <string name="game_stats_played">ကစားပြီး</string>
+    <string name="game_stats_won">အနိုင်</string>
+    <string name="game_stats_lost">အရှုံး</string>
+    <string name="game_stats_drawn">သရေ</string>
+    <string name="game_stats_empty">ပြီးဆုံးသော ဂိမ်းများ မရှိပါ</string>
+    <plurals name="game_moves">
+        <item quantity="other">%1$s ကွက်</item>
+    </plurals>
 </resources>

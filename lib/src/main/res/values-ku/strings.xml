@@ -439,4 +439,21 @@
     <string name="file_too_large">Pel pir mezin e</string>
     <string name="common_arrow">" → "</string>
     <string name="common_count_over">%1$s+</string>
+    <string name="game_you">Tu</string>
+    <string name="game_time_used">Dema bikaranî</string>
+    <string name="game_draw_offered">Wekhevî hat pêşniyarkirin</string>
+    <string name="game_move_first">Tevgera yekem</string>
+    <string name="game_move_previous">Tevgera berê</string>
+    <string name="game_move_next">Tevgera din</string>
+    <string name="game_move_last">Tevgera dawî</string>
+    <string name="game_stats_title">Statîstîk</string>
+    <string name="game_stats_played">Hatine lîstin</string>
+    <string name="game_stats_won">Serketin</string>
+    <string name="game_stats_lost">Têkçûn</string>
+    <string name="game_stats_drawn">Wekhev</string>
+    <string name="game_stats_empty">Lîstikên qediyayî tune ne</string>
+    <plurals name="game_moves">
+        <item quantity="one">%1$s tevger</item>
+        <item quantity="other">%1$s tevger</item>
+    </plurals>
 </resources>

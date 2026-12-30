@@ -443,4 +443,23 @@
     <string name="file_too_large">Plik zbyt duży</string>
     <string name="common_arrow">" → "</string>
     <string name="common_count_over">%1$s+</string>
+    <string name="game_you">Ty</string>
+    <string name="game_time_used">Wykorzystany czas</string>
+    <string name="game_draw_offered">Zaproponowano remis</string>
+    <string name="game_move_first">Pierwszy ruch</string>
+    <string name="game_move_previous">Poprzedni ruch</string>
+    <string name="game_move_next">Następny ruch</string>
+    <string name="game_move_last">Ostatni ruch</string>
+    <string name="game_stats_title">Statystyki</string>
+    <string name="game_stats_played">Rozegrane</string>
+    <string name="game_stats_won">Wygrana</string>
+    <string name="game_stats_lost">Przegrana</string>
+    <string name="game_stats_drawn">Remis</string>
+    <string name="game_stats_empty">Brak zakończonych gier</string>
+    <plurals name="game_moves">
+        <item quantity="one">%1$s ruch</item>
+        <item quantity="few">%1$s ruchy</item>
+        <item quantity="many">%1$s ruchów</item>
+        <item quantity="other">%1$s ruchu</item>
+    </plurals>
 </resources>

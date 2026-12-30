@@ -36,7 +36,6 @@
 
     <string name="chess_resign_message">Chiqpach jaytaña munta? %1$s ukaw anata atipani.</string>
     <string name="chess_draw_offered">%1$s kikipa anatañ amuyt\'awayi</string>
-    <string name="chess_draw_waiting">Kikipa anatañ churatawa — %1$s suyaski</string>
     <string name="chess_status_checkmate_opponent_wins">Jaque mate — %1$s atipi</string>
     <string name="chess_status_resigned_you">Jumaw jaytawayta — %1$s atipi</string>
     <string name="chess_status_resigned_opponent">%1$s jaytayna — jumaw atipta!</string>
@@ -48,7 +47,6 @@
     <string name="chess_piece_bishop">Alfil</string>
     <string name="chess_piece_knight">Caballo</string>
     <string name="chess_piece_pawn">Peón</string>
-    <string name="chess_move_played">%1$s ukax %2$s anatawayi</string>
     <string name="chess_channel_name">Ajedrez yatiyäwinaka</string>
     <string name="chess_channel_description">Ajedrez sarawinakat, kikipa anatañ churawinakat ukat anata tukuyawinakat yatiyawinaka.</string>
     <string name="chess_open_sidebar">Thiya panel jist\'araña</string>
@@ -58,11 +56,8 @@
     <string name="chess_ws_connecting">Chikacht\'asiski…</string>
     <string name="chess_ws_disconnected">Jan chikacht\'ata</string>
     <string name="chess_ws_reconnecting">Wasitat chikacht\'asiskiwa…</string>
-    <string name="chess_move_capture">%1$s %2$s apsuna</string>
     <string name="chess_captured_multiplier">×%1$s</string>
 
     <string name="chess_piece_white">Janq\'u %1$s</string>
     <string name="chess_piece_black">Ch\'iyara %1$s</string>
-    <string name="chess_move_played_you">Jumax %1$s anatawayta</string>
-    <string name="chess_move_capture_you">Jumax %1$s apsuwayta</string>
 </resources>

@@ -36,7 +36,6 @@
 
     <string name="chess_resign_message">Sigurado ka bang gusto mong sumuko? Mananalo si %1$s sa laro.</string>
     <string name="chess_draw_offered">Nag-alok ng draw si %1$s</string>
-    <string name="chess_draw_waiting">Inalok ang draw — naghihintay kay %1$s</string>
     <string name="chess_status_checkmate_opponent_wins">Checkmate — nanalo si %1$s</string>
     <string name="chess_status_resigned_you">Sumuko ka — nanalo si %1$s</string>
     <string name="chess_status_resigned_opponent">Sumuko si %1$s — nanalo ka!</string>
@@ -48,7 +47,6 @@
     <string name="chess_piece_bishop">Obispo</string>
     <string name="chess_piece_knight">Kabayo</string>
     <string name="chess_piece_pawn">Peon</string>
-    <string name="chess_move_played">Naglaro si %1$s ng %2$s</string>
     <string name="chess_channel_name">Chess notifications</string>
     <string name="chess_channel_description">Mga abiso tungkol sa mga galaw sa chess, alok na tabla at resulta ng laro.</string>
     <string name="chess_open_sidebar">Buksan ang sidebar</string>
@@ -58,11 +56,8 @@
     <string name="chess_ws_connecting">Kumokonekta…</string>
     <string name="chess_ws_disconnected">Offline</string>
     <string name="chess_ws_reconnecting">Kumokonekta muli…</string>
-    <string name="chess_move_capture">Kinuha ni %1$s ang %2$s</string>
     <string name="chess_captured_multiplier">×%1$s</string>
 
     <string name="chess_piece_white">Puting %1$s</string>
     <string name="chess_piece_black">Itim na %1$s</string>
-    <string name="chess_move_played_you">Naglaro ka ng %1$s</string>
-    <string name="chess_move_capture_you">Kinuha mo ang %1$s</string>
 </resources>

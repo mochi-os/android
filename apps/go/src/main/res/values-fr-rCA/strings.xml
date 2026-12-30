@@ -24,8 +24,7 @@
     <string name="go_pass_title">Passer votre tour?</string>
     <string name="go_pass_message">Sautez votre tour et passez à votre adversaire.</string>
     <string name="go_pass_end_title">Terminer la partie?</string>
-    <string name="go_pass_end_message">%1$s a aussi passé. La confirmation mettra fin à la partie et calculera le pointage du goban.</string>
-    <string name="go_draw_offered_waiting">Nulle offerte — en attente de %1$s</string>
+    <string name="go_pass_end_message">%1$s a aussi passé. La confirmation comptera le goban et proposera un pointage sur lequel vous devrez tous deux vous entendre.</string>
     <string name="go_draw_offered_received">%1$s a offert la nulle</string>
     <string name="go_error_pass_failed">Échec du passage de tour</string>
     <string name="go_error_draw_offer_failed">Échec de l\'offre de nulle</string>

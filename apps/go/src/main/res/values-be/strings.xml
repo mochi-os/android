@@ -16,11 +16,9 @@
     <string name="go_delete_confirm">Выдаліць</string>
     <string name="go_delete_message">Гэтая гульня будзе выдаленая са спісу. Гэта нельга адмяніць.</string>
     <string name="go_delete_title">Выдаліць гульню?</string>
-    <string name="go_detail_title_with_size">%1$s (%2$s×%2$s)</string>
     <string name="go_draw_accept">Прыняць</string>
     <string name="go_draw_decline">Адхіліць</string>
     <string name="go_draw_offered_received">%1$s прапанаваў нічыю</string>
-    <string name="go_draw_offered_waiting">Прапанавана нічыя — чаканне %1$s</string>
     <string name="go_error_delete_failed">Не ўдалося выдаліць гульню</string>
     <string name="go_error_draw_accept_failed">Не ўдалося прыняць нічыю</string>
     <string name="go_error_draw_decline_failed">Не ўдалося адхіліць нічыю</string>
@@ -40,7 +38,7 @@
     <string name="go_new_game_start">Пачаць гульню</string>
     <string name="go_pass_confirm">Прапусціць</string>
     <string name="go_pass_end_confirm">Скончыць гульню</string>
-    <string name="go_pass_end_message">%1$s таксама прапусціў. Пацверджанне завершыць гульню і падлічыць ачкі.</string>
+    <string name="go_pass_end_message">%1$s таксама прапусціў. Пацверджанне падлічыць дошку і прапануе лік, з якім вы абодва павінны пагадзіцца.</string>
     <string name="go_pass_end_title">Скончыць гульню?</string>
     <string name="go_pass_message">Прапусціце свой ход і перадайце суперніку.</string>
     <string name="go_pass_title">Прапусціць ход?</string>
@@ -78,6 +76,5 @@
     <string name="go_score_resume">Працягнуць гульню</string>
     <string name="go_error_score_resume_failed">Не ўдалося працягнуць гульню</string>
     <string name="go_error_score_accept_failed">Не ўдалося прыняць лік</string>
-    <string name="go_chat_player_passed">%1$s прапусціў ход</string>
-    <string name="go_chat_you_passed">Вы прапусцілі ход</string>
+    <string name="go_board_shown">Камень паказаны на %1$s%2$s, дакраніцеся яшчэ раз, каб паставіць</string>
 </resources>

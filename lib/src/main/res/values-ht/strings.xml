@@ -438,4 +438,21 @@
     <string name="file_too_large">Fichye twò gwo</string>
     <string name="common_arrow">" → "</string>
     <string name="common_count_over">%1$s+</string>
+    <string name="game_you">Ou</string>
+    <string name="game_time_used">Tan itilize</string>
+    <string name="game_draw_offered">Egalite pwopoze</string>
+    <string name="game_move_first">Premye mouvman</string>
+    <string name="game_move_previous">Mouvman anvan</string>
+    <string name="game_move_next">Pwochen mouvman</string>
+    <string name="game_move_last">Dènye mouvman</string>
+    <string name="game_stats_title">Estatistik</string>
+    <string name="game_stats_played">Jwe</string>
+    <string name="game_stats_won">Viktwa</string>
+    <string name="game_stats_lost">Defèt</string>
+    <string name="game_stats_drawn">Egalite</string>
+    <string name="game_stats_empty">Pa gen jwèt ki fini</string>
+    <plurals name="game_moves">
+        <item quantity="one">%1$s mouvman</item>
+        <item quantity="other">%1$s mouvman</item>
+    </plurals>
 </resources>

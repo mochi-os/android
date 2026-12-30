@@ -17,11 +17,9 @@
     <string name="go_delete_confirm">Cima</string>
     <string name="go_delete_message">Lo mdlalo uza kususwa kuluhlu lwakho. Oku akunakuthintelwa.</string>
     <string name="go_delete_title">Cima umdlalo?</string>
-    <string name="go_detail_title_with_size">%1$s (%2$s×%2$s)</string>
     <string name="go_draw_accept">Yamkela</string>
     <string name="go_draw_decline">Yala</string>
     <string name="go_draw_offered_received">%1$s unike idrowu</string>
-    <string name="go_draw_offered_waiting">Idrowu inikiwe — kulindwe %1$s</string>
     <string name="go_error_delete_failed">Ayiphumelelanga ukucima umdlalo</string>
     <string name="go_error_draw_accept_failed">Ayiphumelelanga ukwamkela ukulingana</string>
     <string name="go_error_draw_decline_failed">Ayiphumelelanga ukwala ukulingana</string>
@@ -41,7 +39,7 @@
     <string name="go_new_game_start">Qalisa umdlalo</string>
     <string name="go_pass_confirm">Yidlula</string>
     <string name="go_pass_end_confirm">Phelisa umdlalo</string>
-    <string name="go_pass_end_message">U-%1$s naye udlulile. Ukuqinisekisa kuya kuphelisa umdlalo kwaye kubale ibhodi.</string>
+    <string name="go_pass_end_message">U-%1$s naye udlulile. Ukuqinisekisa kuya kubala ibhodi kwaye kucebise amanqaku ekufuneka nivumelane ngawo nobabini.</string>
     <string name="go_pass_end_title">Phelisa umdlalo?</string>
     <string name="go_pass_message">Tsiba ithuba lakho udlulisele kumchasi wakho.</string>
     <string name="go_pass_title">Dlula ithuba?</string>
@@ -81,6 +79,5 @@
     <string name="go_score_resume">Qhubeka nomdlalo</string>
     <string name="go_error_score_resume_failed">Ayiphumelelanga ukuqhubeka nomdlalo</string>
     <string name="go_error_score_accept_failed">Ayiphumelelanga ukwamkela amanqaku</string>
-    <string name="go_chat_player_passed">%1$s udlulisile</string>
-    <string name="go_chat_you_passed">Wena udlulile</string>
+    <string name="go_board_shown">Ilitye liboniswe ku-%1$s%2$s, cofa kwakhona ukulibeka</string>
 </resources>

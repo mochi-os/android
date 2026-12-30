@@ -17,11 +17,9 @@
     <string name="go_delete_confirm">Busak</string>
     <string name="go_delete_message">Game iki bakal dibusak saka daftar sampeyan. Iki ora bisa dibatalake.</string>
     <string name="go_delete_title">Busak game?</string>
-    <string name="go_detail_title_with_size">%1$s (%2$s×%2$s)</string>
     <string name="go_draw_accept">Trima</string>
     <string name="go_draw_decline">Tolak</string>
     <string name="go_draw_offered_received">%1$s nawakaké imbang</string>
-    <string name="go_draw_offered_waiting">Tawaran imbang — ngenténi %1$s</string>
     <string name="go_error_delete_failed">Gagal mbusak game</string>
     <string name="go_error_draw_accept_failed">Gagal nampa imbang</string>
     <string name="go_error_draw_decline_failed">Gagal nolak imbang</string>
@@ -41,7 +39,7 @@
     <string name="go_new_game_start">Miwiti game</string>
     <string name="go_pass_confirm">Pass</string>
     <string name="go_pass_end_confirm">Mungkasi game</string>
-    <string name="go_pass_end_message">%1$s uga ngliwati. Konfirmasi bakal mungkasi game lan menehi nilai papan.</string>
+    <string name="go_pass_end_message">%1$s uga ngliwati. Konfirmasi bakal ngitung papan lan ngusulaké skor sing kudu disarujuki sampeyan sakloron.</string>
     <string name="go_pass_end_title">Mungkasi game?</string>
     <string name="go_pass_message">Liwati giliranmu lan oper menyang lawan.</string>
     <string name="go_pass_title">Pass giliran?</string>
@@ -81,6 +79,5 @@
     <string name="go_score_resume">Nerusaké game</string>
     <string name="go_error_score_resume_failed">Gagal nerusaké game</string>
     <string name="go_error_score_accept_failed">Gagal nampa skor</string>
-    <string name="go_chat_player_passed">%1$s ngliwati giliran</string>
-    <string name="go_chat_you_passed">Sampéyan nglewati giliran</string>
+    <string name="go_board_shown">Watu ditampilake ing %1$s%2$s, tutul maneh kanggo nyelehake</string>
 </resources>

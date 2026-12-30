@@ -439,4 +439,21 @@
     <string name="file_too_large">Faýl gaty uly</string>
     <string name="common_arrow">" → "</string>
     <string name="common_count_over">%1$s+</string>
+    <string name="game_you">Sen</string>
+    <string name="game_time_used">Sarp edilen wagt</string>
+    <string name="game_draw_offered">Deňlik teklip edildi</string>
+    <string name="game_move_first">Ilkinji hereket</string>
+    <string name="game_move_previous">Öňki hereket</string>
+    <string name="game_move_next">Indiki hereket</string>
+    <string name="game_move_last">Soňky hereket</string>
+    <string name="game_stats_title">Statistika</string>
+    <string name="game_stats_played">Oýnalan</string>
+    <string name="game_stats_won">Ýeňiş</string>
+    <string name="game_stats_lost">Ýeňliş</string>
+    <string name="game_stats_drawn">Deňme-deň</string>
+    <string name="game_stats_empty">Tamamlanan oýun ýok</string>
+    <plurals name="game_moves">
+        <item quantity="one">%1$s hereket</item>
+        <item quantity="other">%1$s hereket</item>
+    </plurals>
 </resources>

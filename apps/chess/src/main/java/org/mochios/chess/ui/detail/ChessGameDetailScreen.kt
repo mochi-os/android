@@ -5,23 +5,20 @@
 
 package org.mochios.chess.ui.detail
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Menu
@@ -62,10 +59,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -74,19 +68,26 @@ import androidx.navigation.NavController
 import com.github.bhlangonijr.chesslib.Board
 import com.github.bhlangonijr.chesslib.Side
 import kotlinx.coroutines.flow.collect
-import kotlinx.coroutines.launch
 import org.mochios.android.api.MochiError
 import org.mochios.android.api.userMessage
 import org.mochios.android.push.VisibleEntityEffect
 import org.mochios.android.ui.components.ErrorState
 import org.mochios.android.ui.components.ComposeBarDefaults
+import org.mochios.android.ui.components.GameAction
+import org.mochios.android.ui.components.GameActions
+import org.mochios.android.ui.components.GameBoardFrame
 import org.mochios.android.ui.components.GameChatColumn
 import org.mochios.android.ui.components.GameChatMessage
 import org.mochios.android.ui.components.GameChatState
+import org.mochios.android.ui.components.GameMoveList
+import org.mochios.android.ui.components.GameMoveStamp
+import org.mochios.android.ui.components.GamePlayerBar
+import org.mochios.android.ui.components.GameProgress
+import org.mochios.android.ui.components.GameReplay
+import org.mochios.android.ui.components.GameReplayControls
 import org.mochios.android.ui.components.GameStatusBar
-import org.mochios.android.ui.components.GameHeaderStat
+import org.mochios.android.ui.components.GameTimes
 import org.mochios.android.ui.components.GameTopBarTitle
-import org.mochios.android.ui.components.GameHeaderStoneDot
 import org.mochios.android.ui.components.LastViewedStore
 import org.mochios.android.ui.components.MochiAlertDialog
 import org.mochios.android.ui.components.MochiBottomSheet
@@ -97,22 +98,27 @@ import org.mochios.android.ui.components.MochiIconButton
 import org.mochios.android.ui.components.MochiOutlinedButton
 import org.mochios.android.ui.components.MochiSheetHeader
 import org.mochios.android.ui.components.MissingGame
-import org.mochios.android.ui.components.MochiTextButton
 import org.mochios.android.ui.components.NotificationBell
 import org.mochios.android.ui.components.rememberReopened
 import org.mochios.android.ui.components.StoneColor
+import org.mochios.android.ui.components.endedBetweenMoves
+import org.mochios.android.ui.components.gameTimes
+import org.mochios.android.ui.components.rememberGameReplay
 import org.mochios.android.websocket.StreamWsEvent
 import org.mochios.android.websocket.StreamWsStatus
 import org.mochios.android.websocket.rememberStreamWebSocket
 import org.mochios.chess.R
 import org.mochios.chess.model.Game
 import org.mochios.chess.model.GameMessage
-import org.mochios.chess.model.opponentAvatarUrl
+import org.mochios.chess.model.playerAvatarUrl
 import org.mochios.chess.navigation.ChessApp
 import org.mochios.chess.ui.detail.board.CapturedPiecesStrip
 import org.mochios.chess.ui.detail.board.ChessBoard
+import org.mochios.chess.ui.detail.board.capturedPieces
 import org.mochios.chess.ui.router.CHESS_FEATURE
 import org.mochios.android.R as MochiR
+import org.mochios.chess.engine.Position
+import org.mochios.chess.engine.materialLead
 
 /**
  * Game detail for `chess/{gameId}`: two-pane (board and chat) from 600 dp, chat
@@ -222,6 +228,44 @@ fun ChessGameDetailScreen(
     val isMyTurn = turnState.first
     val opponentName = game?.opponentName(myIdentity).orEmpty()
     val opponentId = game?.opponentId(myIdentity).orEmpty()
+    val live = game?.status == "active"
+    // An ended game can be stepped through; a live one shows its position.
+    val positions = if (game == null || live) emptyList() else state.score.positions
+    val replay = rememberGameReplay(positions.size)
+    val shown = if (replay.atEnd) null else positions.getOrNull(replay.index)
+    val times = remember(chat.messages, chat.complete, game, isMyTurn) {
+        if (game == null || !chat.complete) {
+            null
+        } else {
+            gameTimes(
+                moves = chat.messages
+                    .filter { message -> message.type == "move" }
+                    .map { message -> GameMoveStamp(message.member, message.created) },
+                start = game.created,
+                toMove = if (isMyTurn) myIdentity else opponentId,
+                live = live,
+                ended = endedBetweenMoves(
+                    status = game.status,
+                    updated = game.updated,
+                    agreed = chat.messages.any { message ->
+                        message.type == "system" && message.event == "draw_accept"
+                    },
+                ),
+            )
+        }
+    }
+    // The moves have their own list, so the chat leaves them out.
+    val talk = remember(chat) { chat.only { message -> message.type != "move" } }
+    val moveList: @Composable () -> Unit = {
+        GameMoveList(
+            moves = state.score.moves,
+            current = if (positions.isEmpty()) state.score.moves.size else replay.index,
+            onSelect = if (positions.isEmpty()) null else { move ->
+                replay.show(move)
+                showMobileChat = false
+            },
+        )
+    }
     // The server does not reliably record a winner on a resignation, and the
     // status would then tell whoever did not resign that they had. The system
     // row names the player who did, so it decides when it is loaded.
@@ -243,14 +287,7 @@ fun ChessGameDetailScreen(
             TopAppBar(
                 title = {
                     if (game != null) {
-                        GameTopBarTitle(
-                            title = opponentName,
-                            opponentFingerprint = opponentId.takeIf { it.isNotBlank() },
-                            opponentName = opponentName,
-                            avatarUrl = opponentId
-                                .takeIf { it.isNotBlank() }
-                                ?.let { opponent -> opponentAvatarUrl(game.id, opponent) },
-                        )
+                        GameTopBarTitle(title = opponentName)
                     } else {
                         Text(stringResource(R.string.chess_app_title))
                     }
@@ -274,18 +311,15 @@ fun ChessGameDetailScreen(
                                 )
                             }
                         }
-                        GameActionsMenu(
-                            game = game,
-                            myIdentity = myIdentity,
-                            drawOffering = state.isDrawOffering,
-                            resigning = state.isResigning,
-                            rematching = state.isRematching,
-                            deleting = state.isDeleting,
-                            onOfferDraw = viewModel::offerDraw,
-                            onResign = { showResignDialog = true },
-                            onRematch = viewModel::rematch,
-                            onDelete = { showDeleteDialog = true },
-                        )
+                        if (live) {
+                            GameActionsMenu(
+                                game = game,
+                                drawOffering = state.isDrawOffering,
+                                resigning = state.isResigning,
+                                onOfferDraw = viewModel::offerDraw,
+                                onResign = { showResignDialog = true },
+                            )
+                        }
                     }
                 },
             )
@@ -319,22 +353,31 @@ fun ChessGameDetailScreen(
                 game == null -> EmptyState()
                 else -> {
                     GameContent(
-                        state = state,
-                        chat = chat,
+                        chat = talk,
                         draft = draft,
-                        game = game,
                         myIdentity = myIdentity,
-                        myColor = myColor,
-                        isMyTurn = isMyTurn,
-                        statusText = statusText,
-                        onMove = viewModel::submitMove,
-                        onAcceptDraw = viewModel::acceptDraw,
-                        onDeclineDraw = viewModel::declineDraw,
+                        moveList = moveList,
                         onSendChat = viewModel::sendChat,
                         onLoadMoreChat = viewModel::loadMoreOlder,
                         onRetryChat = viewModel.chat::load,
                         wsStatus = controller?.status?.collectAsState(initial = StreamWsStatus.CONNECTING)?.value,
-                    )
+                    ) {
+                        BoardPane(
+                            state = state,
+                            game = game,
+                            myColor = myColor,
+                            isMyTurn = isMyTurn,
+                            statusText = statusText,
+                            times = times,
+                            shown = shown,
+                            replay = replay,
+                            onMove = viewModel::submitMove,
+                            onAcceptDraw = viewModel::acceptDraw,
+                            onDeclineDraw = viewModel::declineDraw,
+                            onRematch = viewModel::rematch,
+                            onDelete = { showDeleteDialog = true },
+                        )
+                    }
                 }
             }
         }
@@ -382,8 +425,9 @@ fun ChessGameDetailScreen(
                 MochiSheetHeader(
                     title = stringResource(R.string.chess_chat_title),
                 )
+                moveList()
                 GameChatColumn(
-                    chat = chat,
+                    chat = talk,
                     message = GameMessage::toChatMessage,
                     currentUserIdentity = state.identity,
                     onLoadMore = viewModel::loadMoreOlder,
@@ -391,7 +435,6 @@ fun ChessGameDetailScreen(
                     onSend = viewModel::sendChat,
                     modifier = Modifier.weight(1f),
                     draft = draft,
-                    moveMessageRenderer = { msg, isSent -> { ChessMoveRow(msg, isSent) } },
                 )
             }
         }
@@ -400,192 +443,182 @@ fun ChessGameDetailScreen(
 
 // ---------- Layout ----------
 
+/** The [board] pane, with the moves and the chat beside it where there is room. */
 @Composable
 private fun GameContent(
-    state: ChessGameUiState,
     chat: GameChatState<GameMessage>,
     draft: MutableState<String>,
-    game: Game,
     myIdentity: String,
-    myColor: Char,
-    isMyTurn: Boolean,
-    statusText: String,
-    onMove: (String, String, String?) -> Unit,
-    onAcceptDraw: () -> Unit,
-    onDeclineDraw: () -> Unit,
+    moveList: @Composable () -> Unit,
     onSendChat: (String, (Boolean) -> Unit) -> Unit,
     onLoadMoreChat: () -> Unit,
     onRetryChat: () -> Unit,
     wsStatus: StreamWsStatus?,
+    board: @Composable () -> Unit,
 ) {
     BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
-        val twoPane = maxWidth >= 600.dp
-
-        if (twoPane) {
-            Row(modifier = Modifier.fillMaxSize()) {
-                Column(
-                    modifier = Modifier
-                        .weight(1f)
-                        .fillMaxHeight(),
-                ) {
-                    BoardPane(
-                        state = state,
-                        game = game,
-                        myIdentity = myIdentity,
-                        myColor = myColor,
-                        isMyTurn = isMyTurn,
-                        statusText = statusText,
-                        onMove = onMove,
-                        onAcceptDraw = onAcceptDraw,
-                        onDeclineDraw = onDeclineDraw,
-                    )
-                }
-                Column(
-                    modifier = Modifier
-                        .width(320.dp)
-                        .fillMaxHeight()
-                        .border(
-                            width = 1.dp,
-                            color = MaterialTheme.colorScheme.outline.copy(alpha = 0.25f),
-                        ),
-                ) {
-                    ChatHeader(wsStatus = wsStatus)
-                    GameChatColumn(
-                        chat = chat,
-                        message = GameMessage::toChatMessage,
-                        currentUserIdentity = myIdentity,
-                        onLoadMore = onLoadMoreChat,
-                        onRetry = onRetryChat,
-                        onSend = onSendChat,
-                        modifier = Modifier.weight(1f),
-                        draft = draft,
-                        composerWindowInsets = ComposeBarDefaults.WindowInsets,
-                        moveMessageRenderer = { msg, isSent -> { ChessMoveRow(msg, isSent) } },
-                    )
-                }
+        // Phone: board only; moves and chat live behind the top bar's chat icon.
+        if (maxWidth < 600.dp) {
+            board()
+            return@BoxWithConstraints
+        }
+        Row(modifier = Modifier.fillMaxSize()) {
+            Box(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxHeight(),
+            ) {
+                board()
             }
-        } else {
-            // Phone: board only; chat lives behind the top bar's chat icon.
-            BoardPane(
-                state = state,
-                game = game,
-                myIdentity = myIdentity,
-                myColor = myColor,
-                isMyTurn = isMyTurn,
-                statusText = statusText,
-                onMove = onMove,
-                onAcceptDraw = onAcceptDraw,
-                onDeclineDraw = onDeclineDraw,
-            )
+            Column(
+                modifier = Modifier
+                    .width(320.dp)
+                    .fillMaxHeight()
+                    .border(
+                        width = 1.dp,
+                        color = MaterialTheme.colorScheme.outline.copy(alpha = 0.25f),
+                    ),
+            ) {
+                moveList()
+                ChatHeader(wsStatus = wsStatus)
+                GameChatColumn(
+                    chat = chat,
+                    message = GameMessage::toChatMessage,
+                    currentUserIdentity = myIdentity,
+                    onLoadMore = onLoadMoreChat,
+                    onRetry = onRetryChat,
+                    onSend = onSendChat,
+                    modifier = Modifier.weight(1f),
+                    draft = draft,
+                    composerWindowInsets = ComposeBarDefaults.WindowInsets,
+                )
+            }
         }
     }
 }
 
+/** The state of play, the board between its players and the game's actions; [shown] is a replayed position. */
 @Composable
 private fun BoardPane(
     state: ChessGameUiState,
     game: Game,
-    myIdentity: String,
     myColor: Char,
     isMyTurn: Boolean,
     statusText: String,
+    times: GameTimes?,
+    shown: Position?,
+    replay: GameReplay,
     onMove: (String, String, String?) -> Unit,
     onAcceptDraw: () -> Unit,
     onDeclineDraw: () -> Unit,
+    onRematch: () -> Unit,
+    onDelete: () -> Unit,
 ) {
+    val myIdentity = state.identity
     val opponentName = game.opponentName(myIdentity)
+    val live = game.status == "active"
+    val fen = shown?.fen ?: game.fen
+    val score = state.score
+    val captured = remember(score, shown, replay.index) {
+        capturedPieces(score.start, if (shown == null) score.played else score.played.take(replay.index))
+    }
+    val lead = remember(fen) { materialLead(fen) }
 
-    val (capturedByWhite, capturedByBlack) = state.captured
-    val capturedByMe = if (myColor == 'w') capturedByWhite else capturedByBlack
-    val capturedByOpponent = if (myColor == 'w') capturedByBlack else capturedByWhite
+    @Composable
+    fun row(player: String, name: String, initials: String, colour: Char) {
+        val pieces = if (colour == 'w') captured.first else captured.second
+        GamePlayerBar(
+            player = player,
+            name = name,
+            initials = initials,
+            colour = if (colour == 'w') StoneColor.WHITE else StoneColor.BLACK,
+            label = stringResource(if (colour == 'w') R.string.chess_side_white else R.string.chess_side_black),
+            avatarUrl = playerAvatarUrl(game.id, player),
+            lead = if (colour == 'w') lead else -lead,
+            times = times,
+            captures = if (pieces.isEmpty()) null else {
+                { CapturedPiecesStrip(capturedByColor = colour, pieces = pieces) }
+            },
+        )
+    }
 
     Column(modifier = Modifier.fillMaxSize()) {
         GameStatusBar(
             status = statusText,
-            myTurn = if (game.status == "active") isMyTurn else null,
+            myTurn = if (live) isMyTurn else null,
+            drawOffered = live && game.drawOffer == myIdentity,
         ) {
-            GameHeaderStat(
-                label = if (myColor == 'w') stringResource(R.string.chess_side_white)
-                else stringResource(R.string.chess_side_black),
-                icon = {
-                    GameHeaderStoneDot(
-                        color = if (myColor == 'w') StoneColor.WHITE else StoneColor.BLACK,
-                    )
-                },
+            GameProgress(moves = score.moves.size, start = game.created, end = if (live) null else game.updated)
+        }
+
+        // A game that ended some other way keeps its offer, which nobody can
+        // then take: Accept comes back "Game is not active".
+        if (live && !game.drawOffer.isNullOrEmpty() && game.drawOffer != myIdentity) {
+            DrawBanner(
+                opponentName = opponentName,
+                onAccept = onAcceptDraw,
+                onDecline = onDeclineDraw,
+                acceptInFlight = state.isDrawAccepting,
+                declineInFlight = state.isDrawDeclining,
+                modifier = Modifier.padding(start = 8.dp, end = 8.dp, bottom = 8.dp),
             )
         }
 
-        val banner = drawBanner(
-            game = game,
-            myIdentity = myIdentity,
-            opponentName = opponentName,
-            onAccept = onAcceptDraw,
-            onDecline = onDeclineDraw,
-            acceptInFlight = state.isDrawAccepting,
-            declineInFlight = state.isDrawDeclining,
-        )
-        if (banner != null) {
-            Box(modifier = Modifier.padding(horizontal = 8.dp)) {
-                banner()
-            }
-            Spacer(modifier = Modifier.height(8.dp))
-        }
-
-        // The strips belong to the board, so the three sit as one group under
-        // the status strip, capped and centred across the pane.
-        Box(
+        GameBoardFrame(
             modifier = Modifier
-                .fillMaxWidth()
                 .weight(1f)
                 .padding(horizontal = 16.dp),
-            contentAlignment = Alignment.TopCenter,
+            opponent = {
+                row(game.opponentId(myIdentity), opponentName, opponentName, if (myColor == 'w') 'b' else 'w')
+            },
+            viewer = {
+                row(myIdentity, stringResource(MochiR.string.game_you), game.ownName(myIdentity), myColor)
+            },
+            below = {
+                if (!live) {
+                    GameActions(
+                        listOf(
+                            GameAction(
+                                label = stringResource(R.string.chess_rematch),
+                                icon = Icons.Outlined.Refresh,
+                                enabled = !state.isRematching,
+                                onClick = onRematch,
+                            ),
+                            GameAction(
+                                label = stringResource(R.string.chess_delete_game),
+                                icon = Icons.Outlined.Delete,
+                                enabled = !state.isDeleting,
+                                onClick = onDelete,
+                            ),
+                        ),
+                    )
+                }
+                GameReplayControls(replay)
+            },
         ) {
-            Column(modifier = Modifier.widthIn(max = BOARD_MAX_WIDTH)) {
-                // Opponent captures (= pieces taken by the local player) above.
-                CapturedPiecesStrip(
-                    capturedByColor = myColor,
-                    pieces = capturedByMe,
-                )
-                Spacer(modifier = Modifier.height(16.dp))
-
-                ChessBoard(
-                    fen = game.fen,
-                    myColor = myColor,
-                    isMyTurn = isMyTurn,
-                    gameStatus = game.status,
-                    onMove = onMove,
-                    lastMove = state.lastMove,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-
-                Spacer(modifier = Modifier.height(16.dp))
-
-                // My captures (= pieces opponent has taken) below — symmetric
-                // with the top strip so the visual hierarchy stays consistent
-                // with the board's orientation.
-                CapturedPiecesStrip(
-                    capturedByColor = if (myColor == 'w') 'b' else 'w',
-                    pieces = capturedByOpponent,
-                )
-            }
+            ChessBoard(
+                fen = fen,
+                myColor = myColor,
+                isMyTurn = isMyTurn,
+                gameStatus = game.status,
+                onMove = onMove,
+                lastMove = if (shown == null) score.last else shown.move?.let { move -> move.from to move.to },
+                modifier = Modifier.fillMaxWidth(),
+            )
         }
     }
 }
 
 // ---------- Header pieces ----------
 
+/** What a live game's players can do beside moving. */
 @Composable
 private fun GameActionsMenu(
     game: Game,
-    myIdentity: String,
     drawOffering: Boolean,
     resigning: Boolean,
-    rematching: Boolean,
-    deleting: Boolean,
     onOfferDraw: () -> Unit,
     onResign: () -> Unit,
-    onRematch: () -> Unit,
-    onDelete: () -> Unit,
 ) {
     var expanded by remember { mutableStateOf(false) }
     Box {
@@ -600,121 +633,74 @@ private fun GameActionsMenu(
             expanded = expanded,
             onDismissRequest = { expanded = false },
         ) {
-            if (game.status == "active") {
-                if (game.canOfferDraw) {
-                    MochiDropdownMenuItem(
-                        text = { Text(stringResource(R.string.chess_offer_draw)) },
-                        onClick = {
-                            expanded = false
-                            onOfferDraw()
-                        },
-                        leadingIcon = { Icon(Icons.Outlined.Handshake, contentDescription = null) },
-                        enabled = !drawOffering,
-                    )
-                }
+            if (game.canOfferDraw) {
                 MochiDropdownMenuItem(
-                    text = { Text(stringResource(R.string.chess_resign)) },
+                    text = { Text(stringResource(R.string.chess_offer_draw)) },
                     onClick = {
                         expanded = false
-                        onResign()
+                        onOfferDraw()
                     },
-                    leadingIcon = { Icon(Icons.Outlined.Flag, contentDescription = null) },
-                    enabled = !resigning,
-                )
-            } else {
-                MochiDropdownMenuItem(
-                    text = { Text(stringResource(R.string.chess_rematch)) },
-                    onClick = {
-                        expanded = false
-                        onRematch()
-                    },
-                    leadingIcon = { Icon(Icons.Outlined.Refresh, contentDescription = null) },
-                    enabled = !rematching,
-                )
-                MochiDropdownMenuItem(
-                    text = { Text(stringResource(R.string.chess_delete_game)) },
-                    onClick = {
-                        expanded = false
-                        onDelete()
-                    },
-                    leadingIcon = { Icon(Icons.Outlined.Delete, contentDescription = null) },
-                    enabled = !deleting,
+                    leadingIcon = { Icon(Icons.Outlined.Handshake, contentDescription = null) },
+                    enabled = !drawOffering,
                 )
             }
+            MochiDropdownMenuItem(
+                text = { Text(stringResource(R.string.chess_resign)) },
+                onClick = {
+                    expanded = false
+                    onResign()
+                },
+                leadingIcon = { Icon(Icons.Outlined.Flag, contentDescription = null) },
+                enabled = !resigning,
+            )
         }
     }
 }
 
+/** The opponent's offer of a draw, with its two answers. */
 @Composable
-private fun drawBanner(
-    game: Game,
-    myIdentity: String,
+private fun DrawBanner(
     opponentName: String,
     onAccept: () -> Unit,
     onDecline: () -> Unit,
     acceptInFlight: Boolean,
     declineInFlight: Boolean,
-): (@Composable () -> Unit)? {
-    // The server leaves draw_offer set on a game that ended some other way,
-    // so a resignation would otherwise keep offering a draw nobody can take —
-    // Accept came back "Game is not active".
-    if (game.status != "active") return null
-    val drawOffer = game.drawOffer
-    if (drawOffer.isNullOrEmpty()) return null
-    return {
-        Surface(
-            shape = RoundedCornerShape(8.dp),
-            color = MaterialTheme.colorScheme.surfaceVariant,
-            modifier = Modifier.fillMaxWidth(),
+    modifier: Modifier = Modifier,
+) {
+    Surface(
+        shape = RoundedCornerShape(8.dp),
+        color = MaterialTheme.colorScheme.surfaceVariant,
+        modifier = modifier.fillMaxWidth(),
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 12.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
         ) {
-            if (drawOffer == myIdentity) {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 12.dp, vertical = 8.dp),
-                ) {
-                    Text(
-                        text = stringResource(R.string.chess_draw_waiting, opponentName),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-            } else {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 12.dp, vertical = 8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text(
-                        text = stringResource(R.string.chess_draw_offered, opponentName),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        modifier = Modifier.weight(1f),
-                    )
-                    Spacer(modifier = Modifier.width(8.dp))
-                    MochiOutlinedButton(
-                        onClick = onDecline,
-                        enabled = !declineInFlight,
-                        contentPadding = androidx.compose.foundation.layout.PaddingValues(
-                            horizontal = 12.dp, vertical = 4.dp,
-                        ),
-                    ) {
-                        Text(stringResource(R.string.chess_draw_decline))
-                    }
-                    Spacer(modifier = Modifier.width(6.dp))
-                    MochiButton(
-                        onClick = onAccept,
-                        enabled = !acceptInFlight,
-                        contentPadding = androidx.compose.foundation.layout.PaddingValues(
-                            horizontal = 12.dp, vertical = 4.dp,
-                        ),
-                    ) {
-                        Icon(Icons.Default.Check, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
-                        Spacer(Modifier.width(ButtonDefaults.IconSpacing))
-                        Text(stringResource(R.string.chess_draw_accept))
-                    }
-                }
+            Text(
+                text = stringResource(R.string.chess_draw_offered, opponentName),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.weight(1f),
+            )
+            Spacer(modifier = Modifier.width(8.dp))
+            MochiOutlinedButton(
+                onClick = onDecline,
+                enabled = !declineInFlight,
+                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
+            ) {
+                Text(stringResource(R.string.chess_draw_decline))
+            }
+            Spacer(modifier = Modifier.width(6.dp))
+            MochiButton(
+                onClick = onAccept,
+                enabled = !acceptInFlight,
+                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
+            ) {
+                Icon(Icons.Default.Check, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
+                Spacer(Modifier.width(ButtonDefaults.IconSpacing))
+                Text(stringResource(R.string.chess_draw_accept))
             }
         }
     }
@@ -749,30 +735,6 @@ private fun ChatHeader(wsStatus: StreamWsStatus?) {
         }
     }
     HorizontalDivider()
-}
-
-@Composable
-private fun ChessMoveRow(message: GameChatMessage, isSent: Boolean) {
-    val san = message.body
-    val isCapture = san.contains('x')
-    // Separate sentences for the viewer: the verb agrees with its subject.
-    val text = when {
-        isSent && isCapture -> stringResource(R.string.chess_move_capture_you, san)
-        isSent -> stringResource(R.string.chess_move_played_you, san)
-        isCapture -> stringResource(R.string.chess_move_capture, message.name, san)
-        else -> stringResource(R.string.chess_move_played, message.name, san)
-    }
-    Row(
-        modifier = Modifier.fillMaxWidth().padding(vertical = 1.dp),
-        horizontalArrangement = Arrangement.Center,
-    ) {
-        Text(
-            text = text,
-            style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
-            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
-            textAlign = TextAlign.Center,
-        )
-    }
 }
 
 // ---------- Status text ----------
@@ -841,9 +803,6 @@ private fun EmptyState() {
         )
     }
 }
-
-/** Board width cap, matching go and words so every board reads the same size. */
-private val BOARD_MAX_WIDTH = 560.dp
 
 private fun GameMessage.toChatMessage(): GameChatMessage = GameChatMessage(
     id = id,

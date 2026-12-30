@@ -17,11 +17,9 @@
     <string name="go_delete_confirm">سڕینەوە</string>
     <string name="go_delete_message">ئەم یارییە لە لیستەکەت دەسڕێتەوە. ناتوانرێت بگەڕێنرێتەوە.</string>
     <string name="go_delete_title">یارییەکە بسڕدرێتەوە؟</string>
-    <string name="go_detail_title_with_size">%1$s (%2$s×%2$s)</string>
     <string name="go_draw_accept">وەرگرتن</string>
     <string name="go_draw_decline">ڕەتکردنەوە</string>
     <string name="go_draw_offered_received">%1$s پێشنیاری یەکسانی کرد</string>
-    <string name="go_draw_offered_waiting">یەکسانی پێشنیار کرا — چاوەڕێی %1$s</string>
     <string name="go_error_delete_failed">سڕینەوەی یاری سەرکەوتوو نەبوو</string>
     <string name="go_error_draw_accept_failed">وەرگرتنی یەکسانی سەرکەوتوو نەبوو</string>
     <string name="go_error_draw_decline_failed">ڕەتکردنەوەی یەکسانی سەرکەوتوو نەبوو</string>
@@ -41,7 +39,7 @@
     <string name="go_new_game_start">یاری دەستپێبکە</string>
     <string name="go_pass_confirm">تێپەڕاندن</string>
     <string name="go_pass_end_confirm">کۆتایی یارییەکە</string>
-    <string name="go_pass_end_message">%1$s هەروەها تێپەڕاند. پشتڕاستکردنەوە یاری کۆتایی پێدێنێت و تەختە دەپلێکێت.</string>
+    <string name="go_pass_end_message">%1$s هەروەها تێپەڕاند. پشتڕاستکردنەوە تەختەکە دەژمێرێت و خاڵێک پێشنیار دەکات کە هەردووکتان دەبێت لەسەری ڕێک بکەون.</string>
     <string name="go_pass_end_title">کۆتایی یارییەکە؟</string>
     <string name="go_pass_message">نۆرەکەت تێپەڕێنە و بیدە بە بەرامبەرەکەت.</string>
     <string name="go_pass_title">نۆرەکە تێپەڕێنیت؟</string>
@@ -81,6 +79,5 @@
     <string name="go_score_resume">بەردەوامبوونی یاری</string>
     <string name="go_error_score_resume_failed">بەردەوامبوونی یاری سەرکەوتوو نەبوو</string>
     <string name="go_error_score_accept_failed">وەرگرتنی خاڵ سەرکەوتوو نەبوو</string>
-    <string name="go_chat_player_passed">%1$s تێپەڕی</string>
-    <string name="go_chat_you_passed">تۆ نۆرەکەت تێپەڕاند</string>
+    <string name="go_board_shown">بەردەکە لە %1$s%2$s پیشان دراوە، دووبارە دەستی لێ بدە بۆ دانانی</string>
 </resources>

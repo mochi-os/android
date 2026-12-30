@@ -36,7 +36,6 @@
 
     <string name="chess_resign_message">ທ່ານແນ່ໃຈບໍວ່າຕ້ອງການຍອມແພ້? %1$s ຈະຊະນະເກມ.</string>
     <string name="chess_draw_offered">%1$s ສະເໜີສະເໝີ</string>
-    <string name="chess_draw_waiting">ສະເໜີສະເໝີ — ກຳລັງລໍຖ້າ %1$s</string>
     <string name="chess_status_checkmate_opponent_wins">ຮຸກຈົນ — %1$s ຊະນະ</string>
     <string name="chess_status_resigned_you">ທ່ານຍອມແພ້ — %1$s ຊະນະ</string>
     <string name="chess_status_resigned_opponent">%1$s ຍອມແພ້ — ທ່ານຊະນະ!</string>
@@ -48,7 +47,6 @@
     <string name="chess_piece_bishop">ບິດຊອບ</string>
     <string name="chess_piece_knight">ໄນທ໌</string>
     <string name="chess_piece_pawn">ເບີ້ຍ</string>
-    <string name="chess_move_played">%1$s ຫຼິ້ນ %2$s</string>
     <string name="chess_channel_name">Chess notifications</string>
     <string name="chess_channel_description">ການແຈ້ງເຕືອນກ່ຽວກັບການເຄື່ອນຍ້າຍໝາກຮຸກ, ການສະເໜີເສີຍ ແລະ ຜົນການແຂ່ງຂັນ.</string>
     <string name="chess_open_sidebar">ເປີດແຖບຂ້າງ</string>
@@ -58,11 +56,8 @@
     <string name="chess_ws_connecting">ກຳລັງເຊື່ອມຕໍ່…</string>
     <string name="chess_ws_disconnected">Offline</string>
     <string name="chess_ws_reconnecting">ກຳລັງເຊື່ອມຕໍ່ຄືນ…</string>
-    <string name="chess_move_capture">%1$s ໄດ້ເອົາ %2$s</string>
     <string name="chess_captured_multiplier">×%1$s</string>
 
     <string name="chess_piece_white">ຂາວ %1$s</string>
     <string name="chess_piece_black">ດຳ %1$s</string>
-    <string name="chess_move_played_you">ທ່ານຫຼິ້ນ %1$s</string>
-    <string name="chess_move_capture_you">ທ່ານໄດ້ເອົາ %1$s</string>
 </resources>

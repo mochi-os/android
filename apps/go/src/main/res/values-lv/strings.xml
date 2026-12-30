@@ -17,11 +17,9 @@
     <string name="go_delete_confirm">Dzēst</string>
     <string name="go_delete_message">Šī spēle tiks noņemta no jūsu saraksta. To nevar atsaukt.</string>
     <string name="go_delete_title">Dzēst spēli?</string>
-    <string name="go_detail_title_with_size">%1$s (%2$s×%2$s)</string>
     <string name="go_draw_accept">Pieņemt</string>
     <string name="go_draw_decline">Noraidīt</string>
     <string name="go_draw_offered_received">%1$s piedāvāja neizšķirtu</string>
-    <string name="go_draw_offered_waiting">Piedāvāts neizšķirts — gaida %1$s</string>
     <string name="go_error_delete_failed">Neizdevās dzēst spēli</string>
     <string name="go_error_draw_accept_failed">Neizdevās pieņemt neizšķirtu</string>
     <string name="go_error_draw_decline_failed">Neizdevās noraidīt neizšķirtu</string>
@@ -41,7 +39,7 @@
     <string name="go_new_game_start">Sākt spēli</string>
     <string name="go_pass_confirm">Izlaist</string>
     <string name="go_pass_end_confirm">Beigt spēli</string>
-    <string name="go_pass_end_message">%1$s arī izlaida. Apstiprinot, spēle beigsies un dēlis tiks novērtēts.</string>
+    <string name="go_pass_end_message">%1$s arī izlaida. Apstiprinot dēlis tiks saskaitīts un tiks piedāvāts rezultāts, par kuru jums abiem jāvienojas.</string>
     <string name="go_pass_end_title">Beigt spēli?</string>
     <string name="go_pass_message">Izlaist savu gājienu un nodot to pretiniekam.</string>
     <string name="go_pass_title">Izlaist gājienu?</string>
@@ -81,6 +79,5 @@
     <string name="go_score_resume">Atsākt spēli</string>
     <string name="go_error_score_resume_failed">Neizdevās atsākt spēli</string>
     <string name="go_error_score_accept_failed">Neizdevās pieņemt rezultātu</string>
-    <string name="go_chat_player_passed">%1$s izlaida gājienu</string>
-    <string name="go_chat_you_passed">Jūs izlaidāt gājienu</string>
+    <string name="go_board_shown">Akmens parādīts pie %1$s%2$s, pieskarieties vēlreiz, lai novietotu</string>
 </resources>

@@ -17,11 +17,9 @@
     <string name="go_delete_confirm">حذف</string>
     <string name="go_delete_message">ستتم إزالة هذه اللعبة من قائمتك. لا يمكن التراجع عن هذا.</string>
     <string name="go_delete_title">حذف اللعبة؟</string>
-    <string name="go_detail_title_with_size">%1$s (%2$s×%2$s)</string>
     <string name="go_draw_accept">قبول</string>
     <string name="go_draw_decline">رفض</string>
     <string name="go_draw_offered_received">عرض %1$s التعادل</string>
-    <string name="go_draw_offered_waiting">تم عرض التعادل — في انتظار %1$s</string>
     <string name="go_error_delete_failed">فشل حذف اللعبة</string>
     <string name="go_error_draw_accept_failed">فشل قبول التعادل</string>
     <string name="go_error_draw_decline_failed">فشل رفض التعادل</string>
@@ -41,7 +39,7 @@
     <string name="go_new_game_start">بدء اللعبة</string>
     <string name="go_pass_confirm">تخطي</string>
     <string name="go_pass_end_confirm">إنهاء اللعبة</string>
-    <string name="go_pass_end_message">مرر %1$s أيضًا. سينهي التأكيد اللعبة ويحسب نقاط اللوحة.</string>
+    <string name="go_pass_end_message">مرر %1$s أيضًا. سيحسب التأكيد نقاط اللوحة ويقترح نتيجة يتفق عليها كلاكما.</string>
     <string name="go_pass_end_title">إنهاء اللعبة؟</string>
     <string name="go_pass_message">تخط دورك ومرر إلى خصمك.</string>
     <string name="go_pass_title">تخطي الدور؟</string>
@@ -81,6 +79,5 @@
     <string name="go_score_resume">استئناف اللعب</string>
     <string name="go_error_score_resume_failed">فشل استئناف اللعب</string>
     <string name="go_error_score_accept_failed">فشل قبول النتيجة</string>
-    <string name="go_chat_player_passed">مرّر %1$s</string>
-    <string name="go_chat_you_passed">تخطيت دورك</string>
+    <string name="go_board_shown">الحجر معروض في %1$s%2$s، انقر مرة أخرى لوضعه</string>
 </resources>

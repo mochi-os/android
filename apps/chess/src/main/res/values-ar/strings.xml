@@ -36,7 +36,6 @@
 
     <string name="chess_resign_message">هل أنت متأكد أنك تريد الاستسلام؟ سيفوز %1$s باللعبة.</string>
     <string name="chess_draw_offered">عرض %1$s التعادل</string>
-    <string name="chess_draw_waiting">تم عرض التعادل — في انتظار %1$s</string>
     <string name="chess_status_checkmate_opponent_wins">كش ملك — فاز %1$s</string>
     <string name="chess_status_resigned_you">لقد استسلمت — %1$s يفوز</string>
     <string name="chess_status_resigned_opponent">%1$s استسلم — لقد فزت!</string>
@@ -48,20 +47,16 @@
     <string name="chess_piece_bishop">فيل</string>
     <string name="chess_piece_knight">حصان</string>
     <string name="chess_piece_pawn">بيدق</string>
-    <string name="chess_move_played">لعب %1$s %2$s</string>
     <string name="chess_captured_multiplier">×%1$s</string>
     <string name="chess_channel_description">إشعارات بشأن نقلات الشطرنج وعروض التعادل ونتائج المباريات.</string>
     <string name="chess_channel_name">إشعارات الشطرنج</string>
     <string name="chess_delete_message">تزيل اللعبة من قائمتك.</string>
     <string name="chess_delete_title">حذف اللعبة؟</string>
     <string name="chess_detail_unavailable">اللعبة غير متاحة</string>
-    <string name="chess_move_capture">%1$s أخذ %2$s</string>
     <string name="chess_open_sidebar">فتح الشريط الجانبي</string>
     <string name="chess_ws_connecting">جارٍ الاتصال…</string>
     <string name="chess_ws_disconnected">غير متصل</string>
     <string name="chess_ws_reconnecting">جارٍ إعادة الاتصال…</string>
     <string name="chess_piece_white">%1$s الأبيض</string>
     <string name="chess_piece_black">%1$s الأسود</string>
-    <string name="chess_move_played_you">لعبت %1$s</string>
-    <string name="chess_move_capture_you">أخذت %1$s</string>
 </resources>

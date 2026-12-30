@@ -439,4 +439,21 @@
     <string name="file_too_large">Faili kubwa sana</string>
     <string name="common_arrow">" → "</string>
     <string name="common_count_over">%1$s+</string>
+    <string name="game_you">Wewe</string>
+    <string name="game_time_used">Muda uliotumika</string>
+    <string name="game_draw_offered">Sare imependekezwa</string>
+    <string name="game_move_first">Hamisho la kwanza</string>
+    <string name="game_move_previous">Hamisho lililotangulia</string>
+    <string name="game_move_next">Hamisho linalofuata</string>
+    <string name="game_move_last">Hamisho la mwisho</string>
+    <string name="game_stats_title">Takwimu</string>
+    <string name="game_stats_played">Zilizochezwa</string>
+    <string name="game_stats_won">Ushindi</string>
+    <string name="game_stats_lost">Kushindwa</string>
+    <string name="game_stats_drawn">Sare</string>
+    <string name="game_stats_empty">Hakuna michezo iliyokamilika</string>
+    <plurals name="game_moves">
+        <item quantity="one">hamisho %1$s</item>
+        <item quantity="other">mahamisho %1$s</item>
+    </plurals>
 </resources>

@@ -17,11 +17,9 @@
     <string name="go_delete_confirm">ลบ</string>
     <string name="go_delete_message">เกมนี้จะถูกลบออกจากรายการของคุณ ไม่สามารถยกเลิกได้</string>
     <string name="go_delete_title">ลบเกม?</string>
-    <string name="go_detail_title_with_size">%1$s (%2$s×%2$s)</string>
     <string name="go_draw_accept">ยอมรับ</string>
     <string name="go_draw_decline">ปฏิเสธ</string>
     <string name="go_draw_offered_received">%1$s เสนอเสมอ</string>
-    <string name="go_draw_offered_waiting">เสนอเสมอแล้ว — กำลังรอ %1$s</string>
     <string name="go_error_delete_failed">ไม่สามารถลบเกมได้</string>
     <string name="go_error_draw_accept_failed">ไม่สามารถยอมรับการเสมอได้</string>
     <string name="go_error_draw_decline_failed">ไม่สามารถปฏิเสธการเสมอได้</string>
@@ -41,7 +39,7 @@
     <string name="go_new_game_start">เริ่มเกม</string>
     <string name="go_pass_confirm">ผ่าน</string>
     <string name="go_pass_end_confirm">จบเกม</string>
-    <string name="go_pass_end_message">%1$s ก็ผ่านตาเช่นกัน การยืนยันจะจบเกมและคิดคะแนนกระดาน</string>
+    <string name="go_pass_end_message">%1$s ก็ผ่านตาเช่นกัน การยืนยันจะนับกระดานและเสนอคะแนนที่คุณทั้งสองต้องตกลงกัน</string>
     <string name="go_pass_end_title">จบเกม?</string>
     <string name="go_pass_message">ข้ามตาของคุณและส่งต่อให้ฝ่ายตรงข้าม</string>
     <string name="go_pass_title">ผ่านตา?</string>
@@ -81,6 +79,5 @@
     <string name="go_score_resume">เล่นต่อ</string>
     <string name="go_error_score_resume_failed">ไม่สามารถเล่นต่อได้</string>
     <string name="go_error_score_accept_failed">ไม่สามารถยอมรับคะแนนได้</string>
-    <string name="go_chat_player_passed">%1$s ข้ามตา</string>
-    <string name="go_chat_you_passed">คุณผ่าน</string>
+    <string name="go_board_shown">แสดงหินที่ %1$s%2$s แตะอีกครั้งเพื่อวาง</string>
 </resources>

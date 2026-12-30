@@ -18,7 +18,7 @@ const val START = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
 
 /**
  * One move of a record: its SAN, its squares ("e2", "e4"), the side that
- * played it and the type of the piece it took, if any.
+ * played it, the type of the piece it took, if any, and the position after it.
  */
 data class Played(
     val san: String,
@@ -26,6 +26,7 @@ data class Played(
     val to: String,
     val side: Side,
     val captured: PieceType?,
+    val fen: String,
 )
 
 /**
@@ -159,6 +160,16 @@ class Record private constructor(
             return Record(start, tags, played, board)
         }
 
+        /** The record [moves] make from the standard start, in SAN; null when one is not legal. */
+        fun of(moves: List<String>): Record? {
+            val record = starting(START, loadPosition(START) ?: return null)
+            for (san in moves) {
+                val move = resolve(record.board, san) ?: return null
+                record.played += apply(record.board, move)
+            }
+            return record
+        }
+
         /** A record starting at [fen] with no moves, as chess.js's `load()` makes one. */
         private fun starting(fen: String, position: Board): Record {
             val tags = LinkedHashMap<String, String>()
@@ -289,7 +300,7 @@ private fun apply(board: Board, move: Move): Played {
     }
     val side = board.sideToMove
     board.doMove(move)
-    return Played(san, from, to, side, captured)
+    return Played(san, from, to, side, captured, fen(board))
 }
 
 /** [move]'s SAN on [board], as chess.js's `_moveToSan` writes it. */

@@ -443,4 +443,23 @@
     <string name="file_too_large">Файл завеликий</string>
     <string name="common_arrow">" → "</string>
     <string name="common_count_over">%1$s+</string>
+    <string name="game_you">Ви</string>
+    <string name="game_time_used">Витрачений час</string>
+    <string name="game_draw_offered">Запропоновано нічию</string>
+    <string name="game_move_first">Перший хід</string>
+    <string name="game_move_previous">Попередній хід</string>
+    <string name="game_move_next">Наступний хід</string>
+    <string name="game_move_last">Останній хід</string>
+    <string name="game_stats_title">Статистика</string>
+    <string name="game_stats_played">Зіграно</string>
+    <string name="game_stats_won">Перемога</string>
+    <string name="game_stats_lost">Поразка</string>
+    <string name="game_stats_drawn">Нічия</string>
+    <string name="game_stats_empty">Немає завершених ігор</string>
+    <plurals name="game_moves">
+        <item quantity="one">%1$s хід</item>
+        <item quantity="few">%1$s ходи</item>
+        <item quantity="many">%1$s ходів</item>
+        <item quantity="other">%1$s ходу</item>
+    </plurals>
 </resources>

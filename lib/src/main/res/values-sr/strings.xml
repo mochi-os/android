@@ -441,4 +441,22 @@
     <string name="file_too_large">Датотека је превелика</string>
     <string name="common_arrow">" → "</string>
     <string name="common_count_over">%1$s+</string>
+    <string name="game_you">Ти</string>
+    <string name="game_time_used">Утрошено време</string>
+    <string name="game_draw_offered">Понуђен реми</string>
+    <string name="game_move_first">Први потез</string>
+    <string name="game_move_previous">Претходни потез</string>
+    <string name="game_move_next">Следећи потез</string>
+    <string name="game_move_last">Последњи потез</string>
+    <string name="game_stats_title">Статистика</string>
+    <string name="game_stats_played">Одиграно</string>
+    <string name="game_stats_won">Победа</string>
+    <string name="game_stats_lost">Пораз</string>
+    <string name="game_stats_drawn">Нерешено</string>
+    <string name="game_stats_empty">Нема завршених игара</string>
+    <plurals name="game_moves">
+        <item quantity="one">%1$s потез</item>
+        <item quantity="few">%1$s потеза</item>
+        <item quantity="other">%1$s потеза</item>
+    </plurals>
 </resources>

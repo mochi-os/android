@@ -10,7 +10,7 @@ import androidx.compose.ui.res.stringResource
 import org.mochios.android.ui.components.DrawerItem
 import org.mochios.go.R
 import org.mochios.go.model.Game
-import org.mochios.go.model.opponentAvatarUrl
+import org.mochios.go.model.playerAvatarUrl
 
 /**
  * Drawer rows for the Go app: one per game, live games first, each headed by
@@ -22,15 +22,16 @@ import org.mochios.go.model.opponentAvatarUrl
 fun goDrawerItems(games: List<Game>, myIdentity: String): List<DrawerItem> {
     val activeLabel = stringResource(R.string.go_sidebar_active)
     val completedLabel = stringResource(R.string.go_sidebar_completed)
+    val waiting = stringResource(R.string.go_status_your_move)
     val active = games.filter { game -> game.isLive }
     val completed = games.filterNot { game -> game.isLive }
     return buildList {
-        for (game in active) add(game.toDrawerItem(myIdentity, activeLabel))
-        for (game in completed) add(game.toDrawerItem(myIdentity, completedLabel))
+        for (game in active) add(game.toDrawerItem(myIdentity, activeLabel, waiting))
+        for (game in completed) add(game.toDrawerItem(myIdentity, completedLabel, waiting))
     }
 }
 
-private fun Game.toDrawerItem(myIdentity: String, section: String): DrawerItem {
+private fun Game.toDrawerItem(myIdentity: String, section: String, waitingLabel: String): DrawerItem {
     val opponentId = opponentId(myIdentity)
     return DrawerItem(
         id = id,
@@ -38,11 +39,13 @@ private fun Game.toDrawerItem(myIdentity: String, section: String): DrawerItem {
         // Blank opponent id means no avatar asset path; the row still gets a
         // seeded initials circle from the drawer's seed-without-icon branch.
         avatarUrl = if (opponentId.isNotBlank()) {
-            opponentAvatarUrl(id, opponentId)
+            playerAvatarUrl(id, opponentId)
         } else {
             null
         },
         seed = opponentId,
         section = section,
+        // Until the identity is known no game is anyone's to move in.
+        waiting = waitingLabel.takeIf { myIdentity.isNotEmpty() && isTurnOf(myIdentity) },
     )
 }

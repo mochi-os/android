@@ -36,7 +36,6 @@
 
     <string name="chess_resign_message">Anjeun yakin hayang nyerah? %1$s bakal meunang kaulinan.</string>
     <string name="chess_draw_offered">%1$s nawarkeun séri</string>
-    <string name="chess_draw_waiting">Tawaran seri — ngantosan %1$s</string>
     <string name="chess_status_checkmate_opponent_wins">Skakmat — %1$s meunang</string>
     <string name="chess_status_resigned_you">Anjeun mundur — %1$s menang</string>
     <string name="chess_status_resigned_opponent">%1$s mundur — anjeun menang!</string>
@@ -48,7 +47,6 @@
     <string name="chess_piece_bishop">Gajah</string>
     <string name="chess_piece_knight">Kuda</string>
     <string name="chess_piece_pawn">Pion</string>
-    <string name="chess_move_played">%1$s maén %2$s</string>
     <string name="chess_channel_name">Chess notifications</string>
     <string name="chess_channel_description">Béwara ngeunaan léngkah bidak, tawaran seri, jeung hasil pertandingan.</string>
     <string name="chess_open_sidebar">Buka sidebar</string>
@@ -58,11 +56,8 @@
     <string name="chess_ws_connecting">Nyambungkeun…</string>
     <string name="chess_ws_disconnected">Offline</string>
     <string name="chess_ws_reconnecting">Nyambungkeun deui…</string>
-    <string name="chess_move_capture">%1$s nyokot %2$s</string>
     <string name="chess_captured_multiplier">×%1$s</string>
 
     <string name="chess_piece_white">Bodas %1$s</string>
     <string name="chess_piece_black">Hideung %1$s</string>
-    <string name="chess_move_played_you">Anjeun maén %1$s</string>
-    <string name="chess_move_capture_you">Anjeun nyokot %1$s</string>
 </resources>

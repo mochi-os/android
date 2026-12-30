@@ -17,11 +17,9 @@
     <string name="go_delete_confirm">நீக்கு</string>
     <string name="go_delete_message">இந்த விளையாட்டு உங்கள் பட்டியலிலிருந்து அகற்றப்படும். இதை மாற்ற முடியாது.</string>
     <string name="go_delete_title">விளையாட்டை நீக்கவா?</string>
-    <string name="go_detail_title_with_size">%1$s (%2$s×%2$s)</string>
     <string name="go_draw_accept">ஏற்றுக்கொள்</string>
     <string name="go_draw_decline">மறு</string>
     <string name="go_draw_offered_received">%1$s சமநிலை வழங்கினார்</string>
-    <string name="go_draw_offered_waiting">சமநிலை வழங்கப்பட்டது — %1$s-க்காக காத்திருக்கிறது</string>
     <string name="go_error_delete_failed">ஆட்டத்தை நீக்க முடியவில்லை</string>
     <string name="go_error_draw_accept_failed">டிராவை ஏற்க முடியவில்லை</string>
     <string name="go_error_draw_decline_failed">டிராவை மறுக்க முடியவில்லை</string>
@@ -41,7 +39,7 @@
     <string name="go_new_game_start">கேமை தொடங்கு</string>
     <string name="go_pass_confirm">தவிர்</string>
     <string name="go_pass_end_confirm">ஆட்டத்தை முடி</string>
-    <string name="go_pass_end_message">%1$s ஐயும் முறையைத் தாண்டினார். உறுதிப்படுத்துவது விளையாட்டை முடிவுக்குக் கொண்டுவந்து பலகையை மதிப்பெண்ணிடும்.</string>
+    <string name="go_pass_end_message">%1$s ஐயும் முறையைத் தாண்டினார். உறுதிப்படுத்துவது பலகையை எண்ணி, நீங்கள் இருவரும் ஒப்புக்கொள்ள வேண்டிய மதிப்பெண்ணை முன்மொழியும்.</string>
     <string name="go_pass_end_title">ஆட்டத்தை முடிக்கவா?</string>
     <string name="go_pass_message">உங்கள் முறையை தவிர்த்து உங்கள் எதிராளிக்கு அனுப்பவும்.</string>
     <string name="go_pass_title">முறையை தவிர்க்கவா?</string>
@@ -81,6 +79,5 @@
     <string name="go_score_resume">ஆட்டத்தைத் தொடர</string>
     <string name="go_error_score_resume_failed">ஆட்டத்தைத் தொடர முடியவில்லை</string>
     <string name="go_error_score_accept_failed">மதிப்பெண்ணை ஏற்க முடியவில்லை</string>
-    <string name="go_chat_player_passed">%1$s தவிர்த்தார்</string>
-    <string name="go_chat_you_passed">நீங்கள் தவிர்த்தீர்கள்</string>
+    <string name="go_board_shown">%1$s%2$s இல் கல் காட்டப்படுகிறது, வைக்க மீண்டும் தட்டவும்</string>
 </resources>

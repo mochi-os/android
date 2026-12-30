@@ -17,11 +17,9 @@
     <string name="go_delete_confirm">Sil</string>
     <string name="go_delete_message">Bu oyun listenizden kaldırılacaktır. Bu işlem geri alınamaz.</string>
     <string name="go_delete_title">Oyun silinsin mi?</string>
-    <string name="go_detail_title_with_size">%1$s (%2$s×%2$s)</string>
     <string name="go_draw_accept">Kabul et</string>
     <string name="go_draw_decline">Reddet</string>
     <string name="go_draw_offered_received">%1$s beraberlik teklif etti</string>
-    <string name="go_draw_offered_waiting">Beraberlik teklif edildi — %1$s bekleniyor</string>
     <string name="go_error_delete_failed">Oyun silinemedi</string>
     <string name="go_error_draw_accept_failed">Beraberlik kabul edilemedi</string>
     <string name="go_error_draw_decline_failed">Beraberlik reddedilemedi</string>
@@ -41,7 +39,7 @@
     <string name="go_new_game_start">Oyunu başlat</string>
     <string name="go_pass_confirm">Pas</string>
     <string name="go_pass_end_confirm">Oyunu bitir</string>
-    <string name="go_pass_end_message">%1$s de pas geçti. Onaylamak oyunu bitirecek ve tahtayı puanlayacak.</string>
+    <string name="go_pass_end_message">%1$s de pas geçti. Onaylamak tahtayı sayacak ve ikinizin de üzerinde anlaşması gereken bir skor önerecek.</string>
     <string name="go_pass_end_title">Oyun bitsin mi?</string>
     <string name="go_pass_message">Sıranı atla ve rakibine geç.</string>
     <string name="go_pass_title">Sıra geçilsin mi?</string>
@@ -81,6 +79,5 @@
     <string name="go_score_resume">Oyunu sürdür</string>
     <string name="go_error_score_resume_failed">Oyun sürdürülemedi</string>
     <string name="go_error_score_accept_failed">Skor kabul edilemedi</string>
-    <string name="go_chat_player_passed">%1$s pas geçti</string>
-    <string name="go_chat_you_passed">Pas geçtin</string>
+    <string name="go_board_shown">Taş %1$s%2$s konumunda gösteriliyor, yerleştirmek için tekrar dokunun</string>
 </resources>

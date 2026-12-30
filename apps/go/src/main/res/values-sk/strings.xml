@@ -17,11 +17,9 @@
     <string name="go_delete_confirm">Odstrániť</string>
     <string name="go_delete_message">Táto hra bude odstránená z vášho zoznamu. Túto akciu nemožno vrátiť späť.</string>
     <string name="go_delete_title">Odstrániť hru?</string>
-    <string name="go_detail_title_with_size">%1$s (%2$s×%2$s)</string>
     <string name="go_draw_accept">Prijať</string>
     <string name="go_draw_decline">Odmietnuť</string>
     <string name="go_draw_offered_received">%1$s ponúkol remízu</string>
-    <string name="go_draw_offered_waiting">Ponúknutá remíza — čaká sa na %1$s</string>
     <string name="go_error_delete_failed">Nepodarilo sa zmazať hru</string>
     <string name="go_error_draw_accept_failed">Nepodarilo sa prijať remízu</string>
     <string name="go_error_draw_decline_failed">Nepodarilo sa odmietnuť remízu</string>
@@ -41,7 +39,7 @@
     <string name="go_new_game_start">Začať hru</string>
     <string name="go_pass_confirm">Prejsť</string>
     <string name="go_pass_end_confirm">Ukončiť hru</string>
-    <string name="go_pass_end_message">%1$s tiež preskočil. Potvrdenie ukončí hru a vyhodnotí dosku.</string>
+    <string name="go_pass_end_message">%1$s tiež preskočil. Potvrdenie spočíta dosku a navrhne skóre, na ktorom sa obaja musíte zhodnúť.</string>
     <string name="go_pass_end_title">Ukončiť hru?</string>
     <string name="go_pass_message">Preskočte ťah a podajte ho súperovi.</string>
     <string name="go_pass_title">Vynechať ťah?</string>
@@ -81,6 +79,5 @@
     <string name="go_score_resume">Pokračovať v hre</string>
     <string name="go_error_score_resume_failed">Nepodarilo sa pokračovať v hre</string>
     <string name="go_error_score_accept_failed">Nepodarilo sa prijať skóre</string>
-    <string name="go_chat_player_passed">%1$s vynechal ťah</string>
-    <string name="go_chat_you_passed">Pasovali ste</string>
+    <string name="go_board_shown">Kameň je zobrazený na %1$s%2$s, ďalším ťuknutím ho umiestnite</string>
 </resources>

@@ -17,11 +17,9 @@
     <string name="go_delete_confirm">Löschen</string>
     <string name="go_delete_message">Diese Partie wird aus Ihrer Liste entfernt. Dies kann nicht rückgängig gemacht werden.</string>
     <string name="go_delete_title">Spiel löschen?</string>
-    <string name="go_detail_title_with_size">%1$s (%2$s×%2$s)</string>
     <string name="go_draw_accept">Annehmen</string>
     <string name="go_draw_decline">Ablehnen</string>
     <string name="go_draw_offered_received">%1$s hat ein Remis angeboten</string>
-    <string name="go_draw_offered_waiting">Remis angeboten — Warten auf %1$s</string>
     <string name="go_error_delete_failed">Spiel konnte nicht gelöscht werden</string>
     <string name="go_error_draw_accept_failed">Unentschieden konnte nicht angenommen werden</string>
     <string name="go_error_draw_decline_failed">Unentschieden konnte nicht abgelehnt werden</string>
@@ -41,7 +39,7 @@
     <string name="go_new_game_start">Spiel starten</string>
     <string name="go_pass_confirm">Passen</string>
     <string name="go_pass_end_confirm">Spiel beenden</string>
-    <string name="go_pass_end_message">%1$s hat ebenfalls gepasst. Bestätigen beendet das Spiel und wertet das Brett aus.</string>
+    <string name="go_pass_end_message">%1$s hat ebenfalls gepasst. Bestätigen zählt das Brett aus und schlägt eine Punktzahl vor, der Sie beide zustimmen müssen.</string>
     <string name="go_pass_end_title">Spiel beenden?</string>
     <string name="go_pass_message">Überspringen Sie Ihren Zug und geben Sie an Ihren Gegner ab.</string>
     <string name="go_pass_title">Zug überspringen?</string>
@@ -81,6 +79,5 @@
     <string name="go_score_resume">Spiel fortsetzen</string>
     <string name="go_error_score_resume_failed">Spiel konnte nicht fortgesetzt werden</string>
     <string name="go_error_score_accept_failed">Punktzahl konnte nicht angenommen werden</string>
-    <string name="go_chat_player_passed">%1$s hat gepasst</string>
-    <string name="go_chat_you_passed">Sie haben gepasst</string>
+    <string name="go_board_shown">Stein auf %1$s%2$s angezeigt, zum Setzen erneut tippen</string>
 </resources>

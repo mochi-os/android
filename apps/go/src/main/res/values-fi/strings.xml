@@ -17,11 +17,9 @@
     <string name="go_delete_confirm">Poista</string>
     <string name="go_delete_message">Tämä peli poistetaan luettelostasi. Tätä ei voi kumota.</string>
     <string name="go_delete_title">Poistetaanko peli?</string>
-    <string name="go_detail_title_with_size">%1$s (%2$s×%2$s)</string>
     <string name="go_draw_accept">Hyväksy</string>
     <string name="go_draw_decline">Hylkää</string>
     <string name="go_draw_offered_received">%1$s tarjosi tasapeliä</string>
-    <string name="go_draw_offered_waiting">Tasapeliä tarjottu — odotetaan pelaajaa %1$s</string>
     <string name="go_error_delete_failed">Pelin poistaminen epäonnistui</string>
     <string name="go_error_draw_accept_failed">Tasapelin hyväksyminen epäonnistui</string>
     <string name="go_error_draw_decline_failed">Tasapelin hylkääminen epäonnistui</string>
@@ -41,7 +39,7 @@
     <string name="go_new_game_start">Aloita peli</string>
     <string name="go_pass_confirm">Passaa</string>
     <string name="go_pass_end_confirm">Päätä peli</string>
-    <string name="go_pass_end_message">%1$s myös passasi. Vahvistaminen päättää pelin ja laskee laudan pisteet.</string>
+    <string name="go_pass_end_message">%1$s myös passasi. Vahvistaminen laskee laudan ja ehdottaa pisteet, joista teidän molempien on sovittava.</string>
     <string name="go_pass_end_title">Päätetäänkö peli?</string>
     <string name="go_pass_message">Ohita vuorosi ja anna vastustajalle.</string>
     <string name="go_pass_title">Passaatko vuoron?</string>
@@ -81,6 +79,5 @@
     <string name="go_score_resume">Jatka peliä</string>
     <string name="go_error_score_resume_failed">Pelin jatkaminen epäonnistui</string>
     <string name="go_error_score_accept_failed">Pisteiden hyväksyminen epäonnistui</string>
-    <string name="go_chat_player_passed">%1$s passasi</string>
-    <string name="go_chat_you_passed">Passasit</string>
+    <string name="go_board_shown">Kivi näkyy kohdassa %1$s%2$s, aseta se napauttamalla uudelleen</string>
 </resources>

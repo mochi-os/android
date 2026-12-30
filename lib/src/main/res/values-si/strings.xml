@@ -439,4 +439,21 @@
     <string name="file_too_large">ගොනුව ඉතා විශාලයි</string>
     <string name="common_arrow">" → "</string>
     <string name="common_count_over">%1$s+</string>
+    <string name="game_you">ඔබ</string>
+    <string name="game_time_used">භාවිත කළ කාලය</string>
+    <string name="game_draw_offered">සමතය ඉදිරිපත් කර ඇත</string>
+    <string name="game_move_first">පළමු ගමන</string>
+    <string name="game_move_previous">පෙර ගමන</string>
+    <string name="game_move_next">ඊළඟ ගමන</string>
+    <string name="game_move_last">අවසන් ගමන</string>
+    <string name="game_stats_title">සංඛ්‍යාලේඛන</string>
+    <string name="game_stats_played">ක්‍රීඩා කළ</string>
+    <string name="game_stats_won">ජය</string>
+    <string name="game_stats_lost">පරාජය</string>
+    <string name="game_stats_drawn">සම</string>
+    <string name="game_stats_empty">නිම වූ ක්‍රීඩා නැත</string>
+    <plurals name="game_moves">
+        <item quantity="one">ගමන් %1$s</item>
+        <item quantity="other">ගමන් %1$s</item>
+    </plurals>
 </resources>

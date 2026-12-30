@@ -5,9 +5,7 @@
 
 package org.mochios.android.ui.components
 
-import org.mochios.android.api.OwnedAddress
 import androidx.compose.foundation.background
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -19,11 +17,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.AssistChip
-import androidx.compose.material3.AssistChipDefaults
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Timer
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -31,98 +28,68 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
+import org.mochios.android.R
+import org.mochios.android.i18n.LocalFormat
 import org.mochios.android.ui.theme.LocalSpacing
 
 /** Stone colour used by [GameHeaderStoneDot] in chess/go. */
 enum class StoneColor { WHITE, BLACK }
 
-/**
- * Game identity for a detail screen's top bar: the opponent's avatar and the
- * game's title on one line. The status line lives in the content area, under
- * the bar — see [GameStatusLine].
- */
+/** A detail screen's top bar title, on one line; the players' avatars sit by the board. */
 @Composable
-fun GameTopBarTitle(
-    title: String,
-    opponentFingerprint: String? = null,
-    opponentName: String? = null,
-    avatarUrl: OwnedAddress? = null,
-    modifier: Modifier = Modifier,
-) {
-    Row(
+fun GameTopBarTitle(title: String, modifier: Modifier = Modifier) {
+    Text(
+        text = title,
         modifier = modifier,
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        if (opponentFingerprint != null) {
-            EntityAvatar(
-                name = opponentName ?: title,
-                src = avatarUrl,
-                seed = opponentFingerprint,
-                size = 32.dp,
-            )
-            Spacer(Modifier.width(LocalSpacing.current.gap(8.dp)))
-        }
-        Text(
-            text = title,
-            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
-            color = MaterialTheme.colorScheme.onSurface,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-        )
-    }
+        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
+        color = MaterialTheme.colorScheme.onSurface,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
+    )
 }
 
 /**
- * The strip under a detail screen's top bar: the [stats] chips on one line
- * that scrolls sideways across the full width of the pane, with whose move it is on the line below. A long
- * player name or a four-player game used to squeeze both onto one line,
- * leaving the status broken across two characters and the last chip cut to a
- * dot. [myTurn] draws a coloured dot before the status; pass null once the
- * game ends.
+ * The strip under a detail screen's top bar: the state of play, and one quiet
+ * line of [meta] under it. [myTurn] draws a coloured dot before the status;
+ * pass null once the game ends. [drawOffered] says the viewer's own offer of a
+ * draw is waiting for its answer.
  */
 @Composable
 fun GameStatusBar(
     status: String,
     myTurn: Boolean? = null,
     modifier: Modifier = Modifier,
-    stats: @Composable RowScope.() -> Unit,
+    drawOffered: Boolean = false,
+    meta: @Composable RowScope.() -> Unit,
 ) {
     val spacing = LocalSpacing.current
+    val muted = MaterialTheme.colorScheme.onSurfaceVariant
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .padding(vertical = spacing.gap(8.dp)),
-        verticalArrangement = Arrangement.spacedBy(spacing.gap(6.dp)),
+            .padding(horizontal = STATUS_GUTTER, vertical = spacing.gap(8.dp)),
+        verticalArrangement = Arrangement.spacedBy(spacing.gap(4.dp)),
     ) {
-        // The scroller spans the pane so the chips run to both edges; the
-        // gutter is padding on its content, which scrolls with it. It matches
-        // the top bar's 16 dp gutter at rest.
         Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .horizontalScroll(rememberScrollState())
-                .padding(horizontal = STATUS_GUTTER),
-            horizontalArrangement = Arrangement.spacedBy(spacing.gap(6.dp)),
-            verticalAlignment = Alignment.CenterVertically,
-            content = stats,
-        )
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = STATUS_GUTTER),
+            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
             verticalAlignment = Alignment.CenterVertically,
         ) {
             if (myTurn != null) {
                 val dotColor = if (myTurn) {
                     Color(0xFF10B981) // emerald-500
                 } else {
-                    MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.3f)
+                    muted.copy(alpha = 0.3f)
                 }
                 Box(
                     modifier = Modifier
@@ -132,80 +99,66 @@ fun GameStatusBar(
                 )
                 Spacer(Modifier.width(spacing.gap(6.dp)))
             }
+            val offered = stringResource(R.string.game_draw_offered)
             Text(
-                text = status,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                text = buildAnnotatedString {
+                    append(status)
+                    if (drawOffered) {
+                        withStyle(SpanStyle(color = muted, fontWeight = FontWeight.Normal)) {
+                            append(SEPARATOR)
+                            append(offered)
+                        }
+                    }
+                },
+                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
+                color = MaterialTheme.colorScheme.onSurface,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
         }
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(spacing.gap(4.dp)),
+            content = meta,
+        )
     }
 }
 
 /**
- * One stat in [GameStatusBar], drawn as a Material assist chip so it stays
- * legible at arm's length. [isHighlighted] tints the side to move, [isMe]
- * underlines the viewer's own, and [srLabel] carries the meaning when the icon
- * alone does. The chip is a readout, not a control: its click is a no-op.
+ * [GameStatusBar]'s line for chess and go: the board's [size], if it can vary,
+ * how long the game has run from [start], up to [end] or still running, and its
+ * number of [moves].
  */
 @Composable
-fun RowScope.GameHeaderStat(
-    label: String,
-    value: String? = null,
-    icon: (@Composable () -> Unit)? = null,
-    srLabel: String? = null,
-    isHighlighted: Boolean = false,
-    isMe: Boolean = false,
-) {
-    val container = if (isHighlighted) {
-        MaterialTheme.colorScheme.primary.copy(alpha = 0.15f)
-    } else {
-        MaterialTheme.colorScheme.surfaceVariant
+fun RowScope.GameProgress(moves: Int, start: Long, end: Long?, size: String? = null) {
+    val now = rememberNow(running = end == null)
+    if (size != null) {
+        GameMeta(size)
+        GameMeta("·")
     }
-    val chipModifier = if (srLabel != null) {
-        Modifier.semantics { contentDescription = srLabel }
-    } else {
-        Modifier
-    }
-    AssistChip(
-        onClick = {},
-        modifier = chipModifier,
-        colors = AssistChipDefaults.assistChipColors(
-            containerColor = container,
-            labelColor = MaterialTheme.colorScheme.onSurface,
+    Icon(
+        imageVector = Icons.Outlined.Timer,
+        contentDescription = null,
+        modifier = Modifier.size(14.dp),
+        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+    GameMeta(formatTimeUsed((end ?: now) - start))
+    GameMeta("·")
+    GameMeta(pluralStringResource(R.plurals.game_moves, moves, LocalFormat.current.formatNumber(moves)))
+}
+
+/** One muted word or figure of [GameStatusBar]'s second line. */
+@Composable
+fun GameMeta(text: String, modifier: Modifier = Modifier, strong: Boolean = false) {
+    Text(
+        text = text,
+        modifier = modifier,
+        style = MaterialTheme.typography.bodySmall.copy(
+            fontWeight = if (strong) FontWeight.Medium else FontWeight.Normal,
         ),
-        leadingIcon = icon,
-        label = {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(LocalSpacing.current.gap(4.dp)),
-                modifier = Modifier.widthIn(max = 160.dp),
-            ) {
-                Text(
-                    text = label,
-                    style = MaterialTheme.typography.labelLarge.copy(
-                        textDecoration = if (isMe) {
-                            TextDecoration.Underline
-                        } else {
-                            TextDecoration.None
-                        },
-                    ),
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-                if (value != null) {
-                    Text(
-                        text = value,
-                        style = MaterialTheme.typography.labelLarge.copy(
-                            fontWeight = FontWeight.SemiBold,
-                        ),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
-            }
-        },
+        color = if (strong) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
     )
 }
 
@@ -220,7 +173,7 @@ fun GameHeaderStoneDot(color: StoneColor) {
     when (color) {
         StoneColor.BLACK -> {
             fill = Color(0xFF1F2937) // gray-800
-            ring = Color(0xFF374151) // gray-700
+            ring = Color(0xFF6B7280) // gray-500
         }
         StoneColor.WHITE -> {
             fill = Color(0xFFF3F4F6) // gray-100
@@ -238,3 +191,5 @@ fun GameHeaderStoneDot(color: StoneColor) {
 
 /** Gutter on the status strip's content, matching the top bar's, which keeps its size at every density. */
 private val STATUS_GUTTER = 16.dp
+
+private const val SEPARATOR = " · "

@@ -442,4 +442,23 @@
     <string name="file_too_large">Soubor je příliš velký</string>
     <string name="common_arrow">" → "</string>
     <string name="common_count_over">%1$s+</string>
+    <string name="game_you">Vy</string>
+    <string name="game_time_used">Spotřebovaný čas</string>
+    <string name="game_draw_offered">Nabídnuta remíza</string>
+    <string name="game_move_first">První tah</string>
+    <string name="game_move_previous">Předchozí tah</string>
+    <string name="game_move_next">Další tah</string>
+    <string name="game_move_last">Poslední tah</string>
+    <string name="game_stats_title">Statistiky</string>
+    <string name="game_stats_played">Odehráno</string>
+    <string name="game_stats_won">Výhra</string>
+    <string name="game_stats_lost">Prohra</string>
+    <string name="game_stats_drawn">Remíza</string>
+    <string name="game_stats_empty">Žádné dokončené hry</string>
+    <plurals name="game_moves">
+        <item quantity="one">%1$s tah</item>
+        <item quantity="few">%1$s tahy</item>
+        <item quantity="many">%1$s tahu</item>
+        <item quantity="other">%1$s tahů</item>
+    </plurals>
 </resources>

@@ -439,4 +439,21 @@
     <string name="file_too_large">கோப்பு மிகப் பெரியது</string>
     <string name="common_arrow">" → "</string>
     <string name="common_count_over">%1$s+</string>
+    <string name="game_you">நீங்கள்</string>
+    <string name="game_time_used">பயன்படுத்திய நேரம்</string>
+    <string name="game_draw_offered">சமநிலை முன்மொழியப்பட்டது</string>
+    <string name="game_move_first">முதல் நகர்வு</string>
+    <string name="game_move_previous">முந்தைய நகர்வு</string>
+    <string name="game_move_next">அடுத்த நகர்வு</string>
+    <string name="game_move_last">கடைசி நகர்வு</string>
+    <string name="game_stats_title">புள்ளிவிவரங்கள்</string>
+    <string name="game_stats_played">விளையாடியவை</string>
+    <string name="game_stats_won">வெற்றி</string>
+    <string name="game_stats_lost">தோல்வி</string>
+    <string name="game_stats_drawn">சமநிலை</string>
+    <string name="game_stats_empty">முடிந்த விளையாட்டுகள் இல்லை</string>
+    <plurals name="game_moves">
+        <item quantity="one">%1$s நகர்வு</item>
+        <item quantity="other">%1$s நகர்வுகள்</item>
+    </plurals>
 </resources>

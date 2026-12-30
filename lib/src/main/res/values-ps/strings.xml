@@ -439,4 +439,21 @@
     <string name="file_too_large">فایل ډیر لوی دی</string>
     <string name="common_arrow">" ← "</string>
     <string name="common_count_over">%1$s+</string>
+    <string name="game_you">تاسو</string>
+    <string name="game_time_used">کارول شوی وخت</string>
+    <string name="game_draw_offered">د مساوي وړاندیز وشو</string>
+    <string name="game_move_first">لومړی حرکت</string>
+    <string name="game_move_previous">مخکینی حرکت</string>
+    <string name="game_move_next">راتلونکی حرکت</string>
+    <string name="game_move_last">وروستی حرکت</string>
+    <string name="game_stats_title">احصایې</string>
+    <string name="game_stats_played">لوبېدلي</string>
+    <string name="game_stats_won">بری</string>
+    <string name="game_stats_lost">بایلل</string>
+    <string name="game_stats_drawn">مساوي</string>
+    <string name="game_stats_empty">هیڅ بشپړې شوې لوبې نشته</string>
+    <plurals name="game_moves">
+        <item quantity="one">%1$s حرکت</item>
+        <item quantity="other">%1$s حرکتونه</item>
+    </plurals>
 </resources>

@@ -17,11 +17,9 @@
     <string name="go_delete_confirm">Jê bibe</string>
     <string name="go_delete_message">Ev lîstik dê ji lîsteya we were derxistin. Ev nayê paşvexistin.</string>
     <string name="go_delete_title">Lîstik jê bibe?</string>
-    <string name="go_detail_title_with_size">%1$s (%2$s×%2$s)</string>
     <string name="go_draw_accept">Qebûl bike</string>
     <string name="go_draw_decline">Red bike</string>
     <string name="go_draw_offered_received">%1$s pêşniyara wekheviyê kir</string>
-    <string name="go_draw_offered_waiting">Wekheviyek hat pêşniyarkirin — li bendê ye %1$s</string>
     <string name="go_error_delete_failed">Jêbirina lîstikê neserkeftî bû</string>
     <string name="go_error_draw_accept_failed">Qebûlkirina wekheviyê neserkeftî bû</string>
     <string name="go_error_draw_decline_failed">Redkirina wekheviyê neserkeftî bû</string>
@@ -41,7 +39,7 @@
     <string name="go_new_game_start">Lîstikê dest pê bike</string>
     <string name="go_pass_confirm">Bibihure</string>
     <string name="go_pass_end_confirm">Lîstik biqedîne</string>
-    <string name="go_pass_end_message">%1$s jî bihurî. Pejirandin dê lîstikê biqedîne û tabloyê puanê dike.</string>
+    <string name="go_pass_end_message">%1$s jî bihurî. Pejirandin dê tabloyê bijmêre û skorek pêşniyar bike ku divê hûn herdu li ser lihev bikin.</string>
     <string name="go_pass_end_title">Lîstik biqede?</string>
     <string name="go_pass_message">Dora xwe bibihure û bide hember.</string>
     <string name="go_pass_title">Dora xwe bibihurî?</string>
@@ -81,6 +79,5 @@
     <string name="go_score_resume">Lîstikê bidomîne</string>
     <string name="go_error_score_resume_failed">Domandina lîstikê neserkeftî bû</string>
     <string name="go_error_score_accept_failed">Qebûlkirina skorê neserkeftî bû</string>
-    <string name="go_chat_player_passed">%1$s derbas kir</string>
-    <string name="go_chat_you_passed">Te dora xwe derbas kir</string>
+    <string name="go_board_shown">Kevir li %1$s%2$s tê nîşandan, ji bo danînê dîsa bitikîne</string>
 </resources>

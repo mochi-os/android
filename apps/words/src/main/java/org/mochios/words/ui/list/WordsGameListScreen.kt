@@ -11,11 +11,11 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.clickable
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.BarChart
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -31,8 +31,6 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -46,7 +44,6 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import kotlinx.coroutines.launch
-import org.mochios.android.api.userMessage
 import org.mochios.android.ui.components.DrawerActionRow
 import org.mochios.android.ui.components.EmptyState
 import org.mochios.android.ui.components.ErrorState
@@ -74,6 +71,7 @@ fun WordsGameListScreen(
     onGameClick: (String) -> Unit,
     onGameClosed: () -> Unit,
     onNewGame: () -> Unit,
+    onStatistics: () -> Unit,
     onOpenNotifications: () -> Unit,
     viewModel: WordsGameListViewModel = hiltViewModel(),
 ) {
@@ -98,6 +96,11 @@ fun WordsGameListScreen(
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
 
+    // A move made or received since the last read changes which games wait.
+    LaunchedEffect(drawerState.targetValue) {
+        if (drawerState.targetValue == DrawerValue.Open) viewModel.refresh()
+    }
+
     MochiListDrawer(
         drawerState = drawerState,
         items = wordsDrawerItems(
@@ -116,6 +119,14 @@ fun WordsGameListScreen(
                 onClick = {
                     drawerScope.launch { drawerState.close() }
                     onNewGame()
+                },
+            )
+            DrawerActionRow(
+                title = stringResource(MochiR.string.game_stats_title),
+                icon = Icons.Outlined.BarChart,
+                onClick = {
+                    drawerScope.launch { drawerState.close() }
+                    onStatistics()
                 },
             )
         },

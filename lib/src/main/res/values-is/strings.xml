@@ -439,4 +439,21 @@
     <string name="file_too_large">Skrá of stór</string>
     <string name="common_arrow">" → "</string>
     <string name="common_count_over">%1$s+</string>
+    <string name="game_you">Þú</string>
+    <string name="game_time_used">Notaður tími</string>
+    <string name="game_draw_offered">Jafntefli boðið</string>
+    <string name="game_move_first">Fyrsti leikur</string>
+    <string name="game_move_previous">Fyrri leikur</string>
+    <string name="game_move_next">Næsti leikur</string>
+    <string name="game_move_last">Síðasti leikur</string>
+    <string name="game_stats_title">Tölfræði</string>
+    <string name="game_stats_played">Spilað</string>
+    <string name="game_stats_won">Sigur</string>
+    <string name="game_stats_lost">Tap</string>
+    <string name="game_stats_drawn">Jafntefli</string>
+    <string name="game_stats_empty">Engum leikjum lokið</string>
+    <plurals name="game_moves">
+        <item quantity="one">%1$s leikur</item>
+        <item quantity="other">%1$s leikir</item>
+    </plurals>
 </resources>

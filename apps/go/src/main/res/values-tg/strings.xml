@@ -17,11 +17,9 @@
     <string name="go_delete_confirm">Нест кардан</string>
     <string name="go_delete_message">Ин бозӣ аз рӯйхати шумо хориҷ карда мешавад. Инро бекор кардан мумкин нест.</string>
     <string name="go_delete_title">Бозӣ нест карда шавад?</string>
-    <string name="go_detail_title_with_size">%1$s (%2$s×%2$s)</string>
     <string name="go_draw_accept">Қабул кардан</string>
     <string name="go_draw_decline">Рад кардан</string>
     <string name="go_draw_offered_received">%1$s баробариро пешниҳод кард</string>
-    <string name="go_draw_offered_waiting">Қарор пешниҳод шуд — мунтазири %1$s</string>
     <string name="go_error_delete_failed">Ҳазфи бозӣ ба анҷом нарасид</string>
     <string name="go_error_draw_accept_failed">Қабули қарор ба анҷом нарасид</string>
     <string name="go_error_draw_decline_failed">Рад кардани қарор ба анҷом нарасид</string>
@@ -41,7 +39,7 @@
     <string name="go_new_game_start">Бозӣ оғоз кунед</string>
     <string name="go_pass_confirm">Гузар</string>
     <string name="go_pass_end_confirm">Бозиро ба охир расонед</string>
-    <string name="go_pass_end_message">%1$s низ гузашт. Тасдиқ кардан бозиро ба охир мерасонад ва тахтаро ҳисоб мекунад.</string>
+    <string name="go_pass_end_message">%1$s низ гузашт. Тасдиқ кардан тахтаро ҳисоб мекунад ва натиҷаеро пешниҳод мекунад, ки ҳар дуи шумо бояд ба он розӣ шавед.</string>
     <string name="go_pass_end_title">Бозиро ба охир расонем?</string>
     <string name="go_pass_message">Навбати худро гузаронед ва ба ҳариф диҳед.</string>
     <string name="go_pass_title">Навбатро гузаронед?</string>
@@ -81,6 +79,5 @@
     <string name="go_score_resume">Бозиро идома додан</string>
     <string name="go_error_score_resume_failed">Идома додани бозӣ ба анҷом нарасид</string>
     <string name="go_error_score_accept_failed">Қабули натиҷа ба анҷом нарасид</string>
-    <string name="go_chat_player_passed">%1$s гузашт</string>
-    <string name="go_chat_you_passed">Шумо гузаштед</string>
+    <string name="go_board_shown">Санг дар %1$s%2$s нишон дода шудааст, барои гузоштан бори дигар ламс кунед</string>
 </resources>

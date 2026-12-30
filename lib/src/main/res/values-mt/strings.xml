@@ -446,4 +446,24 @@
     <string name="file_too_large">Fajl kbir wisq</string>
     <string name="common_arrow">" → "</string>
     <string name="common_count_over">%1$s+</string>
+    <string name="game_you">Int</string>
+    <string name="game_time_used">Ħin użat</string>
+    <string name="game_draw_offered">Patta offruta</string>
+    <string name="game_move_first">L-ewwel mossa</string>
+    <string name="game_move_previous">Il-mossa ta\' qabel</string>
+    <string name="game_move_next">Il-mossa li jmiss</string>
+    <string name="game_move_last">L-aħħar mossa</string>
+    <string name="game_stats_title">Statistika</string>
+    <string name="game_stats_played">Milgħuba</string>
+    <string name="game_stats_won">Rebħa</string>
+    <string name="game_stats_lost">Telfa</string>
+    <string name="game_stats_drawn">Patta</string>
+    <string name="game_stats_empty">L-ebda logħba kompluta</string>
+    <plurals name="game_moves">
+        <item quantity="one">%1$s mossa</item>
+        <item quantity="two">%1$s mossi</item>
+        <item quantity="few">%1$s mossi</item>
+        <item quantity="many">%1$s mossa</item>
+        <item quantity="other">%1$s mossa</item>
+    </plurals>
 </resources>

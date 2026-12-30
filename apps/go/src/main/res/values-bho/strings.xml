@@ -17,11 +17,9 @@
     <string name="go_delete_confirm">मेटाईं</string>
     <string name="go_delete_message">ई खेल तोहार सूची से हटा दिहल जाई। एकरा वापस ना कइल जा सके।</string>
     <string name="go_delete_title">खेल मेटाईं?</string>
-    <string name="go_detail_title_with_size">%1$s (%2$s×%2$s)</string>
     <string name="go_draw_accept">स्वीकार करीं</string>
     <string name="go_draw_decline">अस्वीकार करीं</string>
     <string name="go_draw_offered_received">%1$s ड्रॉ के प्रस्ताव दिहले</string>
-    <string name="go_draw_offered_waiting">ड्रॉ के प्रस्ताव दिहल गइल — %1$s के इंतजार बा</string>
     <string name="go_error_delete_failed">खेल मेटावे में विफल</string>
     <string name="go_error_draw_accept_failed">ड्रॉ स्वीकार करे में विफल</string>
     <string name="go_error_draw_decline_failed">ड्रॉ अस्वीकार करे में विफल</string>
@@ -41,7 +39,7 @@
     <string name="go_new_game_start">खेल शुरू करीं</string>
     <string name="go_pass_confirm">पास</string>
     <string name="go_pass_end_confirm">खेल खतम करीं</string>
-    <string name="go_pass_end_message">%1$s भी छोड़ दिहले। पुष्टि कइला से खेल समाप्त हो जाई आ बोर्ड स्कोर हो जाई।</string>
+    <string name="go_pass_end_message">%1$s भी छोड़ दिहले। पुष्टि कइला से बोर्ड के गिनती होई आ एगो स्कोर के प्रस्ताव दिहल जाई जेकरा पर रउआ दुनो के सहमत होखे के पड़ी।</string>
     <string name="go_pass_end_title">खेल खतम करीं?</string>
     <string name="go_pass_message">अपना बारी छोड़ीं आ विरोधी के दे दीं।</string>
     <string name="go_pass_title">बारी छोड़ीं?</string>
@@ -81,6 +79,5 @@
     <string name="go_score_resume">खेल फिर से शुरू करीं</string>
     <string name="go_error_score_resume_failed">खेल फिर से शुरू करे में विफल</string>
     <string name="go_error_score_accept_failed">स्कोर माने में विफल</string>
-    <string name="go_chat_player_passed">%1$s पास कइलें</string>
-    <string name="go_chat_you_passed">रउरा पास कइनीं</string>
+    <string name="go_board_shown">पत्थर %1$s%2$s पर देखावल गइल बा, रखे खातिर फेर से टैप करीं</string>
 </resources>

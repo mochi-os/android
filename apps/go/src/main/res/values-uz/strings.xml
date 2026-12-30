@@ -17,11 +17,9 @@
     <string name="go_delete_confirm">Oʻchirish</string>
     <string name="go_delete_message">Ushbu o\'yin ro\'yxatingizdan olib tashlanadi. Buni qaytarib bo\'lmaydi.</string>
     <string name="go_delete_title">Oʻyin oʻchirilsinmi?</string>
-    <string name="go_detail_title_with_size">%1$s (%2$s×%2$s)</string>
     <string name="go_draw_accept">Qabul qilish</string>
     <string name="go_draw_decline">Rad etish</string>
     <string name="go_draw_offered_received">%1$s durang taklif qildi</string>
-    <string name="go_draw_offered_waiting">Durang taklif qilindi — %1$s kutilmoqda</string>
     <string name="go_error_delete_failed">Oʻyinni oʻchirib boʻlmadi</string>
     <string name="go_error_draw_accept_failed">Durangni qabul qilib boʻlmadi</string>
     <string name="go_error_draw_decline_failed">Durangni rad etib boʻlmadi</string>
@@ -41,7 +39,7 @@
     <string name="go_new_game_start">Oʻyinni boshlash</string>
     <string name="go_pass_confirm">Oʻtish</string>
     <string name="go_pass_end_confirm">Oʻyinni tugatish</string>
-    <string name="go_pass_end_message">%1$s ham oʻtkazib yubordi. Tasdiqlash oʻyinni tugatadi va doskani baholaydi.</string>
+    <string name="go_pass_end_message">%1$s ham oʻtkazib yubordi. Tasdiqlash doskani sanaydi va ikkalangiz ham kelishishingiz kerak boʻlgan hisobni taklif qiladi.</string>
     <string name="go_pass_end_title">Oʻyinni tugatasizmi?</string>
     <string name="go_pass_message">Navbatingizni oʻtkazib yuboring va raqibingizga oʻtkazing.</string>
     <string name="go_pass_title">Yurishdan voz kechilsinmi?</string>
@@ -81,6 +79,5 @@
     <string name="go_score_resume">Oʻyinni davom ettirish</string>
     <string name="go_error_score_resume_failed">Oʻyinni davom ettirib boʻlmadi</string>
     <string name="go_error_score_accept_failed">Hisobni qabul qilib boʻlmadi</string>
-    <string name="go_chat_player_passed">%1$s yurishni o\'tkazib yubordi</string>
-    <string name="go_chat_you_passed">Siz yurishni oʻtkazib yubordingiz</string>
+    <string name="go_board_shown">Tosh %1$s%2$s da koʻrsatilgan, qoʻyish uchun yana bosing</string>
 </resources>

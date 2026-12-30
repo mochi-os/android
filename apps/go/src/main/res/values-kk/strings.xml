@@ -17,11 +17,9 @@
     <string name="go_delete_confirm">Жою</string>
     <string name="go_delete_message">Бұл ойын тізіміңізден жойылады. Бұл әрекетті қайтару мүмкін емес.</string>
     <string name="go_delete_title">Ойын жойылсын ба?</string>
-    <string name="go_detail_title_with_size">%1$s (%2$s×%2$s)</string>
     <string name="go_draw_accept">Қабылдау</string>
     <string name="go_draw_decline">Қабылдамау</string>
     <string name="go_draw_offered_received">%1$s тең ойын ұсынды</string>
-    <string name="go_draw_offered_waiting">Тең ойын ұсынылды — %1$s күтілуде</string>
     <string name="go_error_delete_failed">Ойынды жою сәтсіз аяқталды</string>
     <string name="go_error_draw_accept_failed">Тең ойынды қабылдау сәтсіз аяқталды</string>
     <string name="go_error_draw_decline_failed">Тең ойынды қабылдамау сәтсіз аяқталды</string>
@@ -41,7 +39,7 @@
     <string name="go_new_game_start">Ойынды бастау</string>
     <string name="go_pass_confirm">Өту</string>
     <string name="go_pass_end_confirm">Ойынды аяқтау</string>
-    <string name="go_pass_end_message">%1$s да өткізіп жіберді. Растау ойынды аяқтайды және тақтаны бағалайды.</string>
+    <string name="go_pass_end_message">%1$s да өткізіп жіберді. Растау тақтаны санайды және екеуіңіз де келісуге тиіс ұпайды ұсынады.</string>
     <string name="go_pass_end_title">Ойынды аяқтайсыз ба?</string>
     <string name="go_pass_message">Кезегіңізден өтіп, қарсыласыңызға беріңіз.</string>
     <string name="go_pass_title">Қадам өткізу керек пе?</string>
@@ -81,6 +79,5 @@
     <string name="go_score_resume">Ойынды жалғастыру</string>
     <string name="go_error_score_resume_failed">Ойынды жалғастыру сәтсіз аяқталды</string>
     <string name="go_error_score_accept_failed">Ұпайды қабылдау сәтсіз аяқталды</string>
-    <string name="go_chat_player_passed">%1$s жүрісін өткізіп жіберді</string>
-    <string name="go_chat_you_passed">Сіз жүрісті өткізіп жібердіңіз</string>
+    <string name="go_board_shown">Тас %1$s%2$s орнында көрсетілген, қою үшін қайта түртіңіз</string>
 </resources>

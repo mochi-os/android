@@ -17,11 +17,9 @@
     <string name="go_delete_confirm">Goge</string>
     <string name="go_delete_message">Za a cire wannan wasan daga jerin ku. Ba a iya warware shi.</string>
     <string name="go_delete_title">A goge wasan?</string>
-    <string name="go_detail_title_with_size">%1$s (%2$s×%2$s)</string>
     <string name="go_draw_accept">Yarda</string>
     <string name="go_draw_decline">Ƙi</string>
     <string name="go_draw_offered_received">%1$s ya ba da kunnen doki</string>
-    <string name="go_draw_offered_waiting">An ba da kunnen doki — ana jiran %1$s</string>
     <string name="go_error_delete_failed">An gaza share wasa</string>
     <string name="go_error_draw_accept_failed">An gaza karɓar canjaras</string>
     <string name="go_error_draw_decline_failed">An gaza ƙin canjaras</string>
@@ -41,7 +39,7 @@
     <string name="go_new_game_start">Fara wasa</string>
     <string name="go_pass_confirm">Wuce</string>
     <string name="go_pass_end_confirm">Ƙare wasa</string>
-    <string name="go_pass_end_message">%1$s ya kuma wuce. Tabbatarwa zai kawo karshen wasan kuma ya jera maki.</string>
+    <string name="go_pass_end_message">%1$s ya kuma wuce. Tabbatarwa zai ƙidaya allon kuma ya gabatar da maki da dole ku duka biyu ku yarda da shi.</string>
     <string name="go_pass_end_title">A ƙare wasa?</string>
     <string name="go_pass_message">Tsallake juyinka kuma ka ba abokin hamayyarka.</string>
     <string name="go_pass_title">Wuce juyinka?</string>
@@ -81,6 +79,5 @@
     <string name="go_score_resume">Ci gaba da wasa</string>
     <string name="go_error_score_resume_failed">An gaza ci gaba da wasa</string>
     <string name="go_error_score_accept_failed">An gaza karɓar maki</string>
-    <string name="go_chat_player_passed">%1$s ya wuce</string>
-    <string name="go_chat_you_passed">Ka tsallake lokacinka</string>
+    <string name="go_board_shown">An nuna dutse a %1$s%2$s, sake taɓawa don ajiye shi</string>
 </resources>

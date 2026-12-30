@@ -17,11 +17,9 @@
     <string name="go_delete_confirm">Hundi</string>
     <string name="go_delete_message">Ko ñembosarái oñemboguéta ne listagui. Kóva ndaikatúi oñembojevy.</string>
     <string name="go_delete_title">Ehundi ñembosarái?</string>
-    <string name="go_detail_title_with_size">%1$s (%2$s×%2$s)</string>
     <string name="go_draw_accept">Emoneĩ</string>
     <string name="go_draw_decline">Emboyke</string>
     <string name="go_draw_offered_received">%1$s oikuave\'ẽ peteĩcha</string>
-    <string name="go_draw_offered_waiting">Peteĩcha oñekuave\'ẽ — oñeha\'arõ %1$s</string>
     <string name="go_error_delete_failed">Ndaikatúi oñehundi ñembosarái</string>
     <string name="go_error_draw_accept_failed">Ndaikatúi oñemoneĩ peteĩcha</string>
     <string name="go_error_draw_decline_failed">Ndaikatúi oñemboyke peteĩcha</string>
@@ -41,7 +39,7 @@
     <string name="go_new_game_start">Eñepyrũ ñembosarái</string>
     <string name="go_pass_confirm">Ehasa</string>
     <string name="go_pass_end_confirm">Emohu\'ã ñembosarái</string>
-    <string name="go_pass_end_message">%1$s avei ohasáma. Emoneĩvo opáta ñembosarái ha ojepapáta tablero.</string>
+    <string name="go_pass_end_message">%1$s avei ohasáma. Emoneĩvo ojepapáta tablero ha oñemoĩta peteĩ puntaje mokõivéva pemoneĩ hag̃ua.</string>
     <string name="go_pass_end_title">¿Emohu\'ã ñembosarái?</string>
     <string name="go_pass_message">Eheja ne pa\'ũ ha ehasa ne contrincante-pe.</string>
     <string name="go_pass_title">¿Ehasa nde jere?</string>
@@ -81,6 +79,5 @@
     <string name="go_score_resume">Eñepyrũ jey ñembosarái</string>
     <string name="go_error_score_resume_failed">Ndaikatúi oñepyrũ jey ñembosarái</string>
     <string name="go_error_score_accept_failed">Ndaikatúi oñemoneĩ puntaje</string>
-    <string name="go_chat_player_passed">%1$s ohasa</string>
-    <string name="go_chat_you_passed">Nde rehasa</string>
+    <string name="go_board_shown">Ita ojehechauka %1$s%2$s-pe, epoko jey emoĩ hag̃ua</string>
 </resources>

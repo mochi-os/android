@@ -17,11 +17,9 @@
     <string name="go_delete_confirm">Efase</string>
     <string name="go_delete_message">Pati sa ap retire de lis ou. Sa pa kab anile.</string>
     <string name="go_delete_title">Efase jwèt la?</string>
-    <string name="go_detail_title_with_size">%1$s (%2$s×%2$s)</string>
     <string name="go_draw_accept">Aksepte</string>
     <string name="go_draw_decline">Refize</string>
     <string name="go_draw_offered_received">%1$s ofri yon egal</string>
-    <string name="go_draw_offered_waiting">Match nul ofri — ap tann %1$s</string>
     <string name="go_error_delete_failed">Echwe pou efase jwèt</string>
     <string name="go_error_draw_accept_failed">Echwe pou aksepte match nul</string>
     <string name="go_error_draw_decline_failed">Echwe pou refize match nul</string>
@@ -41,7 +39,7 @@
     <string name="go_new_game_start">Kòmanse jwèt la</string>
     <string name="go_pass_confirm">Pase</string>
     <string name="go_pass_end_confirm">Fini jwèt la</string>
-    <string name="go_pass_end_message">%1$s tou pase. Konfime pral fini jwèt la epi nòt tablo a.</string>
+    <string name="go_pass_end_message">%1$s tou pase. Konfime pral konte tablo a epi pwopoze yon eskò nou tou de dwe dakò sou li.</string>
     <string name="go_pass_end_title">Fini jwèt la?</string>
     <string name="go_pass_message">Sote tou pa w epi pase l bay opozan w lan.</string>
     <string name="go_pass_title">Pase tou?</string>
@@ -81,6 +79,5 @@
     <string name="go_score_resume">Repran jwèt la</string>
     <string name="go_error_score_resume_failed">Echwe pou repran jwèt la</string>
     <string name="go_error_score_accept_failed">Echwe pou aksepte eskò a</string>
-    <string name="go_chat_player_passed">%1$s pase</string>
-    <string name="go_chat_you_passed">Ou pase</string>
+    <string name="go_board_shown">Wòch la parèt nan %1$s%2$s, tape ankò pou mete l</string>
 </resources>

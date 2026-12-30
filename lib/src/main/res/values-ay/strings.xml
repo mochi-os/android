@@ -439,4 +439,21 @@
     <string name="file_too_large">Archivox sinti jach\'awa</string>
     <string name="common_arrow">" → "</string>
     <string name="common_count_over">%1$s+</string>
+    <string name="game_you">Juma</string>
+    <string name="game_time_used">Apnaqat pacha</string>
+    <string name="game_draw_offered">Kikipa anatañ churata</string>
+    <string name="game_move_first">Nayrïr unxtäwi</string>
+    <string name="game_move_previous">Nayrankir unxtäwi</string>
+    <string name="game_move_next">Jutir unxtäwi</string>
+    <string name="game_move_last">Qhipïr unxtäwi</string>
+    <string name="game_stats_title">Jakhüwinaka</string>
+    <string name="game_stats_played">Anatatanaka</string>
+    <string name="game_stats_won">Atipata</string>
+    <string name="game_stats_lost">Atipjata</string>
+    <string name="game_stats_drawn">Kikipa</string>
+    <string name="game_stats_empty">Janiw tukuyat anatanakax utjkiti</string>
+    <plurals name="game_moves">
+        <item quantity="one">%1$s unxtäwi</item>
+        <item quantity="other">%1$s unxtäwinaka</item>
+    </plurals>
 </resources>

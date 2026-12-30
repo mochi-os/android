@@ -439,4 +439,21 @@
     <string name="file_too_large">Файл хэт том</string>
     <string name="common_arrow">" → "</string>
     <string name="common_count_over">%1$s+</string>
+    <string name="game_you">Та</string>
+    <string name="game_time_used">Зарцуулсан хугацаа</string>
+    <string name="game_draw_offered">Тэнцэх санал тавьсан</string>
+    <string name="game_move_first">Эхний нүүдэл</string>
+    <string name="game_move_previous">Өмнөх нүүдэл</string>
+    <string name="game_move_next">Дараагийн нүүдэл</string>
+    <string name="game_move_last">Сүүлийн нүүдэл</string>
+    <string name="game_stats_title">Статистик</string>
+    <string name="game_stats_played">Тоглосон</string>
+    <string name="game_stats_won">Хожил</string>
+    <string name="game_stats_lost">Хожигдол</string>
+    <string name="game_stats_drawn">Тэнцээ</string>
+    <string name="game_stats_empty">Дууссан тоглоом алга</string>
+    <plurals name="game_moves">
+        <item quantity="one">%1$s нүүдэл</item>
+        <item quantity="other">%1$s нүүдэл</item>
+    </plurals>
 </resources>

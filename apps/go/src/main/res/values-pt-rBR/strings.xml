@@ -8,13 +8,12 @@
     <string name="go_delete_confirm">Excluir</string>
     <string name="go_delete_message">Este jogo será removido da sua lista. Esta ação não pode ser desfeita.</string>
     <string name="go_delete_title">Excluir o jogo?</string>
-    <string name="go_draw_offered_waiting">Empate oferecido — esperando %1$s</string>
     <string name="go_error_delete_failed">Falha ao excluir jogo</string>
     <string name="go_error_draw_offer_failed">Falha ao oferecer empate</string>
     <string name="go_error_move_failed">Falha ao fazer jogada</string>
     <string name="go_game_deleted">Jogo excluído</string>
     <string name="go_pass_end_confirm">Encerrar jogo</string>
-    <string name="go_pass_end_message">%1$s também passou. Confirmar encerrará o jogo e pontuará o tabuleiro.</string>
+    <string name="go_pass_end_message">%1$s também passou. Confirmar contará o tabuleiro e proporá uma pontuação com a qual vocês dois devem concordar.</string>
     <string name="go_pass_end_title">Encerrar jogo?</string>
     <string name="go_pass_message">Pule sua vez e passe para seu oponente.</string>
     <string name="go_resign_message">Tem certeza de que quer desistir? %1$s vai ganhar a partida.</string>
@@ -33,4 +32,5 @@
     <string name="go_score_proposed">Pontuação proposta: preto %1$s, branco %2$s</string>
     <string name="go_score_opponent_accepted">Seu adversário aceita esta pontuação: preto %1$s, branco %2$s</string>
     <string name="go_score_waiting">Pontuação aceita — esperando %1$s</string>
+    <string name="go_board_shown">Pedra mostrada em %1$s%2$s, toque novamente para colocar</string>
 </resources>

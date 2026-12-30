@@ -439,4 +439,21 @@
     <string name="file_too_large">Tiedosto on liian suuri</string>
     <string name="common_arrow">" → "</string>
     <string name="common_count_over">%1$s+</string>
+    <string name="game_you">Sinä</string>
+    <string name="game_time_used">Käytetty aika</string>
+    <string name="game_draw_offered">Tasapeliä tarjottu</string>
+    <string name="game_move_first">Ensimmäinen siirto</string>
+    <string name="game_move_previous">Edellinen siirto</string>
+    <string name="game_move_next">Seuraava siirto</string>
+    <string name="game_move_last">Viimeinen siirto</string>
+    <string name="game_stats_title">Tilastot</string>
+    <string name="game_stats_played">Pelattu</string>
+    <string name="game_stats_won">Voitto</string>
+    <string name="game_stats_lost">Tappio</string>
+    <string name="game_stats_drawn">Tasapeli</string>
+    <string name="game_stats_empty">Ei päättyneitä pelejä</string>
+    <plurals name="game_moves">
+        <item quantity="one">%1$s siirto</item>
+        <item quantity="other">%1$s siirtoa</item>
+    </plurals>
 </resources>

@@ -17,11 +17,9 @@
     <string name="go_delete_confirm">Wischuy</string>
     <string name="go_delete_message">Kay pukllayqa listaykimanta qichusqa kanqa. Kayqa mana kutichiy atikunchu.</string>
     <string name="go_delete_title">¿Pukllayta wischunki?</string>
-    <string name="go_detail_title_with_size">%1$s (%2$s×%2$s)</string>
     <string name="go_draw_accept">Chaskiy</string>
     <string name="go_draw_decline">Mana chaskiy</string>
     <string name="go_draw_offered_received">%1$s empateta qorqan</string>
-    <string name="go_draw_offered_waiting">Empate qusqa — %1$s-ta suyachkan</string>
     <string name="go_error_delete_failed">Mana pukllayta wischuyta atinchu</string>
     <string name="go_error_draw_accept_failed">Mana empateta chaskiyta atinchu</string>
     <string name="go_error_draw_decline_failed">Empateta rechazayta mana atikurqanchu</string>
@@ -41,7 +39,7 @@
     <string name="go_new_game_start">Pukllayta qallariy</string>
     <string name="go_pass_confirm">Pasay</string>
     <string name="go_pass_end_confirm">Pukllayta tukuchiy</string>
-    <string name="go_pass_end_message">%1$s pas pasarqan. Confirmaspaqa pukllay tukukunqa hinaspa tablerota puntuanqa.</string>
+    <string name="go_pass_end_message">%1$spas pasarqan. Confirmaspaqa tablerota yupanqa hinaspa iskayniykichik arí ninaykichikpaq puntajeta yuyaychanqa.</string>
     <string name="go_pass_end_title">¿Pukllayta tukuchiy?</string>
     <string name="go_pass_message">Mit\'aykita saqiy hinaspa awqaykiman qoy.</string>
     <string name="go_pass_title">¿Mit\'aykita pasankichu?</string>
@@ -81,6 +79,5 @@
     <string name="go_score_resume">Pukllayta kutimanta qallariy</string>
     <string name="go_error_score_resume_failed">Pukllayta mana kutimanta qallariyta atikurqanchu</string>
     <string name="go_error_score_accept_failed">Puntajeta chaskiyta mana atinchu</string>
-    <string name="go_chat_player_passed">%1$s pasarqan</string>
-    <string name="go_chat_you_passed">Qam pasarqanki</string>
+    <string name="go_board_shown">%1$s%2$spi rumi rikuchisqa, churanapaq watiqmanta ñit\'iy</string>
 </resources>

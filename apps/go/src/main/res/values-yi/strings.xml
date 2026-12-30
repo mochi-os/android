@@ -17,11 +17,9 @@
     <string name="go_delete_confirm">אויסמעקן</string>
     <string name="go_delete_message">די שפּיל וועט זיין אַראָפּגענומען פֿון אײַער ליסטע. דאָס קען נישט זיין צוריקגעטאָן.</string>
     <string name="go_delete_title">אויסמעקן דעם שפּיל?</string>
-    <string name="go_detail_title_with_size">%1$s (%2$s×%2$s)</string>
     <string name="go_draw_accept">אָננעמען</string>
     <string name="go_draw_decline">אָפּזאָגן</string>
     <string name="go_draw_offered_received">%1$s האָט פֿאָרגעלייגט אַ תּיקו</string>
-    <string name="go_draw_offered_waiting">תּיקו פֿאָרגעלייגט — וואַרט אויף %1$s</string>
     <string name="go_error_delete_failed">ניט געלונגען צו מעקן שפּיל</string>
     <string name="go_error_draw_accept_failed">ניט געלונגען אָנצונעמען תּיקו</string>
     <string name="go_error_draw_decline_failed">ניט געלונגען צו אָפּזאָגן תּיקו</string>
@@ -41,7 +39,7 @@
     <string name="go_new_game_start">הייב אָן שפּיל</string>
     <string name="go_pass_confirm">פּאַס</string>
     <string name="go_pass_end_confirm">ענדיקן שפּיל</string>
-    <string name="go_pass_end_message">%1$s האָט אויך פּאַסירט. צושטימען וועט פֿאַרענדיקן דאָס שפּיל און רעכענען די ברעט.</string>
+    <string name="go_pass_end_message">%1$s האָט אויך פּאַסירט. צושטימען וועט רעכענען די ברעט און פֿאָרלייגן אַ צאָל וואָס איר ביידע דאַרפֿט אָפּמאַכן.</string>
     <string name="go_pass_end_title">ענדיקן שפּיל?</string>
     <string name="go_pass_message">איבערשפּרינג אײַער ריי און גיב איבער צום קעגנער.</string>
     <string name="go_pass_title">פּאַס דרײ?</string>
@@ -81,6 +79,5 @@
     <string name="go_score_resume">פֿאָרזעצט דאָס שפּיל</string>
     <string name="go_error_score_resume_failed">ניט געלונגען פֿאָרזעצן דאָס שפּיל</string>
     <string name="go_error_score_accept_failed">ניט געלונגען אָנצונעמען די צאָל</string>
-    <string name="go_chat_player_passed">%1$s האט דורכגעלאזט</string>
-    <string name="go_chat_you_passed">איר האָט געפּאַסט</string>
+    <string name="go_board_shown">דער שטיין ווײַזט זיך אויף %1$s%2$s, טאַפּט נאָך אַ מאָל אים צו שטעלן</string>
 </resources>

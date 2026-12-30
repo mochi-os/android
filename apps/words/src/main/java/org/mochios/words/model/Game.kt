@@ -145,14 +145,20 @@ fun getOpponentId(game: GameListItem, myIdentity: String): String {
 }
 
 /**
- * An opponent's avatar through the game-bound proxy, as web uses: a cross-app
+ * A player's avatar through the game-bound proxy, as web uses: a cross-app
  * request to the people app carries this app's token and is refused. Null
  * when an id, a peer's, cannot be one segment of the address ([segment]).
  */
-fun opponentAvatarUrl(game: String, opponent: String): OwnedAddress? {
+fun playerAvatarUrl(game: String, player: String): OwnedAddress? {
     val entity = segment(game) ?: return null
-    val user = segment(opponent) ?: return null
+    val user = segment(player) ?: return null
     return OwnedAddress.of("/words/$entity/-/user/$user/asset/avatar")
+}
+
+/** Whether [game] waits on [myIdentity]'s move. */
+fun isTurnOf(game: GameListItem, myIdentity: String): Boolean {
+    if (game.status != "active" || myIdentity.isEmpty()) return false
+    return (1..game.player_count).firstOrNull { slot -> playerId(game, slot) == myIdentity } == game.current_turn
 }
 
 private fun playerId(game: GameListItem, slot: Int): String? = when (slot) {

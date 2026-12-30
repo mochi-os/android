@@ -36,7 +36,6 @@
 
     <string name="chess_resign_message">Taslim boʻlishga ishonchingiz komilmi? %1$s oʻyinda gʻalaba qozonadi.</string>
     <string name="chess_draw_offered">%1$s durang taklif qildi</string>
-    <string name="chess_draw_waiting">Durang taklif qilindi — %1$s kutilmoqda</string>
     <string name="chess_status_checkmate_opponent_wins">Mat — %1$s yutdi</string>
     <string name="chess_status_resigned_you">Siz taslim boʻldingiz — %1$s gʻalaba qildi</string>
     <string name="chess_status_resigned_opponent">%1$s taslim boʻldi — siz yutdingiz!</string>
@@ -48,7 +47,6 @@
     <string name="chess_piece_bishop">Fil (slon)</string>
     <string name="chess_piece_knight">Ot</string>
     <string name="chess_piece_pawn">Piyoda</string>
-    <string name="chess_move_played">%1$s %2$s oʻynadi</string>
     <string name="chess_channel_name">Chess notifications</string>
     <string name="chess_channel_description">Shaxmat yurishlari, durang taklifi va oʻyin natijalari haqidagi bildirishnomalar.</string>
     <string name="chess_open_sidebar">Yon panelni ochish</string>
@@ -58,11 +56,8 @@
     <string name="chess_ws_connecting">Ulanmoqda…</string>
     <string name="chess_ws_disconnected">Offline</string>
     <string name="chess_ws_reconnecting">Qayta ulanmoqda…</string>
-    <string name="chess_move_capture">%1$s %2$s ni oldi</string>
     <string name="chess_captured_multiplier">×%1$s</string>
 
     <string name="chess_piece_white">Oq %1$s</string>
     <string name="chess_piece_black">Qora %1$s</string>
-    <string name="chess_move_played_you">Siz %1$s oʻynadingiz</string>
-    <string name="chess_move_capture_you">Siz %1$s ni oldingiz</string>
 </resources>

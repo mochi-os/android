@@ -439,4 +439,21 @@
     <string name="file_too_large">Fayil ya yi yawa</string>
     <string name="common_arrow">" → "</string>
     <string name="common_count_over">%1$s+</string>
+    <string name="game_you">Kai</string>
+    <string name="game_time_used">Lokacin da aka yi amfani da shi</string>
+    <string name="game_draw_offered">An ba da tayin canjaras</string>
+    <string name="game_move_first">Motsi na farko</string>
+    <string name="game_move_previous">Motsi na baya</string>
+    <string name="game_move_next">Motsi na gaba</string>
+    <string name="game_move_last">Motsi na ƙarshe</string>
+    <string name="game_stats_title">Ƙididdiga</string>
+    <string name="game_stats_played">An buga</string>
+    <string name="game_stats_won">Nasara</string>
+    <string name="game_stats_lost">Rashin nasara</string>
+    <string name="game_stats_drawn">Canjaras</string>
+    <string name="game_stats_empty">Babu wasannin da aka kammala</string>
+    <plurals name="game_moves">
+        <item quantity="one">motsi %1$s</item>
+        <item quantity="other">motsi %1$s</item>
+    </plurals>
 </resources>

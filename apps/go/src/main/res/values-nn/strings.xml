@@ -16,11 +16,9 @@
     <string name="go_delete_confirm">Slett</string>
     <string name="go_delete_message">Dette spelet vert fjerna frå lista di. Dette kan ikkje gjerast om att.</string>
     <string name="go_delete_title">Slette spelet?</string>
-    <string name="go_detail_title_with_size">%1$s (%2$s×%2$s)</string>
     <string name="go_draw_accept">Godta</string>
     <string name="go_draw_decline">Avslå</string>
     <string name="go_draw_offered_received">%1$s tilbaud uavgjort</string>
-    <string name="go_draw_offered_waiting">Remis tilbydd — ventar på %1$s</string>
     <string name="go_error_delete_failed">Klarte ikkje sletta spel</string>
     <string name="go_error_draw_accept_failed">Klarte ikkje godta remis</string>
     <string name="go_error_draw_decline_failed">Klarte ikkje avslå remis</string>
@@ -40,7 +38,7 @@
     <string name="go_new_game_start">Start spel</string>
     <string name="go_pass_confirm">Pasar</string>
     <string name="go_pass_end_confirm">Avslutt spel</string>
-    <string name="go_pass_end_message">%1$s sa også pass. Stadfesting avsluttar spelet og tel poenga på brettet.</string>
+    <string name="go_pass_end_message">%1$s sa også pass. Stadfesting tel brettet og legg fram ein score de begge må bli samde om.</string>
     <string name="go_pass_end_title">Avslutt spel?</string>
     <string name="go_pass_message">Hopp over turen din og send vidare til motstandaren.</string>
     <string name="go_pass_title">Pasar tur?</string>
@@ -78,6 +76,5 @@
     <string name="go_score_resume">Ta opp att spelet</string>
     <string name="go_error_score_resume_failed">Klarte ikkje ta opp att spelet</string>
     <string name="go_error_score_accept_failed">Klarte ikkje godta scoren</string>
-    <string name="go_chat_player_passed">%1$s melde pass</string>
-    <string name="go_chat_you_passed">Du passa</string>
+    <string name="go_board_shown">Steinen er vist på %1$s%2$s, trykk igjen for å plassere han</string>
 </resources>

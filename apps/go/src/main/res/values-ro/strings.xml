@@ -17,11 +17,9 @@
     <string name="go_delete_confirm">Șterge</string>
     <string name="go_delete_message">Acest joc va fi eliminat din lista dvs. Această acțiune nu poate fi anulată.</string>
     <string name="go_delete_title">Ștergi jocul?</string>
-    <string name="go_detail_title_with_size">%1$s (%2$s×%2$s)</string>
     <string name="go_draw_accept">Acceptă</string>
     <string name="go_draw_decline">Respinge</string>
     <string name="go_draw_offered_received">%1$s a oferit egalitate</string>
-    <string name="go_draw_offered_waiting">Remiză oferită — se așteaptă %1$s</string>
     <string name="go_error_delete_failed">Ștergerea jocului a eșuat</string>
     <string name="go_error_draw_accept_failed">Acceptarea remizei a eșuat</string>
     <string name="go_error_draw_decline_failed">Refuzul remizei a eșuat</string>
@@ -41,7 +39,7 @@
     <string name="go_new_game_start">Începe jocul</string>
     <string name="go_pass_confirm">Pasează</string>
     <string name="go_pass_end_confirm">Termină jocul</string>
-    <string name="go_pass_end_message">%1$s a trecut de asemenea. Confirmarea va încheia jocul și va puncta tabla.</string>
+    <string name="go_pass_end_message">%1$s a trecut de asemenea. Confirmarea va număra tabla și va propune un scor asupra căruia trebuie să conveniți amândoi.</string>
     <string name="go_pass_end_title">Termini jocul?</string>
     <string name="go_pass_message">Omite-ți tura și predă-i adversarului.</string>
     <string name="go_pass_title">Pasezi tura?</string>
@@ -81,6 +79,5 @@
     <string name="go_score_resume">Reia jocul</string>
     <string name="go_error_score_resume_failed">Reluarea jocului a eșuat</string>
     <string name="go_error_score_accept_failed">Acceptarea scorului a eșuat</string>
-    <string name="go_chat_player_passed">%1$s a pasat</string>
-    <string name="go_chat_you_passed">Ai pasat</string>
+    <string name="go_board_shown">Piatra este afișată la %1$s%2$s, atinge din nou pentru a o plasa</string>
 </resources>

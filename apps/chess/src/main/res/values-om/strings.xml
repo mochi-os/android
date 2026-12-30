@@ -36,7 +36,6 @@
 
     <string name="chess_resign_message">Of harkatti kennuu mirkanaa\'oo dha? %1$s taphicha mo\'ata.</string>
     <string name="chess_draw_offered">%1$s qixxee dhiyeesse</string>
-    <string name="chess_draw_waiting">Walqixxeen dhiyaate — %1$s eegaa jirra</string>
     <string name="chess_status_checkmate_opponent_wins">Cheekiimeetii — %1$s mo\'ate</string>
     <string name="chess_status_resigned_you">Lakkifte — %1$s mo\'ata</string>
     <string name="chess_status_resigned_opponent">%1$s lakkise — mo\'atte!</string>
@@ -48,7 +47,6 @@
     <string name="chess_piece_bishop">Biishop</string>
     <string name="chess_piece_knight">Naayitii</string>
     <string name="chess_piece_pawn">Paawnii</string>
-    <string name="chess_move_played">%1$s %2$s taphate</string>
     <string name="chess_channel_name">Chess notifications</string>
     <string name="chess_channel_description">Beeksisa waa’ee sochii sadarkaa, dhiyeessii walqixxee fi bu’aa taphaa.</string>
     <string name="chess_open_sidebar">Saaree banuu</string>
@@ -58,11 +56,8 @@
     <string name="chess_ws_connecting">Walqunnamaa jira…</string>
     <string name="chess_ws_disconnected">Offline</string>
     <string name="chess_ws_reconnecting">Irra deebi’ee walqabsiisaa jira…</string>
-    <string name="chess_move_capture">%1$s %2$s fudhate</string>
     <string name="chess_captured_multiplier">×%1$s</string>
 
     <string name="chess_piece_white">Adii %1$s</string>
     <string name="chess_piece_black">Gurraacha %1$s</string>
-    <string name="chess_move_played_you">Ati %1$s taphatte</string>
-    <string name="chess_move_capture_you">Ati %1$s fudhatte</string>
 </resources>

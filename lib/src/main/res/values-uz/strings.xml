@@ -440,4 +440,21 @@
     <string name="file_too_large">Fayl juda katta</string>
     <string name="common_arrow">" → "</string>
     <string name="common_count_over">%1$s+</string>
+    <string name="game_you">Siz</string>
+    <string name="game_time_used">Sarflangan vaqt</string>
+    <string name="game_draw_offered">Durang taklif qilindi</string>
+    <string name="game_move_first">Birinchi yurish</string>
+    <string name="game_move_previous">Oldingi yurish</string>
+    <string name="game_move_next">Keyingi yurish</string>
+    <string name="game_move_last">Oxirgi yurish</string>
+    <string name="game_stats_title">Statistika</string>
+    <string name="game_stats_played">Oʻynalgan</string>
+    <string name="game_stats_won">Gʻalaba</string>
+    <string name="game_stats_lost">Magʻlubiyat</string>
+    <string name="game_stats_drawn">Durang</string>
+    <string name="game_stats_empty">Tugallangan oʻyinlar yoʻq</string>
+    <plurals name="game_moves">
+        <item quantity="one">%1$s yurish</item>
+        <item quantity="other">%1$s yurish</item>
+    </plurals>
 </resources>

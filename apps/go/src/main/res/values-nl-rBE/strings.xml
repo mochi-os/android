@@ -17,5 +17,4 @@
     <string name="go_score_waiting">Score aanvaard — wachten op %1$s</string>
     <string name="go_score_accept">Score aanvaarden</string>
     <string name="go_error_score_accept_failed">Score aanvaarden mislukt</string>
-    <string name="go_chat_you_passed">U paste</string>
 </resources>

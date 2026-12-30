@@ -415,6 +415,31 @@
     <!-- A game opened from a link or notification that the server no longer has -->
     <string name="game_not_found">Game not found</string>
 
+    <!-- Beside a chess or go board -->
+    <!-- The viewer's own row -->
+    <string name="game_you">You</string>
+    <!-- Read out before a player's clock -->
+    <string name="game_time_used">Time used</string>
+    <!-- After the state of play, while the viewer's offer waits for its answer -->
+    <string name="game_draw_offered">Draw offered</string>
+    <plurals name="game_moves">
+        <item quantity="one">%1$s move</item>
+        <item quantity="other">%1$s moves</item>
+    </plurals>
+    <!-- The replay's four buttons -->
+    <string name="game_move_first">First move</string>
+    <string name="game_move_previous">Previous move</string>
+    <string name="game_move_next">Next move</string>
+    <string name="game_move_last">Last move</string>
+
+    <!-- The games' statistics: counts of finished games, and one game's result -->
+    <string name="game_stats_title">Statistics</string>
+    <string name="game_stats_played">Played</string>
+    <string name="game_stats_won">Won</string>
+    <string name="game_stats_lost">Lost</string>
+    <string name="game_stats_drawn">Drawn</string>
+    <string name="game_stats_empty">No completed games</string>
+
     <!-- Game chat panel -->
     <string name="game_chat_empty">No messages yet</string>
     <string name="game_chat_load_more">Load older messages</string>

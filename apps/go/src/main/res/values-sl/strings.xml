@@ -16,11 +16,9 @@
     <string name="go_delete_confirm">Izbriši</string>
     <string name="go_delete_message">Ta igra bo odstranjena s seznama. Tega ni mogoče razveljaviti.</string>
     <string name="go_delete_title">Izbriši igro?</string>
-    <string name="go_detail_title_with_size">%1$s (%2$s×%2$s)</string>
     <string name="go_draw_accept">Sprejmi</string>
     <string name="go_draw_decline">Zavrni</string>
     <string name="go_draw_offered_received">%1$s je ponudil neodločeno</string>
-    <string name="go_draw_offered_waiting">Ponujen remi — čakanje na %1$s</string>
     <string name="go_error_delete_failed">Neuspešno brisanje igre</string>
     <string name="go_error_draw_accept_failed">Neuspešno sprejetje remija</string>
     <string name="go_error_draw_decline_failed">Neuspešna zavrnitev remija</string>
@@ -40,7 +38,7 @@
     <string name="go_new_game_start">Začni igro</string>
     <string name="go_pass_confirm">Preskoči</string>
     <string name="go_pass_end_confirm">Končaj igro</string>
-    <string name="go_pass_end_message">%1$s je tudi predal. S potrditvijo se igra konča in se prešteje tabla.</string>
+    <string name="go_pass_end_message">%1$s je tudi predal. S potrditvijo se bo tabla preštela in predlagal se bo rezultat, s katerim se morata oba strinjati.</string>
     <string name="go_pass_end_title">Končaj igro?</string>
     <string name="go_pass_message">Preskoči svojo potezo in jo predaj nasprotniku.</string>
     <string name="go_pass_title">Preskočite potezo?</string>
@@ -78,6 +76,5 @@
     <string name="go_score_resume">Nadaljuj igro</string>
     <string name="go_error_score_resume_failed">Nadaljevanje igre ni uspelo</string>
     <string name="go_error_score_accept_failed">Sprejetje rezultata ni uspelo</string>
-    <string name="go_chat_player_passed">%1$s je izpustil potezo</string>
-    <string name="go_chat_you_passed">Preskočili ste potezo</string>
+    <string name="go_board_shown">Kamen je prikazan na %1$s%2$s, za postavitev se znova dotaknite</string>
 </resources>

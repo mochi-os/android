@@ -8,6 +8,7 @@ package org.mochios.android.ui.components
 import org.mochios.android.api.OwnedAddress
 import androidx.compose.foundation.background
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
@@ -81,6 +82,8 @@ data class DrawerItem(
     val section: String? = null,
     /** A dot where the count would be: marked unread, with nothing counted. */
     val dot: Boolean = false,
+    /** An exclamation mark where the count would be, for a row waiting on the user, read out as this. */
+    val waiting: String? = null,
     /** The row's menu, opened by a long press; none when empty. */
     val menu: List<DrawerMenuEntry> = emptyList(),
 )
@@ -478,7 +481,16 @@ private fun DrawerItemRow(
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        if (item.unread > 0) {
+        if (item.waiting != null) {
+            Spacer(modifier = Modifier.size(spacing.gap(8.dp)))
+            Badge(
+                containerColor = MaterialTheme.colorScheme.error,
+                contentColor = MaterialTheme.colorScheme.onError,
+                modifier = Modifier.clearAndSetSemantics { contentDescription = item.waiting },
+            ) {
+                Text(text = "!")
+            }
+        } else if (item.unread > 0) {
             Spacer(modifier = Modifier.size(spacing.gap(8.dp)))
             Badge(
                 containerColor = MaterialTheme.colorScheme.error,

@@ -6,9 +6,7 @@
 package org.mochios.go.ui.detail
 
 import androidx.compose.ui.test.junit4.createComposeRule
-import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.performClick
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -30,19 +28,16 @@ class ScoringMenuTest {
     @get:Rule
     val rule = createComposeRule()
 
-    private fun menu(game: Game) {
+    private fun actions(game: Game, isMyTurn: Boolean = false) {
         rule.setContent {
-            GoActionsMenu(
+            GoActions(
                 game = game,
                 myIdentity = "a1",
-                canPass = false,
+                isMyTurn = isMyTurn,
                 passing = false,
-                drawOffering = false,
                 resuming = false,
                 rematching = false,
                 onPass = {},
-                onOfferDraw = {},
-                onResign = {},
                 onResume = {},
                 onRematch = {},
                 onDelete = {},
@@ -52,27 +47,47 @@ class ScoringMenuTest {
 
     private val scoring = Game(id = "g1", identity = "a1", opponent = "b1", status = "scoring")
 
-    @Test
-    fun `the player who accepted the count can resume play, and nothing else`() {
-        menu(scoring.copy(scoring = "a1"))
-        rule.onNodeWithContentDescription("Open game actions").performClick()
-        rule.onNodeWithText("Resume play").assertExists()
-        rule.onNodeWithText("Delete game").assertDoesNotExist()
-        rule.onNodeWithText("Rematch").assertDoesNotExist()
+    private fun assertOnly(vararg shown: String) {
+        for (label in listOf("Pass", "Resume play", "Rematch", "Delete game")) {
+            val node = rule.onNodeWithText(label)
+            if (label in shown) node.assertExists() else node.assertDoesNotExist()
+        }
     }
 
     @Test
-    fun `the player still deciding answers in the banner and has no menu`() {
-        menu(scoring.copy(scoring = "b1"))
-        rule.onNodeWithContentDescription("Open game actions").assertDoesNotExist()
+    fun `the player who accepted the count can resume play, and nothing else`() {
+        actions(scoring.copy(scoring = "a1"))
+        assertOnly("Resume play")
+    }
+
+    @Test
+    fun `the player still deciding answers in the banner alone`() {
+        actions(scoring.copy(scoring = "b1"))
+        assertOnly()
     }
 
     @Test
     fun `a finished game offers a rematch and its deletion`() {
-        menu(scoring.copy(status = "finished"))
-        rule.onNodeWithContentDescription("Open game actions").performClick()
-        rule.onNodeWithText("Rematch").assertExists()
-        rule.onNodeWithText("Delete game").assertExists()
+        actions(scoring.copy(status = "finished"))
+        assertOnly("Rematch", "Delete game")
+    }
+
+    @Test
+    fun `only the player to move can pass`() {
+        actions(scoring.copy(status = "active"), isMyTurn = true)
+        assertOnly("Pass")
+    }
+
+    @Test
+    fun `the drawer marks the games waiting on the user's move`() {
+        val fen = "${List(9) { "........." }.joinToString("/")} b 0 0 - 0"
+        val live = scoring.copy(status = "active", black = "a1", fen = fen)
+        var items: List<DrawerItem> = emptyList()
+        rule.setContent {
+            items = goDrawerItems(listOf(live, live.copy(id = "g2", black = "b1"), live.copy(id = "g3", status = "scoring")), "a1")
+        }
+        rule.waitForIdle()
+        assertEquals(listOf("Your move", null, null), items.map { item -> item.waiting })
     }
 
     @Test

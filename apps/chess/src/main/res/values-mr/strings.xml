@@ -36,7 +36,6 @@
 
     <string name="chess_resign_message">तुम्हाला खरंच राजीनामा द्यायचा आहे का? %1$s खेळ जिंकेल.</string>
     <string name="chess_draw_offered">%1$s ने बरोबरीचा प्रस्ताव दिला</string>
-    <string name="chess_draw_waiting">बरोबरी प्रस्तावित — %1$s ची वाट पाहत आहे</string>
     <string name="chess_status_checkmate_opponent_wins">चेकमेट — %1$s जिंकले</string>
     <string name="chess_status_resigned_you">तुम्ही राजीनामा दिला — %1$s जिंकले</string>
     <string name="chess_status_resigned_opponent">%1$s ने राजीनामा दिला — तुम्ही जिंकलात!</string>
@@ -48,7 +47,6 @@
     <string name="chess_piece_bishop">उंट</string>
     <string name="chess_piece_knight">घोडा</string>
     <string name="chess_piece_pawn">प्यादा</string>
-    <string name="chess_move_played">%1$s ने %2$s खेळले</string>
     <string name="chess_channel_name">Chess notifications</string>
     <string name="chess_channel_description">बुद्धिबळाच्या चाली, बरोबरीचे प्रस्ताव आणि खेळाच्या निकालांबद्दल सूचना.</string>
     <string name="chess_open_sidebar">साइडबार उघडा</string>
@@ -58,11 +56,8 @@
     <string name="chess_ws_connecting">कनेक्ट होत आहे…</string>
     <string name="chess_ws_disconnected">Offline</string>
     <string name="chess_ws_reconnecting">पुन्हा कनेक्ट होत आहे…</string>
-    <string name="chess_move_capture">%1$s ने %2$s घेतले</string>
     <string name="chess_captured_multiplier">×%1$s</string>
 
     <string name="chess_piece_white">पांढरा %1$s</string>
     <string name="chess_piece_black">काळा %1$s</string>
-    <string name="chess_move_played_you">तुम्ही %1$s खेळलात</string>
-    <string name="chess_move_capture_you">तुम्ही %1$s घेतलात</string>
 </resources>

@@ -17,11 +17,9 @@
     <string name="go_delete_confirm">Susa</string>
     <string name="go_delete_message">Lo mdlalo uzosuswa ohlwini lwakho. Lokhu akukwazi ukuhlehliswa.</string>
     <string name="go_delete_title">Susa umdlalo?</string>
-    <string name="go_detail_title_with_size">%1$s (%2$s×%2$s)</string>
     <string name="go_draw_accept">Yamukela</string>
     <string name="go_draw_decline">Yenqaba</string>
     <string name="go_draw_offered_received">%1$s unikeze idrowu</string>
-    <string name="go_draw_offered_waiting">Idrowu inikeziwe — kulindwe %1$s</string>
     <string name="go_error_delete_failed">Kuhlulekile ukususa umdlalo</string>
     <string name="go_error_draw_accept_failed">Kuhlulekile ukwamukela ukulingana</string>
     <string name="go_error_draw_decline_failed">Kuhlulekile ukwenqaba ukulingana</string>
@@ -41,7 +39,7 @@
     <string name="go_new_game_start">Qala umdlalo</string>
     <string name="go_pass_confirm">Yedlula</string>
     <string name="go_pass_end_confirm">Phetha umdlalo</string>
-    <string name="go_pass_end_message">U-%1$s naye udlulile. Ukuqinisekisa kuzoqeda umdlalo futhi kubale ibhodi.</string>
+    <string name="go_pass_end_message">U-%1$s naye udlulile. Ukuqinisekisa kuzobala ibhodi futhi kuphakamise amaphuzu okumele nivumelane ngawo nobabili.</string>
     <string name="go_pass_end_title">Phetha umdlalo?</string>
     <string name="go_pass_message">Yeqa ithuba lakho udlulisele komqondisi wakho.</string>
     <string name="go_pass_title">Yedlula ithuba?</string>
@@ -81,6 +79,5 @@
     <string name="go_score_resume">Qhubeka nomdlalo</string>
     <string name="go_error_score_resume_failed">Kuhlulekile ukuqhubeka nomdlalo</string>
     <string name="go_error_score_accept_failed">Kuhlulekile ukwamukela amaphuzu</string>
-    <string name="go_chat_player_passed">%1$s udlulisile</string>
-    <string name="go_chat_you_passed">Wena udlulile</string>
+    <string name="go_board_shown">Itshe liboniswe ku-%1$s%2$s, thepha futhi ukulibeka</string>
 </resources>

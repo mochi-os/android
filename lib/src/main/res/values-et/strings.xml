@@ -439,4 +439,21 @@
     <string name="file_too_large">Fail on liiga suur</string>
     <string name="common_arrow">" → "</string>
     <string name="common_count_over">%1$s+</string>
+    <string name="game_you">Sina</string>
+    <string name="game_time_used">Kasutatud aeg</string>
+    <string name="game_draw_offered">Viiki pakutud</string>
+    <string name="game_move_first">Esimene käik</string>
+    <string name="game_move_previous">Eelmine käik</string>
+    <string name="game_move_next">Järgmine käik</string>
+    <string name="game_move_last">Viimane käik</string>
+    <string name="game_stats_title">Statistika</string>
+    <string name="game_stats_played">Mängitud</string>
+    <string name="game_stats_won">Võit</string>
+    <string name="game_stats_lost">Kaotus</string>
+    <string name="game_stats_drawn">Viik</string>
+    <string name="game_stats_empty">Lõpetatud mänge pole</string>
+    <plurals name="game_moves">
+        <item quantity="one">%1$s käik</item>
+        <item quantity="other">%1$s käiku</item>
+    </plurals>
 </resources>

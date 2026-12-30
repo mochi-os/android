@@ -439,4 +439,21 @@
     <string name="file_too_large">Faayiliin guddaa</string>
     <string name="common_arrow">" → "</string>
     <string name="common_count_over">%1$s+</string>
+    <string name="game_you">Ati</string>
+    <string name="game_time_used">Yeroo fayyadame</string>
+    <string name="game_draw_offered">Walqixxummaan dhiyaateera</string>
+    <string name="game_move_first">Sochii jalqabaa</string>
+    <string name="game_move_previous">Sochii duraa</string>
+    <string name="game_move_next">Sochii itti aanu</string>
+    <string name="game_move_last">Sochii dhumaa</string>
+    <string name="game_stats_title">Istaatistiksii</string>
+    <string name="game_stats_played">Taphatame</string>
+    <string name="game_stats_won">Mo\'annoo</string>
+    <string name="game_stats_lost">Mo\'atamuu</string>
+    <string name="game_stats_drawn">Wal qixxee</string>
+    <string name="game_stats_empty">Taphni xumurame hin jiru</string>
+    <plurals name="game_moves">
+        <item quantity="one">sochii %1$s</item>
+        <item quantity="other">sochii %1$s</item>
+    </plurals>
 </resources>

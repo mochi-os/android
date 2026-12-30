@@ -17,11 +17,9 @@
     <string name="go_delete_confirm">Elimina</string>
     <string name="go_delete_message">Questa partita sarà rimossa dal tuo elenco. Operazione irreversibile.</string>
     <string name="go_delete_title">Eliminare la partita?</string>
-    <string name="go_detail_title_with_size">%1$s (%2$s×%2$s)</string>
     <string name="go_draw_accept">Accetta</string>
     <string name="go_draw_decline">Rifiuta</string>
     <string name="go_draw_offered_received">%1$s ha offerto la patta</string>
-    <string name="go_draw_offered_waiting">Patta offerta — in attesa di %1$s</string>
     <string name="go_error_delete_failed">Impossibile eliminare la partita</string>
     <string name="go_error_draw_accept_failed">Impossibile accettare la patta</string>
     <string name="go_error_draw_decline_failed">Impossibile rifiutare la patta</string>
@@ -41,7 +39,7 @@
     <string name="go_new_game_start">Inizia partita</string>
     <string name="go_pass_confirm">Passa</string>
     <string name="go_pass_end_confirm">Termina partita</string>
-    <string name="go_pass_end_message">Anche %1$s ha passato. Confermando terminerà la partita e calcolerà il punteggio.</string>
+    <string name="go_pass_end_message">Anche %1$s ha passato. Confermando si conterà la scacchiera e verrà proposto un punteggio su cui dovrete entrambi accordarvi.</string>
     <string name="go_pass_end_title">Terminare la partita?</string>
     <string name="go_pass_message">Salta il tuo turno e passa al tuo avversario.</string>
     <string name="go_pass_title">Passare il turno?</string>
@@ -81,6 +79,5 @@
     <string name="go_score_resume">Riprendi la partita</string>
     <string name="go_error_score_resume_failed">Impossibile riprendere la partita</string>
     <string name="go_error_score_accept_failed">Impossibile accettare il punteggio</string>
-    <string name="go_chat_player_passed">%1$s ha passato</string>
-    <string name="go_chat_you_passed">Hai passato</string>
+    <string name="go_board_shown">Pietra mostrata in %1$s%2$s, tocca di nuovo per posizionarla</string>
 </resources>

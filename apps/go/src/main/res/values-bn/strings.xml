@@ -16,11 +16,9 @@
     <string name="go_delete_confirm">মুছুন</string>
     <string name="go_delete_message">এই গেমটি আপনার তালিকা থেকে সরানো হবে। এটি পূর্বাবস্থায় ফেরানো যাবে না।</string>
     <string name="go_delete_title">গেম মুছবেন?</string>
-    <string name="go_detail_title_with_size">%1$s (%2$s×%2$s)</string>
     <string name="go_draw_accept">গ্রহণ করুন</string>
     <string name="go_draw_decline">প্রত্যাখ্যান করুন</string>
     <string name="go_draw_offered_received">%1$s ড্র প্রস্তাব করেছে</string>
-    <string name="go_draw_offered_waiting">ড্র প্রস্তাব করা হয়েছে — %1$s-এর জন্য অপেক্ষা করা হচ্ছে</string>
     <string name="go_error_delete_failed">গেম মুছতে ব্যর্থ</string>
     <string name="go_error_draw_accept_failed">ড্র গ্রহণ করতে ব্যর্থ</string>
     <string name="go_error_draw_decline_failed">ড্র প্রত্যাখ্যান করতে ব্যর্থ</string>
@@ -40,7 +38,7 @@
     <string name="go_new_game_start">গেম শুরু করুন</string>
     <string name="go_pass_confirm">পাস</string>
     <string name="go_pass_end_confirm">গেম শেষ করুন</string>
-    <string name="go_pass_end_message">%1$sও পাস করেছে। নিশ্চিত করলে খেলা শেষ হবে এবং বোর্ডের স্কোর হবে।</string>
+    <string name="go_pass_end_message">%1$sও পাস করেছে। নিশ্চিত করলে বোর্ড গণনা করা হবে এবং একটি স্কোর প্রস্তাব করা হবে যাতে আপনাদের দুজনকেই সম্মত হতে হবে।</string>
     <string name="go_pass_end_title">গেম শেষ করবেন?</string>
     <string name="go_pass_message">আপনার পালা এড়িয়ে যান এবং প্রতিপক্ষের কাছে পাস করুন।</string>
     <string name="go_pass_title">টার্ন পাস করবেন?</string>
@@ -78,6 +76,5 @@
     <string name="go_score_resume">খেলা পুনরায় শুরু করুন</string>
     <string name="go_error_score_resume_failed">খেলা পুনরায় শুরু করতে ব্যর্থ</string>
     <string name="go_error_score_accept_failed">স্কোর গ্রহণ করতে ব্যর্থ</string>
-    <string name="go_chat_player_passed">%1$s পাস করেছেন</string>
-    <string name="go_chat_you_passed">আপনি পাস করেছেন</string>
+    <string name="go_board_shown">%1$s%2$s এ পাথর দেখানো হচ্ছে, বসাতে আবার ট্যাপ করুন</string>
 </resources>

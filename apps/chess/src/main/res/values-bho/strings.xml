@@ -36,7 +36,6 @@
 
     <string name="chess_resign_message">का रउआ इस्तीफा देवे चाहत बानी? %1$s खेल जीत जइहें।</string>
     <string name="chess_draw_offered">%1$s ड्रॉ के प्रस्ताव दिहले</string>
-    <string name="chess_draw_waiting">ड्रॉ के प्रस्ताव दिहल गइल — %1$s के इंतजार बा</string>
     <string name="chess_status_checkmate_opponent_wins">शहमात — %1$s जीतले</string>
     <string name="chess_status_resigned_you">आप इस्तीफा दिहनीं — %1$s जीतलें</string>
     <string name="chess_status_resigned_opponent">%1$s इस्तीफा दिहले — आप जीत गइनीं!</string>
@@ -48,7 +47,6 @@
     <string name="chess_piece_bishop">बिशप</string>
     <string name="chess_piece_knight">नाइट</string>
     <string name="chess_piece_pawn">मोहरा</string>
-    <string name="chess_move_played">%1$s %2$s खेलल</string>
     <string name="chess_channel_name">Chess notifications</string>
     <string name="chess_channel_description">शतरंज के चाल, ड्रॉ के प्रस्ताव आउर खेल के नतीजा के बारे में सूचना।</string>
     <string name="chess_open_sidebar">साइडबार खोलीं</string>
@@ -58,11 +56,8 @@
     <string name="chess_ws_connecting">कनेक्ट होत बा…</string>
     <string name="chess_ws_disconnected">Offline</string>
     <string name="chess_ws_reconnecting">फिर से जुड़ रहल बा…</string>
-    <string name="chess_move_capture">%1$s %2$s ले लेलस</string>
     <string name="chess_captured_multiplier">×%1$s</string>
 
     <string name="chess_piece_white">सफेद %1$s</string>
     <string name="chess_piece_black">करिया %1$s</string>
-    <string name="chess_move_played_you">रउरा %1$s खेलनीं</string>
-    <string name="chess_move_capture_you">रउरा %1$s ले लिहनीं</string>
 </resources>

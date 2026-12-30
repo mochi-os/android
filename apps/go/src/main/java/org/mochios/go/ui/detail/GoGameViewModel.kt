@@ -10,6 +10,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.currentCoroutineContext
@@ -22,6 +23,7 @@ import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.mochios.android.api.MochiError
 import org.mochios.android.api.messageOrFallback
 import org.mochios.android.api.toMochiError
@@ -32,9 +34,11 @@ import org.mochios.android.util.REFRESH_DEBOUNCE
 import org.mochios.android.websocket.REOPEN
 import org.mochios.go.engine.GoGame
 import org.mochios.go.engine.IllegalMoveException
+import org.mochios.go.engine.Position
 import org.mochios.go.engine.Score
 import org.mochios.go.engine.Stone
 import org.mochios.go.engine.lastStone
+import org.mochios.go.engine.replayPositions
 import org.mochios.go.model.Game
 import org.mochios.go.model.GameMessage
 import org.mochios.go.model.MoveRequest
@@ -46,7 +50,8 @@ import javax.inject.Inject
  * UI state for [GoGameDetailScreen]. [game] is the server record, refetched
  * after every mutation; [goGame] is the engine parsed from it, held in state so
  * the screen and [GoBoard] share one legality source; the chat is
- * [GoGameViewModel.chat]'s. [score] is set only once the game is finished.
+ * [GoGameViewModel.chat]'s. [score] is set once the board has been counted;
+ * [positions], to step through, once the game has ended.
  */
 data class GoGameDetailUiState(
     val isLoading: Boolean = false,
@@ -57,6 +62,7 @@ data class GoGameDetailUiState(
     val isMyTurn: Boolean = false,
     val score: Score? = null,
     val lastMove: Pair<Int, Int>? = null,
+    val positions: List<Position> = emptyList(),
     val error: MochiError? = null,
     /** True while a `place(row, col)` request is in flight. */
     val isMoving: Boolean = false,
@@ -106,7 +112,10 @@ class GoGameViewModel @Inject constructor(
     private val _events = MutableSharedFlow<GoGameDetailEvent>(extraBufferCapacity = 8)
     val events: SharedFlow<GoGameDetailEvent> = _events.asSharedFlow()
 
-    /** The game's chat; a refresh keeps the older pages already read. */
+    /**
+     * The game's chat, read to its start, since the players' times are read
+     * from its moves; a refresh keeps the older pages already read.
+     */
     val chat = GameChat(
         scope = viewModelScope,
         fetch = { before ->
@@ -118,6 +127,7 @@ class GoGameViewModel @Inject constructor(
         created = { row -> row.created },
         match = ::messageKey,
         report = { error -> _events.tryEmit(GoGameDetailEvent.Toast(error.userMessage())) },
+        whole = true,
     )
 
     init {
@@ -186,12 +196,15 @@ class GoGameViewModel @Inject constructor(
             val myIdentity = response.identity.ifBlank { game.identity }
             val myColor = colorFor(game, myIdentity)
             val isMyTurn = game.status == "active" && goGame != null && goGame.turn == myColor
-            val score = if (game.status == "finished" && goGame != null) {
-                goGame.score(game.komi)
-            } else null
+            val score = if (game.status in SCORED && goGame != null) scoreOf(game, goGame) else null
             // From the record, so the marker follows the opponent's reply too
             // and a game opened fresh shows one.
             val lastMove = goGame?.let { engine -> lastStone(game.sgf, engine) }
+            val positions = if (game.isLive) {
+                emptyList()
+            } else {
+                withContext(Dispatchers.Default) { replayPositions(game.boardSize, game.sgf, game.fen) }
+            }
             _state.update {
                 it.copy(
                     isLoading = false,
@@ -202,6 +215,7 @@ class GoGameViewModel @Inject constructor(
                     isMyTurn = isMyTurn,
                     score = score,
                     lastMove = lastMove,
+                    positions = positions,
                     error = null,
                 )
             }
@@ -248,6 +262,12 @@ class GoGameViewModel @Inject constructor(
             return
         }
 
+        // SGF move strings: `B[row,col]` / `W[row,col]` joined by `;`.
+        // Web uses the player's colour for the prefix, derived from the
+        // pre-move engine turn (i.e. whose stone we're placing).
+        val sgfMove = "${if (goGame.turn == Stone.BLACK) "B" else "W"}[$row,$col]"
+        val newSgf = if (game.sgf.isBlank()) sgfMove else "${game.sgf};$sgfMove"
+
         // Optimistic local update — flip turn, swap the engine and lastMove,
         // bump captures — so the board reflects the placement immediately.
         // The server response in [refresh] re-syncs everything afterwards.
@@ -260,6 +280,7 @@ class GoGameViewModel @Inject constructor(
                 game = it.game?.copy(
                     fen = moved.board,
                     previousFen = goGame.board,
+                    sgf = newSgf,
                     capturesBlack = moved.capturesBlack,
                     capturesWhite = moved.capturesWhite,
                 ),
@@ -267,11 +288,6 @@ class GoGameViewModel @Inject constructor(
         }
 
         val moveLabel = GoGame.coordToLabel(row, col, goGame.size)
-        // SGF move strings: `B[row,col]` / `W[row,col]` joined by `;`.
-        // Web uses the player's colour for the prefix, derived from the
-        // pre-move engine turn (i.e. whose stone we're placing).
-        val sgfMove = "${if (goGame.turn == Stone.BLACK) "B" else "W"}[$row,$col]"
-        val newSgf = if (game.sgf.isBlank()) sgfMove else "${game.sgf};$sgfMove"
 
         viewModelScope.launch {
             try {
@@ -587,4 +603,22 @@ class GoGameViewModel @Inject constructor(
 
     private fun colorFor(game: Game, myIdentity: String): Stone =
         if (game.black == myIdentity) Stone.BLACK else Stone.WHITE
+}
+
+/** The states of a game whose board has been counted. */
+private val SCORED = setOf("finished", "draw", "scoring")
+
+/**
+ * The score the players agreed, or are being asked to. The board is counted
+ * again only for a game stored without one, from before they agreed it.
+ */
+private fun scoreOf(game: Game, board: GoGame): Score {
+    val black = game.scoreBlack ?: return board.score(game.komi)
+    val white = game.scoreWhite ?: return board.score(game.komi)
+    val winner = when {
+        black > white -> Stone.BLACK
+        white > black -> Stone.WHITE
+        else -> null
+    }
+    return Score(black, white, winner)
 }

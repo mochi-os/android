@@ -17,11 +17,9 @@
     <string name="go_delete_confirm">Жок кылуу</string>
     <string name="go_delete_message">Бул оюн тизмеңизден өчүрүлөт. Бул кайтарылбайт.</string>
     <string name="go_delete_title">Оюн жок кылынсынбы?</string>
-    <string name="go_detail_title_with_size">%1$s (%2$s×%2$s)</string>
     <string name="go_draw_accept">Кабыл алуу</string>
     <string name="go_draw_decline">Четке кагуу</string>
     <string name="go_draw_offered_received">%1$s теңме-тең сунуш кылды</string>
-    <string name="go_draw_offered_waiting">Теңтайлаш сунушталды — %1$s күтүлүүдө</string>
     <string name="go_error_delete_failed">Оюнду өчүрүү ишке ашкан жок</string>
     <string name="go_error_draw_accept_failed">Теңтайлашты кабыл алуу ишке ашкан жок</string>
     <string name="go_error_draw_decline_failed">Теңтайлаштан баш тартуу ишке ашкан жок</string>
@@ -41,7 +39,7 @@
     <string name="go_new_game_start">Оюнду баштоо</string>
     <string name="go_pass_confirm">Өткөрүп жиберүү</string>
     <string name="go_pass_end_confirm">Оюнду аяктоо</string>
-    <string name="go_pass_end_message">%1$s да өткөрүп жиберди. Тастыктоо оюнду аяктап, тактайды баалайт.</string>
+    <string name="go_pass_end_message">%1$s да өткөрүп жиберди. Тастыктоо тактайды санап, экөөңүз макул болууга тийиш упайды сунуштайт.</string>
     <string name="go_pass_end_title">Оюнду аяктайбы?</string>
     <string name="go_pass_message">Кезегиңизди өткөрүп, атаандашыңызга беришиңиз.</string>
     <string name="go_pass_title">Кезекти өткөрүп жибересизби?</string>
@@ -81,6 +79,5 @@
     <string name="go_score_resume">Оюнду улантуу</string>
     <string name="go_error_score_resume_failed">Оюнду улантуу ишке ашкан жок</string>
     <string name="go_error_score_accept_failed">Упайды кабыл алуу ишке ашкан жок</string>
-    <string name="go_chat_player_passed">%1$s жүрүшүн өткөрүп жиберди</string>
-    <string name="go_chat_you_passed">Сиз өткөрүп жибердиңиз</string>
+    <string name="go_board_shown">Таш %1$s%2$s дарегинде көрсөтүлдү, коюу үчүн кайра тийиңиз</string>
 </resources>

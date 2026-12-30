@@ -16,11 +16,9 @@
     <string name="go_delete_confirm">Избриши</string>
     <string name="go_delete_message">Оваа игра ќе биде отстранета од вашата листа. Ова не може да се поништи.</string>
     <string name="go_delete_title">Да се избрише играта?</string>
-    <string name="go_detail_title_with_size">%1$s (%2$s×%2$s)</string>
     <string name="go_draw_accept">Прифати</string>
     <string name="go_draw_decline">Одбиј</string>
     <string name="go_draw_offered_received">%1$s понуди реми</string>
-    <string name="go_draw_offered_waiting">Понудено реми — се чека %1$s</string>
     <string name="go_error_delete_failed">Неуспешно бришење на игра</string>
     <string name="go_error_draw_accept_failed">Неуспешно прифаќање на реми</string>
     <string name="go_error_draw_decline_failed">Неуспешно одбивање на реми</string>
@@ -40,7 +38,7 @@
     <string name="go_new_game_start">Започнете игра</string>
     <string name="go_pass_confirm">Премини</string>
     <string name="go_pass_end_confirm">Заврши игра</string>
-    <string name="go_pass_end_message">%1$s исто така прескокна. Потврдувањето ќе ја заврши играта и ќе ја оцени таблата.</string>
+    <string name="go_pass_end_message">%1$s исто така прескокна. Потврдувањето ќе ја изброи таблата и ќе предложи резултат со кој двајцата треба да се согласите.</string>
     <string name="go_pass_end_title">Да ја завршите играта?</string>
     <string name="go_pass_message">Прескокнете го вашиот ред и пренесете го на противникот.</string>
     <string name="go_pass_title">Премини потег?</string>
@@ -78,6 +76,5 @@
     <string name="go_score_resume">Продолжи ја играта</string>
     <string name="go_error_score_resume_failed">Неуспешно продолжување на играта</string>
     <string name="go_error_score_accept_failed">Неуспешно прифаќање на резултатот</string>
-    <string name="go_chat_player_passed">%1$s пропушти потег</string>
-    <string name="go_chat_you_passed">Вие преминавте</string>
+    <string name="go_board_shown">Каменот е прикажан на %1$s%2$s, допрете повторно за да го поставите</string>
 </resources>

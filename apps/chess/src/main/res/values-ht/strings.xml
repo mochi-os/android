@@ -36,7 +36,6 @@
 
     <string name="chess_resign_message">Èske ou sèten ou vle bay vag? %1$s pral genyen jwèt la.</string>
     <string name="chess_draw_offered">%1$s ofri yon egal</string>
-    <string name="chess_draw_waiting">Match nul ofri — ap tann %1$s</string>
     <string name="chess_status_checkmate_opponent_wins">Echèk e mat — %1$s genyen</string>
     <string name="chess_status_resigned_you">Ou demisyone — %1$s genyen</string>
     <string name="chess_status_resigned_opponent">%1$s demisyone — ou genyen!</string>
@@ -48,7 +47,6 @@
     <string name="chess_piece_bishop">Fou</string>
     <string name="chess_piece_knight">Chevalye</string>
     <string name="chess_piece_pawn">Pyon</string>
-    <string name="chess_move_played">%1$s jwe %2$s</string>
     <string name="chess_channel_name">Chess notifications</string>
     <string name="chess_channel_description">Notifikasyon sou koudpye echèk, òf match nil ak rezilta pati.</string>
     <string name="chess_open_sidebar">Louvri ba bò a</string>
@@ -58,11 +56,8 @@
     <string name="chess_ws_connecting">Ap konekte…</string>
     <string name="chess_ws_disconnected">Offline</string>
     <string name="chess_ws_reconnecting">Rekonekte…</string>
-    <string name="chess_move_capture">%1$s pran %2$s</string>
     <string name="chess_captured_multiplier">×%1$s</string>
 
     <string name="chess_piece_white">Blan %1$s</string>
     <string name="chess_piece_black">Nwa %1$s</string>
-    <string name="chess_move_played_you">Ou jwe %1$s</string>
-    <string name="chess_move_capture_you">Ou pran %1$s</string>
 </resources>

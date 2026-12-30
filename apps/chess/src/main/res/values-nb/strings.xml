@@ -36,7 +36,6 @@
 
     <string name="chess_resign_message">Er du sikker på at du vil gi opp? %1$s vinner spillet.</string>
     <string name="chess_draw_offered">%1$s tilbød remis</string>
-    <string name="chess_draw_waiting">Remis tilbudt — venter på %1$s</string>
     <string name="chess_status_checkmate_opponent_wins">Sjakkmatt — %1$s vinner</string>
     <string name="chess_status_resigned_you">Du ga opp – %1$s vinner</string>
     <string name="chess_status_resigned_opponent">%1$s ga opp – du vant!</string>
@@ -48,7 +47,6 @@
     <string name="chess_piece_bishop">Løper</string>
     <string name="chess_piece_knight">Springer</string>
     <string name="chess_piece_pawn">Bonde</string>
-    <string name="chess_move_played">%1$s spilte %2$s</string>
     <string name="chess_channel_name">Sjakk-varsler</string>
     <string name="chess_channel_description">Varsler om trekk, remistilbud og partiresultater.</string>
     <string name="chess_open_sidebar">Åpne sidefelt</string>
@@ -58,11 +56,8 @@
     <string name="chess_ws_connecting">Kobler til…</string>
     <string name="chess_ws_disconnected">Frakoblet</string>
     <string name="chess_ws_reconnecting">Kobler til igjen…</string>
-    <string name="chess_move_capture">%1$s tok %2$s</string>
     <string name="chess_captured_multiplier">×%1$s</string>
 
     <string name="chess_piece_white">Hvit %1$s</string>
     <string name="chess_piece_black">Svart %1$s</string>
-    <string name="chess_move_played_you">Du spilte %1$s</string>
-    <string name="chess_move_capture_you">Du tok %1$s</string>
 </resources>

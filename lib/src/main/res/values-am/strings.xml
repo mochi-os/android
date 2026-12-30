@@ -439,4 +439,21 @@
     <string name="file_too_large">ፋይሉ በጣም ትልቅ ነው</string>
     <string name="common_arrow">" → "</string>
     <string name="common_count_over">%1$s+</string>
+    <string name="game_you">እርስዎ</string>
+    <string name="game_time_used">የወሰደው ጊዜ</string>
+    <string name="game_draw_offered">አቻ ቀርቧል</string>
+    <string name="game_move_first">የመጀመሪያ እንቅስቃሴ</string>
+    <string name="game_move_previous">ቀዳሚ እንቅስቃሴ</string>
+    <string name="game_move_next">ቀጣይ እንቅስቃሴ</string>
+    <string name="game_move_last">የመጨረሻ እንቅስቃሴ</string>
+    <string name="game_stats_title">ስታቲስቲክስ</string>
+    <string name="game_stats_played">የተጫወቱት</string>
+    <string name="game_stats_won">ድል</string>
+    <string name="game_stats_lost">ሽንፈት</string>
+    <string name="game_stats_drawn">አቻ</string>
+    <string name="game_stats_empty">የተጠናቀቁ ጨዋታዎች የሉም</string>
+    <plurals name="game_moves">
+        <item quantity="one">%1$s እንቅስቃሴ</item>
+        <item quantity="other">%1$s እንቅስቃሴዎች</item>
+    </plurals>
 </resources>

@@ -33,7 +33,9 @@ data class GameChatPage<T>(
 /**
  * What a game's chat shows. [messages] are oldest first; [cursor] reads the
  * page before the oldest of them. [error] is the failure of a first page that
- * left nothing to show: a refresh that fails keeps what is loaded.
+ * left nothing to show: a refresh that fails keeps what is loaded. [stalled]
+ * says the last older page asked for failed, so the next waits to be asked for;
+ * [complete], that [messages] go back to the start of the chat.
  */
 data class GameChatState<T>(
     val messages: List<T> = emptyList(),
@@ -42,7 +44,17 @@ data class GameChatState<T>(
     val hasMore: Boolean = false,
     val cursor: String? = null,
     val error: MochiError? = null,
-)
+    val stalled: Boolean = false,
+    val complete: Boolean = false,
+) {
+    /**
+     * The rows [keep] takes, for a game that lists its moves beside the chat.
+     * It is loading only while the whole chat has nothing yet, so a chat of
+     * moves alone reads as empty rather than loading at every refresh.
+     */
+    fun only(keep: (T) -> Boolean): GameChatState<T> =
+        copy(messages = messages.filter(keep), isLoading = isLoading && messages.isEmpty())
+}
 
 /**
  * The chat of one chess, go or words game: its newest page, the refresh that
@@ -64,6 +76,8 @@ data class GameChatState<T>(
  *     that row stands in, under an id of this device's, until the row it
  *     matches arrives with its stored id.
  * @param report hears of an older page that failed to load.
+ * @param whole reads the older pages as well, to the start of the chat, for a
+ *     game whose moves are read from it.
  * @param debounce how long [refresh] waits for the next refresh to replace it.
  */
 class GameChat<T>(
@@ -74,6 +88,7 @@ class GameChat<T>(
     private val created: (T) -> Long,
     private val match: (T) -> String = key,
     private val report: (MochiError) -> Unit = {},
+    private val whole: Boolean = false,
     private val debounce: Duration = REFRESH_DEBOUNCE,
 ) {
     private val _state = MutableStateFlow(GameChatState<T>())
@@ -108,6 +123,7 @@ class GameChat<T>(
         try {
             val page = fetch(null)
             _state.update { fold(it, page) }
+            if (whole) scope.launch { rest() }
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
@@ -133,10 +149,15 @@ class GameChat<T>(
             messages = if (disjoint) newest else union(loaded, newest),
             isLoading = false,
             error = null,
+            stalled = false,
         )
         // The paging stays as far back as it has been read, unless this page
         // is the first, or replaces what was read.
-        return if (first || disjoint) folded.copy(hasMore = page.more, cursor = page.cursor) else folded
+        return if (first || disjoint) {
+            folded.copy(hasMore = page.more, cursor = page.cursor, complete = !page.more)
+        } else {
+            folded
+        }
     }
 
     private fun union(loaded: List<T>, newest: List<T>): List<T> {
@@ -158,32 +179,50 @@ class GameChat<T>(
 
     /** Read the page before the oldest loaded row, once, while there is one. */
     fun loadMore() {
-        val current = _state.value
-        if (current.isLoadingMore || !current.hasMore) return
-        val cursor = current.cursor ?: return
-        val asked = generation
         scope.launch {
-            _state.update { it.copy(isLoadingMore = true) }
-            try {
-                val page = fetch(cursor)
-                _state.update {
-                    if (generation != asked) {
-                        it.copy(isLoadingMore = false)
-                    } else {
-                        it.copy(
-                            isLoadingMore = false,
-                            messages = merge(it.messages, page.messages),
-                            hasMore = page.more,
-                            cursor = page.cursor,
-                        )
-                    }
+            if (older(report) && whole) rest()
+        }
+    }
+
+    /**
+     * Read the older pages to the start of the chat. A failure goes unsaid,
+     * since nobody asked for the page, and the next refresh tries again.
+     */
+    private suspend fun rest() {
+        do {
+            val came = older {}
+        } while (came)
+    }
+
+    /** Read one older page; whether it came. */
+    private suspend fun older(failed: (MochiError) -> Unit): Boolean {
+        val current = _state.value
+        if (current.isLoadingMore || !current.hasMore) return false
+        val cursor = current.cursor ?: return false
+        val asked = generation
+        _state.update { it.copy(isLoadingMore = true, stalled = false) }
+        try {
+            val page = fetch(cursor)
+            _state.update {
+                if (generation != asked) {
+                    it.copy(isLoadingMore = false)
+                } else {
+                    it.copy(
+                        isLoadingMore = false,
+                        messages = merge(it.messages, page.messages),
+                        hasMore = page.more,
+                        cursor = page.cursor,
+                        complete = !page.more,
+                    )
                 }
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                _state.update { it.copy(isLoadingMore = false) }
-                report(e.toMochiError())
             }
+            return true
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            _state.update { it.copy(isLoadingMore = false, stalled = true) }
+            failed(e.toMochiError())
+            return false
         }
     }
 

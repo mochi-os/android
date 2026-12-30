@@ -441,4 +441,22 @@
     <string name="file_too_large">Fails ir pārāk liels</string>
     <string name="common_arrow">" → "</string>
     <string name="common_count_over">%1$s+</string>
+    <string name="game_you">Jūs</string>
+    <string name="game_time_used">Izmantotais laiks</string>
+    <string name="game_draw_offered">Piedāvāts neizšķirts</string>
+    <string name="game_move_first">Pirmais gājiens</string>
+    <string name="game_move_previous">Iepriekšējais gājiens</string>
+    <string name="game_move_next">Nākamais gājiens</string>
+    <string name="game_move_last">Pēdējais gājiens</string>
+    <string name="game_stats_title">Statistika</string>
+    <string name="game_stats_played">Izspēlētas</string>
+    <string name="game_stats_won">Uzvara</string>
+    <string name="game_stats_lost">Zaudējums</string>
+    <string name="game_stats_drawn">Neizšķirts</string>
+    <string name="game_stats_empty">Nav pabeigtu spēļu</string>
+    <plurals name="game_moves">
+        <item quantity="zero">%1$s gājienu</item>
+        <item quantity="one">%1$s gājiens</item>
+        <item quantity="other">%1$s gājieni</item>
+    </plurals>
 </resources>

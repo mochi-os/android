@@ -36,7 +36,6 @@
 
     <string name="chess_resign_message">के तपाईं हार स्वीकार गर्न निश्चित हुनुहुन्छ? %1$s ले खेल जित्नेछ।</string>
     <string name="chess_draw_offered">%1$s ले बराबरीको प्रस्ताव गर्‍यो</string>
-    <string name="chess_draw_waiting">बराबरीको प्रस्ताव — %1$s को प्रतीक्षा गर्दै</string>
     <string name="chess_status_checkmate_opponent_wins">चेकमेट — %1$s जित्नुभयो</string>
     <string name="chess_status_resigned_you">तपाईंले हार स्वीकार्नुभयो — %1$s जित्यो</string>
     <string name="chess_status_resigned_opponent">%1$s ले हार स्वीकार्‍यो — तपाईं जित्नुभयो!</string>
@@ -48,7 +47,6 @@
     <string name="chess_piece_bishop">ऊँट</string>
     <string name="chess_piece_knight">घोडा</string>
     <string name="chess_piece_pawn">प्यादा</string>
-    <string name="chess_move_played">%1$s ले %2$s खेल्यो</string>
     <string name="chess_channel_name">Chess notifications</string>
     <string name="chess_channel_description">चेसका चाल, ड्र प्रस्ताव र खेलका नतिजाबारे सूचनाहरू।</string>
     <string name="chess_open_sidebar">साइडबार खोल्नुहोस्</string>
@@ -58,11 +56,8 @@
     <string name="chess_ws_connecting">जडान हुँदैछ…</string>
     <string name="chess_ws_disconnected">Offline</string>
     <string name="chess_ws_reconnecting">पुन: जडान हुँदै…</string>
-    <string name="chess_move_capture">%1$s ले %2$s लियो</string>
     <string name="chess_captured_multiplier">×%1$s</string>
 
     <string name="chess_piece_white">सेतो %1$s</string>
     <string name="chess_piece_black">कालो %1$s</string>
-    <string name="chess_move_played_you">तपाईंले %1$s खेल्नुभयो</string>
-    <string name="chess_move_capture_you">तपाईंले %1$s लिनुभयो</string>
 </resources>

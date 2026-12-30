@@ -15,6 +15,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.BarChart
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -97,6 +98,11 @@ fun GoGameListScreen(
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
 
+    // A move made or received since the last read changes which games wait.
+    LaunchedEffect(drawerState.targetValue) {
+        if (drawerState.targetValue == DrawerValue.Open) viewModel.refresh()
+    }
+
     MochiListDrawer(
         drawerState = drawerState,
         items = goDrawerItems(
@@ -125,6 +131,14 @@ fun GoGameListScreen(
                 onClick = {
                     drawerScope.launch { drawerState.close() }
                     navController.navigate(GoApp.NEW_GAME)
+                },
+            )
+            DrawerActionRow(
+                title = stringResource(MochiR.string.game_stats_title),
+                icon = Icons.Outlined.BarChart,
+                onClick = {
+                    drawerScope.launch { drawerState.close() }
+                    navController.navigate(GoApp.STATS)
                 },
             )
         },

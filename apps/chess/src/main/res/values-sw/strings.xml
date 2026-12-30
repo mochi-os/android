@@ -34,7 +34,6 @@
     <string name="chess_promotion_title">Pandisha hadhi kuwa:</string>
     <string name="chess_resign_message">Una uhakika unataka kujisalimisha? %1$s atashinda mchezo.</string>
     <string name="chess_draw_offered">%1$s ametoa sare</string>
-    <string name="chess_draw_waiting">Sare imetolewa — inasubiri %1$s</string>
     <string name="chess_status_checkmate_opponent_wins">Shahimati — %1$s ameshinda</string>
     <string name="chess_status_resigned_you">Umejitoa — %1$s ameshinda</string>
     <string name="chess_status_resigned_opponent">%1$s amejitoa — umeshinda!</string>
@@ -46,7 +45,6 @@
     <string name="chess_piece_bishop">Askofu</string>
     <string name="chess_piece_knight">Farasi</string>
     <string name="chess_piece_pawn">Askari</string>
-    <string name="chess_move_played">%1$s amecheza %2$s</string>
     <string name="chess_channel_name">Arifa za Chess</string>
     <string name="chess_channel_description">Arifa kuhusu hatua, mapendekezo ya sare, na matokeo ya michezo.</string>
     <string name="chess_open_sidebar">Fungua upau wa pembeni</string>
@@ -56,10 +54,7 @@
     <string name="chess_ws_connecting">Inaunganisha…</string>
     <string name="chess_ws_disconnected">Nje ya mtandao</string>
     <string name="chess_ws_reconnecting">Inaunganisha tena…</string>
-    <string name="chess_move_capture">%1$s alichukua %2$s</string>
     <string name="chess_captured_multiplier">×%1$s</string>
     <string name="chess_piece_white">%1$s Mweupe</string>
     <string name="chess_piece_black">%1$s Mweusi</string>
-    <string name="chess_move_played_you">Umecheza %1$s</string>
-    <string name="chess_move_capture_you">Ulichukua %1$s</string>
 </resources>

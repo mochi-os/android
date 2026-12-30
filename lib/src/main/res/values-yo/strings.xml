@@ -439,4 +439,20 @@
     <string name="file_too_large">Fáìlì tóbi jù</string>
     <string name="common_arrow">" → "</string>
     <string name="common_count_over">%1$s+</string>
+    <string name="game_you">Ìwọ</string>
+    <string name="game_time_used">Àkókò tí a lò</string>
+    <string name="game_draw_offered">A ti dábàá ìdọ́gba</string>
+    <string name="game_move_first">Ìṣíkiri àkọ́kọ́</string>
+    <string name="game_move_previous">Ìṣíkiri tó ṣáájú</string>
+    <string name="game_move_next">Ìṣíkiri tó kàn</string>
+    <string name="game_move_last">Ìṣíkiri ìkẹyìn</string>
+    <string name="game_stats_title">Ìṣirò</string>
+    <string name="game_stats_played">Tí a ti ta</string>
+    <string name="game_stats_won">Ìṣẹ́gun</string>
+    <string name="game_stats_lost">Ìpàdánù</string>
+    <string name="game_stats_drawn">Ìdọ́gba</string>
+    <string name="game_stats_empty">Kò sí eré tó ti parí</string>
+    <plurals name="game_moves">
+        <item quantity="other">ìṣíkiri %1$s</item>
+    </plurals>
 </resources>

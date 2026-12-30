@@ -17,11 +17,9 @@
     <string name="go_delete_confirm">ລົບ</string>
     <string name="go_delete_message">ເກມນີ້ຈະຖືກລຶບອອກຈາກບັນຊີຂອງທ່ານ. ບໍ່ສາມາດກັບຄືນຄືນໄດ້.</string>
     <string name="go_delete_title">ລົບເກມ?</string>
-    <string name="go_detail_title_with_size">%1$s (%2$s×%2$s)</string>
     <string name="go_draw_accept">ຍອມຮັບ</string>
     <string name="go_draw_decline">ປະຕິເສດ</string>
     <string name="go_draw_offered_received">%1$s ສະເໜີສະເໝີ</string>
-    <string name="go_draw_offered_waiting">ສະເໜີສະເໝີ — ກຳລັງລໍຖ້າ %1$s</string>
     <string name="go_error_delete_failed">ລຶບເກມລົ້ມເຫຼວ</string>
     <string name="go_error_draw_accept_failed">ຮັບການສະເໜີສະເໝີລົ້ມເຫຼວ</string>
     <string name="go_error_draw_decline_failed">ປະຕິເສດການສະເໜີສະເໝີລົ້ມເຫຼວ</string>
@@ -41,7 +39,7 @@
     <string name="go_new_game_start">ເລີ່ມເກມ</string>
     <string name="go_pass_confirm">ຜ່ານ</string>
     <string name="go_pass_end_confirm">ຈົບເກມ</string>
-    <string name="go_pass_end_message">%1$s ກໍ່ຜ່ານເຊັ່ນກັນ. ການຢືນຢັນຈະສິ້ນສຸດເກມແລະນັບຄະແນນກະດານ.</string>
+    <string name="go_pass_end_message">%1$s ກໍ່ຜ່ານເຊັ່ນກັນ. ການຢືນຢັນຈະນັບກະດານແລະສະເໜີຄະແນນທີ່ທ່ານທັງສອງຕ້ອງຕົກລົງກັນ.</string>
     <string name="go_pass_end_title">ຈົບເກມບໍ?</string>
     <string name="go_pass_message">ຂ້າມເທື່ອຂອງທ່ານແລະຜ່ານໄປໃຫ້ຄູ່ແຂ່ງ.</string>
     <string name="go_pass_title">ຜ່ານຕາ?</string>
@@ -81,6 +79,5 @@
     <string name="go_score_resume">ສືບຕໍ່ຫຼິ້ນ</string>
     <string name="go_error_score_resume_failed">ສືບຕໍ່ຫຼິ້ນລົ້ມເຫຼວ</string>
     <string name="go_error_score_accept_failed">ຮັບເອົາຄະແນນລົ້ມເຫຼວ</string>
-    <string name="go_chat_player_passed">%1$s ຂ້າມຕາ</string>
-    <string name="go_chat_you_passed">ທ່ານຜ່ານ</string>
+    <string name="go_board_shown">ສະແດງຫີນທີ່ %1$s%2$s, ແຕະອີກຄັ້ງເພື່ອວາງ</string>
 </resources>

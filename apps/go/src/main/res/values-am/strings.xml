@@ -17,11 +17,9 @@
     <string name="go_delete_confirm">ሰርዝ</string>
     <string name="go_delete_message">ይህ ጨዋታ ከዝርዝርዎ ይወገዳል። ይህ ሊወገድ አይችልም።</string>
     <string name="go_delete_title">ጨዋታ ይሰረዝ?</string>
-    <string name="go_detail_title_with_size">%1$s (%2$s×%2$s)</string>
     <string name="go_draw_accept">ተቀበል</string>
     <string name="go_draw_decline">አትቀበል</string>
     <string name="go_draw_offered_received">%1$s አቻ አቅርቧል</string>
-    <string name="go_draw_offered_waiting">አቻ ቀርቧል — %1$sን በመጠበቅ ላይ</string>
     <string name="go_error_delete_failed">ጨዋታ መሰረዝ አልተሳካም</string>
     <string name="go_error_draw_accept_failed">አቻ መቀበል አልተሳካም</string>
     <string name="go_error_draw_decline_failed">አቻ ውድቅ ማድረግ አልተሳካም</string>
@@ -41,7 +39,7 @@
     <string name="go_new_game_start">ጨዋታ ይጀምሩ</string>
     <string name="go_pass_confirm">አስተላልፍ</string>
     <string name="go_pass_end_confirm">ጨዋታውን ጨርስ</string>
-    <string name="go_pass_end_message">%1$sም ተራውን አሳልፏል። ማረጋገጥ ጨዋታውን ያጠናቅቃል እና ቦርዱን ይነጥራል።</string>
+    <string name="go_pass_end_message">%1$sም ተራውን አሳልፏል። ማረጋገጥ ቦርዱን ይቆጥርና ሁለታችሁም የምትስማሙበትን ውጤት ያቀርባል።</string>
     <string name="go_pass_end_title">ጨዋታውን ጨርስ?</string>
     <string name="go_pass_message">ተራዎን ይዝለሉ እና ለተቃዋሚዎ ያስተላልፉ።</string>
     <string name="go_pass_title">ተራ አስተላልፍ?</string>
@@ -81,6 +79,5 @@
     <string name="go_score_resume">ጨዋታውን ቀጥል</string>
     <string name="go_error_score_resume_failed">ጨዋታውን መቀጠል አልተሳካም</string>
     <string name="go_error_score_accept_failed">ውጤቱን መቀበል አልተሳካም</string>
-    <string name="go_chat_player_passed">%1$s አሳልፏል</string>
-    <string name="go_chat_you_passed">ተራዎን አሳልፈዋል</string>
+    <string name="go_board_shown">ድንጋዩ በ%1$s%2$s ታይቷል፣ ለማስቀመጥ እንደገና ይንኩ</string>
 </resources>

@@ -75,7 +75,8 @@ data class GameChatMessage(
  * Chat panel for chess / go / words: date-grouped, pinned to the bottom, with
  * a move renderer slot so each game words its own moves without duplicating
  * the bubble scaffold. [messages] is newest-last. [error] is shown only while
- * nothing is loaded.
+ * nothing is loaded. An older page is asked for as the top comes into view,
+ * unless the last one [stalled]: the row's button then asks again.
  */
 @Composable
 fun GameChatPanel(
@@ -85,6 +86,7 @@ fun GameChatPanel(
     error: MochiError? = null,
     hasMore: Boolean = false,
     isLoadingMore: Boolean = false,
+    stalled: Boolean = false,
     onLoadMore: () -> Unit = {},
     onRetry: () -> Unit = {},
     moveMessageRenderer: ((GameChatMessage, Boolean) -> @Composable () -> Unit)? = null,
@@ -99,7 +101,7 @@ fun GameChatPanel(
             ErrorState(error = error, onRetry = onRetry, modifier = modifier)
             return
         }
-        messages.isEmpty() -> {
+        messages.isEmpty() && !hasMore -> {
             EmptyChatPanel(modifier = modifier)
             return
         }
@@ -171,8 +173,8 @@ fun GameChatPanel(
     val currentOnLoadMore by rememberUpdatedState(onLoadMore)
     val more by rememberUpdatedState(hasMore)
     val loadingMore by rememberUpdatedState(isLoadingMore)
-    LaunchedEffect(nearTop, hasMore, isLoadingMore) {
-        if (!(nearTop && hasMore && !isLoadingMore)) return@LaunchedEffect
+    LaunchedEffect(nearTop, hasMore, isLoadingMore, stalled) {
+        if (!(nearTop && hasMore && !isLoadingMore && !stalled)) return@LaunchedEffect
         withFrameNanos { }
         if (nearTop && more && !loadingMore) currentOnLoadMore()
     }
@@ -284,6 +286,7 @@ fun <T> GameChatColumn(
             error = chat.error,
             hasMore = chat.hasMore,
             isLoadingMore = chat.isLoadingMore,
+            stalled = chat.stalled,
             onLoadMore = onLoadMore,
             onRetry = onRetry,
             moveMessageRenderer = moveMessageRenderer,

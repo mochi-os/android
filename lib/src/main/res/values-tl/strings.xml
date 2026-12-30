@@ -439,4 +439,21 @@
     <string name="file_too_large">Masyadong malaki ang file</string>
     <string name="common_arrow">" → "</string>
     <string name="common_count_over">%1$s+</string>
+    <string name="game_you">Ikaw</string>
+    <string name="game_time_used">Oras na nagamit</string>
+    <string name="game_draw_offered">Inalok ang tabla</string>
+    <string name="game_move_first">Unang galaw</string>
+    <string name="game_move_previous">Nakaraang galaw</string>
+    <string name="game_move_next">Susunod na galaw</string>
+    <string name="game_move_last">Huling galaw</string>
+    <string name="game_stats_title">Estadistika</string>
+    <string name="game_stats_played">Nalaro</string>
+    <string name="game_stats_won">Panalo</string>
+    <string name="game_stats_lost">Talo</string>
+    <string name="game_stats_drawn">Tabla</string>
+    <string name="game_stats_empty">Walang natapos na laro</string>
+    <plurals name="game_moves">
+        <item quantity="one">%1$s galaw</item>
+        <item quantity="other">%1$s na galaw</item>
+    </plurals>
 </resources>

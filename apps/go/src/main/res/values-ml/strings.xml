@@ -17,11 +17,9 @@
     <string name="go_delete_confirm">ഇല്ലാതാക്കുക</string>
     <string name="go_delete_message">ഈ ഗെയിം നിങ്ങളുടെ ലിസ്റ്റിൽ നിന്നും നീക്കം ചെയ്യും. ഇത് പിന്നോട്ടാക്കാൻ സാധിക്കില്ല.</string>
     <string name="go_delete_title">ഗെയിം ഇല്ലാതാക്കണോ?</string>
-    <string name="go_detail_title_with_size">%1$s (%2$s×%2$s)</string>
     <string name="go_draw_accept">സ്വീകരിക്കുക</string>
     <string name="go_draw_decline">നിരസിക്കുക</string>
     <string name="go_draw_offered_received">%1$s സമനില വാഗ്ദാനം ചെയ്തു</string>
-    <string name="go_draw_offered_waiting">സമനില വാഗ്ദാനം ചെയ്തു — %1$s-നായി കാത്തിരിക്കുന്നു</string>
     <string name="go_error_delete_failed">ഗെയിം ഇല്ലാതാക്കുന്നതിൽ പരാജയപ്പെട്ടു</string>
     <string name="go_error_draw_accept_failed">സമനില സ്വീകരിക്കുന്നതിൽ പരാജയപ്പെട്ടു</string>
     <string name="go_error_draw_decline_failed">സമനില നിരസിക്കുന്നതിൽ പരാജയപ്പെട്ടു</string>
@@ -41,7 +39,7 @@
     <string name="go_new_game_start">ഗെയിം ആരംഭിക്കുക</string>
     <string name="go_pass_confirm">പാസ് ചെയ്യുക</string>
     <string name="go_pass_end_confirm">ഗെയിം അവസാനിപ്പിക്കുക</string>
-    <string name="go_pass_end_message">%1$s ഉം പാസ് ചെയ്തു. സ്ഥിരീകരിച്ചാൽ ഗെയിം അവസാനിക്കുകയും ബോർഡ് സ്കോർ ചെയ്യുകയും ചെയ്യും.</string>
+    <string name="go_pass_end_message">%1$s ഉം പാസ് ചെയ്തു. സ്ഥിരീകരിച്ചാൽ ബോർഡ് എണ്ണുകയും നിങ്ങൾ ഇരുവരും അംഗീകരിക്കേണ്ട ഒരു സ്കോർ നിർദ്ദേശിക്കുകയും ചെയ്യും.</string>
     <string name="go_pass_end_title">ഗെയിം അവസാനിപ്പിക്കണോ?</string>
     <string name="go_pass_message">നിങ്ങളുടെ ഊഴം ഒഴിവാക്കി എതിരാളിക്ക് കൈമാറുക.</string>
     <string name="go_pass_title">ടേൺ പാസ് ചെയ്യണോ?</string>
@@ -81,6 +79,5 @@
     <string name="go_score_resume">കളി പുനരാരംഭിക്കുക</string>
     <string name="go_error_score_resume_failed">കളി പുനരാരംഭിക്കുന്നതിൽ പരാജയപ്പെട്ടു</string>
     <string name="go_error_score_accept_failed">സ്കോർ സ്വീകരിക്കുന്നതിൽ പരാജയപ്പെട്ടു</string>
-    <string name="go_chat_player_passed">%1$s പാസ് ചെയ്തു</string>
-    <string name="go_chat_you_passed">നിങ്ങൾ പാസ് ചെയ്തു</string>
+    <string name="go_board_shown">കല്ല് %1$s%2$s ൽ കാണിച്ചിരിക്കുന്നു, വയ്ക്കാൻ വീണ്ടും ടാപ്പ് ചെയ്യുക</string>
 </resources>

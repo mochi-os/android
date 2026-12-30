@@ -439,4 +439,21 @@
     <string name="file_too_large">ფაილი ძალიან დიდია</string>
     <string name="common_arrow">" → "</string>
     <string name="common_count_over">%1$s+</string>
+    <string name="game_you">თქვენ</string>
+    <string name="game_time_used">გამოყენებული დრო</string>
+    <string name="game_draw_offered">შეთავაზებულია ფრე</string>
+    <string name="game_move_first">პირველი სვლა</string>
+    <string name="game_move_previous">წინა სვლა</string>
+    <string name="game_move_next">შემდეგი სვლა</string>
+    <string name="game_move_last">ბოლო სვლა</string>
+    <string name="game_stats_title">სტატისტიკა</string>
+    <string name="game_stats_played">ნათამაშევი</string>
+    <string name="game_stats_won">მოგება</string>
+    <string name="game_stats_lost">წაგება</string>
+    <string name="game_stats_drawn">ფრე</string>
+    <string name="game_stats_empty">დასრულებული თამაშები არ არის</string>
+    <plurals name="game_moves">
+        <item quantity="one">%1$s სვლა</item>
+        <item quantity="other">%1$s სვლა</item>
+    </plurals>
 </resources>

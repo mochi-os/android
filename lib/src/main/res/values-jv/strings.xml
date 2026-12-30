@@ -438,4 +438,20 @@
     <string name="file_too_large">File kegedhèn</string>
     <string name="common_arrow">" → "</string>
     <string name="common_count_over">%1$s+</string>
+    <string name="game_you">Sampéyan</string>
+    <string name="game_time_used">Wektu sing digunakake</string>
+    <string name="game_draw_offered">Remis ditawakake</string>
+    <string name="game_move_first">Langkah kapisan</string>
+    <string name="game_move_previous">Langkah sadurunge</string>
+    <string name="game_move_next">Langkah sabanjure</string>
+    <string name="game_move_last">Langkah pungkasan</string>
+    <string name="game_stats_title">Statistik</string>
+    <string name="game_stats_played">Dimainake</string>
+    <string name="game_stats_won">Menang</string>
+    <string name="game_stats_lost">Kalah</string>
+    <string name="game_stats_drawn">Imbang</string>
+    <string name="game_stats_empty">Ora ana game sing rampung</string>
+    <plurals name="game_moves">
+        <item quantity="other">%1$s langkah</item>
+    </plurals>
 </resources>

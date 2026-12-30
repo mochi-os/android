@@ -439,4 +439,20 @@
     <string name="file_too_large">Berkas terlalu besar</string>
     <string name="common_arrow">" → "</string>
     <string name="common_count_over">%1$s+</string>
+    <string name="game_you">Anda</string>
+    <string name="game_time_used">Waktu terpakai</string>
+    <string name="game_draw_offered">Seri ditawarkan</string>
+    <string name="game_move_first">Langkah pertama</string>
+    <string name="game_move_previous">Langkah sebelumnya</string>
+    <string name="game_move_next">Langkah berikutnya</string>
+    <string name="game_move_last">Langkah terakhir</string>
+    <string name="game_stats_title">Statistik</string>
+    <string name="game_stats_played">Dimainkan</string>
+    <string name="game_stats_won">Menang</string>
+    <string name="game_stats_lost">Kalah</string>
+    <string name="game_stats_drawn">Seri</string>
+    <string name="game_stats_empty">Tidak ada permainan yang selesai</string>
+    <plurals name="game_moves">
+        <item quantity="other">%1$s langkah</item>
+    </plurals>
 </resources>

@@ -13,11 +13,16 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -26,6 +31,9 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import org.mochios.go.R
 import org.mochios.go.engine.GoGame
@@ -50,8 +58,12 @@ private val STAR_POINTS: Map<Int, List<Pair<Int, Int>>> = mapOf(
     ),
 )
 
-/** Woody-tan board background matching the web `--go-board-bg` token. */
-private val BoardBackground = Color(0xFFDEB887)
+/** The board's colours, the web's `--go-board-*` tokens in the light and the dark theme. */
+private class BoardColours(val background: Color, val grid: Color, val label: Color)
+
+private val LightBoard = BoardColours(Color(0xFFDCC091), Color(0xFF1D1D1D), Color(0xFF2E2E2E))
+private val DarkBoard = BoardColours(Color(0xFFB6915F), Color(0xFF060606), Color(0xFF161616))
+
 /** Black stone fill colour. */
 private val BlackStoneFill = Color(0xFF1A1A1A)
 /** Black stone outline colour. */
@@ -60,8 +72,6 @@ private val BlackStoneStroke = Color(0xFF000000)
 private val WhiteStoneFill = Color(0xFFFAFAFA)
 /** White stone outline colour. */
 private val WhiteStoneStroke = Color(0xFF666666)
-/** Grid line colour — dark brown that reads against the board background. */
-private val GridLine = Color(0xFF3E2A18)
 /** Last-move marker fill — vivid red for visibility on both stone colours. */
 private val LastMoveMarker = Color(0xFFE53935)
 /** Territory overlay fills, translucent so the grid stays readable beneath. */
@@ -74,11 +84,17 @@ private val WhiteTerritory = Color(0x59FAFAFA)
  */
 private const val COLUMN_LETTERS = "ABCDEFGHJKLMNOPQRST"
 
+/** A stone shown but not yet played, on the position [fen]; a later one has moved on without it. */
+private data class ShownStone(val row: Int, val col: Int, val fen: String)
+
 /**
  * Canvas rendering of a 9/13/19 board, square and sized to its container. Taps
- * are honoured only when the game is active and it is the local player's turn,
- * and [onPlace] fires only after local legality has been validated; the caller
- * owns the network round trip.
+ * are honoured only when the game is active and it is the local player's turn.
+ * A stone cannot be taken back, and a point of a 19×19 board is smaller than a
+ * fingertip, so the first tap on a legal point shows the stone and a second on
+ * the same point plays it: [onPlace] fires then, and the caller owns the
+ * network round trip. [replaying] says [fen] is an earlier position than the
+ * one the game ended on, which has no territory to show.
  */
 @Composable
 fun GoBoard(
@@ -91,6 +107,7 @@ fun GoBoard(
     onPlace: (row: Int, col: Int) -> Unit,
     lastMove: Pair<Int, Int>?,
     modifier: Modifier = Modifier,
+    replaying: Boolean = false,
 ) {
     // Parsing is cheap and produces an immutable value, but cache against
     // the FEN so unrelated recompositions don't re-allocate the grid.
@@ -102,8 +119,14 @@ fun GoBoard(
     val isActive = gameStatus == "active"
     // A resignation ends the game before anything is counted, so the board had
     // no territory to show — it drew a marker on every empty point instead.
-    val isScored = gameStatus == "finished" || gameStatus == "draw"
+    val isScored = !replaying && gameStatus in setOf("finished", "draw", "scoring")
     val canPlay = isActive && isMyTurn && game != null
+    var shown by remember { mutableStateOf<ShownStone?>(null) }
+    val preview = shown?.takeIf { stone -> canPlay && stone.fen == fen }
+    val place by rememberUpdatedState(onPlace)
+    val dark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
+    val colours = if (dark) DarkBoard else LightBoard
+    val ring = MaterialTheme.colorScheme.primary
 
     // The canvas carried no semantics at all, so the board was invisible to a
     // screen reader. Web pairs role="application" with the same description.
@@ -111,6 +134,10 @@ fun GoBoard(
         !canPlay -> stringResource(R.string.go_board_a11y, size.toString())
         myColor == Stone.WHITE -> stringResource(R.string.go_board_a11y_turn_white, size.toString())
         else -> stringResource(R.string.go_board_a11y_turn_black, size.toString())
+    }
+    val previewed = preview?.let { stone ->
+        val point = GoGame.coordToLabel(stone.row, stone.col, size)
+        stringResource(R.string.go_board_shown, point.take(1), point.drop(1))
     }
     val textMeasurer = rememberTextMeasurer()
     // Territory is only meaningful once the game is scored, and only web showed
@@ -123,13 +150,11 @@ fun GoBoard(
         val sidePx = with(androidx.compose.ui.platform.LocalDensity.current) {
             min(maxWidth.toPx(), maxHeight.toPx())
         }
-        // Padding sized as a fraction of a cell so coordinate labels and the
-        // outer stones don't bump against the edge. Cell pitch is "total
-        // pixels minus padding on each side" divided by the number of
-        // gaps (size - 1).
-        val padding = sidePx * 0.07f
-        val boardPx = sidePx - padding * 2
-        val cellPx = boardPx / (size - 1).coerceAtLeast(1)
+        // The margin is a fraction of a cell, as on the web board, so the
+        // coordinates and the outer stones keep their proportions at every size.
+        val cellPx = sidePx / ((size - 1).coerceAtLeast(1) + MARGIN * 2)
+        val padding = cellPx * MARGIN
+        val boardPx = cellPx * (size - 1)
 
         // Map the tap to the nearest intersection; more than half a cell from a
         // line is ignored. canPlay implies game != null, but the smart cast
@@ -150,9 +175,15 @@ fun GoBoard(
                     // nearest intersection, and a radial test would leave the
                     // corners of every cell dead.
                     if (abs(dx) > tolerance || abs(dy) > tolerance) return@detectTapGestures
-                    val safeGame = game ?: return@detectTapGestures
-                    if (!safeGame.isLegal(row, col)) return@detectTapGestures
-                    onPlace(row, col)
+                    val point = ShownStone(row, col, fen)
+                    when {
+                        !game.isLegal(row, col) -> shown = null
+                        shown == point -> {
+                            shown = null
+                            place(row, col)
+                        }
+                        else -> shown = point
+                    }
                 })
             }
         } else {
@@ -169,12 +200,17 @@ fun GoBoard(
                     color = MaterialTheme.colorScheme.outline.copy(alpha = 0.5f),
                     shape = shape,
                 )
-                .semantics { contentDescription = description }
+                .semantics {
+                    contentDescription = description
+                    if (previewed != null) {
+                        stateDescription = previewed
+                        liveRegion = LiveRegionMode.Polite
+                    }
+                }
                 .then(tapModifier)
         ) {
-            // Board background fills the whole composable rect — wood-tan
-            // matches the web `--go-board-bg` token.
-            drawRect(color = BoardBackground)
+            // The board fills the whole composable rect.
+            drawRect(color = colours.background)
 
             // Grid lines. The outermost lines get a thicker stroke than the
             // interior lines so the playing area reads as a framed box,
@@ -188,14 +224,14 @@ fun GoBoard(
                 val w = if (isOuter) outerStroke else innerStroke
                 // Horizontal
                 drawLine(
-                    color = GridLine,
+                    color = colours.grid,
                     start = Offset(padding, y),
                     end = Offset(padding + boardPx, y),
                     strokeWidth = w,
                 )
                 // Vertical
                 drawLine(
-                    color = GridLine,
+                    color = colours.grid,
                     start = Offset(x, padding),
                     end = Offset(x, padding + boardPx),
                     strokeWidth = w,
@@ -207,7 +243,7 @@ fun GoBoard(
             val starRadius = max(2.dp.toPx(), cellPx * 0.12f)
             for ((r, c) in starPoints) {
                 drawCircle(
-                    color = GridLine,
+                    color = colours.grid,
                     radius = starRadius,
                     center = Offset(padding + c * cellPx, padding + r * cellPx),
                 )
@@ -268,6 +304,23 @@ fun GoBoard(
                     }
                 }
 
+                // The stone a second tap would play: fainter than a played one,
+                // with a ring wider than a fingertip hides.
+                if (preview != null) {
+                    val centre = Offset(padding + preview.col * cellPx, padding + preview.row * cellPx)
+                    drawCircle(
+                        color = (if (myColor == Stone.BLACK) BlackStoneFill else WhiteStoneFill).copy(alpha = 0.6f),
+                        radius = stoneRadius,
+                        center = centre,
+                    )
+                    drawCircle(
+                        color = ring,
+                        radius = stoneRadius * 1.25f,
+                        center = centre,
+                        style = Stroke(width = cellPx * 0.1f),
+                    )
+                }
+
                 // Last-move marker: a red dot reads on both stone colours (web
                 // uses a ring).
                 if (lastMove != null) {
@@ -292,10 +345,9 @@ fun GoBoard(
             // Coordinates sit centred in the margin the padding leaves, the
             // way the web board spaces them: letters above and below, numbers
             // to either side, none of them touching the grid or the edge.
-            val labelPx = min(padding * 0.62f, cellPx * 0.5f)
-            val labelStyle = TextStyle(color = GridLine, fontSize = labelPx.toSp())
-            val topBand = padding / 2f
-            val bottomBand = padding + boardPx + padding / 2f
+            val labelStyle = TextStyle(color = colours.label, fontSize = (cellPx * 0.42f).toSp())
+            val topBand = cellPx * 0.36f
+            val bottomBand = sidePx - topBand
             for (i in 0 until size) {
                 val letter = COLUMN_LETTERS.getOrNull(i)?.toString() ?: continue
                 val number = (size - i).toString()
@@ -335,6 +387,9 @@ fun GoBoard(
         }
     }
 }
+
+/** The margin around the grid, in cells. */
+private const val MARGIN = 1.1f
 
 /** Board corner radius, matching the chess and words boards. */
 private val BOARD_CORNER = 6.dp

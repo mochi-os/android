@@ -17,11 +17,9 @@
     <string name="go_delete_confirm">ختم ڪريو</string>
     <string name="go_delete_message">هي راند توهان جي فهرست مان هٽائي ويندي. ان کي واپس نٿو ڪري سگهجي.</string>
     <string name="go_delete_title">گيم ختم ڪجي؟</string>
-    <string name="go_detail_title_with_size">%1$s (%2$s×%2$s)</string>
     <string name="go_draw_accept">قبول ڪريو</string>
     <string name="go_draw_decline">رد ڪريو</string>
     <string name="go_draw_offered_received">%1$s ڊرا جي پيشڪش ڪئي</string>
-    <string name="go_draw_offered_waiting">برابر جي پيشڪش — %1$s جي انتظار ۾</string>
     <string name="go_error_delete_failed">راند ختم ڪرڻ ۾ ناڪام</string>
     <string name="go_error_draw_accept_failed">برابر قبول ڪرڻ ۾ ناڪام</string>
     <string name="go_error_draw_decline_failed">برابر رد ڪرڻ ۾ ناڪام</string>
@@ -41,7 +39,7 @@
     <string name="go_new_game_start">راند شروع ڪريو</string>
     <string name="go_pass_confirm">پاس</string>
     <string name="go_pass_end_confirm">راند ختم ڪريو</string>
-    <string name="go_pass_end_message">%1$s پڻ پاس ڪيو. تصديق ڪرڻ راند کي ختم ڪندو ۽ بورڊ کي اسڪور ڪندو.</string>
+    <string name="go_pass_end_message">%1$s پڻ پاس ڪيو. تصديق ڪرڻ بورڊ کي ڳڻيندو ۽ هڪ اسڪور تجويز ڪندو جنهن تي اوهان ٻنهي کي اتفاق ڪرڻو پوندو.</string>
     <string name="go_pass_end_title">راند ختم ڪجي؟</string>
     <string name="go_pass_message">پنهنجي واري ڇڏي پنهنجي مخالف ڏانهن منتقل ڪريو.</string>
     <string name="go_pass_title">وارو پاس ڪجي؟</string>
@@ -81,6 +79,5 @@
     <string name="go_score_resume">راند ٻيهر شروع ڪريو</string>
     <string name="go_error_score_resume_failed">راند ٻيهر شروع ڪرڻ ۾ ناڪام</string>
     <string name="go_error_score_accept_failed">اسڪور قبول ڪرڻ ۾ ناڪام</string>
-    <string name="go_chat_player_passed">%1$s پاس ڪيو</string>
-    <string name="go_chat_you_passed">توهان پاس ڪيو</string>
+    <string name="go_board_shown">پٿر %1$s%2$s تي ڏيکاريل آهي، رکڻ لاءِ ٻيهر ٽيپ ڪريو</string>
 </resources>

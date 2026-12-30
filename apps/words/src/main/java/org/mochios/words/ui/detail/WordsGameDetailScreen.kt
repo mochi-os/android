@@ -73,8 +73,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -85,15 +88,15 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import kotlin.math.roundToInt
 import org.mochios.android.api.MochiError
-import org.mochios.android.api.userMessage
 import org.mochios.android.push.VisibleEntityEffect
 import org.mochios.android.ui.components.ComposeBarDefaults
+import org.mochios.android.ui.components.EntityAvatar
 import org.mochios.android.ui.components.ErrorState
 import org.mochios.android.ui.components.GameChatColumn
 import org.mochios.android.ui.components.GameChatMessage
 import org.mochios.android.ui.components.GameChatState
+import org.mochios.android.ui.components.GameMeta
 import org.mochios.android.ui.components.GameStatusBar
-import org.mochios.android.ui.components.GameHeaderStat
 import org.mochios.android.ui.components.GameTopBarTitle
 import org.mochios.android.ui.components.LastViewedStore
 import org.mochios.android.ui.components.MochiAlertDialog
@@ -119,9 +122,9 @@ import org.mochios.words.engine.parseBoard
 import org.mochios.words.model.Game
 import org.mochios.words.model.canExchange
 import org.mochios.words.model.isResigner
-import org.mochios.words.model.opponentAvatarUrl
 import org.mochios.words.model.resignerSlot
 import org.mochios.words.model.GameMessage
+import org.mochios.words.model.playerAvatarUrl
 import org.mochios.words.ui.detail.board.MoveActions
 import org.mochios.words.ui.detail.board.MoveFeedback
 import org.mochios.words.ui.detail.board.TileRack
@@ -129,6 +132,7 @@ import org.mochios.words.ui.detail.board.WordsBoard
 import org.mochios.words.ui.router.WORDS_FEATURE
 import org.mochios.android.R as MochiR
 import org.mochios.android.i18n.LocalFormat
+import org.mochios.android.ui.theme.LocalSpacing
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -224,12 +228,7 @@ fun WordsGameDetailScreen(
             TopAppBar(
                 title = {
                     if (header != null) {
-                        GameTopBarTitle(
-                            title = header.title,
-                            opponentFingerprint = header.opponentId.ifEmpty { null },
-                            opponentName = header.opponentName,
-                            avatarUrl = header.avatarUrl,
-                        )
+                        GameTopBarTitle(title = header.title)
                     } else {
                         Text(
                             text = stringResource(R.string.words_detail_title),
@@ -527,19 +526,13 @@ private fun GameDetailContent(
                     status = header.status,
                     myTurn = if (isActive) isMyTurn else null,
                 ) {
-                    for (player in header.players) {
-                        GameHeaderStat(
-                            label = player.label,
-                            value = player.score.toString(),
-                            isHighlighted = player.isCurrentTurn,
-                            isMe = player.isMe,
-                        )
-                    }
-                    GameHeaderStat(label = header.tilesLeftLabel, value = header.tilesLeft)
-                    if (header.playersLabel != null) {
-                        GameHeaderStat(label = header.playersLabel)
-                    }
+                    GameMeta(header.tilesLeftLabel)
+                    GameMeta(header.tilesLeft, strong = true)
                 }
+                PlayerScores(
+                    players = header.players,
+                    modifier = Modifier.padding(horizontal = 8.dp),
+                )
 
                 Box(
                     modifier = Modifier
@@ -992,6 +985,59 @@ private fun WordsMoveRow(msg: GameChatMessage, isSent: Boolean) {
     }
 }
 
+/**
+ * Every player in turn order with their score, the one to move marked: two
+ * across on a phone, all of them where there is room.
+ */
+@Composable
+internal fun PlayerScores(players: List<WordsHeaderPlayer>, modifier: Modifier = Modifier) {
+    val gap = LocalSpacing.current.gap(4.dp)
+    BoxWithConstraints(modifier = modifier.fillMaxWidth()) {
+        val across = if (maxWidth >= 600.dp) players.size.coerceAtLeast(1) else 2
+        Column(verticalArrangement = Arrangement.spacedBy(gap)) {
+            for (line in players.chunked(across)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(gap)) {
+                    for (player in line) PlayerScore(player, Modifier.weight(1f))
+                    // A last one alone keeps its column's width.
+                    repeat(across - line.size) { Spacer(modifier = Modifier.weight(1f)) }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun PlayerScore(player: WordsHeaderPlayer, modifier: Modifier) {
+    val spacing = LocalSpacing.current
+    val scheme = MaterialTheme.colorScheme
+    Row(
+        modifier = modifier
+            .clip(RoundedCornerShape(6.dp))
+            .background(if (player.isCurrentTurn) scheme.primary.copy(alpha = 0.15f) else scheme.surface.copy(alpha = 0f))
+            .semantics(mergeDescendants = true) { selected = player.isCurrentTurn }
+            .padding(horizontal = spacing.gap(8.dp), vertical = spacing.gap(4.dp)),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(spacing.gap(8.dp)),
+    ) {
+        EntityAvatar(name = player.name, src = player.avatarUrl, seed = player.identity, size = 20.dp)
+        Text(
+            text = player.label,
+            style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f),
+        )
+        Text(
+            text = LocalFormat.current.formatNumber(player.score),
+            style = MaterialTheme.typography.bodyMedium.copy(
+                fontWeight = FontWeight.SemiBold,
+                fontFeatureSettings = "tnum",
+            ),
+            maxLines = 1,
+        )
+    }
+}
+
 // ─── Header model ─────────────────────────────────────────────────────
 
 /**
@@ -999,16 +1045,19 @@ private fun WordsMoveRow(msg: GameChatMessage, isSent: Boolean) {
  */
 data class WordsHeaderPlayer(
     val playerNumber: Int,
+    val identity: String,
+    /** Their own name, for the avatar, where [label] says "You". */
+    val name: String,
     val label: String,
     val score: Int,
     val isCurrentTurn: Boolean,
     val isMe: Boolean,
+    val avatarUrl: OwnedAddress?,
 )
 
 /**
  * Full header model. Built by [buildHeaderModel] from a [Game] +
- * `myIdentity`; rendered by [WordsGameHeader]. [opponentId] and
- * [opponentName] carry the first other player, for the top bar's avatar.
+ * `myIdentity`.
  */
 data class WordsHeaderModel(
     val title: String,
@@ -1017,11 +1066,6 @@ data class WordsHeaderModel(
     /** "Tiles left", a label beside [tilesLeft] rather than a sentence, as the web shows it. */
     val tilesLeftLabel: String,
     val tilesLeft: String,
-    /** "N players", shown only for a game with more than two seats. */
-    val playersLabel: String?,
-    val opponentId: String,
-    val opponentName: String,
-    val avatarUrl: OwnedAddress?,
 )
 
 @Composable
@@ -1110,16 +1154,17 @@ internal fun buildHeaderModel(game: Game, myIdentity: String): WordsHeaderModel 
         val isMe = isMeForPlayer(num)
         WordsHeaderPlayer(
             playerNumber = num,
+            identity = playerIdentity(num),
+            name = playerName(num),
             label = if (isMe) resources.getString(R.string.words_detail_label_you)
             else playerName(num),
             score = score,
             isCurrentTurn = game.status == "active" && game.current_turn == num,
             isMe = isMe,
+            avatarUrl = playerIdentity(num)
+                .takeIf { it.isNotEmpty() }
+                ?.let { identity -> playerAvatarUrl(game.id, identity) },
         )
-    }
-
-    val opponentSlot = (1..game.player_count).firstOrNull { num ->
-        !isMeForPlayer(num) && playerIdentity(num).isNotEmpty()
     }
 
     return WordsHeaderModel(
@@ -1128,23 +1173,6 @@ internal fun buildHeaderModel(game: Game, myIdentity: String): WordsHeaderModel 
         players = players,
         tilesLeftLabel = resources.getString(R.string.words_detail_label_tiles),
         tilesLeft = format.formatNumber(game.bag_count),
-        // A plural, though only three and four reach it: several languages
-        // word three differently from four.
-        playersLabel = if (game.player_count > 2) {
-            resources.getQuantityString(
-                R.plurals.words_detail_players,
-                game.player_count,
-                format.formatNumber(game.player_count),
-            )
-        } else {
-            null
-        },
-        opponentId = opponentSlot?.let { num -> playerIdentity(num) }.orEmpty(),
-        opponentName = opponentSlot?.let { num -> playerName(num) }.orEmpty(),
-        avatarUrl = opponentSlot
-            ?.let { num -> playerIdentity(num) }
-            ?.takeIf { it.isNotEmpty() }
-            ?.let { identity -> opponentAvatarUrl(game.id, identity) },
     )
 }
 

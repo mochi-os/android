@@ -36,7 +36,6 @@
 
     <string name="chess_resign_message">¿Saqirakapuyta munankichu? %1$s pukllayta atipanqa.</string>
     <string name="chess_draw_offered">%1$s empateta qorqan</string>
-    <string name="chess_draw_waiting">Empate qusqa — %1$s-ta suyachkan</string>
     <string name="chess_status_checkmate_opponent_wins">Jaque mate — %1$s atipan</string>
     <string name="chess_status_resigned_you">Saqirakapurqanki — %1$s llallin</string>
     <string name="chess_status_resigned_opponent">%1$s saqirakapurqan — llallinki!</string>
@@ -48,7 +47,6 @@
     <string name="chess_piece_bishop">Alfil</string>
     <string name="chess_piece_knight">Caballo</string>
     <string name="chess_piece_pawn">Peón</string>
-    <string name="chess_move_played">%1$s %2$sta pukllarqan</string>
     <string name="chess_channel_name">Ajedrez willaykuna</string>
     <string name="chess_channel_description">Ajedrez kuyuykunamanta, empate qoykunamanta hinaspa pukllay tukukuykunamanta willaykuna.</string>
     <string name="chess_open_sidebar">Waqta barrata kichay</string>
@@ -58,11 +56,8 @@
     <string name="chess_ws_connecting">T\'inkichkan…</string>
     <string name="chess_ws_disconnected">Mana t\'inkisqa</string>
     <string name="chess_ws_reconnecting">Kutimanta t\'inkichkan…</string>
-    <string name="chess_move_capture">%1$s %2$sta hapirqan</string>
     <string name="chess_captured_multiplier">×%1$s</string>
 
     <string name="chess_piece_white">Yuraq %1$s</string>
     <string name="chess_piece_black">Yana %1$s</string>
-    <string name="chess_move_played_you">Qam %1$sta pukllarqanki</string>
-    <string name="chess_move_capture_you">Qam %1$sta hapirqanki</string>
 </resources>

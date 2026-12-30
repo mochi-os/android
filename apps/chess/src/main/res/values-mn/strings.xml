@@ -36,7 +36,6 @@
 
     <string name="chess_resign_message">Бууж өгөхдөө итгэлтэй байна уу? %1$s тоглоомд ялна.</string>
     <string name="chess_draw_offered">%1$s тэнцлэлд санал болгосон</string>
-    <string name="chess_draw_waiting">Тэнцэх санал болгосон — %1$s-г хүлээж байна</string>
     <string name="chess_status_checkmate_opponent_wins">Шахмат — %1$s ялсан</string>
     <string name="chess_status_resigned_you">Та бууж өгсөн — %1$s хождог</string>
     <string name="chess_status_resigned_opponent">%1$s бууж өгсөн — та хождог!</string>
@@ -48,7 +47,6 @@
     <string name="chess_piece_bishop">Офицер</string>
     <string name="chess_piece_knight">Морь</string>
     <string name="chess_piece_pawn">Цэрэг</string>
-    <string name="chess_move_played">%1$s %2$s-г тоглосон</string>
     <string name="chess_channel_name">Chess notifications</string>
     <string name="chess_channel_description">Шатрын хөдөлгөөн, тэнцээ санал болгох, тоглолтын үр дүнгийн талаарх мэдэгдэл.</string>
     <string name="chess_open_sidebar">Хажуугийн самбарыг нээх</string>
@@ -58,11 +56,8 @@
     <string name="chess_ws_connecting">Холбогдож байна…</string>
     <string name="chess_ws_disconnected">Offline</string>
     <string name="chess_ws_reconnecting">Дахин холбогдож байна…</string>
-    <string name="chess_move_capture">%1$s %2$s авлаа</string>
     <string name="chess_captured_multiplier">×%1$s</string>
 
     <string name="chess_piece_white">Цагаан %1$s</string>
     <string name="chess_piece_black">Хар %1$s</string>
-    <string name="chess_move_played_you">Та %1$s-г тоглосон</string>
-    <string name="chess_move_capture_you">Та %1$s авлаа</string>
 </resources>

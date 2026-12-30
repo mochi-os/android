@@ -17,11 +17,9 @@
     <string name="go_delete_confirm">Verwyder</string>
     <string name="go_delete_message">Hierdie speletjie sal uit jou lys verwyder word. Dit kan nie ongedaan gemaak word nie.</string>
     <string name="go_delete_title">Verwyder spel?</string>
-    <string name="go_detail_title_with_size">%1$s (%2$s×%2$s)</string>
     <string name="go_draw_accept">Aanvaar</string>
     <string name="go_draw_decline">Wys af</string>
     <string name="go_draw_offered_received">%1$s het gelykop aangebied</string>
-    <string name="go_draw_offered_waiting">Gelykop aangebied — wag vir %1$s</string>
     <string name="go_error_delete_failed">Kon nie spel verwyder nie</string>
     <string name="go_error_draw_accept_failed">Kon nie gelykop aanvaar nie</string>
     <string name="go_error_draw_decline_failed">Kon nie gelykop afwys nie</string>
@@ -41,7 +39,7 @@
     <string name="go_new_game_start">Begin speletjie</string>
     <string name="go_pass_confirm">Slaag oor</string>
     <string name="go_pass_end_confirm">Beëindig spel</string>
-    <string name="go_pass_end_message">%1$s het ook oorgegee. Bevestiging sal die spel beëindig en die bord telling.</string>
+    <string name="go_pass_end_message">%1$s het ook oorgegee. Bevestiging sal die bord tel en \'n telling voorstel waaroor julle albei moet saamstem.</string>
     <string name="go_pass_end_title">Beëindig spel?</string>
     <string name="go_pass_message">Slaan jou beurt oor en gee oor aan jou teenstander.</string>
     <string name="go_pass_title">Slaag beurt oor?</string>
@@ -81,6 +79,5 @@
     <string name="go_score_resume">Hervat spel</string>
     <string name="go_error_score_resume_failed">Kon nie spel hervat nie</string>
     <string name="go_error_score_accept_failed">Kon nie telling aanvaar nie</string>
-    <string name="go_chat_player_passed">%1$s het gepas</string>
-    <string name="go_chat_you_passed">Jy het gepas</string>
+    <string name="go_board_shown">Steen word by %1$s%2$s gewys, tik weer om te plaas</string>
 </resources>

@@ -34,7 +34,6 @@
     <string name="chess_promotion_title">ترقی دیں:</string>
     <string name="chess_resign_message">کیا آپ واقعی ہار ماننا چاہتے ہیں؟ %1$s کھیل جیت جائے گا۔</string>
     <string name="chess_draw_offered">%1$s نے ڈرا کی پیشکش کی</string>
-    <string name="chess_draw_waiting">ڈرا کی پیشکش کی گئی — %1$s کا انتظار ہے</string>
     <string name="chess_status_checkmate_opponent_wins">چیک میٹ — %1$s جیت گیا</string>
     <string name="chess_status_resigned_you">آپ نے دستبرداری اختیار کی — %1$s جیت گئے</string>
     <string name="chess_status_resigned_opponent">%1$s نے دستبرداری اختیار کی — آپ جیت گئے!</string>
@@ -46,7 +45,6 @@
     <string name="chess_piece_bishop">فیل</string>
     <string name="chess_piece_knight">گھوڑا</string>
     <string name="chess_piece_pawn">پیادہ</string>
-    <string name="chess_move_played">%1$s نے %2$s کھیلا</string>
     <string name="chess_channel_name">شطرنج اطلاعات</string>
     <string name="chess_channel_description">چالوں، ڈرا کی پیش کشوں اور کھیل کے نتائج کے بارے میں اطلاعات۔</string>
     <string name="chess_open_sidebar">سائیڈبار کھولیں</string>
@@ -56,10 +54,7 @@
     <string name="chess_ws_connecting">منسلک ہو رہا ہے…</string>
     <string name="chess_ws_disconnected">آف لائن</string>
     <string name="chess_ws_reconnecting">دوبارہ جوڑ رہے ہیں…</string>
-    <string name="chess_move_capture">%1$s نے %2$s کو لیا</string>
     <string name="chess_captured_multiplier">×%1$s</string>
     <string name="chess_piece_white">سفید %1$s</string>
     <string name="chess_piece_black">سیاہ %1$s</string>
-    <string name="chess_move_played_you">آپ نے %1$s کھیلا</string>
-    <string name="chess_move_capture_you">آپ نے %1$s کو لیا</string>
 </resources>

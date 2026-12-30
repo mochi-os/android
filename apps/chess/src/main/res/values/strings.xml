@@ -46,7 +46,6 @@
 
     <!-- Draw-offer banner -->
     <string name="chess_draw_offered">%1$s offered a draw</string>
-    <string name="chess_draw_waiting">Draw offered — waiting for %1$s</string>
     <string name="chess_draw_accept">Accept</string>
     <string name="chess_draw_decline">Decline</string>
 
@@ -66,13 +65,6 @@
     <string name="chess_ws_connecting">Connecting…</string>
     <string name="chess_ws_disconnected">Offline</string>
     <string name="chess_ws_reconnecting">Reconnecting…</string>
-
-    <!-- Move messages in chat -->
-    <string name="chess_move_played">%1$s played %2$s</string>
-    <string name="chess_move_capture">%1$s took %2$s</string>
-    <!-- The viewer's own move: %1$s is the move -->
-    <string name="chess_move_played_you">You played %1$s</string>
-    <string name="chess_move_capture_you">You took %1$s</string>
 
     <!-- Promotion dialog -->
     <string name="chess_promotion_title">Promote to:</string>

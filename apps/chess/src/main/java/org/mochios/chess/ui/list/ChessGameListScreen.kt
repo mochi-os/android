@@ -15,6 +15,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.BarChart
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -30,7 +31,6 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -101,6 +101,11 @@ fun ChessGameListScreen(
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
 
+    // A move made or received since the last read changes which games wait.
+    LaunchedEffect(drawerState.targetValue) {
+        if (drawerState.targetValue == DrawerValue.Open) viewModel.refresh()
+    }
+
     MochiListDrawer(
         drawerState = drawerState,
         items = chessDrawerItems(
@@ -129,6 +134,14 @@ fun ChessGameListScreen(
                 onClick = {
                     drawerScope.launch { drawerState.close() }
                     navController.navigate(ChessApp.NEW_GAME)
+                },
+            )
+            DrawerActionRow(
+                title = stringResource(MochiR.string.game_stats_title),
+                icon = Icons.Outlined.BarChart,
+                onClick = {
+                    drawerScope.launch { drawerState.close() }
+                    navController.navigate(ChessApp.STATS)
                 },
             )
         },

@@ -448,4 +448,25 @@
     <string name="file_too_large">Ffeil yn rhy fawr</string>
     <string name="common_arrow">" → "</string>
     <string name="common_count_over">%1$s+</string>
+    <string name="game_you">Chi</string>
+    <string name="game_time_used">Amser a ddefnyddiwyd</string>
+    <string name="game_draw_offered">Gêm gyfartal wedi\'i chynnig</string>
+    <string name="game_move_first">Symudiad cyntaf</string>
+    <string name="game_move_previous">Symudiad blaenorol</string>
+    <string name="game_move_next">Symudiad nesaf</string>
+    <string name="game_move_last">Symudiad olaf</string>
+    <string name="game_stats_title">Ystadegau</string>
+    <string name="game_stats_played">Chwaraewyd</string>
+    <string name="game_stats_won">Ennill</string>
+    <string name="game_stats_lost">Colli</string>
+    <string name="game_stats_drawn">Cyfartal</string>
+    <string name="game_stats_empty">Dim gemau wedi\'u cwblhau</string>
+    <plurals name="game_moves">
+        <item quantity="zero">%1$s symudiad</item>
+        <item quantity="one">%1$s symudiad</item>
+        <item quantity="two">%1$s symudiad</item>
+        <item quantity="few">%1$s symudiad</item>
+        <item quantity="many">%1$s symudiad</item>
+        <item quantity="other">%1$s symudiad</item>
+    </plurals>
 </resources>

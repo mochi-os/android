@@ -439,4 +439,21 @@
     <string name="file_too_large">Fitxategia handiegia da</string>
     <string name="common_arrow">" → "</string>
     <string name="common_count_over">%1$s+</string>
+    <string name="game_you">Zu</string>
+    <string name="game_time_used">Erabilitako denbora</string>
+    <string name="game_draw_offered">Berdinketa eskainita</string>
+    <string name="game_move_first">Lehen mugimendua</string>
+    <string name="game_move_previous">Aurreko mugimendua</string>
+    <string name="game_move_next">Hurrengo mugimendua</string>
+    <string name="game_move_last">Azken mugimendua</string>
+    <string name="game_stats_title">Estatistikak</string>
+    <string name="game_stats_played">Jokatuta</string>
+    <string name="game_stats_won">Garaipena</string>
+    <string name="game_stats_lost">Porrota</string>
+    <string name="game_stats_drawn">Berdinketa</string>
+    <string name="game_stats_empty">Ez dago amaitutako jokorik</string>
+    <plurals name="game_moves">
+        <item quantity="one">mugimendu %1$s</item>
+        <item quantity="other">%1$s mugimendu</item>
+    </plurals>
 </resources>

@@ -16,6 +16,7 @@ import org.mochios.chess.model.MoveRequest
 import org.mochios.chess.model.NewGameFriend
 import javax.inject.Inject
 import javax.inject.Singleton
+import org.mochios.android.ui.components.GameResult
 
 /**
  * Unwraps the `{"data": ...}` envelope and converts failures to
@@ -31,6 +32,10 @@ class ChessRepository @Inject constructor(
     /** Every game the caller is a player in, ordered by `updated` desc server-side. */
     suspend fun listGames(): List<Game> =
         try { api.listGames().unwrap() } catch (e: Exception) { throw e.toMochiError() }
+
+    /** Every finished game the caller played, newest first, deleted ones included. */
+    suspend fun results(): List<GameResult> =
+        try { api.results().unwrap() } catch (e: Exception) { throw e.toMochiError() }
 
     /** Friends eligible to be picked as a new-game opponent. */
     suspend fun getNewGameFriends(): List<NewGameFriend> =

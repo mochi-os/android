@@ -36,7 +36,6 @@
 
     <string name="chess_resign_message">በእርግጥ መልቀቅ ይፈልጋሉ? %1$s ጨዋታውን ያሸንፋል።</string>
     <string name="chess_draw_offered">%1$s አቻ አቅርቧል</string>
-    <string name="chess_draw_waiting">አቻ ቀርቧል — %1$sን በመጠበቅ ላይ</string>
     <string name="chess_status_checkmate_opponent_wins">ቼክሜት — %1$s አሸንፏል</string>
     <string name="chess_status_resigned_you">ተዉ — %1$s አሸንፏል</string>
     <string name="chess_status_resigned_opponent">%1$s ተወ — እርስዎ አሸንፈዋል!</string>
@@ -48,7 +47,6 @@
     <string name="chess_piece_bishop">ፈረሰኛ</string>
     <string name="chess_piece_knight">ፈረስ</string>
     <string name="chess_piece_pawn">ወታደር</string>
-    <string name="chess_move_played">%1$s %2$s ተጫውቷል</string>
     <string name="chess_channel_name">Chess notifications</string>
     <string name="chess_channel_description">ስለ ቼዝ እርምጃዎች፣ የእኩልነት ጥያቄዎች እና የጨዋታ ውጤቶች ማሳወቂያዎች።</string>
     <string name="chess_open_sidebar">የጎን አሞሌ ክፈት</string>
@@ -58,11 +56,8 @@
     <string name="chess_ws_connecting">በመገናኘት ላይ…</string>
     <string name="chess_ws_disconnected">Offline</string>
     <string name="chess_ws_reconnecting">እንደገና በመገናኘት ላይ…</string>
-    <string name="chess_move_capture">%1$s %2$sን ወሰደ</string>
     <string name="chess_captured_multiplier">×%1$s</string>
 
     <string name="chess_piece_white">ነጭ %1$s</string>
     <string name="chess_piece_black">ጥቁር %1$s</string>
-    <string name="chess_move_played_you">እርስዎ %1$s ተጫውተዋል</string>
-    <string name="chess_move_capture_you">እርስዎ %1$sን ወስደዋል</string>
 </resources>

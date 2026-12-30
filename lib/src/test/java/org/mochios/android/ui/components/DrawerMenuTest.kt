@@ -13,6 +13,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
@@ -52,6 +53,7 @@ class DrawerMenuTest {
                     ),
                     DrawerItem(id = "c2", title = "Two", dot = true),
                     DrawerItem(id = "c3", title = "Three", unread = 4, dot = true),
+                    DrawerItem(id = "c4", title = "Four", waiting = "Your move"),
                 ),
                 selectedId = null,
                 onItemClick = { item -> opened += item.id },
@@ -69,6 +71,12 @@ class DrawerMenuTest {
         assertEquals(listOf("pin"), picked)
         assertEquals(emptyList<String>(), opened)
         assertEquals(0, rule.onAllNodesWithText("Pin").fetchSemanticsNodes().size)
+    }
+
+    @Test
+    fun `a row waiting on the user carries a mark that is read out in words`() {
+        show()
+        rule.onNodeWithContentDescription("Your move").assertExists()
     }
 
     @Test

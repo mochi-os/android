@@ -440,4 +440,20 @@
     <string name="file_too_large">Tệp quá lớn</string>
     <string name="common_arrow">" → "</string>
     <string name="common_count_over">%1$s+</string>
+    <string name="game_you">Bạn</string>
+    <string name="game_time_used">Thời gian đã dùng</string>
+    <string name="game_draw_offered">Đã đề nghị hòa</string>
+    <string name="game_move_first">Nước đi đầu tiên</string>
+    <string name="game_move_previous">Nước đi trước</string>
+    <string name="game_move_next">Nước đi tiếp theo</string>
+    <string name="game_move_last">Nước đi cuối cùng</string>
+    <string name="game_stats_title">Thống kê</string>
+    <string name="game_stats_played">Đã chơi</string>
+    <string name="game_stats_won">Thắng</string>
+    <string name="game_stats_lost">Thua</string>
+    <string name="game_stats_drawn">Hòa</string>
+    <string name="game_stats_empty">Chưa có trò chơi nào hoàn thành</string>
+    <plurals name="game_moves">
+        <item quantity="other">%1$s nước đi</item>
+    </plurals>
 </resources>

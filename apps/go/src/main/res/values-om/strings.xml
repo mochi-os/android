@@ -17,11 +17,9 @@
     <string name="go_delete_confirm">Haqi</string>
     <string name="go_delete_message">Taphichi kun tarree keessanii ni ka\'a. Kun deebi\'ee fooyya\'uu hin danda\'u.</string>
     <string name="go_delete_title">Taphicha haqi?</string>
-    <string name="go_detail_title_with_size">%1$s (%2$s×%2$s)</string>
     <string name="go_draw_accept">Fudhadhu</string>
     <string name="go_draw_decline">Dhiisi</string>
     <string name="go_draw_offered_received">%1$s qixxee dhiyeesse</string>
-    <string name="go_draw_offered_waiting">Walqixxeen dhiyaate — %1$s eegaa jirra</string>
     <string name="go_error_delete_failed">Taphicha haquu hin dandeenye</string>
     <string name="go_error_draw_accept_failed">Walqixxee fudhachuu hin dandeenye</string>
     <string name="go_error_draw_decline_failed">Walqixxee diduu hin dandeenye</string>
@@ -41,7 +39,7 @@
     <string name="go_new_game_start">Tapha jalqabi</string>
     <string name="go_pass_confirm">Dabarsuu</string>
     <string name="go_pass_end_confirm">Taphicha xumuri</string>
-    <string name="go_pass_end_message">%1$ss lakkise. Mirkaneessuun tapha xumuree gabatee galmeessa.</string>
+    <string name="go_pass_end_message">%1$ss lakkise. Mirkaneessuun gabatee lakkaawee qabxii lamaan keessan irratti walii galuu qabdan ni dhiyeessa.</string>
     <string name="go_pass_end_title">Taphicha xumura?</string>
     <string name="go_pass_message">Marsaa kee darbiitii morkataa keetti dabarsi.</string>
     <string name="go_pass_title">Dabaree dabarsuuf?</string>
@@ -81,6 +79,5 @@
     <string name="go_score_resume">Tapha itti fufi</string>
     <string name="go_error_score_resume_failed">Tapha itti fufuun hin milkoofne</string>
     <string name="go_error_score_accept_failed">Qabxii fudhachuun hin milkoofne</string>
-    <string name="go_chat_player_passed">%1$s dabarse</string>
-    <string name="go_chat_you_passed">Ati dabarsite</string>
+    <string name="go_board_shown">Dhagaan %1$s%2$s irratti mul\'ateera, kaa\'uuf ammas tuqi</string>
 </resources>

@@ -439,4 +439,20 @@
     <string name="file_too_large">Berkas teuing gedé</string>
     <string name="common_arrow">" → "</string>
     <string name="common_count_over">%1$s+</string>
+    <string name="game_you">Anjeun</string>
+    <string name="game_time_used">Waktu nu dipaké</string>
+    <string name="game_draw_offered">Seri ditawarkeun</string>
+    <string name="game_move_first">Lengkah kahiji</string>
+    <string name="game_move_previous">Lengkah saméméhna</string>
+    <string name="game_move_next">Lengkah saterusna</string>
+    <string name="game_move_last">Lengkah pamungkas</string>
+    <string name="game_stats_title">Statistik</string>
+    <string name="game_stats_played">Dimaénkeun</string>
+    <string name="game_stats_won">Meunang</string>
+    <string name="game_stats_lost">Éléh</string>
+    <string name="game_stats_drawn">Seri</string>
+    <string name="game_stats_empty">Euweuh game nu geus réngsé</string>
+    <plurals name="game_moves">
+        <item quantity="other">%1$s lengkah</item>
+    </plurals>
 </resources>

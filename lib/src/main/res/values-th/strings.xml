@@ -439,4 +439,20 @@
     <string name="file_too_large">ไฟล์ใหญ่เกินไป</string>
     <string name="common_arrow">" → "</string>
     <string name="common_count_over">%1$s+</string>
+    <string name="game_you">คุณ</string>
+    <string name="game_time_used">เวลาที่ใช้</string>
+    <string name="game_draw_offered">เสนอเสมอแล้ว</string>
+    <string name="game_move_first">ตาแรก</string>
+    <string name="game_move_previous">ตาก่อนหน้า</string>
+    <string name="game_move_next">ตาถัดไป</string>
+    <string name="game_move_last">ตาสุดท้าย</string>
+    <string name="game_stats_title">สถิติ</string>
+    <string name="game_stats_played">เล่นแล้ว</string>
+    <string name="game_stats_won">ชนะ</string>
+    <string name="game_stats_lost">แพ้</string>
+    <string name="game_stats_drawn">เสมอ</string>
+    <string name="game_stats_empty">ไม่มีเกมที่จบแล้ว</string>
+    <plurals name="game_moves">
+        <item quantity="other">%1$s ตา</item>
+    </plurals>
 </resources>

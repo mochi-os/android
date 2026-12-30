@@ -17,11 +17,9 @@
     <string name="go_delete_confirm">ဖျက်မည်</string>
     <string name="go_delete_message">ဤဂိမ်းကို သင့်စာရင်းမှ ဖယ်ရှားသွားပါမည်။ ပြန်ဖျက်၍မရပါ။</string>
     <string name="go_delete_title">ဂိမ်းကို ဖျက်မလား?</string>
-    <string name="go_detail_title_with_size">%1$s (%2$s×%2$s)</string>
     <string name="go_draw_accept">လက်ခံမည်</string>
     <string name="go_draw_decline">ငြင်းပယ်မည်</string>
     <string name="go_draw_offered_received">%1$s က သရေ ပေးခဲ့သည်</string>
-    <string name="go_draw_offered_waiting">သရေ ကမ်းလှမ်းထားသည် — %1$s ကို စောင့်နေသည်</string>
     <string name="go_error_delete_failed">ဂိမ်း ဖျက်၍ မရပါ</string>
     <string name="go_error_draw_accept_failed">သရေ လက်ခံ၍ မရပါ</string>
     <string name="go_error_draw_decline_failed">သရေ ငြင်းပယ်၍ မရပါ</string>
@@ -41,7 +39,7 @@
     <string name="go_new_game_start">ဂိမ်း စတင်မည်</string>
     <string name="go_pass_confirm">ကျော်</string>
     <string name="go_pass_end_confirm">ဂိမ်း အဆုံးသတ်</string>
-    <string name="go_pass_end_message">%1$s လည်း ကျော်ခဲ့သည်။ အတည်ပြုခြင်းသည် ဂိမ်းကို အဆုံးသတ်ပြီး ဘုတ်ကို အမှတ်ပေးပါမည်။</string>
+    <string name="go_pass_end_message">%1$s လည်း ကျော်ခဲ့သည်။ အတည်ပြုခြင်းသည် ဘုတ် ကို ရေတွက်ပြီး နှစ်ဦးစလုံး သဘောတူရမည့် ရမှတ်တစ်ခုကို အဆိုပြုပါမည်။</string>
     <string name="go_pass_end_title">ဂိမ်း အဆုံးသတ်မလား</string>
     <string name="go_pass_message">သင့်အလှည့်ကို ကျော်ပြီး တစ်ဖက်လူသို့ လွှဲပေးမည်။</string>
     <string name="go_pass_title">လှည့်ကို ကျော်မလား?</string>
@@ -81,6 +79,5 @@
     <string name="go_score_resume">ကစားခြင်း ဆက်လုပ်မည်</string>
     <string name="go_error_score_resume_failed">ကစားခြင်း ဆက်လုပ်၍ မရပါ</string>
     <string name="go_error_score_accept_failed">ရမှတ်ကို လက်ခံ၍ မရပါ</string>
-    <string name="go_chat_player_passed">%1$s ကျော်သွားသည်</string>
-    <string name="go_chat_you_passed">သင် ကျော်ခဲ့သည်</string>
+    <string name="go_board_shown">%1$s%2$s တွင် ကျောက်ကို ပြထားသည်၊ ချရန် ထပ်နှိပ်ပါ</string>
 </resources>

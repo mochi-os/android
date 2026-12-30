@@ -36,7 +36,6 @@
 
     <string name="chess_resign_message">Haluatko varmasti luovuttaa? %1$s voittaa pelin.</string>
     <string name="chess_draw_offered">%1$s tarjosi tasapeliä</string>
-    <string name="chess_draw_waiting">Tasapeliä tarjottu — odotetaan pelaajaa %1$s</string>
     <string name="chess_status_checkmate_opponent_wins">Šakkimatti — %1$s voittaa</string>
     <string name="chess_status_resigned_you">Luovutit — %1$s voittaa</string>
     <string name="chess_status_resigned_opponent">%1$s luovutti — voitit!</string>
@@ -48,7 +47,6 @@
     <string name="chess_piece_bishop">Lähetti</string>
     <string name="chess_piece_knight">Ratsu</string>
     <string name="chess_piece_pawn">Sotilas</string>
-    <string name="chess_move_played">%1$s pelasi %2$s</string>
     <string name="chess_channel_name">Shakki-ilmoitukset</string>
     <string name="chess_channel_description">Ilmoitukset siirroista, tasapelitarjouksista ja pelitulokset.</string>
     <string name="chess_open_sidebar">Avaa sivupalkki</string>
@@ -58,11 +56,8 @@
     <string name="chess_ws_connecting">Yhdistetään…</string>
     <string name="chess_ws_disconnected">Offline</string>
     <string name="chess_ws_reconnecting">Yhdistetään uudelleen…</string>
-    <string name="chess_move_capture">%1$s otti %2$s</string>
     <string name="chess_captured_multiplier">×%1$s</string>
 
     <string name="chess_piece_white">Valkoinen %1$s</string>
     <string name="chess_piece_black">Musta %1$s</string>
-    <string name="chess_move_played_you">Pelasit %1$s</string>
-    <string name="chess_move_capture_you">Otit %1$s</string>
 </resources>

@@ -11,17 +11,14 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Menu
@@ -61,6 +58,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -70,17 +69,24 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.navigation.NavController
 import kotlinx.coroutines.launch
 import org.mochios.android.api.MochiError
-import org.mochios.android.api.userMessage
 import org.mochios.android.push.VisibleEntityEffect
 import org.mochios.android.ui.components.ComposeBarDefaults
 import org.mochios.android.ui.components.ErrorState
+import org.mochios.android.ui.components.GameAction
+import org.mochios.android.ui.components.GameActions
+import org.mochios.android.ui.components.GameBoardFrame
 import org.mochios.android.ui.components.GameChatColumn
 import org.mochios.android.ui.components.GameChatMessage
 import org.mochios.android.ui.components.GameChatState
 import org.mochios.android.ui.components.GameStatusBar
-import org.mochios.android.ui.components.GameHeaderStat
 import org.mochios.android.ui.components.GameTopBarTitle
 import org.mochios.android.ui.components.GameHeaderStoneDot
+import org.mochios.android.ui.components.GameMoveList
+import org.mochios.android.ui.components.GameMoveStamp
+import org.mochios.android.ui.components.GamePlayerBar
+import org.mochios.android.ui.components.GameProgress
+import org.mochios.android.ui.components.GameReplayControls
+import org.mochios.android.ui.components.GameTimes
 import org.mochios.android.ui.components.LastViewedStore
 import org.mochios.android.ui.components.MochiAlertDialog
 import org.mochios.android.ui.components.MochiBottomSheet
@@ -93,7 +99,10 @@ import org.mochios.android.ui.components.MissingGame
 import org.mochios.android.ui.components.MochiSheetHeader
 import org.mochios.android.ui.components.NotificationBell
 import org.mochios.android.ui.components.StoneColor
+import org.mochios.android.ui.components.endedBetweenMoves
 import org.mochios.android.ui.components.frameRowId
+import org.mochios.android.ui.components.gameTimes
+import org.mochios.android.ui.components.rememberGameReplay
 import org.mochios.android.ui.components.rememberReopened
 import org.mochios.android.websocket.StreamWsEvent
 import org.mochios.android.websocket.rememberStreamWebSocket
@@ -101,9 +110,10 @@ import org.mochios.go.R
 import org.mochios.android.i18n.LocalFormat
 import org.mochios.go.engine.Score
 import org.mochios.go.engine.Stone
+import org.mochios.go.engine.movePoints
 import org.mochios.go.model.Game
 import org.mochios.go.model.GameMessage
-import org.mochios.go.model.opponentAvatarUrl
+import org.mochios.go.model.playerAvatarUrl
 import org.mochios.go.navigation.GoApp
 import org.mochios.go.ui.detail.board.GoBoard
 import org.mochios.go.ui.router.GO_FEATURE
@@ -219,18 +229,47 @@ fun GoGameDetailScreen(
     val reopened = rememberReopened(GO_FEATURE, viewModel.gameId)
 
     val opponentName = game?.opponentName(state.myIdentity).orEmpty()
-    val opponentFingerprint = when {
-        game == null -> ""
-        game.identity == state.myIdentity -> game.opponent
-        else -> game.identity
-    }
+    val opponentId = game?.opponentId(state.myIdentity).orEmpty()
     val myColor: Stone = if (game?.black == state.myIdentity) Stone.BLACK else Stone.WHITE
     val isActive = game?.status == "active"
-    val canPass = isActive && state.isMyTurn
-    val title = if (game != null && game.boardSize != 19) {
-        stringResource(R.string.go_detail_title_with_size, opponentName, game.boardSize.toString())
-    } else {
-        opponentName
+    val replay = rememberGameReplay(state.positions.size)
+    val shown = if (replay.atEnd) null else state.positions.getOrNull(replay.index)
+    val times = remember(chat.messages, chat.complete, game, state.isMyTurn) {
+        if (game == null || !chat.complete) {
+            null
+        } else {
+            gameTimes(
+                moves = chat.messages
+                    .filter { message -> message.type == "move" }
+                    .map { message -> GameMoveStamp(message.member, message.created) },
+                start = game.created,
+                toMove = if (state.isMyTurn) state.myIdentity else opponentId,
+                live = isActive,
+                ended = endedBetweenMoves(
+                    status = game.status,
+                    updated = game.updated,
+                    agreed = chat.messages.any { message ->
+                        message.type == "system" && message.event == "draw_accept"
+                    },
+                ),
+            )
+        }
+    }
+    val points = remember(game?.sgf, game?.boardSize) {
+        game?.let { shownGame -> movePoints(shownGame.sgf, shownGame.boardSize) }.orEmpty()
+    }
+    val pass = stringResource(R.string.go_action_pass)
+    // The moves have their own list, so the chat leaves them out.
+    val talk = remember(chat) { chat.only { message -> message.type != "move" } }
+    val moveList: @Composable () -> Unit = {
+        GameMoveList(
+            moves = points.map { point -> point ?: pass },
+            current = if (state.positions.isEmpty()) points.size else replay.index,
+            onSelect = if (state.positions.isEmpty()) null else { move ->
+                replay.show(move)
+                showMobileChat = false
+            },
+        )
     }
     // The server does not reliably record a winner on a resignation, and the
     // status would then tell whoever did not resign that they had. The system
@@ -253,17 +292,7 @@ fun GoGameDetailScreen(
             TopAppBar(
                 title = {
                     if (game != null) {
-                        GameTopBarTitle(
-                            title = title,
-                            opponentFingerprint = opponentFingerprint.takeIf { it.isNotBlank() },
-                            opponentName = opponentName,
-                            // The game's own proxy: a cross-app request to
-                            // the people app carries this app's token and is
-                            // refused, so it never resolved a picture.
-                            avatarUrl = game.opponentId(state.myIdentity)
-                                .takeIf { it.isNotBlank() }
-                                ?.let { id -> opponentAvatarUrl(game.id, id) },
-                        )
+                        GameTopBarTitle(title = opponentName)
                     } else {
                         Text(stringResource(R.string.go_app_title))
                     }
@@ -289,21 +318,14 @@ fun GoGameDetailScreen(
                                 )
                             }
                         }
-                        GoActionsMenu(
-                            game = game,
-                            myIdentity = state.myIdentity,
-                            canPass = canPass,
-                            passing = state.isPassing,
-                            drawOffering = state.isDrawOffering,
-                            resuming = state.isScoreResuming,
-                            rematching = state.isCreatingRematch,
-                            onPass = { showPassDialog = true },
-                            onOfferDraw = { viewModel.offerDraw(errDrawOffer) },
-                            onResign = { showResignDialog = true },
-                            onResume = { viewModel.resumeScoring(errScoreResume) },
-                            onRematch = { viewModel.rematch(errRematch) },
-                            onDelete = { showDeleteDialog = true },
-                        )
+                        if (isActive) {
+                            GoActionsMenu(
+                                game = game,
+                                drawOffering = state.isDrawOffering,
+                                onOfferDraw = { viewModel.offerDraw(errDrawOffer) },
+                                onResign = { showResignDialog = true },
+                            )
+                        }
                     }
                 },
             )
@@ -369,33 +391,14 @@ fun GoGameDetailScreen(
                             GameStatusBar(
                                 status = statusLabel,
                                 myTurn = if (isActive) state.isMyTurn else null,
+                                drawOffered = isActive && game.drawOffer == state.myIdentity,
                             ) {
-                                val storeColor = if (myColor == Stone.BLACK) {
-                                    StoneColor.BLACK
-                                } else {
-                                    StoneColor.WHITE
-                                }
-                                GameHeaderStat(
-                                    icon = { GameHeaderStoneDot(storeColor) },
-                                    label = if (myColor == Stone.BLACK) {
-                                        stringResource(R.string.go_color_black)
-                                    } else {
-                                        stringResource(R.string.go_color_white)
-                                    },
-                                    isMe = true,
+                                GameProgress(
+                                    moves = points.size,
+                                    start = game.created,
+                                    end = if (isActive) null else game.updated,
+                                    size = "${game.boardSize}×${game.boardSize}",
                                 )
-                                if (isActive) {
-                                    GameHeaderStat(
-                                        icon = { GameHeaderStoneDot(StoneColor.BLACK) },
-                                        label = game.capturesBlack.toString(),
-                                        srLabel = stringResource(R.string.go_captures_black_sr),
-                                    )
-                                    GameHeaderStat(
-                                        icon = { GameHeaderStoneDot(StoneColor.WHITE) },
-                                        label = game.capturesWhite.toString(),
-                                        srLabel = stringResource(R.string.go_captures_white_sr),
-                                    )
-                                }
                             }
 
                             val scoring = scoringBanner(
@@ -428,20 +431,59 @@ fun GoGameDetailScreen(
                                 }
                             }
 
-                            // Board sits below the header. Cap the width so
-                            // the board doesn't stretch past a comfortable
-                            // tap-target size on tablets — 560 dp matches
-                            // the web cap.
-                            Box(
+                            val captures = if (shown != null) {
+                                shown.capturesBlack to shown.capturesWhite
+                            } else {
+                                game.capturesBlack to game.capturesWhite
+                            }
+
+                            @Composable
+                            fun row(player: String, name: String, initials: String, colour: Stone) {
+                                PlayerRow(
+                                    game = game,
+                                    player = player,
+                                    name = name,
+                                    initials = initials,
+                                    colour = colour,
+                                    taken = if (colour == Stone.BLACK) captures.first else captures.second,
+                                    times = times,
+                                )
+                            }
+
+                            GameBoardFrame(
                                 modifier = Modifier
-                                    .fillMaxWidth()
                                     .weight(1f)
-                                    .padding(start = 8.dp, end = 8.dp, top = 8.dp),
-                                contentAlignment = Alignment.TopCenter,
+                                    .padding(horizontal = 8.dp),
+                                // Pass is there on the viewer's turn only.
+                                room = 48.dp,
+                                opponent = { row(opponentId, opponentName, opponentName, myColor.opposite()) },
+                                viewer = {
+                                    row(
+                                        state.myIdentity,
+                                        stringResource(MochiR.string.game_you),
+                                        game.ownName(state.myIdentity),
+                                        myColor,
+                                    )
+                                },
+                                below = {
+                                    GoActions(
+                                        game = game,
+                                        myIdentity = state.myIdentity,
+                                        isMyTurn = state.isMyTurn,
+                                        passing = state.isPassing,
+                                        resuming = state.isScoreResuming,
+                                        rematching = state.isCreatingRematch,
+                                        onPass = { showPassDialog = true },
+                                        onResume = { viewModel.resumeScoring(errScoreResume) },
+                                        onRematch = { viewModel.rematch(errRematch) },
+                                        onDelete = { showDeleteDialog = true },
+                                    )
+                                    GameReplayControls(replay)
+                                },
                             ) {
                                 GoBoard(
-                                    fen = game.fen,
-                                    previousFen = game.previousFen,
+                                    fen = shown?.fen ?: game.fen,
+                                    previousFen = if (shown == null) game.previousFen else null,
                                     boardSize = game.boardSize,
                                     myColor = myColor,
                                     isMyTurn = state.isMyTurn,
@@ -449,10 +491,9 @@ fun GoGameDetailScreen(
                                     onPlace = { row, col ->
                                         viewModel.place(row, col, errMove)
                                     },
-                                    lastMove = state.lastMove,
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .widthIn(max = 560.dp),
+                                    lastMove = if (shown == null) state.lastMove else shown.move,
+                                    modifier = Modifier.fillMaxWidth(),
+                                    replaying = shown != null,
                                 )
                             }
                         }
@@ -465,9 +506,10 @@ fun GoGameDetailScreen(
                                     .width(320.dp)
                                     .fillMaxHeight(),
                             ) {
+                                moveList()
                                 ChatHeader()
                                 ChatColumn(
-                                    chat = chat,
+                                    chat = talk,
                                     myIdentity = state.myIdentity,
                                     draft = composer,
                                     onLoadMore = { viewModel.loadMoreMessages() },
@@ -554,8 +596,9 @@ fun GoGameDetailScreen(
                             MochiSheetHeader(
                                 title = stringResource(R.string.go_chat_title),
                             )
+                            moveList()
                             ChatColumn(
-                                chat = chat,
+                                chat = talk,
                                 myIdentity = state.myIdentity,
                                 draft = composer,
                                 onLoadMore = { viewModel.loadMoreMessages() },
@@ -571,38 +614,57 @@ fun GoGameDetailScreen(
     }
 }
 
-// ------------------------------------------------------------------
-// goStatusText — pure function the screen calls each composition
-// ------------------------------------------------------------------
+/**
+ * One player's row beside the board, with the stones they have taken, in the
+ * colour taken; nothing there until the first.
+ */
+@Composable
+private fun PlayerRow(
+    game: Game,
+    player: String,
+    name: String,
+    initials: String,
+    colour: Stone,
+    taken: Int,
+    times: GameTimes?,
+) {
+    val black = colour == Stone.BLACK
+    val label = stringResource(if (black) R.string.go_captures_black_sr else R.string.go_captures_white_sr)
+    val count = LocalFormat.current.formatNumber(taken)
+    GamePlayerBar(
+        player = player,
+        name = name,
+        initials = initials,
+        colour = if (black) StoneColor.BLACK else StoneColor.WHITE,
+        label = stringResource(if (black) R.string.go_color_black else R.string.go_color_white),
+        avatarUrl = playerAvatarUrl(game.id, player),
+        times = times,
+        captures = if (taken == 0) null else {
+            {
+                Row(
+                    modifier = Modifier.clearAndSetSemantics { contentDescription = "$label $count" },
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                    GameHeaderStoneDot(if (black) StoneColor.WHITE else StoneColor.BLACK)
+                    Text(
+                        text = count,
+                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
+                    )
+                }
+            }
+        },
+    )
+}
 
-/**
- * Status line for [GameHeader]; mirrors web's `useGoStatusText`.
- */
-/**
- * Overflow menu for the detail top bar: the moves left open to the viewer,
- * which depends on whose turn it is and whether the game is still running.
- * While the score is being agreed the game is neither playable nor over. The
- * player still deciding answers in the scoring banner and has no menu; the
- * one who has accepted gets Resume play, so an opponent who never answers
- * cannot strand the game. Rematch and Delete wait until the game has ended.
- */
+/** What a live game's players can do beside placing a stone or passing. */
 @Composable
 internal fun GoActionsMenu(
     game: Game,
-    myIdentity: String,
-    canPass: Boolean,
-    passing: Boolean,
     drawOffering: Boolean,
-    resuming: Boolean,
-    rematching: Boolean,
-    onPass: () -> Unit,
     onOfferDraw: () -> Unit,
     onResign: () -> Unit,
-    onResume: () -> Unit,
-    onRematch: () -> Unit,
-    onDelete: () -> Unit,
 ) {
-    if (game.status == "scoring" && game.scoring != myIdentity) return
     var expanded by remember { mutableStateOf(false) }
     Box {
         MochiIconButton(onClick = { expanded = true }) {
@@ -615,70 +677,86 @@ internal fun GoActionsMenu(
             expanded = expanded,
             onDismissRequest = { expanded = false },
         ) {
-            if (game.status == "scoring") {
+            if (game.canOfferDraw) {
                 MochiDropdownMenuItem(
-                    text = { Text(stringResource(R.string.go_score_resume)) },
+                    text = { Text(stringResource(R.string.go_action_offer_draw)) },
                     onClick = {
                         expanded = false
-                        onResume()
+                        onOfferDraw()
                     },
-                    leadingIcon = { Icon(Icons.Outlined.PlayArrow, contentDescription = null) },
-                    enabled = !resuming,
-                )
-            } else if (game.status == "active") {
-                if (canPass) {
-                    MochiDropdownMenuItem(
-                        text = { Text(stringResource(R.string.go_action_pass)) },
-                        onClick = {
-                            expanded = false
-                            onPass()
-                        },
-                        leadingIcon = { Icon(Icons.Outlined.SkipNext, contentDescription = null) },
-                        enabled = !passing,
-                    )
-                }
-                if (game.canOfferDraw) {
-                    MochiDropdownMenuItem(
-                        text = { Text(stringResource(R.string.go_action_offer_draw)) },
-                        onClick = {
-                            expanded = false
-                            onOfferDraw()
-                        },
-                        leadingIcon = { Icon(Icons.Outlined.Handshake, contentDescription = null) },
-                        enabled = !drawOffering,
-                    )
-                }
-                MochiDropdownMenuItem(
-                    text = { Text(stringResource(R.string.go_action_resign)) },
-                    onClick = {
-                        expanded = false
-                        onResign()
-                    },
-                    leadingIcon = { Icon(Icons.Outlined.Flag, contentDescription = null) },
-                )
-            } else {
-                MochiDropdownMenuItem(
-                    text = { Text(stringResource(R.string.go_action_rematch)) },
-                    onClick = {
-                        expanded = false
-                        onRematch()
-                    },
-                    leadingIcon = { Icon(Icons.Outlined.Refresh, contentDescription = null) },
-                    enabled = !rematching,
-                )
-                MochiDropdownMenuItem(
-                    text = { Text(stringResource(R.string.go_action_delete)) },
-                    onClick = {
-                        expanded = false
-                        onDelete()
-                    },
-                    leadingIcon = { Icon(Icons.Outlined.Delete, contentDescription = null) },
+                    leadingIcon = { Icon(Icons.Outlined.Handshake, contentDescription = null) },
+                    enabled = !drawOffering,
                 )
             }
+            MochiDropdownMenuItem(
+                text = { Text(stringResource(R.string.go_action_resign)) },
+                onClick = {
+                    expanded = false
+                    onResign()
+                },
+                leadingIcon = { Icon(Icons.Outlined.Flag, contentDescription = null) },
+            )
         }
     }
 }
 
+/**
+ * The game's actions under the board. While the score is being agreed the game
+ * is neither playable nor over. The player still deciding answers in the
+ * scoring banner; the one who has accepted gets Resume play, so an opponent who
+ * never answers cannot strand the game. Rematch and Delete wait until it has
+ * ended.
+ */
+@Composable
+internal fun GoActions(
+    game: Game,
+    myIdentity: String,
+    isMyTurn: Boolean,
+    passing: Boolean,
+    resuming: Boolean,
+    rematching: Boolean,
+    onPass: () -> Unit,
+    onResume: () -> Unit,
+    onRematch: () -> Unit,
+    onDelete: () -> Unit,
+) {
+    GameActions(
+        when {
+            game.status == "active" && isMyTurn -> listOf(
+                GameAction(
+                    label = stringResource(R.string.go_action_pass),
+                    icon = Icons.Outlined.SkipNext,
+                    enabled = !passing,
+                    onClick = onPass,
+                ),
+            )
+            game.status == "scoring" && game.scoring == myIdentity -> listOf(
+                GameAction(
+                    label = stringResource(R.string.go_score_resume),
+                    icon = Icons.Outlined.PlayArrow,
+                    enabled = !resuming,
+                    onClick = onResume,
+                ),
+            )
+            game.isLive -> emptyList()
+            else -> listOf(
+                GameAction(
+                    label = stringResource(R.string.go_action_rematch),
+                    icon = Icons.Outlined.Refresh,
+                    enabled = !rematching,
+                    onClick = onRematch,
+                ),
+                GameAction(
+                    label = stringResource(R.string.go_action_delete),
+                    icon = Icons.Outlined.Delete,
+                    onClick = onDelete,
+                ),
+            )
+        },
+    )
+}
+
+/** Status line for [GameStatusBar]; mirrors the web's. */
 @Composable
 private fun goStatusText(
     game: Game,
@@ -750,7 +828,7 @@ private fun ChatHeader() {
     HorizontalDivider(thickness = 1.dp)
 }
 
-/** The shared game chat column with go's move rows; system rows are the library's. */
+/** The shared game chat column. */
 @Composable
 private fun ChatColumn(
     chat: GameChatState<GameMessage>,
@@ -772,37 +850,7 @@ private fun ChatColumn(
         modifier = modifier,
         draft = draft,
         composerWindowInsets = composerWindowInsets,
-        moveMessageRenderer = { msg, isSent -> { GoMoveMessageRow(msg, isSent) } },
     )
-}
-
-@Composable
-internal fun GoMoveMessageRow(message: GameChatMessage, isSent: Boolean) {
-    // A pass is its own sentence, and "You" its own string, since in many
-    // languages the verb agrees with its subject. The server marks a pass
-    // with its event; rows stored before the marker carry only the body
-    // "Pass".
-    val pass = message.event == "pass" || message.body == "Pass"
-    // The lib's shared move sentences, so all games (chess / go / words)
-    // speak in the same voice.
-    val text = when {
-        pass && isSent -> stringResource(R.string.go_chat_you_passed)
-        pass -> stringResource(R.string.go_chat_player_passed, message.name)
-        isSent -> stringResource(MochiR.string.game_chat_move_played_you, message.body)
-        else -> stringResource(MochiR.string.game_chat_move_played, message.name, message.body)
-    }
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(vertical = 1.dp),
-        horizontalArrangement = Arrangement.Center,
-    ) {
-        Text(
-            text = text,
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
-        )
-    }
 }
 
 // ------------------------------------------------------------------
@@ -890,10 +938,7 @@ private fun scoringBanner(
     }
 }
 
-/**
- * Banner below the status line: a waiting note when I offered, Accept / Decline
- * when the opponent did; null when there is no offer.
- */
+/** Accept and Decline for the opponent's offer of a draw; null when there is none. */
 @Composable
 private fun drawOfferBanner(
     game: Game,
@@ -908,57 +953,49 @@ private fun drawOfferBanner(
     // so a resignation would otherwise keep offering a draw nobody can take.
     if (game.status != "active") return null
     val drawOffer = game.drawOffer ?: return null
-    if (drawOffer.isBlank()) return null
+    if (drawOffer.isBlank() || drawOffer == myIdentity) return null
     return {
-        if (drawOffer == myIdentity) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(vertical = 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
             Text(
-                text = stringResource(R.string.go_draw_offered_waiting, opponentName),
+                text = stringResource(R.string.go_draw_offered_received, opponentName),
                 style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                fontWeight = FontWeight.Medium,
+                modifier = Modifier.weight(1f),
             )
-        } else {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(vertical = 4.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            MochiOutlinedButton(
+                onClick = onDecline,
+                enabled = !isAccepting && !isDeclining,
+                shape = RoundedCornerShape(8.dp),
+                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
             ) {
-                Text(
-                    text = stringResource(R.string.go_draw_offered_received, opponentName),
-                    style = MaterialTheme.typography.bodySmall,
-                    fontWeight = FontWeight.Medium,
-                    modifier = Modifier.weight(1f),
-                )
-                MochiOutlinedButton(
-                    onClick = onDecline,
-                    enabled = !isAccepting && !isDeclining,
-                    shape = RoundedCornerShape(8.dp),
-                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
-                ) {
-                    if (isDeclining) {
-                        CircularProgressIndicator(
-                            modifier = Modifier.size(14.dp),
-                            strokeWidth = 1.5.dp,
-                        )
-                    } else {
-                        Text(stringResource(R.string.go_draw_decline))
-                    }
+                if (isDeclining) {
+                    CircularProgressIndicator(
+                        modifier = Modifier.size(14.dp),
+                        strokeWidth = 1.5.dp,
+                    )
+                } else {
+                    Text(stringResource(R.string.go_draw_decline))
                 }
-                MochiButton(
-                    onClick = onAccept,
-                    enabled = !isAccepting && !isDeclining,
-                    shape = RoundedCornerShape(8.dp),
-                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
-                ) {
-                    if (isAccepting) {
-                        CircularProgressIndicator(
-                            modifier = Modifier.size(14.dp),
-                            strokeWidth = 1.5.dp,
-                        )
-                    } else {
-                        Text(stringResource(R.string.go_draw_accept))
-                    }
+            }
+            MochiButton(
+                onClick = onAccept,
+                enabled = !isAccepting && !isDeclining,
+                shape = RoundedCornerShape(8.dp),
+                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
+            ) {
+                if (isAccepting) {
+                    CircularProgressIndicator(
+                        modifier = Modifier.size(14.dp),
+                        strokeWidth = 1.5.dp,
+                    )
+                } else {
+                    Text(stringResource(R.string.go_draw_accept))
                 }
             }
         }

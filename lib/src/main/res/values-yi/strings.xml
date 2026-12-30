@@ -439,4 +439,21 @@
     <string name="file_too_large">פֿײַל צו גרויס</string>
     <string name="common_arrow">" ← "</string>
     <string name="common_count_over">%1$s+</string>
+    <string name="game_you">איר</string>
+    <string name="game_time_used">גענוצטע צײַט</string>
+    <string name="game_draw_offered">תּיקו פֿאָרגעלייגט</string>
+    <string name="game_move_first">ערשטער צוג</string>
+    <string name="game_move_previous">פֿריִערדיקער צוג</string>
+    <string name="game_move_next">קומעדיקער צוג</string>
+    <string name="game_move_last">לעצטער צוג</string>
+    <string name="game_stats_title">סטאַטיסטיק</string>
+    <string name="game_stats_played">געשפּילט</string>
+    <string name="game_stats_won">געוווּנען</string>
+    <string name="game_stats_lost">פֿאַרלאָרן</string>
+    <string name="game_stats_drawn">תּיקו</string>
+    <string name="game_stats_empty">קיין פֿאַרענדיקטע שפּילן</string>
+    <plurals name="game_moves">
+        <item quantity="one">%1$s צוג</item>
+        <item quantity="other">%1$s צוגן</item>
+    </plurals>
 </resources>

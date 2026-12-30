@@ -36,7 +36,6 @@
 
     <string name="chess_resign_message">ڇا توهان پڪ سان دستبردار ٿيڻ چاهيو ٿا؟ %1$s راند کٽيندو.</string>
     <string name="chess_draw_offered">%1$s ڊرا جي پيشڪش ڪئي</string>
-    <string name="chess_draw_waiting">برابر جي پيشڪش — %1$s جي انتظار ۾</string>
     <string name="chess_status_checkmate_opponent_wins">شھ مات — %1$s کٽيو</string>
     <string name="chess_status_resigned_you">توھان استعفيٰ ڏنو — %1$s کٽيو</string>
     <string name="chess_status_resigned_opponent">%1$s استعفيٰ ڏنو — توھان کٽيو!</string>
@@ -48,7 +47,6 @@
     <string name="chess_piece_bishop">بشپ</string>
     <string name="chess_piece_knight">گھوڙو</string>
     <string name="chess_piece_pawn">پيادو</string>
-    <string name="chess_move_played">%1$s %2$s کيڏيو</string>
     <string name="chess_channel_name">Chess notifications</string>
     <string name="chess_channel_description">شطرنج جي چالن، برابري جي آڇن ۽ راند جي نتيجن بابت اطلاع.</string>
     <string name="chess_open_sidebar">سائڊبار کوليو</string>
@@ -58,11 +56,8 @@
     <string name="chess_ws_connecting">ڳنڍجي رهيو آهي…</string>
     <string name="chess_ws_disconnected">Offline</string>
     <string name="chess_ws_reconnecting">ٻيهر ڳنڍجي رهيو آهي…</string>
-    <string name="chess_move_capture">%1$s %2$s کنيو</string>
     <string name="chess_captured_multiplier">×%1$s</string>
 
     <string name="chess_piece_white">اڇو %1$s</string>
     <string name="chess_piece_black">ڪارو %1$s</string>
-    <string name="chess_move_played_you">توهان %1$s کيڏيو</string>
-    <string name="chess_move_capture_you">توهان %1$s کنيو</string>
 </resources>

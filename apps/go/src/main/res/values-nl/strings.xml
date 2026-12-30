@@ -17,11 +17,9 @@
     <string name="go_delete_confirm">Verwijderen</string>
     <string name="go_delete_message">Dit spel wordt uit je lijst verwijderd. Dit kan niet ongedaan worden gemaakt.</string>
     <string name="go_delete_title">Spel verwijderen?</string>
-    <string name="go_detail_title_with_size">%1$s (%2$s×%2$s)</string>
     <string name="go_draw_accept">Accepteren</string>
     <string name="go_draw_decline">Weigeren</string>
     <string name="go_draw_offered_received">%1$s bood remise aan</string>
-    <string name="go_draw_offered_waiting">Remise aangeboden — wachten op %1$s</string>
     <string name="go_error_delete_failed">Spel verwijderen mislukt</string>
     <string name="go_error_draw_accept_failed">Remise accepteren mislukt</string>
     <string name="go_error_draw_decline_failed">Remise weigeren mislukt</string>
@@ -41,7 +39,7 @@
     <string name="go_new_game_start">Spel starten</string>
     <string name="go_pass_confirm">Passen</string>
     <string name="go_pass_end_confirm">Spel beëindigen</string>
-    <string name="go_pass_end_message">%1$s heeft ook gepast. Bevestigen beëindigt het spel en telt het bord.</string>
+    <string name="go_pass_end_message">%1$s heeft ook gepast. Bevestigen telt het bord en stelt een score voor waarover jullie het beiden eens moeten worden.</string>
     <string name="go_pass_end_title">Spel beëindigen?</string>
     <string name="go_pass_message">Sla je beurt over en geef door aan je tegenstander.</string>
     <string name="go_pass_title">Beurt overslaan?</string>
@@ -81,6 +79,5 @@
     <string name="go_score_resume">Spel hervatten</string>
     <string name="go_error_score_resume_failed">Spel hervatten mislukt</string>
     <string name="go_error_score_accept_failed">Score accepteren mislukt</string>
-    <string name="go_chat_player_passed">%1$s heeft gepast</string>
-    <string name="go_chat_you_passed">Jij paste</string>
+    <string name="go_board_shown">Steen weergegeven op %1$s%2$s, tik nogmaals om te plaatsen</string>
 </resources>

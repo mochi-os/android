@@ -36,7 +36,6 @@
 
     <string name="chess_resign_message">คุณแน่ใจหรือไม่ว่าต้องการยอมแพ้? %1$s จะชนะเกม</string>
     <string name="chess_draw_offered">%1$s เสนอเสมอ</string>
-    <string name="chess_draw_waiting">เสนอเสมอแล้ว — กำลังรอ %1$s</string>
     <string name="chess_status_checkmate_opponent_wins">รุกจน — %1$sชนะ</string>
     <string name="chess_status_resigned_you">คุณยอมแพ้ — %1$s ชนะ</string>
     <string name="chess_status_resigned_opponent">%1$s ยอมแพ้ — คุณชนะ!</string>
@@ -48,7 +47,6 @@
     <string name="chess_piece_bishop">บิชอป</string>
     <string name="chess_piece_knight">ม้า</string>
     <string name="chess_piece_pawn">เบี้ย</string>
-    <string name="chess_move_played">%1$s เดิน %2$s</string>
     <string name="chess_channel_name">การแจ้งเตือนหมากรุก</string>
     <string name="chess_channel_description">การแจ้งเตือนเกี่ยวกับการเดิน ข้อเสนอเสมอ และผลการแข่งขัน</string>
     <string name="chess_open_sidebar">เปิดแถบด้านข้าง</string>
@@ -58,11 +56,8 @@
     <string name="chess_ws_connecting">กำลังเชื่อมต่อ…</string>
     <string name="chess_ws_disconnected">ออฟไลน์</string>
     <string name="chess_ws_reconnecting">กำลังเชื่อมต่อใหม่…</string>
-    <string name="chess_move_capture">%1$s กิน %2$s</string>
     <string name="chess_captured_multiplier">×%1$s</string>
 
     <string name="chess_piece_white">%1$s ขาว</string>
     <string name="chess_piece_black">%1$s ดำ</string>
-    <string name="chess_move_played_you">คุณเดิน %1$s</string>
-    <string name="chess_move_capture_you">คุณกิน %1$s</string>
 </resources>

@@ -17,11 +17,9 @@
     <string name="go_delete_confirm">Удалить</string>
     <string name="go_delete_message">Эта игра будет удалена из вашего списка. Это действие нельзя отменить.</string>
     <string name="go_delete_title">Удалить игру?</string>
-    <string name="go_detail_title_with_size">%1$s (%2$s×%2$s)</string>
     <string name="go_draw_accept">Принять</string>
     <string name="go_draw_decline">Отклонить</string>
     <string name="go_draw_offered_received">%1$s предложил ничью</string>
-    <string name="go_draw_offered_waiting">Предложена ничья — ожидание ответа от %1$s</string>
     <string name="go_error_delete_failed">Не удалось удалить игру</string>
     <string name="go_error_draw_accept_failed">Не удалось принять ничью</string>
     <string name="go_error_draw_decline_failed">Не удалось отклонить ничью</string>
@@ -41,7 +39,7 @@
     <string name="go_new_game_start">Начать игру</string>
     <string name="go_pass_confirm">Пас</string>
     <string name="go_pass_end_confirm">Завершить игру</string>
-    <string name="go_pass_end_message">%1$s тоже пропустил ход. Подтверждение завершит игру и подсчитает очки.</string>
+    <string name="go_pass_end_message">%1$s тоже пропустил ход. Подтверждение подсчитает доску и предложит счёт, с которым вы оба должны согласиться.</string>
     <string name="go_pass_end_title">Завершить игру?</string>
     <string name="go_pass_message">Пропустить свой ход и передать сопернику.</string>
     <string name="go_pass_title">Пропустить ход?</string>
@@ -81,6 +79,5 @@
     <string name="go_score_resume">Возобновить игру</string>
     <string name="go_error_score_resume_failed">Не удалось возобновить игру</string>
     <string name="go_error_score_accept_failed">Не удалось принять счёт</string>
-    <string name="go_chat_player_passed">%1$s пропустил ход</string>
-    <string name="go_chat_you_passed">Вы спасовали</string>
+    <string name="go_board_shown">Камень показан на %1$s%2$s, коснитесь ещё раз, чтобы поставить</string>
 </resources>

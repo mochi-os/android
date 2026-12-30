@@ -36,7 +36,6 @@
 
     <string name="chess_resign_message">Opravdu se chcete vzdát? %1$s vyhraje hru.</string>
     <string name="chess_draw_offered">%1$s nabídl remízu</string>
-    <string name="chess_draw_waiting">Nabídnuta remíza — čeká se na %1$s</string>
     <string name="chess_status_checkmate_opponent_wins">Šach mat — vyhrává %1$s</string>
     <string name="chess_status_resigned_you">Vzdal jste to — vyhrává %1$s</string>
     <string name="chess_status_resigned_opponent">%1$s to vzdal — vyhráváte!</string>
@@ -48,7 +47,6 @@
     <string name="chess_piece_bishop">Střelec</string>
     <string name="chess_piece_knight">Jezdec</string>
     <string name="chess_piece_pawn">Pěšec</string>
-    <string name="chess_move_played">%1$s zahrál %2$s</string>
     <string name="chess_channel_name">Oznámení Šachy</string>
     <string name="chess_channel_description">Oznámení o tazích, nabídkách remízy a výsledcích partií.</string>
     <string name="chess_open_sidebar">Otevřít boční panel</string>
@@ -58,11 +56,8 @@
     <string name="chess_ws_connecting">Připojování…</string>
     <string name="chess_ws_disconnected">Offline</string>
     <string name="chess_ws_reconnecting">Opětovné připojování…</string>
-    <string name="chess_move_capture">%1$s vzal %2$s</string>
     <string name="chess_captured_multiplier">×%1$s</string>
 
     <string name="chess_piece_white">Bílý %1$s</string>
     <string name="chess_piece_black">Černý %1$s</string>
-    <string name="chess_move_played_you">Zahráli jste %1$s</string>
-    <string name="chess_move_capture_you">Vzali jste %1$s</string>
 </resources>

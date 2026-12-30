@@ -17,11 +17,9 @@
     <string name="go_delete_confirm">מחק</string>
     <string name="go_delete_message">המשחק יוסר מהרשימה שלך. לא ניתן לבטל פעולה זו.</string>
     <string name="go_delete_title">למחוק את המשחק?</string>
-    <string name="go_detail_title_with_size">%1$s (%2$s×%2$s)</string>
     <string name="go_draw_accept">אישור</string>
     <string name="go_draw_decline">דחייה</string>
     <string name="go_draw_offered_received">%1$s הציע תיקו</string>
-    <string name="go_draw_offered_waiting">הוצעה תיקו — ממתין ל-%1$s</string>
     <string name="go_error_delete_failed">מחיקת המשחק נכשלה</string>
     <string name="go_error_draw_accept_failed">קבלת התיקו נכשלה</string>
     <string name="go_error_draw_decline_failed">דחיית התיקו נכשלה</string>
@@ -41,7 +39,7 @@
     <string name="go_new_game_start">התחל משחק</string>
     <string name="go_pass_confirm">דלג</string>
     <string name="go_pass_end_confirm">סיים משחק</string>
-    <string name="go_pass_end_message">%1$s גם ויתר על תורו. אישור יסיים את המשחק וינקד את הלוח.</string>
+    <string name="go_pass_end_message">%1$s גם ויתר על תורו. אישור ינקד את הלוח ויציע ניקוד ששניכם צריכים להסכים עליו.</string>
     <string name="go_pass_end_title">לסיים את המשחק?</string>
     <string name="go_pass_message">דלג על תורך ומסור ליריב.</string>
     <string name="go_pass_title">לדלג על התור?</string>
@@ -81,6 +79,5 @@
     <string name="go_score_resume">חדש את המשחק</string>
     <string name="go_error_score_resume_failed">חידוש המשחק נכשל</string>
     <string name="go_error_score_accept_failed">קבלת הניקוד נכשלה</string>
-    <string name="go_chat_player_passed">%1$s ויתר/ה על התור</string>
-    <string name="go_chat_you_passed">דילגת על התור</string>
+    <string name="go_board_shown">האבן מוצגת ב-%1$s%2$s, יש להקיש שוב כדי להניח</string>
 </resources>

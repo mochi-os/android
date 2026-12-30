@@ -36,7 +36,6 @@
 
     <string name="chess_resign_message">Ydych chi\'n siŵr eich bod am ymddiswyddo? Bydd %1$s yn ennill y gêm.</string>
     <string name="chess_draw_offered">Cynigiodd %1$s gêm gyfartal</string>
-    <string name="chess_draw_waiting">Cynigiwyd cyfartal — yn aros am %1$s</string>
     <string name="chess_status_checkmate_opponent_wins">Siecmat — %1$s sy\'n ennill</string>
     <string name="chess_status_resigned_you">Ildioch — %1$s sy\'n ennill</string>
     <string name="chess_status_resigned_opponent">Ymddiswyddodd %1$s — rydych yn ennill!</string>
@@ -48,7 +47,6 @@
     <string name="chess_piece_bishop">Esgob</string>
     <string name="chess_piece_knight">Marchog</string>
     <string name="chess_piece_pawn">Gwerinwr</string>
-    <string name="chess_move_played">Chwaraeodd %1$s %2$s</string>
     <string name="chess_channel_name">Chess notifications</string>
     <string name="chess_channel_description">Hysbysiadau am symudiadau gwyddbwyll, cynigion gêm gyfartal a chanlyniadau gemau.</string>
     <string name="chess_open_sidebar">Agor y bar ochr</string>
@@ -58,11 +56,8 @@
     <string name="chess_ws_connecting">Wrthi\'n cysylltu…</string>
     <string name="chess_ws_disconnected">Offline</string>
     <string name="chess_ws_reconnecting">Ailgysylltu…</string>
-    <string name="chess_move_capture">Cymerodd %1$s %2$s</string>
     <string name="chess_captured_multiplier">×%1$s</string>
 
     <string name="chess_piece_white">Gwyn %1$s</string>
     <string name="chess_piece_black">Du %1$s</string>
-    <string name="chess_move_played_you">Chwaraeoch %1$s</string>
-    <string name="chess_move_capture_you">Cymeroch %1$s</string>
 </resources>

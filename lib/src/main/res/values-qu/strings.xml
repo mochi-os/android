@@ -439,4 +439,21 @@
     <string name="file_too_large">Archivo nishu hatun</string>
     <string name="common_arrow">" → "</string>
     <string name="common_count_over">%1$s+</string>
+    <string name="game_you">Qam</string>
+    <string name="game_time_used">Llamk\'achisqa pacha</string>
+    <string name="game_draw_offered">Empate qusqa</string>
+    <string name="game_move_first">Ñawpaq kuyuchiy</string>
+    <string name="game_move_previous">Qayna kuyuchiy</string>
+    <string name="game_move_next">Qatiq kuyuchiy</string>
+    <string name="game_move_last">Qhipa kuyuchiy</string>
+    <string name="game_stats_title">Yupaykuna</string>
+    <string name="game_stats_played">Pukllasqa</string>
+    <string name="game_stats_won">Llalliy</string>
+    <string name="game_stats_lost">Atipachikuy</string>
+    <string name="game_stats_drawn">Empate</string>
+    <string name="game_stats_empty">Manam tukusqa pukllaykuna kanchu</string>
+    <plurals name="game_moves">
+        <item quantity="one">%1$s kuyuchiy</item>
+        <item quantity="other">%1$s kuyuchiykuna</item>
+    </plurals>
 </resources>

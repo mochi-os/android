@@ -36,7 +36,6 @@
 
     <string name="chess_resign_message">ئایا دڵنیایت لە دەستلەکارکێشانەوە؟ %1$s لە یارییەکە دەباتەوە.</string>
     <string name="chess_draw_offered">%1$s پێشنیاری یەکسانی کرد</string>
-    <string name="chess_draw_waiting">یەکسانی پێشنیار کرا — چاوەڕێی %1$s</string>
     <string name="chess_status_checkmate_opponent_wins">کش مات — %1$s بردیەوە</string>
     <string name="chess_status_resigned_you">تۆ وازت هێنا — %1$s دەبێت بە براوە</string>
     <string name="chess_status_resigned_opponent">%1$s وازی هێنا — تۆ دەبیت بە براوە!</string>
@@ -48,7 +47,6 @@
     <string name="chess_piece_bishop">بیشۆپ</string>
     <string name="chess_piece_knight">ئەسپ</string>
     <string name="chess_piece_pawn">پیاو</string>
-    <string name="chess_move_played">%1$s یاری کرد %2$s</string>
     <string name="chess_channel_name">Chess notifications</string>
     <string name="chess_channel_description">ئاگادارکردنەوە دەربارەی جوڵەکانی شەترەنج، پێشکەشکردنی یەکسانی و ئەنجامی یاری.</string>
     <string name="chess_open_sidebar">کردنەوەی لاتەنیشت</string>
@@ -58,11 +56,8 @@
     <string name="chess_ws_connecting">پەیوەست دەبێت…</string>
     <string name="chess_ws_disconnected">Offline</string>
     <string name="chess_ws_reconnecting">دووبارە پەیوەستکردن…</string>
-    <string name="chess_move_capture">%1$s %2$sی برد</string>
     <string name="chess_captured_multiplier">×%1$s</string>
 
     <string name="chess_piece_white">سپی %1$s</string>
     <string name="chess_piece_black">ڕەش %1$s</string>
-    <string name="chess_move_played_you">تۆ یاریت کرد %1$s</string>
-    <string name="chess_move_capture_you">تۆ بردت %1$s</string>
 </resources>

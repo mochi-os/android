@@ -36,7 +36,6 @@
 
     <string name="chess_resign_message">Вы уверены, что хотите сдаться? %1$s выиграет партию.</string>
     <string name="chess_draw_offered">%1$s предложил ничью</string>
-    <string name="chess_draw_waiting">Предложена ничья — ожидание ответа от %1$s</string>
     <string name="chess_status_checkmate_opponent_wins">Мат — %1$s побеждает</string>
     <string name="chess_status_resigned_you">Вы сдались — %1$s побеждает</string>
     <string name="chess_status_resigned_opponent">%1$s сдался — вы выиграли!</string>
@@ -48,20 +47,16 @@
     <string name="chess_piece_bishop">Слон</string>
     <string name="chess_piece_knight">Конь</string>
     <string name="chess_piece_pawn">Пешка</string>
-    <string name="chess_move_played">%1$s сыграл %2$s</string>
     <string name="chess_captured_multiplier">×%1$s</string>
     <string name="chess_channel_description">Уведомления о шахматных ходах, предложениях ничьей и результатах партий.</string>
     <string name="chess_channel_name">Уведомления шахмат</string>
     <string name="chess_delete_message">Удаляет партию из вашего списка.</string>
     <string name="chess_delete_title">Удалить игру?</string>
     <string name="chess_detail_unavailable">Партия недоступна</string>
-    <string name="chess_move_capture">%1$s взял %2$s</string>
     <string name="chess_open_sidebar">Открыть боковую панель</string>
     <string name="chess_ws_connecting">Подключение…</string>
     <string name="chess_ws_disconnected">Не в сети</string>
     <string name="chess_ws_reconnecting">Повторное подключение…</string>
     <string name="chess_piece_white">Белый %1$s</string>
     <string name="chess_piece_black">Чёрный %1$s</string>
-    <string name="chess_move_played_you">Вы сыграли %1$s</string>
-    <string name="chess_move_capture_you">Вы взяли %1$s</string>
 </resources>

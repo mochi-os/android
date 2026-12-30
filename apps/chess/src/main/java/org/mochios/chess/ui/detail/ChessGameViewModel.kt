@@ -19,6 +19,9 @@ import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -27,16 +30,18 @@ import org.mochios.android.api.toMochiError
 import org.mochios.android.api.userMessage
 import org.mochios.android.ui.components.GameChat
 import org.mochios.android.ui.components.GameChatPage
+import org.mochios.android.ui.components.GameChatState
 import org.mochios.android.util.REFRESH_DEBOUNCE
 import org.mochios.chess.engine.Record
+import org.mochios.chess.engine.Score
+import org.mochios.chess.engine.gameScore
 import org.mochios.chess.engine.isDrawnPosition
 import org.mochios.chess.model.Game
 import org.mochios.chess.model.GameMessage
+import org.mochios.chess.model.GameViewResponse
 import org.mochios.chess.model.messageKey
 import org.mochios.chess.model.MoveRequest
 import org.mochios.chess.repository.ChessRepository
-import org.mochios.chess.ui.detail.board.CapturedPiece
-import org.mochios.chess.ui.detail.board.capturedPieces
 import javax.inject.Inject
 
 /**
@@ -49,9 +54,8 @@ data class ChessGameUiState(
     val isLoading: Boolean = false,
     val isRefreshing: Boolean = false,
     val error: MochiError? = null,
-    val lastMove: Pair<String, String>? = null,
-    /** (taken by White, taken by Black), from the record. */
-    val captured: Pair<List<CapturedPiece>, List<CapturedPiece>> = emptyList<CapturedPiece>() to emptyList(),
+    /** The moves that led to [game]'s position. */
+    val score: Score = Score(),
     val pendingMove: Boolean = false,
     val isResigning: Boolean = false,
     val isDrawOffering: Boolean = false,
@@ -59,7 +63,9 @@ data class ChessGameUiState(
     val isDrawDeclining: Boolean = false,
     val isDeleting: Boolean = false,
     val isRematching: Boolean = false,
-)
+) {
+    val lastMove: Pair<String, String>? get() = score.last
+}
 
 /**
  * One-shot side effects (toasts, navigation) kept out of [ChessGameUiState].
@@ -93,7 +99,10 @@ class ChessGameViewModel @Inject constructor(
     private val _events = MutableSharedFlow<ChessGameEvent>(extraBufferCapacity = 8)
     val events: SharedFlow<ChessGameEvent> = _events.asSharedFlow()
 
-    /** The game's chat, read beside the game rather than after it. */
+    /**
+     * The game's chat, read beside the game rather than after it, and to its
+     * start: the players' times and an old game's moves are read from it.
+     */
     val chat = GameChat(
         scope = viewModelScope,
         fetch = { before ->
@@ -104,6 +113,7 @@ class ChessGameViewModel @Inject constructor(
         key = ::messageKey,
         created = { row -> row.created },
         report = { error -> _events.tryEmit(ChessGameEvent.Toast(error.userMessage())) },
+        whole = true,
     )
 
     /** The pending or in-flight refresh; cancelled when a newer one starts. */
@@ -113,6 +123,9 @@ class ChessGameViewModel @Inject constructor(
 
     init {
         load()
+        viewModelScope.launch {
+            chat.state.map(::lines).distinctUntilChanged().collectLatest { rescore() }
+        }
     }
 
     // ---- Loading ----
@@ -124,14 +137,7 @@ class ChessGameViewModel @Inject constructor(
             _uiState.value = _uiState.value.copy(isLoading = true, error = null)
             try {
                 val view = repo.getGame(gameId)
-                val record = replay(view.game)
-                _uiState.value = _uiState.value.copy(
-                    game = view.game,
-                    identity = view.identity,
-                    lastMove = record?.last?.let { move -> move.from to move.to },
-                    captured = captures(record),
-                    isLoading = false,
-                )
+                show(view)
             } catch (e: Exception) {
                 _uiState.value = _uiState.value.copy(
                     isLoading = false,
@@ -169,15 +175,7 @@ class ChessGameViewModel @Inject constructor(
             _uiState.value = _uiState.value.copy(isRefreshing = true)
             try {
                 val view = repo.getGame(gameId)
-                val record = replay(view.game)
-                _uiState.value = _uiState.value.copy(
-                    game = view.game,
-                    identity = view.identity,
-                    lastMove = record?.last?.let { move -> move.from to move.to },
-                    captured = captures(record),
-                    isRefreshing = false,
-                    error = null,
-                )
+                show(view)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -223,7 +221,7 @@ class ChessGameViewModel @Inject constructor(
         val moved = game.copy(fen = record.fen, pgn = record.pgn)
         val before = _uiState.value
         _uiState.update {
-            it.copy(game = moved, lastMove = from to to, captured = captures(record), pendingMove = true)
+            it.copy(game = moved, score = it.score.after(played), pendingMove = true)
         }
         viewModelScope.launch {
             try {
@@ -250,7 +248,7 @@ class ChessGameViewModel @Inject constructor(
                 // landed meanwhile already holds the server's position.
                 _uiState.update { state ->
                     if (state.game == moved) {
-                        state.copy(game = game, lastMove = before.lastMove, captured = before.captured)
+                        state.copy(game = game, score = before.score)
                     } else {
                         state
                     }
@@ -388,14 +386,41 @@ class ChessGameViewModel @Inject constructor(
     }
 
     /**
-     * [game]'s record, replayed off the main thread: the last move it marks
-     * and the captures it counts. A record that does not replay to the
-     * position marks no move, as on the web: marking a move from some other
-     * game's history is worse than marking none.
+     * Show the game the server answered with. Its record is replayed off the
+     * main thread, with the chat's moves as they then stand; any that arrived
+     * meanwhile found no such game to score, so they are read again.
      */
-    private suspend fun replay(game: Game): Record? =
-        withContext(Dispatchers.Default) { Record.resume(game.fen, game.pgn) }
+    private suspend fun show(view: GameViewResponse) {
+        val read = lines(chat.state.value)
+        val score = withContext(Dispatchers.Default) { gameScore(view.game.fen, view.game.pgn, read) }
+        _uiState.update {
+            it.copy(
+                game = view.game,
+                identity = view.identity,
+                score = score,
+                isLoading = false,
+                isRefreshing = false,
+                error = null,
+            )
+        }
+        if (lines(chat.state.value) != read) rescore()
+    }
 
-    private fun captures(record: Record?): Pair<List<CapturedPiece>, List<CapturedPiece>> =
-        record?.let(::capturedPieces) ?: (emptyList<CapturedPiece>() to emptyList())
+    /** Read the shown game's score again, now that the chat holds other moves. */
+    private suspend fun rescore() {
+        val game = _uiState.value.game ?: return
+        val read = lines(chat.state.value)
+        val score = withContext(Dispatchers.Default) { gameScore(game.fen, game.pgn, read) }
+        _uiState.update { state ->
+            if (state.game?.fen == game.fen && state.game.pgn == game.pgn) state.copy(score = score) else state
+        }
+    }
+
+    /** The moves the chat holds, or none until it has been read to its start. */
+    private fun lines(state: GameChatState<GameMessage>): List<String> =
+        if (state.complete) {
+            state.messages.filter { message -> message.type == "move" }.map { message -> message.body }
+        } else {
+            emptyList()
+        }
 }

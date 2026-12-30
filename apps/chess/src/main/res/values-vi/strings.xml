@@ -36,7 +36,6 @@
 
     <string name="chess_resign_message">Bạn có chắc muốn xin thua không? %1$s sẽ thắng ván cờ.</string>
     <string name="chess_draw_offered">%1$s đã đề nghị hòa</string>
-    <string name="chess_draw_waiting">Đã đề nghị hòa — đang chờ %1$s</string>
     <string name="chess_status_checkmate_opponent_wins">Chiếu hết — %1$s thắng</string>
     <string name="chess_status_resigned_you">Bạn đã đầu hàng — %1$s thắng</string>
     <string name="chess_status_resigned_opponent">%1$s đã đầu hàng — bạn thắng!</string>
@@ -48,20 +47,16 @@
     <string name="chess_piece_bishop">Tượng</string>
     <string name="chess_piece_knight">Mã</string>
     <string name="chess_piece_pawn">Tốt</string>
-    <string name="chess_move_played">%1$s đã đi %2$s</string>
     <string name="chess_captured_multiplier">×%1$s</string>
     <string name="chess_channel_description">Thông báo về nước đi cờ vua, đề nghị hòa và kết quả ván đấu.</string>
     <string name="chess_channel_name">Thông báo cờ vua</string>
     <string name="chess_delete_message">Xoá ván cờ khỏi danh sách của bạn.</string>
     <string name="chess_delete_title">Xóa trận đấu?</string>
     <string name="chess_detail_unavailable">Ván cờ không khả dụng</string>
-    <string name="chess_move_capture">%1$s đã ăn %2$s</string>
     <string name="chess_open_sidebar">Mở thanh bên</string>
     <string name="chess_ws_connecting">Đang kết nối…</string>
     <string name="chess_ws_disconnected">Ngoại tuyến</string>
     <string name="chess_ws_reconnecting">Đang kết nối lại…</string>
     <string name="chess_piece_white">%1$s trắng</string>
     <string name="chess_piece_black">%1$s đen</string>
-    <string name="chess_move_played_you">Bạn đã đi %1$s</string>
-    <string name="chess_move_capture_you">Bạn đã ăn %1$s</string>
 </resources>

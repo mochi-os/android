@@ -441,4 +441,22 @@
     <string name="file_too_large">Fitxer massa gran</string>
     <string name="common_arrow">" → "</string>
     <string name="common_count_over">%1$s+</string>
+    <string name="game_you">Tu</string>
+    <string name="game_time_used">Temps utilitzat</string>
+    <string name="game_draw_offered">Taules ofertes</string>
+    <string name="game_move_first">Primera jugada</string>
+    <string name="game_move_previous">Jugada anterior</string>
+    <string name="game_move_next">Jugada següent</string>
+    <string name="game_move_last">Última jugada</string>
+    <string name="game_stats_title">Estadístiques</string>
+    <string name="game_stats_played">Partides</string>
+    <string name="game_stats_won">Victòria</string>
+    <string name="game_stats_lost">Derrota</string>
+    <string name="game_stats_drawn">Empat</string>
+    <string name="game_stats_empty">No hi ha cap partida acabada</string>
+    <plurals name="game_moves">
+        <item quantity="one">%1$s jugada</item>
+        <item quantity="many">%1$s jugades</item>
+        <item quantity="other">%1$s jugades</item>
+    </plurals>
 </resources>

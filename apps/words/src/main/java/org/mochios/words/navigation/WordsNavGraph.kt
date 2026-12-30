@@ -5,18 +5,23 @@
 
 package org.mochios.words.navigation
 
+import androidx.compose.ui.res.painterResource
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavType
 import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
 import androidx.navigation.navDeepLink
+import org.mochios.android.ui.components.GameStatsScreen
 import org.mochios.android.ui.components.LastViewedStore
 import org.mochios.android.util.leaveRouter
 import org.mochios.android.util.navigateFromDrawer
+import org.mochios.words.R
 import org.mochios.words.ui.list.WordsGameListScreen
 import org.mochios.words.ui.newgame.NewWordsGameScreen
 import org.mochios.words.ui.router.WordsRouter
+import org.mochios.words.ui.stats.WordsStatsViewModel
 
 object WordsApp {
     /** Launcher entry point — resolves the last-viewed game and steps aside. */
@@ -25,6 +30,9 @@ object WordsApp {
 
     /** Start-a-new-game screen (opponent picker + language). */
     const val NEW_GAME = "words/new"
+
+    /** The user's finished games: totals, and each opponent's. */
+    const val STATS = "words/stats"
 
     fun gameDetail(gameId: String) = "words/$gameId"
 }
@@ -55,6 +63,20 @@ fun NavGraphBuilder.wordsNavGraph(
     }
 
     composable(
+        route = WordsApp.STATS,
+        // Its own link, which would otherwise open as a game's.
+        deepLinks = listOf(navDeepLink { uriPattern = "https://{host}/words/stats" }),
+    ) {
+        val viewModel: WordsStatsViewModel = hiltViewModel()
+        GameStatsScreen(
+            results = viewModel.results,
+            icon = painterResource(R.mipmap.ic_words_foreground),
+            onBack = { navController.popBackStack() },
+            onOpenGame = { gameId -> navController.navigate(WordsApp.gameDetail(gameId)) },
+        )
+    }
+
+    composable(
         route = WordsApp.GAME,
         arguments = listOf(navArgument("gameId") {
             type = NavType.StringType
@@ -76,6 +98,7 @@ fun NavGraphBuilder.wordsNavGraph(
                 }
             },
             onNewGame = { navController.navigate(WordsApp.NEW_GAME) },
+            onStatistics = { navController.navigate(WordsApp.STATS) },
             onOpenNotifications = onOpenNotifications,
         )
     }

@@ -36,7 +36,6 @@
 
     <string name="chess_resign_message">လက်လျှော့မှာသေချာပါသလား? %1$s က ပွဲကို နိုင်မည်ဖြစ်သည်။</string>
     <string name="chess_draw_offered">%1$s က သရေ ပေးခဲ့သည်</string>
-    <string name="chess_draw_waiting">သရေ ကမ်းလှမ်းထားသည် — %1$s ကို စောင့်နေသည်</string>
     <string name="chess_status_checkmate_opponent_wins">ရှက်မိတ် — %1$s နိုင်သည်</string>
     <string name="chess_status_resigned_you">သင် လက်လျှော့ခဲ့သည် — %1$s နိုင်သည်</string>
     <string name="chess_status_resigned_opponent">%1$s လက်လျှော့ခဲ့သည် — သင်နိုင်ပြီ!</string>
@@ -48,7 +47,6 @@
     <string name="chess_piece_bishop">ဆင်</string>
     <string name="chess_piece_knight">မြင်း</string>
     <string name="chess_piece_pawn">စစ်သား</string>
-    <string name="chess_move_played">%1$s က %2$s ကို ကစားခဲ့သည်</string>
     <string name="chess_channel_name">Chess notifications</string>
     <string name="chess_channel_description">စစ်တုရင်ရွေ့ကွက်များ၊ သရေကမ်းလှမ်းချက်များနှင့် ပွဲရလဒ်များအကြောင်း အကြောင်းကြားချက်များ။</string>
     <string name="chess_open_sidebar">ဘေးဘားကို ဖွင့်ပါ</string>
@@ -58,11 +56,8 @@
     <string name="chess_ws_connecting">ချိတ်ဆက်နေသည်…</string>
     <string name="chess_ws_disconnected">Offline</string>
     <string name="chess_ws_reconnecting">ပြန်လည်ချိတ်ဆက်နေသည်…</string>
-    <string name="chess_move_capture">%1$s သည် %2$s ကို ယူသည်</string>
     <string name="chess_captured_multiplier">×%1$s</string>
 
     <string name="chess_piece_white">အဖြူ %1$s</string>
     <string name="chess_piece_black">အနက် %1$s</string>
-    <string name="chess_move_played_you">သင် %1$s ကို ကစားခဲ့သည်</string>
-    <string name="chess_move_capture_you">သင်သည် %1$s ကို ယူသည်</string>
 </resources>

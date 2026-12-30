@@ -16,11 +16,9 @@
     <string name="go_delete_confirm">Fshi</string>
     <string name="go_delete_message">Kjo lojë do të hiqet nga lista juaj. Kjo veprim nuk mund të zhbëhet.</string>
     <string name="go_delete_title">Të fshihet loja?</string>
-    <string name="go_detail_title_with_size">%1$s (%2$s×%2$s)</string>
     <string name="go_draw_accept">Prano</string>
     <string name="go_draw_decline">Refuzo</string>
     <string name="go_draw_offered_received">%1$s ofroi një barazim</string>
-    <string name="go_draw_offered_waiting">U ofrua barazim — duke pritur për %1$s</string>
     <string name="go_error_delete_failed">Fshirja e lojës dështoi</string>
     <string name="go_error_draw_accept_failed">Pranimi i barazimit dështoi</string>
     <string name="go_error_draw_decline_failed">Refuzimi i barazimit dështoi</string>
@@ -40,7 +38,7 @@
     <string name="go_new_game_start">Fillo lojën</string>
     <string name="go_pass_confirm">Kalo</string>
     <string name="go_pass_end_confirm">Përfundo lojën</string>
-    <string name="go_pass_end_message">%1$s gjithashtu kapërceu. Konfirmimi do të mbarojë lojën dhe do të vlerësojë tabelën.</string>
+    <string name="go_pass_end_message">%1$s gjithashtu kapërceu. Konfirmimi do të numërojë tabelën dhe do të propozojë një rezultat për të cilin të dy duhet të bini dakord.</string>
     <string name="go_pass_end_title">Të përfundojë loja?</string>
     <string name="go_pass_message">Kapërce radhën tënde dhe kalo te kundërshtari.</string>
     <string name="go_pass_title">Të kaloj radhën?</string>
@@ -78,6 +76,5 @@
     <string name="go_score_resume">Rifillo lojën</string>
     <string name="go_error_score_resume_failed">Rifillimi i lojës dështoi</string>
     <string name="go_error_score_accept_failed">Pranimi i rezultatit dështoi</string>
-    <string name="go_chat_player_passed">%1$s kaloi radhën</string>
-    <string name="go_chat_you_passed">Ti kalove</string>
+    <string name="go_board_shown">Guri tregohet te %1$s%2$s, prek përsëri për ta vendosur</string>
 </resources>

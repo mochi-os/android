@@ -439,4 +439,21 @@
     <string name="file_too_large">فایل گەلێک گەورەیە</string>
     <string name="common_arrow">" ← "</string>
     <string name="common_count_over">%1$s+</string>
+    <string name="game_you">تۆ</string>
+    <string name="game_time_used">کاتی بەکارهاتوو</string>
+    <string name="game_draw_offered">یەکسانی پێشنیار کرا</string>
+    <string name="game_move_first">یەکەم جووڵە</string>
+    <string name="game_move_previous">جووڵەی پێشوو</string>
+    <string name="game_move_next">جووڵەی داهاتوو</string>
+    <string name="game_move_last">دوایین جووڵە</string>
+    <string name="game_stats_title">ئامارەکان</string>
+    <string name="game_stats_played">یاریکراو</string>
+    <string name="game_stats_won">بردنەوە</string>
+    <string name="game_stats_lost">دۆڕان</string>
+    <string name="game_stats_drawn">یەکسانی</string>
+    <string name="game_stats_empty">هیچ یارییەکی تەواوکراو نییە</string>
+    <plurals name="game_moves">
+        <item quantity="one">%1$s جووڵە</item>
+        <item quantity="other">%1$s جووڵە</item>
+    </plurals>
 </resources>

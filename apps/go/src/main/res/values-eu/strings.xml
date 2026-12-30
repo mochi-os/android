@@ -16,11 +16,9 @@
     <string name="go_delete_confirm">Ezabatu</string>
     <string name="go_delete_message">Joko hau zerrendatik kenduko da. Ezin da desegin.</string>
     <string name="go_delete_title">Jokoa ezabatu?</string>
-    <string name="go_detail_title_with_size">%1$s (%2$s×%2$s)</string>
     <string name="go_draw_accept">Onartu</string>
     <string name="go_draw_decline">Ukatu</string>
     <string name="go_draw_offered_received">%1$s-(e)k berdinketa eskaini du</string>
-    <string name="go_draw_offered_waiting">Berdinketa eskainita — %1$s itxaroten</string>
     <string name="go_error_delete_failed">Ezin izan da jokoa ezabatu</string>
     <string name="go_error_draw_accept_failed">Ezin izan da berdinketa onartu</string>
     <string name="go_error_draw_decline_failed">Ezin izan da berdinketa errefusatu</string>
@@ -40,7 +38,7 @@
     <string name="go_new_game_start">Hasi partida</string>
     <string name="go_pass_confirm">Pasa</string>
     <string name="go_pass_end_confirm">Amaitu jokoa</string>
-    <string name="go_pass_end_message">%1$s-(e)k ere pasatu du. Berresteak partida amaituko du eta taula puntuatuko du.</string>
+    <string name="go_pass_end_message">%1$s-(e)k ere pasatu du. Berresteak taula zenbatuko du eta biok adostu beharreko puntuazio bat proposatuko du.</string>
     <string name="go_pass_end_title">Jokoa amaitu?</string>
     <string name="go_pass_message">Saltatu zure txanda eta pasatu aurkariari.</string>
     <string name="go_pass_title">Txanda pasatu?</string>
@@ -78,6 +76,5 @@
     <string name="go_score_resume">Berrekin partida</string>
     <string name="go_error_score_resume_failed">Ezin izan da partida berrekin</string>
     <string name="go_error_score_accept_failed">Ezin izan da puntuazioa onartu</string>
-    <string name="go_chat_player_passed">%1$s(e)k pasatu du</string>
-    <string name="go_chat_you_passed">Pasa egin duzu</string>
+    <string name="go_board_shown">Harria %1$s%2$s-en erakusten da, sakatu berriro jartzeko</string>
 </resources>

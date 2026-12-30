@@ -17,11 +17,9 @@
     <string name="go_delete_confirm">I-delete</string>
     <string name="go_delete_message">Tatanggalin ang larong ito sa iyong listahan. Hindi ito mababawi.</string>
     <string name="go_delete_title">I-delete ang laro?</string>
-    <string name="go_detail_title_with_size">%1$s (%2$s×%2$s)</string>
     <string name="go_draw_accept">Tanggapin</string>
     <string name="go_draw_decline">Tanggihan</string>
     <string name="go_draw_offered_received">Nag-alok ng draw si %1$s</string>
-    <string name="go_draw_offered_waiting">Inalok ang draw — naghihintay kay %1$s</string>
     <string name="go_error_delete_failed">Nabigong magdelete ng game</string>
     <string name="go_error_draw_accept_failed">Nabigong tanggapin ang draw</string>
     <string name="go_error_draw_decline_failed">Nabigong tanggihan ang draw</string>
@@ -41,7 +39,7 @@
     <string name="go_new_game_start">Simulan ang laro</string>
     <string name="go_pass_confirm">Pumasa</string>
     <string name="go_pass_end_confirm">Tapusin ang laro</string>
-    <string name="go_pass_end_message">Nag-pass din si %1$s. Ang pagkumpirma ay magtatapos sa laro at magbibigay ng iskor sa board.</string>
+    <string name="go_pass_end_message">Nag-pass din si %1$s. Ang pagkumpirma ay magbibilang sa board at magmumungkahi ng score na dapat ninyong pagkasunduan.</string>
     <string name="go_pass_end_title">Tapusin ang laro?</string>
     <string name="go_pass_message">Laktawan ang iyong turn at ipasa sa iyong kalaban.</string>
     <string name="go_pass_title">Ipasa ang turn?</string>
@@ -81,6 +79,5 @@
     <string name="go_score_resume">Ipagpatuloy ang laro</string>
     <string name="go_error_score_resume_failed">Nabigong ipagpatuloy ang laro</string>
     <string name="go_error_score_accept_failed">Nabigong tanggapin ang score</string>
-    <string name="go_chat_player_passed">Nag-pass si %1$s</string>
-    <string name="go_chat_you_passed">Pumasa ka</string>
+    <string name="go_board_shown">Ipinapakita ang bato sa %1$s%2$s, i-tap muli para ilagay</string>
 </resources>

@@ -17,11 +17,9 @@
     <string name="go_delete_confirm">លុប</string>
     <string name="go_delete_message">ហ្គេមនេះនឹងត្រូវដកចេញពីបញ្ជីរបស់អ្នក។ មិនអាចត្រឡប់វិញបានទេ។</string>
     <string name="go_delete_title">លុបហ្គេម?</string>
-    <string name="go_detail_title_with_size">%1$s (%2$s×%2$s)</string>
     <string name="go_draw_accept">ទទួលយក</string>
     <string name="go_draw_decline">បដិសេធ</string>
     <string name="go_draw_offered_received">%1$s បានស្នើស្មើ</string>
-    <string name="go_draw_offered_waiting">បានស្នើស្មើ — កំពុងរង់ចាំ %1$s</string>
     <string name="go_error_delete_failed">បរាជ័យក្នុងការលុបហ្គេម</string>
     <string name="go_error_draw_accept_failed">បរាជ័យក្នុងការទទួលយកការស្មើ</string>
     <string name="go_error_draw_decline_failed">បរាជ័យក្នុងការបដិសេធការស្មើ</string>
@@ -41,7 +39,7 @@
     <string name="go_new_game_start">ចាប់ផ្តើមហ្គេម</string>
     <string name="go_pass_confirm">ឆ្លងកាត់</string>
     <string name="go_pass_end_confirm">បញ្ចប់ហ្គេម</string>
-    <string name="go_pass_end_message">%1$s ក៏បានប្រគល់។ ការបញ្ជាក់នឹងបញ្ចប់ហ្គេម ហើយដាក់ពិន្ទុលើក្តារ។</string>
+    <string name="go_pass_end_message">%1$s ក៏បានប្រគល់។ ការបញ្ជាក់នឹងរាប់ក្តារ ហើយស្នើពិន្ទុមួយដែលអ្នកទាំងពីរត្រូវយល់ព្រម។</string>
     <string name="go_pass_end_title">បញ្ចប់ហ្គេម?</string>
     <string name="go_pass_message">រំលងវេនរបស់អ្នក ហើយបញ្ជូនទៅគូប្រកួតរបស់អ្នក។</string>
     <string name="go_pass_title">ឆ្លងកាត់វេន?</string>
@@ -81,6 +79,5 @@
     <string name="go_score_resume">បន្តលេង</string>
     <string name="go_error_score_resume_failed">បរាជ័យក្នុងការបន្តលេង</string>
     <string name="go_error_score_accept_failed">បរាជ័យក្នុងការទទួលយកពិន្ទុ</string>
-    <string name="go_chat_player_passed">%1$s បានរំលង</string>
-    <string name="go_chat_you_passed">អ្នកបានរំលងវេន</string>
+    <string name="go_board_shown">ដុំថ្មត្រូវបានបង្ហាញនៅ %1$s%2$s ចុចម្ដងទៀតដើម្បីដាក់</string>
 </resources>

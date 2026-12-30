@@ -443,4 +443,23 @@
     <string name="file_too_large">Tha am faidhle ro mhòr</string>
     <string name="common_arrow">" → "</string>
     <string name="common_count_over">%1$s+</string>
+    <string name="game_you">Thusa</string>
+    <string name="game_time_used">Ùine air a cleachdadh</string>
+    <string name="game_draw_offered">Co-ionnanachd air a thairgsinn</string>
+    <string name="game_move_first">A\' chiad ghluasad</string>
+    <string name="game_move_previous">An gluasad roimhe</string>
+    <string name="game_move_next">An ath ghluasad</string>
+    <string name="game_move_last">An gluasad mu dheireadh</string>
+    <string name="game_stats_title">Staitistearachd</string>
+    <string name="game_stats_played">Air a chluich</string>
+    <string name="game_stats_won">Buannachadh</string>
+    <string name="game_stats_lost">Call</string>
+    <string name="game_stats_drawn">Co-ionnan</string>
+    <string name="game_stats_empty">Chan eil geama crìochnaichte ann</string>
+    <plurals name="game_moves">
+        <item quantity="one">%1$s ghluasad</item>
+        <item quantity="two">%1$s ghluasad</item>
+        <item quantity="few">%1$s gluasadan</item>
+        <item quantity="other">%1$s gluasad</item>
+    </plurals>
 </resources>

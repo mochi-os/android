@@ -36,7 +36,6 @@
 
     <string name="chess_resign_message">Təslim olmaq istədiyinizə əminsiniz? %1$s oyunu qazanacaq.</string>
     <string name="chess_draw_offered">%1$s heç-heçə təklif etdi</string>
-    <string name="chess_draw_waiting">Heç-heçə təklif edildi — %1$s gözlənilir</string>
     <string name="chess_status_checkmate_opponent_wins">Mat — %1$s qazandı</string>
     <string name="chess_status_resigned_you">Təslim oldunuz — %1$s qazandı</string>
     <string name="chess_status_resigned_opponent">%1$s təslim oldu — siz qazandınız!</string>
@@ -48,7 +47,6 @@
     <string name="chess_piece_bishop">Fil</string>
     <string name="chess_piece_knight">At</string>
     <string name="chess_piece_pawn">Piyada</string>
-    <string name="chess_move_played">%1$s %2$s oynadı</string>
     <string name="chess_channel_name">Chess notifications</string>
     <string name="chess_channel_description">Şahmat gedişləri, heç-heçə təklifləri və oyun nəticələri barədə bildirişlər.</string>
     <string name="chess_open_sidebar">Yan paneli aç</string>
@@ -58,11 +56,8 @@
     <string name="chess_ws_connecting">Bağlanır…</string>
     <string name="chess_ws_disconnected">Oflayn</string>
     <string name="chess_ws_reconnecting">Yenidən qoşulur…</string>
-    <string name="chess_move_capture">%1$s %2$s götürdü</string>
     <string name="chess_captured_multiplier">×%1$s</string>
 
     <string name="chess_piece_white">Ağ %1$s</string>
     <string name="chess_piece_black">Qara %1$s</string>
-    <string name="chess_move_played_you">Siz %1$s oynadınız</string>
-    <string name="chess_move_capture_you">Siz %1$s götürdünüz</string>
 </resources>

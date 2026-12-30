@@ -16,11 +16,9 @@
     <string name="go_delete_confirm">Futa</string>
     <string name="go_delete_message">Mchezo huu utaondolewa kwenye orodha yako. Hii haiwezi kutenduliwa.</string>
     <string name="go_delete_title">Futa mchezo?</string>
-    <string name="go_detail_title_with_size">%1$s (%2$s×%2$s)</string>
     <string name="go_draw_accept">Kubali</string>
     <string name="go_draw_decline">Kataa</string>
     <string name="go_draw_offered_received">%1$s ametoa sare</string>
-    <string name="go_draw_offered_waiting">Sare imetolewa — inasubiri %1$s</string>
     <string name="go_error_delete_failed">Imeshindwa kufuta mchezo</string>
     <string name="go_error_draw_accept_failed">Imeshindwa kukubali sare</string>
     <string name="go_error_draw_decline_failed">Imeshindwa kukataa sare</string>
@@ -40,7 +38,7 @@
     <string name="go_new_game_start">Anza mchezo</string>
     <string name="go_pass_confirm">Pita</string>
     <string name="go_pass_end_confirm">Maliza mchezo</string>
-    <string name="go_pass_end_message">%1$s pia ameruka zamu. Kuthibitisha kutamaliza mchezo na kuhesabu ubao.</string>
+    <string name="go_pass_end_message">%1$s pia ameruka zamu. Kuthibitisha kutahesabu ubao na kupendekeza alama ambazo nyote wawili mnapaswa kukubaliana nazo.</string>
     <string name="go_pass_end_title">Maliza mchezo?</string>
     <string name="go_pass_message">Ruka zamu yako na pitisha kwa mpinzani wako.</string>
     <string name="go_pass_title">Pita zamu?</string>
@@ -78,6 +76,5 @@
     <string name="go_score_resume">Endelea na mchezo</string>
     <string name="go_error_score_resume_failed">Imeshindwa kuendelea na mchezo</string>
     <string name="go_error_score_accept_failed">Imeshindwa kukubali alama</string>
-    <string name="go_chat_player_passed">%1$s aliruka zamu</string>
-    <string name="go_chat_you_passed">Umepita</string>
+    <string name="go_board_shown">Jiwe linaonyeshwa katika %1$s%2$s, gusa tena ili kuliweka</string>
 </resources>

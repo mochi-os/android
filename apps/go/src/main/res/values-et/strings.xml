@@ -17,11 +17,9 @@
     <string name="go_delete_confirm">Kustuta</string>
     <string name="go_delete_message">See mäng eemaldatakse teie loendist. Seda ei saa tagasi võtta.</string>
     <string name="go_delete_title">Kas kustutada mäng?</string>
-    <string name="go_detail_title_with_size">%1$s (%2$s×%2$s)</string>
     <string name="go_draw_accept">Nõustu</string>
     <string name="go_draw_decline">Keeldu</string>
     <string name="go_draw_offered_received">%1$s pakkus viiki</string>
-    <string name="go_draw_offered_waiting">Pakuti viiki — oodatakse kasutajat %1$s</string>
     <string name="go_error_delete_failed">Mängu kustutamine ebaõnnestus</string>
     <string name="go_error_draw_accept_failed">Viigi vastuvõtmine ebaõnnestus</string>
     <string name="go_error_draw_decline_failed">Viigist keeldumine ebaõnnestus</string>
@@ -41,7 +39,7 @@
     <string name="go_new_game_start">Alusta mängu</string>
     <string name="go_pass_confirm">Edasta</string>
     <string name="go_pass_end_confirm">Lõpeta mäng</string>
-    <string name="go_pass_end_message">%1$s samuti loobus. Kinnitamine lõpetab mängu ja arvestab laua tulemuse.</string>
+    <string name="go_pass_end_message">%1$s samuti loobus. Kinnitamine loeb laua kokku ja pakub skoori, milles peate mõlemad kokku leppima.</string>
     <string name="go_pass_end_title">Kas lõpetada mäng?</string>
     <string name="go_pass_message">Jäta oma käik vahele ja anna vastasele.</string>
     <string name="go_pass_title">Kas anda käik üle?</string>
@@ -81,6 +79,5 @@
     <string name="go_score_resume">Jätka mängu</string>
     <string name="go_error_score_resume_failed">Mängu jätkamine ebaõnnestus</string>
     <string name="go_error_score_accept_failed">Skoori vastuvõtmine ebaõnnestus</string>
-    <string name="go_chat_player_passed">%1$s jättis käigu vahele</string>
-    <string name="go_chat_you_passed">Sa passisid</string>
+    <string name="go_board_shown">Kivi näidatakse positsioonil %1$s%2$s, paigutamiseks puuduta uuesti</string>
 </resources>

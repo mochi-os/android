@@ -16,11 +16,9 @@
     <string name="go_delete_confirm">حذف کریں</string>
     <string name="go_delete_message">یہ گیم آپ کی فہرست سے ہٹا دی جائے گی۔ اسے واپس نہیں لیا جا سکتا۔</string>
     <string name="go_delete_title">گیم حذف کریں؟</string>
-    <string name="go_detail_title_with_size">%1$s (%2$s×%2$s)</string>
     <string name="go_draw_accept">قبول کریں</string>
     <string name="go_draw_decline">انکار کریں</string>
     <string name="go_draw_offered_received">%1$s نے ڈرا کی پیشکش کی</string>
-    <string name="go_draw_offered_waiting">ڈرا کی پیشکش کی گئی — %1$s کا انتظار ہے</string>
     <string name="go_error_delete_failed">گیم حذف کرنے میں ناکامی</string>
     <string name="go_error_draw_accept_failed">برابر قبول کرنے میں ناکامی</string>
     <string name="go_error_draw_decline_failed">برابر مسترد کرنے میں ناکامی</string>
@@ -40,7 +38,7 @@
     <string name="go_new_game_start">گیم شروع کریں</string>
     <string name="go_pass_confirm">باری چھوڑیں</string>
     <string name="go_pass_end_confirm">گیم ختم کریں</string>
-    <string name="go_pass_end_message">%1$s نے بھی پاس کیا۔ تصدیق کرنے سے کھیل ختم ہو جائے گا اور بورڈ کا اسکور ہوگا۔</string>
+    <string name="go_pass_end_message">%1$s نے بھی پاس کیا۔ تصدیق کرنے سے بورڈ گنا جائے گا اور ایک اسکور تجویز ہوگا جس پر آپ دونوں کو اتفاق کرنا ہوگا۔</string>
     <string name="go_pass_end_title">گیم ختم کریں؟</string>
     <string name="go_pass_message">اپنی باری چھوڑیں اور اپنے حریف کو پاس کریں۔</string>
     <string name="go_pass_title">باری چھوڑیں؟</string>
@@ -78,6 +76,5 @@
     <string name="go_score_resume">کھیل دوبارہ شروع کریں</string>
     <string name="go_error_score_resume_failed">کھیل دوبارہ شروع کرنے میں ناکامی</string>
     <string name="go_error_score_accept_failed">اسکور قبول کرنے میں ناکامی</string>
-    <string name="go_chat_player_passed">%1$s نے پاس کیا</string>
-    <string name="go_chat_you_passed">آپ نے باری چھوڑ دی</string>
+    <string name="go_board_shown">پتھر %1$s%2$s پر دکھایا گیا ہے، رکھنے کے لیے دوبارہ ٹیپ کریں</string>
 </resources>

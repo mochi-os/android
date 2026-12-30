@@ -439,4 +439,21 @@
     <string name="file_too_large">Bestand te groot</string>
     <string name="common_arrow">" → "</string>
     <string name="common_count_over">%1$s+</string>
+    <string name="game_you">Jij</string>
+    <string name="game_time_used">Gebruikte tijd</string>
+    <string name="game_draw_offered">Remise aangeboden</string>
+    <string name="game_move_first">Eerste zet</string>
+    <string name="game_move_previous">Vorige zet</string>
+    <string name="game_move_next">Volgende zet</string>
+    <string name="game_move_last">Laatste zet</string>
+    <string name="game_stats_title">Statistieken</string>
+    <string name="game_stats_played">Gespeeld</string>
+    <string name="game_stats_won">Gewonnen</string>
+    <string name="game_stats_lost">Verloren</string>
+    <string name="game_stats_drawn">Gelijkspel</string>
+    <string name="game_stats_empty">Geen voltooide spellen</string>
+    <plurals name="game_moves">
+        <item quantity="one">%1$s zet</item>
+        <item quantity="other">%1$s zetten</item>
+    </plurals>
 </resources>

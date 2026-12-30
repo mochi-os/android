@@ -439,4 +439,20 @@
     <string name="file_too_large">파일이 너무 커요</string>
     <string name="common_arrow">" → "</string>
     <string name="common_count_over">%1$s+</string>
+    <string name="game_you">본인</string>
+    <string name="game_time_used">사용 시간</string>
+    <string name="game_draw_offered">무승부 제안됨</string>
+    <string name="game_move_first">첫 수</string>
+    <string name="game_move_previous">이전 수</string>
+    <string name="game_move_next">다음 수</string>
+    <string name="game_move_last">마지막 수</string>
+    <string name="game_stats_title">통계</string>
+    <string name="game_stats_played">경기 수</string>
+    <string name="game_stats_won">승리</string>
+    <string name="game_stats_lost">패배</string>
+    <string name="game_stats_drawn">무승부</string>
+    <string name="game_stats_empty">완료된 게임이 없습니다</string>
+    <plurals name="game_moves">
+        <item quantity="other">%1$s수</item>
+    </plurals>
 </resources>

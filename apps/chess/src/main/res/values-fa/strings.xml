@@ -36,7 +36,6 @@
 
     <string name="chess_resign_message">آیا از تسلیم شدن مطمئن هستید؟ %1$s برندهٔ بازی می‌شود.</string>
     <string name="chess_draw_offered">%1$s پیشنهاد مساوی داد</string>
-    <string name="chess_draw_waiting">پیشنهاد تساوی داده شد — در انتظار %1$s</string>
     <string name="chess_status_checkmate_opponent_wins">مات — %1$s برنده شد</string>
     <string name="chess_status_resigned_you">شما تسلیم شدید — %1$s برنده شد</string>
     <string name="chess_status_resigned_opponent">%1$s تسلیم شد — شما برنده شدید!</string>
@@ -48,7 +47,6 @@
     <string name="chess_piece_bishop">فیل</string>
     <string name="chess_piece_knight">اسب</string>
     <string name="chess_piece_pawn">پیاده</string>
-    <string name="chess_move_played">%1$s %2$s را بازی کرد</string>
     <string name="chess_channel_name">اعلان‌های شطرنج</string>
     <string name="chess_channel_description">اعلان‌ها در مورد حرکات، پیشنهادهای تساوی و نتایج بازی‌ها.</string>
     <string name="chess_open_sidebar">باز کردن نوار کناری</string>
@@ -58,11 +56,8 @@
     <string name="chess_ws_connecting">در حال اتصال…</string>
     <string name="chess_ws_disconnected">آفلاین</string>
     <string name="chess_ws_reconnecting">در حال اتصال مجدد…</string>
-    <string name="chess_move_capture">%1$s مهره %2$s را گرفت</string>
     <string name="chess_captured_multiplier">×%1$s</string>
 
     <string name="chess_piece_white">سفید %1$s</string>
     <string name="chess_piece_black">سیاه %1$s</string>
-    <string name="chess_move_played_you">شما %1$s را بازی کردید</string>
-    <string name="chess_move_capture_you">شما %1$s را گرفتید</string>
 </resources>

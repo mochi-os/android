@@ -17,11 +17,9 @@
     <string name="go_delete_confirm">ਮਿਟਾਓ</string>
     <string name="go_delete_message">ਇਹ ਖੇਡ ਤੁਹਾਡੀ ਸੂਚੀ ਵਿੱਚੋਂ ਹਟਾ ਦਿੱਤੀ ਜਾਵੇਗੀ। ਇਸ ਨੂੰ ਅਣਡੂ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ।</string>
     <string name="go_delete_title">ਗੇਮ ਮਿਟਾਈਏ?</string>
-    <string name="go_detail_title_with_size">%1$s (%2$s×%2$s)</string>
     <string name="go_draw_accept">ਸਵੀਕਾਰ ਕਰੋ</string>
     <string name="go_draw_decline">ਅਸਵੀਕਾਰ ਕਰੋ</string>
     <string name="go_draw_offered_received">%1$s ਨੇ ਡਰਾਅ ਦੀ ਪੇਸ਼ਕਸ਼ ਕੀਤੀ</string>
-    <string name="go_draw_offered_waiting">ਡਰਾਅ ਦੀ ਪੇਸ਼ਕਸ਼ ਕੀਤੀ — %1$s ਦੀ ਉਡੀਕ ਕਰ ਰਹੇ ਹਾਂ</string>
     <string name="go_error_delete_failed">ਗੇਮ ਮਿਟਾਉਣ ਵਿੱਚ ਅਸਫਲ</string>
     <string name="go_error_draw_accept_failed">ਡ੍ਰਾਅ ਸਵੀਕਾਰ ਕਰਨ ਵਿੱਚ ਅਸਫਲ</string>
     <string name="go_error_draw_decline_failed">ਡ੍ਰਾਅ ਅਸਵੀਕਾਰ ਕਰਨ ਵਿੱਚ ਅਸਫਲ</string>
@@ -41,7 +39,7 @@
     <string name="go_new_game_start">ਖੇਡ ਸ਼ੁਰੂ ਕਰੋ</string>
     <string name="go_pass_confirm">ਪਾਸ</string>
     <string name="go_pass_end_confirm">ਗੇਮ ਖ਼ਤਮ ਕਰੋ</string>
-    <string name="go_pass_end_message">%1$s ਨੇ ਵੀ ਪਾਸ ਕੀਤਾ। ਪੁਸ਼ਟੀ ਕਰਨ ਨਾਲ ਖੇਡ ਖਤਮ ਹੋ ਜਾਵੇਗੀ ਅਤੇ ਬੋਰਡ ਦਾ ਸਕੋਰ ਹੋਵੇਗਾ।</string>
+    <string name="go_pass_end_message">%1$s ਨੇ ਵੀ ਪਾਸ ਕੀਤਾ। ਪੁਸ਼ਟੀ ਕਰਨ ਨਾਲ ਬੋਰਡ ਗਿਣਿਆ ਜਾਵੇਗਾ ਅਤੇ ਇੱਕ ਸਕੋਰ ਪ੍ਰਸਤਾਵਿਤ ਹੋਵੇਗਾ ਜਿਸ \'ਤੇ ਤੁਹਾਨੂੰ ਦੋਵਾਂ ਨੂੰ ਸਹਿਮਤ ਹੋਣਾ ਪਵੇਗਾ।</string>
     <string name="go_pass_end_title">ਗੇਮ ਖ਼ਤਮ ਕਰਨੀ ਹੈ?</string>
     <string name="go_pass_message">ਆਪਣੀ ਵਾਰੀ ਛੱਡੋ ਅਤੇ ਆਪਣੇ ਵਿਰੋਧੀ ਨੂੰ ਪਾਸ ਕਰੋ।</string>
     <string name="go_pass_title">ਟਰਨ ਪਾਸ ਕਰੋ?</string>
@@ -81,6 +79,5 @@
     <string name="go_score_resume">ਖੇਡ ਮੁੜ ਸ਼ੁਰੂ ਕਰੋ</string>
     <string name="go_error_score_resume_failed">ਖੇਡ ਮੁੜ ਸ਼ੁਰੂ ਕਰਨ ਵਿੱਚ ਅਸਫਲ</string>
     <string name="go_error_score_accept_failed">ਸਕੋਰ ਸਵੀਕਾਰ ਕਰਨ ਵਿੱਚ ਅਸਫਲ</string>
-    <string name="go_chat_player_passed">%1$s ਨੇ ਪਾਸ ਕੀਤਾ</string>
-    <string name="go_chat_you_passed">ਤੁਸੀਂ ਪਾਸ ਕੀਤਾ</string>
+    <string name="go_board_shown">ਪੱਥਰ %1$s%2$s \'ਤੇ ਦਿਖਾਇਆ ਗਿਆ ਹੈ, ਰੱਖਣ ਲਈ ਦੁਬਾਰਾ ਟੈਪ ਕਰੋ</string>
 </resources>

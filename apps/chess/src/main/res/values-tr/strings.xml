@@ -36,7 +36,6 @@
 
     <string name="chess_resign_message">Çekilmek istediğinizden emin misiniz? %1$s oyunu kazanacak.</string>
     <string name="chess_draw_offered">%1$s beraberlik teklif etti</string>
-    <string name="chess_draw_waiting">Beraberlik teklif edildi — %1$s bekleniyor</string>
     <string name="chess_status_checkmate_opponent_wins">Şah mat — %1$s kazandı</string>
     <string name="chess_status_resigned_you">Çekildin — %1$s kazandı</string>
     <string name="chess_status_resigned_opponent">%1$s çekildi — kazandın!</string>
@@ -48,20 +47,16 @@
     <string name="chess_piece_bishop">Fil</string>
     <string name="chess_piece_knight">At</string>
     <string name="chess_piece_pawn">Piyon</string>
-    <string name="chess_move_played">%1$s %2$s oynadı</string>
     <string name="chess_captured_multiplier">×%1$s</string>
     <string name="chess_channel_description">Satranç hamleleri, beraberlik teklifleri ve oyun sonuçları hakkında bildirimler.</string>
     <string name="chess_channel_name">Satranç bildirimleri</string>
     <string name="chess_delete_message">Oyunu listenizden kaldırır.</string>
     <string name="chess_delete_title">Oyun silinsin mi?</string>
     <string name="chess_detail_unavailable">Oyun kullanılamıyor</string>
-    <string name="chess_move_capture">%1$s, %2$s aldı</string>
     <string name="chess_open_sidebar">Kenar çubuğunu aç</string>
     <string name="chess_ws_connecting">Bağlanıyor…</string>
     <string name="chess_ws_disconnected">Çevrimdışı</string>
     <string name="chess_ws_reconnecting">Yeniden bağlanıyor…</string>
     <string name="chess_piece_white">Beyaz %1$s</string>
     <string name="chess_piece_black">Siyah %1$s</string>
-    <string name="chess_move_played_you">%1$s oynadın</string>
-    <string name="chess_move_capture_you">%1$s aldın</string>
 </resources>

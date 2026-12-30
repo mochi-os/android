@@ -17,11 +17,9 @@
     <string name="go_delete_confirm">删除</string>
     <string name="go_delete_message">此对局将从您的列表中移除。此操作不可撤销。</string>
     <string name="go_delete_title">删除对局？</string>
-    <string name="go_detail_title_with_size">%1$s（%2$s×%2$s）</string>
     <string name="go_draw_accept">接受</string>
     <string name="go_draw_decline">拒绝</string>
     <string name="go_draw_offered_received">%1$s 提议和棋</string>
-    <string name="go_draw_offered_waiting">已提议和棋 — 等待 %1$s</string>
     <string name="go_error_delete_failed">删除游戏失败</string>
     <string name="go_error_draw_accept_failed">接受和棋失败</string>
     <string name="go_error_draw_decline_failed">拒绝和棋失败</string>
@@ -41,7 +39,7 @@
     <string name="go_new_game_start">开始游戏</string>
     <string name="go_pass_confirm">跳过</string>
     <string name="go_pass_end_confirm">结束游戏</string>
-    <string name="go_pass_end_message">%1$s 也已停一手。确认将结束对局并计算棋盘得分。</string>
+    <string name="go_pass_end_message">%1$s 也已停一手。确认将计算棋盘并提出一个需要双方同意的得分。</string>
     <string name="go_pass_end_title">结束游戏？</string>
     <string name="go_pass_message">跳过你的回合，让给对手。</string>
     <string name="go_pass_title">跳过本回合？</string>
@@ -81,6 +79,5 @@
     <string name="go_score_resume">恢复对局</string>
     <string name="go_error_score_resume_failed">恢复对局失败</string>
     <string name="go_error_score_accept_failed">接受得分失败</string>
-    <string name="go_chat_player_passed">%1$s跳过了回合</string>
-    <string name="go_chat_you_passed">您停了一手</string>
+    <string name="go_board_shown">棋子显示在%1$s%2$s，再次点按即可落子</string>
 </resources>

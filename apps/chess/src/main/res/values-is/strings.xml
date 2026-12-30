@@ -36,7 +36,6 @@
 
     <string name="chess_resign_message">Ertu viss um að þú viljir gefast upp? %1$s mun vinna leikinn.</string>
     <string name="chess_draw_offered">%1$s bauð jafntefli</string>
-    <string name="chess_draw_waiting">Boð um jafntefli — beðið eftir %1$s</string>
     <string name="chess_status_checkmate_opponent_wins">Mát — %1$s vinnur</string>
     <string name="chess_status_resigned_you">Þú gafst upp — %1$s vinnur</string>
     <string name="chess_status_resigned_opponent">%1$s gafst upp — þú vannst!</string>
@@ -48,7 +47,6 @@
     <string name="chess_piece_bishop">Biskup</string>
     <string name="chess_piece_knight">Riddari</string>
     <string name="chess_piece_pawn">Peð</string>
-    <string name="chess_move_played">%1$s lék %2$s</string>
     <string name="chess_channel_name">Chess notifications</string>
     <string name="chess_channel_description">Tilkynningar um skákleiki, jafnteflisboð og útkomu skáka.</string>
     <string name="chess_open_sidebar">Opna hliðarstiku</string>
@@ -58,11 +56,8 @@
     <string name="chess_ws_connecting">Tengist…</string>
     <string name="chess_ws_disconnected">Offline</string>
     <string name="chess_ws_reconnecting">Endurtengist…</string>
-    <string name="chess_move_capture">%1$s tók %2$s</string>
     <string name="chess_captured_multiplier">×%1$s</string>
 
     <string name="chess_piece_white">Hvítt %1$s</string>
     <string name="chess_piece_black">Svart %1$s</string>
-    <string name="chess_move_played_you">Þú lékst %1$s</string>
-    <string name="chess_move_capture_you">Þú tókst %1$s</string>
 </resources>

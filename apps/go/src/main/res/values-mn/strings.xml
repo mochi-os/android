@@ -17,11 +17,9 @@
     <string name="go_delete_confirm">Устгах</string>
     <string name="go_delete_message">Энэ тоглоом таны жагсаалтаас устах болно. Үүнийг буцаах боломжгүй.</string>
     <string name="go_delete_title">Тоглоомыг устгах уу?</string>
-    <string name="go_detail_title_with_size">%1$s (%2$s×%2$s)</string>
     <string name="go_draw_accept">Зөвшөөрөх</string>
     <string name="go_draw_decline">Татгалзах</string>
     <string name="go_draw_offered_received">%1$s тэнцлэлд санал болгосон</string>
-    <string name="go_draw_offered_waiting">Тэнцэх санал болгосон — %1$s-г хүлээж байна</string>
     <string name="go_error_delete_failed">Тоглоом устгаж чадсангүй</string>
     <string name="go_error_draw_accept_failed">Тэнцэх саналыг хүлээн авч чадсангүй</string>
     <string name="go_error_draw_decline_failed">Тэнцэх саналаас татгалзаж чадсангүй</string>
@@ -41,7 +39,7 @@
     <string name="go_new_game_start">Тоглоом эхлүүлэх</string>
     <string name="go_pass_confirm">Алгасах</string>
     <string name="go_pass_end_confirm">Тоглоом дуусгах</string>
-    <string name="go_pass_end_message">%1$s мөн алгассан. Баталгаажуулсанаар тоглоом дуусч, самбарыг тоолно.</string>
+    <string name="go_pass_end_message">%1$s мөн алгассан. Баталгаажуулснаар самбарыг тоолж, та хоёрын зөвшөөрөх ёстой оноог санал болгоно.</string>
     <string name="go_pass_end_title">Тоглоомыг дуусгах уу?</string>
     <string name="go_pass_message">Ээлжээ алгасан өрсөлдөгчдөө дамжуул.</string>
     <string name="go_pass_title">Ээлж алгасах уу?</string>
@@ -81,6 +79,5 @@
     <string name="go_score_resume">Тоглоомыг үргэлжлүүлэх</string>
     <string name="go_error_score_resume_failed">Тоглоомыг үргэлжлүүлж чадсангүй</string>
     <string name="go_error_score_accept_failed">Оноог хүлээн авч чадсангүй</string>
-    <string name="go_chat_player_passed">%1$s нүүдлээ алгаслаа</string>
-    <string name="go_chat_you_passed">Та алгаслаа</string>
+    <string name="go_board_shown">Чулууг %1$s%2$s-д харуулж байна, тавихын тулд дахин товшино уу</string>
 </resources>

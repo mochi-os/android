@@ -23,4 +23,5 @@
     <string name="go_score_opponent_accepted">Su adversario acepta esta puntuación: negro %1$s, blanco %2$s</string>
     <string name="go_score_resume">Reanudar el juego</string>
     <string name="go_error_score_resume_failed">Error al reanudar el juego</string>
+    <string name="go_pass_end_message">%1$s también pasó. Confirmar contará el tablero y propondrá una puntuación que ambos deben acordar.</string>
 </resources>

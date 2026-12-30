@@ -42,7 +42,7 @@ class GameChatTest {
     private var sendFails = false
     private val reported = mutableListOf<MochiError>()
 
-    private fun chat(scope: CoroutineScope) = GameChat(
+    private fun chat(scope: CoroutineScope, whole: Boolean = false) = GameChat(
         scope = scope,
         fetch = { before ->
             reads += 1
@@ -55,6 +55,7 @@ class GameChatTest {
         created = { row -> row.created },
         match = { row -> "${row.created}|${row.text}" },
         report = { error -> reported += error },
+        whole = whole,
         debounce = Duration.ZERO,
     )
 
@@ -140,6 +141,43 @@ class GameChatTest {
         settle()
         assertEquals(rows(0..2), chat.state.value.messages)
         assertNull(chat.state.value.error)
+    }
+
+    @Test
+    fun `a chat read whole reaches its start, and says so only then`() = runBlocking {
+        pages[null] = GameChatPage(rows(5..9), more = true, cursor = "c5")
+        pages["c5"] = GameChatPage(rows(2..4), more = true, cursor = "c2")
+        pages["c2"] = GameChatPage(rows(0..1), more = false, cursor = null)
+        val gate = CompletableDeferred<Unit>()
+        gates["c2"] = gate
+        val chat = chat(this, whole = true)
+        chat.load()
+        settle()
+        assertEquals(rows(2..9), chat.state.value.messages)
+        assertFalse("a part would undercount", chat.state.value.complete)
+        gate.complete(Unit)
+        settle()
+        assertEquals(rows(0..9), chat.state.value.messages)
+        assertTrue(chat.state.value.complete)
+    }
+
+    @Test
+    fun `a chat read whole stops at a page that fails, unsaid, and goes on at the next refresh`() = runBlocking {
+        pages[null] = GameChatPage(rows(5..9), more = true, cursor = "c5")
+        pages["c5"] = GameChatPage(rows(0..4), more = false, cursor = null)
+        failing += "c5"
+        val chat = chat(this, whole = true)
+        chat.load()
+        settle()
+        assertEquals("THE POINT: asked for once, not over and over", 2, reads)
+        assertTrue(chat.state.value.stalled)
+        assertFalse(chat.state.value.complete)
+        assertEquals(emptyList<MochiError>(), reported)
+        failing.clear()
+        chat.refresh()
+        settle()
+        assertEquals(rows(0..9), chat.state.value.messages)
+        assertTrue(chat.state.value.complete)
     }
 
     @Test

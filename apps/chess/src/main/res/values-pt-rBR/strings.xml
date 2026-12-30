@@ -15,7 +15,6 @@
     <string name="chess_status_your_move">Sua vez</string>
 
     <string name="chess_resign_message">Tem certeza de que quer desistir? %1$s vai ganhar a partida.</string>
-    <string name="chess_draw_waiting">Empate oferecido — esperando %1$s</string>
     <string name="chess_status_checkmate_opponent_wins">Xeque-mate — %1$s venceu</string>
     <string name="chess_status_resigned_you">Você desistiu — %1$s vence</string>
     <string name="chess_status_resigned_opponent">%1$s desistiu — você venceu!</string>

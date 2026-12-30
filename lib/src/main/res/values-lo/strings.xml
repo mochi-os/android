@@ -438,4 +438,20 @@
     <string name="file_too_large">ໄຟລ໌ໃຫຍ່ເກີນໄປ</string>
     <string name="common_arrow">" → "</string>
     <string name="common_count_over">%1$s+</string>
+    <string name="game_you">ທ່ານ</string>
+    <string name="game_time_used">ເວລາທີ່ໃຊ້</string>
+    <string name="game_draw_offered">ສະເໜີເສມີແລ້ວ</string>
+    <string name="game_move_first">ຕາທຳອິດ</string>
+    <string name="game_move_previous">ຕາກ່ອນໜ້າ</string>
+    <string name="game_move_next">ຕາຕໍ່ໄປ</string>
+    <string name="game_move_last">ຕາສຸດທ້າຍ</string>
+    <string name="game_stats_title">ສະຖິຕິ</string>
+    <string name="game_stats_played">ຫຼິ້ນແລ້ວ</string>
+    <string name="game_stats_won">ຊະນະ</string>
+    <string name="game_stats_lost">ແພ້</string>
+    <string name="game_stats_drawn">ເສມີ</string>
+    <string name="game_stats_empty">ບໍ່ມີເກມທີ່ຈົບແລ້ວ</string>
+    <plurals name="game_moves">
+        <item quantity="other">%1$s ຕາ</item>
+    </plurals>
 </resources>

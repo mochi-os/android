@@ -36,7 +36,6 @@
 
     <string name="chess_resign_message">Шумо мутмаин ҳастед, ки мехоҳед таслим шавед? %1$s бозиро мебарад.</string>
     <string name="chess_draw_offered">%1$s баробариро пешниҳод кард</string>
-    <string name="chess_draw_waiting">Қарор пешниҳод шуд — мунтазири %1$s</string>
     <string name="chess_status_checkmate_opponent_wins">Шоҳмот — %1$s бурд</string>
     <string name="chess_status_resigned_you">Шумо истеъфо додед — %1$s мебарад</string>
     <string name="chess_status_resigned_opponent">%1$s истеъфо дод — шумо мебаред!</string>
@@ -48,7 +47,6 @@
     <string name="chess_piece_bishop">Пил</string>
     <string name="chess_piece_knight">Асп</string>
     <string name="chess_piece_pawn">Пиёда</string>
-    <string name="chess_move_played">%1$s %2$s бозӣ кард</string>
     <string name="chess_channel_name">Chess notifications</string>
     <string name="chess_channel_description">Огоҳиномаҳо дар бораи ҳаракатҳои шоҳмот, пешниҳодҳои баробарӣ ва натиҷаҳои бозӣ.</string>
     <string name="chess_open_sidebar">Панели канориро кушодан</string>
@@ -58,11 +56,8 @@
     <string name="chess_ws_connecting">Пайвастшавӣ…</string>
     <string name="chess_ws_disconnected">Offline</string>
     <string name="chess_ws_reconnecting">Аз нав пайваст мешавад…</string>
-    <string name="chess_move_capture">%1$s %2$s гирифт</string>
     <string name="chess_captured_multiplier">×%1$s</string>
 
     <string name="chess_piece_white">Сафед %1$s</string>
     <string name="chess_piece_black">Сиёҳ %1$s</string>
-    <string name="chess_move_played_you">Шумо %1$s бозӣ кардед</string>
-    <string name="chess_move_capture_you">Шумо %1$s гирифтед</string>
 </resources>

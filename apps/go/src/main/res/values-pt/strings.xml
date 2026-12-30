@@ -17,11 +17,9 @@
     <string name="go_delete_confirm">Eliminar</string>
     <string name="go_delete_message">Este jogo será removido da sua lista. Esta acção não pode ser anulada.</string>
     <string name="go_delete_title">Eliminar o jogo?</string>
-    <string name="go_detail_title_with_size">%1$s (%2$s×%2$s)</string>
     <string name="go_draw_accept">Aceitar</string>
     <string name="go_draw_decline">Recusar</string>
     <string name="go_draw_offered_received">%1$s ofereceu empate</string>
-    <string name="go_draw_offered_waiting">Empate oferecido — à espera de %1$s</string>
     <string name="go_error_delete_failed">Falha ao eliminar jogo</string>
     <string name="go_error_draw_accept_failed">Falha ao aceitar empate</string>
     <string name="go_error_draw_decline_failed">Falha ao recusar empate</string>
@@ -41,7 +39,7 @@
     <string name="go_new_game_start">Iniciar jogo</string>
     <string name="go_pass_confirm">Passar</string>
     <string name="go_pass_end_confirm">Terminar jogo</string>
-    <string name="go_pass_end_message">%1$s também passou. Confirmar terminará o jogo e calculará a pontuação do tabuleiro.</string>
+    <string name="go_pass_end_message">%1$s também passou. Confirmar contará o tabuleiro e proporá uma pontuação com que ambos têm de concordar.</string>
     <string name="go_pass_end_title">Terminar jogo?</string>
     <string name="go_pass_message">Salte a sua vez e passe ao seu adversário.</string>
     <string name="go_pass_title">Passar a vez?</string>
@@ -81,6 +79,5 @@
     <string name="go_score_resume">Retomar o jogo</string>
     <string name="go_error_score_resume_failed">Falha ao retomar o jogo</string>
     <string name="go_error_score_accept_failed">Falha ao aceitar a pontuação</string>
-    <string name="go_chat_player_passed">%1$s passou</string>
-    <string name="go_chat_you_passed">Você passou</string>
+    <string name="go_board_shown">Pedra mostrada em %1$s%2$s, toque novamente para a colocar</string>
 </resources>

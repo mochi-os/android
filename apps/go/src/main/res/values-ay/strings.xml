@@ -17,11 +17,9 @@
     <string name="go_delete_confirm">Chhaqtayaña</string>
     <string name="go_delete_message">Aka anatax listamat apsutäniwa. Janiw kutt\'ayañjamäkiti.</string>
     <string name="go_delete_title">¿Anata chhaqtayañati?</string>
-    <string name="go_detail_title_with_size">%1$s (%2$s×%2$s)</string>
     <string name="go_draw_accept">Iyawsaña</string>
     <string name="go_draw_decline">Jan katuqaña</string>
     <string name="go_draw_offered_received">%1$s kikipa anatañ amuyt\'awayi</string>
-    <string name="go_draw_offered_waiting">Kikipa anatañ churatawa — %1$s suyaski</string>
     <string name="go_error_delete_failed">Janiw anata chhaqtayañ atkiti</string>
     <string name="go_error_draw_accept_failed">Janiw kikipa anatañ katuqañ atkiti</string>
     <string name="go_error_draw_decline_failed">Kikipa anatañ jan katuqañax pantjawayi</string>
@@ -41,7 +39,7 @@
     <string name="go_new_game_start">Anata qalltaña</string>
     <string name="go_pass_confirm">Pasaña</string>
     <string name="go_pass_end_confirm">Anata tukuyaña</string>
-    <string name="go_pass_end_message">%1$s ukax pasarakiwa. Confirmañax anataw tukuyani ukat tableror puntuyani.</string>
+    <string name="go_pass_end_message">%1$s ukax pasarakiwa. Confirmañax tableror jakhthapini ukat panipax iyaw sipxañamataki mä puntaje uñtayani.</string>
     <string name="go_pass_end_title">¿Anata tukuyañati?</string>
     <string name="go_pass_message">Turnom pasam, awqasiriru churam.</string>
     <string name="go_pass_title">¿Turno pasaña?</string>
@@ -81,6 +79,5 @@
     <string name="go_score_resume">Anata sarantayaña</string>
     <string name="go_error_score_resume_failed">Anataxa mayamp qalltaña janiw atkiti</string>
     <string name="go_error_score_accept_failed">Puntaje iyaw saña janiw atkiti</string>
-    <string name="go_chat_player_passed">%1$s pasiwa</string>
-    <string name="go_chat_you_passed">Jumax pasawayta</string>
+    <string name="go_board_shown">%1$s%2$s ukan qala uñstayata, uskuñatakix wasitat ch\'iqt\'am</string>
 </resources>

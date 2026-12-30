@@ -17,11 +17,9 @@
     <string name="go_delete_confirm">წაშლა</string>
     <string name="go_delete_message">ეს თამაში წაიშლება სიიდან. ამის გაუქმება შეუძლებელია.</string>
     <string name="go_delete_title">თამაშის წაშლა?</string>
-    <string name="go_detail_title_with_size">%1$s (%2$s×%2$s)</string>
     <string name="go_draw_accept">მიღება</string>
     <string name="go_draw_decline">უარის თქმა</string>
     <string name="go_draw_offered_received">%1$s-მა ფრე შემოგთავაზათ</string>
-    <string name="go_draw_offered_waiting">შემოთავაზებულია ფრე — ველოდები %1$s-ს</string>
     <string name="go_error_delete_failed">თამაშის წაშლა ვერ მოხერხდა</string>
     <string name="go_error_draw_accept_failed">ფრეს მიღება ვერ მოხერხდა</string>
     <string name="go_error_draw_decline_failed">ფრეზე უარის თქმა ვერ მოხერხდა</string>
@@ -41,7 +39,7 @@
     <string name="go_new_game_start">თამაშის დაწყება</string>
     <string name="go_pass_confirm">გამოტოვება</string>
     <string name="go_pass_end_confirm">თამაშის დასრულება</string>
-    <string name="go_pass_end_message">%1$s-მაც გაატარა. დასტური დაასრულებს თამაშს და დაფას შეაფასებს.</string>
+    <string name="go_pass_end_message">%1$s-მაც გაატარა. დასტური დაითვლის დაფას და შემოგთავაზებთ ქულას, რომელსაც ორივემ უნდა დაეთანხმოთ.</string>
     <string name="go_pass_end_title">დაასრულოთ თამაში?</string>
     <string name="go_pass_message">გამოტოვეთ თქვენი სვლა და გადაეცით მოწინააღმდეგეს.</string>
     <string name="go_pass_title">გამოტოვება?</string>
@@ -81,6 +79,5 @@
     <string name="go_score_resume">თამაშის გაგრძელება</string>
     <string name="go_error_score_resume_failed">თამაშის გაგრძელება ვერ მოხერხდა</string>
     <string name="go_error_score_accept_failed">ქულის მიღება ვერ მოხერხდა</string>
-    <string name="go_chat_player_passed">%1$s-მა გაატარა სვლა</string>
-    <string name="go_chat_you_passed">თქვენ გამოტოვეთ სვლა</string>
+    <string name="go_board_shown">ქვა ნაჩვენებია პოზიციაზე %1$s%2$s, დასადებად კვლავ შეეხეთ</string>
 </resources>

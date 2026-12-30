@@ -36,7 +36,6 @@
 
     <string name="chess_resign_message">क्या आप वाकई हार मानना चाहते हैं? %1$s खेल जीत जाएगा।</string>
     <string name="chess_draw_offered">%1$s ने ड्रॉ की पेशकश की</string>
-    <string name="chess_draw_waiting">ड्रॉ की पेशकश की गई — %1$s की प्रतीक्षा है</string>
     <string name="chess_status_checkmate_opponent_wins">चेकमेट — %1$s जीते</string>
     <string name="chess_status_resigned_you">आपने रिज़ाइन किया — %1$s जीते</string>
     <string name="chess_status_resigned_opponent">%1$s ने रिज़ाइन किया — आप जीत गए!</string>
@@ -48,20 +47,16 @@
     <string name="chess_piece_bishop">ऊँट</string>
     <string name="chess_piece_knight">घोड़ा</string>
     <string name="chess_piece_pawn">प्यादा</string>
-    <string name="chess_move_played">%1$s ने %2$s चला</string>
     <string name="chess_captured_multiplier">×%1$s</string>
     <string name="chess_channel_description">शतरंज की चालों, ड्रॉ प्रस्तावों और खेल परिणामों के बारे में सूचनाएँ.</string>
     <string name="chess_channel_name">शतरंज सूचनाएँ</string>
     <string name="chess_delete_message">खेल को आपकी सूची से हटा देता है.</string>
     <string name="chess_delete_title">गेम हटाएँ?</string>
     <string name="chess_detail_unavailable">खेल उपलब्ध नहीं है</string>
-    <string name="chess_move_capture">%1$s ने %2$s को लिया</string>
     <string name="chess_open_sidebar">साइडबार खोलें</string>
     <string name="chess_ws_connecting">कनेक्ट हो रहा है…</string>
     <string name="chess_ws_disconnected">ऑफ़लाइन</string>
     <string name="chess_ws_reconnecting">पुनः कनेक्ट हो रहा है…</string>
     <string name="chess_piece_white">सफेद %1$s</string>
     <string name="chess_piece_black">काला %1$s</string>
-    <string name="chess_move_played_you">आपने %1$s चला</string>
-    <string name="chess_move_capture_you">आपने %1$s को लिया</string>
 </resources>

@@ -31,6 +31,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -159,15 +160,16 @@ fun ChessBoard(
             modifier = Modifier
                 .fillMaxWidth()
                 .aspectRatio(1f),
+            contentAlignment = Alignment.Center,
         ) {
-            val sideDp = minOf(maxWidth, maxHeight)
-            val squareDp = sideDp / 8f
+            // Whole pixels, or the last file is cut short and leaves gaps.
+            val squareDp = with(LocalDensity.current) { (minOf(maxWidth, maxHeight).roundToPx() / 8).toDp() }
             val glyphSize = pieceGlyphSize(squareDp.value)
             val labelSize = (squareDp.value * 0.13f).coerceIn(8f, 12f).sp
 
             Column(
                 modifier = Modifier
-                    .width(sideDp)
+                    .width(squareDp * 8)
                     .clip(RoundedCornerShape(6.dp))
                     .border(
                         width = 1.dp,

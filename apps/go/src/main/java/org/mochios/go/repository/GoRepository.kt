@@ -6,6 +6,7 @@
 package org.mochios.go.repository
 
 import org.mochios.android.api.unwrap
+import org.mochios.android.ui.components.GameResult
 import org.mochios.go.api.GoApi
 import org.mochios.go.model.CreateGameRequest
 import org.mochios.go.model.CreateGameResponse
@@ -32,6 +33,10 @@ class GoRepository @Inject constructor(
     /** All games the user is a player in, sorted server-side by `updated DESC`. */
     suspend fun listGames(): List<Game> =
         api.listGames().unwrap()
+
+    /** Every finished game the caller played, newest first, deleted ones included. */
+    suspend fun results(): List<GameResult> =
+        api.results().unwrap()
 
     /** Full state for a single game, including the asking user's identity id. */
     suspend fun getGame(gameId: String): GameViewResponse =

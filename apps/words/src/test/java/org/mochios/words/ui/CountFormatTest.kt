@@ -7,8 +7,6 @@ package org.mochios.words.ui
 
 import androidx.compose.ui.test.junit4.createComposeRule
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -33,7 +31,7 @@ class CountFormatTest {
     val rule = createComposeRule()
 
     @Test
-    fun `the header's tiles left, seats and an unnamed player`() {
+    fun `the header's tiles left and an unnamed player`() {
         var model: WordsHeaderModel? = null
         val game = Game(
             id = "g",
@@ -49,9 +47,6 @@ class CountFormatTest {
         rule.waitForIdle()
         val header = model!!
         assertEquals("86", header.tilesLeft)
-        // The sentence's words are the catalogue's; its number is in plain digits.
-        assertTrue(header.playersLabel!!.contains("3"))
-        assertFalse(header.playersLabel!!.contains("٣"))
         assertEquals("لاعب 3", header.players.first { player -> player.playerNumber == 3 }.label)
     }
 }

@@ -17,11 +17,9 @@
     <string name="go_delete_confirm">Ħassar</string>
     <string name="go_delete_message">Din il-logħba se titneħħa mil-lista tiegħek. Dan ma jistax jiġi annullat.</string>
     <string name="go_delete_title">Ħassar il-logħba?</string>
-    <string name="go_detail_title_with_size">%1$s (%2$s×%2$s)</string>
     <string name="go_draw_accept">Aċċetta</string>
     <string name="go_draw_decline">Irrifjuta</string>
     <string name="go_draw_offered_received">%1$s offra draw</string>
-    <string name="go_draw_offered_waiting">Patta offruta — qed nistenna lil %1$s</string>
     <string name="go_error_delete_failed">Ma rnexxiex titħassar il-logħba</string>
     <string name="go_error_draw_accept_failed">Ma rnexxiex jiġi aċċettat il-patta</string>
     <string name="go_error_draw_decline_failed">Ma rnexxiex jiġi rrifjutat il-patta</string>
@@ -41,7 +39,7 @@
     <string name="go_new_game_start">Ibda l-logħba</string>
     <string name="go_pass_confirm">Għaddi</string>
     <string name="go_pass_end_confirm">Temm il-logħba</string>
-    <string name="go_pass_end_message">%1$s ukoll għadda. Konferma se jtemm il-logħba u jiskorja l-bord.</string>
+    <string name="go_pass_end_message">%1$s ukoll għadda. Konferma se tgħodd il-bord u tipproponi score li t-tnejn li intom trid taqblu dwaru.</string>
     <string name="go_pass_end_title">Temm il-logħba?</string>
     <string name="go_pass_message">Aqbeż id-dawra tiegħek u għaddi lill-avversarju.</string>
     <string name="go_pass_title">Tgħaddi t-tour?</string>
@@ -81,6 +79,5 @@
     <string name="go_score_resume">Kompli l-logħob</string>
     <string name="go_error_score_resume_failed">Ma rnexxiex jitkompla l-logħob</string>
     <string name="go_error_score_accept_failed">Ma rnexxiex jiġi aċċettat l-iscore</string>
-    <string name="go_chat_player_passed">%1$s għadda</string>
-    <string name="go_chat_you_passed">Int għaddejt</string>
+    <string name="go_board_shown">Il-ġebla tidher fuq %1$s%2$s, erġa\' tektek biex tpoġġiha</string>
 </resources>

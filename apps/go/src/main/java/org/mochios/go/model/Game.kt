@@ -54,6 +54,20 @@ data class Game(
     fun opponentName(myIdentity: String): String =
         if (identity == myIdentity) opponentName else identityName
 
+    /** Returns the display name of [myIdentity] themselves. */
+    fun ownName(myIdentity: String): String =
+        if (identity == myIdentity) identityName else opponentName
+
+    /**
+     * Whether the game waits on [myIdentity]'s move: it is on, and theirs is
+     * the colour to move. One being scored waits for an answer, not a move.
+     */
+    fun isTurnOf(myIdentity: String): Boolean {
+        if (status != "active") return false
+        val turn = fen.trim().split(' ').getOrNull(1)
+        return turn == if (black == myIdentity) "b" else "w"
+    }
+
     /** Returns the opponent's entity id relative to [myIdentity]. */
     fun opponentId(myIdentity: String): String =
         if (identity == myIdentity) opponent else identity
@@ -75,12 +89,12 @@ data class Game(
 }
 
 /**
- * An opponent's avatar through the game's own user-asset proxy: a cross-app
+ * A player's avatar through the game's own user-asset proxy: a cross-app
  * request to the people app carries this app's token and is refused. Null
  * when an id, a peer's, cannot be one segment of the address ([segment]).
  */
-fun opponentAvatarUrl(game: String, opponent: String): OwnedAddress? {
+fun playerAvatarUrl(game: String, player: String): OwnedAddress? {
     val entity = segment(game) ?: return null
-    val user = segment(opponent) ?: return null
+    val user = segment(player) ?: return null
     return OwnedAddress.of("/go/$entity/-/user/$user/asset/avatar")
 }

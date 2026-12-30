@@ -17,11 +17,9 @@
     <string name="go_delete_confirm">ಅಳಿಸಿ</string>
     <string name="go_delete_message">ಈ ಆಟವನ್ನು ನಿಮ್ಮ ಪಟ್ಟಿಯಿಂದ ತೆಗೆದುಹಾಕಲಾಗುತ್ತದೆ. ಇದನ್ನು ರದ್ದು ಮಾಡಲಾಗುವುದಿಲ್ಲ.</string>
     <string name="go_delete_title">ಆಟವನ್ನು ಅಳಿಸಬೇಕೆ?</string>
-    <string name="go_detail_title_with_size">%1$s (%2$s×%2$s)</string>
     <string name="go_draw_accept">ಸ್ವೀಕರಿಸಿ</string>
     <string name="go_draw_decline">ತಿರಸ್ಕರಿಸಿ</string>
     <string name="go_draw_offered_received">%1$s ಡ್ರಾ ನೀಡಿದರು</string>
-    <string name="go_draw_offered_waiting">ಡ್ರಾ ನೀಡಲಾಗಿದೆ — %1$s ಗಾಗಿ ಕಾಯಲಾಗುತ್ತಿದೆ</string>
     <string name="go_error_delete_failed">ಆಟ ಅಳಿಸಲು ವಿಫಲವಾಗಿದೆ</string>
     <string name="go_error_draw_accept_failed">ಡ್ರಾ ಸ್ವೀಕರಿಸಲು ವಿಫಲವಾಗಿದೆ</string>
     <string name="go_error_draw_decline_failed">ಡ್ರಾ ನಿರಾಕರಿಸಲು ವಿಫಲವಾಗಿದೆ</string>
@@ -41,7 +39,7 @@
     <string name="go_new_game_start">ಆಟವನ್ನು ಪ್ರಾರಂಭಿಸಿ</string>
     <string name="go_pass_confirm">ಪಾಸ್</string>
     <string name="go_pass_end_confirm">ಆಟ ಮುಗಿಸಿ</string>
-    <string name="go_pass_end_message">%1$s ಸಹ ಪಾಸ್ ಮಾಡಿದ್ದಾರೆ. ದೃಢೀಕರಿಸುವುದರಿಂದ ಆಟ ಮುಗಿಯುತ್ತದೆ ಮತ್ತು ಬೋರ್ಡ್‌ಗೆ ಸ್ಕೋರ್ ಆಗುತ್ತದೆ.</string>
+    <string name="go_pass_end_message">%1$s ಸಹ ಪಾಸ್ ಮಾಡಿದ್ದಾರೆ. ದೃಢೀಕರಿಸುವುದರಿಂದ ಬೋರ್ಡ್ ಎಣಿಕೆಯಾಗುತ್ತದೆ ಮತ್ತು ನೀವಿಬ್ಬರೂ ಒಪ್ಪಬೇಕಾದ ಸ್ಕೋರ್ ಪ್ರಸ್ತಾಪಿಸಲಾಗುತ್ತದೆ.</string>
     <string name="go_pass_end_title">ಆಟ ಮುಗಿಸಬೇಕೆ?</string>
     <string name="go_pass_message">ನಿಮ್ಮ ಸರದಿಯನ್ನು ಬಿಟ್ಟು ನಿಮ್ಮ ಎದುರಾಳಿಗೆ ರವಾನಿಸಿ.</string>
     <string name="go_pass_title">ಸರದಿ ಪಾಸ್ ಮಾಡಬೇಕೆ?</string>
@@ -81,6 +79,5 @@
     <string name="go_score_resume">ಆಟ ಮುಂದುವರಿಸಿ</string>
     <string name="go_error_score_resume_failed">ಆಟ ಮುಂದುವರಿಸಲು ವಿಫಲವಾಗಿದೆ</string>
     <string name="go_error_score_accept_failed">ಸ್ಕೋರ್ ಸ್ವೀಕರಿಸಲು ವಿಫಲವಾಗಿದೆ</string>
-    <string name="go_chat_player_passed">%1$s ಪಾಸ್ ಮಾಡಿದರು</string>
-    <string name="go_chat_you_passed">ನೀವು ಪಾಸ್ ಮಾಡಿದಿರಿ</string>
+    <string name="go_board_shown">ಕಲ್ಲನ್ನು %1$s%2$s ನಲ್ಲಿ ತೋರಿಸಲಾಗಿದೆ, ಇರಿಸಲು ಮತ್ತೆ ಟ್ಯಾಪ್ ಮಾಡಿ</string>
 </resources>

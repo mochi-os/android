@@ -36,7 +36,6 @@
 
     <string name="chess_resign_message">დარწმუნებული ხართ, რომ გსურთ დათმობა? %1$s მოიგებს თამაშს.</string>
     <string name="chess_draw_offered">%1$s-მა ფრე შემოგთავაზათ</string>
-    <string name="chess_draw_waiting">შემოთავაზებულია ფრე — ველოდები %1$s-ს</string>
     <string name="chess_status_checkmate_opponent_wins">მატი — %1$s-მა მოიგო</string>
     <string name="chess_status_resigned_you">თქვენ დანებდით — იგებს %1$s</string>
     <string name="chess_status_resigned_opponent">%1$s დანებდა — თქვენ მოიგეთ!</string>
@@ -48,7 +47,6 @@
     <string name="chess_piece_bishop">კუ</string>
     <string name="chess_piece_knight">მხედარი</string>
     <string name="chess_piece_pawn">პაიკი</string>
-    <string name="chess_move_played">%1$s-მა ითამაშა %2$s</string>
     <string name="chess_channel_name">Chess notifications</string>
     <string name="chess_channel_description">შეტყობინებები ჭადრაკის სვლების, ფრეს შეთავაზებებისა და თამაშის შედეგების შესახებ.</string>
     <string name="chess_open_sidebar">გვერდითი პანელის გახსნა</string>
@@ -58,11 +56,8 @@
     <string name="chess_ws_connecting">დაკავშირება…</string>
     <string name="chess_ws_disconnected">ოფლაინ</string>
     <string name="chess_ws_reconnecting">ხელახლა დაკავშირება…</string>
-    <string name="chess_move_capture">%1$s-მა აიღო %2$s</string>
     <string name="chess_captured_multiplier">×%1$s</string>
 
     <string name="chess_piece_white">თეთრი %1$s</string>
     <string name="chess_piece_black">შავი %1$s</string>
-    <string name="chess_move_played_you">თქვენ ითამაშეთ %1$s</string>
-    <string name="chess_move_capture_you">თქვენ აიღეთ %1$s</string>
 </resources>

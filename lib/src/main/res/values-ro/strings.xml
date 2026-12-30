@@ -441,4 +441,22 @@
     <string name="file_too_large">Fișier prea mare</string>
     <string name="common_arrow">" → "</string>
     <string name="common_count_over">%1$s+</string>
+    <string name="game_you">Tu</string>
+    <string name="game_time_used">Timp folosit</string>
+    <string name="game_draw_offered">Remiză oferită</string>
+    <string name="game_move_first">Prima mutare</string>
+    <string name="game_move_previous">Mutarea anterioară</string>
+    <string name="game_move_next">Mutarea următoare</string>
+    <string name="game_move_last">Ultima mutare</string>
+    <string name="game_stats_title">Statistici</string>
+    <string name="game_stats_played">Jucate</string>
+    <string name="game_stats_won">Victorie</string>
+    <string name="game_stats_lost">Înfrângere</string>
+    <string name="game_stats_drawn">Egalitate</string>
+    <string name="game_stats_empty">Niciun joc încheiat</string>
+    <plurals name="game_moves">
+        <item quantity="one">%1$s mutare</item>
+        <item quantity="few">%1$s mutări</item>
+        <item quantity="other">%1$s de mutări</item>
+    </plurals>
 </resources>

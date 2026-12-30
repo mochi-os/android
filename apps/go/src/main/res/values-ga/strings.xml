@@ -17,11 +17,9 @@
     <string name="go_delete_confirm">Scrios</string>
     <string name="go_delete_message">Bainfear an cluiche seo dá liosta. Ní féidir é seo a chealú.</string>
     <string name="go_delete_title">Scrios an cluiche?</string>
-    <string name="go_detail_title_with_size">%1$s (%2$s×%2$s)</string>
     <string name="go_draw_accept">Glac leis</string>
     <string name="go_draw_decline">Diúltaigh</string>
     <string name="go_draw_offered_received">Mhol %1$s comhscór</string>
-    <string name="go_draw_offered_waiting">Comhionannas tairgthe — ag fanacht le %1$s</string>
     <string name="go_error_delete_failed">Theip ar chluiche a scriosadh</string>
     <string name="go_error_draw_accept_failed">Theip ar ghlacadh leis an gcomhionannas</string>
     <string name="go_error_draw_decline_failed">Theip ar dhiúltú don chomhionannas</string>
@@ -41,7 +39,7 @@
     <string name="go_new_game_start">Tosaigh an cluiche</string>
     <string name="go_pass_confirm">Lig thar</string>
     <string name="go_pass_end_confirm">Cuir deireadh leis an gcluiche</string>
-    <string name="go_pass_end_message">Phasáil %1$s freisin. Críochnóidh deimhniú an cluiche agus marcálfar an clár.</string>
+    <string name="go_pass_end_message">Phasáil %1$s freisin. Comhairfidh deimhniú an clár agus molfaidh sé scór a gcaithfidh sibh beirt aontú leis.</string>
     <string name="go_pass_end_title">Cuir deireadh leis an gcluiche?</string>
     <string name="go_pass_message">Lig do sheal thart agus cuir ar aghaidh chuig do chéile comhraic é.</string>
     <string name="go_pass_title">Lig an seal thar?</string>
@@ -81,6 +79,5 @@
     <string name="go_score_resume">Atosaigh an imirt</string>
     <string name="go_error_score_resume_failed">Theip ar atosú na himeartha</string>
     <string name="go_error_score_accept_failed">Theip ar ghlacadh leis an scór</string>
-    <string name="go_chat_player_passed">Rith %1$s</string>
-    <string name="go_chat_you_passed">Lig tú do sheal thart</string>
+    <string name="go_board_shown">Cloch le feiceáil ag %1$s%2$s, tapáil arís chun í a chur</string>
 </resources>

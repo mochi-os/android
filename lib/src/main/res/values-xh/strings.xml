@@ -439,4 +439,21 @@
     <string name="file_too_large">Ifayile inkulu kakhulu</string>
     <string name="common_arrow">" → "</string>
     <string name="common_count_over">%1$s+</string>
+    <string name="game_you">Wena</string>
+    <string name="game_time_used">Ixesha elisetyenzisiweyo</string>
+    <string name="game_draw_offered">Ukulingana kucetyisiwe</string>
+    <string name="game_move_first">Intshukumo yokuqala</string>
+    <string name="game_move_previous">Intshukumo edlulileyo</string>
+    <string name="game_move_next">Intshukumo elandelayo</string>
+    <string name="game_move_last">Intshukumo yokugqibela</string>
+    <string name="game_stats_title">Iinkcukacha-manani</string>
+    <string name="game_stats_played">Ezidlaliweyo</string>
+    <string name="game_stats_won">Uloyiso</string>
+    <string name="game_stats_lost">Ilahleko</string>
+    <string name="game_stats_drawn">Ukulingana</string>
+    <string name="game_stats_empty">Akukho midlalo igqityiweyo</string>
+    <plurals name="game_moves">
+        <item quantity="one">intshukumo %1$s</item>
+        <item quantity="other">iintshukumo %1$s</item>
+    </plurals>
 </resources>

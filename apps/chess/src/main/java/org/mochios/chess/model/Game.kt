@@ -37,6 +37,17 @@ data class Game(
     fun opponentName(myIdentity: String): String =
         if (identity == myIdentity) opponentName else identityName
 
+    /** The caller's own display name, given their identity. */
+    fun ownName(myIdentity: String): String =
+        if (identity == myIdentity) identityName else opponentName
+
+    /** Whether the game waits on the caller: it is on, and theirs is the side to move. */
+    fun isTurnOf(myIdentity: String): Boolean {
+        if (status != "active") return false
+        val side = fen.trim().split(' ').getOrNull(1)
+        return side == if (white == myIdentity) "w" else "b"
+    }
+
     /** Entity ID of the opponent, given the caller's identity. */
     fun opponentId(myIdentity: String): String =
         if (identity == myIdentity) opponent else identity
@@ -65,14 +76,14 @@ data class GameViewResponse(
 internal fun messageKey(message: GameMessage): String = message.id
 
 /**
- * An opponent's avatar through the game's own user-asset proxy, which can
+ * A player's avatar through the game's own user-asset proxy, which can
  * serve a player whose person entity lives on another server; the direct
  * people route cannot. Null when an id, a peer's, cannot be one segment of
  * the address ([segment]).
  */
-fun opponentAvatarUrl(game: String, opponent: String): OwnedAddress? {
+fun playerAvatarUrl(game: String, player: String): OwnedAddress? {
     val entity = segment(game) ?: return null
-    val user = segment(opponent) ?: return null
+    val user = segment(player) ?: return null
     return OwnedAddress.of("/chess/$entity/-/user/$user/asset/avatar")
 }
 

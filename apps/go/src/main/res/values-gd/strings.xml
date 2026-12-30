@@ -17,11 +17,9 @@
     <string name="go_delete_confirm">Sguab às</string>
     <string name="go_delete_message">Thèid an geama seo a thoirt air falbh bhon liosta agad. Cha ghabh seo a thilleadh.</string>
     <string name="go_delete_title">A bheil thu airson an geama a sguabadh às?</string>
-    <string name="go_detail_title_with_size">%1$s (%2$s×%2$s)</string>
     <string name="go_draw_accept">Gabh ris</string>
     <string name="go_draw_decline">Diùlt</string>
     <string name="go_draw_offered_received">Thairg %1$s co-ionann</string>
-    <string name="go_draw_offered_waiting">Tarraing air a thabhann — a\' feitheamh ri %1$s</string>
     <string name="go_error_delete_failed">Cha b\' urrainn geama a sguabadh às</string>
     <string name="go_error_draw_accept_failed">Cha do ghabh ri tarraing</string>
     <string name="go_error_draw_decline_failed">Cha do ghabh ri diùltadh tarraing</string>
@@ -41,7 +39,7 @@
     <string name="go_new_game_start">Tòisich an geama</string>
     <string name="go_pass_confirm">Leig seachad</string>
     <string name="go_pass_end_confirm">Crìochnaich an geama</string>
-    <string name="go_pass_end_message">Leig %1$s seachad cuideachd. Dearbhaidh seo crìoch a\' gheama agus sgòraidh e am bòrd.</string>
+    <string name="go_pass_end_message">Leig %1$s seachad cuideachd. Cunntaidh dearbhadh am bòrd agus molaidh e sgòr a dh\'fheumas an dithis agaibh aontachadh ris.</string>
     <string name="go_pass_end_title">Crìochnaich an geama?</string>
     <string name="go_pass_message">Leum thairis air do chuairt is rach gun chàraid agad.</string>
     <string name="go_pass_title">Cuir an cuairt seachad?</string>
@@ -81,6 +79,5 @@
     <string name="go_score_resume">Ath-thòisich an geama</string>
     <string name="go_error_score_resume_failed">Cha b\' urrainn an geama ath-thòiseachadh</string>
     <string name="go_error_score_accept_failed">Cha do ghabh ris an sgòr</string>
-    <string name="go_chat_player_passed">Leig %1$s seachad</string>
-    <string name="go_chat_you_passed">Leig thu seachad</string>
+    <string name="go_board_shown">Clach ga sealltainn aig %1$s%2$s, thoir gnogag a-rithist gus a cur</string>
 </resources>

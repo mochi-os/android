@@ -440,4 +440,21 @@
     <string name="file_too_large">Файл тым үлкен</string>
     <string name="common_arrow">" → "</string>
     <string name="common_count_over">%1$s+</string>
+    <string name="game_you">Сіз</string>
+    <string name="game_time_used">Жұмсалған уақыт</string>
+    <string name="game_draw_offered">Тең ойын ұсынылды</string>
+    <string name="game_move_first">Бірінші жүріс</string>
+    <string name="game_move_previous">Алдыңғы жүріс</string>
+    <string name="game_move_next">Келесі жүріс</string>
+    <string name="game_move_last">Соңғы жүріс</string>
+    <string name="game_stats_title">Статистика</string>
+    <string name="game_stats_played">Ойналды</string>
+    <string name="game_stats_won">Жеңіс</string>
+    <string name="game_stats_lost">Жеңіліс</string>
+    <string name="game_stats_drawn">Тең ойын</string>
+    <string name="game_stats_empty">Аяқталған ойындар жоқ</string>
+    <plurals name="game_moves">
+        <item quantity="one">%1$s жүріс</item>
+        <item quantity="other">%1$s жүріс</item>
+    </plurals>
 </resources>

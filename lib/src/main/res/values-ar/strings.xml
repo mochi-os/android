@@ -447,4 +447,25 @@
     <string name="file_too_large">الملف كبير جدًا</string>
     <string name="common_arrow">" ← "</string>
     <string name="common_count_over">%1$s+</string>
+    <string name="game_you">أنت</string>
+    <string name="game_time_used">الوقت المستغرق</string>
+    <string name="game_draw_offered">عُرض التعادل</string>
+    <string name="game_move_first">النقلة الأولى</string>
+    <string name="game_move_previous">النقلة السابقة</string>
+    <string name="game_move_next">النقلة التالية</string>
+    <string name="game_move_last">النقلة الأخيرة</string>
+    <string name="game_stats_title">الإحصائيات</string>
+    <string name="game_stats_played">الملعوبة</string>
+    <string name="game_stats_won">فوز</string>
+    <string name="game_stats_lost">خسارة</string>
+    <string name="game_stats_drawn">تعادل</string>
+    <string name="game_stats_empty">لا توجد ألعاب مكتملة</string>
+    <plurals name="game_moves">
+        <item quantity="zero">%1$s نقلة</item>
+        <item quantity="one">%1$s نقلة</item>
+        <item quantity="two">%1$s نقلة</item>
+        <item quantity="few">%1$s نقلات</item>
+        <item quantity="many">%1$s نقلة</item>
+        <item quantity="other">%1$s نقلة</item>
+    </plurals>
 </resources>

@@ -36,7 +36,6 @@
 
     <string name="chess_resign_message">Վստա՞հ եք, որ ուզում եք հանձնվել։ %1$s-ը կհաղթի խաղում։</string>
     <string name="chess_draw_offered">%1$s-ը ոչ-ոքի առաջարկեց</string>
-    <string name="chess_draw_waiting">Ոչ-ոքի առաջարկվեց — սպասում ենք %1$s-ին</string>
     <string name="chess_status_checkmate_opponent_wins">Մատ — հաղթում է %1$s-ը</string>
     <string name="chess_status_resigned_you">Դուք հանձնվեցիք — հաղթում է %1$s-ը</string>
     <string name="chess_status_resigned_opponent">%1$s-ը հանձնվեց — դուք հաղթեցիք</string>
@@ -48,7 +47,6 @@
     <string name="chess_piece_bishop">Փիղ</string>
     <string name="chess_piece_knight">Ձի</string>
     <string name="chess_piece_pawn">Զինվոր</string>
-    <string name="chess_move_played">%1$s-ը խաղաց %2$s</string>
     <string name="chess_channel_name">Chess notifications</string>
     <string name="chess_channel_description">Ծանուցումներ շախմատի քայլերի, ոչ-ոքիի առաջարկների և խաղի արդյունքների մասին։</string>
     <string name="chess_open_sidebar">Բացել կողագոտին</string>
@@ -58,11 +56,8 @@
     <string name="chess_ws_connecting">Միանում է…</string>
     <string name="chess_ws_disconnected">Offline</string>
     <string name="chess_ws_reconnecting">Վերամիացում…</string>
-    <string name="chess_move_capture">%1$s վերցրեց %2$s</string>
     <string name="chess_captured_multiplier">×%1$s</string>
 
     <string name="chess_piece_white">Սպիտակ %1$s</string>
     <string name="chess_piece_black">Սև %1$s</string>
-    <string name="chess_move_played_you">Դուք խաղացիք %1$s</string>
-    <string name="chess_move_capture_you">Դուք վերցրիք %1$s</string>
 </resources>

@@ -36,7 +36,6 @@
 
     <string name="chess_resign_message">Boýun egmek isleýärsiňizmi? %1$s oýny utar.</string>
     <string name="chess_draw_offered">%1$s deňme-deň teklip etdi</string>
-    <string name="chess_draw_waiting">Deňme-deň teklip edildi — %1$s garaşylýar</string>
     <string name="chess_status_checkmate_opponent_wins">Mat — %1$s utdy</string>
     <string name="chess_status_resigned_you">Sen ýüz öwürdiň — %1$s ýeňdi</string>
     <string name="chess_status_resigned_opponent">%1$s ýüz öwürdi — sen ýeňdiň!</string>
@@ -48,7 +47,6 @@
     <string name="chess_piece_bishop">Fil</string>
     <string name="chess_piece_knight">At</string>
     <string name="chess_piece_pawn">Esger</string>
-    <string name="chess_move_played">%1$s %2$s oýnady</string>
     <string name="chess_channel_name">Chess notifications</string>
     <string name="chess_channel_description">Küşt hereketleri, deňlik teklipleri we oýun netijeleri barada habarnamalar.</string>
     <string name="chess_open_sidebar">Gapdal paneli aç</string>
@@ -58,11 +56,8 @@
     <string name="chess_ws_connecting">Birikdirilýär…</string>
     <string name="chess_ws_disconnected">Offline</string>
     <string name="chess_ws_reconnecting">Gaýtadan birikdirilýär…</string>
-    <string name="chess_move_capture">%1$s %2$s aldy</string>
     <string name="chess_captured_multiplier">×%1$s</string>
 
     <string name="chess_piece_white">Ak %1$s</string>
     <string name="chess_piece_black">Gara %1$s</string>
-    <string name="chess_move_played_you">Sen %1$s oýnadyň</string>
-    <string name="chess_move_capture_you">Sen %1$s aldyň</string>
 </resources>

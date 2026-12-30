@@ -439,4 +439,20 @@
     <string name="file_too_large">ファイルが大きすぎます</string>
     <string name="common_arrow">" → "</string>
     <string name="common_count_over">%1$s+</string>
+    <string name="game_you">あなた</string>
+    <string name="game_time_used">使用時間</string>
+    <string name="game_draw_offered">引き分けの提案あり</string>
+    <string name="game_move_first">最初の手</string>
+    <string name="game_move_previous">前の手</string>
+    <string name="game_move_next">次の手</string>
+    <string name="game_move_last">最後の手</string>
+    <string name="game_stats_title">統計</string>
+    <string name="game_stats_played">対局数</string>
+    <string name="game_stats_won">勝ち</string>
+    <string name="game_stats_lost">負け</string>
+    <string name="game_stats_drawn">引き分け</string>
+    <string name="game_stats_empty">終了したゲームはありません</string>
+    <plurals name="game_moves">
+        <item quantity="other">%1$s手</item>
+    </plurals>
 </resources>

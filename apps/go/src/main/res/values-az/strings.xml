@@ -17,11 +17,9 @@
     <string name="go_delete_confirm">Sil</string>
     <string name="go_delete_message">Bu oyun sizin siyahınızdan silinəcək. Bunu geri qaytarmaq mümkün deyil.</string>
     <string name="go_delete_title">Oyun silinsin?</string>
-    <string name="go_detail_title_with_size">%1$s (%2$s×%2$s)</string>
     <string name="go_draw_accept">Qəbul et</string>
     <string name="go_draw_decline">Rədd et</string>
     <string name="go_draw_offered_received">%1$s heç-heçə təklif etdi</string>
-    <string name="go_draw_offered_waiting">Heç-heçə təklif edildi — %1$s gözlənilir</string>
     <string name="go_error_delete_failed">Oyunu silmək alınmadı</string>
     <string name="go_error_draw_accept_failed">Heç-heçəni qəbul etmək alınmadı</string>
     <string name="go_error_draw_decline_failed">Heç-heçəni rədd etmək alınmadı</string>
@@ -41,7 +39,7 @@
     <string name="go_new_game_start">Oyuna başla</string>
     <string name="go_pass_confirm">Pas</string>
     <string name="go_pass_end_confirm">Oyunu bitir</string>
-    <string name="go_pass_end_message">%1$s də pas dedi. Təsdiqləsəniz, oyun bitəcək və lövhə hesablanacaq.</string>
+    <string name="go_pass_end_message">%1$s də pas dedi. Təsdiq lövhəni sayacaq və hər ikinizin razılaşacağı bir xal təklif edəcək.</string>
     <string name="go_pass_end_title">Oyunu bitirmək?</string>
     <string name="go_pass_message">Növbənizi keçin və rəqibinizə ötürün.</string>
     <string name="go_pass_title">Növbəni ötür?</string>
@@ -81,6 +79,5 @@
     <string name="go_score_resume">Oyunu davam etdir</string>
     <string name="go_error_score_resume_failed">Oyunu davam etdirmək alınmadı</string>
     <string name="go_error_score_accept_failed">Xal qəbul edilmədi</string>
-    <string name="go_chat_player_passed">%1$s keçdi</string>
-    <string name="go_chat_you_passed">Siz pas verdiniz</string>
+    <string name="go_board_shown">Daş %1$s%2$s mövqeyində göstərilir, qoymaq üçün yenidən toxunun</string>
 </resources>

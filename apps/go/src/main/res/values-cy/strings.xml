@@ -17,11 +17,9 @@
     <string name="go_delete_confirm">Dileu</string>
     <string name="go_delete_message">Bydd y gêm hon yn cael ei thynnu o\'ch rhestr. Ni ellir dadwneud hyn.</string>
     <string name="go_delete_title">Dileu\'r gêm?</string>
-    <string name="go_detail_title_with_size">%1$s (%2$s×%2$s)</string>
     <string name="go_draw_accept">Derbyn</string>
     <string name="go_draw_decline">Gwrthod</string>
     <string name="go_draw_offered_received">Cynigiodd %1$s gêm gyfartal</string>
-    <string name="go_draw_offered_waiting">Cynigiwyd cyfartal — yn aros am %1$s</string>
     <string name="go_error_delete_failed">Methwyd dileu\'r gêm</string>
     <string name="go_error_draw_accept_failed">Methwyd derbyn cyfartal</string>
     <string name="go_error_draw_decline_failed">Methwyd gwrthod cyfartal</string>
@@ -41,7 +39,7 @@
     <string name="go_new_game_start">Cychwyn gêm</string>
     <string name="go_pass_confirm">Pasio</string>
     <string name="go_pass_end_confirm">Gorffen gêm</string>
-    <string name="go_pass_end_message">Mae %1$s hefyd wedi pasio. Bydd cadarnhau yn dod â\'r gêm i ben ac yn sgorio\'r bwrdd.</string>
+    <string name="go_pass_end_message">Mae %1$s hefyd wedi pasio. Bydd cadarnhau yn cyfrif y bwrdd ac yn cynnig sgôr i\'r ddau ohonoch gytuno arno.</string>
     <string name="go_pass_end_title">Gorffen gêm?</string>
     <string name="go_pass_message">Sgipio\'ch tro a phasio i\'ch gwrthwynebydd.</string>
     <string name="go_pass_title">Pasio tro?</string>
@@ -81,6 +79,5 @@
     <string name="go_score_resume">Ailddechrau chwarae</string>
     <string name="go_error_score_resume_failed">Methwyd ailddechrau\'r chwarae</string>
     <string name="go_error_score_accept_failed">Methwyd derbyn y sgôr</string>
-    <string name="go_chat_player_passed">Pasiodd %1$s</string>
-    <string name="go_chat_you_passed">Pasioch</string>
+    <string name="go_board_shown">Carreg i\'w gweld yn %1$s%2$s, tapiwch eto i\'w gosod</string>
 </resources>

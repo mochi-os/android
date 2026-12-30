@@ -17,11 +17,9 @@
     <string name="go_delete_confirm">Ištrinti</string>
     <string name="go_delete_message">Šis žaidimas bus pašalintas iš jūsų sąrašo. To negalima atšaukti.</string>
     <string name="go_delete_title">Ištrinti žaidimą?</string>
-    <string name="go_detail_title_with_size">%1$s (%2$s×%2$s)</string>
     <string name="go_draw_accept">Priimti</string>
     <string name="go_draw_decline">Atmesti</string>
     <string name="go_draw_offered_received">%1$s pasiūlė lygiąsias</string>
-    <string name="go_draw_offered_waiting">Pasiūlytos lygiosios — laukiama %1$s</string>
     <string name="go_error_delete_failed">Nepavyko ištrinti žaidimo</string>
     <string name="go_error_draw_accept_failed">Nepavyko priimti lygiųjų</string>
     <string name="go_error_draw_decline_failed">Nepavyko atmesti lygiųjų</string>
@@ -41,7 +39,7 @@
     <string name="go_new_game_start">Pradėti žaidimą</string>
     <string name="go_pass_confirm">Praleisti</string>
     <string name="go_pass_end_confirm">Baigti žaidimą</string>
-    <string name="go_pass_end_message">%1$s taip pat praleido. Patvirtinus žaidimas baigsis ir lenta bus įvertinta.</string>
+    <string name="go_pass_end_message">%1$s taip pat praleido. Patvirtinus lenta bus suskaičiuota ir bus pasiūlytas rezultatas, dėl kurio abu turite susitarti.</string>
     <string name="go_pass_end_title">Baigti žaidimą?</string>
     <string name="go_pass_message">Praleiskite savo ėjimą ir perduokite varžovui.</string>
     <string name="go_pass_title">Praleisti ėjimą?</string>
@@ -81,6 +79,5 @@
     <string name="go_score_resume">Tęsti žaidimą</string>
     <string name="go_error_score_resume_failed">Nepavyko tęsti žaidimo</string>
     <string name="go_error_score_accept_failed">Nepavyko priimti rezultato</string>
-    <string name="go_chat_player_passed">%1$s praleido ėjimą</string>
-    <string name="go_chat_you_passed">Jūs praleidote ėjimą</string>
+    <string name="go_board_shown">Akmuo rodomas %1$s%2$s, bakstelėkite dar kartą, kad padėtumėte</string>
 </resources>

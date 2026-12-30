@@ -16,11 +16,9 @@
     <string name="go_delete_confirm">Padam</string>
     <string name="go_delete_message">Permainan ini akan dialih keluar daripada senarai anda. Ini tidak boleh dibatalkan.</string>
     <string name="go_delete_title">Padam permainan?</string>
-    <string name="go_detail_title_with_size">%1$s (%2$s×%2$s)</string>
     <string name="go_draw_accept">Terima</string>
     <string name="go_draw_decline">Tolak</string>
     <string name="go_draw_offered_received">%1$s menawarkan seri</string>
-    <string name="go_draw_offered_waiting">Seri ditawarkan — menunggu %1$s</string>
     <string name="go_error_delete_failed">Gagal memadam permainan</string>
     <string name="go_error_draw_accept_failed">Gagal menerima seri</string>
     <string name="go_error_draw_decline_failed">Gagal menolak seri</string>
@@ -40,7 +38,7 @@
     <string name="go_new_game_start">Mulakan permainan</string>
     <string name="go_pass_confirm">Lepas</string>
     <string name="go_pass_end_confirm">Tamatkan permainan</string>
-    <string name="go_pass_end_message">%1$s juga melepasi giliran. Mengesahkan akan menamatkan permainan dan mengira papan.</string>
+    <string name="go_pass_end_message">%1$s juga melepasi giliran. Mengesahkan akan mengira papan dan mencadangkan skor yang perlu dipersetujui oleh anda berdua.</string>
     <string name="go_pass_end_title">Tamatkan permainan?</string>
     <string name="go_pass_message">Langkau giliran anda dan pas kepada lawan anda.</string>
     <string name="go_pass_title">Lepas giliran?</string>
@@ -78,6 +76,5 @@
     <string name="go_score_resume">Sambung semula permainan</string>
     <string name="go_error_score_resume_failed">Gagal menyambung semula permainan</string>
     <string name="go_error_score_accept_failed">Gagal menerima skor</string>
-    <string name="go_chat_player_passed">%1$s melepasi giliran</string>
-    <string name="go_chat_you_passed">Anda melepaskan giliran</string>
+    <string name="go_board_shown">Batu ditunjukkan di %1$s%2$s, ketik sekali lagi untuk meletakkannya</string>
 </resources>

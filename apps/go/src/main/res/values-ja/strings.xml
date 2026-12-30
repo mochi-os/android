@@ -17,11 +17,9 @@
     <string name="go_delete_confirm">削除</string>
     <string name="go_delete_message">このゲームはリストから削除されます。元に戻すことはできません。</string>
     <string name="go_delete_title">ゲームを削除しますか？</string>
-    <string name="go_detail_title_with_size">%1$s (%2$s×%2$s)</string>
     <string name="go_draw_accept">承認</string>
     <string name="go_draw_decline">拒否</string>
     <string name="go_draw_offered_received">%1$sが引き分けを提案しました</string>
-    <string name="go_draw_offered_waiting">引き分けを提案しました — %1$sの応答を待っています</string>
     <string name="go_error_delete_failed">ゲームの削除に失敗しました</string>
     <string name="go_error_draw_accept_failed">引き分けの承諾に失敗しました</string>
     <string name="go_error_draw_decline_failed">引き分けの拒否に失敗しました</string>
@@ -41,7 +39,7 @@
     <string name="go_new_game_start">ゲームを開始</string>
     <string name="go_pass_confirm">パス</string>
     <string name="go_pass_end_confirm">ゲーム終了</string>
-    <string name="go_pass_end_message">%1$sもパスしました。確認すると対局が終了し、盤面を集計します。</string>
+    <string name="go_pass_end_message">%1$sもパスしました。確認すると盤面を集計し、二人で合意するスコアを提案します。</string>
     <string name="go_pass_end_title">ゲームを終了しますか?</string>
     <string name="go_pass_message">自分の番をパスして相手に渡します。</string>
     <string name="go_pass_title">ターンを渡しますか?</string>
@@ -81,6 +79,5 @@
     <string name="go_score_resume">対局を再開</string>
     <string name="go_error_score_resume_failed">対局の再開に失敗しました</string>
     <string name="go_error_score_accept_failed">スコアの承認に失敗しました</string>
-    <string name="go_chat_player_passed">%1$sがパスしました</string>
-    <string name="go_chat_you_passed">あなたがパスしました</string>
+    <string name="go_board_shown">%1$s%2$sに石を表示中。もう一度タップすると置きます</string>
 </resources>

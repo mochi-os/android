@@ -36,7 +36,6 @@
 
     <string name="chess_resign_message">Ǹjẹ́ ó dájú pé o fẹ́ jọ̀wọ́? %1$s yóò ṣẹ́gun ìdíje náà.</string>
     <string name="chess_draw_offered">%1$s fún ní ìdábọ̀</string>
-    <string name="chess_draw_waiting">A fún ní ìdábọ̀ — ń dúró de %1$s</string>
     <string name="chess_status_checkmate_opponent_wins">Checkmate — %1$s ṣẹgun</string>
     <string name="chess_status_resigned_you">O fi ipò sílẹ̀ — %1$s borí</string>
     <string name="chess_status_resigned_opponent">%1$s fi ipò sílẹ̀ — o borí!</string>
@@ -48,7 +47,6 @@
     <string name="chess_piece_bishop">Bíṣọ́ọ̀bù</string>
     <string name="chess_piece_knight">Ẹṣin</string>
     <string name="chess_piece_pawn">Ọmọ ogun</string>
-    <string name="chess_move_played">%1$s ṣe %2$s</string>
     <string name="chess_channel_name">Chess notifications</string>
     <string name="chess_channel_description">Àwọn ìfitónilétí nípa ìgbésẹ̀ chess, ìfilọ̀ ìdọ́gba àti àbájáde ìdíje.</string>
     <string name="chess_open_sidebar">Ṣí akọtọ ẹgbẹ</string>
@@ -58,11 +56,8 @@
     <string name="chess_ws_connecting">Ń sopọ̀…</string>
     <string name="chess_ws_disconnected">Offline</string>
     <string name="chess_ws_reconnecting">Ń tún so pọ̀…</string>
-    <string name="chess_move_capture">%1$s gba %2$s</string>
     <string name="chess_captured_multiplier">×%1$s</string>
 
     <string name="chess_piece_white">%1$s Funfun</string>
     <string name="chess_piece_black">%1$s Dúdú</string>
-    <string name="chess_move_played_you">O ṣe %1$s</string>
-    <string name="chess_move_capture_you">O gba %1$s</string>
 </resources>

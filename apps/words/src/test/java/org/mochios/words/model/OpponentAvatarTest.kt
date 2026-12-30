@@ -18,19 +18,19 @@ class OpponentAvatarTest {
 
     @Test
     fun `an opponent's avatar goes through the game-bound proxy`() {
-        assertEquals("/words/g1/-/user/u1/asset/avatar", opponentAvatarUrl("g1", "u1")?.address)
+        assertEquals("/words/g1/-/user/u1/asset/avatar", playerAvatarUrl("g1", "u1")?.address)
     }
 
     @Test
     fun `an id cannot point the avatar at another action`() {
         for (hostile in listOf("..", ".", "")) {
-            assertNull(opponentAvatarUrl("g1", hostile))
-            assertNull(opponentAvatarUrl(hostile, "u1"))
+            assertNull(playerAvatarUrl("g1", hostile))
+            assertNull(playerAvatarUrl(hostile, "u1"))
         }
         // The server keeps an escaped slash inside its segment.
-        assertEquals("/words/g1/-/user/x%2F-%2Fdelete%3F/asset/avatar", opponentAvatarUrl("g1", "x/-/delete?")?.address)
-        assertEquals("/words/..%2Fdelete/-/user/u1/asset/avatar", opponentAvatarUrl("../delete", "u1")?.address)
-        assertEquals("/words/g1/-/user/a%3Fb/asset/avatar", opponentAvatarUrl("g1", "a?b")?.address)
-        assertEquals("/words/a%3Fb/-/user/u1/asset/avatar", opponentAvatarUrl("a?b", "u1")?.address)
+        assertEquals("/words/g1/-/user/x%2F-%2Fdelete%3F/asset/avatar", playerAvatarUrl("g1", "x/-/delete?")?.address)
+        assertEquals("/words/..%2Fdelete/-/user/u1/asset/avatar", playerAvatarUrl("../delete", "u1")?.address)
+        assertEquals("/words/g1/-/user/a%3Fb/asset/avatar", playerAvatarUrl("g1", "a?b")?.address)
+        assertEquals("/words/a%3Fb/-/user/u1/asset/avatar", playerAvatarUrl("a?b", "u1")?.address)
     }
 }

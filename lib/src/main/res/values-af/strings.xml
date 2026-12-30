@@ -441,4 +441,21 @@
     <string name="file_too_large">Lêer te groot</string>
     <string name="common_arrow">" → "</string>
     <string name="common_count_over">%1$s+</string>
+    <string name="game_you">Jy</string>
+    <string name="game_time_used">Tyd gebruik</string>
+    <string name="game_draw_offered">Gelykop aangebied</string>
+    <string name="game_move_first">Eerste skuif</string>
+    <string name="game_move_previous">Vorige skuif</string>
+    <string name="game_move_next">Volgende skuif</string>
+    <string name="game_move_last">Laaste skuif</string>
+    <string name="game_stats_title">Statistiek</string>
+    <string name="game_stats_played">Gespeel</string>
+    <string name="game_stats_won">Gewen</string>
+    <string name="game_stats_lost">Verloor</string>
+    <string name="game_stats_drawn">Gelykop</string>
+    <string name="game_stats_empty">Geen voltooide speletjies nie</string>
+    <plurals name="game_moves">
+        <item quantity="one">%1$s skuif</item>
+        <item quantity="other">%1$s skuiwe</item>
+    </plurals>
 </resources>

@@ -441,4 +441,21 @@
     <string name="file_too_large">Fil for stor</string>
     <string name="common_arrow">" → "</string>
     <string name="common_count_over">%1$s+</string>
+    <string name="game_you">Dig</string>
+    <string name="game_time_used">Brugt tid</string>
+    <string name="game_draw_offered">Remis tilbudt</string>
+    <string name="game_move_first">Første træk</string>
+    <string name="game_move_previous">Forrige træk</string>
+    <string name="game_move_next">Næste træk</string>
+    <string name="game_move_last">Sidste træk</string>
+    <string name="game_stats_title">Statistik</string>
+    <string name="game_stats_played">Spillet</string>
+    <string name="game_stats_won">Sejr</string>
+    <string name="game_stats_lost">Nederlag</string>
+    <string name="game_stats_drawn">Uafgjort</string>
+    <string name="game_stats_empty">Ingen afsluttede spil</string>
+    <plurals name="game_moves">
+        <item quantity="one">%1$s træk</item>
+        <item quantity="other">%1$s træk</item>
+    </plurals>
 </resources>

@@ -439,4 +439,21 @@
     <string name="file_too_large">Archivo tuichaiterei</string>
     <string name="common_arrow">" → "</string>
     <string name="common_count_over">%1$s+</string>
+    <string name="game_you">Nde</string>
+    <string name="game_time_used">Aravo ojeporúva</string>
+    <string name="game_draw_offered">Oñekuave\'ẽ peteĩcha</string>
+    <string name="game_move_first">Ñemongu\'e peteĩha</string>
+    <string name="game_move_previous">Ñemongu\'e mboyvegua</string>
+    <string name="game_move_next">Ñemongu\'e oúva</string>
+    <string name="game_move_last">Ñemongu\'e paha</string>
+    <string name="game_stats_title">Papapykuéra</string>
+    <string name="game_stats_played">Oñembosaráiva</string>
+    <string name="game_stats_won">Ipu\'aka</string>
+    <string name="game_stats_lost">Ojeipu\'aka hese</string>
+    <string name="game_stats_drawn">Peteĩcha</string>
+    <string name="game_stats_empty">Ndaipóri ñembosarái opáva</string>
+    <plurals name="game_moves">
+        <item quantity="one">%1$s ñemongu\'e</item>
+        <item quantity="other">%1$s ñemongu\'e</item>
+    </plurals>
 </resources>

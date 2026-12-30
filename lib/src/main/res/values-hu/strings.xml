@@ -439,4 +439,21 @@
     <string name="file_too_large">A fájl túl nagy</string>
     <string name="common_arrow">" → "</string>
     <string name="common_count_over">%1$s+</string>
+    <string name="game_you">Ön</string>
+    <string name="game_time_used">Felhasznált idő</string>
+    <string name="game_draw_offered">Döntetlen felajánlva</string>
+    <string name="game_move_first">Első lépés</string>
+    <string name="game_move_previous">Előző lépés</string>
+    <string name="game_move_next">Következő lépés</string>
+    <string name="game_move_last">Utolsó lépés</string>
+    <string name="game_stats_title">Statisztika</string>
+    <string name="game_stats_played">Lejátszva</string>
+    <string name="game_stats_won">Győzelem</string>
+    <string name="game_stats_lost">Vereség</string>
+    <string name="game_stats_drawn">Döntetlen</string>
+    <string name="game_stats_empty">Nincsenek befejezett játékok</string>
+    <plurals name="game_moves">
+        <item quantity="one">%1$s lépés</item>
+        <item quantity="other">%1$s lépés</item>
+    </plurals>
 </resources>

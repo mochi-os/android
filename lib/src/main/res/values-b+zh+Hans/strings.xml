@@ -439,4 +439,20 @@
     <string name="file_too_large">文件过大</string>
     <string name="common_arrow">" → "</string>
     <string name="common_count_over">%1$s+</string>
+    <string name="game_you">您</string>
+    <string name="game_time_used">用时</string>
+    <string name="game_draw_offered">已提议和棋</string>
+    <string name="game_move_first">第一步</string>
+    <string name="game_move_previous">上一步</string>
+    <string name="game_move_next">下一步</string>
+    <string name="game_move_last">最后一步</string>
+    <string name="game_stats_title">统计</string>
+    <string name="game_stats_played">对局数</string>
+    <string name="game_stats_won">胜局</string>
+    <string name="game_stats_lost">负局</string>
+    <string name="game_stats_drawn">平局</string>
+    <string name="game_stats_empty">暂无已完成的游戏</string>
+    <plurals name="game_moves">
+        <item quantity="other">%1$s 步</item>
+    </plurals>
 </resources>

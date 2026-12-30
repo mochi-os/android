@@ -17,11 +17,9 @@
     <string name="go_delete_confirm">Pozmak</string>
     <string name="go_delete_message">Bu oýun siziň sanawyňyzdan aýrylar. Muny yza dolap bolmaýar.</string>
     <string name="go_delete_title">Oýun pozulsynmy?</string>
-    <string name="go_detail_title_with_size">%1$s (%2$s×%2$s)</string>
     <string name="go_draw_accept">Kabul etmek</string>
     <string name="go_draw_decline">Ret etmek</string>
     <string name="go_draw_offered_received">%1$s deňme-deň teklip etdi</string>
-    <string name="go_draw_offered_waiting">Deňme-deň teklip edildi — %1$s garaşylýar</string>
     <string name="go_error_delete_failed">Oýun pozulmady</string>
     <string name="go_error_draw_accept_failed">Deňme-deň kabul edilmedi</string>
     <string name="go_error_draw_decline_failed">Deňme-deň ret edilmedi</string>
@@ -41,7 +39,7 @@
     <string name="go_new_game_start">Oýny başla</string>
     <string name="go_pass_confirm">Geç</string>
     <string name="go_pass_end_confirm">Oýny tamamla</string>
-    <string name="go_pass_end_message">%1$s hem ätledi. Tassyklama oýny tamamlar we tagtany hasaplaýar.</string>
+    <string name="go_pass_end_message">%1$s hem ätledi. Tassyklama tagtany hasaplar we ikiňiziň-de ylalaşmaly balyňyzy teklip eder.</string>
     <string name="go_pass_end_title">Oýny tamamlaýarsyňyzmy?</string>
     <string name="go_pass_message">Nobatyňy ätläp, garşydaşa ber.</string>
     <string name="go_pass_title">Nobaty geçirmek?</string>
@@ -81,6 +79,5 @@
     <string name="go_score_resume">Oýny dowam etdir</string>
     <string name="go_error_score_resume_failed">Oýny dowam etdirip bolmady</string>
     <string name="go_error_score_accept_failed">Baly kabul edip bolmady</string>
-    <string name="go_chat_player_passed">%1$s geçdi</string>
-    <string name="go_chat_you_passed">Sen geçdiň</string>
+    <string name="go_board_shown">Daş %1$s%2$s ýerinde görkezilýär, goýmak üçin ýene basyň</string>
 </resources>

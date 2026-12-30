@@ -19,6 +19,5 @@
     <string name="chess_status_check_opponent_move">Jaque — turno de %1$s</string>
     <string name="chess_channel_description">Notificaciones sobre movimientos de ajedrez, ofertas de tablas y resultados de partidas.</string>
     <string name="chess_delete_message">Esto quita la partida de tu lista.</string>
-    <string name="chess_move_capture">%1$s tomó %2$s</string>
 
 </resources>

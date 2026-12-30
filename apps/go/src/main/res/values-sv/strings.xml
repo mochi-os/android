@@ -17,11 +17,9 @@
     <string name="go_delete_confirm">Ta bort</string>
     <string name="go_delete_message">Detta spel kommer att tas bort från din lista. Detta kan inte ångras.</string>
     <string name="go_delete_title">Ta bort partiet?</string>
-    <string name="go_detail_title_with_size">%1$s (%2$s×%2$s)</string>
     <string name="go_draw_accept">Acceptera</string>
     <string name="go_draw_decline">Avböj</string>
     <string name="go_draw_offered_received">%1$s erbjöd remi</string>
-    <string name="go_draw_offered_waiting">Remi erbjuden — väntar på %1$s</string>
     <string name="go_error_delete_failed">Kunde inte radera spel</string>
     <string name="go_error_draw_accept_failed">Kunde inte acceptera remi</string>
     <string name="go_error_draw_decline_failed">Kunde inte avböja remi</string>
@@ -41,7 +39,7 @@
     <string name="go_new_game_start">Starta spel</string>
     <string name="go_pass_confirm">Passa</string>
     <string name="go_pass_end_confirm">Avsluta spel</string>
-    <string name="go_pass_end_message">%1$s passade också. Att bekräfta avslutar partiet och räknar brädet.</string>
+    <string name="go_pass_end_message">%1$s passade också. Att bekräfta räknar brädet och föreslår poäng som ni båda måste komma överens om.</string>
     <string name="go_pass_end_title">Avsluta spel?</string>
     <string name="go_pass_message">Hoppa över din tur och skicka vidare till din motståndare.</string>
     <string name="go_pass_title">Passa draget?</string>
@@ -81,6 +79,5 @@
     <string name="go_score_resume">Återuppta partiet</string>
     <string name="go_error_score_resume_failed">Kunde inte återuppta partiet</string>
     <string name="go_error_score_accept_failed">Kunde inte godkänna poängen</string>
-    <string name="go_chat_player_passed">%1$s passade</string>
-    <string name="go_chat_you_passed">Du passade</string>
+    <string name="go_board_shown">Stenen visas på %1$s%2$s, tryck igen för att placera den</string>
 </resources>

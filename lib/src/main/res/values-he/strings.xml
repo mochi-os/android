@@ -443,4 +443,22 @@
     <string name="file_too_large">הקובץ גדול מדי</string>
     <string name="common_arrow">" ← "</string>
     <string name="common_count_over">%1$s+</string>
+    <string name="game_you">אתה</string>
+    <string name="game_time_used">זמן שנוצל</string>
+    <string name="game_draw_offered">הוצע תיקו</string>
+    <string name="game_move_first">המהלך הראשון</string>
+    <string name="game_move_previous">המהלך הקודם</string>
+    <string name="game_move_next">המהלך הבא</string>
+    <string name="game_move_last">המהלך האחרון</string>
+    <string name="game_stats_title">סטטיסטיקה</string>
+    <string name="game_stats_played">שוחקו</string>
+    <string name="game_stats_won">ניצחון</string>
+    <string name="game_stats_lost">הפסד</string>
+    <string name="game_stats_drawn">תיקו</string>
+    <string name="game_stats_empty">אין משחקים שהסתיימו</string>
+    <plurals name="game_moves">
+        <item quantity="one">מהלך %1$s</item>
+        <item quantity="two">%1$s מהלכים</item>
+        <item quantity="other">%1$s מהלכים</item>
+    </plurals>
 </resources>

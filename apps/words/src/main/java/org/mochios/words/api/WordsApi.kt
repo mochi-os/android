@@ -6,6 +6,7 @@
 package org.mochios.words.api
 
 import org.mochios.android.api.ApiResponse
+import org.mochios.android.ui.components.GameResult
 import org.mochios.words.model.CreateGameRequest
 import org.mochios.words.model.CreateGameResponse
 import org.mochios.words.model.DeleteResponse
@@ -38,6 +39,10 @@ interface WordsApi {
 
     @GET("-/list")
     suspend fun listGames(): Response<ApiResponse<List<GameListItem>>>
+
+    /** Every finished game the caller played, newest first, deleted ones included. */
+    @GET("-/results")
+    suspend fun results(): Response<ApiResponse<List<GameResult>>>
 
     @GET("-/new")
     suspend fun getNewGameFriends(): Response<ApiResponse<GetNewGameResponse>>

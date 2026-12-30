@@ -36,7 +36,6 @@
 
     <string name="chess_resign_message">Шынымен бас тартқыңыз келе ме? %1$s ойынды жеңеді.</string>
     <string name="chess_draw_offered">%1$s тең ойын ұсынды</string>
-    <string name="chess_draw_waiting">Тең ойын ұсынылды — %1$s күтілуде</string>
     <string name="chess_status_checkmate_opponent_wins">Шахмат — %1$s жеңді</string>
     <string name="chess_status_resigned_you">Сіз бас тарттыңыз — %1$s жеңді</string>
     <string name="chess_status_resigned_opponent">%1$s бас тартты — сіз жеңдіңіз!</string>
@@ -48,7 +47,6 @@
     <string name="chess_piece_bishop">Піл</string>
     <string name="chess_piece_knight">Ат</string>
     <string name="chess_piece_pawn">Пешка</string>
-    <string name="chess_move_played">%1$s %2$s ойнады</string>
     <string name="chess_channel_name">Chess notifications</string>
     <string name="chess_channel_description">Шахмат жүрістері, тең ойын ұсыныстары және ойын нәтижелері туралы хабарландырулар.</string>
     <string name="chess_open_sidebar">Бүйір тақтаны ашу</string>
@@ -58,11 +56,8 @@
     <string name="chess_ws_connecting">Қосылуда…</string>
     <string name="chess_ws_disconnected">Offline</string>
     <string name="chess_ws_reconnecting">Қайта қосылуда…</string>
-    <string name="chess_move_capture">%1$s %2$s алды</string>
     <string name="chess_captured_multiplier">×%1$s</string>
 
     <string name="chess_piece_white">Ақ %1$s</string>
     <string name="chess_piece_black">Қара %1$s</string>
-    <string name="chess_move_played_you">Сіз %1$s ойнадыңыз</string>
-    <string name="chess_move_capture_you">Сіз %1$s алдыңыз</string>
 </resources>

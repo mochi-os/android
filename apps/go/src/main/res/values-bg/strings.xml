@@ -17,11 +17,9 @@
     <string name="go_delete_confirm">Изтрий</string>
     <string name="go_delete_message">Тази игра ще бъде премахната от списъка ви. Това не може да бъде отменено.</string>
     <string name="go_delete_title">Да се изтрие ли играта?</string>
-    <string name="go_detail_title_with_size">%1$s (%2$s×%2$s)</string>
     <string name="go_draw_accept">Приеми</string>
     <string name="go_draw_decline">Откажи</string>
     <string name="go_draw_offered_received">%1$s предложи равенство</string>
-    <string name="go_draw_offered_waiting">Предложено реми — изчакване на %1$s</string>
     <string name="go_error_delete_failed">Неуспешно изтриване на игра</string>
     <string name="go_error_draw_accept_failed">Неуспешно приемане на реми</string>
     <string name="go_error_draw_decline_failed">Неуспешно отхвърляне на реми</string>
@@ -41,7 +39,7 @@
     <string name="go_new_game_start">Започни играта</string>
     <string name="go_pass_confirm">Пас</string>
     <string name="go_pass_end_confirm">Край на играта</string>
-    <string name="go_pass_end_message">%1$s също пасува. Потвърждаването ще приключи играта и ще оцени дъската.</string>
+    <string name="go_pass_end_message">%1$s също пасува. Потвърждаването ще преброи дъската и ще предложи резултат, с който и двамата трябва да се съгласите.</string>
     <string name="go_pass_end_title">Край на играта?</string>
     <string name="go_pass_message">Пропуснете своя ход и предайте на противника.</string>
     <string name="go_pass_title">Пас на хода?</string>
@@ -81,6 +79,5 @@
     <string name="go_score_resume">Възобнови играта</string>
     <string name="go_error_score_resume_failed">Неуспешно възобновяване на играта</string>
     <string name="go_error_score_accept_failed">Неуспешно приемане на резултата</string>
-    <string name="go_chat_player_passed">%1$s пропусна ход</string>
-    <string name="go_chat_you_passed">Пасувахте</string>
+    <string name="go_board_shown">Камъкът е показан на %1$s%2$s, докоснете отново, за да го поставите</string>
 </resources>

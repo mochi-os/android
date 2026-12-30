@@ -11,7 +11,6 @@
     <string name="chess_resign_message">Voulez-vous vraiment abandonner? %1$s gagnera la partie.</string>
     <string name="chess_delete_title">Supprimer la partie?</string>
     <string name="chess_draw_offered">%1$s a offert la nulle</string>
-    <string name="chess_draw_waiting">Nulle offerte — en attente de %1$s</string>
     <string name="chess_status_draw">Partie nulle</string>
     <string name="chess_status_resigned_you">Vous avez abandonné — %1$s gagne</string>
     <string name="chess_status_resigned_opponent">%1$s a abandonné — vous gagnez!</string>

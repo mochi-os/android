@@ -6,6 +6,7 @@
 package org.mochios.go.api
 
 import org.mochios.android.api.ApiResponse
+import org.mochios.android.ui.components.GameResult
 import org.mochios.go.model.CreateGameRequest
 import org.mochios.go.model.CreateGameResponse
 import org.mochios.go.model.DeleteResponse
@@ -37,6 +38,10 @@ interface GoApi {
 
     @GET("-/list")
     suspend fun listGames(): Response<ApiResponse<List<Game>>>
+
+    /** Every finished game the caller played, newest first, deleted ones included. */
+    @GET("-/results")
+    suspend fun results(): Response<ApiResponse<List<GameResult>>>
 
     @GET("-/new")
     suspend fun getNewGameFriends(): Response<ApiResponse<GetNewGameResponse>>

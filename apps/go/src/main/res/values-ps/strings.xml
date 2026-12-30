@@ -17,11 +17,9 @@
     <string name="go_delete_confirm">ړنګ کړئ</string>
     <string name="go_delete_message">دا لوبه به ستاسو له لیست څخه لرې شي. دا نه شي بیرته راګرځیدلی.</string>
     <string name="go_delete_title">لوبه ړنګه شي؟</string>
-    <string name="go_detail_title_with_size">%1$s (%2$s×%2$s)</string>
     <string name="go_draw_accept">ومنه</string>
     <string name="go_draw_decline">رد کړئ</string>
     <string name="go_draw_offered_received">%1$s مساوي وړاندیز کړل</string>
-    <string name="go_draw_offered_waiting">مساوي وړاندیز شو — د %1$s په تمه</string>
     <string name="go_error_delete_failed">د لوبې حذف کولو پاتې راغلل</string>
     <string name="go_error_draw_accept_failed">د مساوي قبلولو پاتې راغلل</string>
     <string name="go_error_draw_decline_failed">د مساوي ردولو پاتې راغلل</string>
@@ -41,7 +39,7 @@
     <string name="go_new_game_start">لوبه پیل کړئ</string>
     <string name="go_pass_confirm">تېرول</string>
     <string name="go_pass_end_confirm">لوبه پای ته ورسوئ</string>
-    <string name="go_pass_end_message">%1$s هم تېر کړ. تایید به لوبه پای ته ورسوي او بورډ نمره کړي.</string>
+    <string name="go_pass_end_message">%1$s هم تېر کړ. تایید به بورډ وشمېري او یو سکور به وړاندیز کړي چې تاسو دواړه باید پرې اتفاق وکړئ.</string>
     <string name="go_pass_end_title">لوبه پای ته ورسوئ؟</string>
     <string name="go_pass_message">خپل وار تېر کړئ او خپل مخالف ته یې ورکړئ.</string>
     <string name="go_pass_title">وار تېر کړئ؟</string>
@@ -81,6 +79,5 @@
     <string name="go_score_resume">لوبه بیا پیل کړه</string>
     <string name="go_error_score_resume_failed">د لوبې بیا پیلول پاتې راغلل</string>
     <string name="go_error_score_accept_failed">د سکور منل پاتې راغلل</string>
-    <string name="go_chat_player_passed">%1$s تېر شو</string>
-    <string name="go_chat_you_passed">تاسو خپل وار تېر کړ</string>
+    <string name="go_board_shown">تیږه په %1$s%2$s کې ښودل شوې، د اېښودلو لپاره بیا ټک ورکړئ</string>
 </resources>

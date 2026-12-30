@@ -36,7 +36,6 @@
 
     <string name="chess_resign_message">Añetehápe reñeme\'ẽse? %1$s ipu\'akáta ñembosaráipe.</string>
     <string name="chess_draw_offered">%1$s oikuave\'ẽ peteĩcha</string>
-    <string name="chess_draw_waiting">Peteĩcha oñekuave\'ẽ — oñeha\'arõ %1$s</string>
     <string name="chess_status_checkmate_opponent_wins">Jaque mate — %1$s ipu\'aka</string>
     <string name="chess_status_resigned_you">Reñeme\'ẽma — %1$s ipu\'aka</string>
     <string name="chess_status_resigned_opponent">%1$s oñeme\'ẽ — repu\'aka!</string>
@@ -48,7 +47,6 @@
     <string name="chess_piece_bishop">Alfil</string>
     <string name="chess_piece_knight">Caballo</string>
     <string name="chess_piece_pawn">Peón</string>
-    <string name="chess_move_played">%1$s ombosarái %2$s</string>
     <string name="chess_channel_name">Ajedrez momarandu</string>
     <string name="chess_channel_description">Momarandu ajedrez ñemongu\'e, peteĩcha kuave\'ẽ ha ñembosarái resultado rehegua.</string>
     <string name="chess_open_sidebar">Eipe\'a yke panel</string>
@@ -58,11 +56,8 @@
     <string name="chess_ws_connecting">Ojoajuhína…</string>
     <string name="chess_ws_disconnected">Ndojoajúi</string>
     <string name="chess_ws_reconnecting">Ojoaju jey…</string>
-    <string name="chess_move_capture">%1$s ojagarra %2$s</string>
     <string name="chess_captured_multiplier">×%1$s</string>
 
     <string name="chess_piece_white">Morotĩ %1$s</string>
     <string name="chess_piece_black">Hũ %1$s</string>
-    <string name="chess_move_played_you">Nde rembosarái %1$s</string>
-    <string name="chess_move_capture_you">Nde rejagarra %1$s</string>
 </resources>

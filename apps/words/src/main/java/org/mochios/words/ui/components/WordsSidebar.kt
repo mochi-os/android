@@ -13,7 +13,8 @@ import org.mochios.words.R
 import org.mochios.words.model.GameListItem
 import org.mochios.words.model.getOpponentId
 import org.mochios.words.model.getPlayerNames
-import org.mochios.words.model.opponentAvatarUrl
+import org.mochios.words.model.isTurnOf
+import org.mochios.words.model.playerAvatarUrl
 import org.mochios.words.model.playerScore
 import org.mochios.android.i18n.LocalFormat
 
@@ -24,14 +25,15 @@ fun wordsDrawerItems(
 ): List<DrawerItem> {
     val activeLabel = stringResource(R.string.words_sidebar_active)
     val completedLabel = stringResource(R.string.words_sidebar_completed)
+    val waiting = stringResource(R.string.words_detail_status_your_move)
     val active = games.filter { it.status == "active" }
     val completed = games.filter { it.status == "finished" || it.status == "resigned" }
     return buildList {
         for (game in active) {
-            add(game.toDrawerItem(myIdentity, activeLabel, game.playersLabel()))
+            add(game.toDrawerItem(myIdentity, activeLabel, game.playersLabel(), waiting))
         }
         for (game in completed) {
-            add(game.toDrawerItem(myIdentity, completedLabel, game.playersLabel()))
+            add(game.toDrawerItem(myIdentity, completedLabel, game.playersLabel(), waiting))
         }
     }
 }
@@ -53,6 +55,7 @@ private fun GameListItem.toDrawerItem(
     myIdentity: String,
     section: String,
     playersLabel: String,
+    waitingLabel: String,
 ): DrawerItem {
     val names = getPlayerNames(this, myIdentity).ifBlank { playersLabel }
     val scores = buildString {
@@ -68,11 +71,12 @@ private fun GameListItem.toDrawerItem(
         // The game-bound proxy, as web uses: a cross-app request to the people
         // app carries this app's token and is refused.
         avatarUrl = if (opponentId.isNotEmpty()) {
-            opponentAvatarUrl(id, opponentId)
+            playerAvatarUrl(id, opponentId)
         } else {
             null
         },
         seed = opponentId,
         section = section,
+        waiting = waitingLabel.takeIf { isTurnOf(this, myIdentity) },
     )
 }

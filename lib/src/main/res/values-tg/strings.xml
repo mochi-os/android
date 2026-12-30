@@ -439,4 +439,21 @@
     <string name="file_too_large">Файл хеле калон</string>
     <string name="common_arrow">" → "</string>
     <string name="common_count_over">%1$s+</string>
+    <string name="game_you">Шумо</string>
+    <string name="game_time_used">Вақти сарфшуда</string>
+    <string name="game_draw_offered">Баробарӣ пешниҳод шуд</string>
+    <string name="game_move_first">Ҳаракати аввал</string>
+    <string name="game_move_previous">Ҳаракати қаблӣ</string>
+    <string name="game_move_next">Ҳаракати навбатӣ</string>
+    <string name="game_move_last">Ҳаракати охирин</string>
+    <string name="game_stats_title">Омор</string>
+    <string name="game_stats_played">Бозишуда</string>
+    <string name="game_stats_won">Ғалаба</string>
+    <string name="game_stats_lost">Шикаст</string>
+    <string name="game_stats_drawn">Баробар</string>
+    <string name="game_stats_empty">Бозиҳои анҷомёфта нестанд</string>
+    <plurals name="game_moves">
+        <item quantity="one">%1$s ҳаракат</item>
+        <item quantity="other">%1$s ҳаракат</item>
+    </plurals>
 </resources>

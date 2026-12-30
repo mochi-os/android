@@ -17,11 +17,9 @@
     <string name="go_delete_confirm">Supprimer</string>
     <string name="go_delete_message">Cette partie sera retirée de votre liste. Cette action est irréversible.</string>
     <string name="go_delete_title">Supprimer la partie ?</string>
-    <string name="go_detail_title_with_size">%1$s (%2$s×%2$s)</string>
     <string name="go_draw_accept">Accepter</string>
     <string name="go_draw_decline">Refuser</string>
     <string name="go_draw_offered_received">%1$s a proposé la nulle</string>
-    <string name="go_draw_offered_waiting">Nulle proposée — en attente de %1$s</string>
     <string name="go_error_delete_failed">Échec de la suppression de la partie</string>
     <string name="go_error_draw_accept_failed">Échec de l\'acceptation du match nul</string>
     <string name="go_error_draw_decline_failed">Échec du refus du match nul</string>
@@ -41,7 +39,7 @@
     <string name="go_new_game_start">Démarrer la partie</string>
     <string name="go_pass_confirm">Passer</string>
     <string name="go_pass_end_confirm">Terminer la partie</string>
-    <string name="go_pass_end_message">%1$s a aussi passé. Confirmer mettra fin à la partie et comptera les points.</string>
+    <string name="go_pass_end_message">%1$s a aussi passé. Confirmer comptera le plateau et proposera un score sur lequel vous devrez tous deux vous accorder.</string>
     <string name="go_pass_end_title">Terminer la partie ?</string>
     <string name="go_pass_message">Passez votre tour et donnez la main à votre adversaire.</string>
     <string name="go_pass_title">Passer le tour ?</string>
@@ -81,6 +79,5 @@
     <string name="go_score_resume">Reprendre la partie</string>
     <string name="go_error_score_resume_failed">Échec de la reprise de la partie</string>
     <string name="go_error_score_accept_failed">Échec de l\'acceptation du score</string>
-    <string name="go_chat_player_passed">%1$s a passé</string>
-    <string name="go_chat_you_passed">Vous avez passé</string>
+    <string name="go_board_shown">Pierre affichée en %1$s%2$s, touchez à nouveau pour la poser</string>
 </resources>

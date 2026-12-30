@@ -36,7 +36,6 @@
 
     <string name="chess_resign_message">An bhfuil tú cinnte gur mian leat éirí as? Buaillfidh %1$s an cluiche.</string>
     <string name="chess_draw_offered">Mhol %1$s comhscór</string>
-    <string name="chess_draw_waiting">Comhionannas tairgthe — ag fanacht le %1$s</string>
     <string name="chess_status_checkmate_opponent_wins">Tic mata — buann %1$s</string>
     <string name="chess_status_resigned_you">D\'éirigh tú as — buann %1$s</string>
     <string name="chess_status_resigned_opponent">D\'éirigh %1$s as — buann tú!</string>
@@ -48,7 +47,6 @@
     <string name="chess_piece_bishop">Easpag</string>
     <string name="chess_piece_knight">Ridire</string>
     <string name="chess_piece_pawn">Fichillín</string>
-    <string name="chess_move_played">Sheinn %1$s %2$s</string>
     <string name="chess_channel_name">Chess notifications</string>
     <string name="chess_channel_description">Fógraí faoi bhearta fichille, tairiscintí comhscóir agus torthaí cluichí.</string>
     <string name="chess_open_sidebar">Oscail barra taoibh</string>
@@ -58,11 +56,8 @@
     <string name="chess_ws_connecting">Ag ceangal…</string>
     <string name="chess_ws_disconnected">Offline</string>
     <string name="chess_ws_reconnecting">Ag athcheangal…</string>
-    <string name="chess_move_capture">Thóg %1$s %2$s</string>
     <string name="chess_captured_multiplier">×%1$s</string>
 
     <string name="chess_piece_white">Bán %1$s</string>
     <string name="chess_piece_black">Dubh %1$s</string>
-    <string name="chess_move_played_you">D\'imir tú %1$s</string>
-    <string name="chess_move_capture_you">Thóg tú %1$s</string>
 </resources>

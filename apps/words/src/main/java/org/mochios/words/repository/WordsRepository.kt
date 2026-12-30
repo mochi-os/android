@@ -6,6 +6,7 @@
 package org.mochios.words.repository
 
 import org.mochios.android.api.unwrap
+import org.mochios.android.ui.components.GameResult
 import org.mochios.words.api.WordsApi
 import org.mochios.words.model.CreateGameRequest
 import org.mochios.words.model.ExchangeRequest
@@ -27,6 +28,10 @@ class WordsRepository @Inject constructor(
 
     suspend fun listGames(): List<GameListItem> =
         api.listGames().unwrap()
+
+    /** Every finished game the caller played, newest first, deleted ones included. */
+    suspend fun results(): List<GameResult> =
+        api.results().unwrap()
 
     suspend fun getNewGameFriends(): List<NewGameFriend> =
         api.getNewGameFriends().unwrap().friends

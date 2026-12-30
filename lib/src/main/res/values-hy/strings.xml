@@ -439,4 +439,21 @@
     <string name="file_too_large">Ֆայլը շատ մեծ է</string>
     <string name="common_arrow">" → "</string>
     <string name="common_count_over">%1$s+</string>
+    <string name="game_you">Դուք</string>
+    <string name="game_time_used">Օգտագործված ժամանակ</string>
+    <string name="game_draw_offered">Առաջարկվել է ոչ-ոքի</string>
+    <string name="game_move_first">Առաջին քայլը</string>
+    <string name="game_move_previous">Նախորդ քայլը</string>
+    <string name="game_move_next">Հաջորդ քայլը</string>
+    <string name="game_move_last">Վերջին քայլը</string>
+    <string name="game_stats_title">Վիճակագրություն</string>
+    <string name="game_stats_played">Խաղացված</string>
+    <string name="game_stats_won">Հաղթանակ</string>
+    <string name="game_stats_lost">Պարտություն</string>
+    <string name="game_stats_drawn">Ոչ-ոքի</string>
+    <string name="game_stats_empty">Ավարտված խաղեր չկան</string>
+    <plurals name="game_moves">
+        <item quantity="one">%1$s քայլ</item>
+        <item quantity="other">%1$s քայլ</item>
+    </plurals>
 </resources>

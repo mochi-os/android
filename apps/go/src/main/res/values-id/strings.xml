@@ -17,11 +17,9 @@
     <string name="go_delete_confirm">Hapus</string>
     <string name="go_delete_message">Permainan ini akan dihapus dari daftar Anda. Ini tidak dapat dibatalkan.</string>
     <string name="go_delete_title">Hapus permainan?</string>
-    <string name="go_detail_title_with_size">%1$s (%2$s×%2$s)</string>
     <string name="go_draw_accept">Terima</string>
     <string name="go_draw_decline">Tolak</string>
     <string name="go_draw_offered_received">%1$s menawarkan remis</string>
-    <string name="go_draw_offered_waiting">Remis ditawarkan — menunggu %1$s</string>
     <string name="go_error_delete_failed">Gagal menghapus permainan</string>
     <string name="go_error_draw_accept_failed">Gagal menerima seri</string>
     <string name="go_error_draw_decline_failed">Gagal menolak seri</string>
@@ -41,7 +39,7 @@
     <string name="go_new_game_start">Mulai permainan</string>
     <string name="go_pass_confirm">Lewati</string>
     <string name="go_pass_end_confirm">Akhiri permainan</string>
-    <string name="go_pass_end_message">%1$s juga melewatkan giliran. Mengonfirmasi akan mengakhiri permainan dan menghitung skor papan.</string>
+    <string name="go_pass_end_message">%1$s juga melewatkan giliran. Mengonfirmasi akan menghitung papan dan mengusulkan skor yang harus Anda berdua sepakati.</string>
     <string name="go_pass_end_title">Akhiri permainan?</string>
     <string name="go_pass_message">Lewati giliran Anda dan oper ke lawan.</string>
     <string name="go_pass_title">Lewati giliran?</string>
@@ -81,6 +79,5 @@
     <string name="go_score_resume">Lanjutkan permainan</string>
     <string name="go_error_score_resume_failed">Gagal melanjutkan permainan</string>
     <string name="go_error_score_accept_failed">Gagal menerima skor</string>
-    <string name="go_chat_player_passed">%1$s melewati giliran</string>
-    <string name="go_chat_you_passed">Anda melewati giliran</string>
+    <string name="go_board_shown">Batu ditampilkan di %1$s%2$s, ketuk lagi untuk meletakkannya</string>
 </resources>

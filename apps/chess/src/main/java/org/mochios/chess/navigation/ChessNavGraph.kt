@@ -5,15 +5,20 @@
 
 package org.mochios.chess.navigation
 
+import androidx.compose.ui.res.painterResource
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavType
 import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
+import org.mochios.android.ui.components.GameStatsScreen
 import org.mochios.android.util.leaveRouter
+import org.mochios.chess.R
 import org.mochios.chess.ui.list.ChessGameListScreen
 import org.mochios.chess.ui.newgame.NewChessGameScreen
 import org.mochios.chess.ui.router.ChessRouter
+import org.mochios.chess.ui.stats.ChessStatsViewModel
 
 object ChessApp {
     /** Launcher entry point — resolves the last-viewed game and steps aside. */
@@ -24,6 +29,9 @@ object ChessApp {
 
     /** Start-a-new-game screen (opponent picker). */
     const val NEW_GAME = "chess/new"
+
+    /** The user's finished games: totals, and each opponent's. */
+    const val STATS = "chess/stats"
 
     /** Build the per-game detail route for a specific game UID / fingerprint. */
     fun gameDetail(gameId: String) = "chess/$gameId"
@@ -51,6 +59,16 @@ fun NavGraphBuilder.chessNavGraph(
                 }
             },
             onAddFriends = { onOpenLink("people?action=add") },
+        )
+    }
+
+    composable(ChessApp.STATS) {
+        val viewModel: ChessStatsViewModel = hiltViewModel()
+        GameStatsScreen(
+            results = viewModel.results,
+            icon = painterResource(R.mipmap.ic_chess_foreground),
+            onBack = { navController.popBackStack() },
+            onOpenGame = { gameId -> navController.navigate(ChessApp.gameDetail(gameId)) },
         )
     }
 

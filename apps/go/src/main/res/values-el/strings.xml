@@ -17,11 +17,9 @@
     <string name="go_delete_confirm">Διαγραφή</string>
     <string name="go_delete_message">Αυτό το παιχνίδι θα αφαιρεθεί από τη λίστα σας. Αυτή η ενέργεια δεν αναιρείται.</string>
     <string name="go_delete_title">Διαγραφή παιχνιδιού;</string>
-    <string name="go_detail_title_with_size">%1$s (%2$s×%2$s)</string>
     <string name="go_draw_accept">Αποδοχή</string>
     <string name="go_draw_decline">Απόρριψη</string>
     <string name="go_draw_offered_received">Ο/Η %1$s πρότεινε ισοπαλία</string>
-    <string name="go_draw_offered_waiting">Προσφέρθηκε ισοπαλία — αναμονή για %1$s</string>
     <string name="go_error_delete_failed">Αποτυχία διαγραφής παιχνιδιού</string>
     <string name="go_error_draw_accept_failed">Αποτυχία αποδοχής ισοπαλίας</string>
     <string name="go_error_draw_decline_failed">Αποτυχία απόρριψης ισοπαλίας</string>
@@ -41,7 +39,7 @@
     <string name="go_new_game_start">Έναρξη παιχνιδιού</string>
     <string name="go_pass_confirm">Πάσο</string>
     <string name="go_pass_end_confirm">Λήξη παιχνιδιού</string>
-    <string name="go_pass_end_message">Ο/Η %1$s επίσης πέρασε. Η επιβεβαίωση θα τερματίσει το παιχνίδι και θα μετρήσει τον πίνακα.</string>
+    <string name="go_pass_end_message">Ο/Η %1$s επίσης πέρασε. Η επιβεβαίωση θα μετρήσει τον πίνακα και θα προτείνει μια βαθμολογία που πρέπει να συμφωνήσετε και οι δύο.</string>
     <string name="go_pass_end_title">Λήξη παιχνιδιού;</string>
     <string name="go_pass_message">Παραλείψτε τη σειρά σας και περάστε στον αντίπαλό σας.</string>
     <string name="go_pass_title">Πάσο γύρου;</string>
@@ -81,6 +79,5 @@
     <string name="go_score_resume">Συνέχιση παιχνιδιού</string>
     <string name="go_error_score_resume_failed">Αποτυχία συνέχισης του παιχνιδιού</string>
     <string name="go_error_score_accept_failed">Αποτυχία αποδοχής της βαθμολογίας</string>
-    <string name="go_chat_player_passed">Ο/Η %1$s πέρασε</string>
-    <string name="go_chat_you_passed">Είπατε πάσο</string>
+    <string name="go_board_shown">Η πέτρα εμφανίζεται στο %1$s%2$s, πατήστε ξανά για τοποθέτηση</string>
 </resources>

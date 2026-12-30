@@ -70,4 +70,5 @@
     <string name="auth_oauth_unknown_provider">Die aanmeldprovider is niet beschikbaar</string>
     <string name="auth_oauth_failed">Aanmelden mislukt, probeer opnieuw</string>
     <string name="auth_oauth_email_exists_unnamed">Er bestaat al een account met dit e-mailadres. Log eerst in en koppel daarna het account dat u gebruikte via uw auth-instellingen.</string>
+    <string name="game_you">U</string>
 </resources>

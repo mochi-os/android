@@ -439,4 +439,21 @@
     <string name="file_too_large">Skedari shumë i madh</string>
     <string name="common_arrow">" → "</string>
     <string name="common_count_over">%1$s+</string>
+    <string name="game_you">Ti</string>
+    <string name="game_time_used">Koha e përdorur</string>
+    <string name="game_draw_offered">U ofrua barazim</string>
+    <string name="game_move_first">Lëvizja e parë</string>
+    <string name="game_move_previous">Lëvizja e mëparshme</string>
+    <string name="game_move_next">Lëvizja tjetër</string>
+    <string name="game_move_last">Lëvizja e fundit</string>
+    <string name="game_stats_title">Statistikat</string>
+    <string name="game_stats_played">Të luajtura</string>
+    <string name="game_stats_won">Fitore</string>
+    <string name="game_stats_lost">Humbje</string>
+    <string name="game_stats_drawn">Barazim</string>
+    <string name="game_stats_empty">Nuk ka lojëra të përfunduara</string>
+    <plurals name="game_moves">
+        <item quantity="one">%1$s lëvizje</item>
+        <item quantity="other">%1$s lëvizje</item>
+    </plurals>
 </resources>
