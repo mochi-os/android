@@ -252,6 +252,10 @@
         <item quantity="one">%1$s uur</item>
         <item quantity="other">%1$s uur</item>
     </plurals>
+    <plurals name="calendars_more">
+        <item quantity="one">+%1$s meer</item>
+        <item quantity="other">+%1$s meer</item>
+    </plurals>
     <string name="calendars_subscribe_google_enable_action">Google-accounts inschakelen</string>
     <string name="calendars_provider_caldav">Agendaserver</string>
     <string name="calendars_sync_permission_reason">Synchroniseren kopieert je afspraken naar de agenda-app van deze telefoon, dus daarvoor is toegang tot je agenda\'s nodig.</string>

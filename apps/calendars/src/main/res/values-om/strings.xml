@@ -252,6 +252,10 @@
         <item quantity="one">sa\'aatii %1$s</item>
         <item quantity="other">sa\'aatii %1$s</item>
     </plurals>
+    <plurals name="calendars_more">
+        <item quantity="one">+%1$s dabalataa</item>
+        <item quantity="other">+%1$s dabalataa</item>
+    </plurals>
     <string name="calendars_subscribe_google_enable_action">Akkaawuntiiwwan Google dandeessisi</string>
     <string name="calendars_provider_caldav">Sarvarii kaalaandarii</string>
     <string name="calendars_sync_permission_reason">Walsimsiisuun taateewwan kee appii kaalandarii bilbila kanaatti garagalcha, kanaafuu kaalandariilee kee argachuuf hayyama barbaada.</string>

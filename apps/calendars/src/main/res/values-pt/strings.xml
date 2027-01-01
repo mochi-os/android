@@ -258,6 +258,10 @@
         <item quantity="one">%1$s hora</item>
         <item quantity="other">%1$s horas</item>
     </plurals>
+    <plurals name="calendars_more">
+        <item quantity="one">+%1$s mais</item>
+        <item quantity="other">+%1$s mais</item>
+    </plurals>
     <string name="calendars_subscribe_google_enable_action">Ativar contas Google</string>
     <string name="calendars_provider_caldav">Servidor de calendário</string>
     <string name="calendars_sync_permission_reason">A sincronização copia os seus eventos para a aplicação de calendário deste telemóvel, por isso precisa de acesso aos seus calendários.</string>

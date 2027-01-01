@@ -252,6 +252,10 @@
         <item quantity="one">%1$s saet</item>
         <item quantity="other">%1$s saet</item>
     </plurals>
+    <plurals name="calendars_more">
+        <item quantity="one">+%1$s zêdetir</item>
+        <item quantity="other">+%1$s zêdetir</item>
+    </plurals>
     <string name="calendars_subscribe_google_enable_action">Hesabên Google çalak bike</string>
     <string name="calendars_provider_caldav">Servera salnameyê</string>
     <string name="calendars_sync_permission_reason">Hevdemkirin bûyerên te li sepana salnameyê ya vê telefonê kopî dike, ji ber vê yekê pêdivî bi gihîştina salnameyên te heye.</string>

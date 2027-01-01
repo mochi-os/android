@@ -252,6 +252,10 @@
         <item quantity="one">%1$s മണിക്കൂർ</item>
         <item quantity="other">%1$s മണിക്കൂറുകൾ</item>
     </plurals>
+    <plurals name="calendars_more">
+        <item quantity="one">+%1$s കൂടി</item>
+        <item quantity="other">+%1$s കൂടി</item>
+    </plurals>
     <string name="calendars_subscribe_google_enable_action">Google അക്കൗണ്ടുകൾ പ്രവർത്തനക്ഷമമാക്കുക</string>
     <string name="calendars_provider_caldav">കലണ്ടർ സെർവർ</string>
     <string name="calendars_sync_permission_reason">സിങ്ക് ചെയ്യുന്നത് നിങ്ങളുടെ ഇവന്റുകൾ ഈ ഫോണിലെ കലണ്ടർ ആപ്പിലേക്ക് പകർത്തുന്നു, അതിനാൽ ഇതിന് നിങ്ങളുടെ കലണ്ടറുകളിലേക്ക് ആക്‌സസ് ആവശ്യമാണ്.</string>

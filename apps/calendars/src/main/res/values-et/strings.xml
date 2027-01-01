@@ -252,6 +252,10 @@
         <item quantity="one">%1$s tund</item>
         <item quantity="other">%1$s tundi</item>
     </plurals>
+    <plurals name="calendars_more">
+        <item quantity="one">+%1$s veel</item>
+        <item quantity="other">+%1$s veel</item>
+    </plurals>
     <string name="calendars_subscribe_google_enable_action">Luba Google\'i kontod</string>
     <string name="calendars_provider_caldav">Kalendriserver</string>
     <string name="calendars_sync_permission_reason">Sünkroonimine kopeerib teie sündmused selle telefoni kalendrirakendusse, seega vajab see juurdepääsu teie kalendritele.</string>

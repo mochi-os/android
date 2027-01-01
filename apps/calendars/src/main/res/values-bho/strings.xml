@@ -252,6 +252,10 @@
         <item quantity="one">%1$s घंटा</item>
         <item quantity="other">%1$s घंटा</item>
     </plurals>
+    <plurals name="calendars_more">
+        <item quantity="one">+%1$s अउरी</item>
+        <item quantity="other">+%1$s अउरी</item>
+    </plurals>
     <string name="calendars_subscribe_google_enable_action">Google खाता चालू करीं</string>
     <string name="calendars_provider_caldav">कैलेंडर सर्वर</string>
     <string name="calendars_sync_permission_reason">सिंक कइला से रउआ के कार्यक्रम एह फोन के कैलेंडर ऐप में कॉपी हो जाला, एह से एकरा के रउआ के कैलेंडर तक पहुंच चाहीं।</string>

@@ -280,6 +280,12 @@
         <item quantity="few">%1$s uairean</item>
         <item quantity="other">%1$s uair</item>
     </plurals>
+    <plurals name="calendars_more">
+        <item quantity="one">+%1$s a bharrachd</item>
+        <item quantity="two">+%1$s a bharrachd</item>
+        <item quantity="few">+%1$s a bharrachd</item>
+        <item quantity="other">+%1$s a bharrachd</item>
+    </plurals>
     <string name="calendars_subscribe_google_enable_action">Cuir cunntasan Google an comas</string>
     <string name="calendars_provider_caldav">Frithealaiche mhìosachan</string>
     <string name="calendars_sync_permission_reason">Nì an sioncronachadh lethbhreac dhe na tachartasan agad ann an aplacaid mìosachain an fhòn seo, mar sin feumaidh e inntrigeadh dha na mìosachain agad.</string>

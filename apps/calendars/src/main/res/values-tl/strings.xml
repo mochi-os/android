@@ -252,6 +252,10 @@
         <item quantity="one">%1$s oras</item>
         <item quantity="other">%1$s na oras</item>
     </plurals>
+    <plurals name="calendars_more">
+        <item quantity="one">+%1$s pa</item>
+        <item quantity="other">+%1$s pa</item>
+    </plurals>
     <string name="calendars_subscribe_google_enable_action">Paganahin ang mga Google account</string>
     <string name="calendars_provider_caldav">Server ng kalendaryo</string>
     <string name="calendars_sync_permission_reason">Kinokopya ng pag-sync ang iyong mga event sa app ng kalendaryo ng teleponong ito, kaya kailangan nito ng access sa iyong mga kalendaryo.</string>

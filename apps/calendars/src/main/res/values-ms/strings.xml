@@ -243,6 +243,9 @@
     <plurals name="calendars_hours">
         <item quantity="other">%1$s jam</item>
     </plurals>
+    <plurals name="calendars_more">
+        <item quantity="other">+%1$s lagi</item>
+    </plurals>
     <string name="calendars_subscribe_google_enable_action">Dayakan akaun Google</string>
     <string name="calendars_provider_caldav">Pelayan kalendar</string>
     <string name="calendars_sync_permission_reason">Penyegerakan menyalin acara anda ke dalam apl kalendar telefon ini, jadi ia memerlukan akses kepada kalendar anda.</string>

@@ -294,6 +294,13 @@
         <item quantity="many">%1$s n-uaire</item>
         <item quantity="other">%1$s uair</item>
     </plurals>
+    <plurals name="calendars_more">
+        <item quantity="one">+%1$s eile</item>
+        <item quantity="two">+%1$s eile</item>
+        <item quantity="few">+%1$s eile</item>
+        <item quantity="many">+%1$s eile</item>
+        <item quantity="other">+%1$s eile</item>
+    </plurals>
     <string name="calendars_subscribe_google_enable_action">Cumasaigh cuntais Google</string>
     <string name="calendars_provider_caldav">Freastalaí féilire</string>
     <string name="calendars_sync_permission_reason">Cóipeálann an sioncrónú d\'imeachtaí isteach in aip féilire an fhóin seo, mar sin teastaíonn rochtain uaidh ar d\'fhéilirí.</string>

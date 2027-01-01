@@ -294,6 +294,13 @@
         <item quantity="many">%1$s siegħa</item>
         <item quantity="other">%1$s siegħa</item>
     </plurals>
+    <plurals name="calendars_more">
+        <item quantity="one">+%1$s oħra</item>
+        <item quantity="two">+%1$s oħra</item>
+        <item quantity="few">+%1$s oħra</item>
+        <item quantity="many">+%1$s oħra</item>
+        <item quantity="other">+%1$s oħra</item>
+    </plurals>
     <string name="calendars_subscribe_google_enable_action">Attiva l-kontijiet ta\' Google</string>
     <string name="calendars_provider_caldav">Server tal-kalendarju</string>
     <string name="calendars_sync_permission_reason">Is-sinkronizzazzjoni tikkopja l-avvenimenti tiegħek fl-app tal-kalendarju ta\' dan it-telefon, għalhekk teħtieġ aċċess għall-kalendarji tiegħek.</string>

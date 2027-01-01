@@ -252,6 +252,10 @@
         <item quantity="one">%1$s ساعت</item>
         <item quantity="other">%1$s ساعته</item>
     </plurals>
+    <plurals name="calendars_more">
+        <item quantity="one">+%1$s نور</item>
+        <item quantity="other">+%1$s نور</item>
+    </plurals>
     <string name="calendars_subscribe_google_enable_action">د Google حسابونه فعال کړئ</string>
     <string name="calendars_provider_caldav">د کليز سرور</string>
     <string name="calendars_sync_permission_reason">همغږي ستاسو پېښې د دې موبایل د کليز اپلیکیشن ته کاپي کوي، نو دې ته ستاسو کليزونو ته لاسرسی اړین دی.</string>

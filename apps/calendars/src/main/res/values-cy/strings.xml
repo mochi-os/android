@@ -308,6 +308,14 @@
         <item quantity="many">%1$s awr</item>
         <item quantity="other">%1$s awr</item>
     </plurals>
+    <plurals name="calendars_more">
+        <item quantity="zero">+%1$s arall</item>
+        <item quantity="one">+%1$s arall</item>
+        <item quantity="two">+%1$s arall</item>
+        <item quantity="few">+%1$s arall</item>
+        <item quantity="many">+%1$s arall</item>
+        <item quantity="other">+%1$s arall</item>
+    </plurals>
     <string name="calendars_subscribe_google_enable_action">Galluogi cyfrifon Google</string>
     <string name="calendars_provider_caldav">Gweinydd calendr</string>
     <string name="calendars_sync_permission_reason">Mae cysoni\'n copïo eich digwyddiadau i ap calendr y ffôn hwn, felly mae angen mynediad at eich calendrau arno.</string>

@@ -252,6 +252,10 @@
         <item quantity="one">%1$s ordu</item>
         <item quantity="other">%1$s ordu</item>
     </plurals>
+    <plurals name="calendars_more">
+        <item quantity="one">+%1$s gehiago</item>
+        <item quantity="other">+%1$s gehiago</item>
+    </plurals>
     <string name="calendars_subscribe_google_enable_action">Gaitu Google kontuak</string>
     <string name="calendars_provider_caldav">Egutegi-zerbitzaria</string>
     <string name="calendars_sync_permission_reason">Sinkronizazioak zure gertaerak telefono honetako egutegi-aplikaziora kopiatzen ditu; beraz, zure egutegietarako sarbidea behar du.</string>

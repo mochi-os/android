@@ -244,6 +244,9 @@
     <plurals name="calendars_hours">
         <item quantity="other">wákàtí %1$s</item>
     </plurals>
+    <plurals name="calendars_more">
+        <item quantity="other">+%1$s síi</item>
+    </plurals>
     <string name="calendars_subscribe_google_enable_action">Mú àwọn àkáǹtì Google ṣiṣẹ́</string>
     <string name="calendars_provider_caldav">Sáfà kàlẹ́ńdà</string>
     <string name="calendars_sync_permission_reason">Àmúṣiṣẹ́pọ̀ máa ń da àwọn ìṣẹ̀lẹ̀ rẹ kọ sínú app kàlẹ́ńdà fóònù yìí, nítorí náà ó nílò ìwọlé sí àwọn kàlẹ́ńdà rẹ.</string>

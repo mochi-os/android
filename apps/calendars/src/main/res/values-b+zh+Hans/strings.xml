@@ -243,6 +243,9 @@
     <plurals name="calendars_hours">
         <item quantity="other">%1$s 小时</item>
     </plurals>
+    <plurals name="calendars_more">
+        <item quantity="other">+%1$s 项</item>
+    </plurals>
     <string name="calendars_subscribe_google_enable_action">启用 Google 账户</string>
     <string name="calendars_provider_caldav">日历服务器</string>
     <string name="calendars_sync_permission_reason">同步会将您的活动复制到此手机的日历应用中，因此需要访问您的日历。</string>

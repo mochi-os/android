@@ -243,6 +243,9 @@
     <plurals name="calendars_hours">
         <item quantity="other">%1$s 小時</item>
     </plurals>
+    <plurals name="calendars_more">
+        <item quantity="other">+%1$s 項</item>
+    </plurals>
     <string name="calendars_subscribe_google_enable_action">啟用 Google 帳戶</string>
     <string name="calendars_provider_caldav">行事曆伺服器</string>
     <string name="calendars_sync_permission_reason">同步功能會將您的活動複製到此手機的行事曆應用程式，因此需要存取您的行事曆。</string>

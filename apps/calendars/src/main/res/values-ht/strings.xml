@@ -248,6 +248,10 @@
     <plurals name="calendars_hours">
         <item quantity="other">%1$s èdtan</item>
     </plurals>
+    <plurals name="calendars_more">
+        <item quantity="one">+%1$s ankò</item>
+        <item quantity="other">+%1$s ankò</item>
+    </plurals>
     <string name="calendars_subscribe_google_enable_action">Aktive kont Google yo</string>
     <string name="calendars_provider_caldav">Sèvè kalandriye</string>
     <string name="calendars_sync_permission_reason">Senkronizasyon an kopye evènman ou yo nan aplikasyon kalandriye telefòn sa a, kidonk li bezwen aksè nan kalandriye ou yo.</string>

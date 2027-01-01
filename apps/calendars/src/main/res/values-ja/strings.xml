@@ -243,6 +243,9 @@
     <plurals name="calendars_hours">
         <item quantity="other">%1$s 時間</item>
     </plurals>
+    <plurals name="calendars_more">
+        <item quantity="other">+%1$s件</item>
+    </plurals>
     <string name="calendars_subscribe_google_enable_action">Google アカウントを有効にする</string>
     <string name="calendars_provider_caldav">カレンダーサーバー</string>
     <string name="calendars_sync_permission_reason">同期すると予定がこのスマートフォンのカレンダーアプリにコピーされるため、カレンダーへのアクセスが必要です。</string>

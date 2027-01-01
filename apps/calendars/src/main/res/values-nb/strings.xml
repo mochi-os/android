@@ -252,6 +252,10 @@
         <item quantity="one">%1$s time</item>
         <item quantity="other">%1$s timer</item>
     </plurals>
+    <plurals name="calendars_more">
+        <item quantity="one">+%1$s til</item>
+        <item quantity="other">+%1$s til</item>
+    </plurals>
     <string name="calendars_subscribe_google_enable_action">Aktiver Google-kontoer</string>
     <string name="calendars_provider_caldav">Kalenderserver</string>
     <string name="calendars_sync_permission_reason">Synkroniseringen kopierer hendelsene dine til kalenderappen på denne telefonen, og trenger derfor tilgang til kalenderne dine.</string>

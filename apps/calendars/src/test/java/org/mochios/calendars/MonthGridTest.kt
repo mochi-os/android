@@ -6,6 +6,7 @@
 package org.mochios.calendars
 
 import android.os.Looper
+import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
@@ -141,16 +142,18 @@ class MonthGridTest {
     }
 
     /** The grid over [instances], its weeks numbered unless the preferences say otherwise. */
-    private fun show(instances: List<Instance>, numbers: Boolean = true) {
+    private fun show(instances: List<Instance>, numbers: Boolean = true) = show(mutableStateOf(instances), numbers)
+
+    private fun show(instances: State<List<Instance>>, numbers: Boolean = true) {
         val model = model()
-        val state = CalendarUiState(
-            view = CalendarsSection.MONTH,
-            anchor = shown.value,
-            instances = instances,
-            isLoading = false,
-            preferences = Preferences(week = Week(numbers = numbers)),
-        )
         rule.setContent {
+            val state = CalendarUiState(
+                view = CalendarsSection.MONTH,
+                anchor = shown.value,
+                instances = instances.value,
+                isLoading = false,
+                preferences = Preferences(week = Week(numbers = numbers)),
+            )
             MonthGrid(
                 weeks = grid(shown.value),
                 month = shown.value.monthValue,
@@ -403,6 +406,116 @@ class MonthGridTest {
         val title = words("Holiday")
         assertEquals(px(4.dp + 8.dp + 4.dp), title.left - chip.left, 1.5f)
         assertTrue(chip.height < px(24.dp))
+    }
+
+    // ---- full days ----
+
+    private val full = LocalDate.of(2026, 10, 14)
+
+    /** Ten timed entries on [day], an hour apart, more than its cell has room for. */
+    private fun busy(day: LocalDate) = (0 until 10).map { index ->
+        val start = day.atTime(8 + index, 0).atZone(london).toEpochSecond()
+        Instance(event = "b$index", calendar = "c1", summary = "Busy $index", start = start, finish = start + 1800)
+    }
+
+    /** How many of the [busy] entries are drawn, a day's open list included. */
+    private fun drawn(): List<String> = (0 until 10).map { "Busy $it" }
+        .filter { rule.onAllNodesWithText(it).fetchSemanticsNodes().isNotEmpty() }
+
+    private fun tap(at: Offset) {
+        rule.onRoot().performTouchInput { click(at) }
+        // What the tap changed is heard once idle, and drawn by a frame after that.
+        rule.waitForIdle()
+        rule.mainClock.advanceTimeBy(500)
+    }
+
+    /** Opens the full day's list from the line that counts what its cell leaves out. */
+    private fun list() {
+        tap(bounds("more").center)
+        rule.onNodeWithTag("whole").assertExists()
+    }
+
+    private fun listed(): Boolean = rule.onAllNodesWithTag("whole").fetchSemanticsNodes().isNotEmpty()
+
+    @Test
+    fun `a full cell draws the entries that fit whole and counts the rest beneath them`() {
+        show(busy(full))
+        val shown = drawn()
+        assertTrue("$shown", shown.size in 1..9)
+        assertEquals((0 until shown.size).map { "Busy $it" }, shown)
+        rule.onNodeWithText("+${10 - shown.size} more").assertExists()
+        val line = bounds("more")
+        val last = entry(shown.last())
+        assertTrue(last.bottom <= line.top)
+        // All of it is inside the cell, whose row ends where the next begins.
+        val box = bounds("weeks")
+        assertTrue(line.bottom <= box.top + box.height / 6 * 3)
+        assertEquals(entry("Busy 0").height, last.height, 1f)
+    }
+
+    @Test
+    fun `a cell whose entries fit counts nothing`() {
+        show(busy(full).take(2))
+        assertEquals(2, drawn().size)
+        assertTrue(rule.onAllNodesWithTag("more").fetchSemanticsNodes().isEmpty())
+    }
+
+    @Test
+    fun `the count opens a list of the whole day, which opens an entry and closes`() {
+        show(busy(full))
+        assertTrue(drawn().size < 10)
+        list()
+        assertEquals(10, drawn().size)
+        tap(entry("Busy 9").center)
+        assertEquals("b9", opened.single().event)
+        assertTrue(!listed())
+        assertTrue(created.isEmpty())
+    }
+
+    @Test
+    fun `a press outside a day's list closes it and makes nothing, and the next one does`() {
+        show(busy(full))
+        list()
+        val other = cell(full.minusDays(14))
+        tap(other)
+        assertTrue(!listed())
+        assertTrue(created.isEmpty())
+        tap(other)
+        assertEquals(full.minusDays(14), created.single())
+    }
+
+    @Test
+    fun `an entry lifted out of a day's list lands on the day under the finger`() {
+        show(busy(full))
+        list()
+        press(entry("Busy 9").center)
+        assertTrue(!listed())
+        move(cell(full.plusDays(6)))
+        move(cell(full.plusDays(7)))
+        release()
+        val (instance, day) = moved.single()
+        assertEquals("b9", instance.event)
+        assertEquals(full.plusDays(7), day)
+        assertTrue(ranged.isEmpty() && created.isEmpty() && opened.isEmpty())
+    }
+
+    @Test
+    fun `a chip dropped on a full day is shown there`() {
+        val target = full.plusDays(1)
+        val late = meeting(full).copy(event = "late", summary = "Late", start = full.atTime(23, 0).atZone(london).toEpochSecond(), finish = full.atTime(23, 30).atZone(london).toEpochSecond())
+        val instances = mutableStateOf(busy(target) + late)
+        show(instances)
+        press(entry("Late").center)
+        move(cell(target))
+        release()
+        assertEquals(target, moved.single().second)
+        instances.value = busy(target) + late.copy(start = late.start + 86400, finish = late.finish + 86400)
+        rule.waitForIdle()
+        rule.mainClock.advanceTimeBy(100)
+        val chip = entry("Late")
+        val column = bounds("weeks").width / 7
+        assertTrue("$chip", chip.center.x > column * 3 && chip.center.x < column * 4)
+        assertTrue(drawn().size < 10)
     }
 
     // ---- days outside the month ----

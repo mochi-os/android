@@ -252,6 +252,10 @@
         <item quantity="one">%1$s ժամ</item>
         <item quantity="other">%1$s ժամ</item>
     </plurals>
+    <plurals name="calendars_more">
+        <item quantity="one">+%1$s ևս</item>
+        <item quantity="other">+%1$s ևս</item>
+    </plurals>
     <string name="calendars_subscribe_google_enable_action">Միացնել Google հաշիվները</string>
     <string name="calendars_provider_caldav">Օրացույցի սերվեր</string>
     <string name="calendars_sync_permission_reason">Համաժամացումը ձեր միջոցառումները պատճենում է այս հեռախոսի օրացույցի հավելված, ուստի դրան անհրաժեշտ է ձեր օրացույցների հասանելիություն։</string>

@@ -243,6 +243,9 @@
     <plurals name="calendars_hours">
         <item quantity="other">%1$s jam</item>
     </plurals>
+    <plurals name="calendars_more">
+        <item quantity="other">+%1$s lainnya</item>
+    </plurals>
     <string name="calendars_subscribe_google_enable_action">Aktifkan akun Google</string>
     <string name="calendars_provider_caldav">Server kalender</string>
     <string name="calendars_sync_permission_reason">Sinkronisasi menyalin acara Anda ke aplikasi kalender di ponsel ini, sehingga memerlukan akses ke kalender Anda.</string>

@@ -252,6 +252,10 @@
         <item quantity="one">%1$s గంట</item>
         <item quantity="other">%1$s గంటలు</item>
     </plurals>
+    <plurals name="calendars_more">
+        <item quantity="one">+%1$s మరిన్ని</item>
+        <item quantity="other">+%1$s మరిన్ని</item>
+    </plurals>
     <string name="calendars_subscribe_google_enable_action">Google ఖాతాలను ప్రారంభించండి</string>
     <string name="calendars_provider_caldav">క్యాలెండర్ సర్వర్</string>
     <string name="calendars_sync_permission_reason">సింక్ చేయడం మీ ఈవెంట్‌లను ఈ ఫోన్ క్యాలెండర్ యాప్‌లోకి కాపీ చేస్తుంది, కాబట్టి దానికి మీ క్యాలెండర్‌లకు యాక్సెస్ అవసరం.</string>

@@ -252,6 +252,10 @@
         <item quantity="one">%1$s ڪلاڪ</item>
         <item quantity="other">%1$s ڪلاڪ</item>
     </plurals>
+    <plurals name="calendars_more">
+        <item quantity="one">+%1$s وڌيڪ</item>
+        <item quantity="other">+%1$s وڌيڪ</item>
+    </plurals>
     <string name="calendars_subscribe_google_enable_action">Google اڪائونٽ فعال ڪريو</string>
     <string name="calendars_provider_caldav">ڪئلينڊر سرور</string>
     <string name="calendars_sync_permission_reason">سنڪ ڪرڻ توهان جا واقعا هن فون جي ڪئلينڊر ايپ ۾ نقل ڪري ٿو، تنهن ڪري ان کي توهان جي ڪئلينڊرن تائين رسائي گهرجي.</string>

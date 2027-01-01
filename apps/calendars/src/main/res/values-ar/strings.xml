@@ -308,6 +308,14 @@
         <item quantity="many">%1$s ساعة</item>
         <item quantity="other">%1$s ساعة</item>
     </plurals>
+    <plurals name="calendars_more">
+        <item quantity="zero">+%1$s أخرى</item>
+        <item quantity="one">+%1$s أخرى</item>
+        <item quantity="two">+%1$s أخرى</item>
+        <item quantity="few">+%1$s أخرى</item>
+        <item quantity="many">+%1$s أخرى</item>
+        <item quantity="other">+%1$s أخرى</item>
+    </plurals>
     <string name="calendars_subscribe_google_enable_action">تفعيل حسابات Google</string>
     <string name="calendars_provider_caldav">خادم تقويم</string>
     <string name="calendars_sync_permission_reason">تنسخ المزامنة أحداثك إلى تطبيق التقويم على هذا الهاتف، لذا تحتاج إلى الوصول إلى تقويماتك.</string>

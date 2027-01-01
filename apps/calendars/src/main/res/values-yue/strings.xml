@@ -134,6 +134,9 @@
     <plurals name="calendars_hours">
         <item quantity="other">%1$s 小時</item>
     </plurals>
+    <plurals name="calendars_more">
+        <item quantity="other">+%1$s 項</item>
+    </plurals>
     <string name="calendars_event_zone_start">開始時區</string>
     <string name="calendars_event_zone_finish">結束時區</string>
     <string name="calendars_event_backwards">結束早過開始</string>

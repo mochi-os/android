@@ -252,6 +252,10 @@
         <item quantity="one">%1$s цаг</item>
         <item quantity="other">%1$s цаг</item>
     </plurals>
+    <plurals name="calendars_more">
+        <item quantity="one">+%1$s бусад</item>
+        <item quantity="other">+%1$s бусад</item>
+    </plurals>
     <string name="calendars_subscribe_google_enable_action">Google бүртгэлүүдийг идэвхжүүлэх</string>
     <string name="calendars_provider_caldav">Хуанлийн сервер</string>
     <string name="calendars_sync_permission_reason">Синк хийх нь таны үйл явдлуудыг энэ утасны хуанли аппад хуулдаг тул таны хуанлиудад хандах эрх хэрэгтэй.</string>

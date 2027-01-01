@@ -266,6 +266,11 @@
         <item quantity="one">%1$s stunda</item>
         <item quantity="other">%1$s stundas</item>
     </plurals>
+    <plurals name="calendars_more">
+        <item quantity="zero">vēl +%1$s</item>
+        <item quantity="one">vēl +%1$s</item>
+        <item quantity="other">vēl +%1$s</item>
+    </plurals>
     <string name="calendars_subscribe_google_enable_action">Iespējot Google kontus</string>
     <string name="calendars_provider_caldav">Kalendāra serveris</string>
     <string name="calendars_sync_permission_reason">Sinhronizācija kopē jūsu notikumus šī tālruņa kalendāra lietotnē, tāpēc tai nepieciešama piekļuve jūsu kalendāriem.</string>

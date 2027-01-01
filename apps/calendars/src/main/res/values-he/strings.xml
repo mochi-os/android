@@ -276,6 +276,12 @@
         <item quantity="many">%1$s שעות</item>
         <item quantity="other">%1$s שעות</item>
     </plurals>
+    <plurals name="calendars_more">
+        <item quantity="one">+%1$s נוסף</item>
+        <item quantity="two">+%1$s נוספים</item>
+        <item quantity="many">+%1$s נוספים</item>
+        <item quantity="other">+%1$s נוספים</item>
+    </plurals>
     <string name="calendars_subscribe_google_enable_action">הפעל חשבונות Google</string>
     <string name="calendars_provider_caldav">שרת יומנים</string>
     <string name="calendars_sync_permission_reason">הסנכרון מעתיק את האירועים שלך לאפליקציית היומן בטלפון הזה, ולכן נדרשת לו גישה ליומנים שלך.</string>

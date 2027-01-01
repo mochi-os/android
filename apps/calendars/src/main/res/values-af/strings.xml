@@ -252,6 +252,10 @@
         <item quantity="one">%1$s uur</item>
         <item quantity="other">%1$s uur</item>
     </plurals>
+    <plurals name="calendars_more">
+        <item quantity="one">+%1$s meer</item>
+        <item quantity="other">+%1$s meer</item>
+    </plurals>
     <string name="calendars_subscribe_google_enable_action">Aktiveer Google-rekeninge</string>
     <string name="calendars_provider_caldav">Kalenderbediener</string>
     <string name="calendars_sync_permission_reason">Sinkronisering kopieer jou gebeurtenisse na hierdie foon se kalender-app, dus het dit toegang tot jou kalenders nodig.</string>

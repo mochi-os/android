@@ -252,6 +252,10 @@
         <item quantity="one">%1$s घंटा</item>
         <item quantity="other">%1$s घंटे</item>
     </plurals>
+    <plurals name="calendars_more">
+        <item quantity="one">+%1$s और</item>
+        <item quantity="other">+%1$s और</item>
+    </plurals>
     <string name="calendars_subscribe_google_enable_action">Google खाते सक्षम करें</string>
     <string name="calendars_provider_caldav">कैलेंडर सर्वर</string>
     <string name="calendars_sync_permission_reason">सिंक करने से आपके इवेंट इस फ़ोन के कैलेंडर ऐप में कॉपी हो जाते हैं, इसलिए इसे आपके कैलेंडर का एक्सेस चाहिए।</string>

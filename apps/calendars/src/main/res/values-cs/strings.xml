@@ -272,6 +272,12 @@
         <item quantity="few">%1$s hodiny</item>
         <item quantity="other">%1$s hodin</item>
     </plurals>
+    <plurals name="calendars_more">
+        <item quantity="one">+%1$s další</item>
+        <item quantity="few">+%1$s další</item>
+        <item quantity="many">+%1$s dalších</item>
+        <item quantity="other">+%1$s dalších</item>
+    </plurals>
     <string name="calendars_subscribe_google_enable_action">Povolit účty Google</string>
     <string name="calendars_provider_caldav">Kalendářový server</string>
     <string name="calendars_sync_permission_reason">Synchronizace kopíruje vaše události do aplikace kalendáře v tomto telefonu, a proto potřebuje přístup k vašim kalendářům.</string>

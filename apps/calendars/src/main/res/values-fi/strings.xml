@@ -252,6 +252,10 @@
         <item quantity="one">%1$s tunti</item>
         <item quantity="other">%1$s tuntia</item>
     </plurals>
+    <plurals name="calendars_more">
+        <item quantity="one">+%1$s lisää</item>
+        <item quantity="other">+%1$s lisää</item>
+    </plurals>
     <string name="calendars_subscribe_google_enable_action">Ota Google-tilit käyttöön</string>
     <string name="calendars_provider_caldav">Kalenteripalvelin</string>
     <string name="calendars_sync_permission_reason">Synkronointi kopioi tapahtumasi tämän puhelimen kalenterisovellukseen, joten se tarvitsee pääsyn kalentereihisi.</string>

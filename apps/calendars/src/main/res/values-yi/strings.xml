@@ -252,6 +252,10 @@
         <item quantity="one">%1$s שעה</item>
         <item quantity="other">%1$s שעה</item>
     </plurals>
+    <plurals name="calendars_more">
+        <item quantity="one">+%1$s מער</item>
+        <item quantity="other">+%1$s מער</item>
+    </plurals>
     <string name="calendars_subscribe_google_enable_action">אַקטיווירן Google קאָנטעס</string>
     <string name="calendars_provider_caldav">קאַלענדאַר־סערווער</string>
     <string name="calendars_sync_permission_reason">סינכראָניזירן קאָפּירט אײַערע געשעענישן אין דעם טעלעפֿאָנס קאַלענדאַר־אַפּ, דערפֿאַר דאַרף עס צוטריט צו אײַערע קאַלענדאַרן.</string>

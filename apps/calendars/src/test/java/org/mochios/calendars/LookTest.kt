@@ -5,6 +5,9 @@
 
 package org.mochios.calendars
 
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -18,7 +21,10 @@ import org.mochios.calendars.ui.calendar.CARRIED
 import org.mochios.calendars.ui.calendar.DIM
 import org.mochios.calendars.ui.calendar.Look
 import org.mochios.calendars.ui.calendar.arrange
-import org.mochios.calendars.ui.calendar.band
+import org.mochios.calendars.ui.calendar.beside
+import org.mochios.calendars.ui.calendar.Fit
+import org.mochios.calendars.ui.calendar.fit
+import org.mochios.calendars.ui.calendar.Stacked
 import org.mochios.calendars.ui.calendar.Mark
 import org.mochios.calendars.ui.calendar.days
 import org.mochios.calendars.ui.calendar.interval
@@ -39,7 +45,8 @@ import java.time.ZonedDateTime
  * multiweek cell as a bar or as a two-line entry, with its start time or
  * without, with its marks between its title and its time on one line or
  * after the time on a stacked second line, which of a cell's groups stacks
- * on top and how tall it stands above the other, and what its status, title,
+ * on top, how many of each a cell draws and where the list of them all goes,
+ * and what its status, title,
  * span, colour and selection make of it.
  */
 class LookTest {
@@ -222,48 +229,69 @@ class LookTest {
         assertEquals(listOf(Mark.REMINDER), marks(Instance(event = "e", alarm = true), stacked = true))
     }
 
-    // ---- band ----
+    // ---- fit ----
+
+    private fun bars(count: Int, held: Int = 0) = Stacked(count, 18f, held)
+
+    private fun lines(count: Int, held: Int = 0) = Stacked(count, 28f, held)
 
     @Test
-    fun `a cell with no bars holds none`() {
-        assertNull(band(0, 16f, 2f, 78f, listOf(26f)))
+    fun `entries that fit exactly are all drawn, with nothing left to count`() {
+        assertEquals(Fit(listOf(2, 1), 0), fit(listOf(bars(2), lines(1)), 64f, 18f))
+        assertEquals(Fit(emptyList(), 0), fit(emptyList(), 64f, 18f))
     }
 
     @Test
-    fun `bars that leave room for a timed entry take their own height`() {
-        // Two bars, 34, and a gap and an entry beneath, 28: 62 of 78.
-        assertNull(band(2, 16f, 2f, 78f, listOf(26f)))
-        // Four bars need 70, which a cell of 78 holds when there is nothing timed.
-        assertNull(band(4, 16f, 2f, 78f, emptyList()))
+    fun `entries that do not fit are left out whole, the line that counts them having its room first`() {
+        // A little short of three, and 18 of the 83 go to the count.
+        assertEquals(Fit(listOf(2), 1), fit(listOf(lines(3)), 83f, 18f))
+        assertEquals(Fit(listOf(2), 23), fit(listOf(lines(25)), 83f, 18f))
     }
 
     @Test
-    fun `bars that would crowd out the timed entries are held to what is left`() {
-        // Four bars need 70; 78 less a gap and an entry leaves 50.
-        assertEquals(50f, band(4, 16f, 2f, 78f, listOf(26f)))
+    fun `every group gets one entry before any gets a second`() {
+        assertEquals(Fit(listOf(2, 1), 9), fit(listOf(bars(6), lines(6)), 83f, 18f))
+        assertEquals(Fit(listOf(2, 1, 1), 2), fit(listOf(bars(2), lines(3), bars(1)), 101f, 18f))
     }
 
     @Test
-    fun `bars that do not fit a cell with nothing timed are held to the cell`() {
-        assertEquals(78f, band(6, 16f, 2f, 78f, emptyList()))
+    fun `a later group takes the room an earlier one has no entries left for`() {
+        assertEquals(Fit(listOf(1, 2), 4), fit(listOf(bars(1), lines(6)), 95f, 18f))
     }
 
     @Test
-    fun `held bars always keep one bar showing`() {
-        assertEquals(16f, band(3, 16f, 2f, 30f, listOf(26f)))
+    fun `a cell with no room for one entry only counts them`() {
+        assertEquals(Fit(listOf(0), 4), fit(listOf(lines(4)), 40f, 18f))
+        assertEquals(Fit(listOf(0), 4), fit(listOf(lines(4)), -5f, 18f))
     }
 
     @Test
-    fun `timed entries stacked above the bars are held to leave room for one bar`() {
-        // Three timed entries need 82; 78 less a gap and a bar leaves 60.
-        assertEquals(60f, band(3, 26f, 2f, 78f, listOf(16f)))
+    fun `held entries are drawn whatever the room, before any other`() {
+        assertEquals(Fit(listOf(0, 1), 7), fit(listOf(bars(4), lines(4, held = 1)), 50f, 18f))
+    }
+
+    // ---- beside ----
+
+    private val grid = IntSize(400, 700)
+
+    private fun cell(left: Int, top: Int) = Rect(left.toFloat(), top.toFloat(), left + 57f, top + 110f)
+
+    @Test
+    fun `a day's list goes beneath its cell, from the cell's near edge`() {
+        assertEquals(IntOffset(57, 220), beside(cell(57, 110), IntSize(288, 300), grid, 8, rtl = false))
+        // The near edge is the right one in a right-to-left layout.
+        assertEquals(IntOffset(343 - 288, 220), beside(cell(286, 110), IntSize(288, 300), grid, 8, rtl = true))
     }
 
     @Test
-    fun `a group above two others leaves room for one entry of each`() {
-        // Four bars need 70; 100 less a gap and a timed entry and a gap and a bar leaves 54.
-        assertEquals(54f, band(4, 16f, 2f, 100f, listOf(26f, 16f)))
-        assertNull(band(2, 16f, 2f, 100f, listOf(26f, 16f)))
+    fun `a day's list goes above its cell where there is no room beneath`() {
+        assertEquals(IntOffset(57, 250), beside(cell(57, 550), IntSize(288, 300), grid, 8, rtl = false))
+    }
+
+    @Test
+    fun `a day's list is moved over to stay inside the grid`() {
+        assertEquals(IntOffset(104, 220), beside(cell(343, 110), IntSize(288, 300), grid, 8, rtl = false))
+        assertEquals(IntOffset(8, 220), beside(cell(0, 110), IntSize(288, 300), grid, 8, rtl = true))
     }
 
     // ---- arrange ----

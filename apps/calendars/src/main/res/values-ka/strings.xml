@@ -252,6 +252,10 @@
         <item quantity="one">%1$s საათი</item>
         <item quantity="other">%1$s საათი</item>
     </plurals>
+    <plurals name="calendars_more">
+        <item quantity="one">+%1$s სხვა</item>
+        <item quantity="other">+%1$s სხვა</item>
+    </plurals>
     <string name="calendars_subscribe_google_enable_action">Google-ის ანგარიშების ჩართვა</string>
     <string name="calendars_provider_caldav">კალენდრის სერვერი</string>
     <string name="calendars_sync_permission_reason">სინქრონიზაცია თქვენს ღონისძიებებს ამ ტელეფონის კალენდრის აპში აკოპირებს, ამიტომ მას თქვენს კალენდრებზე წვდომა სჭირდება.</string>

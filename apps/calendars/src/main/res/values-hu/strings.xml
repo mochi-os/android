@@ -252,6 +252,10 @@
         <item quantity="one">%1$s óra</item>
         <item quantity="other">%1$s óra</item>
     </plurals>
+    <plurals name="calendars_more">
+        <item quantity="one">+%1$s további</item>
+        <item quantity="other">+%1$s további</item>
+    </plurals>
     <string name="calendars_subscribe_google_enable_action">Google-fiókok engedélyezése</string>
     <string name="calendars_provider_caldav">Naptárkiszolgáló</string>
     <string name="calendars_sync_permission_reason">A szinkronizálás átmásolja az eseményeit ennek a telefonnak a naptáralkalmazásába, ezért hozzáférésre van szüksége a naptáraihoz.</string>

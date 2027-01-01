@@ -243,6 +243,9 @@
     <plurals name="calendars_hours">
         <item quantity="other">%1$s ម៉ោង</item>
     </plurals>
+    <plurals name="calendars_more">
+        <item quantity="other">+%1$s ទៀត</item>
+    </plurals>
     <string name="calendars_subscribe_google_enable_action">បើកគណនី Google</string>
     <string name="calendars_provider_caldav">ម៉ាស៊ីនមេប្រតិទិន</string>
     <string name="calendars_sync_permission_reason">ការធ្វើសមកាលកម្មចម្លងព្រឹត្តិការណ៍របស់អ្នកទៅកម្មវិធីប្រតិទិនរបស់ទូរសព្ទនេះ ដូច្នេះវាត្រូវការសិទ្ធិចូលប្រើប្រតិទិនរបស់អ្នក។</string>

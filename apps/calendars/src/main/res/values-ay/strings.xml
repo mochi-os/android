@@ -252,6 +252,10 @@
         <item quantity="one">%1$s ura</item>
         <item quantity="other">%1$s ura</item>
     </plurals>
+    <plurals name="calendars_more">
+        <item quantity="one">+%1$s juk\'ampi</item>
+        <item quantity="other">+%1$s juk\'ampi</item>
+    </plurals>
     <string name="calendars_subscribe_google_enable_action">Google cuentanak activaña</string>
     <string name="calendars_provider_caldav">Calendario servidor</string>
     <string name="calendars_sync_permission_reason">Sincronizañax luräwinakam aka telefonon calendario app ukar copiaraki, ukatwa calendarionakamar mantañ munaraki.</string>

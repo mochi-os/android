@@ -252,6 +252,10 @@
         <item quantity="one">%1$s ሰዓት</item>
         <item quantity="other">%1$s ሰዓታት</item>
     </plurals>
+    <plurals name="calendars_more">
+        <item quantity="one">+%1$s ተጨማሪ</item>
+        <item quantity="other">+%1$s ተጨማሪ</item>
+    </plurals>
     <string name="calendars_subscribe_google_enable_action">የGoogle መለያዎችን አንቃ</string>
     <string name="calendars_provider_caldav">የቀን መቁጠሪያ አገልጋይ</string>
     <string name="calendars_sync_permission_reason">ማመሳሰል ክስተቶችዎን ወደዚህ ስልክ የቀን መቁጠሪያ መተግበሪያ ይገለብጣል፣ ስለዚህ የቀን መቁጠሪያዎችዎ መዳረሻ ያስፈልገዋል።</string>

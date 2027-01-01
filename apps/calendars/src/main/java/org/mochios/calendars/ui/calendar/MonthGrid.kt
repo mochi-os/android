@@ -5,6 +5,7 @@
 
 package org.mochios.calendars.ui.calendar
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -29,8 +30,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.relocation.BringIntoViewRequester
-import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
@@ -44,6 +43,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -58,15 +58,16 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.withFrameMillis
-import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
@@ -76,6 +77,7 @@ import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.changedToUpIgnoreConsumed
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalConfiguration
@@ -83,12 +85,16 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.paneTitle
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.Velocity
 import androidx.compose.ui.unit.dp
@@ -102,6 +108,9 @@ import org.mochios.android.i18n.LocalFormat
 import org.mochios.android.ui.components.EmptyState
 import org.mochios.android.ui.components.InlineErrorState
 import org.mochios.android.ui.components.MochiOutlinedButton
+import org.mochios.android.ui.components.MochiPopupElevation
+import org.mochios.android.ui.components.mochiPopupContainerColor
+import org.mochios.android.ui.components.mochiPopupShape
 import org.mochios.android.util.NaturalCompare
 import org.mochios.calendars.R
 import org.mochios.calendars.model.Instance
@@ -133,12 +142,11 @@ internal fun ends(anchor: LocalDate, day: LocalDate): Pair<LocalDate, LocalDate>
 /**
  * The month and multiweek views: [weeks] rows of seven days, each led by its
  * ISO week number when the preferences ask for them, and each cell holding
- * every one of its occurrences from
- * its own top: one-line bars for the all-day and multi-day ones, and two
+ * its occurrences from its own top: one-line bars for the all-day and multi-day ones, and two
  * lines on the cell for each of the rest, the title above the time and
- * marks. The bars come first unless the user put all-day events last; each
- * group scrolls within the cell when it holds more than the cell has room
- * for. In the month view days outside [month] are shaded and their numbers
+ * marks. The bars come first unless the user put all-day events last. A cell
+ * draws as many as fit whole and counts the rest beneath them, "+3 more",
+ * which opens a list of the whole day beside it. In the month view days outside [month] are shaded and their numbers
  * muted, but drawn; in the multiweek view [month] is null and every day
  * reads the same.
  *
@@ -150,7 +158,7 @@ internal fun ends(anchor: LocalDate, day: LocalDate): Pair<LocalDate, LocalDate>
  * a pager can hold the page under it, and letting go on another day asks
  * [onMove] to move the
  * occurrence so that its first day moves by as many days, and that day's
- * cell scrolls to show it once it lands there. A long press anywhere else in
+ * cell shows it once it lands there, however full. A long press anywhere else in
  * a cell picks a run of days instead, tinted as the finger takes it on to
  * other days; letting go asks [onCreateRange] for an all-day event over
  * them, or [onCreate] when the run is the one day. A chip that cannot be
@@ -193,8 +201,10 @@ fun MonthGrid(
     var origin by remember { mutableStateOf(Offset.Zero) }
     var body by remember { mutableStateOf<Rect?>(null) }
     // The day a chip was last dropped on and its event, which that day's
-    // cell scrolls into view when the moved occurrence arrives there.
+    // cell shows, however full, when the moved occurrence arrives there.
     var landed by remember(weeks) { mutableStateOf<Pair<LocalDate, String>?>(null) }
+    // The day whose whole list is open.
+    var listed by remember(weeks) { mutableStateOf<LocalDate?>(null) }
     // The run of days being picked, and whether a chip took the current
     // press: a chip's long press and its cell's end together, the chip's
     // heard first, as the press reaches the chip before the cell beneath.
@@ -218,6 +228,18 @@ fun MonthGrid(
         val picking = pick ?: return
         val day = under() ?: return
         if (day != picking.day) pick = picking.copy(day = day)
+    }
+
+    /** The cell of a day shown, in the root's coordinates. */
+    fun cell(day: LocalDate): Rect? {
+        val box = body ?: return null
+        val row = weeks.indexOfLast { !it.isAfter(day) }
+        if (row < 0) return null
+        val column = ChronoUnit.DAYS.between(weeks[row], day).toInt()
+        val width = box.width / 7
+        val height = box.height / weeks.size
+        val left = if (rtl) box.right - width * (column + 1) else box.left + width * column
+        return Rect(Offset(left, box.top + height * row), Size(width, height))
     }
 
     fun cancel() {
@@ -357,6 +379,7 @@ fun MonthGrid(
                                     run != null && !day.isBefore(run.first) && !day.isAfter(run.second),
                                 modifier = Modifier.weight(1f),
                                 onDay = { viewModel.open(day) },
+                                onMore = { listed = day },
                                 onCreate = { onCreate(day) },
                                 onOpen = onOpen,
                                 landing = landed?.takeIf { it.first == day }?.second,
@@ -379,6 +402,42 @@ fun MonthGrid(
                     HorizontalDivider()
                 }
             }
+        }
+        listed?.let { day ->
+            val at = cell(day) ?: return@let
+            BackHandler { listed = null }
+            // A press anywhere else closes the list, and does no more.
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .pointerInput(Unit) {
+                        awaitEachGesture {
+                            awaitFirstDown().consume()
+                            listed = null
+                        }
+                    },
+            )
+            Whole(
+                day = day,
+                now = now,
+                today = today,
+                allday = state.preferences.allday,
+                instances = byDay[day].orEmpty(),
+                viewModel = viewModel,
+                selected = selected,
+                modifier = Modifier.beside(at.translate(-origin), rtl),
+                onOpen = { instance ->
+                    listed = null
+                    onOpen(instance)
+                },
+                onLift = { instance, from, grab, _ ->
+                    // It is carried at the width its cell would draw it.
+                    listed = null
+                    landed = null
+                    finger = from
+                    lift = Hold(instance, day, Offset(minOf(grab.x, at.width / 2), grab.y), at.width)
+                },
+            )
         }
         // The carried chip always sits on the neutral surface, which its
         // shadow needs to read as lifted, even when it was lifted from an
@@ -467,6 +526,7 @@ private fun Cell(
     targeted: Boolean,
     modifier: Modifier,
     onDay: () -> Unit,
+    onMore: () -> Unit,
     onCreate: () -> Unit,
     onOpen: (Instance) -> Unit,
     landing: String?,
@@ -476,7 +536,6 @@ private fun Cell(
 ) {
     val current = day == today
     val format = LocalFormat.current
-    val zones = viewModel.zones()
     val tint = MaterialTheme.colorScheme.primary.copy(alpha = 0.1f)
     Column(
         modifier = modifier
@@ -583,88 +642,187 @@ private fun Cell(
             }
         }
         // The bars and the timed entries stack from the top of the cell as
-        // arrange orders them, each group scrolling on its own. Each group but
-        // the last is held so that one entry of every later group stays in view.
-        val entries = remember(instances, day, viewModel.timezone(), zones) {
-            instances.map { instance ->
-                instance to look(instance, viewModel.day(instance), viewModel.finish(instance), day)
-            }
-        }
-        // A bar is one line; a timed entry is two, its dot, time and marks
-        // above its title.
+        // arrange orders them, as many as fit whole, and a line beneath them
+        // counts the rest. One just dropped here, or being carried from here,
+        // is drawn however full the cell is.
+        val groups = groups(instances, day, allday, viewModel)
         val line = leading(MaterialTheme.typography.labelSmall)
-        val pair = leading(MaterialTheme.typography.labelSmall.packed()) * 2
-        val arranged = remember(entries, day, allday, viewModel.timezone(), zones) {
-            arrange(entries, day, allday) { instance -> viewModel.day(instance) }
-        }
-        val groups = arranged
-            .map { group -> Group(group, if (group.first().second.bar) line else pair) }
-
-        @Composable
-        fun Entry(instance: Instance, look: Look) {
-            val requester = remember { BringIntoViewRequester() }
-            if (landing == instance.event) {
-                LaunchedEffect(instance.event, instance.start) {
-                    // Once the cell has laid the entry out, so there is somewhere to scroll to.
-                    withFrameNanos { }
-                    requester.bringIntoView()
-                }
-            }
-            Chip(
-                instance,
-                Modifier
-                    .fillMaxWidth()
-                    .bringIntoViewRequester(requester)
-                    .alpha(opacity(carried = same(instance, lifted), over = past(instance, viewModel.finish(instance), now, today), cancelled = instance.cancelled)),
-                stacked = !look.bar,
-                time = if (look.time) clock(instance, viewModel) else null,
-                chosen = same(instance, selected),
-                lift = Modifier.lift(instance, onLift, onHold),
-            ) { onOpen(instance) }
-        }
 
         BoxWithConstraints(
             modifier = Modifier
                 .weight(1f)
                 .fillMaxWidth()
+                .clipToBounds()
                 .padding(start = 2.dp, end = 2.dp, top = 5.dp, bottom = 2.dp),
         ) {
-            // What the groups above have taken comes off the room for the next.
-            var room = maxHeight.value
-            val held = groups.mapIndexed { index, group ->
-                if (index == groups.size - 1) return@mapIndexed null
-                val count = group.entries.size
-                val step = group.height.value
-                val height = band(count, step, STEP.value, room, groups.drop(index + 1).map { it.height.value })
-                room -= (height ?: (count * step + (count - 1) * STEP.value)) + STEP.value
-                height
-            }
-            Column(modifier = Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(STEP)) {
+            fun held(instance: Instance) = landing == instance.event || same(instance, lifted)
+            val fit = fit(
+                groups.map { group ->
+                    Stacked(
+                        count = group.entries.size,
+                        line = (group.height + STEP).value,
+                        held = group.entries.count { held(it.first) },
+                    )
+                },
+                // No gap follows the last line.
+                room = (maxHeight + STEP).value,
+                more = (line + STEP).value,
+            )
+            Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(STEP)) {
                 for ((index, group) in groups.withIndex()) {
-                    val last = index == groups.size - 1
-                    val height = held[index]
-                    Column(
+                    var free = fit.shown[index] - group.entries.count { held(it.first) }
+                    for ((instance, look) in group.entries.filter { held(it.first) || free-- > 0 }) {
+                        key(instance.identity) {
+                            Entry(instance, look, viewModel, now, today, lifted, selected, onLift, onHold, onOpen)
+                        }
+                    }
+                }
+                if (fit.hidden > 0) {
+                    Text(
+                        text = pluralStringResource(R.plurals.calendars_more, fit.hidden, format.formatNumber(fit.hidden)),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .then(
-                                when {
-                                    last -> Modifier.weight(1f)
-                                    height != null -> Modifier.height(height.dp)
-                                    else -> Modifier
-                                },
-                            )
-                            .nestedScroll(Contained)
-                            .verticalScroll(rememberScrollState()),
-                        verticalArrangement = Arrangement.spacedBy(STEP),
-                    ) {
-                        for ((instance, look) in group.entries) {
-                            key(instance.identity) { Entry(instance, look) }
+                            .clip(corners())
+                            .clickable(onClick = onMore)
+                            .padding(horizontal = 4.dp)
+                            .testTag("more"),
+                    )
+                }
+            }
+        }
+    }
+}
+
+/** A day's occurrences in the groups its cell stacks, none empty, and how tall the entries of each are. */
+@Composable
+private fun groups(instances: List<Instance>, day: LocalDate, allday: String, viewModel: CalendarViewModel): List<Group> {
+    // A bar is one line; a timed entry is two, its dot and title above its
+    // time and marks.
+    val line = leading(MaterialTheme.typography.labelSmall)
+    val pair = leading(MaterialTheme.typography.labelSmall.packed()) * 2
+    val arranged = remember(instances, day, allday, viewModel.timezone(), viewModel.zones()) {
+        val entries = instances.map { instance ->
+            instance to look(instance, viewModel.day(instance), viewModel.finish(instance), day)
+        }
+        arrange(entries, day, allday) { instance -> viewModel.day(instance) }
+    }
+    return arranged.map { group -> Group(group, if (group.first().second.bar) line else pair) }
+}
+
+/** An occurrence as a day's cell and its whole list draw it. */
+@Composable
+private fun Entry(
+    instance: Instance,
+    look: Look,
+    viewModel: CalendarViewModel,
+    now: Long,
+    today: LocalDate,
+    lifted: Instance?,
+    selected: Instance?,
+    onLift: (Instance, Offset, Offset, Float) -> Unit,
+    onHold: () -> Unit,
+    onOpen: (Instance) -> Unit,
+) {
+    Chip(
+        instance,
+        Modifier
+            .fillMaxWidth()
+            .alpha(opacity(carried = same(instance, lifted), over = past(instance, viewModel.finish(instance), now, today), cancelled = instance.cancelled)),
+        stacked = !look.bar,
+        time = if (look.time) clock(instance, viewModel) else null,
+        chosen = same(instance, selected),
+        lift = Modifier.lift(instance, onLift, onHold),
+    ) { onOpen(instance) }
+}
+
+/**
+ * Everything on a [day] too full for its cell, in the order the cell stacks
+ * it, under the day's date. It is drawn in the grid rather than in a window
+ * of its own so that an occurrence can be lifted out of it onto another day.
+ */
+@Composable
+private fun Whole(
+    day: LocalDate,
+    now: Long,
+    today: LocalDate,
+    allday: String,
+    instances: List<Instance>,
+    viewModel: CalendarViewModel,
+    selected: Instance?,
+    modifier: Modifier,
+    onOpen: (Instance) -> Unit,
+    onLift: (Instance, Offset, Offset, Float) -> Unit,
+) {
+    val zone = viewModel.timezone()
+    val title = LocalFormat.current.formatLongDate(day.atTime(12, 0).atZone(zone).toEpochSecond(), zone.id)
+    Surface(
+        modifier = modifier
+            .semantics { paneTitle = title }
+            .testTag("whole"),
+        shape = mochiPopupShape(),
+        color = mochiPopupContainerColor(),
+        shadowElevation = MochiPopupElevation,
+    ) {
+        Column(modifier = Modifier.padding(8.dp)) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleSmall,
+                modifier = Modifier.padding(horizontal = 4.dp).padding(bottom = 4.dp),
+            )
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(1f, fill = false)
+                    .nestedScroll(Contained)
+                    .verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(STEP * 2),
+            ) {
+                for (group in groups(instances, day, allday, viewModel)) {
+                    for ((instance, look) in group.entries) {
+                        key(instance.identity) {
+                            Entry(instance, look, viewModel, now, today, null, selected, onLift, {}, onOpen)
                         }
                     }
                 }
             }
         }
     }
+}
+
+/** How wide a day's whole list is, where the grid has the room. */
+private val BREADTH = 288.dp
+
+/** The least space between a day's whole list and the grid's edges. */
+private val MARGIN = 8.dp
+
+/** Draws a day's whole list beside its [cell], which is in the grid's coordinates, as [beside] places it. */
+private fun Modifier.beside(cell: Rect, rtl: Boolean): Modifier = layout { measurable, constraints ->
+    val margin = MARGIN.roundToPx()
+    val bounds = IntSize(constraints.maxWidth, constraints.maxHeight)
+    val room = maxOf(cell.top, bounds.height - cell.bottom).toInt() - margin
+    val width = minOf(BREADTH.roundToPx(), bounds.width - margin * 2).coerceAtLeast(0)
+    val placeable = measurable.measure(
+        constraints.copy(minWidth = width, maxWidth = width, minHeight = 0, maxHeight = room.coerceAtLeast(0)),
+    )
+    layout(bounds.width, bounds.height) {
+        placeable.place(beside(cell, IntSize(placeable.width, placeable.height), bounds, margin, rtl))
+    }
+}
+
+/**
+ * Where a list of [size] goes by a [cell]: beneath it, or above where there
+ * is not the room beneath, and from the cell's near edge, moved over as far
+ * as keeps it [margin] inside [bounds]. All are in the grid's pixels.
+ */
+fun beside(cell: Rect, size: IntSize, bounds: IntSize, margin: Int, rtl: Boolean): IntOffset {
+    val near = if (rtl) cell.right.roundToInt() - size.width else cell.left.roundToInt()
+    val x = near.coerceIn(margin, maxOf(margin, bounds.width - margin - size.width))
+    val beneath = cell.bottom + size.height + margin <= bounds.height
+    return IntOffset(x, if (beneath) cell.bottom.roundToInt() else cell.top.roundToInt() - size.height)
 }
 
 /** The space each side of a day's number, which its tap target takes. */
@@ -742,9 +900,8 @@ fun arrange(
 }
 
 /**
- * Keeps a cell's scrolling to the cell: whatever its list cannot take, at
- * either end, goes no further, so a swipe in a cell never reaches the pull
- * that reloads the other views, which the month grid does not have.
+ * Keeps a day's whole list's scrolling to the list: whatever it cannot take,
+ * at either end, goes no further.
  */
 private object Contained : NestedScrollConnection {
     override fun onPostScroll(consumed: Offset, available: Offset, source: NestedScrollSource): Offset = available
@@ -754,8 +911,7 @@ private object Contained : NestedScrollConnection {
 
 /**
  * How an occurrence is drawn in a month or multiweek cell: as a one-line
- * [bar] held at the top of the cell, or as a two-line entry in the list that
- * scrolls beneath, and whether it says its start [time].
+ * [bar], or as a two-line entry, and whether it says its start [time].
  */
 data class Look(val bar: Boolean, val time: Boolean)
 
@@ -772,20 +928,34 @@ fun look(instance: Instance, first: LocalDate, last: LocalDate, day: LocalDate):
 }
 
 /**
- * The height a cell's group is held to, in the same unit as [room], the
- * height left below the groups above it, or null when it needs no holding:
- * [count] entries, each [line] tall and [gap] apart, take their own height
- * while that leaves room beneath for one entry of each group [below], each
- * as tall as given, or fits the room when there is none. Past that they are
- * held to what is left, and never to less than one entry, and scroll within
- * it.
+ * One of the groups of entries a cell stacks: how many, how tall each is with
+ * the gap after it, and how many are drawn even where there is no room.
  */
-fun band(count: Int, line: Float, gap: Float, room: Float, below: List<Float>): Float? {
-    if (count == 0) return null
-    val natural = count * line + (count - 1) * gap
-    val limit = room - below.sumOf { (gap + it).toDouble() }.toFloat()
-    if (natural <= limit) return null
-    return maxOf(limit, line)
+data class Stacked(val count: Int, val line: Float, val held: Int = 0)
+
+/** How many entries of each group a cell draws, and how many that leaves out. */
+data class Fit(val shown: List<Int>, val hidden: Int)
+
+/**
+ * How many entries of each of the [groups] a cell with [room] draws whole;
+ * where that leaves any out, a line [more] tall beneath them says so, and has
+ * its room set aside first. Every group gets one entry before any gets a
+ * second, and what room is left then goes to the groups in order. All heights
+ * are in the same unit. The web's fitEntries does the same.
+ */
+fun fit(groups: List<Stacked>, room: Float, more: Float): Fit {
+    if (groups.sumOf { (it.count * it.line).toDouble() } <= room) return Fit(groups.map { it.count }, 0)
+    val shown = groups.map { minOf(it.held, it.count) }.toMutableList()
+    var left = room - more - groups.indices.sumOf { (shown[it] * groups[it].line).toDouble() }.toFloat()
+    fun add(index: Int, most: Int) {
+        val (count, line) = groups[index]
+        val added = minOf(count - shown[index], most, maxOf(0, (left / line).toInt()))
+        shown[index] += added
+        left -= added * line
+    }
+    for (index in groups.indices) if (shown[index] == 0) add(index, 1)
+    for (index in groups.indices) add(index, Int.MAX_VALUE)
+    return Fit(shown, groups.sumOf { it.count } - shown.sum())
 }
 
 /**

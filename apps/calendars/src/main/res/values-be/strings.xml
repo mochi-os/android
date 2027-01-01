@@ -280,6 +280,12 @@
         <item quantity="many">%1$s гадзін</item>
         <item quantity="other">%1$s гадзіны</item>
     </plurals>
+    <plurals name="calendars_more">
+        <item quantity="one">яшчэ +%1$s</item>
+        <item quantity="few">яшчэ +%1$s</item>
+        <item quantity="many">яшчэ +%1$s</item>
+        <item quantity="other">яшчэ +%1$s</item>
+    </plurals>
     <string name="calendars_subscribe_google_enable_action">Уключыць уліковыя запісы Google</string>
     <string name="calendars_provider_caldav">Сервер календароў</string>
     <string name="calendars_sync_permission_reason">Сінхранізацыя капіруе вашы падзеі ў праграму календара на гэтым тэлефоне, таму ёй патрэбны доступ да вашых календароў.</string>

@@ -252,6 +252,10 @@
         <item quantity="one">%1$s aravo</item>
         <item quantity="other">%1$s aravo</item>
     </plurals>
+    <plurals name="calendars_more">
+        <item quantity="one">+%1$s ambue</item>
+        <item quantity="other">+%1$s ambue</item>
+    </plurals>
     <string name="calendars_subscribe_google_enable_action">Emyendy Google mba\'etekuéra</string>
     <string name="calendars_provider_caldav">Arapapaha mohendaha</string>
     <string name="calendars_sync_permission_reason">Ñembojoja okopia nde eventokuéra ko pumbyry arapapaha app-pe, upévare oikotevẽ jeike nde arapapahakuérape.</string>

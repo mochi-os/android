@@ -252,6 +252,10 @@
         <item quantity="one">%1$s કલાક</item>
         <item quantity="other">%1$s કલાક</item>
     </plurals>
+    <plurals name="calendars_more">
+        <item quantity="one">+%1$s વધુ</item>
+        <item quantity="other">+%1$s વધુ</item>
+    </plurals>
     <string name="calendars_subscribe_google_enable_action">Google ખાતાં સક્ષમ કરો</string>
     <string name="calendars_provider_caldav">કૅલેન્ડર સર્વર</string>
     <string name="calendars_sync_permission_reason">સિંક કરવાથી તમારા ઇવેન્ટ્સ આ ફોનની કૅલેન્ડર ઍપમાં કૉપિ થાય છે, તેથી તેને તમારા કૅલેન્ડરના ઍક્સેસની જરૂર છે.</string>

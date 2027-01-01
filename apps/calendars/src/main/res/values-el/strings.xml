@@ -252,6 +252,10 @@
         <item quantity="one">%1$s ώρα</item>
         <item quantity="other">%1$s ώρες</item>
     </plurals>
+    <plurals name="calendars_more">
+        <item quantity="one">+%1$s ακόμα</item>
+        <item quantity="other">+%1$s ακόμα</item>
+    </plurals>
     <string name="calendars_subscribe_google_enable_action">Ενεργοποίηση λογαριασμών Google</string>
     <string name="calendars_provider_caldav">Διακομιστής ημερολογίου</string>
     <string name="calendars_sync_permission_reason">Ο συγχρονισμός αντιγράφει τα συμβάντα σας στην εφαρμογή ημερολογίου αυτού του τηλεφώνου, επομένως χρειάζεται πρόσβαση στα ημερολόγιά σας.</string>

@@ -252,6 +252,10 @@
         <item quantity="one">%1$s sagat</item>
         <item quantity="other">%1$s sagat</item>
     </plurals>
+    <plurals name="calendars_more">
+        <item quantity="one">ýene +%1$s</item>
+        <item quantity="other">ýene +%1$s</item>
+    </plurals>
     <string name="calendars_subscribe_google_enable_action">Google hasaplaryny işjeňleşdir</string>
     <string name="calendars_provider_caldav">Senenama serweri</string>
     <string name="calendars_sync_permission_reason">Sinhronlaşdyrma wakalaryňyzy bu telefonyň kalendar programmasyna göçürýär, şonuň üçin oňa kalendarlaryňyza girmäge rugsat gerek.</string>

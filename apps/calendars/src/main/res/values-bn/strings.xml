@@ -252,6 +252,10 @@
         <item quantity="one">%1$s ঘণ্টা</item>
         <item quantity="other">%1$s ঘণ্টা</item>
     </plurals>
+    <plurals name="calendars_more">
+        <item quantity="one">+%1$s আরও</item>
+        <item quantity="other">+%1$s আরও</item>
+    </plurals>
     <string name="calendars_subscribe_google_enable_action">Google অ্যাকাউন্ট সক্রিয় করুন</string>
     <string name="calendars_provider_caldav">ক্যালেন্ডার সার্ভার</string>
     <string name="calendars_sync_permission_reason">সিঙ্ক করলে আপনার ইভেন্টগুলি এই ফোনের ক্যালেন্ডার অ্যাপে কপি হয়, তাই এর জন্য আপনার ক্যালেন্ডারে অ্যাক্সেস প্রয়োজন।</string>

@@ -266,6 +266,12 @@
         <item quantity="few">%1$s сата</item>
         <item quantity="other">%1$s сати</item>
     </plurals>
+    <plurals name="calendars_more">
+        <item quantity="one">још +%1$s</item>
+        <item quantity="few">још +%1$s</item>
+        <item quantity="many">још +%1$s</item>
+        <item quantity="other">још +%1$s</item>
+    </plurals>
     <string name="calendars_subscribe_google_enable_action">Омогући Google налоге</string>
     <string name="calendars_provider_caldav">Сервер календара</string>
     <string name="calendars_sync_permission_reason">Синхронизација копира ваше догађаје у апликацију календара на овом телефону, па јој је потребан приступ вашим календарима.</string>

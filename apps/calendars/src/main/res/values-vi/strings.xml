@@ -244,6 +244,9 @@
     <plurals name="calendars_hours">
         <item quantity="other">%1$s giờ</item>
     </plurals>
+    <plurals name="calendars_more">
+        <item quantity="other">+%1$s nữa</item>
+    </plurals>
     <string name="calendars_subscribe_google_enable_action">Bật tài khoản Google</string>
     <string name="calendars_provider_caldav">Máy chủ lịch</string>
     <string name="calendars_sync_permission_reason">Tính năng đồng bộ sao chép các sự kiện của bạn vào ứng dụng lịch của điện thoại này, vì vậy cần có quyền truy cập vào lịch của bạn.</string>

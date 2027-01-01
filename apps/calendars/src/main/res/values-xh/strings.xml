@@ -252,6 +252,10 @@
         <item quantity="one">iyure e-%1$s</item>
         <item quantity="other">iiyure ezi-%1$s</item>
     </plurals>
+    <plurals name="calendars_more">
+        <item quantity="one">+%1$s ngaphezulu</item>
+        <item quantity="other">+%1$s ngaphezulu</item>
+    </plurals>
     <string name="calendars_subscribe_google_enable_action">Vula ii-akhawunti ze-Google</string>
     <string name="calendars_provider_caldav">Iseva yekhalenda</string>
     <string name="calendars_sync_permission_reason">Ukungqamanisa kukhuphela iziganeko zakho kwi-app yekhalenda yale fowuni, ngoko kufuna ufikelelo kwiikhalenda zakho.</string>

@@ -252,6 +252,10 @@
         <item quantity="one">%1$s soat</item>
         <item quantity="other">%1$s soat</item>
     </plurals>
+    <plurals name="calendars_more">
+        <item quantity="one">yana +%1$s</item>
+        <item quantity="other">yana +%1$s</item>
+    </plurals>
     <string name="calendars_subscribe_google_enable_action">Google hisoblarini yoqish</string>
     <string name="calendars_provider_caldav">Kalendar serveri</string>
     <string name="calendars_sync_permission_reason">Sinxronlash tadbirlaringizni bu telefondagi kalendar ilovasiga nusxalaydi, shuning uchun unga kalendarlaringizga kirish ruxsati kerak.</string>

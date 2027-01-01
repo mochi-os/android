@@ -252,6 +252,10 @@
         <item quantity="one">sa\'a %1$s</item>
         <item quantity="other">sa\'o\'i %1$s</item>
     </plurals>
+    <plurals name="calendars_more">
+        <item quantity="one">+%1$s ƙari</item>
+        <item quantity="other">+%1$s ƙari</item>
+    </plurals>
     <string name="calendars_subscribe_google_enable_action">Kunna asusun Google</string>
     <string name="calendars_provider_caldav">Sabar kalanda</string>
     <string name="calendars_sync_permission_reason">Daidaitawa na kwafa tarurrukanka zuwa manhajar kalanda ta wannan wayar, don haka tana buƙatar samun damar shiga kalandocinka.</string>

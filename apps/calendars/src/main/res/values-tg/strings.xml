@@ -252,6 +252,10 @@
         <item quantity="one">%1$s соат</item>
         <item quantity="other">%1$s соат</item>
     </plurals>
+    <plurals name="calendars_more">
+        <item quantity="one">+%1$s дигар</item>
+        <item quantity="other">+%1$s дигар</item>
+    </plurals>
     <string name="calendars_subscribe_google_enable_action">Фаъол кардани ҳисобҳои Google</string>
     <string name="calendars_provider_caldav">Сервери тақвим</string>
     <string name="calendars_sync_permission_reason">Ҳамоҳангсозӣ рӯйдодҳои шуморо ба барномаи тақвими ин телефон нусхабардорӣ мекунад, бинобар ин ба тақвимҳои шумо дастрасӣ лозим аст.</string>

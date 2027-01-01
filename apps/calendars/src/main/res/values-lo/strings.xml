@@ -243,6 +243,9 @@
     <plurals name="calendars_hours">
         <item quantity="other">%1$s ຊົ່ວໂມງ</item>
     </plurals>
+    <plurals name="calendars_more">
+        <item quantity="other">+%1$s ເພີ່ມເຕີມ</item>
+    </plurals>
     <string name="calendars_subscribe_google_enable_action">ເປີດໃຊ້ງານບັນຊີ Google</string>
     <string name="calendars_provider_caldav">ເຊີບເວີປະຕິທິນ</string>
     <string name="calendars_sync_permission_reason">ການຊິງຄ໌ຈະສຳເນົາເຫດການຂອງທ່ານໄປໃສ່ແອັບປະຕິທິນຂອງໂທລະສັບນີ້, ສະນັ້ນມັນຈຶ່ງຕ້ອງການສິດເຂົ້າເຖິງປະຕິທິນຂອງທ່ານ.</string>
