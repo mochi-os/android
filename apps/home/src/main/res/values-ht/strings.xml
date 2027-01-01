@@ -10,4 +10,7 @@
     <string name="home_menu_category_failed">Echwe pou mete ajou kategori</string>
     <string name="home_menu_no_topic">Poko gen anrejistreman sijè — eseye ankò apre pwochèn notifikasyon an.</string>
     <string name="home_menu_manage_categories">Jere kategori yo</string>
+    <plurals name="home_unread">
+        <item quantity="other">%1$s notifikasyon ki poko li</item>
+    </plurals>
 </resources>

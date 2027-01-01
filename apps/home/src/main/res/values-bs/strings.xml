@@ -10,4 +10,9 @@
     <string name="home_menu_category_failed">Ažuriranje kategorije nije uspjelo</string>
     <string name="home_menu_no_topic">Još nema zapisa o temi — pokušajte ponovo nakon sljedećeg obavještenja.</string>
     <string name="home_menu_manage_categories">Upravljaj kategorijama</string>
+    <plurals name="home_unread">
+        <item quantity="one">%1$s nepročitana obavijest</item>
+        <item quantity="few">%1$s nepročitane obavijesti</item>
+        <item quantity="other">%1$s nepročitanih obavijesti</item>
+    </plurals>
 </resources>

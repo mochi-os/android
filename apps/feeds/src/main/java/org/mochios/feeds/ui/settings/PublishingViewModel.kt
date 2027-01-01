@@ -11,6 +11,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -26,13 +27,11 @@ import org.mochios.android.api.toMochiError
 import org.mochios.android.files.Downloads
 import org.mochios.android.util.NaturalCompare
 import org.mochios.feeds.R
-import org.mochios.feeds.model.Backups
 import org.mochios.feeds.model.Filter
 import org.mochios.feeds.model.PublishAccount
 import org.mochios.feeds.model.PublishState
 import org.mochios.feeds.repository.FeedsRepository
 import javax.inject.Inject
-import org.mochios.android.R as MochiR
 
 /** What the publishing and filters sections tell the owner, for the screen to put in words. */
 sealed interface PublishEvent {
@@ -59,9 +58,15 @@ data class KeptCopies(val account: PublishAccount, val count: Int)
 
 /**
  * The archive files kept for an account; [files] is null while they load.
- * [repository] says why the last backup kept no repository, if it kept none.
+ * [repository] says why the last backup kept no repository, if it kept none,
+ * and [error] why the files could not be read.
  */
-data class AccountBackups(val account: PublishAccount, val files: List<String>?, val repository: String = "")
+data class AccountBackups(
+    val account: PublishAccount,
+    val files: List<String>?,
+    val repository: String = "",
+    val error: MochiError? = null,
+)
 
 /**
  * Where a public feed publishes - the owner's accounts on other networks, each
@@ -224,20 +229,24 @@ class PublishingViewModel @Inject constructor(
 
     fun denyWaitingPermission() = asker.decline()
 
+    private var listing: Job? = null
+
+    /** List the archive files kept for [account], from its menu and from Retry after a failure. */
     fun openBackups(account: PublishAccount) {
+        listing?.cancel()
         _backups.value = AccountBackups(account, null)
-        viewModelScope.launch {
-            val found = try {
-                repository.backups(feedId, account.id)
+        listing = viewModelScope.launch {
+            _backups.value = try {
+                val found = repository.backups(feedId, account.id)
+                AccountBackups(account, found.files, found.repository)
             } catch (e: Exception) {
-                _events.emit(PublishEvent.Failure(e.toMochiError(), MochiR.string.error_unexpected))
-                Backups()
+                AccountBackups(account, null, error = e.toMochiError())
             }
-            if (_backups.value?.account?.id == account.id) _backups.value = AccountBackups(account, found.files, found.repository)
         }
     }
 
     fun closeBackups() {
+        listing?.cancel()
         _backups.value = null
     }
 

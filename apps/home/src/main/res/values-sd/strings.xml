@@ -10,4 +10,8 @@
     <string name="home_menu_category_failed">زمرو اپڊيٽ ڪرڻ ۾ ناڪام</string>
     <string name="home_menu_no_topic">اڃا ڪو ٽاپڪ رڪارڊ نه آهي — اڳيون اطلاع کان پوءِ ٻيهر ڪوشش ڪريو.</string>
     <string name="home_menu_manage_categories">زمرن جو انتظام ڪريو</string>
+    <plurals name="home_unread">
+        <item quantity="one">%1$s اڻ پڙهيل اطلاع</item>
+        <item quantity="other">%1$s اڻ پڙهيل اطلاعون</item>
+    </plurals>
 </resources>

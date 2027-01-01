@@ -10,4 +10,8 @@
     <string name="home_menu_category_failed">Ангилал шинэчилж чадсангүй</string>
     <string name="home_menu_no_topic">Сэдвийн бичлэг алга — дараагийн мэдэгдлийн дараа дахин оролдоно уу.</string>
     <string name="home_menu_manage_categories">Ангиллуудыг удирдах</string>
+    <plurals name="home_unread">
+        <item quantity="one">%1$s уншаагүй мэдэгдэл</item>
+        <item quantity="other">%1$s уншаагүй мэдэгдэл</item>
+    </plurals>
 </resources>

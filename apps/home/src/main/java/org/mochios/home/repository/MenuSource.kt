@@ -30,6 +30,9 @@ interface MenuSource {
     /** The unread count every app's bell shows. */
     val count: StateFlow<Int>
 
+    /** How many times the count has been read: what is unread may have changed each time it moves. */
+    val readings: StateFlow<Int>
+
     /** Start following the count, if nothing has yet. */
     fun follow()
 
@@ -69,6 +72,8 @@ class ServerMenuSource @Inject constructor(
     @param:ApplicationContext private val context: Context,
 ) : MenuSource {
     override val count: StateFlow<Int> = store.count
+
+    override val readings: StateFlow<Int> = store.readings
 
     override fun follow() = store.ensureStarted()
 

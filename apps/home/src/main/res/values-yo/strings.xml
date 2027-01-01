@@ -10,4 +10,8 @@
     <string name="home_menu_category_failed">Kò lè mú ẹ̀ka dòde</string>
     <string name="home_menu_no_topic">Kò sí àkọsílẹ̀ kókó síbẹ̀ — gbìyànjú lẹ́ẹ̀kan síi lẹ́yìn ìfìtọ́nisí tó kàn.</string>
     <string name="home_menu_manage_categories">Ṣàkóso àwọn ẹ̀ka</string>
+    <plurals name="home_unread">
+        <item quantity="one">%1$s ìfitónilétí tí a kò kà</item>
+        <item quantity="other">%1$s ìfitónilétí tí a kò kà</item>
+    </plurals>
 </resources>

@@ -10,4 +10,8 @@
     <string name="home_menu_category_failed">კატეგორიის განახლება ვერ მოხერხდა</string>
     <string name="home_menu_no_topic">თემის ჩანაწერი ჯერ არ არის — სცადეთ ხელახლა შემდეგი შეტყობინების შემდეგ.</string>
     <string name="home_menu_manage_categories">კატეგორიების მართვა</string>
+    <plurals name="home_unread">
+        <item quantity="one">%1$s წაუკითხავი შეტყობინება</item>
+        <item quantity="other">%1$s წაუკითხავი შეტყობინება</item>
+    </plurals>
 </resources>

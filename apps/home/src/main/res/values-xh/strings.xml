@@ -10,4 +10,8 @@
     <string name="home_menu_category_failed">Ayiphumelelanga ukuhlaziya udidi</string>
     <string name="home_menu_no_topic">Akukho rekhodi yomxholo okwangoku — zama kwakhona emva kwesaziso esilandelayo.</string>
     <string name="home_menu_manage_categories">Lawula iindidi</string>
+    <plurals name="home_unread">
+        <item quantity="one">%1$s isaziso esingafundwanga</item>
+        <item quantity="other">%1$s izaziso ezingafundwanga</item>
+    </plurals>
 </resources>

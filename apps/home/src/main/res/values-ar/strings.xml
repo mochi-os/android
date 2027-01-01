@@ -10,4 +10,12 @@
     <string name="home_menu_category_failed">فشل تحديث الفئة</string>
     <string name="home_menu_no_topic">لا يوجد سجل موضوع بعد — حاول مرة أخرى بعد الإشعار التالي.</string>
     <string name="home_menu_manage_categories">إدارة الفئات</string>
+    <plurals name="home_unread">
+        <item quantity="zero">لا إشعارات غير مقروءة</item>
+        <item quantity="one">إشعار واحد غير مقروء</item>
+        <item quantity="two">إشعاران غير مقروءين</item>
+        <item quantity="few">%1$s إشعارات غير مقروءة</item>
+        <item quantity="many">%1$s إشعارًا غير مقروء</item>
+        <item quantity="other">%1$s إشعار غير مقروء</item>
+    </plurals>
 </resources>

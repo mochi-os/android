@@ -10,4 +10,8 @@
     <string name="home_menu_category_failed">Không cập nhật danh mục được</string>
     <string name="home_menu_no_topic">Chưa có bản ghi chủ đề — hãy thử lại sau thông báo tiếp theo.</string>
     <string name="home_menu_manage_categories">Quản lý danh mục</string>
+    <plurals name="home_unread">
+        <item quantity="one">%1$s thông báo chưa đọc</item>
+        <item quantity="other">%1$s thông báo chưa đọc</item>
+    </plurals>
 </resources>

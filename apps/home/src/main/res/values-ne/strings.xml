@@ -10,4 +10,8 @@
     <string name="home_menu_category_failed">वर्ग अद्यावधिक गर्न असफल</string>
     <string name="home_menu_no_topic">अहिलेसम्म कुनै टपिक रेकर्ड छैन — अर्को सूचना पछि फेरि प्रयास गर्नुहोस्।</string>
     <string name="home_menu_manage_categories">श्रेणीहरू व्यवस्थापन गर्नुहोस्</string>
+    <plurals name="home_unread">
+        <item quantity="one">%1$s नपढिएको सूचना</item>
+        <item quantity="other">%1$s नपढिएका सूचनाहरू</item>
+    </plurals>
 </resources>

@@ -10,4 +10,9 @@
     <string name="home_menu_category_failed">Neizdevās atjaunināt kategoriju</string>
     <string name="home_menu_no_topic">Vēl nav tēmas ieraksta — mēģiniet vēlreiz pēc nākamā paziņojuma.</string>
     <string name="home_menu_manage_categories">Pārvaldīt kategorijas</string>
+    <plurals name="home_unread">
+        <item quantity="zero">%1$s neizlasītu paziņojumu</item>
+        <item quantity="one">%1$s neizlasīts paziņojums</item>
+        <item quantity="other">%1$s neizlasīti paziņojumi</item>
+    </plurals>
 </resources>

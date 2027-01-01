@@ -10,4 +10,8 @@
     <string name="home_menu_category_failed">No s\'ha pogut actualitzar la categoria</string>
     <string name="home_menu_no_topic">Encara no hi ha cap registre de tema; torna-ho a provar després de la pròxima notificació.</string>
     <string name="home_menu_manage_categories">Gestiona les categories</string>
+    <plurals name="home_unread">
+        <item quantity="one">%1$s notificació no llegida</item>
+        <item quantity="other">%1$s notificacions no llegides</item>
+    </plurals>
 </resources>

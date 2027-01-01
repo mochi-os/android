@@ -10,4 +10,10 @@
     <string name="home_menu_category_failed">Nie udało się zaktualizować kategorii</string>
     <string name="home_menu_no_topic">Brak jeszcze rekordu tematu — spróbuj ponownie po następnym powiadomieniu.</string>
     <string name="home_menu_manage_categories">Zarządzaj kategoriami</string>
+    <plurals name="home_unread">
+        <item quantity="one">%1$s nieprzeczytane powiadomienie</item>
+        <item quantity="few">%1$s nieprzeczytane powiadomienia</item>
+        <item quantity="many">%1$s nieprzeczytanych powiadomień</item>
+        <item quantity="other">%1$s nieprzeczytanego powiadomienia</item>
+    </plurals>
 </resources>

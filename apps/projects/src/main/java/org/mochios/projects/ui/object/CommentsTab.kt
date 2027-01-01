@@ -24,6 +24,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AttachFile
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.AssistChip
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -58,6 +59,8 @@ import org.mochios.android.ui.components.ComposeBar
 import org.mochios.android.ui.components.ComposeBarAttachments
 import org.mochios.android.ui.components.ComposeBarDefaults
 import org.mochios.android.ui.components.FileKindPreview
+import org.mochios.android.ui.components.InlineErrorState
+import org.mochios.android.ui.components.LoadState
 import org.mochios.android.ui.components.MentionSuggestion
 import org.mochios.android.ui.components.MochiIconButton
 import org.mochios.android.ui.components.Reading
@@ -144,6 +147,9 @@ fun CommentsTab(
     /** Saves an edit; the second argument ends it once the server has it, so a refused edit stays open. */
     onUpdateComment: (CommentEdit, () -> Unit) -> Unit,
     onDeleteComment: (String) -> Unit,
+    /** Where the first reading of [comments] stands; [onRetry] asks for them again after a failed one. */
+    load: LoadState = LoadState.Idle,
+    onRetry: () -> Unit = {},
     onSearchUsers: (suspend (String) -> List<MentionSuggestion>)? = null,
     /** The files of a comment being sent, shown in the composer until it is in. */
     upload: Upload? = null,
@@ -172,11 +178,15 @@ fun CommentsTab(
                     .padding(32.dp),
                 contentAlignment = Alignment.Center
             ) {
-                Text(
-                    text = stringResource(R.string.projects_comment_empty),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
+                when (load) {
+                    LoadState.Loading -> CircularProgressIndicator()
+                    is LoadState.Failed -> InlineErrorState(error = load.error, onRetry = onRetry)
+                    LoadState.Idle -> Text(
+                        text = stringResource(R.string.projects_comment_empty),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
             }
         } else {
             LazyColumn(

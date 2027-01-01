@@ -10,4 +10,8 @@
     <string name="home_menu_category_failed">Échec de la mise à jour de la catégorie</string>
     <string name="home_menu_no_topic">Aucun enregistrement de sujet pour le moment — réessayez après la prochaine notification.</string>
     <string name="home_menu_manage_categories">Gérer les catégories</string>
+    <plurals name="home_unread">
+        <item quantity="one">%1$s notification non lue</item>
+        <item quantity="other">%1$s notifications non lues</item>
+    </plurals>
 </resources>

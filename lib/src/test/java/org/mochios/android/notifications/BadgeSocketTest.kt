@@ -16,6 +16,7 @@ import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
 import okhttp3.mockwebserver.RecordedRequest
 import org.junit.After
+import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -114,6 +115,18 @@ class BadgeSocketTest {
         while ("Bearer fresh" !in handshakes) {
             check(System.currentTimeMillis() < deadline) { "no fresh handshake: $handshakes" }
             Thread.sleep(20)
+        }
+    }
+
+    /** One notification arriving as another is read leaves the count as it was, and still has to be heard of. */
+    @Test
+    fun `each reading of the count is told apart from one that came out the same`() {
+        runBlocking {
+            store.refresh()
+            val first = store.readings.value
+            store.refresh()
+            assertEquals(0, store.count.value)
+            assertEquals(first + 1, store.readings.value)
         }
     }
 }

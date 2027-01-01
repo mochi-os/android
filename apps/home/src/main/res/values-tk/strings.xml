@@ -10,4 +10,8 @@
     <string name="home_menu_category_failed">Kategoriýa täzelenmedi</string>
     <string name="home_menu_no_topic">Heniz mowzuk ýazgysy ýok — indiki bildirişden soň gaýtadan synanyşyň.</string>
     <string name="home_menu_manage_categories">Kategoriýalary dolandyr</string>
+    <plurals name="home_unread">
+        <item quantity="one">%1$s okalmadyk bildiriş</item>
+        <item quantity="other">%1$s okalmadyk bildiriş</item>
+    </plurals>
 </resources>

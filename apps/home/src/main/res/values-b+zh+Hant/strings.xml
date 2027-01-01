@@ -10,4 +10,8 @@
     <string name="home_menu_category_failed">更新類別失敗</string>
     <string name="home_menu_no_topic">尚無主題記錄 — 請在下次通知後再試一次。</string>
     <string name="home_menu_manage_categories">管理類別</string>
+    <plurals name="home_unread">
+        <item quantity="one">%1$s 則未讀通知</item>
+        <item quantity="other">%1$s 則未讀通知</item>
+    </plurals>
 </resources>

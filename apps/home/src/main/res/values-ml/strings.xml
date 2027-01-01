@@ -10,4 +10,8 @@
     <string name="home_menu_category_failed">വിഭാഗം പുതുക്കുന്നതിൽ പരാജയപ്പെട്ടു</string>
     <string name="home_menu_no_topic">വിഷയ റെക്കോർഡ് ഇതുവരെയില്ല — അടുത്ത അറിയിപ്പിന് ശേഷം വീണ്ടും ശ്രമിക്കുക.</string>
     <string name="home_menu_manage_categories">വിഭാഗങ്ങൾ നിയന്ത്രിക്കുക</string>
+    <plurals name="home_unread">
+        <item quantity="one">%1$s വായിക്കാത്ത അറിയിപ്പ്</item>
+        <item quantity="other">%1$s വായിക്കാത്ത അറിയിപ്പുകൾ</item>
+    </plurals>
 </resources>

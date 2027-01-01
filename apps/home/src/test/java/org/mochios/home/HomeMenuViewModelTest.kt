@@ -43,6 +43,7 @@ class HomeMenuViewModelTest {
 
     private class Source : MenuSource {
         override val count: StateFlow<Int> = MutableStateFlow(0)
+        override val readings: StateFlow<Int> = MutableStateFlow(0)
         var followed = false
         var recounts = 0
         var unread = listOf<MochiNotification>()

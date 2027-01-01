@@ -10,4 +10,8 @@
     <string name="home_menu_category_failed">ምድብን ማዘመን አልተሳካም</string>
     <string name="home_menu_no_topic">እስካሁን የርዕስ መዝገብ የለም — ከቀጣዩ ማሳወቂያ በኋላ እንደገና ይሞክሩ።</string>
     <string name="home_menu_manage_categories">ምድቦችን ያስተዳድሩ</string>
+    <plurals name="home_unread">
+        <item quantity="one">%1$s ያልተነበበ ማሳወቂያ</item>
+        <item quantity="other">%1$s ያልተነበቡ ማሳወቂያዎች</item>
+    </plurals>
 </resources>

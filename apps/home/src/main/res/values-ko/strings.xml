@@ -10,4 +10,8 @@
     <string name="home_menu_category_failed">카테고리 업데이트에 실패했어요</string>
     <string name="home_menu_no_topic">아직 토픽 기록이 없어요 — 다음 알림 후에 다시 시도해 주세요.</string>
     <string name="home_menu_manage_categories">카테고리 관리</string>
+    <plurals name="home_unread">
+        <item quantity="one">읽지 않은 알림 %1$s개</item>
+        <item quantity="other">읽지 않은 알림 %1$s개</item>
+    </plurals>
 </resources>

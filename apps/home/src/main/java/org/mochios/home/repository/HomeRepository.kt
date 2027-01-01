@@ -22,12 +22,14 @@ import javax.inject.Singleton
 /**
  * One app on the home grid: [name] is the app as the client knows it, which
  * is the path the server serves it at; [label] is its name in the user's
- * language; [highlight] asks for attention.
+ * language; [highlight] asks for attention; [app] is its id, which its
+ * notifications carry.
  */
 data class Tile(
     val name: String,
     val label: String,
     val highlight: Boolean = false,
+    val app: String = "",
 )
 
 /**
@@ -49,7 +51,7 @@ fun grid(response: IconsResponse): Grid {
     val tiles = response.icons
         .filter { icon -> icon.link.isNotBlank() && icon.name.isNotBlank() && launchable(icon.link) }
         .distinctBy { icon -> icon.link.lowercase() }
-        .map { icon -> Tile(name = icon.link.lowercase(), label = icon.name, highlight = icon.highlight) }
+        .map { icon -> Tile(name = icon.link.lowercase(), label = icon.name, highlight = icon.highlight, app = icon.id) }
         .sortedWith(compareBy(NaturalCompare) { tile -> tile.label })
     return Grid(
         tiles = tiles,

@@ -10,4 +10,11 @@
     <string name="home_menu_category_failed">Theip ar nuashonrú catagóire</string>
     <string name="home_menu_no_topic">Níl aon taifead ábhair fós — bain triail eile as tar éis an chéad fhógra eile.</string>
     <string name="home_menu_manage_categories">Bainistigh catagóirí</string>
+    <plurals name="home_unread">
+        <item quantity="one">%1$s fhógra gan léamh</item>
+        <item quantity="two">%1$s fhógra gan léamh</item>
+        <item quantity="few">%1$s fhógra gan léamh</item>
+        <item quantity="many">%1$s bhfógra gan léamh</item>
+        <item quantity="other">%1$s fógra gan léamh</item>
+    </plurals>
 </resources>

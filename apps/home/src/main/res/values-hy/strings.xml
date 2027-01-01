@@ -10,4 +10,8 @@
     <string name="home_menu_category_failed">Չհաջողվեց թարմացնել կատեգորիան</string>
     <string name="home_menu_no_topic">Դեռ թեմայի գրառում չկա — փորձեք նորից հաջորդ ծանուցումից հետո։</string>
     <string name="home_menu_manage_categories">Կառավարել կատեգորիաները</string>
+    <plurals name="home_unread">
+        <item quantity="one">%1$s չկարդացված ծանուցում</item>
+        <item quantity="other">%1$s չկարդացված ծանուցում</item>
+    </plurals>
 </resources>

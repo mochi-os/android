@@ -10,4 +10,7 @@
     <string name="home_menu_category_failed">အမျိုးအစား ပြင်ဆင်၍ မရပါ</string>
     <string name="home_menu_no_topic">ခေါင်းစဉ် မှတ်တမ်း မရှိသေးပါ — နောက်အသိပေးချက်ပြီးနောက် ထပ်စမ်းကြည့်ပါ။</string>
     <string name="home_menu_manage_categories">အမျိုးအစားများ စီမံရန်</string>
+    <plurals name="home_unread">
+        <item quantity="other">မဖတ်ရသေးသော အကြောင်းကြားချက် %1$s ခု</item>
+    </plurals>
 </resources>

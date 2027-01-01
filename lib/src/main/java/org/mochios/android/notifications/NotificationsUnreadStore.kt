@@ -19,6 +19,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import org.mochios.android.auth.SessionManager
 import org.mochios.android.model.WebSocketEvent
@@ -45,6 +46,15 @@ class NotificationsUnreadStore @Inject constructor(
 
     private val _count = MutableStateFlow(0)
     val count: StateFlow<Int> = _count.asStateFlow()
+
+    private val _readings = MutableStateFlow(0)
+
+    /**
+     * How many times the count has been read. It moves whenever what is unread
+     * may have changed, where [count] stays as it was if one notification
+     * arrives as another is read.
+     */
+    val readings: StateFlow<Int> = _readings.asStateFlow()
 
     private var subscriptionId: String? = null
     private var connectionId: String? = null
@@ -92,6 +102,7 @@ class NotificationsUnreadStore @Inject constructor(
         try {
             _count.value = repository.count().count
             countedAt = SystemClock.elapsedRealtime()
+            _readings.update { it + 1 }
         } catch (e: Exception) {
             currentCoroutineContext().ensureActive()
             Failures.log(TAG, "refresh", e)

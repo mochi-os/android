@@ -6,9 +6,13 @@
 package org.mochios.settings.ui.systemusers
 
 import android.os.Looper
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -32,6 +36,7 @@ import org.mochios.android.auth.PasskeyManager
 import org.mochios.android.auth.SessionManager
 import org.mochios.android.auth.TokenApi
 import org.mochios.android.i18n.AppContext
+import org.mochios.android.R as MochiR
 import org.mochios.settings.R
 import org.mochios.settings.api.AccountApi
 import org.mochios.settings.api.SystemUsersApi
@@ -45,6 +50,7 @@ import org.robolectric.annotation.Config
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import java.net.URLDecoder
+import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
@@ -67,6 +73,13 @@ class SystemUsersFailuresTest {
 
     /** Whether the list says the server's core can lift a sign-in lock. */
     @Volatile private var unlockable = true
+
+    /** What a user's sessions answer, by user; each waits for its latch in [held] first. */
+    private val sessions = ConcurrentHashMap<String, MockResponse>()
+    private val held = ConcurrentHashMap<String, CountDownLatch>()
+
+    /** The users whose sessions were asked for, in order. */
+    private val asked = CopyOnWriteArrayList<String>()
 
     /** The forms the unlock action was sent. */
     private val unlocks = CopyOnWriteArrayList<Map<String, String>>()
@@ -114,6 +127,12 @@ class SystemUsersFailuresTest {
                         page(body)
                     }
                     "settings/-/system/users/create" -> created
+                    "settings/-/system/users/sessions" -> {
+                        val user = form(request.body.readUtf8())["uid"].orEmpty()
+                        asked += user
+                        held[user]?.await(5, TimeUnit.SECONDS)
+                        sessions[user] ?: json("""{"sessions": []}""")
+                    }
                     "settings/-/system/users/unlock" -> {
                         unlocks += form(request.body.readUtf8())
                         json("""{"data": {"ok": true}}""")
@@ -127,6 +146,7 @@ class SystemUsersFailuresTest {
     @After
     fun end() {
         gate?.countDown()
+        held.values.forEach { latch -> latch.countDown() }
         collector?.cancel()
         server.shutdown()
     }
@@ -201,6 +221,46 @@ class SystemUsersFailuresTest {
     }
 
     private fun shown(text: String) = rule.onAllNodes(hasText(text)).fetchSemanticsNodes().isNotEmpty()
+
+    /** They used to be read as none, with the reason in a snackbar under the dialog. */
+    @Test
+    fun `sessions that fail to load say why in their dialog with a retry, not that there are none`() {
+        sessions["u0"] = json("""{"error": "The sessions are away"}""", 502)
+        val model = model()
+        rule.setContent { SystemUsersScreen(onBack = {}, viewModel = model) }
+        rule.onAllNodes(hasContentDescription(context.getString(R.string.system_users_open_actions))).onFirst().performClick()
+        rule.onNodeWithText(context.getString(R.string.system_users_manage_sessions)).performClick()
+        until { model.uiState.value.sessionsError != null }
+        rule.waitForIdle()
+        assertEquals(true, shown("The sessions are away"))
+        assertEquals(false, shown(context.getString(R.string.system_users_sessions_empty)))
+        assertEquals(emptyList<String>(), messages)
+
+        sessions["u0"] = json("""{"sessions": [{"id": "s1", "address": "192.0.2.1"}]}""")
+        rule.onNodeWithText(context.getString(MochiR.string.common_retry)).performClick()
+        until { model.uiState.value.sessions.isNotEmpty() }
+        rule.waitForIdle()
+        assertNull(model.uiState.value.sessionsError)
+        assertEquals(true, shown("192.0.2.1"))
+    }
+
+    /** One user's sessions, answered after their dialog closed, used to fill the next user's. */
+    @Test
+    fun `a closed dialog's late answer does not fill the next user's`() {
+        held["u0"] = CountDownLatch(1)
+        sessions["u0"] = json("""{"sessions": [{"id": "s0"}]}""")
+        sessions["u1"] = json("""{"sessions": [{"id": "s1"}]}""")
+        val model = model()
+        model.loadSessions("u0")
+        until { "u0" in asked }
+        model.clearSessions()
+        model.loadSessions("u1")
+        until { model.uiState.value.sessions.isNotEmpty() }
+        held["u0"]!!.countDown()
+        val settled = System.currentTimeMillis() + 300
+        until { System.currentTimeMillis() > settled }
+        assertEquals(listOf("s1"), model.uiState.value.sessions.map { it.id })
+    }
 
     /** The pager used to be hidden while a search was active, so matches past the first page were out of reach. */
     @Test

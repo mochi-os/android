@@ -10,4 +10,8 @@
     <string name="home_menu_category_failed">విభాగాన్ని నవీకరించడంలో విఫలమైంది</string>
     <string name="home_menu_no_topic">ఇంకా టాపిక్ రికార్డ్ లేదు — తదుపరి నోటిఫికేషన్ తర్వాత మళ్లీ ప్రయత్నించండి.</string>
     <string name="home_menu_manage_categories">వర్గాలను నిర్వహించండి</string>
+    <plurals name="home_unread">
+        <item quantity="one">%1$s చదవని నోటిఫికేషన్</item>
+        <item quantity="other">%1$s చదవని నోటిఫికేషన్‌లు</item>
+    </plurals>
 </resources>

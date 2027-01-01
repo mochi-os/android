@@ -10,4 +10,8 @@
     <string name="home_menu_category_failed">Kategooria värskendamine ebaõnnestus</string>
     <string name="home_menu_no_topic">Teemakirjet veel pole — proovi uuesti pärast järgmist teavitust.</string>
     <string name="home_menu_manage_categories">Halda kategooriaid</string>
+    <plurals name="home_unread">
+        <item quantity="one">%1$s lugemata teatis</item>
+        <item quantity="other">%1$s lugemata teatist</item>
+    </plurals>
 </resources>

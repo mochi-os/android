@@ -10,4 +10,8 @@
     <string name="home_menu_category_failed">Kon nie kategorie opdateer nie</string>
     <string name="home_menu_no_topic">Nog geen onderwerprekord nie — probeer weer na die volgende kennisgewing.</string>
     <string name="home_menu_manage_categories">Bestuur kategorieë</string>
+    <plurals name="home_unread">
+        <item quantity="one">%1$s ongeleeste kennisgewing</item>
+        <item quantity="other">%1$s ongeleeste kennisgewings</item>
+    </plurals>
 </resources>

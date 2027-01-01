@@ -10,4 +10,8 @@
     <string name="home_menu_category_failed">Mana categoríata musuqchayta atinchu</string>
     <string name="home_menu_no_topic">Manaraq tema registro kanchu — qatiq willaymanta kutimanta ruway.</string>
     <string name="home_menu_manage_categories">Categoríakunata kamachiy</string>
+    <plurals name="home_unread">
+        <item quantity="one">%1$s mana ñawinchasqa willakuy</item>
+        <item quantity="other">%1$s mana ñawinchasqa willakuykuna</item>
+    </plurals>
 </resources>

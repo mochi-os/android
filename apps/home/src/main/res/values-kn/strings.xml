@@ -10,4 +10,8 @@
     <string name="home_menu_category_failed">ವರ್ಗ ಅಪ್‌ಡೇಟ್ ಮಾಡಲು ವಿಫಲವಾಗಿದೆ</string>
     <string name="home_menu_no_topic">ಇನ್ನೂ ಯಾವುದೇ ಟಾಪಿಕ್ ರೆಕಾರ್ಡ್ ಇಲ್ಲ — ಮುಂದಿನ ನೋಟಿಫಿಕೇಶನ್ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
     <string name="home_menu_manage_categories">ವರ್ಗಗಳನ್ನು ನಿರ್ವಹಿಸಿ</string>
+    <plurals name="home_unread">
+        <item quantity="one">%1$s ಓದದ ಅಧಿಸೂಚನೆ</item>
+        <item quantity="other">%1$s ಓದದ ಅಧಿಸೂಚನೆಗಳು</item>
+    </plurals>
 </resources>

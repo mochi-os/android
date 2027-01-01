@@ -10,4 +10,8 @@
     <string name="home_menu_category_failed">श्रेणी अद्यतनित करण्यात अयशस्वी</string>
     <string name="home_menu_no_topic">अद्याप टॉपिक रेकॉर्ड नाही — पुढील नोटिफिकेशननंतर पुन्हा प्रयत्न करा.</string>
     <string name="home_menu_manage_categories">श्रेणी व्यवस्थापित करा</string>
+    <plurals name="home_unread">
+        <item quantity="one">%1$s न वाचलेली सूचना</item>
+        <item quantity="other">%1$s न वाचलेल्या सूचना</item>
+    </plurals>
 </resources>

@@ -22,12 +22,12 @@ import org.mochios.home.repository.grid
 class GridTest {
 
     private fun icon(link: String, name: String, highlight: Boolean = false) =
-        Icon(id = link, path = link, name = name, file = "images/icon.svg", link = link, highlight = highlight)
+        Icon(id = "$link-id", path = link, name = name, file = "images/icon.svg", link = link, highlight = highlight)
 
     @Test
     fun `apps the client has no module for are left out`() {
         val tiles = grid(IconsResponse(listOf(icon("feeds", "Feeds"), icon("air", "Air"), icon("help", "Help")))).tiles
-        assertEquals(listOf(Tile("feeds", "Feeds")), tiles)
+        assertEquals(listOf(Tile("feeds", "Feeds", app = "feeds-id")), tiles)
     }
 
     @Test
@@ -53,9 +53,9 @@ class GridTest {
     }
 
     @Test
-    fun `the server's own label and highlight carry through`() {
+    fun `the server's own label, highlight and app id carry through`() {
         val tile = grid(IconsResponse(listOf(icon("settings", "Einstellungen", highlight = true)))).tiles.single()
-        assertEquals(Tile("settings", "Einstellungen", highlight = true), tile)
+        assertEquals(Tile("settings", "Einstellungen", highlight = true, app = "settings-id"), tile)
     }
 
     @Test
@@ -82,7 +82,7 @@ class GridTest {
             IconsResponse::class.java,
         )
         val built = grid(response)
-        assertEquals(listOf(Tile("chat", "Chat")), built.tiles)
+        assertEquals(listOf(Tile("chat", "Chat", app = "chat")), built.tiles)
         assertEquals("rounded", built.mask)
         assertEquals("#112233", built.background)
     }

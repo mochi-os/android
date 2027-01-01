@@ -10,4 +10,8 @@
     <string name="home_menu_category_failed">Категорияны жаңылоо ишке ашкан жок</string>
     <string name="home_menu_no_topic">Тема жазуусу азырынча жок — кийинки билдирмеден кийин кайра аракет кылыңыз.</string>
     <string name="home_menu_manage_categories">Категорияларды башкаруу</string>
+    <plurals name="home_unread">
+        <item quantity="one">%1$s окулбаган билдирүү</item>
+        <item quantity="other">%1$s окулбаган билдирүү</item>
+    </plurals>
 </resources>

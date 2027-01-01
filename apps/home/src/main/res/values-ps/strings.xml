@@ -10,4 +10,8 @@
     <string name="home_menu_category_failed">د کټګورۍ تازه کولو پاتې راغلل</string>
     <string name="home_menu_no_topic">تر اوسه د موضوع هیڅ ریکارډ نشته — د راتلونکې خبرتیا وروسته بیا هڅه وکړئ.</string>
     <string name="home_menu_manage_categories">کټګورۍ اداره کړئ</string>
+    <plurals name="home_unread">
+        <item quantity="one">%1$s نالوستې خبرتیا</item>
+        <item quantity="other">%1$s نالوستې خبرتیاوې</item>
+    </plurals>
 </resources>

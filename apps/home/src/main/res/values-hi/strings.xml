@@ -10,4 +10,8 @@
     <string name="home_menu_category_failed">श्रेणी अपडेट करने में विफल</string>
     <string name="home_menu_no_topic">अभी तक कोई टॉपिक रिकॉर्ड नहीं — अगले नोटिफ़िकेशन के बाद फिर से प्रयास करें।</string>
     <string name="home_menu_manage_categories">श्रेणियाँ प्रबंधित करें</string>
+    <plurals name="home_unread">
+        <item quantity="one">%1$s अपठित सूचना</item>
+        <item quantity="other">%1$s अपठित सूचनाएँ</item>
+    </plurals>
 </resources>

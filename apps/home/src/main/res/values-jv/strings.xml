@@ -10,4 +10,7 @@
     <string name="home_menu_category_failed">Gagal nganyari kategori</string>
     <string name="home_menu_no_topic">Durung ana cathetan topik — coba manèh sawisé notifikasi sabanjure.</string>
     <string name="home_menu_manage_categories">Kelola kategori</string>
+    <plurals name="home_unread">
+        <item quantity="other">%1$s notifikasi sing durung diwaca</item>
+    </plurals>
 </resources>

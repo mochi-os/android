@@ -63,6 +63,8 @@ internal fun mergeActivity(first: List<Activity>, second: List<Activity>): List<
 data class ObjectDetailUiState(
     val obj: ProjectObject? = null,
     val comments: List<Comment> = emptyList(),
+    /** Where the first reading of [comments] stands, so a failed one does not pass for an item with none. */
+    val commentsLoad: LoadState = LoadState.Idle,
     /** The history read so far, newest first. */
     val activity: List<Activity> = emptyList(),
     /** Where reading the history's next page stands; the first page's failure included. */
@@ -71,6 +73,8 @@ data class ObjectDetailUiState(
     val activityMore: Boolean = true,
     val requests: List<MergeRequest> = emptyList(),
     val attachments: List<Attachment> = emptyList(),
+    /** Where the first reading of [attachments] stands. */
+    val attachmentsLoad: LoadState = LoadState.Idle,
     val outgoingLinks: List<Link> = emptyList(),
     val incomingLinks: List<Link> = emptyList(),
     val isWatching: Boolean = false,
@@ -205,6 +209,8 @@ class ObjectDetailViewModel @Inject constructor(
             obj = carried,
             access = access,
             isLoading = carried == null,
+            commentsLoad = LoadState.Loading,
+            attachmentsLoad = LoadState.Loading,
             // The signed-in person's repositories, not this object's: kept for
             // the next object, which ensureRepositories will not fetch again.
             repositories = _uiState.value.repositories,
@@ -420,16 +426,27 @@ class ObjectDetailViewModel @Inject constructor(
 
     // ---- Comments ----
 
-    private fun loadComments() {
+    /**
+     * Reads the comments: as the item opens, after a change to them, and from
+     * Retry. A failure is said until they have been read once; after that it
+     * leaves them as they were.
+     */
+    fun loadComments() {
         val objectId = currentObjectId
+        if (_uiState.value.commentsLoad is LoadState.Failed) {
+            _uiState.value = _uiState.value.copy(commentsLoad = LoadState.Loading)
+        }
         viewModelScope.launch {
             try {
                 val comments = repository.getComments(currentProjectId, objectId)
                 if (objectId != currentObjectId) return@launch
-                _uiState.value = _uiState.value.copy(comments = comments)
+                _uiState.value = _uiState.value.copy(comments = comments, commentsLoad = LoadState.Idle)
             } catch (e: CancellationException) {
                 throw e
-            } catch (_: Exception) { }
+            } catch (e: Exception) {
+                if (objectId != currentObjectId || _uiState.value.commentsLoad == LoadState.Idle) return@launch
+                _uiState.value = _uiState.value.copy(commentsLoad = LoadState.Failed(e.toMochiError()))
+            }
         }
     }
 
@@ -451,7 +468,7 @@ class ObjectDetailViewModel @Inject constructor(
                         }.getOrNull()
                         if (objectId == currentObjectId) {
                             if (comments != null) {
-                                _uiState.value = _uiState.value.copy(comments = comments)
+                                _uiState.value = _uiState.value.copy(comments = comments, commentsLoad = LoadState.Idle)
                             } else {
                                 refreshSlice("comments") { loadComments() }
                             }
@@ -497,7 +514,7 @@ class ObjectDetailViewModel @Inject constructor(
                         }.getOrNull()
                         if (objectId == currentObjectId) {
                             if (comments != null) {
-                                _uiState.value = _uiState.value.copy(comments = comments)
+                                _uiState.value = _uiState.value.copy(comments = comments, commentsLoad = LoadState.Idle)
                             } else {
                                 refreshSlice("comments") { loadComments() }
                             }
@@ -798,16 +815,23 @@ class ObjectDetailViewModel @Inject constructor(
 
     // ---- Attachments ----
 
-    private fun loadAttachments() {
+    /** Reads the files, as [loadComments] does the comments. */
+    fun loadAttachments() {
         val objectId = currentObjectId
+        if (_uiState.value.attachmentsLoad is LoadState.Failed) {
+            _uiState.value = _uiState.value.copy(attachmentsLoad = LoadState.Loading)
+        }
         viewModelScope.launch {
             try {
                 val attachments = repository.getAttachments(currentProjectId, objectId)
                 if (objectId != currentObjectId) return@launch
-                _uiState.value = _uiState.value.copy(attachments = attachments)
+                _uiState.value = _uiState.value.copy(attachments = attachments, attachmentsLoad = LoadState.Idle)
             } catch (e: CancellationException) {
                 throw e
-            } catch (_: Exception) { }
+            } catch (e: Exception) {
+                if (objectId != currentObjectId || _uiState.value.attachmentsLoad == LoadState.Idle) return@launch
+                _uiState.value = _uiState.value.copy(attachmentsLoad = LoadState.Failed(e.toMochiError()))
+            }
         }
     }
 
@@ -830,7 +854,8 @@ class ObjectDetailViewModel @Inject constructor(
                         }.getOrNull()
                         if (objectId == currentObjectId) {
                             if (attachments != null) {
-                                _uiState.value = _uiState.value.copy(attachments = attachments)
+                                _uiState.value =
+                                    _uiState.value.copy(attachments = attachments, attachmentsLoad = LoadState.Idle)
                             } else {
                                 refreshSlice("attachments") { loadAttachments() }
                             }

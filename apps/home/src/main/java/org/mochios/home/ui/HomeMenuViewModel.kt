@@ -57,6 +57,10 @@ data class CategoryPicker(
     val error: MochiError? = null,
 )
 
+/** How many of [notifications] each app has, by the app's id, which stays the same when its path changes. */
+internal fun unreadByApp(notifications: List<MochiNotification>): Map<String, Int> =
+    notifications.filter { it.app.isNotBlank() }.groupingBy { it.app }.eachCount()
+
 @HiltViewModel
 class HomeMenuViewModel @Inject constructor(
     private val source: MenuSource,
@@ -77,6 +81,9 @@ class HomeMenuViewModel @Inject constructor(
     /** The unread count the avatar carries, shared with every app's bell. */
     val count: StateFlow<Int> = source.count
 
+    /** Moves each time the unread list may have changed, for the home screen to read it again. */
+    val readings: StateFlow<Int> = source.readings
+
     // Whether the server has said who is signed in: until it has, each return
     // to the home screen asks again.
     private var known = false
@@ -84,6 +91,9 @@ class HomeMenuViewModel @Inject constructor(
     // The reading of who is signed in and their accent under way, if any:
     // the screen's first return arrives while the start's is still asking.
     private var reading: Job? = null
+
+    // The reading of the unread list under way, if any.
+    private var refreshing: Job? = null
 
     init {
         source.follow()
@@ -126,9 +136,13 @@ class HomeMenuViewModel @Inject constructor(
         }
     }
 
-    /** Fetch the unread notifications again; called as the menu opens and as the count moves. */
+    /**
+     * Fetch the unread notifications again; called as the menu opens and as
+     * they may have changed. Only the latest call's answer is kept.
+     */
     fun refresh() {
-        viewModelScope.launch {
+        refreshing?.cancel()
+        refreshing = viewModelScope.launch {
             try {
                 val list = source.unread()
                 _state.update { it.copy(unread = list, loading = false, error = null) }

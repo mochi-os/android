@@ -10,4 +10,8 @@
     <string name="home_menu_category_failed">Неуспешно ажурирање на категорија</string>
     <string name="home_menu_no_topic">Сè уште нема запис за темата — обидете се повторно по следното известување.</string>
     <string name="home_menu_manage_categories">Управувај со категориите</string>
+    <plurals name="home_unread">
+        <item quantity="one">%1$s непрочитано известување</item>
+        <item quantity="other">%1$s непрочитани известувања</item>
+    </plurals>
 </resources>

@@ -10,4 +10,10 @@
     <string name="home_menu_category_failed">Не вдалося оновити категорію</string>
     <string name="home_menu_no_topic">Запису про тему ще немає — спробуйте ще раз після наступного сповіщення.</string>
     <string name="home_menu_manage_categories">Керувати категоріями</string>
+    <plurals name="home_unread">
+        <item quantity="one">%1$s непрочитане сповіщення</item>
+        <item quantity="few">%1$s непрочитаних сповіщення</item>
+        <item quantity="many">%1$s непрочитаних сповіщень</item>
+        <item quantity="other">%1$s непрочитаного сповіщення</item>
+    </plurals>
 </resources>

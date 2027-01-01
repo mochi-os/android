@@ -33,6 +33,8 @@ import org.mochios.android.R as MochiR
 import org.mochios.android.files.Upload
 import org.mochios.android.model.Attachment
 import org.mochios.android.ui.components.AttachmentGallery
+import org.mochios.android.ui.components.InlineErrorState
+import org.mochios.android.ui.components.LoadState
 import org.mochios.android.ui.components.MochiAlertDialog
 import org.mochios.android.ui.components.MochiIconButton
 import org.mochios.android.ui.components.UploadFiles
@@ -45,7 +47,7 @@ import org.mochios.crm.R
  * the files of an [upload] in flight show above the gallery until it ends.
  * Without [onAddAttachments] nothing can be added, and without
  * [onDeleteAttachment] nothing deleted; with neither and no files the section
- * is left out, as the web's read-only one is.
+ * is left out, as the web's read-only one is, unless reading them failed.
  */
 @Composable
 fun AttachmentsSection(
@@ -54,8 +56,11 @@ fun AttachmentsSection(
     upload: Upload?,
     onAddAttachments: ((List<Uri>) -> Unit)?,
     onDeleteAttachment: ((String) -> Unit)?,
+    /** Where the first reading of [attachments] stands; [onRetry] asks for them again after a failed one. */
+    load: LoadState = LoadState.Idle,
+    onRetry: () -> Unit = {},
 ) {
-    if (onAddAttachments == null && attachments.isEmpty() && upload == null) return
+    if (onAddAttachments == null && attachments.isEmpty() && upload == null && load !is LoadState.Failed) return
 
     var pendingDelete by remember { mutableStateOf<Attachment?>(null) }
 
@@ -103,7 +108,11 @@ fun AttachmentsSection(
 
         UploadFiles(upload, modifier = Modifier.padding(vertical = 8.dp))
 
-        if (ordered.isEmpty() && upload == null) {
+        if (ordered.isEmpty() && load is LoadState.Failed) {
+            InlineErrorState(error = load.error, onRetry = onRetry)
+        } else if (ordered.isEmpty() && load == LoadState.Loading) {
+            CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
+        } else if (ordered.isEmpty() && upload == null) {
             Text(
                 stringResource(R.string.crm_attachment_empty),
                 style = MaterialTheme.typography.bodySmall,

@@ -10,4 +10,10 @@
     <string name="home_menu_category_failed">Не ўдалося абнавіць катэгорыю</string>
     <string name="home_menu_no_topic">Запісу тэмы яшчэ няма — паспрабуйце пасля наступнага апавяшчэння.</string>
     <string name="home_menu_manage_categories">Кіраваць катэгорыямі</string>
+    <plurals name="home_unread">
+        <item quantity="one">%1$s непрачытанае апавяшчэнне</item>
+        <item quantity="few">%1$s непрачытаных апавяшчэнні</item>
+        <item quantity="many">%1$s непрачытаных апавяшчэнняў</item>
+        <item quantity="other">%1$s непрачытанага апавяшчэння</item>
+    </plurals>
 </resources>

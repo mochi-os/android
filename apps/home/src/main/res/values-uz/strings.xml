@@ -10,4 +10,8 @@
     <string name="home_menu_category_failed">Toifani yangilab boʻlmadi</string>
     <string name="home_menu_no_topic">Hozircha mavzu yozuvi yoʻq — keyingi bildirishnomadan keyin qayta urinib koʻring.</string>
     <string name="home_menu_manage_categories">Toifalarni boshqarish</string>
+    <plurals name="home_unread">
+        <item quantity="one">%1$s o\'qilmagan bildirishnoma</item>
+        <item quantity="other">%1$s o\'qilmagan bildirishnoma</item>
+    </plurals>
 </resources>

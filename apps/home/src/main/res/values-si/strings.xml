@@ -10,4 +10,8 @@
     <string name="home_menu_category_failed">කාණ්ඩය යාවත්කාලීන කිරීමට අසමත් විය</string>
     <string name="home_menu_no_topic">තවම මාතෘකා වාර්තාවක් නැත — ඊළඟ දැනුම්දීමෙන් පසු නැවත උත්සාහ කරන්න.</string>
     <string name="home_menu_manage_categories">ප්‍රවර්ග කළමනාකරණය කරන්න</string>
+    <plurals name="home_unread">
+        <item quantity="one">කියවා නැති දැනුම්දීම් %1$s</item>
+        <item quantity="other">කියවා නැති දැනුම්දීම් %1$s</item>
+    </plurals>
 </resources>

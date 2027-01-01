@@ -10,4 +10,8 @@
     <string name="home_menu_category_failed">Kategorie konnte nicht aktualisiert werden</string>
     <string name="home_menu_no_topic">Noch kein Themaeintrag — versuchen Sie es nach der nächsten Benachrichtigung erneut.</string>
     <string name="home_menu_manage_categories">Kategorien verwalten</string>
+    <plurals name="home_unread">
+        <item quantity="one">%1$s ungelesene Benachrichtigung</item>
+        <item quantity="other">%1$s ungelesene Benachrichtigungen</item>
+    </plurals>
 </resources>

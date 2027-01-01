@@ -10,4 +10,9 @@
     <string name="home_menu_category_failed">Actualizarea categoriei a eșuat</string>
     <string name="home_menu_no_topic">Încă nu există înregistrare de subiect — încearcă din nou după următoarea notificare.</string>
     <string name="home_menu_manage_categories">Gestionează categoriile</string>
+    <plurals name="home_unread">
+        <item quantity="one">%1$s notificare necitită</item>
+        <item quantity="few">%1$s notificări necitite</item>
+        <item quantity="other">%1$s de notificări necitite</item>
+    </plurals>
 </resources>

@@ -10,4 +10,8 @@
     <string name="home_menu_category_failed">Nabigong i-update ang category</string>
     <string name="home_menu_no_topic">Wala pang topic record — subukan muli pagkatapos ng susunod na notification.</string>
     <string name="home_menu_manage_categories">I-manage ang mga category</string>
+    <plurals name="home_unread">
+        <item quantity="one">%1$s hindi pa nababasang notification</item>
+        <item quantity="other">%1$s hindi pa nababasang notification</item>
+    </plurals>
 </resources>

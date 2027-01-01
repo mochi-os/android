@@ -10,4 +10,8 @@
     <string name="home_menu_category_failed">Gagal ngamutahirkeun katégori</string>
     <string name="home_menu_no_topic">Tacan aya catetan topik — coba deui sanggeus bewara salajengna.</string>
     <string name="home_menu_manage_categories">Kokolakeun katégori</string>
+    <plurals name="home_unread">
+        <item quantity="one">%1$s wawaran anu can dibaca</item>
+        <item quantity="other">%1$s wawaran anu can dibaca</item>
+    </plurals>
 </resources>

@@ -10,4 +10,10 @@
     <string name="home_menu_category_failed">Neuspešna posodobitev kategorije</string>
     <string name="home_menu_no_topic">Še ni zapisa o temi — poskusite znova po naslednjem obvestilu.</string>
     <string name="home_menu_manage_categories">Upravljanje kategorij</string>
+    <plurals name="home_unread">
+        <item quantity="one">%1$s neprebrano obvestilo</item>
+        <item quantity="two">%1$s neprebrani obvestili</item>
+        <item quantity="few">%1$s neprebrana obvestila</item>
+        <item quantity="other">%1$s neprebranih obvestil</item>
+    </plurals>
 </resources>

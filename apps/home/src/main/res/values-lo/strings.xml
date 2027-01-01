@@ -10,4 +10,7 @@
     <string name="home_menu_category_failed">ອັບເດດໝວດໝູ່ລົ້ມເຫຼວ</string>
     <string name="home_menu_no_topic">ຍັງບໍ່ມີບັນທຶກຫົວຂໍ້ — ລອງໃໝ່ຫຼັງຈາກການແຈ້ງເຕືອນຄັ້ງຕໍ່ໄປ.</string>
     <string name="home_menu_manage_categories">ຈັດການໝວດໝູ່</string>
+    <plurals name="home_unread">
+        <item quantity="other">ການແຈ້ງເຕືອນທີ່ຍັງບໍ່ໄດ້ອ່ານ %1$s ລາຍການ</item>
+    </plurals>
 </resources>

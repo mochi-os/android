@@ -10,4 +10,9 @@
     <string name="home_menu_category_failed">Nepodařilo se aktualizovat kategorii</string>
     <string name="home_menu_no_topic">Zatím žádný záznam o tématu — zkuste to znovu po dalším oznámení.</string>
     <string name="home_menu_manage_categories">Spravovat kategorie</string>
+    <plurals name="home_unread">
+        <item quantity="one">%1$s nepřečtené oznámení</item>
+        <item quantity="few">%1$s nepřečtená oznámení</item>
+        <item quantity="other">%1$s nepřečtených oznámení</item>
+    </plurals>
 </resources>

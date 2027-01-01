@@ -10,4 +10,8 @@
     <string name="home_menu_category_failed">ไม่สามารถอัปเดตหมวดหมู่ได้</string>
     <string name="home_menu_no_topic">ยังไม่มีบันทึกหัวข้อ — ลองอีกครั้งหลังการแจ้งเตือนครั้งถัดไป</string>
     <string name="home_menu_manage_categories">จัดการหมวดหมู่</string>
+    <plurals name="home_unread">
+        <item quantity="one">การแจ้งเตือนที่ยังไม่ได้อ่าน %1$s รายการ</item>
+        <item quantity="other">การแจ้งเตือนที่ยังไม่ได้อ่าน %1$s รายการ</item>
+    </plurals>
 </resources>

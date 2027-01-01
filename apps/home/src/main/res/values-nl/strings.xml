@@ -10,4 +10,8 @@
     <string name="home_menu_category_failed">Categorie bijwerken mislukt</string>
     <string name="home_menu_no_topic">Nog geen topic-record — probeer het opnieuw na de volgende melding.</string>
     <string name="home_menu_manage_categories">Categorieën beheren</string>
+    <plurals name="home_unread">
+        <item quantity="one">%1$s ongelezen melding</item>
+        <item quantity="other">%1$s ongelezen meldingen</item>
+    </plurals>
 </resources>

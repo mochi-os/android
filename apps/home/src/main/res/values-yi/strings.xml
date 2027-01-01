@@ -10,4 +10,8 @@
     <string name="home_menu_category_failed">ניט געלונגען צו דערהײַנטיקן קאַטעגאָריע</string>
     <string name="home_menu_no_topic">נאָך קיין טעמע רעקאָרד — פּרוּוו ווידער נאָך דער ווײַטערדיקער מעלדונג.</string>
     <string name="home_menu_manage_categories">פֿאַרוואַלטן קאַטעגאָריעס</string>
+    <plurals name="home_unread">
+        <item quantity="one">%1$s אומגעלײענטע מעלדונג</item>
+        <item quantity="other">%1$s אומגעלײענטע מעלדונגען</item>
+    </plurals>
 </resources>

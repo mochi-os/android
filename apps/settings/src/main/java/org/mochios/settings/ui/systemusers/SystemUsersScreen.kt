@@ -64,10 +64,12 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import org.mochios.android.api.MochiError
 import org.mochios.android.api.userMessage
 import org.mochios.android.i18n.LocalFormat
 import org.mochios.android.i18n.formatTimestamp
 import org.mochios.android.ui.components.ErrorState
+import org.mochios.android.ui.components.InlineErrorState
 import org.mochios.android.ui.components.MochiAlertDialog
 import org.mochios.android.ui.components.MochiCard
 import org.mochios.android.ui.components.MochiDropdownMenu
@@ -273,6 +275,8 @@ fun SystemUsersScreen(
             user = user,
             sessions = state.sessions,
             loading = state.sessionsLoadingFor == user.uid,
+            error = state.sessionsError,
+            onRetry = { viewModel.loadSessions(user.uid) },
             mutating = state.mutating,
             onRevoke = { sid -> viewModel.revokeSession(user.uid, sid) },
             onRevokeAll = { revokeAllConfirm = true },
@@ -634,6 +638,8 @@ private fun SessionsDialog(
     user: SystemUser,
     sessions: List<SystemUserSession>,
     loading: Boolean,
+    error: MochiError?,
+    onRetry: () -> Unit,
     mutating: Boolean,
     onRevoke: (String) -> Unit,
     onRevokeAll: () -> Unit,
@@ -650,6 +656,8 @@ private fun SessionsDialog(
                         modifier = Modifier.fillMaxWidth().padding(vertical = 24.dp),
                         contentAlignment = Alignment.Center,
                     ) { CircularProgressIndicator() }
+
+                    error != null -> InlineErrorState(error = error, onRetry = onRetry)
 
                     sessions.isEmpty() -> Text(
                         stringResource(R.string.system_users_sessions_empty),

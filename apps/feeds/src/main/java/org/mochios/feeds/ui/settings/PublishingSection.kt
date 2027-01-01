@@ -57,6 +57,7 @@ import org.mochios.android.ui.components.MochiDropdownMenu
 import org.mochios.android.ui.components.MochiDropdownMenuItem
 import org.mochios.android.ui.components.MochiIconButton
 import org.mochios.android.ui.components.MochiTextField
+import org.mochios.android.ui.components.InlineErrorState
 import org.mochios.android.ui.components.NetworkSetup
 import org.mochios.android.ui.components.Section
 import org.mochios.android.util.providerName
@@ -201,6 +202,7 @@ internal fun PublishingSection(viewModel: PublishingViewModel, onOpenLink: (Stri
         BackupsDialog(
             backups = shown,
             onDownload = { name -> saveBackup(DownloadRequest(key = shown.account.id, name = name)) },
+            onRetry = { viewModel.openBackups(shown.account) },
             onDismiss = { viewModel.closeBackups() },
         )
     }
@@ -271,6 +273,7 @@ private fun AccountMenu(
 private fun BackupsDialog(
     backups: AccountBackups,
     onDownload: (String) -> Unit,
+    onRetry: () -> Unit,
     onDismiss: () -> Unit,
 ) {
     MochiAlertDialog(
@@ -280,6 +283,7 @@ private fun BackupsDialog(
             val files = backups.files
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 when {
+                    backups.error != null -> InlineErrorState(error = backups.error, onRetry = onRetry)
                     files == null -> CircularProgressIndicator(modifier = Modifier.size(24.dp), strokeWidth = 2.dp)
                     files.isEmpty() -> Text(
                         text = stringResource(R.string.feeds_backups_none),

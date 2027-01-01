@@ -293,6 +293,8 @@ fun ObjectDetailSheet(
                             onDeleteComment = { id ->
                                 viewModel.deleteComment(id)
                             },
+                            load = uiState.commentsLoad,
+                            onRetry = viewModel::loadComments,
                             onSearchUsers = { query -> viewModel.searchUsers(query) },
                             edits = viewModel.edits,
                             editUpload = viewModel::editUpload,

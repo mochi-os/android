@@ -10,4 +10,12 @@
     <string name="home_menu_category_failed">Methwyd diweddaru\'r categori</string>
     <string name="home_menu_no_topic">Dim cofnod pwnc eto — rhowch gynnig arall arni ar ôl yr hysbysiad nesaf.</string>
     <string name="home_menu_manage_categories">Rheoli categorïau</string>
+    <plurals name="home_unread">
+        <item quantity="zero">%1$s hysbysiad heb ei ddarllen</item>
+        <item quantity="one">%1$s hysbysiad heb ei ddarllen</item>
+        <item quantity="two">%1$s hysbysiad heb eu darllen</item>
+        <item quantity="few">%1$s hysbysiad heb eu darllen</item>
+        <item quantity="many">%1$s hysbysiad heb eu darllen</item>
+        <item quantity="other">%1$s hysbysiad heb eu darllen</item>
+    </plurals>
 </resources>

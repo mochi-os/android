@@ -10,4 +10,8 @@
     <string name="home_menu_category_failed">Ndaikatúi oñembohekopyahu categoría</string>
     <string name="home_menu_no_topic">Ndaipóri tema marandu gueteri — eha\'ã jey momarandu pyahu rire.</string>
     <string name="home_menu_manage_categories">Eñangareko categoríakuéra rehe</string>
+    <plurals name="home_unread">
+        <item quantity="one">%1$s momarandu noñemoñe\'ẽiva</item>
+        <item quantity="other">%1$s momarandu noñemoñe\'ẽiva</item>
+    </plurals>
 </resources>

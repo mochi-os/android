@@ -10,4 +10,8 @@
     <string name="home_menu_category_failed">Janiw kasta machaqachañ atkiti</string>
     <string name="home_menu_no_topic">Janïr tema registro utjkiti — jutïr yatiyawit qhipat wasitat yant\'am.</string>
     <string name="home_menu_manage_categories">Kastanaka apnaqaña</string>
+    <plurals name="home_unread">
+        <item quantity="one">%1$s jan ullt\'ata yatiyawi</item>
+        <item quantity="other">%1$s jan ullt\'ata yatiyawinaka</item>
+    </plurals>
 </resources>

@@ -10,4 +10,11 @@
     <string name="home_menu_category_failed">Ma rnexxiex tiġi aġġornata l-kategorija</string>
     <string name="home_menu_no_topic">Għadu m\'hemm l-ebda rekord tat-topic — erġa\' pprova wara n-notifika li jmiss.</string>
     <string name="home_menu_manage_categories">Immaniġġja l-kategoriji</string>
+    <plurals name="home_unread">
+        <item quantity="one">%1$s notifika mhux moqrija</item>
+        <item quantity="two">%1$s notifiki mhux moqrija</item>
+        <item quantity="few">%1$s notifiki mhux moqrija</item>
+        <item quantity="many">%1$s notifika mhux moqrija</item>
+        <item quantity="other">%1$s notifika mhux moqrija</item>
+    </plurals>
 </resources>

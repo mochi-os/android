@@ -10,4 +10,8 @@
     <string name="home_menu_category_failed">Non se puido actualizar a categoría</string>
     <string name="home_menu_no_topic">Aínda non hai rexistro do tema — proba de novo despois da seguinte notificación.</string>
     <string name="home_menu_manage_categories">Xestionar categorías</string>
+    <plurals name="home_unread">
+        <item quantity="one">%1$s notificación sen ler</item>
+        <item quantity="other">%1$s notificacións sen ler</item>
+    </plurals>
 </resources>

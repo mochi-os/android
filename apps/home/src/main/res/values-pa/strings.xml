@@ -10,4 +10,8 @@
     <string name="home_menu_category_failed">ਸ਼੍ਰੇਣੀ ਅੱਪਡੇਟ ਕਰਨ ਵਿੱਚ ਅਸਫਲ</string>
     <string name="home_menu_no_topic">ਅਜੇ ਕੋਈ ਟੌਪਿਕ ਰਿਕਾਰਡ ਨਹੀਂ — ਅਗਲੇ ਨੋਟੀਫਿਕੇਸ਼ਨ ਤੋਂ ਬਾਅਦ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
     <string name="home_menu_manage_categories">ਸ਼੍ਰੇਣੀਆਂ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰੋ</string>
+    <plurals name="home_unread">
+        <item quantity="one">%1$s ਅਣਪੜ੍ਹੀ ਸੂਚਨਾ</item>
+        <item quantity="other">%1$s ਅਣਪੜ੍ਹੀਆਂ ਸੂਚਨਾਵਾਂ</item>
+    </plurals>
 </resources>

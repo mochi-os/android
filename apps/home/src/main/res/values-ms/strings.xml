@@ -10,4 +10,8 @@
     <string name="home_menu_category_failed">Gagal mengemas kini kategori</string>
     <string name="home_menu_no_topic">Tiada rekod topik lagi — cuba lagi selepas pemberitahuan seterusnya.</string>
     <string name="home_menu_manage_categories">Urus kategori</string>
+    <plurals name="home_unread">
+        <item quantity="one">%1$s pemberitahuan belum dibaca</item>
+        <item quantity="other">%1$s pemberitahuan belum dibaca</item>
+    </plurals>
 </resources>

@@ -10,4 +10,8 @@
     <string name="home_menu_category_failed">Kategori güncellenemedi</string>
     <string name="home_menu_no_topic">Henüz konu kaydı yok — bir sonraki bildirimden sonra tekrar deneyin.</string>
     <string name="home_menu_manage_categories">Kategorileri yönet</string>
+    <plurals name="home_unread">
+        <item quantity="one">%1$s okunmamış bildirim</item>
+        <item quantity="other">%1$s okunmamış bildirim</item>
+    </plurals>
 </resources>

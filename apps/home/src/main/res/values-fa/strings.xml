@@ -10,4 +10,8 @@
     <string name="home_menu_category_failed">به‌روزرسانی دسته ناموفق بود</string>
     <string name="home_menu_no_topic">هنوز هیچ رکوردی برای موضوع وجود ندارد — پس از اعلان بعدی دوباره تلاش کنید.</string>
     <string name="home_menu_manage_categories">مدیریت دسته‌ها</string>
+    <plurals name="home_unread">
+        <item quantity="one">%1$s اعلان خوانده‌نشده</item>
+        <item quantity="other">%1$s اعلان خوانده‌نشده</item>
+    </plurals>
 </resources>

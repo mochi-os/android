@@ -10,4 +10,8 @@
     <string name="home_menu_category_failed">Ramaddii haaromsuu hin dandeenye</string>
     <string name="home_menu_no_topic">Hanga ammaatti galmeen mata duree hin jiru — beeksisa itti aanu booda irra deebi\'ii yaali.</string>
     <string name="home_menu_manage_categories">Ramaddilee bulchi</string>
+    <plurals name="home_unread">
+        <item quantity="one">%1$s beeksisa hin dubbifamne</item>
+        <item quantity="other">%1$s beeksisa hin dubbifamne</item>
+    </plurals>
 </resources>

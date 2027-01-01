@@ -10,4 +10,8 @@
     <string name="home_menu_category_failed">Kunde inte uppdatera kategori</string>
     <string name="home_menu_no_topic">Ingen ämnespost ännu — försök igen efter nästa avisering.</string>
     <string name="home_menu_manage_categories">Hantera kategorier</string>
+    <plurals name="home_unread">
+        <item quantity="one">%1$s oläst avisering</item>
+        <item quantity="other">%1$s olästa aviseringar</item>
+    </plurals>
 </resources>

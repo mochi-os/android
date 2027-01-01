@@ -10,4 +10,8 @@
     <string name="home_menu_category_failed">Falha ao atualizar categoria</string>
     <string name="home_menu_no_topic">Ainda não há registo do tópico — tente novamente após a próxima notificação.</string>
     <string name="home_menu_manage_categories">Gerir categorias</string>
+    <plurals name="home_unread">
+        <item quantity="one">%1$s notificação não lida</item>
+        <item quantity="other">%1$s notificações não lidas</item>
+    </plurals>
 </resources>

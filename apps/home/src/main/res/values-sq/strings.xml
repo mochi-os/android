@@ -10,4 +10,8 @@
     <string name="home_menu_category_failed">Përditësimi i kategorisë dështoi</string>
     <string name="home_menu_no_topic">Ende asnjë regjistrim teme — provoni përsëri pas njoftimit tjetër.</string>
     <string name="home_menu_manage_categories">Menaxho kategoritë</string>
+    <plurals name="home_unread">
+        <item quantity="one">%1$s njoftim i palexuar</item>
+        <item quantity="other">%1$s njoftime të palexuara</item>
+    </plurals>
 </resources>

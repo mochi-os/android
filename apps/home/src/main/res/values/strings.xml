@@ -11,4 +11,8 @@
     <string name="home_menu_category_failed">Failed to update category</string>
     <string name="home_menu_no_topic">No topic record yet — try again after the next notification.</string>
     <string name="home_menu_manage_categories">Manage categories</string>
+    <plurals name="home_unread">
+        <item quantity="one">%1$s unread notification</item>
+        <item quantity="other">%1$s unread notifications</item>
+    </plurals>
 </resources>

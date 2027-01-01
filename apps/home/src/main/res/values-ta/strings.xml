@@ -10,4 +10,8 @@
     <string name="home_menu_category_failed">வகையைப் புதுப்பிக்க முடியவில்லை</string>
     <string name="home_menu_no_topic">தலைப்புப் பதிவு இன்னும் இல்லை — அடுத்த அறிவிப்புக்குப் பிறகு மீண்டும் முயற்சிக்கவும்.</string>
     <string name="home_menu_manage_categories">வகைகளை நிர்வகி</string>
+    <plurals name="home_unread">
+        <item quantity="one">%1$s படிக்காத அறிவிப்பு</item>
+        <item quantity="other">%1$s படிக்காத அறிவிப்புகள்</item>
+    </plurals>
 </resources>

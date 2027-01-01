@@ -10,4 +10,8 @@
     <string name="home_menu_category_failed">કેટેગરી અપડેટ કરવામાં નિષ્ફળ</string>
     <string name="home_menu_no_topic">હજુ સુધી કોઈ ટોપિક રેકોર્ડ નથી — પછીની સૂચના પછી ફરી પ્રયાસ કરો.</string>
     <string name="home_menu_manage_categories">શ્રેણીઓ મેનેજ કરો</string>
+    <plurals name="home_unread">
+        <item quantity="one">%1$s વણવાંચેલ સૂચના</item>
+        <item quantity="other">%1$s વણવાંચેલ સૂચનાઓ</item>
+    </plurals>
 </resources>

@@ -10,4 +10,8 @@
     <string name="home_menu_category_failed">ক্যাটাগরি আপডেট করতে ব্যর্থ</string>
     <string name="home_menu_no_topic">এখনও কোনো বিষয়ের রেকর্ড নেই — পরবর্তী বিজ্ঞপ্তির পরে আবার চেষ্টা করুন।</string>
     <string name="home_menu_manage_categories">ক্যাটেগরি পরিচালনা করুন</string>
+    <plurals name="home_unread">
+        <item quantity="one">%1$s অপঠিত বিজ্ঞপ্তি</item>
+        <item quantity="other">%1$s অপঠিত বিজ্ঞপ্তি</item>
+    </plurals>
 </resources>

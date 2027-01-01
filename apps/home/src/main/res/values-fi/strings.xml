@@ -10,4 +10,8 @@
     <string name="home_menu_category_failed">Kategorian päivitys epäonnistui</string>
     <string name="home_menu_no_topic">Ei vielä aihetietoa — yritä uudelleen seuraavan ilmoituksen jälkeen.</string>
     <string name="home_menu_manage_categories">Hallitse kategorioita</string>
+    <plurals name="home_unread">
+        <item quantity="one">%1$s lukematon ilmoitus</item>
+        <item quantity="other">%1$s lukematonta ilmoitusta</item>
+    </plurals>
 </resources>

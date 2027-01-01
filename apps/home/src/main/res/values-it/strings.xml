@@ -10,4 +10,8 @@
     <string name="home_menu_category_failed">Impossibile aggiornare la categoria</string>
     <string name="home_menu_no_topic">Ancora nessun record dell\'argomento — riprova dopo la prossima notifica.</string>
     <string name="home_menu_manage_categories">Gestisci categorie</string>
+    <plurals name="home_unread">
+        <item quantity="one">%1$s notifica non letta</item>
+        <item quantity="other">%1$s notifiche non lette</item>
+    </plurals>
 </resources>

@@ -70,6 +70,8 @@ data class SystemUsersUiState(
     val mutating: Boolean = false,
     val sessionsLoadingFor: String? = null,
     val sessions: List<SystemUserSession> = emptyList(),
+    /** Why a user's sessions could not be read, said in their dialog. */
+    val sessionsError: MochiError? = null,
     val sessionsRevokedCount: Int = 0,
     val currentUsername: String = "",
     /** A failed read of the list; an action's failure is a message instead. */
@@ -269,9 +271,14 @@ class SystemUsersViewModel @Inject constructor(
         }
     }
 
+    // The reading of a user's sessions under way, if any: one the dialog was
+    // closed on must not fill the next user's.
+    private var reading: Job? = null
+
     fun loadSessions(id: String) {
-        viewModelScope.launch {
-            _uiState.value = _uiState.value.copy(sessionsLoadingFor = id, sessions = emptyList())
+        reading?.cancel()
+        reading = viewModelScope.launch {
+            _uiState.value = _uiState.value.copy(sessionsLoadingFor = id, sessions = emptyList(), sessionsError = null)
             try {
                 val data = api.sessions(id).unwrapRaw()
                 _uiState.value = _uiState.value.copy(
@@ -281,14 +288,14 @@ class SystemUsersViewModel @Inject constructor(
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                _uiState.value = _uiState.value.copy(sessionsLoadingFor = null)
-                _messages.emit(e.toMochiError().userMessage())
+                _uiState.value = _uiState.value.copy(sessionsLoadingFor = null, sessionsError = e.toMochiError())
             }
         }
     }
 
     fun clearSessions() {
-        _uiState.value = _uiState.value.copy(sessions = emptyList(), sessionsLoadingFor = null)
+        reading?.cancel()
+        _uiState.value = _uiState.value.copy(sessions = emptyList(), sessionsLoadingFor = null, sessionsError = null)
     }
 
     fun revokeSession(userId: String, sessionId: String?) {

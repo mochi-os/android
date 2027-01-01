@@ -10,4 +10,10 @@
     <string name="home_menu_category_failed">Cha b\' urrainn an roinn-seòrsa ùrachadh</string>
     <string name="home_menu_no_topic">Chan eil clàradh cuspair ann fhathast — feuch a-rithist às dèidh an ath bhrath.</string>
     <string name="home_menu_manage_categories">Stiùirich roinnean</string>
+    <plurals name="home_unread">
+        <item quantity="one">%1$s bhrath gun leughadh</item>
+        <item quantity="two">%1$s bhrath gun leughadh</item>
+        <item quantity="few">%1$s brathan gun leughadh</item>
+        <item quantity="other">%1$s brath gun leughadh</item>
+    </plurals>
 </resources>

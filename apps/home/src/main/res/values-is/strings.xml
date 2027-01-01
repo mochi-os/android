@@ -10,4 +10,8 @@
     <string name="home_menu_category_failed">Tókst ekki að uppfæra flokk</string>
     <string name="home_menu_no_topic">Engin færsla um efni ennþá — reyndu aftur eftir næstu tilkynningu.</string>
     <string name="home_menu_manage_categories">Stjórna flokkum</string>
+    <plurals name="home_unread">
+        <item quantity="one">%1$s ólesin tilkynning</item>
+        <item quantity="other">%1$s ólesnar tilkynningar</item>
+    </plurals>
 </resources>

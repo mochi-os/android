@@ -10,4 +10,7 @@
     <string name="home_menu_category_failed">បរាជ័យក្នុងការធ្វើបច្ចុប្បន្នភាពប្រភេទ</string>
     <string name="home_menu_no_topic">មិនទាន់មានកំណត់ត្រាប្រធានបទ — សាកល្បងម្តងទៀតបន្ទាប់ពីការជូនដំណឹងលើកក្រោយ។</string>
     <string name="home_menu_manage_categories">គ្រប់គ្រងប្រភេទ</string>
+    <plurals name="home_unread">
+        <item quantity="other">ការជូនដំណឹងមិនទាន់អាន %1$s</item>
+    </plurals>
 </resources>

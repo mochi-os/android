@@ -10,4 +10,8 @@
     <string name="home_menu_category_failed">Навсозии категория ба анҷом нарасид</string>
     <string name="home_menu_no_topic">Ягон сабти мавзӯъ ҳоло нест — пас аз огоҳиномаи навбатӣ боз кӯшиш кунед.</string>
     <string name="home_menu_manage_categories">Идоракунии категорияҳо</string>
+    <plurals name="home_unread">
+        <item quantity="one">%1$s огоҳиномаи хонданашуда</item>
+        <item quantity="other">%1$s огоҳиномаи хонданашуда</item>
+    </plurals>
 </resources>

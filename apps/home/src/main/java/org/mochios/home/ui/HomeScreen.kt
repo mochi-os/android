@@ -78,7 +78,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.Hyphens
@@ -94,6 +98,7 @@ import org.mochios.android.R as MochiR
 import org.mochios.android.i18n.LocalFormat
 import org.mochios.android.launcher.Shortcuts
 import org.mochios.android.launcher.openApp
+import org.mochios.android.ui.components.CountBadge
 import org.mochios.android.ui.components.EmptyState
 import org.mochios.android.ui.components.ErrorState
 import org.mochios.android.ui.components.LoadingState
@@ -127,6 +132,9 @@ private const val WORDMARK_ANGLE = 165f
 
 /** The side of the square every icon is drawn in, as on the web. */
 private val ICON = 64.dp
+
+/** How far along the icon its unread count starts: the web's 60%, over the badge's own 4 dp inset. */
+private val BADGE = ICON * 0.6f + 4.dp
 
 /** The narrowest a tile may be, and the space either side of its label. */
 private val TILE = 88.dp
@@ -173,6 +181,8 @@ fun HomeScreen(
     val pinnable = remember(context) { Shortcuts.supported(context) }
     val menuState by menu.state.collectAsState()
     val count by menu.count.collectAsState()
+    val readings by menu.readings.collectAsState()
+    val unread = remember(menuState.unread) { unreadByApp(menuState.unread) }
     var open by rememberSaveable { mutableStateOf(false) }
     // A failed read from the menu is said where the user is once it fails:
     // over the menu while it is open, over the home screen once it has closed.
@@ -185,9 +195,13 @@ fun HomeScreen(
         viewModel.refresh()
         menu.restyle()
     }
-    // The list follows the count while the menu is open, as a notification
-    // arrives or is read elsewhere.
-    LaunchedEffect(open, count) {
+    // The unread list counts each app's icon as well as filling the menu, so
+    // it is read as a notification arrives or is read elsewhere, menu open or
+    // not, and again as the menu opens.
+    LaunchedEffect(readings) {
+        if (readings > 0) menu.refresh()
+    }
+    LaunchedEffect(open) {
         if (open) menu.refresh()
     }
 
@@ -203,6 +217,7 @@ fun HomeScreen(
         HomeContent(
             state = state,
             pinnable = pinnable,
+            unread = unread,
             onOpen = { tile ->
                 if (!openApp(context, tile.name)) {
                     Log.w(TAG, "No launcher activity could open ${tile.name}")
@@ -406,7 +421,7 @@ internal fun gradientLine(width: Float, height: Float, degrees: Float): Pair<Off
  * The home screen's body drawn from [state] alone: the grid once one is
  * known, else a spinner, the error, or the empty state. [pinnable] says
  * whether the launcher takes pinned shortcuts, and so whether a long press
- * offers one.
+ * offers one. [unread] is how many unread notifications each app has, by id.
  */
 @Composable
 internal fun HomeContent(
@@ -415,6 +430,7 @@ internal fun HomeContent(
     onOpen: (Tile) -> Unit,
     onPin: (Tile) -> Unit,
     onRetry: () -> Unit,
+    unread: Map<String, Int> = emptyMap(),
 ) {
     val grid = state.grid
     val error = state.error
@@ -450,6 +466,7 @@ internal fun HomeContent(
                         tile = tile,
                         mask = grid.mask,
                         background = grid.background,
+                        unread = unread[tile.app] ?: 0,
                         onOpen = { onOpen(tile) },
                         onPin = if (pinnable) {
                             { onPin(tile) }
@@ -478,7 +495,8 @@ private fun labelStyle() = MaterialTheme.typography.labelLarge.copy(
 )
 
 /**
- * One app: its icon over its name. [onPin] is null where the launcher takes
+ * One app: its icon over its name, with its [unread] count on the icon, which
+ * takes the place of the highlight. [onPin] is null where the launcher takes
  * no pinned shortcuts, and then a long press does nothing.
  */
 @OptIn(ExperimentalFoundationApi::class)
@@ -487,12 +505,18 @@ private fun AppTile(
     tile: Tile,
     mask: String?,
     background: String?,
+    unread: Int,
     onOpen: () -> Unit,
     onPin: (() -> Unit)?,
 ) {
     var menu by remember { mutableStateOf(false) }
     val haptic = LocalHapticFeedback.current
     val more = stringResource(MochiR.string.common_more_options)
+    val waiting = if (unread > 0) {
+        pluralStringResource(R.plurals.home_unread, unread, LocalFormat.current.formatNumber(unread))
+    } else {
+        null
+    }
     Box {
         Column(
             modifier = Modifier
@@ -508,12 +532,25 @@ private fun AppTile(
                         }
                     },
                 )
+                .semantics { if (waiting != null) stateDescription = waiting }
                 .padding(horizontal = PADDING, vertical = 8.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Box {
                 AppIcon(name = tile.name, mask = mask, background = background)
-                if (tile.highlight) {
+                // Over the icon's upper end corner and growing away from it, so a
+                // wide count covers no more of the icon than a narrow one. The
+                // tile says the count in words.
+                CountBadge(
+                    count = unread,
+                    container = MaterialTheme.colorScheme.error,
+                    content = MaterialTheme.colorScheme.onError,
+                    modifier = Modifier
+                        .align(Alignment.TopStart)
+                        .offset(x = BADGE, y = (-2).dp)
+                        .clearAndSetSemantics {},
+                )
+                if (tile.highlight && unread == 0) {
                     Highlight(modifier = Modifier.align(Alignment.TopEnd).offset(x = 4.dp, y = (-4).dp))
                 }
             }

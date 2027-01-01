@@ -10,4 +10,10 @@
     <string name="home_menu_category_failed">Nepavyko atnaujinti kategorijos</string>
     <string name="home_menu_no_topic">Dar nėra temos įrašo — bandykite dar kartą po kito pranešimo.</string>
     <string name="home_menu_manage_categories">Tvarkyti kategorijas</string>
+    <plurals name="home_unread">
+        <item quantity="one">%1$s neperskaitytas pranešimas</item>
+        <item quantity="few">%1$s neperskaityti pranešimai</item>
+        <item quantity="many">%1$s neperskaityto pranešimo</item>
+        <item quantity="other">%1$s neperskaitytų pranešimų</item>
+    </plurals>
 </resources>

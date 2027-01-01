@@ -135,6 +135,9 @@ class NetworksViewModelsTest {
 
     /** Whether Publish to fails, as on a server without the networks. */
     @Volatile private var publishFailed = false
+    /** Whether the backups fail to list. */
+    @Volatile private var backupsFailed = false
+
     // A publish list the server refuses to save.
     @Volatile private var publishRefused = false
 
@@ -223,7 +226,9 @@ class NetworksViewModelsTest {
                     "/feeds/f1/-/publish/forget" -> raw("""{"deleted": 3}""")
                     "/feeds/f1/-/generator/set" -> raw("""{"generators": {"b2": "at://did/app.bsky.feed.generator/f1"}}""")
                     "/feeds/f1/-/import" -> raw(importAnswer)
-                    "/feeds/f1/-/backups" -> raw("""{"files": ["posts-2026-11.jsonl"], "repository": "The repository could not be saved: bsky.example answered 400: RepoNotFound"}""")
+                    "/feeds/f1/-/backups" -> if (backupsFailed) {
+                        MockResponse().setResponseCode(502).setBody("""{"error": "The disk is away"}""")
+                    } else raw("""{"files": ["posts-2026-11.jsonl"], "repository": "The repository could not be saved: bsky.example answered 400: RepoNotFound"}""")
                     "/feeds/f1/-/backups/file" -> {
                         backupQuery = request.path.orEmpty().substringAfter("?")
                         MockResponse().setBody(BACKUP)
@@ -601,6 +606,24 @@ class NetworksViewModelsTest {
         until("the backups") { model.backups.value?.files != null }
         assertEquals(listOf("posts-2026-11.jsonl"), model.backups.value!!.files)
         assertEquals("The repository could not be saved: bsky.example answered 400: RepoNotFound", model.backups.value!!.repository)
+    }
+
+    @Test
+    fun `backups that fail to list say why with a retry, not that there are none`() {
+        backupsFailed = true
+        val model = PublishingViewModel(SavedStateHandle(mapOf("feedId" to "f1")), repository, downloads)
+        model.loadPublish()
+        until("the publish list") { model.publish.value != null }
+        rule.setContent { PublishingSection(model) }
+        model.openBackups(model.accounts(model.publish.value).first())
+        until("the failure") { model.backups.value?.error != null }
+        rule.onNodeWithText("The disk is away").assertIsDisplayed()
+        rule.onNodeWithText(context.getString(R.string.feeds_backups_none)).assertDoesNotExist()
+        backupsFailed = false
+        rule.onNodeWithText(context.getString(org.mochios.android.R.string.common_retry)).performClick()
+        until("the backups") { model.backups.value?.files != null }
+        assertNull(model.backups.value!!.error)
+        rule.onNodeWithText("posts-2026-11.jsonl").assertIsDisplayed()
     }
 
     @Test

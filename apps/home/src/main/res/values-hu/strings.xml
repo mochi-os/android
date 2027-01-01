@@ -10,4 +10,8 @@
     <string name="home_menu_category_failed">Nem sikerült frissíteni a kategóriát</string>
     <string name="home_menu_no_topic">Még nincs téma rekord — próbálja újra a következő értesítés után.</string>
     <string name="home_menu_manage_categories">Kategóriák kezelése</string>
+    <plurals name="home_unread">
+        <item quantity="one">%1$s olvasatlan értesítés</item>
+        <item quantity="other">%1$s olvasatlan értesítés</item>
+    </plurals>
 </resources>

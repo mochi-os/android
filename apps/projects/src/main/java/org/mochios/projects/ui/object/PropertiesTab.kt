@@ -253,6 +253,8 @@ fun PropertiesTab(
                 upload = attachmentUpload,
                 onAddAttachments = if (writable) { uris -> viewModel.createAttachments(uris) } else null,
                 onDeleteAttachment = if (writable) { id -> viewModel.deleteAttachment(id) } else null,
+                load = uiState.attachmentsLoad,
+                onRetry = viewModel::loadAttachments,
             )
 
             // Links section — same web-parity reasoning as Attachments.

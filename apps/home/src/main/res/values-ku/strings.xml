@@ -10,4 +10,8 @@
     <string name="home_menu_category_failed">Rojanekirina kategoriyê neserkeftî bû</string>
     <string name="home_menu_no_topic">Hêj tu tomarê mijarê tune — piştî agahdariya pêştir dîsa biceribîne.</string>
     <string name="home_menu_manage_categories">Kategorîyan bi rêve bibe</string>
+    <plurals name="home_unread">
+        <item quantity="one">%1$s agahdariya nexwendî</item>
+        <item quantity="other">%1$s agahdariyên nexwendî</item>
+    </plurals>
 </resources>

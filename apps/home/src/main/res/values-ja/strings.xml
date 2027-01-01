@@ -10,4 +10,8 @@
     <string name="home_menu_category_failed">カテゴリの更新に失敗しました</string>
     <string name="home_menu_no_topic">まだトピック記録がありません — 次の通知後にもう一度お試しください。</string>
     <string name="home_menu_manage_categories">カテゴリを管理</string>
+    <plurals name="home_unread">
+        <item quantity="one">未読の通知 %1$s 件</item>
+        <item quantity="other">未読の通知 %1$s 件</item>
+    </plurals>
 </resources>

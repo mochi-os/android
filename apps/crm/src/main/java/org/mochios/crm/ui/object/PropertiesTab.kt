@@ -73,6 +73,7 @@ import org.mochios.android.util.fingerprint
 import org.mochios.android.ui.components.FormField
 import org.mochios.android.ui.components.FormHeading
 import org.mochios.android.ui.components.FormRow
+import org.mochios.android.ui.components.LoadState
 import org.mochios.android.ui.components.choiceFits
 import org.mochios.android.ui.components.formPairs
 import org.mochios.android.ui.components.formRows
@@ -219,7 +220,9 @@ fun PropertiesTab(
             val attachmentUpload by remember(obj.id) {
                 viewModel.attachmentUpload(obj.id)
             }.collectAsState()
-            if (canWrite || uiState.attachments.isNotEmpty() || attachmentUpload != null) {
+            if (canWrite || uiState.attachments.isNotEmpty() || attachmentUpload != null ||
+                uiState.attachmentsLoad is LoadState.Failed
+            ) {
                 Spacer(modifier = Modifier.height(24.dp))
                 HorizontalDivider()
                 Spacer(modifier = Modifier.height(16.dp))
@@ -239,6 +242,8 @@ fun PropertiesTab(
                 } else {
                     null
                 },
+                load = uiState.attachmentsLoad,
+                onRetry = viewModel::loadAttachments,
             )
 
             Spacer(modifier = Modifier.height(24.dp))

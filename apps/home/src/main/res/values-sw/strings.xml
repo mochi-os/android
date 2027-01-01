@@ -10,4 +10,8 @@
     <string name="home_menu_category_failed">Imeshindwa kusasisha kategoria</string>
     <string name="home_menu_no_topic">Hakuna rekodi ya mada bado — jaribu tena baada ya arifa inayofuata.</string>
     <string name="home_menu_manage_categories">Dhibiti kategoria</string>
+    <plurals name="home_unread">
+        <item quantity="one">arifa %1$s ambayo haijasomwa</item>
+        <item quantity="other">arifa %1$s ambazo hazijasomwa</item>
+    </plurals>
 </resources>

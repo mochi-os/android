@@ -10,4 +10,10 @@
     <string name="home_menu_category_failed">עדכון הקטגוריה נכשל</string>
     <string name="home_menu_no_topic">עדיין אין רשומת נושא — נסה שוב לאחר ההתראה הבאה.</string>
     <string name="home_menu_manage_categories">ניהול קטגוריות</string>
+    <plurals name="home_unread">
+        <item quantity="one">התראה אחת שלא נקראה</item>
+        <item quantity="two">%1$s התראות שלא נקראו</item>
+        <item quantity="many">%1$s התראות שלא נקראו</item>
+        <item quantity="other">%1$s התראות שלא נקראו</item>
+    </plurals>
 </resources>

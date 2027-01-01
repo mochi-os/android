@@ -10,4 +10,8 @@
     <string name="home_menu_category_failed">Kuhlulekile ukubuyekeza isigaba</string>
     <string name="home_menu_no_topic">Awukho umbiko wesihloko okwamanje — zama futhi ngemva kwesaziso esilandelayo.</string>
     <string name="home_menu_manage_categories">Phatha izigaba</string>
+    <plurals name="home_unread">
+        <item quantity="one">%1$s isaziso esingafundiwe</item>
+        <item quantity="other">%1$s izaziso ezingafundiwe</item>
+    </plurals>
 </resources>

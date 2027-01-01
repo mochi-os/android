@@ -10,4 +10,8 @@
     <string name="home_menu_category_failed">Ezin izan da kategoria eguneratu</string>
     <string name="home_menu_no_topic">Oraindik gairik ez — saiatu berriro hurrengo jakinarazpenaren ondoren.</string>
     <string name="home_menu_manage_categories">Kudeatu kategoriak</string>
+    <plurals name="home_unread">
+        <item quantity="one">irakurri gabeko %1$s jakinarazpen</item>
+        <item quantity="other">irakurri gabeko %1$s jakinarazpen</item>
+    </plurals>
 </resources>

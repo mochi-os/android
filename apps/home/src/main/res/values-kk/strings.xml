@@ -10,4 +10,8 @@
     <string name="home_menu_category_failed">Санатты жаңарту сәтсіз аяқталды</string>
     <string name="home_menu_no_topic">Тақырып жазбасы әлі жоқ — келесі хабарландырудан кейін қайталап көріңіз.</string>
     <string name="home_menu_manage_categories">Санаттарды басқару</string>
+    <plurals name="home_unread">
+        <item quantity="one">%1$s оқылмаған хабарландыру</item>
+        <item quantity="other">%1$s оқылмаған хабарландыру</item>
+    </plurals>
 </resources>

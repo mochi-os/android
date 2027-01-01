@@ -10,4 +10,8 @@
     <string name="home_menu_category_failed">زمرہ اپڈیٹ کرنے میں ناکامی</string>
     <string name="home_menu_no_topic">ابھی تک کوئی ٹاپک ریکارڈ نہیں — اگلی اطلاع کے بعد دوبارہ کوشش کریں۔</string>
     <string name="home_menu_manage_categories">زمروں کا نظم کریں</string>
+    <plurals name="home_unread">
+        <item quantity="one">%1$s غیر پڑھی اطلاع</item>
+        <item quantity="other">%1$s غیر پڑھی اطلاعات</item>
+    </plurals>
 </resources>

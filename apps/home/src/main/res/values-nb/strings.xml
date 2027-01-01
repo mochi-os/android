@@ -10,4 +10,8 @@
     <string name="home_menu_category_failed">Kunne ikke oppdatere kategori</string>
     <string name="home_menu_no_topic">Ingen emnepost ennå – prøv igjen etter neste varsel.</string>
     <string name="home_menu_manage_categories">Administrer kategorier</string>
+    <plurals name="home_unread">
+        <item quantity="one">%1$s ulest varsel</item>
+        <item quantity="other">%1$s uleste varsler</item>
+    </plurals>
 </resources>
