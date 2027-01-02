@@ -1310,16 +1310,10 @@ private fun GalleryContent(
                     PostByline(post)
                 }
                 // Check-in / travelling map, as the web card shows for located
-                // posts. Guards match the detail screen: zero coordinates mean
-                // the location carries no mappable point.
-                val checkinWithCoordinates = post.data?.checkin?.takeIf { place ->
-                    place.lat != 0.0 || place.lon != 0.0
-                }
-                val travellingWithCoordinates = post.data?.travelling?.takeIf { travelling ->
-                    (travelling.origin?.lat != 0.0 || travelling.origin?.lon != 0.0) &&
-                        (travelling.destination?.lat != 0.0 || travelling.destination?.lon != 0.0)
-                }
-                if (checkinWithCoordinates != null || travellingWithCoordinates != null) {
+                // posts.
+                val checkin = post.data?.checkinOnMap
+                val travelling = post.data?.travellingOnMap
+                if (checkin != null || travelling != null) {
                     Spacer(modifier = Modifier.height(8.dp))
                     Box(
                         modifier = Modifier
@@ -1327,9 +1321,9 @@ private fun GalleryContent(
                             .padding(horizontal = 16.dp)
                     ) {
                         LocationMapView(
-                            checkin = checkinWithCoordinates,
-                            origin = travellingWithCoordinates?.origin,
-                            destination = travellingWithCoordinates?.destination
+                            checkin = checkin,
+                            origin = travelling?.origin,
+                            destination = travelling?.destination
                         )
                     }
                 }

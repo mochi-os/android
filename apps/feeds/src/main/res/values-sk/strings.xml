@@ -421,4 +421,5 @@
     <string name="feeds_post_publishing">Odosiela sa na vaše ďalšie účty</string>
     <string name="feeds_post_publish_failed">Nie všetky kópie vášho príspevku boli odoslané</string>
     <string name="feeds_comment_not_sent">Neodoslané</string>
+    <string name="feeds_map">Mapa</string>
 </resources>

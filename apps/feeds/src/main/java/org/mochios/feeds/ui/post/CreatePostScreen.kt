@@ -11,6 +11,7 @@ import android.webkit.MimeTypeMap
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -28,11 +29,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.Send
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.AttachFile
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
@@ -74,6 +76,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
@@ -87,8 +90,7 @@ import org.mochios.android.ui.components.AttachmentCaptionDialog
 import org.mochios.android.ui.components.ErrorState
 import org.mochios.android.ui.components.FileKindPreview
 import org.mochios.android.ui.components.HtmlContent
-import org.mochios.android.ui.components.LocationPreviewMap
-import org.mochios.android.ui.components.MapMarkerPoint
+import org.mochios.android.ui.components.LocationMapView
 import org.mochios.android.ui.components.MarkdownPreviewSheet
 import org.mochios.android.ui.components.MarkdownToolbar
 import org.mochios.android.ui.components.MarkdownToolbarSeparator
@@ -109,6 +111,8 @@ import org.mochios.android.ui.components.UploadProgress
 import org.mochios.android.ui.components.rememberFileKind
 import org.mochios.android.util.attachmentAddress
 import org.mochios.feeds.R
+import org.mochios.feeds.model.PostData
+import org.mochios.feeds.model.TravellingData
 import org.mochios.feeds.ui.component.pollValid
 import org.mochios.android.R as MochiR
 
@@ -140,6 +144,7 @@ fun CreatePostScreen(
     val checkin by viewModel.checkin.collectAsState()
     val travellingOrigin by viewModel.travellingOrigin.collectAsState()
     val travellingDestination by viewModel.travellingDestination.collectAsState()
+    val map by viewModel.map.collectAsState()
     val isPosting by viewModel.isPosting.collectAsState()
     val upload by viewModel.upload.collectAsState()
     val isLoadingFeeds by viewModel.isLoadingFeeds.collectAsState()
@@ -409,53 +414,6 @@ fun CreatePostScreen(
                 Spacer(modifier = Modifier.height(16.dp))
             }
 
-            // Preview card of the chosen location, above the action buttons.
-            if (checkin != null) {
-                LocationPreviewCard(
-                    icon = Icons.Default.LocationOn,
-                    text = checkin?.name.orEmpty(),
-                    points = listOfNotNull(
-                        checkin?.let { place ->
-                            MapMarkerPoint(
-                                place.lat,
-                                place.lon,
-                                LocationPinBlue
-                            )
-                        }
-                    ),
-                    connectRoute = false,
-                    onClear = { viewModel.clearLocation() }
-                )
-                Spacer(modifier = Modifier.height(12.dp))
-            } else if (hasTravelling) {
-                LocationPreviewCard(
-                    icon = Icons.Default.Flight,
-                    text = listOfNotNull(
-                        travellingOrigin?.name,
-                        travellingDestination?.name
-                    ).joinToString(" – "),
-                    points = listOfNotNull(
-                        travellingOrigin?.let { place ->
-                            MapMarkerPoint(
-                                place.lat,
-                                place.lon,
-                                LocationPinBlue
-                            )
-                        },
-                        travellingDestination?.let { place ->
-                            MapMarkerPoint(
-                                place.lat,
-                                place.lon,
-                                LocationPinGreen
-                            )
-                        }
-                    ),
-                    connectRoute = true,
-                    onClear = { viewModel.clearLocation() }
-                )
-                Spacer(modifier = Modifier.height(12.dp))
-            }
-
             // Location: each button opens a bottom sheet to search + confirm.
             FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -498,12 +456,50 @@ fun CreatePostScreen(
 
             Spacer(modifier = Modifier.height(12.dp))
 
-            if (existingAttachments.isNotEmpty() || attachments.isNotEmpty()) {
+            // The place, then its map and the attachments, as the post has them.
+            if (checkin != null || hasTravelling) {
+                PlaceCard(
+                    icon = if (checkin != null) Icons.Default.LocationOn else Icons.Default.Flight,
+                    text = checkin?.name
+                        ?: listOfNotNull(travellingOrigin?.name, travellingDestination?.name).joinToString(" – "),
+                    onClear = { viewModel.clearLocation() }
+                )
+                Spacer(modifier = Modifier.height(12.dp))
+            }
+            val place = PostData(
+                checkin = checkin,
+                travelling = if (hasTravelling) TravellingData(travellingOrigin, travellingDestination) else null,
+            )
+            val located = place.checkinOnMap != null || place.travellingOnMap != null
+            if (located && map) {
+                PostMap(place = place, onRemove = { viewModel.setMap(false) })
+                Spacer(modifier = Modifier.height(12.dp))
+            }
+
+            if (located && !map || existingAttachments.isNotEmpty() || attachments.isNotEmpty()) {
                 Spacer(modifier = Modifier.height(8.dp))
                 FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
+                    if (located && !map) {
+                        AssistChip(
+                            onClick = { viewModel.setMap(true) },
+                            label = {
+                                Text(
+                                    stringResource(R.string.feeds_map),
+                                    style = MaterialTheme.typography.labelSmall
+                                )
+                            },
+                            leadingIcon = {
+                                Icon(
+                                    Icons.Default.Add,
+                                    contentDescription = null,
+                                    modifier = Modifier.size(16.dp)
+                                )
+                            }
+                        )
+                    }
                     existingAttachments.forEachIndexed { index, attachment ->
                         val isRemoved = attachment.id in removedExistingIds
                         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -762,57 +758,63 @@ private data class CaptionTarget(
     val name: String,
 )
 
-/** Origin/check-in pin colour, matching the web preview. */
-private val LocationPinBlue = Color(0xFF2563EB)
+/** The colour of a place's icon, matching the web's. */
+private val PlaceBlue = Color(0xFF2563EB)
 
-/** Destination pin colour. */
-private val LocationPinGreen = Color(0xFF22C55E)
-
-/**
- * Preview card for a chosen post location: an icon + place name(s), a clear (✕)
- * button, and a map showing the marker(s) and — for travelling — a route line.
- */
+/** A post's chosen place: its icon, its name and a button (✕) that takes it away. */
 @Composable
-private fun LocationPreviewCard(
-    icon: ImageVector,
-    text: String,
-    points: List<MapMarkerPoint>,
-    connectRoute: Boolean,
-    onClear: () -> Unit
-) {
+private fun PlaceCard(icon: ImageVector, text: String, onClear: () -> Unit) {
     MochiCard(modifier = Modifier.fillMaxWidth()) {
-        Column(modifier = Modifier.padding(12.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
+        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(12.dp)) {
+            Icon(
+                icon,
+                contentDescription = null,
+                tint = PlaceBlue,
+                modifier = Modifier.size(20.dp)
+            )
+            Spacer(modifier = Modifier.width(8.dp))
+            Text(
+                text = text,
+                style = MaterialTheme.typography.bodyMedium,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f)
+            )
+            MochiIconButton(onClick = onClear, modifier = Modifier.size(24.dp)) {
                 Icon(
-                    icon,
-                    contentDescription = null,
-                    tint = LocationPinBlue,
-                    modifier = Modifier.size(20.dp)
-                )
-                Spacer(modifier = Modifier.width(8.dp))
-                Text(
-                    text = text,
-                    style = MaterialTheme.typography.bodyMedium,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.weight(1f)
-                )
-                MochiIconButton(onClick = onClear, modifier = Modifier.size(24.dp)) {
-                    Icon(
-                        Icons.Default.Close,
-                        contentDescription = stringResource(MochiR.string.common_close),
-                        modifier = Modifier.size(18.dp)
-                    )
-                }
-            }
-            if (points.any { point -> point.lat != 0.0 || point.lon != 0.0 }) {
-                Spacer(modifier = Modifier.height(8.dp))
-                LocationPreviewMap(
-                    points = points,
-                    connectRoute = connectRoute,
-                    modifier = Modifier.clip(RoundedCornerShape(10.dp))
+                    Icons.Default.Close,
+                    contentDescription = stringResource(MochiR.string.common_close),
+                    modifier = Modifier.size(18.dp)
                 )
             }
+        }
+    }
+}
+
+/** The map of a post's [place], above its attachments as the post draws it, and a button (✕) that leaves it out. */
+@Composable
+private fun PostMap(place: PostData, onRemove: () -> Unit) {
+    Box(modifier = Modifier.fillMaxWidth().testTag("map")) {
+        LocationMapView(
+            checkin = place.checkinOnMap,
+            origin = place.travellingOnMap?.origin,
+            destination = place.travellingOnMap?.destination,
+        )
+        MochiIconButton(
+            onClick = onRemove,
+            modifier = Modifier
+                .align(Alignment.TopEnd)
+                .padding(8.dp)
+                .size(28.dp)
+                .clip(CircleShape)
+                .background(Color.Black.copy(alpha = 0.55f))
+        ) {
+            Icon(
+                Icons.Default.Close,
+                contentDescription = stringResource(R.string.feeds_remove),
+                tint = Color.White,
+                modifier = Modifier.size(18.dp)
+            )
         }
     }
 }

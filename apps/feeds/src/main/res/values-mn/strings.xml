@@ -391,4 +391,5 @@
     <string name="feeds_post_publishing">Таны бусад бүртгэл рүү илгээж байна</string>
     <string name="feeds_post_publish_failed">Таны бичлэгийн бүх хуулбар илгээгдээгүй</string>
     <string name="feeds_comment_not_sent">Илгээгдээгүй</string>
+    <string name="feeds_map">Газрын зураг</string>
 </resources>

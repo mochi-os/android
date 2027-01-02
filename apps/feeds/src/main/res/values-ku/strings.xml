@@ -391,4 +391,5 @@
     <string name="feeds_post_publishing">Tê şandin bo hesabên te yên din</string>
     <string name="feeds_post_publish_failed">Hemû kopiyên şandiya te nehatin şandin</string>
     <string name="feeds_comment_not_sent">Nehat şandin</string>
+    <string name="feeds_map">Nexşe</string>
 </resources>

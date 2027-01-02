@@ -391,4 +391,5 @@
     <string name="feeds_post_publishing">మీ ఇతర ఖాతాలకు పంపుతోంది</string>
     <string name="feeds_post_publish_failed">మీ పోస్ట్ యొక్క అన్ని కాపీలు పంపబడలేదు</string>
     <string name="feeds_comment_not_sent">పంపబడలేదు</string>
+    <string name="feeds_map">మ్యాప్</string>
 </resources>

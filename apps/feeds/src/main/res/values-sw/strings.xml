@@ -391,4 +391,5 @@
     <string name="feeds_post_publishing">Inatuma kwenye akaunti zako nyingine</string>
     <string name="feeds_post_publish_failed">Si nakala zote za chapisho lako zilizotumwa</string>
     <string name="feeds_comment_not_sent">Haijatumwa</string>
+    <string name="feeds_map">Ramani</string>
 </resources>

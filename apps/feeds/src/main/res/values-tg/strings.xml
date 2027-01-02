@@ -383,4 +383,5 @@
     <string name="feeds_post_publishing">Ба ҳисобҳои дигари шумо фиристода мешавад</string>
     <string name="feeds_post_publish_failed">На ҳамаи нусхаҳои паёми шумо фиристода шуданд</string>
     <string name="feeds_comment_not_sent">Фиристода нашуд</string>
+    <string name="feeds_map">Харита</string>
 </resources>

@@ -420,4 +420,5 @@
     <string name="feeds_post_publishing">שולח לחשבונות האחרים שלך</string>
     <string name="feeds_post_publish_failed">לא כל העותקים של הפוסט שלך נשלחו</string>
     <string name="feeds_comment_not_sent">לא נשלח</string>
+    <string name="feeds_map">מפה</string>
 </resources>

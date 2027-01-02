@@ -383,4 +383,5 @@
     <string name="feeds_post_publishing">Oñemondo ne mba\'ete ambuépe</string>
     <string name="feeds_post_publish_failed">Ndojeguerahaukái opaite ne marandu kópia</string>
     <string name="feeds_comment_not_sent">Noñemondói</string>
+    <string name="feeds_map">Mapa</string>
 </resources>

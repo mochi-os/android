@@ -744,17 +744,14 @@ internal fun PostContent(
         }
 
         // Location map
-        val checkinWithCoords = post.data?.checkin?.takeIf { it.lat != 0.0 || it.lon != 0.0 }
-        val travellingWithCoords = post.data?.travelling?.takeIf {
-            (it.origin?.lat != 0.0 || it.origin?.lon != 0.0) &&
-                    (it.destination?.lat != 0.0 || it.destination?.lon != 0.0)
-        }
-        if (checkinWithCoords != null || travellingWithCoords != null) {
+        val checkin = post.data?.checkinOnMap
+        val travelling = post.data?.travellingOnMap
+        if (checkin != null || travelling != null) {
             Spacer(modifier = Modifier.height(8.dp))
             LocationMapView(
-                checkin = checkinWithCoords,
-                origin = travellingWithCoords?.origin,
-                destination = travellingWithCoords?.destination
+                checkin = checkin,
+                origin = travelling?.origin,
+                destination = travelling?.destination
             )
         }
 

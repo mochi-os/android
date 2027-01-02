@@ -391,4 +391,5 @@
     <string name="feeds_post_publishing">Башка аккаунттарыңызга жөнөтүлүүдө</string>
     <string name="feeds_post_publish_failed">Постуңуздун бардык көчүрмөлөрү жөнөтүлгөн жок</string>
     <string name="feeds_comment_not_sent">Жөнөтүлгөн жок</string>
+    <string name="feeds_map">Карта</string>
 </resources>

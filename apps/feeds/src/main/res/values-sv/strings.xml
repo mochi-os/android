@@ -391,4 +391,5 @@
     <string name="feeds_post_publishing">Skickar till dina andra konton</string>
     <string name="feeds_post_publish_failed">Alla kopior av ditt inlägg skickades inte</string>
     <string name="feeds_comment_not_sent">Inte skickad</string>
+    <string name="feeds_map">Karta</string>
 </resources>

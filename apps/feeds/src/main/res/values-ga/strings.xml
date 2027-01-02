@@ -457,4 +457,5 @@
     <string name="feeds_post_publishing">Á sheoladh chuig do chuntais eile</string>
     <string name="feeds_post_publish_failed">Níor seoladh gach cóip de do phostáil</string>
     <string name="feeds_comment_not_sent">Níor seoladh</string>
+    <string name="feeds_map">Léarscáil</string>
 </resources>

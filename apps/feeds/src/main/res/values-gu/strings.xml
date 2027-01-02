@@ -391,4 +391,5 @@
     <string name="feeds_post_publishing">તમારા અન્ય ખાતાઓમાં મોકલી રહ્યા છીએ</string>
     <string name="feeds_post_publish_failed">તમારી પોસ્ટની બધી નકલો મોકલાઈ નથી</string>
     <string name="feeds_comment_not_sent">મોકલાયું નથી</string>
+    <string name="feeds_map">નકશો</string>
 </resources>

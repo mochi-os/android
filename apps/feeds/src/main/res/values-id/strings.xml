@@ -374,4 +374,5 @@
     <string name="feeds_post_publishing">Mengirim ke akun Anda yang lain</string>
     <string name="feeds_post_publish_failed">Tidak semua salinan postingan Anda terkirim</string>
     <string name="feeds_comment_not_sent">Tidak terkirim</string>
+    <string name="feeds_map">Peta</string>
 </resources>

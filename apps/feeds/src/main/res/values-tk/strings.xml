@@ -391,4 +391,5 @@
     <string name="feeds_post_publishing">Beýleki hasaplaryňyza iberilýär</string>
     <string name="feeds_post_publish_failed">Ýazgyňyzyň ähli nusgalary iberilmedi</string>
     <string name="feeds_comment_not_sent">Iberilmedi</string>
+    <string name="feeds_map">Karta</string>
 </resources>

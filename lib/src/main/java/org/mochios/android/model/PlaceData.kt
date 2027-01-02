@@ -12,5 +12,7 @@ data class PlaceData(
     val country: String = "",
     val state: String = "",
     val city: String = "",
-    val category: String = ""
+    val category: String = "",
+    /** On a post's check-in, false when its author turned the map off; null otherwise. */
+    val map: Boolean? = null,
 )

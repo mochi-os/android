@@ -105,6 +105,7 @@
     <string name="feeds_move_down">Move down</string>
     <string name="feeds_check_in">Check in</string>
     <string name="feeds_travelling">Travelling</string>
+    <string name="feeds_map">Map</string>
 
     <!-- Settings: tabs -->
     <string name="feeds_tab_sources">Sources</string>

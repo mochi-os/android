@@ -370,4 +370,5 @@
     <string name="feeds_post_publishing">သင့်အခြားအကောင့်များသို့ ပို့နေသည်</string>
     <string name="feeds_post_publish_failed">သင့်ပို့စ်၏ မိတ္တူအားလုံးကို မပို့နိုင်ခဲ့ပါ</string>
     <string name="feeds_comment_not_sent">မပို့ရသေးပါ</string>
+    <string name="feeds_map">မြေပုံ</string>
 </resources>

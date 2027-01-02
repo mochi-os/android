@@ -391,4 +391,5 @@
     <string name="feeds_post_publishing">Küldés a többi fiókba</string>
     <string name="feeds_post_publish_failed">A bejegyzés nem minden másolata lett elküldve</string>
     <string name="feeds_comment_not_sent">Nincs elküldve</string>
+    <string name="feeds_map">Térkép</string>
 </resources>

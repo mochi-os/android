@@ -421,4 +421,5 @@
     <string name="feeds_post_publishing">Odesílání na vaše další účty</string>
     <string name="feeds_post_publish_failed">Ne všechny kopie vašeho příspěvku byly odeslány</string>
     <string name="feeds_comment_not_sent">Neodesláno</string>
+    <string name="feeds_map">Mapa</string>
 </resources>

@@ -391,4 +391,5 @@
     <string name="feeds_post_publishing">Gara akkaawuntii kee biroo erguudhaa jira</string>
     <string name="feeds_post_publish_failed">Garagalchaan maxxansa kee hundi hin ergamne</string>
     <string name="feeds_comment_not_sent">Hin ergamne</string>
+    <string name="feeds_map">Kaartaa</string>
 </resources>

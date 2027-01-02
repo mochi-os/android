@@ -392,4 +392,5 @@
     <string name="feeds_post_publishing">Envoi vers vos autres comptes</string>
     <string name="feeds_post_publish_failed">Certaines copies de votre publication n\'ont pas été envoyées</string>
     <string name="feeds_comment_not_sent">Non envoyé</string>
+    <string name="feeds_map">Carte</string>
 </resources>

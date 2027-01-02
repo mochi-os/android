@@ -87,7 +87,27 @@ data class PostData(
     val boost: PostPerson? = null,
     val media: List<PostMedia>? = null,
     val emoji: List<PostEmoji>? = null,
-)
+) {
+    /** The check-in the post draws on a map: none where its author turned the map off or it has no coordinates. */
+    val checkinOnMap: PlaceData?
+        get() = checkin?.takeIf { it.map != false && it.located }
+
+    /** The journey the post draws on a map, as [checkinOnMap] is its check-in. */
+    val travellingOnMap: TravellingData?
+        get() = travelling?.takeIf { it.map != false && it.origin?.located == true && it.destination?.located == true }
+
+    /** Whether the post shows its place's map, as its author left it; null where it has no place. */
+    val map: Boolean?
+        get() = when {
+            checkin != null -> checkin.map != false
+            travelling != null -> travelling.map != false
+            else -> null
+        }
+}
+
+/** Whether the place is somewhere on a map: zero coordinates are a place found without any. */
+private val PlaceData.located: Boolean
+    get() = lat != 0.0 || lon != 0.0
 
 /**
  * [image], an article's picture, when it is a web address, and null otherwise.
@@ -106,7 +126,9 @@ data class RssData(
 
 data class TravellingData(
     val origin: PlaceData? = null,
-    val destination: PlaceData? = null
+    val destination: PlaceData? = null,
+    /** False when the post's author turned the map off. */
+    val map: Boolean? = null,
 )
 
 data class MemoryData(

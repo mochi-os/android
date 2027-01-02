@@ -375,4 +375,5 @@
     <string name="feeds_post_publishing">Ngirim ka akun anjeun nu séjén</string>
     <string name="feeds_post_publish_failed">Henteu sadaya salinan pos anjeun dikirim</string>
     <string name="feeds_comment_not_sent">Teu dikirim</string>
+    <string name="feeds_map">Peta</string>
 </resources>

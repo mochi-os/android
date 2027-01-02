@@ -374,4 +374,5 @@
     <string name="feeds_post_publishing">Menghantar ke akaun anda yang lain</string>
     <string name="feeds_post_publish_failed">Bukan semua salinan pos anda dihantar</string>
     <string name="feeds_comment_not_sent">Tidak dihantar</string>
+    <string name="feeds_map">Peta</string>
 </resources>

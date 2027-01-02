@@ -391,4 +391,5 @@
     <string name="feeds_post_publishing">Lähetetään muille tileillesi</string>
     <string name="feeds_post_publish_failed">Kaikkia julkaisusi kopioita ei lähetetty</string>
     <string name="feeds_comment_not_sent">Ei lähetetty</string>
+    <string name="feeds_map">Kartta</string>
 </resources>

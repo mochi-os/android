@@ -370,4 +370,5 @@
     <string name="feeds_post_publishing">កំពុងផ្ញើទៅគណនីផ្សេងទៀតរបស់អ្នក</string>
     <string name="feeds_post_publish_failed">ច្បាប់ចម្លងខ្លះនៃការបង្ហោះរបស់អ្នកមិនត្រូវបានផ្ញើទេ</string>
     <string name="feeds_comment_not_sent">មិនបានផ្ញើ</string>
+    <string name="feeds_map">ផែនទី</string>
 </resources>

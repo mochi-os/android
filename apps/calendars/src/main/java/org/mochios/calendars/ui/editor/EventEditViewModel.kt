@@ -54,6 +54,7 @@ import java.time.Instant
 import java.time.LocalDateTime
 import java.time.ZoneId
 import java.time.ZoneOffset
+import java.time.temporal.ChronoUnit
 import javax.inject.Inject
 
 /**
@@ -88,6 +89,8 @@ data class EditorUiState(
      * ([live]): a time the clocks skip has no instant that reads it.
      */
     val reading: Reading = Reading(),
+    /** The end's day where the editor moved it on by itself; null while the day is the user's own. */
+    val pushed: Pushed? = null,
     val zone: Zone = Zone(),
     /** The zone a floating event's times were read in, which they are written back floating from; blank for any other. */
     val floating: String = "",
@@ -1090,6 +1093,38 @@ private fun reading(instant: Long, typed: LocalDateTime?, zone: ZoneId): LocalDa
         ?: LocalDateTime.ofInstant(Instant.ofEpochSecond(instant), zone)
 
 /**
+ * An end day the editor moved on by itself, as the web editor notes it: how
+ * many [days] after the start's it was before, which is where it goes back to
+ * once the end fits there.
+ */
+data class Pushed(
+    val days: Long,
+    /** A zone change moved it, so the next one may take it back. */
+    val zone: Boolean,
+)
+
+/** The days from the day the start reads on its clock to the day the end does. */
+private fun span(opens: LocalDateTime, closes: LocalDateTime): Long =
+    ChronoUnit.DAYS.between(opens.toLocalDate(), closes.toLocalDate())
+
+/**
+ * [pushed] once the end went from [before] days after the start to [after],
+ * moved by a [zone] change or by the start; null once it is no later than the
+ * day it was.
+ */
+private fun noted(pushed: Pushed?, before: Long, after: Long, zone: Boolean): Pushed? {
+    val days = pushed?.days ?: before
+    if (after <= days) return null
+    return Pushed(days, zone || pushed?.zone == true && before > days)
+}
+
+/** [closes] in [zone], moved on by whole days, by the clock, until it is no earlier than [begins]. */
+private fun following(begins: Long, closes: LocalDateTime, zone: ZoneId): LocalDateTime {
+    val ends = CalendarsMapping.placed(closes, zone)
+    return closes.plusDays((following(begins, ends) - ends) / 86_400)
+}
+
+/**
  * The state once the start is picked as [value], on its clock: for an
  * all-day event a day, held at its UTC midnight, the last day moving with
  * it; for a timed one a reading in the start's zone, a blank one the
@@ -1109,13 +1144,17 @@ internal fun started(state: EditorUiState, value: LocalDateTime, user: String): 
     }
     val begins = shownIn(false, state.zone.start.ifBlank { user })
     val ends = shownIn(false, state.zone.finish.ifBlank { state.zone.start.ifBlank { user } })
-    if (value == reading(state.start, state.reading.start, begins)) return state
+    val opens = reading(state.start, state.reading.start, begins)
+    if (value == opens) return state
     val start = CalendarsMapping.placed(value, begins)
     val finish = start + (state.finish - state.start)
+    val closes = LocalDateTime.ofInstant(Instant.ofEpochSecond(finish), ends)
+    val before = span(opens, reading(state.finish, state.reading.finish, ends))
     return state.copy(
         start = start,
         finish = finish,
-        reading = Reading(value, LocalDateTime.ofInstant(Instant.ofEpochSecond(finish), ends)),
+        reading = Reading(value, closes),
+        pushed = noted(state.pushed, before, span(value, closes), zone = false),
     )
 }
 
@@ -1126,12 +1165,32 @@ internal fun started(state: EditorUiState, value: LocalDateTime, user: String): 
  * midnight. The reading the end already shows leaves it where it is, which
  * may be the second time a reading the clocks read twice comes round: an
  * hour from London's first 01:30 on 27 October 2024 ends at its second.
+ *
+ * A day picked is the user's own and stays. A time picked, on a day the
+ * editor moved on by itself ([Pushed]), takes the end back to the day it was,
+ * or to the first after it that follows the start: an event set to end at
+ * 22:00 and then to start at 21:30 ends the next morning, its length kept,
+ * and its end set to 22:00 again is that evening.
  */
 internal fun finished(state: EditorUiState, value: LocalDateTime, user: String): EditorUiState {
-    if (state.allday) return state.copy(finish = value.toLocalDate().atStartOfDay(ZoneOffset.UTC).toEpochSecond())
+    if (state.allday) {
+        return state.copy(finish = value.toLocalDate().atStartOfDay(ZoneOffset.UTC).toEpochSecond(), pushed = null)
+    }
     val ends = shownIn(false, state.zone.finish.ifBlank { state.zone.start.ifBlank { user } })
-    if (value == reading(state.finish, state.reading.finish, ends)) return state
-    return state.copy(finish = CalendarsMapping.placed(value, ends), reading = state.reading.copy(finish = value))
+    val closes = reading(state.finish, state.reading.finish, ends)
+    if (value == closes) return state
+    val pushed = state.pushed?.takeIf { value.toLocalDate() == closes.toLocalDate() }
+    val picked = if (pushed == null) {
+        value
+    } else {
+        val opens = reading(state.start, state.reading.start, shownIn(false, state.zone.start.ifBlank { user }))
+        following(state.start, opens.toLocalDate().plusDays(pushed.days).atTime(value.toLocalTime()), ends)
+    }
+    return state.copy(
+        finish = CalendarsMapping.placed(picked, ends),
+        reading = state.reading.copy(finish = picked),
+        pushed = pushed,
+    )
 }
 
 /**
@@ -1145,7 +1204,9 @@ internal fun finished(state: EditorUiState, value: LocalDateTime, user: String):
  * event whose ends are in two zones keeps each end's reading in its own, an
  * end whose zone stays where it was; an end that then falls before the start
  * moves on by whole days until it follows, which is where an eastbound
- * arrival lands anyway. A blank zone is the [user]'s.
+ * arrival lands anyway. One an earlier zone moved on so ([Pushed]) is placed
+ * from the day it was, so both ends moved from one zone to another, the end's
+ * first, are on the days they were. A blank zone is the [user]'s.
  */
 internal fun zoned(state: EditorUiState, value: Zone, user: String): EditorUiState {
     // An all-day event's days are dates, held at their UTC midnights.
@@ -1156,25 +1217,29 @@ internal fun zoned(state: EditorUiState, value: Zone, user: String): EditorUiSta
     val beginning = shownIn(false, value.start.ifBlank { user })
     val begins = if (Zones.same(starting.id, beginning.id)) state.start else CalendarsMapping.placed(opens, beginning)
     val finishes = shownIn(false, value.finish.ifBlank { value.start.ifBlank { user } })
+    val closes = reading(state.finish, state.reading.finish, finishing)
+    val before = span(opens, closes)
     if (Zones.same(starting.id, finishing.id) && Zones.same(beginning.id, finishes.id)) {
         val finish = begins + (state.finish - state.start)
+        val follows = LocalDateTime.ofInstant(Instant.ofEpochSecond(finish), finishes)
         return state.copy(
             zone = value,
             start = begins,
             finish = finish,
-            reading = Reading(opens, LocalDateTime.ofInstant(Instant.ofEpochSecond(finish), finishes)),
+            reading = Reading(opens, follows),
+            pushed = noted(state.pushed, before, span(opens, follows), zone = false),
         )
     }
-    val closes = reading(state.finish, state.reading.finish, finishing)
-    val ends = if (Zones.same(finishing.id, finishes.id)) state.finish else CalendarsMapping.placed(closes, finishes)
+    val own = state.pushed?.takeIf { it.zone }?.let { opens.toLocalDate().plusDays(it.days).atTime(closes.toLocalTime()) } ?: closes
+    val ends = if (own == closes && Zones.same(finishing.id, finishes.id)) state.finish else CalendarsMapping.placed(own, finishes)
     // Whole days on, by the clock, until the end follows the start.
-    val days = (following(begins, ends) - ends) / 86_400
-    if (days == 0L) return state.copy(zone = value, start = begins, finish = ends, reading = Reading(opens, closes))
-    val later = closes.plusDays(days)
+    val later = own.plusDays((following(begins, ends) - ends) / 86_400)
+    val after = span(opens, later)
     return state.copy(
         zone = value,
         start = begins,
-        finish = CalendarsMapping.placed(later, finishes),
+        finish = if (later == own) ends else CalendarsMapping.placed(later, finishes),
         reading = Reading(opens, later),
+        pushed = noted(state.pushed, before, after, zone = after > before),
     )
 }

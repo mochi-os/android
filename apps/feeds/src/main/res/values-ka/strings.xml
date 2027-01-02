@@ -391,4 +391,5 @@
     <string name="feeds_post_publishing">იგზავნება თქვენს სხვა ანგარიშებზე</string>
     <string name="feeds_post_publish_failed">თქვენი პოსტის ყველა ასლი არ გაიგზავნა</string>
     <string name="feeds_comment_not_sent">არ გაიგზავნა</string>
+    <string name="feeds_map">რუკა</string>
 </resources>

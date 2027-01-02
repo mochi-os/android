@@ -391,4 +391,5 @@
     <string name="feeds_post_publishing">توهان جي ٻين اڪائونٽن ڏانهن موڪلي رهيا آهيون</string>
     <string name="feeds_post_publish_failed">توهان جي پوسٽ جون سڀ ڪاپيون نه موڪليون ويون</string>
     <string name="feeds_comment_not_sent">نه موڪليو ويو</string>
+    <string name="feeds_map">نقشو</string>
 </resources>

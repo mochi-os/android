@@ -370,4 +370,5 @@
     <string name="feeds_post_publishing">กำลังส่งไปยังบัญชีอื่นของคุณ</string>
     <string name="feeds_post_publish_failed">ส่งสำเนาโพสต์ของคุณได้ไม่ครบทุกฉบับ</string>
     <string name="feeds_comment_not_sent">ยังไม่ได้ส่ง</string>
+    <string name="feeds_map">แผนที่</string>
 </resources>

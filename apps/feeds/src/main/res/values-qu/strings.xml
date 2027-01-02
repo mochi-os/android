@@ -383,4 +383,5 @@
     <string name="feeds_post_publishing">Huk cuentaykikunaman kachachkan</string>
     <string name="feeds_post_publish_failed">Manam llapan qillqaykipa copiankunachu kachasqa karqan</string>
     <string name="feeds_comment_not_sent">Mana kachasqachu</string>
+    <string name="feeds_map">Mapa</string>
 </resources>

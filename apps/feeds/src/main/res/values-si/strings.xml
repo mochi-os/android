@@ -391,4 +391,5 @@
     <string name="feeds_post_publishing">ඔබේ අනෙක් ගිණුම් වෙත යවමින්</string>
     <string name="feeds_post_publish_failed">ඔබේ පළ කිරීමේ සියලු පිටපත් යවා නැත</string>
     <string name="feeds_comment_not_sent">යවා නැත</string>
+    <string name="feeds_map">සිතියම</string>
 </resources>

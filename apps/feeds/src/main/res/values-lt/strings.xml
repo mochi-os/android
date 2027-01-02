@@ -421,4 +421,5 @@
     <string name="feeds_post_publishing">Siunčiama į kitas jūsų paskyras</string>
     <string name="feeds_post_publish_failed">Ne visos jūsų įrašo kopijos buvo išsiųstos</string>
     <string name="feeds_comment_not_sent">Neišsiųsta</string>
+    <string name="feeds_map">Žemėlapis</string>
 </resources>

@@ -634,6 +634,8 @@ class FeedsRepository @Inject constructor(
         checkin: PlaceData? = null,
         travellingOrigin: PlaceData? = null,
         travellingDestination: PlaceData? = null,
+        // Whether the post shows its place's map.
+        map: Boolean = true,
         tracker: UploadTracker? = null,
         // The accounts on other networks the post goes to, overriding the
         // feed's list; null leaves it to the feed.
@@ -646,7 +648,7 @@ class FeedsRepository @Inject constructor(
     ) {
         val files = fileStore.cacheFiles(uris)
         try {
-            val multipartBody = buildPostBody(feedId, body, checkin, travellingOrigin, travellingDestination)
+            val multipartBody = buildPostBody(feedId, body, checkin, travellingOrigin, travellingDestination, map)
             if (id != null) {
                 multipartBody.addFormDataPart("id", id)
             }
@@ -685,28 +687,37 @@ class FeedsRepository @Inject constructor(
         return map
     }
 
+    /** The data of a post made at a place or telling of a journey; a [map] it shows is left unsaid. */
+    private fun placeData(checkin: PlaceData?, origin: PlaceData?, destination: PlaceData?, map: Boolean): Map<String, Any> {
+        val choice = if (map) emptyMap() else mapOf("map" to false)
+        val data = mutableMapOf<String, Any>()
+        if (checkin != null) {
+            data["checkin"] = placeMap(checkin) + choice
+        }
+        if (origin != null || destination != null) {
+            data["travelling"] = buildMap<String, Any> {
+                origin?.let { put("origin", placeMap(it)) }
+                destination?.let { put("destination", placeMap(it)) }
+                putAll(choice)
+            }
+        }
+        return data
+    }
+
     private fun buildPostBody(
         feedId: String,
         body: String,
         checkin: PlaceData?,
         travellingOrigin: PlaceData?,
-        travellingDestination: PlaceData?
+        travellingDestination: PlaceData?,
+        map: Boolean,
     ): MultipartBody.Builder {
         val builder = MultipartBody.Builder()
             .setType(MultipartBody.FORM)
             .addFormDataPart("feed", feedId)
             .addFormDataPart("body", body)
 
-        val data = mutableMapOf<String, Any>()
-        if (checkin != null) {
-            data["checkin"] = placeMap(checkin)
-        }
-        if (travellingOrigin != null || travellingDestination != null) {
-            val travelling = mutableMapOf<String, Any>()
-            travellingOrigin?.let { travelling["origin"] = placeMap(it) }
-            travellingDestination?.let { travelling["destination"] = placeMap(it) }
-            data["travelling"] = travelling
-        }
+        val data = placeData(checkin, travellingOrigin, travellingDestination, map)
         if (data.isNotEmpty()) {
             builder.addFormDataPart("data", Gson().toJson(data))
         }
@@ -726,6 +737,8 @@ class FeedsRepository @Inject constructor(
         checkin: PlaceData? = null,
         travellingOrigin: PlaceData? = null,
         travellingDestination: PlaceData? = null,
+        // Whether the post shows its place's map.
+        map: Boolean = true,
         tracker: UploadTracker? = null,
         features: PostFeatures? = null,
     ): List<String> {
@@ -737,16 +750,7 @@ class FeedsRepository @Inject constructor(
                 .addFormDataPart("post", postId)
                 .addFormDataPart("body", body)
 
-            val data = mutableMapOf<String, Any>()
-            if (checkin != null) {
-                data["checkin"] = placeMap(checkin)
-            }
-            if (travellingOrigin != null || travellingDestination != null) {
-                val travelling = mutableMapOf<String, Any>()
-                travellingOrigin?.let { travelling["origin"] = placeMap(it) }
-                travellingDestination?.let { travelling["destination"] = placeMap(it) }
-                data["travelling"] = travelling
-            }
+            val data = placeData(checkin, travellingOrigin, travellingDestination, map)
             if (data.isNotEmpty()) {
                 builder.addFormDataPart("data", Gson().toJson(data))
             }

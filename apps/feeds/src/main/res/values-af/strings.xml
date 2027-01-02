@@ -391,4 +391,5 @@
     <string name="feeds_post_publishing">Word na jou ander rekeninge gestuur</string>
     <string name="feeds_post_publish_failed">Nie elke kopie van jou plasing is gestuur nie</string>
     <string name="feeds_comment_not_sent">Nie gestuur nie</string>
+    <string name="feeds_map">Kaart</string>
 </resources>

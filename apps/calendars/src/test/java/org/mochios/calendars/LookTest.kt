@@ -249,13 +249,14 @@ class LookTest {
     }
 
     @Test
-    fun `every group gets one entry before any gets a second`() {
-        assertEquals(Fit(listOf(2, 1), 9), fit(listOf(bars(6), lines(6)), 83f, 18f))
-        assertEquals(Fit(listOf(2, 1, 1), 2), fit(listOf(bars(2), lines(3), bars(1)), 101f, 18f))
+    fun `no entry is drawn after one left out, though a shorter one would fit`() {
+        // 20 of the 104 are left once three are drawn: too few for a fourth.
+        assertEquals(Fit(listOf(3, 0), 3), fit(listOf(lines(4), bars(2)), 122f, 18f))
+        assertEquals(Fit(listOf(3, 0), 9), fit(listOf(bars(6), lines(6)), 83f, 18f))
     }
 
     @Test
-    fun `a later group takes the room an earlier one has no entries left for`() {
+    fun `a later group takes the room past the whole of an earlier one`() {
         assertEquals(Fit(listOf(1, 2), 4), fit(listOf(bars(1), lines(6)), 95f, 18f))
     }
 

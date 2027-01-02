@@ -391,4 +391,5 @@
     <string name="feeds_post_publishing">Басқа тіркелгілеріңізге жіберілуде</string>
     <string name="feeds_post_publish_failed">Жазбаңыздың барлық көшірмесі жіберілмеді</string>
     <string name="feeds_comment_not_sent">Жіберілмеді</string>
+    <string name="feeds_map">Карта</string>
 </resources>

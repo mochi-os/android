@@ -391,4 +391,5 @@
     <string name="feeds_post_publishing">Kuthunyelwa kwezinye ii-akhawunti zakho</string>
     <string name="feeds_post_publish_failed">Ayizizo zonke iikopi zeposi yakho ezithunyelweyo</string>
     <string name="feeds_comment_not_sent">Ayithunyelwanga</string>
+    <string name="feeds_map">Imephu</string>
 </resources>

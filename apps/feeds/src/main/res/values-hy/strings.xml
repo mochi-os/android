@@ -391,4 +391,5 @@
     <string name="feeds_post_publishing">Ուղարկվում է ձեր մյուս հաշիվներին</string>
     <string name="feeds_post_publish_failed">Ձեր գրառման ոչ բոլոր պատճեններն են ուղարկվել</string>
     <string name="feeds_comment_not_sent">Չի ուղարկվել</string>
+    <string name="feeds_map">Քարտեզ</string>
 </resources>

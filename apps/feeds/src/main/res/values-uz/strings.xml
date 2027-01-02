@@ -391,4 +391,5 @@
     <string name="feeds_post_publishing">Boshqa hisoblaringizga yuborilmoqda</string>
     <string name="feeds_post_publish_failed">Postingizning barcha nusxalari yuborilmadi</string>
     <string name="feeds_comment_not_sent">Yuborilmadi</string>
+    <string name="feeds_map">Xarita</string>
 </resources>

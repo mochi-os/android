@@ -435,4 +435,5 @@
     <string name="feeds_post_publishing">Wysyłanie na Twoje pozostałe konta</string>
     <string name="feeds_post_publish_failed">Nie wszystkie kopie Twojego posta zostały wysłane</string>
     <string name="feeds_comment_not_sent">Nie wysłano</string>
+    <string name="feeds_map">Mapa</string>
 </resources>

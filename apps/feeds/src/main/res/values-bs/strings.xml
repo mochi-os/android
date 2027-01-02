@@ -413,4 +413,5 @@
     <string name="feeds_post_publishing">Slanje na vaše druge račune</string>
     <string name="feeds_post_publish_failed">Nisu poslane sve kopije vaše objave</string>
     <string name="feeds_comment_not_sent">Nije poslano</string>
+    <string name="feeds_map">Mapa</string>
 </resources>

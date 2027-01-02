@@ -380,4 +380,5 @@
     <string name="feeds_post_publishing">N ap voye bay lòt kont ou yo</string>
     <string name="feeds_post_publish_failed">Se pa tout kopi piblikasyon ou a ki voye</string>
     <string name="feeds_comment_not_sent">Pa voye</string>
+    <string name="feeds_map">Kat</string>
 </resources>

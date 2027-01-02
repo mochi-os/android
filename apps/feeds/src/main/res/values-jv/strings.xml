@@ -374,4 +374,5 @@
     <string name="feeds_post_publishing">Ngirim menyang akun-akunmu liyane</string>
     <string name="feeds_post_publish_failed">Ora kabeh salinan post-mu wis dikirim</string>
     <string name="feeds_comment_not_sent">Durung dikirim</string>
+    <string name="feeds_map">Peta</string>
 </resources>

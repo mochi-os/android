@@ -391,4 +391,5 @@
     <string name="feeds_post_publishing">Zure beste kontuetara bidaltzen</string>
     <string name="feeds_post_publish_failed">Zure argitalpenaren kopia guztiak ez dira bidali</string>
     <string name="feeds_comment_not_sent">Bidali gabe</string>
+    <string name="feeds_map">Mapa</string>
 </resources>

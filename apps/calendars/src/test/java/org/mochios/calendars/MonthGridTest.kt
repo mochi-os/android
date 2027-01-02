@@ -386,15 +386,18 @@ class MonthGridTest {
     }
 
     @Test
-    fun `a timed entry beneath a full band of bars keeps both its lines in view`() {
-        val alone = LocalDate.of(2026, 10, 14)
+    fun `a day draws its list from the top, leaving out a timed entry after the bars that fill it`() {
         val crowded = LocalDate.of(2026, 10, 21)
         val midnight = crowded.atStartOfDay(london).toEpochSecond()
         val bars = (1..6).map { index ->
             Instance(event = "b$index", calendar = "c1", summary = "Bar $index", allday = true, date = crowded.toString(), start = midnight, finish = midnight + 86400)
         }
-        show(bars + meeting(alone) + meeting(crowded).copy(event = "e2", summary = "Crowded"))
-        assertEquals(entry("Stand-up").height, entry("Crowded").height, 1f)
+        show(bars + meeting(crowded))
+        val drawn = (1..6).filter { rule.onAllNodesWithText("Bar $it", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
+        assertTrue("$drawn", drawn.size in 1..5)
+        assertEquals((1..drawn.size).toList(), drawn)
+        rule.onNodeWithText("Stand-up", useUnmergedTree = true).assertDoesNotExist()
+        rule.onNodeWithText("+${7 - drawn.size} more").assertExists()
     }
 
     @Test

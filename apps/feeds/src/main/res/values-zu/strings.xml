@@ -391,4 +391,5 @@
     <string name="feeds_post_publishing">Kuthunyelwa kwamanye ama-akhawunti akho</string>
     <string name="feeds_post_publish_failed">Akuwona wonke amakhophi okuthunyelwe kwakho athunyelwe</string>
     <string name="feeds_comment_not_sent">Akuthunyelwanga</string>
+    <string name="feeds_map">Imephu</string>
 </resources>

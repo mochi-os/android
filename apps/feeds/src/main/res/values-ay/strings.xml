@@ -383,4 +383,5 @@
     <string name="feeds_post_publishing">Yaqha cuentanakamaru apayaskiwa</string>
     <string name="feeds_post_publish_failed">Janiw qillqatamat taqpach copianakax apayatäkiti</string>
     <string name="feeds_comment_not_sent">Janiw apayatäkiti</string>
+    <string name="feeds_map">Mapa</string>
 </resources>

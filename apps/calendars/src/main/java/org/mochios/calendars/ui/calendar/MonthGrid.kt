@@ -939,22 +939,22 @@ data class Fit(val shown: List<Int>, val hidden: Int)
 /**
  * How many entries of each of the [groups] a cell with [room] draws whole;
  * where that leaves any out, a line [more] tall beneath them says so, and has
- * its room set aside first. Every group gets one entry before any gets a
- * second, and what room is left then goes to the groups in order. All heights
- * are in the same unit. The web's fitEntries does the same.
+ * its room set aside first. The entries drawn are the day's first, in order:
+ * none follows one left out, however short, so the line counts what comes
+ * after them. Only a held entry is drawn past that. All heights are in the
+ * same unit. The web's fitEntries does the same.
  */
 fun fit(groups: List<Stacked>, room: Float, more: Float): Fit {
     if (groups.sumOf { (it.count * it.line).toDouble() } <= room) return Fit(groups.map { it.count }, 0)
     val shown = groups.map { minOf(it.held, it.count) }.toMutableList()
     var left = room - more - groups.indices.sumOf { (shown[it] * groups[it].line).toDouble() }.toFloat()
-    fun add(index: Int, most: Int) {
-        val (count, line) = groups[index]
-        val added = minOf(count - shown[index], most, maxOf(0, (left / line).toInt()))
+    for ((index, group) in groups.withIndex()) {
+        val (count, line) = group
+        val added = minOf(count - shown[index], maxOf(0, (left / line).toInt()))
         shown[index] += added
         left -= added * line
+        if (shown[index] < count) break
     }
-    for (index in groups.indices) if (shown[index] == 0) add(index, 1)
-    for (index in groups.indices) add(index, Int.MAX_VALUE)
     return Fit(shown, groups.sumOf { it.count } - shown.sum())
 }
 

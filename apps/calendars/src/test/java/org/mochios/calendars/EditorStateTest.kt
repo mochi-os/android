@@ -420,4 +420,73 @@ class EditorStateTest {
             zoned(state, Zone(london, york), london).let { listOf(it.start, it.finish) },
         )
     }
+
+    // ---- an end day the editor moved on by itself ----
+
+    private val lagos = "Africa/Lagos"
+
+    /** A form from 09:00 on 3 January 2027 to 10:00 on the [last] of January, in [zone]. */
+    private fun january(zone: String, last: Int = 3): EditorUiState {
+        val reading = { day: Int, hour: Int -> LocalDateTime.of(2027, 1, day, hour, 0) }
+        val (opens, closes) = reading(3, 9) to reading(last, 10)
+        return EditorUiState(
+            start = opens.atZone(ZoneId.of(zone)).toEpochSecond(),
+            finish = closes.atZone(ZoneId.of(zone)).toEpochSecond(),
+            reading = Reading(opens, closes),
+            zone = Zone(zone, zone),
+        )
+    }
+
+    private fun EditorUiState.from(hour: Int, minute: Int = 0) =
+        started(this, reading.start!!.toLocalDate().atTime(hour, minute), london)
+
+    /** The end's time as the picker gives it, on the day the end shows. */
+    private fun EditorUiState.to(hour: Int, minute: Int = 0) =
+        finished(this, reading.finish!!.toLocalDate().atTime(hour, minute), london)
+
+    private fun january(day: Int, hour: Int, minute: Int = 0) = LocalDateTime.of(2027, 1, day, hour, minute)
+
+    /** The end as it reads, and that it is at the instant it reads. */
+    private fun ending(state: EditorUiState): LocalDateTime? = state.reading.finish.also {
+        assertEquals(it, LocalDateTime.ofInstant(java.time.Instant.ofEpochSecond(state.finish), ZoneId.of(state.zone.finish)))
+    }
+
+    @Test
+    fun `an end its start moved to the next day is that evening again once its time is put right`() {
+        val moved = january(lagos).to(22).from(21, 30)
+        assertEquals("its length kept", january(4, 10, 30), ending(moved))
+        assertEquals("THE POINT: the evening it starts", january(3, 22), ending(moved.to(22)))
+    }
+
+    @Test
+    fun `an end its zone moved to the next day is as it was once the start is in that zone too`() {
+        val moved = zoned(january(london).from(21, 30).to(22), Zone(london, lagos), london)
+        assertEquals("22:00 in Lagos is before 21:30 in London", january(4, 22), ending(moved))
+        assertEquals("THE POINT: the evening it starts", january(3, 22), ending(zoned(moved, Zone(lagos, lagos), london)))
+    }
+
+    @Test
+    fun `an end moved to the next day stays while its time still falls there`() {
+        val moved = january(london).from(23, 30)
+        assertEquals(january(4, 0, 30), ending(moved))
+        assertEquals(january(4, 1, 15), ending(moved.to(1, 15)))
+        // East of its start, an arrival stays the day after.
+        val east = zoned(january(london), Zone(london, "Asia/Tokyo"), london)
+        assertEquals(january(4, 12, 30), ending(east.to(12, 30)))
+    }
+
+    @Test
+    fun `an end goes back no further than the day it was set to`() {
+        // To 4 January, then started late: 08:00 is that morning, not the 5th's.
+        val moved = january(london, last = 4).from(23, 30)
+        assertEquals(january(5, 0, 30), ending(moved))
+        assertEquals("a zone that did not move it", january(5, 0, 30), ending(zoned(moved, Zone(lagos, lagos), london)))
+        assertEquals("THE POINT", january(4, 8), ending(moved.to(8)))
+    }
+
+    @Test
+    fun `an end day picked stays`() {
+        val picked = finished(january(lagos).to(22).from(21, 30), january(5, 10, 30), london)
+        assertEquals(january(5, 22), ending(picked.to(22)))
+    }
 }

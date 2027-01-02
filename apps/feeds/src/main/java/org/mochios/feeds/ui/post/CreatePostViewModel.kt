@@ -148,6 +148,10 @@ class CreatePostViewModel @Inject constructor(
     private val _travellingDestination = MutableStateFlow<PlaceData?>(null)
     val travellingDestination: StateFlow<PlaceData?> = _travellingDestination.asStateFlow()
 
+    /** Whether the post shows its place's map: it does until its writer takes the map away. */
+    private val _map = MutableStateFlow(true)
+    val map: StateFlow<Boolean> = _map.asStateFlow()
+
     private val _isPosting = MutableStateFlow(false)
     val isPosting: StateFlow<Boolean> = _isPosting.asStateFlow()
 
@@ -261,6 +265,7 @@ class CreatePostViewModel @Inject constructor(
                 result.post.data?.checkin?.let { _checkin.value = it }
                 result.post.data?.travelling?.origin?.let { _travellingOrigin.value = it }
                 result.post.data?.travelling?.destination?.let { _travellingDestination.value = it }
+                _map.value = result.post.data?.map ?: true
                 _edit.value = EditState.Loaded(result.post)
             } catch (e: CancellationException) {
                 throw e
@@ -402,6 +407,7 @@ class CreatePostViewModel @Inject constructor(
     /** Commit a check-in, replacing any travelling data. */
     fun applyCheckin(place: PlaceData?) {
         _checkin.value = place
+        _map.value = true
         if (place != null) {
             _travellingOrigin.value = null
             _travellingDestination.value = null
@@ -410,11 +416,17 @@ class CreatePostViewModel @Inject constructor(
 
     /** Commit a travelling origin/destination pair, replacing any check-in. */
     fun applyTravelling(origin: PlaceData?, destination: PlaceData?) {
+        _map.value = true
         _travellingOrigin.value = origin
         _travellingDestination.value = destination
         if (origin != null || destination != null) {
             _checkin.value = null
         }
+    }
+
+    /** Shows the place's map in the post or leaves it out. */
+    fun setMap(shown: Boolean) {
+        _map.value = shown
     }
 
     fun clearLocation() {
@@ -435,6 +447,8 @@ class CreatePostViewModel @Inject constructor(
         }
         val bodyText = _body.value.trim()
         val hasContent = bodyText.isNotEmpty() ||
+                _checkin.value != null ||
+                _travellingOrigin.value != null && _travellingDestination.value != null ||
                 _attachments.value.isNotEmpty() ||
                 _existingAttachments.value.any { it.id !in _removedExistingIds.value }
         if (!hasContent) {
@@ -453,6 +467,8 @@ class CreatePostViewModel @Inject constructor(
                 language = writerLanguage(),
             )
         }
+
+        val map = _map.value
 
         viewModelScope.launch {
             _isPosting.value = true
@@ -491,6 +507,7 @@ class CreatePostViewModel @Inject constructor(
                             checkin = _checkin.value,
                             travellingOrigin = _travellingOrigin.value,
                             travellingDestination = _travellingDestination.value,
+                            map = map,
                             tracker = tracker,
                             features = features,
                         )
@@ -508,7 +525,7 @@ class CreatePostViewModel @Inject constructor(
                     val sent = Gson().toJson(
                         listOf(
                             feedId, bodyText, uris.map { it.toString() }, captions,
-                            _checkin.value, _travellingOrigin.value, _travellingDestination.value,
+                            _checkin.value, _travellingOrigin.value, _travellingDestination.value, map,
                             _accounts.value, features, poll,
                         ),
                     )
@@ -524,6 +541,7 @@ class CreatePostViewModel @Inject constructor(
                             checkin = _checkin.value,
                             travellingOrigin = _travellingOrigin.value,
                             travellingDestination = _travellingDestination.value,
+                            map = map,
                             tracker = tracker,
                             accounts = _accounts.value,
                             features = features,

@@ -413,4 +413,5 @@
     <string name="feeds_post_publishing">Se trimite către celelalte conturi ale tale</string>
     <string name="feeds_post_publish_failed">Nu toate copiile postării tale au fost trimise</string>
     <string name="feeds_comment_not_sent">Netrimis</string>
+    <string name="feeds_map">Hartă</string>
 </resources>
